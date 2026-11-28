@@ -48,7 +48,8 @@ namespace Sandbox.Views
                 }
             }
 
-            public static IPersistentCache<byte[]>? DefaultCache = null;
+            public static IPersistentCache<byte[]> DefaultCache = new FileCache(
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MapTiles"), "png");
 
             private static readonly BruTile.Attribution OpenStreetMapAttribution = new(
                 "OpenStreetMap", "https://www.openstreetmap.org/copyright");
@@ -66,9 +67,11 @@ namespace Sandbox.Views
             private static HttpTileSource CreateTileSource(string userAgent)
             {
                 var source = new HttpTileSource(new GlobalSphericalMercator(),
-                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                    new[] { "a", "b", "c" }, name: "OpenStreetMap",
-                    attribution: OpenStreetMapAttribution);
+                    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    name: "OpenStreetMap",
+                    attribution: OpenStreetMapAttribution, persistentCache: DefaultCache,
+                    // OpenStreetMap serves an "Access blocked" tile to requests without a User-Agent naming the app
+                    configureHttpRequestMessage: request => request.Headers.TryAddWithoutValidation("User-Agent", userAgent));
 
                 return source;
             }
@@ -132,7 +135,7 @@ namespace Sandbox.Views
                 //mapControl.Renderer.StyleRenderers.TryGetValue(typeof(RasterStyle), out var existing);
                 //mapControl.Renderer.StyleRenderers[typeof(RasterStyle)] = new DrawnUiRasterStyleRenderer();
 
-                var _layer = OpenCustomStreetMap.CreateTileLayer("drawnui-sandbox");
+                var _layer = OpenCustomStreetMap.CreateTileLayer("DrawnUI-Sandbox/1.0 (+https://drawnui.net)");
 
                 map.Layers.Clear();
                 map.Layers.Add(_layer);
