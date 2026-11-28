@@ -170,7 +170,7 @@ namespace Sandbox
         {
             get
             {
-                return Super.Screen.BottomInset + 60;
+                return ChromeBottomInset + 60;
             }
         }
 
@@ -178,9 +178,15 @@ namespace Sandbox
         {
             get
             {
-                return Super.Screen.BottomInset;
+                return ChromeBottomInset;
             }
         }
+
+        /// <summary>
+        /// The inset bottom chrome adds itself: iOS draws under its home indicator, Android pages already keep the
+        /// navigation bar strip free (BasePageCodeBehind).
+        /// </summary>
+        static double ChromeBottomInset => DeviceInfo.Platform == DevicePlatform.Android ? 0 : Super.Screen.BottomInset;
 
         private bool _IsOpen;
         public bool IsOpen

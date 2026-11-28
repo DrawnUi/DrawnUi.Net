@@ -11,8 +11,39 @@ namespace Sandbox.Views
     /// </summary>
     public class BasePageCodeBehind : BasePageReloadable, INavigationAware
     {
+        /// <summary>
+        /// Android draws the page under the navigation bar (MAUI 10, also on Android 11): the page keeps that strip
+        /// free, so nothing at the bottom is cut. Bottom chrome inside a page adds the inset on iOS only.
+        /// </summary>
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+#if ANDROID
+            Super.InsetsChanged -= OnInsetsChanged;
+            Super.InsetsChanged += OnInsetsChanged;
+            ApplyBottomInset();
+#endif
+        }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+#if ANDROID
+            Super.InsetsChanged -= OnInsetsChanged;
+#endif
+        }
+
+#if ANDROID
+        void OnInsetsChanged(object sender, EventArgs e) => MainThread.BeginInvokeOnMainThread(ApplyBottomInset);
+
+        void ApplyBottomInset() => Padding = new Thickness(0, 0, 0, Super.Screen.BottomInset);
+#endif
+
         public void OnRemoved()
         {
+#if ANDROID
+            Super.InsetsChanged -= OnInsetsChanged;
+#endif
             Dispose();
             MainThread.BeginInvokeOnMainThread(() =>
             {
