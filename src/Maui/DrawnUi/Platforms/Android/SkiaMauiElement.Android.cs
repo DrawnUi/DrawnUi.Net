@@ -97,11 +97,21 @@ public partial class SkiaMauiElement
                 var locationY = (int)(VisualTransformNative.Translation.Y / RenderingScale +
                                       VisualTransformNative.Rect.Top + this.Padding.Top * RenderingScale);
 
-                nativeView.Layout(
-                    locationX,
-                    locationY,
-                    (int)(locationX + VisualTransformNative.Rect.Width - this.Padding.Right * RenderingScale),
-                    (int)(locationY + VisualTransformNative.Rect.Height - this.Padding.Bottom * RenderingScale));
+                var right = (int)(locationX + VisualTransformNative.Rect.Width - this.Padding.Right * RenderingScale);
+                var bottom = (int)(locationY + VisualTransformNative.Rect.Height - this.Padding.Bottom * RenderingScale);
+
+                // measured at the size it gets: a view laid out without it keeps the size of an earlier measure (a
+                // text view measured narrow broke its text after every letter)
+                var width = Math.Max(0, right - locationX);
+                var height = Math.Max(0, bottom - locationY);
+                if (nativeView.MeasuredWidth != width || nativeView.MeasuredHeight != height || nativeView.IsLayoutRequested)
+                {
+                    nativeView.Measure(
+                        View.MeasureSpec.MakeMeasureSpec(width, MeasureSpecMode.Exactly),
+                        View.MeasureSpec.MakeMeasureSpec(height, MeasureSpecMode.Exactly));
+                }
+
+                nativeView.Layout(locationX, locationY, right, bottom);
 
                 ArrangedAt = VisualTransformNative.Rect.Location;
 
