@@ -84,32 +84,8 @@ public partial class SkiaScroll
     /// </summary>
     protected bool WasSwiping { get; set; }
 
-    // this press moved the content (set when panning starts, cleared on Down)
+    // this press moved the content, or stopped a fling (set on Down and when panning starts): its tap goes to no child
     private bool _pannedThisPress;
-
-    // this press landed on a list still flinging: it stops it and taps nothing, as native lists
-    private bool _stoppedFlingThisPress;
-
-    /// <summary>
-    /// A press this scroll panned and let go faster than this, in points per second along the scroll's direction, is a
-    /// swipe and taps no child; slower, it is a tap (a press that wobbled a pixel or two). Wobbling taps let go at a few
-    /// tens of points per second, short flicks at several hundred.
-    /// </summary>
-    public static float TapMaxVelocity = 200f;
-
-    /// <summary>The release of a press this scroll panned is faster than <see cref="TapMaxVelocity"/>: a swipe, not a tap.</summary>
-    private bool ReleaseIsSwipe()
-    {
-        var velocity = SwipeVelocityAccumulator.CalculateFinalVelocity(MaxVelocity); // points per second
-        var threshold = TapMaxVelocity;
-        return Orientation switch
-        {
-            ScrollOrientation.Vertical => Math.Abs(velocity.Y) > threshold,
-            ScrollOrientation.Horizontal => Math.Abs(velocity.X) > threshold,
-            ScrollOrientation.Both => Math.Abs(velocity.X) > threshold || Math.Abs(velocity.Y) > threshold,
-            _ => false,
-        };
-    }
 
     public bool IsUserFocused
     {
@@ -427,8 +403,8 @@ public partial class SkiaScroll
 
             // scroll chaining: a new gesture, decided again when it starts to drag
             _touchedInnerScroll = null;
-            _pannedThisPress = false;
-            _stoppedFlingThisPress = _animatorFlingY?.IsRunning == true || _animatorFlingX?.IsRunning == true;
+            // a press on a list still flinging stops it and taps nothing, as native lists
+            _pannedThisPress = _animatorFlingY?.IsRunning == true || _animatorFlingX?.IsRunning == true;
             _dragDecided = false;
             _dragOwnedByInner = false;
             if (RespondsToGestures)
@@ -541,18 +517,12 @@ public partial class SkiaScroll
             }
         }
 
-        // A tap (the gesture layer sends it for a press that moved less than its tap distance) is dropped when the press
-        // was a swipe: it stopped a fling, or this scroll panned and the release flings (or flung, when Tapped arrives
-        // after Up: Android sends its own Tapped after Up for a press it saw as a micro-pan). A press that wobbled a
-        // pixel or two and was let go slowly is a tap, also when the scroll panned for it: drags still start at once.
-        var droppedTap = args.Type == TouchActionResult.Tapped
-                         && (_stoppedFlingThisPress || WasSwiping || _pannedThisPress && ReleaseIsSwipe());
-        var tapDuringPan = args.Type == TouchActionResult.Tapped && !droppedTap && IsUserPanning;
-        if (tapDuringPan)
-            IsUserPanning = false; // the press ends as a tap: Up neither flings nor keeps panning
+        // a tap of a press this scroll panned (and maybe flung), or that stopped its fling, is no tap, also when it
+        // arrives after Up (Android sends its own Tapped after Up for a press it saw as a micro-pan): Up already ended the pan
+        var tapAfterPan = args.Type == TouchActionResult.Tapped && _pannedThisPress;
 
         if (args.Type == TouchActionResult.Up ||
-            !IsUserPanning && !droppedTap && (wrongDirection
+            !IsUserPanning && !tapAfterPan && (wrongDirection
                                || args.Type == TouchActionResult.Tapped || !RespondsToGestures))
         {
             var childConsumed = PassToChildren();
@@ -609,7 +579,7 @@ public partial class SkiaScroll
             {
                 case TouchActionResult.Tapped:
                     //case TouchActionResult.LongPressing:
-                    if (!passedToChildren && !IsUserPanning && !droppedTap)
+                    if (!passedToChildren && !IsUserPanning && !tapAfterPan)
                     {
                         ResetPan();
                         //_panningStartOffsetPts = new(InternalViewportOffset.Units.X, InternalViewportOffset.Units.Y);
@@ -956,7 +926,7 @@ public partial class SkiaScroll
             return consumed;
         }
 
-        if (!passedToChildren && !droppedTap) //will not pass when panning
+        if (!passedToChildren && !tapAfterPan) //will not pass when panning
         {
             return PassToChildren();
         }
