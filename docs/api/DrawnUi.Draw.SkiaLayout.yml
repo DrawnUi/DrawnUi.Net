@@ -159,6 +159,8 @@ items:
   - DrawnUi.Draw.SkiaLayout.MeasuredItemsPercentage
   - DrawnUi.Draw.SkiaLayout.MeasurementApplied
   - DrawnUi.Draw.SkiaLayout.MeasurementCacheCapacity
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
   - DrawnUi.Draw.SkiaLayout.OnAfterDrawingVisibleChildren(DrawnUi.Draw.DrawingContext,DrawnUi.Draw.LayoutStructure,System.Collections.Generic.List{DrawnUi.Draw.ControlInStack})
   - DrawnUi.Draw.SkiaLayout.OnAppeared
   - DrawnUi.Draw.SkiaLayout.OnAppearing
@@ -1878,7 +1880,7 @@ items:
   source:
     id: MeasureStack
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 1170
+    startLine: 1173
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1918,7 +1920,7 @@ items:
   source:
     id: OnBeforeDrawingVisibleChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2380
+    startLine: 2383
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1952,7 +1954,7 @@ items:
   source:
     id: DebugAssertStructure
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2414
+    startLine: 2417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1975,7 +1977,7 @@ items:
   source:
     id: DebugTraceIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2418
+    startLine: 2421
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1998,7 +2000,7 @@ items:
   source:
     id: IsTraced
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2421
+    startLine: 2424
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2028,7 +2030,7 @@ items:
   source:
     id: TraceIdx
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2424
+    startLine: 2427
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2060,7 +2062,7 @@ items:
   source:
     id: OnAfterDrawingVisibleChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2473
+    startLine: 2476
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2094,7 +2096,7 @@ items:
   source:
     id: GetStackChildDrawRect
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2508
+    startLine: 2511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2130,7 +2132,7 @@ items:
   source:
     id: DrawStack
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2534
+    startLine: 2537
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2159,7 +2161,7 @@ items:
   source:
     id: DrawStackVisibleChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
-    startLine: 2855
+    startLine: 2860
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3183,7 +3185,7 @@ items:
   source:
     id: SplitCached
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 484
+    startLine: 487
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3221,7 +3223,7 @@ items:
   source:
     id: Split
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 489
+    startLine: 492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3250,7 +3252,7 @@ items:
   source:
     id: SplitAlignProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 495
+    startLine: 498
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3273,7 +3275,7 @@ items:
   source:
     id: SplitAlign
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 504
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3300,7 +3302,7 @@ items:
   source:
     id: SplitSpaceProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 510
+    startLine: 513
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3323,7 +3325,7 @@ items:
   source:
     id: SplitSpace
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 520
+    startLine: 523
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3350,7 +3352,7 @@ items:
   source:
     id: DynamicColumnsProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 526
+    startLine: 529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3373,7 +3375,7 @@ items:
   source:
     id: DynamicColumns
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 535
+    startLine: 538
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3400,7 +3402,7 @@ items:
   source:
     id: ViewportWasChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 545
+    startLine: 548
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3425,7 +3427,7 @@ items:
   source:
     id: DrawChild
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 547
+    startLine: 550
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3454,7 +3456,7 @@ items:
   source:
     id: SetChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 596
+    startLine: 599
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3486,7 +3488,7 @@ items:
   source:
     id: OnMeasured
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 604
+    startLine: 607
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3510,7 +3512,7 @@ items:
   source:
     id: InvalidateInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 611
+    startLine: 614
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3535,7 +3537,7 @@ items:
   source:
     id: templatesInvalidated
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 618
+    startLine: 621
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3558,7 +3560,7 @@ items:
   source:
     id: InvalidateViewsList
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 620
+    startLine: 623
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3584,7 +3586,7 @@ items:
   source:
     id: ActualizeSubviews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 628
+    startLine: 631
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3606,7 +3608,7 @@ items:
   source:
     id: GetTemplatesPoolPrefill
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 637
+    startLine: 640
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3630,7 +3632,7 @@ items:
   source:
     id: GetTemplatesPoolLimit
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 656
+    startLine: 659
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3654,7 +3656,7 @@ items:
   source:
     id: OnChildrenChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 711
+    startLine: 714
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3679,7 +3681,7 @@ items:
   source:
     id: Invalidate
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 725
+    startLine: 728
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3706,7 +3708,7 @@ items:
   source:
     id: CreateTemplatesInBackground
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 735
+    startLine: 738
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3730,7 +3732,7 @@ items:
   source:
     id: MeasureAbsolute
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 752
+    startLine: 755
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3768,7 +3770,7 @@ items:
   source:
     id: lockMeasureLayout
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 875
+    startLine: 878
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3791,7 +3793,7 @@ items:
   source:
     id: MeasureLayout
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 882
+    startLine: 885
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3823,7 +3825,7 @@ items:
   source:
     id: _lockTemplates
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 993
+    startLine: 996
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3846,7 +3848,7 @@ items:
   source:
     id: OnMeasuring
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1002
+    startLine: 1005
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3887,7 +3889,7 @@ items:
   source:
     id: ApplyMeasureResult
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1098
+    startLine: 1101
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3915,7 +3917,7 @@ items:
   source:
     id: InvalidatedChildrenInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1120
+    startLine: 1123
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3942,7 +3944,7 @@ items:
   source:
     id: Draw
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1122
+    startLine: 1125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3969,7 +3971,7 @@ items:
   source:
     id: InvalidatedChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1145
+    startLine: 1148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3996,7 +3998,7 @@ items:
   source:
     id: InvalidateByChild
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1147
+    startLine: 1150
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4027,7 +4029,7 @@ items:
   source:
     id: WillDrawFromFreshItemssSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1162
+    startLine: 1165
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4050,7 +4052,7 @@ items:
   source:
     id: WillMeasureFromFreshItemssSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1163
+    startLine: 1166
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4073,7 +4075,7 @@ items:
   source:
     id: Paint
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1165
+    startLine: 1168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4107,7 +4109,7 @@ items:
   source:
     id: UpdateByChild
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1263
+    startLine: 1266
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4137,7 +4139,7 @@ items:
   source:
     id: OnDisposing
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1269
+    startLine: 1272
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4162,7 +4164,7 @@ items:
   source:
     id: DrawViews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1292
+    startLine: 1295
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4197,7 +4199,7 @@ items:
   source:
     id: IsStack
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1329
+    startLine: 1332
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4224,7 +4226,7 @@ items:
   source:
     id: TypeProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1334
+    startLine: 1337
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4247,7 +4249,7 @@ items:
   source:
     id: Type
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1339
+    startLine: 1342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4272,7 +4274,7 @@ items:
   source:
     id: MeasureItemsStrategyProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1368
+    startLine: 1371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4295,7 +4297,7 @@ items:
   source:
     id: MeasureItemsStrategy
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1375
+    startLine: 1378
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4320,7 +4322,7 @@ items:
   source:
     id: ItemTemplatePoolSizeProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1381
+    startLine: 1384
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4343,7 +4345,7 @@ items:
   source:
     id: ItemTemplatePoolSize
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1393
+    startLine: 1396
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4377,7 +4379,7 @@ items:
   source:
     id: ReserveTemplatesProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1399
+    startLine: 1402
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4400,7 +4402,7 @@ items:
   source:
     id: ReserveTemplates
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1408
+    startLine: 1411
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4427,7 +4429,7 @@ items:
   source:
     id: EmptyViewProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1414
+    startLine: 1417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4450,7 +4452,7 @@ items:
   source:
     id: EmptyView
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1426
+    startLine: 1429
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4475,7 +4477,7 @@ items:
   source:
     id: ItemsSourceProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1432
+    startLine: 1435
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4498,7 +4500,7 @@ items:
   source:
     id: ItemsSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1440
+    startLine: 1443
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4523,7 +4525,7 @@ items:
   source:
     id: WindowSourceThreshold
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1455
+    startLine: 1458
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4555,7 +4557,7 @@ items:
   source:
     id: WindowSourceViewports
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1458
+    startLine: 1461
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4580,7 +4582,7 @@ items:
   source:
     id: ItemsWindow
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1463
+    startLine: 1466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4607,7 +4609,7 @@ items:
   source:
     id: EffectiveItemsSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1469
+    startLine: 1472
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4637,7 +4639,7 @@ items:
   source:
     id: DetachItemsWindow
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1471
+    startLine: 1474
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4659,7 +4661,7 @@ items:
   source:
     id: ForceItemsWindow
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1492
+    startLine: 1495
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4689,7 +4691,7 @@ items:
   source:
     id: TryEngageItemsWindow
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1494
+    startLine: 1497
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4711,7 +4713,7 @@ items:
   source:
     id: TryEngageItemsWindowOnGrow
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1526
+    startLine: 1529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4746,7 +4748,7 @@ items:
   source:
     id: OnItemsWindowEngagedInPlace
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1609
+    startLine: 1612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4781,7 +4783,7 @@ items:
   source:
     id: OnItemTemplateChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1958
+    startLine: 1961
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4805,7 +4807,7 @@ items:
   source:
     id: ApplyNewItemsSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1965
+    startLine: 1968
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4830,7 +4832,7 @@ items:
   source:
     id: OnItemSourceChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1967
+    startLine: 1970
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4852,7 +4854,7 @@ items:
   source:
     id: ApplyItemsSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1975
+    startLine: 1978
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4876,7 +4878,7 @@ items:
   source:
     id: ResetScroll
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 1996
+    startLine: 1999
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4898,7 +4900,7 @@ items:
   source:
     id: ShouldPreserveStructureOnCollectionChange
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2007
+    startLine: 2010
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4927,7 +4929,7 @@ items:
   source:
     id: IsFullCollectionReplace
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2084
+    startLine: 2087
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4967,7 +4969,7 @@ items:
   source:
     id: OnItemsSourceCollectionChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2097
+    startLine: 2100
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4999,7 +5001,7 @@ items:
   source:
     id: OnItemsSourceChangesApplied
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2229
+    startLine: 2232
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5023,7 +5025,7 @@ items:
   source:
     id: ItemsSourceChangesApplied
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2241
+    startLine: 2244
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5057,7 +5059,7 @@ items:
   source:
     id: PostItemsSourceChangesApplied
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2252
+    startLine: 2255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5090,7 +5092,7 @@ items:
   source:
     id: HandleCollectionChangeWithStructurePreservation
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2261
+    startLine: 2264
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5117,7 +5119,7 @@ items:
   source:
     id: StageStructureChange
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2316
+    startLine: 2319
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5144,7 +5146,7 @@ items:
   source:
     id: ReportChildVisibilityChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2355
+    startLine: 2358
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5181,7 +5183,7 @@ items:
   source:
     id: ReportChildVisibilityChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2367
+    startLine: 2370
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5221,7 +5223,7 @@ items:
   source:
     id: HandleStructurePreservingAdd
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2389
+    startLine: 2392
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5248,7 +5250,7 @@ items:
   source:
     id: HandleStructurePreservingRemove
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2450
+    startLine: 2453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5275,7 +5277,7 @@ items:
   source:
     id: HandleStructurePreservingReplace
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2501
+    startLine: 2504
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5302,7 +5304,7 @@ items:
   source:
     id: HandleStructurePreservingMove
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2552
+    startLine: 2555
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5338,7 +5340,7 @@ items:
   source:
     id: HandleStructurePreservingReset
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2600
+    startLine: 2603
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5365,7 +5367,7 @@ items:
   source:
     id: RefreshAllViews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2623
+    startLine: 2626
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5389,7 +5391,7 @@ items:
   source:
     id: GetCacheDebugInfo
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2638
+    startLine: 2641
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5415,7 +5417,7 @@ items:
   source:
     id: OnPrintDebug
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2670
+    startLine: 2673
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5440,7 +5442,7 @@ items:
   source:
     id: OnLayoutReady
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2692
+    startLine: 2695
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5465,7 +5467,7 @@ items:
   source:
     id: OnLayoutChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2697
+    startLine: 2700
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5490,7 +5492,7 @@ items:
   source:
     id: OnAppearing
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2704
+    startLine: 2707
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5516,7 +5518,7 @@ items:
   source:
     id: OnDisappearing
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2708
+    startLine: 2711
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5541,7 +5543,7 @@ items:
   source:
     id: OnAppeared
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2712
+    startLine: 2715
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5567,7 +5569,7 @@ items:
   source:
     id: OnDisappeared
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2716
+    startLine: 2719
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5592,7 +5594,7 @@ items:
   source:
     id: OnLoaded
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2720
+    startLine: 2723
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5618,7 +5620,7 @@ items:
   source:
     id: GetVisibleChildIndexAt
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2724
+    startLine: 2727
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5651,7 +5653,7 @@ items:
   source:
     id: GetChildIndexAt
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
-    startLine: 2741
+    startLine: 2744
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7204,7 +7206,7 @@ items:
   source:
     id: CountRenderThreadCellMeasures
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 796
+    startLine: 806
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7234,7 +7236,7 @@ items:
   source:
     id: OnCellPreparedOffthread
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 805
+    startLine: 815
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7267,7 +7269,7 @@ items:
   source:
     id: CountGapRescueMeasures
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 836
+    startLine: 846
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7303,7 +7305,7 @@ items:
   source:
     id: CancelBackgroundMeasurement
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1012
+    startLine: 1107
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7327,7 +7329,7 @@ items:
   source:
     id: KickBackgroundMeasurement
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1143
+    startLine: 1238
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7362,7 +7364,7 @@ items:
   source:
     id: RemeasureSingleItemInBackground
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1173
+    startLine: 1268
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7392,7 +7394,7 @@ items:
   source:
     id: MeasureStamp
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1204
+    startLine: 1299
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7415,7 +7417,7 @@ items:
   source:
     id: MeasureList
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1209
+    startLine: 1304
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7449,7 +7451,7 @@ items:
   source:
     id: ApplyStructureChanges
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1833
+    startLine: 1928
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7473,7 +7475,7 @@ items:
   source:
     id: ApplyBackgroundMeasurementChange
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 1957
+    startLine: 2052
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7503,7 +7505,7 @@ items:
   source:
     id: HasPendingStructureRebase
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 2624
+    startLine: 2719
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7533,7 +7535,7 @@ items:
   source:
     id: HeadInsertInFlight
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 2630
+    startLine: 2725
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7563,7 +7565,7 @@ items:
   source:
     id: HasPendingStructureChanges
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 2638
+    startLine: 2733
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7597,7 +7599,7 @@ items:
   source:
     id: CommitPendingStructureRebase
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 2827
+    startLine: 2922
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7628,7 +7630,7 @@ items:
   source:
     id: OnHeadInsertCommitted
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 2965
+    startLine: 3060
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7657,7 +7659,7 @@ items:
   source:
     id: HeadRemoveInFlight
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 2988
+    startLine: 3083
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7687,7 +7689,7 @@ items:
   source:
     id: OnContentTranslatedVertically
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 3098
+    startLine: 3193
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7728,7 +7730,7 @@ items:
   source:
     id: OnStructureChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 3404
+    startLine: 3499
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7750,7 +7752,7 @@ items:
   source:
     id: ApplyResetChange
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 3434
+    startLine: 3529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7774,7 +7776,7 @@ items:
   source:
     id: ResetMeasurementForReplace
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 3458
+    startLine: 3553
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7807,7 +7809,7 @@ items:
   source:
     id: MeasureSingleItem
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4317
+    startLine: 4412
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7848,7 +7850,7 @@ items:
   source:
     id: DrawList
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4418
+    startLine: 4513
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7881,7 +7883,7 @@ items:
   source:
     id: EstimatedTotalItems
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4603
+    startLine: 4698
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7908,7 +7910,7 @@ items:
   source:
     id: GetMeasuredContentEnd
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4608
+    startLine: 4703
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7932,7 +7934,7 @@ items:
   source:
     id: GetIndexAtContentY
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4642
+    startLine: 4737
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7975,7 +7977,7 @@ items:
   source:
     id: GetEstimatedContentSize
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4678
+    startLine: 4773
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8007,7 +8009,7 @@ items:
   source:
     id: MeasureAdditionalItems
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 4931
+    startLine: 5026
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8041,7 +8043,7 @@ items:
   source:
     id: GetAverageItemHeightPixels
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 5126
+    startLine: 5221
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8071,7 +8073,7 @@ items:
   source:
     id: GetMinItemHeightPixels
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 5173
+    startLine: 5268
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8101,7 +8103,7 @@ items:
   source:
     id: BuildPlaneWindowStructure
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
-    startLine: 5218
+    startLine: 5313
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8244,6 +8246,63 @@ items:
   nameWithType.vb: SkiaLayout.MeasureMasonry(SKRect, Single)
   fullName.vb: DrawnUi.Draw.SkiaLayout.MeasureMasonry(SkiaSharp.SKRect, Single)
   name.vb: MeasureMasonry(SKRect, Single)
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  commentId: F:DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  id: MinimumColumnWidthProperty
+  parent: DrawnUi.Draw.SkiaLayout
+  langs:
+  - csharp
+  - vb
+  name: MinimumColumnWidthProperty
+  nameWithType: SkiaLayout.MinimumColumnWidthProperty
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  type: Field
+  source:
+    id: MinimumColumnWidthProperty
+    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 58
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static readonly BindableProperty MinimumColumnWidthProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly MinimumColumnWidthProperty As BindableProperty
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  commentId: P:DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  id: MinimumColumnWidth
+  parent: DrawnUi.Draw.SkiaLayout
+  langs:
+  - csharp
+  - vb
+  name: MinimumColumnWidth
+  nameWithType: SkiaLayout.MinimumColumnWidth
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  type: Property
+  source:
+    id: MinimumColumnWidth
+    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 78
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Masonry with <xref href="DrawnUi.Draw.SkiaLayout.Split" data-throw-if-not-resolved="false"></xref> 0: the narrowest a column may be, in points. The masonry fits as many columns
+
+    as the width allows at this width (with SkiaLayout.Spacing between them) and counts them again on
+
+    every resize, so one layout gives one column on a phone and more on a desktop. The columns share the width;
+
+    with less room than one column needs, the one column takes the width it has. 0 (default): one column.
+  example: []
+  syntax:
+    content: public double MinimumColumnWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property MinimumColumnWidth As Double
+  overload: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth*
 - uid: DrawnUi.Draw.SkiaLayout.GetStackStructure
   commentId: M:DrawnUi.Draw.SkiaLayout.GetStackStructure
   id: GetStackStructure
@@ -47511,6 +47570,12 @@ references:
   name: MeasureMasonry
   nameWithType: SkiaLayout.MeasureMasonry
   fullName: DrawnUi.Draw.SkiaLayout.MeasureMasonry
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth*
+  commentId: Overload:DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MinimumColumnWidth
+  name: MinimumColumnWidth
+  nameWithType: SkiaLayout.MinimumColumnWidth
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
 - uid: DrawnUi.Draw.SkiaLayout.GetStackStructure*
   commentId: Overload:DrawnUi.Draw.SkiaLayout.GetStackStructure
   href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_GetStackStructure

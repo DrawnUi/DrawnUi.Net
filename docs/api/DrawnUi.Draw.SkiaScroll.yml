@@ -7896,7 +7896,7 @@ items:
   source:
     id: IsUserFocused
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 86
+    startLine: 89
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7921,7 +7921,7 @@ items:
   source:
     id: IsUserPanning
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 101
+    startLine: 104
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7946,7 +7946,7 @@ items:
   source:
     id: HadDown
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 116
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7971,7 +7971,7 @@ items:
   source:
     id: ResetOverscroll
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 118
+    startLine: 121
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7993,7 +7993,7 @@ items:
   source:
     id: ResetPan
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 130
+    startLine: 133
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8015,7 +8015,7 @@ items:
   source:
     id: StopVelocityPanning
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 154
+    startLine: 157
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8037,7 +8037,7 @@ items:
   source:
     id: WheelLineSize
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 166
+    startLine: 169
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8062,7 +8062,7 @@ items:
   source:
     id: ClampOffsetHard
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 235
+    startLine: 238
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8099,7 +8099,7 @@ items:
   source:
     id: WheelGestureGapMs
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 310
+    startLine: 313
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8124,7 +8124,7 @@ items:
   source:
     id: ProcessGestures
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 370
+    startLine: 373
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8155,7 +8155,7 @@ items:
   source:
     id: ApplyPannedOffsetWithVelocity
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
-    startLine: 938
+    startLine: 948
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

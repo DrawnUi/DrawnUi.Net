@@ -18,7 +18,7 @@ items:
   source:
     id: BuildMasonryLayout
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
-    startLine: 203
+    startLine: 250
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -69,7 +69,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
-    startLine: 208
+    startLine: 255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -99,7 +99,7 @@ items:
   source:
     id: Build
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
-    startLine: 213
+    startLine: 260
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -134,7 +134,7 @@ items:
   source:
     id: TryAppend
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
-    startLine: 235
+    startLine: 282
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

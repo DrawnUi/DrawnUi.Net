@@ -391,6 +391,7 @@ items:
   - DrawnUi.Views.DrawnView.ClosePopupWindow(DrawnUi.Views.PopupId)
   - DrawnUi.Views.DrawnView.ClosePopupWindows
   - DrawnUi.Views.DrawnView.OnWindowDeactivated
+  - DrawnUi.Views.DrawnView.OnWindowMoved
   - DrawnUi.Views.DrawnView.OnWindowActivated
   - DrawnUi.Views.DrawnView.IsWindowActive
   - DrawnUi.Views.DrawnView.WindowActiveChanged
@@ -7344,6 +7345,25 @@ references:
   - uid: DrawnUi.Views.DrawnView.OnWindowDeactivated
     name: OnWindowDeactivated
     href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_OnWindowDeactivated
+  - name: (
+  - name: )
+- uid: DrawnUi.Views.DrawnView.OnWindowMoved
+  commentId: M:DrawnUi.Views.DrawnView.OnWindowMoved
+  parent: DrawnUi.Views.DrawnView
+  href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_OnWindowMoved
+  name: OnWindowMoved()
+  nameWithType: DrawnView.OnWindowMoved()
+  fullName: DrawnUi.Views.DrawnView.OnWindowMoved()
+  spec.csharp:
+  - uid: DrawnUi.Views.DrawnView.OnWindowMoved
+    name: OnWindowMoved
+    href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_OnWindowMoved
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Views.DrawnView.OnWindowMoved
+    name: OnWindowMoved
+    href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_OnWindowMoved
   - name: (
   - name: )
 - uid: DrawnUi.Views.DrawnView.OnWindowActivated

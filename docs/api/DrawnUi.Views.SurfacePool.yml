@@ -19,7 +19,7 @@ items:
   source:
     id: SurfacePool
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
-    startLine: 218
+    startLine: 225
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -52,7 +52,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
-    startLine: 224
+    startLine: 231
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -80,7 +80,7 @@ items:
   source:
     id: TryTake
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
-    startLine: 229
+    startLine: 236
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -110,7 +110,7 @@ items:
   source:
     id: TryAdd
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
-    startLine: 241
+    startLine: 248
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -137,7 +137,7 @@ items:
   source:
     id: Dispose
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
-    startLine: 254
+    startLine: 261
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

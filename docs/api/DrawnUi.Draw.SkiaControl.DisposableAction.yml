@@ -17,7 +17,7 @@ items:
   source:
     id: DisposableAction
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 7291
+    startLine: 7318
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -52,7 +52,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 7295
+    startLine: 7322
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -80,7 +80,7 @@ items:
   source:
     id: Dispose
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 7299
+    startLine: 7326
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

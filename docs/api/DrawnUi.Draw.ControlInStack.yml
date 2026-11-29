@@ -145,7 +145,7 @@ items:
   source:
     id: Layout
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 41
+    startLine: 31
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -170,7 +170,7 @@ items:
   source:
     id: Area
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 46
+    startLine: 36
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -197,7 +197,7 @@ items:
   source:
     id: Destination
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 51
+    startLine: 41
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -224,7 +224,7 @@ items:
   source:
     id: OffsetOthers
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 53
+    startLine: 43
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -249,7 +249,7 @@ items:
   source:
     id: WasLastDrawn
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 58
+    startLine: 48
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -276,7 +276,7 @@ items:
   source:
     id: View
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 63
+    startLine: 53
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -303,7 +303,7 @@ items:
   source:
     id: Drawn
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 68
+    startLine: 58
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -330,7 +330,7 @@ items:
   source:
     id: Offset
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 73
+    startLine: 63
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -357,7 +357,7 @@ items:
   source:
     id: WasMeasured
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 75
+    startLine: 65
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -382,7 +382,7 @@ items:
   source:
     id: IsVisible
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 77
+    startLine: 67
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -407,7 +407,7 @@ items:
   source:
     id: ZIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 90
+    startLine: 80
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -432,7 +432,7 @@ items:
   source:
     id: Column
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 92
+    startLine: 82
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -457,7 +457,7 @@ items:
   source:
     id: Row
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 94
+    startLine: 84
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -482,7 +482,7 @@ items:
   source:
     id: IsCollapsed
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 99
+    startLine: 89
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -509,7 +509,7 @@ items:
   source:
     id: DebugMeasureBatch
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\ControlInStack.cs
-    startLine: 105
+    startLine: 95
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

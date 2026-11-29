@@ -2294,7 +2294,7 @@ items:
   source:
     id: Svg
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 356
+    startLine: 355
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2319,7 +2319,7 @@ items:
   source:
     id: Clear
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 358
+    startLine: 357
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2341,7 +2341,7 @@ items:
   source:
     id: UpdateIcon
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 371
+    startLine: 454
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2363,7 +2363,7 @@ items:
   source:
     id: OnPropertyChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 386
+    startLine: 469
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2395,7 +2395,7 @@ items:
   source:
     id: UpdateImageFromString
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 397
+    startLine: 480
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2423,7 +2423,7 @@ items:
   source:
     id: SourceProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 444
+    startLine: 527
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2446,7 +2446,7 @@ items:
   source:
     id: Source
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 450
+    startLine: 533
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2471,7 +2471,7 @@ items:
   source:
     id: Initialized
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 469
+    startLine: 552
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2496,7 +2496,7 @@ items:
   source:
     id: RegisterSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 545
+    startLine: 628
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2524,7 +2524,7 @@ items:
   source:
     id: RegisterSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 556
+    startLine: 639
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2554,7 +2554,7 @@ items:
   source:
     id: InitializeAsync
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 571
+    startLine: 654
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2581,7 +2581,7 @@ items:
   source:
     id: LoadSource
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 630
+    startLine: 713
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2611,7 +2611,7 @@ items:
   source:
     id: Success
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 660
+    startLine: 743
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2634,7 +2634,7 @@ items:
   source:
     id: Error
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 661
+    startLine: 744
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2657,7 +2657,7 @@ items:
   source:
     id: CalculateDisplayRect
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 663
+    startLine: 746
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2695,7 +2695,7 @@ items:
   source:
     id: DrawPicture
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 699
+    startLine: 782
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2732,7 +2732,7 @@ items:
   source:
     id: ZoomProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 757
+    startLine: 840
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2755,7 +2755,7 @@ items:
   source:
     id: Zoom
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 761
+    startLine: 844
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2780,7 +2780,7 @@ items:
   source:
     id: LoadSvgFromBytes
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 767
+    startLine: 850
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2810,7 +2810,7 @@ items:
   source:
     id: CreateSvg
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 791
+    startLine: 875
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2840,7 +2840,7 @@ items:
   source:
     id: Paint
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 937
+    startLine: 1025
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

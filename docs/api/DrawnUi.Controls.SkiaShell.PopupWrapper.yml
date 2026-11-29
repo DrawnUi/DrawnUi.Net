@@ -9,6 +9,7 @@ items:
   - DrawnUi.Controls.SkiaShell.PopupWrapper.CloseAsync
   - DrawnUi.Controls.SkiaShell.PopupWrapper.Draw(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Controls.SkiaShell.PopupWrapper.OnLayoutReady
+  - DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren
   - DrawnUi.Controls.SkiaShell.PopupWrapper.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Controls.SkiaShell.PopupWrapper.SetContent(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Controls.SkiaShell.PopupWrapper.SetupAppearingAnimation(DrawnUi.Draw.SkiaControl)
@@ -319,6 +320,8 @@ items:
   - DrawnUi.Draw.SkiaLayout.MeasureWrap(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaLayout.PropagateVisibilityChanged(System.Boolean)
   - DrawnUi.Draw.SkiaLayout.MeasureMasonry(SkiaSharp.SKRect,System.Single)
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
   - DrawnUi.Draw.SkiaLayout.GetStackStructure
   - DrawnUi.Draw.SkiaLayout.GetStackStructureForMeasuring
   - DrawnUi.Draw.SkiaLayout.StackStructure
@@ -974,7 +977,6 @@ items:
   - DrawnUi.Draw.SkiaControl.GetUnorderedSubviews(System.Boolean)
   - DrawnUi.Draw.SkiaControl.Views
   - DrawnUi.Draw.SkiaControl.DisposeChildren
-  - DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
   - DrawnUi.Draw.SkiaControl.ClearChildren
   - DrawnUi.Draw.SkiaControl.ClearChildren(System.Boolean)
   - DrawnUi.Draw.SkiaControl.ClearChildrenDoNotDispose
@@ -1456,7 +1458,7 @@ items:
   source:
     id: Draw
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
-    startLine: 110
+    startLine: 111
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1469,6 +1471,34 @@ items:
     content.vb: Protected Overrides Sub Draw(context As DrawingContext)
   overridden: DrawnUi.Draw.SkiaLayout.Draw(DrawnUi.Draw.DrawingContext)
   overload: DrawnUi.Controls.SkiaShell.PopupWrapper.Draw*
+- uid: DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren
+  commentId: M:DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren
+  id: OnWillDisposeWithChildren
+  parent: DrawnUi.Controls.SkiaShell.PopupWrapper
+  langs:
+  - csharp
+  - vb
+  name: OnWillDisposeWithChildren()
+  nameWithType: SkiaShell.PopupWrapper.OnWillDisposeWithChildren()
+  fullName: DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren()
+  type: Method
+  source:
+    id: OnWillDisposeWithChildren
+    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    startLine: 129
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: >-
+    The OnDisposing might come with a delay to avoid disposing resources at use.
+
+    This method will be called without delay when Dispose() is invoked. Disposed will set to True and for Views their OnWillDisposeWithChildren will be called.
+  example: []
+  syntax:
+    content: public override void OnWillDisposeWithChildren()
+    content.vb: Public Overrides Sub OnWillDisposeWithChildren()
+  overridden: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
+  overload: DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren*
 - uid: DrawnUi.Controls.SkiaShell.PopupWrapper.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   commentId: M:DrawnUi.Controls.SkiaShell.PopupWrapper.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   id: ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
@@ -1483,7 +1513,7 @@ items:
   source:
     id: ProcessGestures
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
-    startLine: 122
+    startLine: 136
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -7012,6 +7042,20 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
   - name: )
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  commentId: F:DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  parent: DrawnUi.Draw.SkiaLayout
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MinimumColumnWidthProperty
+  name: MinimumColumnWidthProperty
+  nameWithType: SkiaLayout.MinimumColumnWidthProperty
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  commentId: P:DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  parent: DrawnUi.Draw.SkiaLayout
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MinimumColumnWidth
+  name: MinimumColumnWidth
+  nameWithType: SkiaLayout.MinimumColumnWidth
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
 - uid: DrawnUi.Draw.SkiaLayout.GetStackStructure
   commentId: M:DrawnUi.Draw.SkiaLayout.GetStackStructure
   parent: DrawnUi.Draw.SkiaLayout
@@ -21438,25 +21482,6 @@ references:
   - uid: DrawnUi.Draw.SkiaControl.DisposeChildren
     name: DisposeChildren
     href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DisposeChildren
-  - name: (
-  - name: )
-- uid: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
-  commentId: M:DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnWillDisposeWithChildren
-  name: OnWillDisposeWithChildren()
-  nameWithType: SkiaControl.OnWillDisposeWithChildren()
-  fullName: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
-    name: OnWillDisposeWithChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnWillDisposeWithChildren
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
-    name: OnWillDisposeWithChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnWillDisposeWithChildren
   - name: (
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.ClearChildren
@@ -42631,6 +42656,31 @@ references:
   name: DrawingContext
   nameWithType: DrawingContext
   fullName: DrawnUi.Draw.DrawingContext
+- uid: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
+  commentId: M:DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnWillDisposeWithChildren
+  name: OnWillDisposeWithChildren()
+  nameWithType: SkiaControl.OnWillDisposeWithChildren()
+  fullName: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
+    name: OnWillDisposeWithChildren
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnWillDisposeWithChildren
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnWillDisposeWithChildren
+    name: OnWillDisposeWithChildren
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnWillDisposeWithChildren
+  - name: (
+  - name: )
+- uid: DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren*
+  commentId: Overload:DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren
+  href: DrawnUi.Controls.SkiaShell.PopupWrapper.html#DrawnUi_Controls_SkiaShell_PopupWrapper_OnWillDisposeWithChildren
+  name: OnWillDisposeWithChildren
+  nameWithType: SkiaShell.PopupWrapper.OnWillDisposeWithChildren
+  fullName: DrawnUi.Controls.SkiaShell.PopupWrapper.OnWillDisposeWithChildren
 - uid: DrawnUi.Draw.SkiaControl.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   commentId: M:DrawnUi.Draw.SkiaControl.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   parent: DrawnUi.Draw.SkiaControl

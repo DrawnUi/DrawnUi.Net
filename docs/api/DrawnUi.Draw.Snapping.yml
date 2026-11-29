@@ -17,7 +17,7 @@ items:
   source:
     id: Snapping
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 10746
+    startLine: 10782
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -48,7 +48,7 @@ items:
   source:
     id: SnapPointsToPixel
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 10755
+    startLine: 10791
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -88,7 +88,7 @@ items:
   source:
     id: SnapPixelsToPixel
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 10777
+    startLine: 10813
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

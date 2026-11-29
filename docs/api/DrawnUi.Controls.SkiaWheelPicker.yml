@@ -333,6 +333,8 @@ items:
   - DrawnUi.Draw.SkiaLayout.MeasureWrap(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaLayout.PropagateVisibilityChanged(System.Boolean)
   - DrawnUi.Draw.SkiaLayout.MeasureMasonry(SkiaSharp.SKRect,System.Single)
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
   - DrawnUi.Draw.SkiaLayout.GetStackStructure
   - DrawnUi.Draw.SkiaLayout.GetStackStructureForMeasuring
   - DrawnUi.Draw.SkiaLayout.StackStructure
@@ -7376,6 +7378,20 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
   - name: )
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  commentId: F:DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  parent: DrawnUi.Draw.SkiaLayout
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MinimumColumnWidthProperty
+  name: MinimumColumnWidthProperty
+  nameWithType: SkiaLayout.MinimumColumnWidthProperty
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  commentId: P:DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  parent: DrawnUi.Draw.SkiaLayout
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MinimumColumnWidth
+  name: MinimumColumnWidth
+  nameWithType: SkiaLayout.MinimumColumnWidth
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
 - uid: DrawnUi.Draw.SkiaLayout.GetStackStructure
   commentId: M:DrawnUi.Draw.SkiaLayout.GetStackStructure
   parent: DrawnUi.Draw.SkiaLayout
