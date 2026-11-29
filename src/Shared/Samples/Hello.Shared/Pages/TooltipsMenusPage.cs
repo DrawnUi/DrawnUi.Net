@@ -201,7 +201,7 @@ public class TooltipsMenusPage : SkiaLayer
         {
             if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && _onBar && !BarOpen
                 && !_tops.Any(t => t != null && t.DrawingRect.Contains(args.Event.Location.X, args.Event.Location.Y)))
-                LeaveBar();
+                LetGoOnPress();
             return NotePointer(args);
         });
 
@@ -544,6 +544,16 @@ public class TooltipsMenusPage : SkiaLayer
         if (!_onBar || node is not SkiaControl control || IsMenuNode(control))
             return;
         _onBar = false;
+        LeaveBar();
+    }
+
+    // a press off the bar: the bar lets go and the press keeps what it reached (no give-back, as desktop menu bars);
+    // a title that held the keyboard focus drops it
+    private void LetGoOnPress()
+    {
+        _onBar = false;
+        if (Superview?.KeyboardFocusNode is SkiaControl node && IsMenuNode(node))
+            Superview.KeyboardFocusNode = null;
         LeaveBar();
     }
 
