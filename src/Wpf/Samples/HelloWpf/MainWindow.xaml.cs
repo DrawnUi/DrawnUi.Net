@@ -2,7 +2,8 @@ using System.Reflection;
 using System.Windows;
 using DrawnUi.Draw;
 using DrawnUi.Wpf;
-using HelloWpf.Pages;
+using Hello;
+using Hello.Pages;
 using SkiaSharp;
 using DrawnUi.Views;
 using Color = DrawnUi.Color;
@@ -16,10 +17,13 @@ namespace HelloWpf;
 /// </summary>
 public partial class MainWindow : Window
 {
+    private AppMenuBar _menuBar;
+
     /// <summary>Creates the window and mounts the shell.</summary>
     public MainWindow()
     {
         InitializeComponent();
+        StateChanged += (_, _) => HelloHead.SetMinimized(WindowState == WindowState.Minimized);
         if (Environment.GetEnvironmentVariable("HELLOWPF_RETAINED") == "1")
             Drawn.RenderingMode = DrawnUi.Draw.RenderingModeType.AcceleratedRetained; // dev: retained GPU surface
         if (Environment.GetEnvironmentVariable("HELLOWPF_SOFTWARE") == "1")
@@ -94,7 +98,21 @@ public partial class MainWindow : Window
             VerticalOptions = LayoutOptions.Fill,
             Children = new List<SkiaControl>
             {
-                main,
+                // the app menu bar above every page (drawnui-hello-app rule 12), the shell under it
+                new SkiaLayer
+                {
+                    VerticalOptions = LayoutOptions.Fill,
+                    Margin = new Thickness(0, 40, 0, 0),
+                    Children = new List<SkiaControl> { main },
+                },
+                new AppMenuBar(shell, "DrawnUI for WPF", () => $"DrawnUi.Wpf {VersionOf(typeof(DrawnUiElement))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                {
+                    VerticalOptions = LayoutOptions.Start,
+                    ZIndex = 100,
+                }
+                .Assign(out _menuBar),
+                // the narrow window's menu: a drawer over everything
+                _menuBar.DrawerLayer,
 #if DEBUG
                 // debug builds only, like the React demo's dev-server counter
                 new SkiaLabelFps

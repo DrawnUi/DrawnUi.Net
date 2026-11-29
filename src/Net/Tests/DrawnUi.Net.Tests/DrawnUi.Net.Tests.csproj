@@ -20,7 +20,9 @@
 
     <ItemGroup>
         <!-- the Hello apps' menu bar page, driven from the keyboard by HelloMenuBarTests -->
-        <Compile Include="..\..\..\OpenTk\Samples\HelloOpenTk\Pages\TooltipsMenusPage.cs" Link="Hello\TooltipsMenusPage.cs" />
+        <Compile Include="..\..\..\Shared\Samples\Hello.Shared\Pages\TooltipsMenusPage.cs" Link="Hello\TooltipsMenusPage.cs" />
+        <!-- the Hello apps' app menu bar (Hello.Shared), driven by AppMenuBarTests -->
+        <Compile Include="..\..\..\Shared\Samples\Hello.Shared\Pages\AppMenuBar.cs" Link="Hello\AppMenuBar.cs" />
     </ItemGroup>
 
     <ItemGroup>

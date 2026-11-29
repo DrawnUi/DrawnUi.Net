@@ -3,7 +3,8 @@ using System.Runtime.Versioning;
 using DrawnUi.Draw;
 using DrawnUi.OpenTk;
 using DrawnUi.Views;
-using HelloOpenTk.Pages;
+using Hello;
+using Hello.Pages;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using SkiaSharp;
@@ -20,6 +21,8 @@ public static class HelloApp
 {
     /// <summary>The app window, for pages that follow its state (Pong pauses while minimized).</summary>
     public static HelloWindow Window { get; set; }
+
+    private static AppMenuBar _menuBar;
 
     /// <summary>Builds the canvas content.</summary>
     public static SkiaControl BuildContent()
@@ -82,7 +85,21 @@ public static class HelloApp
             VerticalOptions = LayoutOptions.Fill,
             Children = new List<SkiaControl>
             {
-                main,
+                // the app menu bar above every page (drawnui-hello-app rule 12), the shell under it
+                new SkiaLayer
+                {
+                    VerticalOptions = LayoutOptions.Fill,
+                    Margin = new Thickness(0, 40, 0, 0),
+                    Children = new List<SkiaControl> { main },
+                },
+                new AppMenuBar(shell, "DrawnUI for OpenTK", () => $"DrawnUi.OpenTk {VersionOf(typeof(DrawnUiWindow))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                {
+                    VerticalOptions = LayoutOptions.Start,
+                    ZIndex = 100,
+                }
+                .Assign(out _menuBar),
+                // the narrow window's menu: a drawer over everything
+                _menuBar.DrawerLayer,
 #if DEBUG
                 // debug builds only, like the React demo's dev-server counter
                 new SkiaLabelFps
@@ -166,6 +183,13 @@ public class HelloWindow(GameWindowSettings gameSettings, NativeWindowSettings n
     {
         WindowChrome.SetCaptionColor(hwnd, 0x21, 0x25, 0x29);
         WindowChrome.SetBorderColor(hwnd, 0x21, 0x25, 0x29);
+    }
+
+    /// <inheritdoc/>
+    protected override void OnMinimized(MinimizedEventArgs e)
+    {
+        base.OnMinimized(e);
+        HelloHead.SetMinimized(e.IsMinimized);
     }
 
     /// <inheritdoc/>
