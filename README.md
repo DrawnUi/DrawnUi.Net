@@ -94,6 +94,18 @@ Please star ⭐ if you like it!
 
   * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
   * The packages target .NET 10 and .NET 11. .NET 9 apps keep the 1.10.9.6 packages, the last ones with .NET 9 targets.
+  * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
+  * SkiaMasonry with `Split = 0` fits as many columns as the cells' `MinimumWidthRequest` allows and recomputes them on resize: one column on a phone, more on a desktop.
+  * Changing `Split` lays out a layout with plain children again.
+  * Desktop: menus and tooltips close when the window is moved, resized or its title bar is pressed (WPF, OpenTK, MAUI Windows).
+  * Menu lines show the keyboard position with their highlight, without a focus ring.
+  * Faster recycled lists: rows with an Image cache are drawn ahead of time, so scrolling stays smooth on slow phones.
+  * Endless feeds keep loading for as long as you scroll, also in very long lists.
+  * Lower memory use while scrolling.
+  * MAUI views inside SkiaMauiElement show on Android also when MAUI wraps them in a container (a WebView, a view with a shadow or clip).
+  * MAUI views inside SkiaMauiElement are measured at the size they are given on Android, so their text wraps at words.
+  * Keyboard size on Android is 0 when the keyboard is hidden, also with gesture navigation.
+  * Fixed a crash on Android when a page with a CPU-rendered canvas closed right after a tap on it.
   * New: `native://` loads the images your app framework keeps for you. .NET MAUI: the app's `Resources/Images` on Android, iOS, Mac Catalyst and Windows, `Source="native://logo.png"` (or `native://logo.svg`), the same file MAUI's `Image` uses, in the version made for the screen. WPF: images with build action Resource, `native://Images/logo.png` (or `pack://application:,,,/Images/logo.png`). OpenTK, DrawnUi.Net and the web: the file a plain name loads, so code written with `native://` works on every head. See [Images](https://drawnui.net/articles/controls/images.html).
   * An image that cannot load raises `Error`, so a missing picture is reported instead of leaving an empty box.
   * `resource://` images set from C# code load on .NET MAUI.
