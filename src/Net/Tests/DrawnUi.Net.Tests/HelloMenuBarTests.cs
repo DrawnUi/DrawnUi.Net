@@ -147,6 +147,20 @@ public class HelloMenuBarTests
         Assert.Equal("", bar.LitTitles);
     }
 
+    /// <summary>Alt alone, then Tab: the keyboard leaves the bar for the next control, and the bar shows nothing lit.</summary>
+    [Fact]
+    public void Tab_takes_the_keyboard_off_the_bar_to_the_next_control()
+    {
+        using var bar = new Bar(true);
+        bar.Alt();
+        Assert.Equal("File", bar.LitTitles);
+        bar.Press(InputKey.Tab);
+        Assert.Equal("", bar.LitTitles);
+        Assert.Null(bar.OpenMenu);
+        Assert.NotEqual("File", bar.Focus);
+        Assert.NotNull(bar.Focus);
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

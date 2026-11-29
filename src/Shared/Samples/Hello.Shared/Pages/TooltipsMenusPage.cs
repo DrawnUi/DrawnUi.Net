@@ -456,6 +456,7 @@ public class TooltipsMenusPage : SkiaLayer
     /// <summary>The line of the context menu or the dropdown that has the keyboard focus is highlighted, as the line under the mouse.</summary>
     private void OnKeyboardFocus(ISkiaAccessibilityNode node)
     {
+        OnFocusMoved(node);
         if (_focusLine != null && !ReferenceEquals(_focusLine, node))
             _focusLine.BackgroundColor = Colors.Transparent;
         _focusLine = node is SkiaControl { AccessibilityRole: "menuitem", Parent: SkiaControl { AccessibilityRole: "menu" } } line and not MenuNode ? line : null;
@@ -536,7 +537,26 @@ public class TooltipsMenusPage : SkiaLayer
         Superview.WindowActiveChanged += OnWindowActiveChanged;
     }
 
-    /// <summary>The bar lets go: menus closed, the keyboard back where it was.</summary>
+    // Tab (or a screen reader) moved the keyboard focus off the bar and its menus: the bar lets go and leaves the
+    // focus where it went, as desktop menu bars do
+    private void OnFocusMoved(ISkiaAccessibilityNode node)
+    {
+        if (!_onBar || node is not SkiaControl control || IsMenuNode(control))
+            return;
+        _onBar = false;
+        LeaveBar();
+    }
+
+    private bool IsMenuNode(SkiaControl control)
+    {
+        for (var c = control; c != null; c = c.Parent as SkiaControl)
+        {
+            if (c.AccessibilityRole is { } role && role.StartsWith(Aria.RoleMenu, StringComparison.Ordinal))
+                return true;
+        }
+        return false;
+    }
+
     // another window took the keyboard: the bar lets go of it, as desktop menu bars do
     private void OnWindowActiveChanged(object sender, bool active)
     {
@@ -544,6 +564,7 @@ public class TooltipsMenusPage : SkiaLayer
             LeaveBar();
     }
 
+    /// <summary>The bar lets go: menus closed, the keyboard back where it was.</summary>
     private void LeaveBar()
     {
         if (Superview != null)
