@@ -259,6 +259,11 @@ public class AppMenuBarTests
             .Invoke(app.Bar, new object[] { true });
         app.Settle();
         Assert.True(app.HamburgerShown);
+        // screen readers see it too: the snapshot holds the hamburger, not the titles
+        for (var i = 0; i < 5; i++) app.Host.RenderFrame(16);
+        var names = app.Host.Canvas.AccessibilityManager.Snapshot.Select(n => n.Label).ToList();
+        Assert.Contains("Menu", names);
+        Assert.DoesNotContain("File", names);
 
         var hamburger = Find(app.Bar, c => c.AccessibilityLabel == "Menu");
         var at = hamburger.GetAccessibilityPixelRect();
