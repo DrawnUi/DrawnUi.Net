@@ -56,46 +56,51 @@ public partial class SkiaLayout
             _masonryAppendFrom = Math.Min(_masonryAppendFrom, args.NewStartingIndex);
     }
 
+    public static readonly BindableProperty MinimumColumnWidthProperty = BindableProperty.Create(
+        nameof(MinimumColumnWidth),
+        typeof(double),
+        typeof(SkiaLayout),
+        0.0,
+        propertyChanged: (bindable, oldValue, newValue) =>
+        {
+            if (bindable is SkiaLayout layout)
+            {
+                layout._minimumColumnWidthCached = (float)(double)newValue;
+                layout.InvalidateMeasure();
+            }
+        });
+
     /// <summary>
-    /// Columns of a masonry: <see cref="Split"/> when set; with Split 0, as many as fit the width at the cells'
-    /// <see cref="SkiaControl.MinimumWidthRequest"/> (the widest one; the item template's when templated), so the
-    /// count follows the window. One column when no cell asks for a minimum width.
+    /// Masonry with <see cref="Split"/> 0: the narrowest a column may be, in points. The masonry fits as many columns
+    /// as the width allows at this width (with <see cref="SkiaLayout.Spacing"/> between them) and counts them again on
+    /// every resize, so one layout gives one column on a phone and more on a desktop. The columns share the width;
+    /// with less room than one column needs, the one column takes the width it has. 0 (default): one column.
+    /// </summary>
+    public double MinimumColumnWidth
+    {
+        get => (double)GetValue(MinimumColumnWidthProperty);
+        set => SetValue(MinimumColumnWidthProperty, value);
+    }
+
+    // read by the measure, which can run off the UI thread (see SplitCached)
+    private volatile float _minimumColumnWidthCached;
+
+    /// <summary>
+    /// Columns of a masonry: <see cref="Split"/> when set; with Split 0, as many as fit the width at
+    /// <see cref="MinimumColumnWidth"/>, at least one.
     /// </summary>
     private int GetMasonryColumns(float width, float scale)
     {
-        var split = Split;
+        var split = SplitCached;
         if (split > 0)
             return split;
 
-        var minimum = GetMasonryCellMinimumWidth();
+        var minimum = _minimumColumnWidthCached;
         if (minimum <= 0 || width <= 0)
             return 1;
 
         var spacing = Spacing * scale;
         return Math.Max(1, (int)Math.Floor((width + spacing) / (minimum * scale + spacing)));
-    }
-
-    /// <summary>The widest MinimumWidthRequest among the cells, in points; 0 when none sets one.</summary>
-    private double GetMasonryCellMinimumWidth()
-    {
-        double minimum = 0;
-        if (IsTemplated)
-        {
-            var template = ChildrenFactory.GetTemplateInstance();
-            if (template != null)
-            {
-                minimum = template.MinimumWidthRequest;
-                ChildrenFactory.ReleaseTemplateInstance(template);
-            }
-            return minimum;
-        }
-
-        foreach (var view in Views)
-        {
-            if (view.IsVisible && view.MinimumWidthRequest > minimum)
-                minimum = view.MinimumWidthRequest;
-        }
-        return minimum;
     }
 
     /// <summary>

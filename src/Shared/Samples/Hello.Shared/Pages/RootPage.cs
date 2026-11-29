@@ -14,8 +14,8 @@ public class RootPage : SkiaLayer
     private const double MaxWidth = 820;
     private const double PagePadding = 24;
     private const double Gap = 16;
-    // two columns from 640 pt of content: a card is at least (640 - Gap) / 2 wide
-    private const double CardMinimumWidth = (640 - Gap) / 2;
+    // two columns from 640 pt of content: a column is at least (640 - Gap) / 2 wide
+    private const double ColumnMinimum = (640 - Gap) / 2;
 
     /// <summary>Accent pairs the card titles cycle through, same as the React demo.</summary>
     private static readonly string[][] TitleGradients =
@@ -88,7 +88,8 @@ public class RootPage : SkiaLayer
             new SkiaMasonry
             {
                 Spacing = Gap,
-                Split = 0, // as many columns as CardMinimumWidth fits
+                Split = 0, // as many columns as fit at MinimumColumnWidth
+                MinimumColumnWidth = ColumnMinimum,
                 UseCache = SkiaCacheType.ImageComposite, // a hovered card re-records alone
                 Children = Catalog.Samples.Select(BuildCard).ToList(),
             },
@@ -106,7 +107,6 @@ public class RootPage : SkiaLayer
         {
             Type = ShapeType.Rectangle,
             HorizontalOptions = LayoutOptions.Fill, // the masonry column's width
-            MinimumWidthRequest = CardMinimumWidth,
             CornerRadius = 12,
             BackgroundColor = Color.Parse("#2B3035"),
             StrokeColor = Color.Parse("#373B3E"),
@@ -208,7 +208,7 @@ public class RootPage : SkiaLayer
 
     /// <summary>
     /// Recomputes the card width from the page's own arranged width — never from a screen metric,
-    /// which is the window, not the container. The masonry picks its columns from the cards' minimum width.
+    /// which is the window, not the container. The masonry picks its columns from its MinimumColumnWidth.
     /// </summary>
     protected override void OnLayoutChanged()
     {
