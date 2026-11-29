@@ -8,13 +8,15 @@ namespace DrawnUi.Net.Tests;
 /// <summary>A layout with children (no ItemsSource) lays them out in the new number of columns when Split changes.</summary>
 public class SplitChangeRelayoutTests
 {
-    /// <summary>Split 0: as many columns as fit the cells' MinimumWidthRequest; Split set: those columns.</summary>
+    /// <summary>Split 0: as many columns as fit at MinimumColumnWidth, one when the width is narrower than one column
+    /// (that column takes the width it has, nothing is cut); Split set: those columns.</summary>
     [Theory]
     [InlineData(1000, 0, 3)]
     [InlineData(700, 0, 2)]
     [InlineData(500, 0, 1)]
+    [InlineData(250, 0, 1)]
     [InlineData(1000, 2, 2)]
-    public void A_masonry_with_split_0_fits_as_many_columns_as_its_cells_minimum_width_allows(int width, int split, int columns)
+    public void A_masonry_with_split_0_fits_as_many_columns_as_its_minimum_column_width_allows(int width, int split, int columns)
     {
         using var host = new HeadlessCanvasHost(width, 900);
         SkiaLayout layout = null;
@@ -22,12 +24,12 @@ public class SplitChangeRelayoutTests
         {
             Type = LayoutType.Masonry,
             Split = split,
+            MinimumColumnWidth = 300,
             Spacing = 16,
             HorizontalOptions = LayoutOptions.Fill,
             Children = Enumerable.Range(0, 6).Select(i => (SkiaControl)new SkiaShape
             {
                 HorizontalOptions = LayoutOptions.Fill,
-                MinimumWidthRequest = 300,
                 HeightRequest = 60 + i * 10,
                 BackgroundColor = Colors.Gray,
             }).ToList(),
@@ -38,6 +40,31 @@ public class SplitChangeRelayoutTests
         Assert.Equal(columns, lefts);
         var expected = (width - (columns - 1) * 16f) / columns;
         Assert.Equal(expected, layout.Views[0].DrawingRect.Width, 1.5);
+        Assert.All(layout.Views, v => Assert.True(v.DrawingRect.Right <= width + 1.5, $"cut (columns are rounded to whole pixels): right {v.DrawingRect.Right} of {width}"));
+    }
+
+    /// <summary>A templated masonry counts its columns the same way, and follows a MinimumColumnWidth change.</summary>
+    [Fact]
+    public void A_templated_masonry_follows_its_minimum_column_width()
+    {
+        using var host = new HeadlessCanvasHost(1000, 900);
+        SkiaLayout layout = null;
+        host.Canvas.Content = new SkiaLayout
+        {
+            Type = LayoutType.Masonry,
+            MinimumColumnWidth = 300,
+            Spacing = 16,
+            HorizontalOptions = LayoutOptions.Fill,
+            ItemsSource = Enumerable.Range(0, 8).ToList(),
+            ItemTemplate = new DataTemplate(() => new SkiaShape { HorizontalOptions = LayoutOptions.Fill, HeightRequest = 60, BackgroundColor = Colors.Gray }),
+        }.Assign(out layout);
+        host.AdvanceFrames(8);
+        int Columns() => layout.GetStackStructure().GetChildren().Where(c => c.WasMeasured).Select(c => (int)Math.Round(c.Destination.Left)).Distinct().Count();
+        Assert.Equal(3, Columns());
+
+        layout.MinimumColumnWidth = 450;
+        host.AdvanceFrames(8);
+        Assert.Equal(2, Columns());
     }
 
     [Theory]
