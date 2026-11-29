@@ -467,6 +467,9 @@ namespace DrawnUi.Draw
             if (bindable is SkiaLayout layout)
             {
                 layout._splitCached = (int)newValue;
+                // other columns: laid out again also without ItemsSource (children), which ApplyItemsSource leaves alone
+                if (!layout.IsTemplated)
+                    layout.InvalidateMeasure();
             }
 
             NeedUpdateItemsSource(bindable, oldValue, newValue);

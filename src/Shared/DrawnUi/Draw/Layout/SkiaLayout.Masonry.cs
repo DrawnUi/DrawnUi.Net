@@ -57,6 +57,48 @@ public partial class SkiaLayout
     }
 
     /// <summary>
+    /// Columns of a masonry: <see cref="Split"/> when set; with Split 0, as many as fit the width at the cells'
+    /// <see cref="SkiaControl.MinimumWidthRequest"/> (the widest one; the item template's when templated), so the
+    /// count follows the window. One column when no cell asks for a minimum width.
+    /// </summary>
+    private int GetMasonryColumns(float width, float scale)
+    {
+        var split = Split;
+        if (split > 0)
+            return split;
+
+        var minimum = GetMasonryCellMinimumWidth();
+        if (minimum <= 0 || width <= 0)
+            return 1;
+
+        var spacing = Spacing * scale;
+        return Math.Max(1, (int)Math.Floor((width + spacing) / (minimum * scale + spacing)));
+    }
+
+    /// <summary>The widest MinimumWidthRequest among the cells, in points; 0 when none sets one.</summary>
+    private double GetMasonryCellMinimumWidth()
+    {
+        double minimum = 0;
+        if (IsTemplated)
+        {
+            var template = ChildrenFactory.GetTemplateInstance();
+            if (template != null)
+            {
+                minimum = template.MinimumWidthRequest;
+                ChildrenFactory.ReleaseTemplateInstance(template);
+            }
+            return minimum;
+        }
+
+        foreach (var view in Views)
+        {
+            if (view.IsVisible && view.MinimumWidthRequest > minimum)
+                minimum = view.MinimumWidthRequest;
+        }
+        return minimum;
+    }
+
+    /// <summary>
     /// Column width of a masonry, the same as a Wrap with <see cref="Split"/> columns.
     /// </summary>
     private float GetMasonryColumnWidth(float width, int columns, float scale)
@@ -133,7 +175,7 @@ public partial class SkiaLayout
             (changed ??= new())[cell] = dirty;
         }
 
-        var columns = Math.Max(1, Split);
+        var columns = GetMasonryColumns(rectForChildrenPixels.Width, scale);
         var spacing = (float)Math.Round(Spacing * scale);
         var columnWidth = GetMasonryColumnWidth(rectForChildrenPixels.Width, columns, scale);
         var bottoms = new float[columns];
@@ -213,7 +255,7 @@ public partial class SkiaLayout
         /// <inheritdoc />
         public override ScaledSize Build(SKRect rectForChildrenPixels, float scale)
         {
-            var columns = Math.Max(1, _layout.Split);
+            var columns = _layout.GetMasonryColumns(rectForChildrenPixels.Width, scale);
             var bottoms = new float[columns]; // each column's bottom, from the top of the content
             var rows = new int[columns];
             var structure = new LayoutStructure();
@@ -242,7 +284,7 @@ public partial class SkiaLayout
             if (!_layout.IsTemplated || existing == null || existing.GetCount() != from || count <= from)
                 return false;
 
-            var columns = Math.Max(1, _layout.Split);
+            var columns = _layout.GetMasonryColumns(rectForChildrenPixels.Width, scale);
             var bottoms = new float[columns];
             var rows = new int[columns];
             foreach (var cell in existing.GetChildren())
