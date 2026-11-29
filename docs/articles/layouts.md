@@ -82,9 +82,21 @@ Responsive layout that wraps children to new lines when they exceed available wi
 ### Masonry Layout
 Columns of equal width, like a Pinterest feed: every item goes to the bottom of the shortest column, so items of different heights leave no empty space under the shorter ones. A `Wrap` with `Split` places items in rows instead, and each row is as tall as its tallest item.
 
-`Split` sets the number of columns (at least 1), `Spacing` the gap between columns and between items. Item order runs across the columns as far as the heights allow: the first item is at the top left. Works with children and with `ItemsSource` + `ItemTemplate` (recycled cells, `LoadMore`, `ScrollToIndex` inside a `SkiaScroll`). Every item is measured, whatever `MeasureItemsStrategy` says, because each column's height depends on all the items above. Vertical only: give the layout a width, and place it in a vertical `SkiaScroll` for long feeds.
+`Split` sets the number of columns, `Spacing` the gap between columns and between items. Item order runs across the columns as far as the heights allow: the first item is at the top left. Works with children and with `ItemsSource` + `ItemTemplate` (recycled cells, `LoadMore`, `ScrollToIndex` inside a `SkiaScroll`). Every item is measured, whatever `MeasureItemsStrategy` says, because each column's height depends on all the items above. Vertical only: give the layout a width, and place it in a vertical `SkiaScroll` for long feeds.
 
 With `ItemsSource`, items added at the end (a `LoadMore` page) are the only ones measured, and an item that changes size (an image arrives, a text grows) is measured alone before the items are placed again. A masonry always lays out the whole `ItemsSource` (it never works on a slice of it as a long `Column` does), so the first layout and any other change, such as an insert in the middle, cost time in proportion to the number of items.
+
+**Columns that follow the width:** with `Split = 0`, `MinimumColumnWidth` (points) sets the narrowest a column may be. The masonry fits as many columns as the width allows at that width, with `Spacing` between them, and counts them again on every resize: one column on a phone, more on a desktop. Cells that `Fill` their column need no minimum width of their own. Column widths are whole pixels that always fit the layout. With less room than one column needs, the one column takes the width it has; `MinimumColumnWidth = 0` (the default) gives one column.
+
+```csharp
+new SkiaMasonry
+{
+    Split = 0,
+    MinimumColumnWidth = 312,
+    Spacing = 16,
+    Children = { /* cards with HorizontalOptions = LayoutOptions.Fill */ }
+}
+```
 
 **Usage:**
 ```xml

@@ -212,6 +212,8 @@ await Shell.OpenPopupAsync(
 await Shell.ClosePopupAsync(animated: true);
 ```
 
+With `showOverlay`, the page behind the popup is blurred (`SkiaShell.PopupsBackgroundBlur`, 6 by default) and dimmed with `SkiaShell.PopupBackgroundColor`. The page is frozen once when the popup opens, so an open popup costs no extra drawing.
+
 ### Toast Notifications
 
 ```csharp
@@ -233,7 +235,7 @@ Shell.ShowToast(new SkiaRichLabel
 ```csharp
 // Set global appearance properties
 SkiaShell.PopupBackgroundColor = Color.FromArgb("#80000000"); // 50% transparent black
-SkiaShell.PopupsBackgroundBlur = 10; // Blur amount
+SkiaShell.PopupsBackgroundBlur = 10; // Blur amount (6 by default)
 SkiaShell.PopupsAnimationSpeed = 350; // Animation duration in ms
 SkiaShell.ToastBackgroundColor = Color.FromArgb("#E6323232");
 SkiaShell.ToastTextColor = Colors.White;

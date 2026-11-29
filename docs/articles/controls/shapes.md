@@ -599,6 +599,7 @@ await SkiaSvg.InitializeAsync();
 - Test with different `TintColor` values during design
 
 ### 3. Performance
+- Every `SkiaSvg` showing the same SVG text shares one parsed picture, and each keeps its own `TintColor`, `FillGradient`, size and aspect (FontAwesome colors make their own picture). Pages with many icons open fast: 100 copies of an 11 KB SVG load in 3 ms.
 - Cache frequently used icons with `UseCache="Operations"`
 - Use `UseCache="Image"` for icons that change colors often
 - Preload critical SVGs during app startup with `SkiaSvg.RegisterSource` and `SkiaSvg.InitializeAsync`

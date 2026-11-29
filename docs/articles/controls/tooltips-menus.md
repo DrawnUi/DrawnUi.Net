@@ -107,7 +107,12 @@ canvas.IsPopupWindowOpen(menu);
 - **Options** (`PopupWindowOptions`): `Size` (else the size its content measures to), `CloseOnPointerLeave`,
   `OnCanvas` (drawn inside the canvas on every head), `Cpu`, `Passive` (shows only, as a tooltip: takes no input).
 - **It closes** with a press outside it (that press goes nowhere, as with native menus), Escape, the wheel outside it,
-  the app window losing the focus, and from code. `PopupWindowClosed` tells which one closed, whatever closed it.
+  the app window losing the focus, and from code. On WPF, OpenTK and MAUI Windows, popup windows and the tooltip also
+  close when the app window moves or resizes, or its title bar is pressed. `PopupWindowClosed` tells which one closed,
+  whatever closed it.
+- **Keyboard**: menu lines (`Aria.RoleMenuItem`) draw no keyboard focus ring: their lit look is the marker. A menu line
+  that puts the keyboard on another control (sets `FocusedChild`, or a field that focuses itself) leaves it there when
+  the menu closes.
 - **Input**: over the popup its controls take the mouse; nothing below it sees that input.
 
 ### Context menu
