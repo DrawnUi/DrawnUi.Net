@@ -84,7 +84,7 @@ public partial class SkiaScroll
     /// </summary>
     protected bool WasSwiping { get; set; }
 
-    // this press moved the content (set when panning starts, cleared on Down): its tap goes to no child
+    // this press moved the content, or stopped a fling (set on Down and when panning starts): its tap goes to no child
     private bool _pannedThisPress;
 
     public bool IsUserFocused
@@ -403,7 +403,8 @@ public partial class SkiaScroll
 
             // scroll chaining: a new gesture, decided again when it starts to drag
             _touchedInnerScroll = null;
-            _pannedThisPress = false;
+            // a press on a list still flinging stops it and taps nothing, as native lists
+            _pannedThisPress = _animatorFlingY?.IsRunning == true || _animatorFlingX?.IsRunning == true;
             _dragDecided = false;
             _dragOwnedByInner = false;
             if (RespondsToGestures)
@@ -516,8 +517,8 @@ public partial class SkiaScroll
             }
         }
 
-        // a tap of a press this scroll panned (and maybe flung) is no tap, also when it arrives after Up (Android
-        // sends its own Tapped after Up for a press it saw as a micro-pan): Up already ended the pan
+        // a tap of a press this scroll panned (and maybe flung), or that stopped its fling, is no tap, also when it
+        // arrives after Up (Android sends its own Tapped after Up for a press it saw as a micro-pan): Up already ended the pan
         var tapAfterPan = args.Type == TouchActionResult.Tapped && _pannedThisPress;
 
         if (args.Type == TouchActionResult.Up ||

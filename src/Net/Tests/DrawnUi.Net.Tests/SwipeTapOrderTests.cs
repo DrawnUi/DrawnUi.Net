@@ -69,4 +69,36 @@ public class SwipeTapOrderTests
         }
         finally { f.SetValue(null, null); }
     }
+
+    /// <summary>A press on a list still flinging stops the fling and taps no row; the next press taps.</summary>
+    [Fact]
+    public void A_tap_on_a_flinging_list_stops_it_and_taps_nothing()
+    {
+        using var host = new HeadlessCanvasHost(400, 600);
+        int taps = 0;
+        SkiaScroll scroll = null;
+        host.Canvas.Content = new SkiaScroll
+        {
+            VerticalOptions = LayoutOptions.Fill,
+            Content = new SkiaStack { Spacing = 0, Children = Enumerable.Range(0, 60).Select(i => (SkiaControl)new SkiaShape { HeightRequest = 80, HorizontalOptions = LayoutOptions.Fill, BackgroundColor = Colors.Red }.OnTapped(me => taps++)).ToList() },
+        }.Assign(out scroll);
+        host.AdvanceFrames(5);
+        var robot = new GestureRobot(host);
+        robot.Pan(200, 450, 200, 150, 120, 6); // a fast swipe: the list flings
+        host.AdvanceFrames(3);
+        var moving = scroll.ViewportOffsetY;
+        host.AdvanceFrames(1);
+        Assert.True(scroll.ViewportOffsetY < moving, "still flinging");
+
+        robot.Tap(200, 300);
+        host.AdvanceFrames(10);
+        Assert.Equal(0, taps);
+        var stopped = scroll.ViewportOffsetY;
+        host.AdvanceFrames(10);
+        Assert.Equal(stopped, scroll.ViewportOffsetY, 0.5); // the fling stopped
+
+        robot.Tap(200, 300);
+        host.AdvanceFrames(5);
+        Assert.Equal(1, taps);
+    }
 }

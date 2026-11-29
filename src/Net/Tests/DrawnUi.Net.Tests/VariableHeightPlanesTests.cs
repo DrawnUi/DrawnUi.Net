@@ -153,6 +153,9 @@ public class VariableHeightPlanesTests
         // background measuring runs on real threads: let it finish so the rows do not move under the taps
         var waited = System.Diagnostics.Stopwatch.StartNew();
         while (list.IsBackgroundMeasuring && waited.ElapsedMilliseconds < 5000) { host.RenderFrame(16); System.Threading.Thread.Sleep(5); }
+        // the list at rest: a tap on a list still flinging only stops it
+        for (int i = 0; i < 600 && scroll.IsAnimating; i++) host.RenderFrame(16);
+        Assert.False(scroll.IsAnimating, "the fling ended");
 
         float scale = host.Scale;
         float scrollTopPx = -(float)scroll.ViewportOffsetY * scale;
