@@ -1,9 +1,7 @@
-using System.Diagnostics;
 using AppoMobi.Gestures;
 using DrawnUi.Draw;
 using DrawnUi.Models;
 using DrawnUi.Views;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 
@@ -205,7 +203,7 @@ public class RootPage : SkiaLayer
 
     private static void OpenRepository()
     {
-        Process.Start(new ProcessStartInfo("https://github.com/DrawnUi/DrawnUi.Net") { UseShellExecute = true });
+        HelloHead.OpenUrl("https://github.com/DrawnUi/DrawnUi.Net");
     }
 
     /// <summary>

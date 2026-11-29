@@ -1,8 +1,6 @@
 using DrawnUi.Draw;
 using Pong.Game;
 using DrawnUi.Views;
-using Color = DrawnUi.Color;
-using Thickness = DrawnUi.Views.Thickness;
 
 namespace Hello.Pages;
 

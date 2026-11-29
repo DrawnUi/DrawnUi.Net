@@ -1,3 +1,10 @@
+// the shared pages name these types plainly; on MAUI they come from MAUI's own global usings
+global using Color = DrawnUi.Color;
+global using MainThread = DrawnUi.MainThread;
+global using Command = System.Windows.Input.Command;
+using System.Diagnostics;
+using DrawnUi.Draw;
+
 namespace Hello;
 
 /// <summary>What the shared Hello pages (Hello.Shared) need from this head: its name, the notes that describe its input
@@ -9,6 +16,14 @@ public static class HelloHead
     public const string AccessibilityNote = "OpenTK head: every node is published to UI Automation on Windows and to AT-SPI on Linux (role, name, help text, value, live regions), so Narrator and Orca read it. Tab, the arrow keys in groups, Enter and Space work as on the other desktop heads.";
 
     public const string EditorNote = "The OpenTK window forwards keys to the focused drawn editor: Left / Right, Shift+Left / Right select, Home / End, Backspace / Delete, Enter, Ctrl+A; Tab types four spaces; text arrives through GLFW character input.";
+
+    /// <summary>The app shell, for pages built without one (ShapesPage's toast).</summary>
+    public static SkiaShell Shell { get; set; }
+
+    /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
+    public const bool HasEmojiFont = true;
+
+    public static void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
     public const string KeyboardNote = "KeyboardManager is fed by the app window (its OpenTK key and text events, as UseDesktopKeyboard does on MAUI desktop and WPF): shortcuts, game input, drawn editors. Press letters, arrows, modifiers or function keys.";
 

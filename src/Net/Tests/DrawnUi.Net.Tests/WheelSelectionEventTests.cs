@@ -8,7 +8,6 @@ using DrawnUi.Testing;
 using DrawnUi.Views;
 using Xunit;
 using Xunit.Abstractions;
-using Color = DrawnUi.Color;
 
 namespace DrawnUi.Net.Tests;
 

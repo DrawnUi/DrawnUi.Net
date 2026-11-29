@@ -1,7 +1,6 @@
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using DrawnUi.Controls;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 

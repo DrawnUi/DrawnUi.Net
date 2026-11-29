@@ -3,7 +3,6 @@ using DrawnUi.Models;
 using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Views;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 

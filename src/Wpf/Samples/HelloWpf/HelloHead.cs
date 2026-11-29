@@ -1,3 +1,10 @@
+// the shared pages name these types plainly; on MAUI they come from MAUI's own global usings
+global using Color = DrawnUi.Color;
+global using MainThread = DrawnUi.MainThread;
+global using Command = System.Windows.Input.Command;
+using System.Diagnostics;
+using DrawnUi.Draw;
+
 namespace Hello;
 
 /// <summary>What the shared Hello pages (Hello.Shared) need from this head: its name, the notes that describe its input
@@ -9,6 +16,14 @@ public static class HelloHead
     public const string AccessibilityNote = "WPF head: every node is a UI Automation peer under the canvas pane (role, name, help text, Invoke / Toggle patterns, live regions). Tab / Shift+Tab walk the interactive nodes with a focus ring, Enter or Space activates, Escape leaves.";
 
     public const string EditorNote = "The WPF element forwards keys to the focused drawn editor: arrows, Shift+arrows select, Home / End, Backspace / Delete, Ctrl+A / C / X / V (system clipboard); Tab and Shift+Tab leave the field; text arrives through WPF TextInput so IME composition and dead keys work.";
+
+    /// <summary>The app shell, for pages built without one (ShapesPage's toast).</summary>
+    public static SkiaShell Shell { get; set; }
+
+    /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
+    public const bool HasEmojiFont = true;
+
+    public static void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
     public const string KeyboardNote = "KeyboardManager is fed by the window (UseDesktopKeyboard in the startup settings, as on MAUI desktop) and by a focused DrawnUiElement: shortcuts, game input, drawn editors. Press letters, arrows, modifiers or function keys.";
 

@@ -20,7 +20,7 @@ public sealed class UiTimer
     public void Start()
     {
         _timer?.Dispose();
-        _timer = new Timer(_ => DrawnUi.MainThread.BeginInvokeOnMainThread(() =>
+        _timer = new Timer(_ => MainThread.BeginInvokeOnMainThread(() =>
         {
             if (_timer != null)
                 Tick?.Invoke(this, EventArgs.Empty);
