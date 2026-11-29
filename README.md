@@ -88,8 +88,17 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.8
+## What's New 1.10.9.9
 
+  * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
+  * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` fits as many columns as the width allows and recounts them on resize: one column on a phone, more on a desktop.
+  * Split columns (Column, Wrap, Masonry) always fit inside their layout.
+  * Changing `Split` lays out a layout with plain children again.
+  * Lists answer like phone lists: a swipe never taps the row under it, and a press on a list that is still flinging no longer taps the row under it.
+  * WPF and OpenTK: a click whose mouse moves a pixel or two stays a click.
+  * .NET MAUI: popups with an overlay blur the page behind them (`SkiaShell.PopupsBackgroundBlur`).
+  * Desktop: menus and tooltips close when the window is moved, resized or its title bar is pressed (WPF, OpenTK, MAUI Windows).
+  * Menu lines show the keyboard position with their highlight, without a focus ring; a menu line that moves the keyboard to another control leaves it there.
   * MAUI views inside SkiaMauiElement show on Android also when MAUI wraps them in a container (a view with a shadow or clip).
   * MAUI views inside SkiaMauiElement are measured at the size they are given on Android, so their text wraps at words.
   * Keyboard size on Android is 0 when the keyboard is hidden, also with gesture navigation.
