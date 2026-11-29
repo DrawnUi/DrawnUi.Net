@@ -342,8 +342,7 @@ namespace DrawnUi.Draw
         {
             LoadedString = null;
 
-            Svg?.Dispose();
-            Svg = null;
+            ReleaseSvg();
 
             RenderingPaint?.Dispose();
             RenderingPaint = null;
@@ -358,10 +357,94 @@ namespace DrawnUi.Draw
 
         public new void Clear()
         {
-            var svg = Svg;
-            Svg = null;
-            svg?.Dispose();
+            ReleaseSvg();
         }
+
+        #region SHARED PARSE
+
+        // One parse per SVG text, shared by every SkiaSvg showing it, the same as DrawnUI for Rust shares its parsed
+        // Dom: the text (after the FontAwesome color changes) is parsed once and its picture drawn by each control with
+        // its own tint, size and aspect. A control lets go of it instead of disposing it; the last one to let go
+        // disposes it, and the next control showing that text parses it again.
+        private sealed class SharedSvg
+        {
+            public SKSvg Svg;
+            public int Users;
+        }
+
+        private static readonly Dictionary<string, SharedSvg> _sharedSvgs = new();
+        private static readonly object _lockSharedSvgs = new();
+
+        // the text this control's Svg is shared under; null when it owns its Svg (loaded from bytes)
+        private string _sharedSvgKey;
+
+        /// <summary>The parsed SVG of a text, shared: parsed now when no control shows it, else the one already parsed.</summary>
+        private static SKSvg AcquireSharedSvg(string text)
+        {
+            lock (_lockSharedSvgs)
+            {
+                if (_sharedSvgs.TryGetValue(text, out var shared))
+                {
+                    shared.Users++;
+                    return shared.Svg;
+                }
+
+                var svg = ParseSvg(text);
+                if (svg != null)
+                    _sharedSvgs[text] = new SharedSvg { Svg = svg, Users = 1 };
+                return svg;
+            }
+        }
+
+        private static void ReleaseSharedSvg(string text)
+        {
+            SKSvg dispose = null;
+            lock (_lockSharedSvgs)
+            {
+                if (_sharedSvgs.TryGetValue(text, out var shared) && --shared.Users <= 0)
+                {
+                    _sharedSvgs.Remove(text);
+                    dispose = shared.Svg;
+                }
+            }
+            dispose?.Dispose();
+        }
+
+        private static SKSvg ParseSvg(string text)
+        {
+            // UTF8, not ASCII: svg files routinely carry non-ascii bytes (metadata, entities, text),
+            // and ASCII turns each of them into '?', which can make the whole document fail to parse
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(text));
+            var svg = new SKSvg();
+            try
+            {
+                svg.Load(stream);
+                if (svg.Picture != null)
+                    return svg;
+                Super.Log("[SkiaSvg] Failed to load string");
+            }
+            catch (Exception e)
+            {
+                Super.Log($"Failed to load {e}");
+            }
+            svg.Dispose();
+            return null;
+        }
+
+        /// <summary>Lets go of the shown SVG: a shared one is released, an own one disposed.</summary>
+        private void ReleaseSvg()
+        {
+            var svg = Svg;
+            var key = _sharedSvgKey;
+            Svg = null;
+            _sharedSvgKey = null;
+            if (key != null)
+                ReleaseSharedSvg(key);
+            else
+                svg?.Dispose();
+        }
+
+        #endregion
 
         private static string ToSvgHex(Color color)
         {
@@ -773,7 +856,8 @@ namespace DrawnUi.Draw
                 try
                 {
                     svg.Load(stream);
-                    Svg = svg;
+                    ReleaseSvg();
+                    Svg = svg; // loaded from bytes: this control's own
                     if (Svg == null)
                     {
                         throw new Exception("[SkiaSvg] Failed to load string");
@@ -791,10 +875,14 @@ namespace DrawnUi.Draw
 
         protected virtual bool CreateSvg(string loadedString)
         {
-            // UTF8, not ASCII: svg files routinely carry non-ascii bytes (metadata, entities, text),
-            // and ASCII turns each of them into '?', which can make the whole document fail to parse
-            byte[] byteArray = Encoding.UTF8.GetBytes(loadedString);
-            return LoadSvgFromBytes(byteArray);
+            ReleaseSvg();
+            var svg = AcquireSharedSvg(loadedString);
+            if (svg == null)
+                return false;
+            Svg = svg;
+            _sharedSvgKey = loadedString;
+            Update();
+            return true;
         }
 
         SKMatrix CreateSvgMatrix(SKRect destination, double scale)
