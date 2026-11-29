@@ -290,8 +290,45 @@ public class PopupWindowTests
         Assert.Equal("After", (host.Canvas.AccessibilityManager.FocusedNode as SkiaControl)?.AccessibilityLabel);
     }
 
+    /// <summary>A menu line whose action puts the keyboard on another control (the one it acts on) and closes the menu:
+    /// the focus stays where the app put it, never back on the menu's title (drawnui-cross 6ct, as DrawnUI for Rust).</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Keyboard_AppFocusFromAMenuLine_StaysWhereTheAppPutIt(bool accessibilityFocus)
+    {
+        SkiaShape after = null;
+        SkiaEditor field = null;
+        using var host = MenuScene(new List<string>(), out _, out after, lineAction: line =>
+        {
+            if (line == "Open")
+            {
+                if (accessibilityFocus)
+                    after.Superview.SetAccessibilityFocus(after);
+                else
+                    field.Superview.FocusedChild = field; // a field the line acts on takes the keyboard
+            }
+        });
+        if (!accessibilityFocus)
+        {
+            ((SkiaLayout)host.Canvas.Content).AddSubView(new SkiaEditor { WidthRequest = 120, HeightRequest = 30, AccessibilityLabel = "Field" }.Assign(out field));
+            host.AdvanceFrames(4);
+        }
+        var expected = accessibilityFocus ? "After" : "Field";
+
+        Key(host, InputKey.Tab);
+        Key(host, InputKey.Enter); // File opens, New lit
+        Assert.True(host.Canvas.HasPopupWindows);
+        Key(host, InputKey.ArrowDown); // Open
+        Key(host, InputKey.Enter); // picks Open: its action focuses After, then the menu closes
+        Assert.False(host.Canvas.HasPopupWindows);
+        for (var i = 0; i < 10; i++)
+            host.RenderFrame(16);
+        Assert.Equal(expected, (host.Canvas.AccessibilityManager.FocusedNode as SkiaControl)?.AccessibilityLabel);
+    }
+
     /// <summary>A menu bar title that opens a menu (a panel whose stack holds the lines, role menu), as the Hello apps.</summary>
-    static HeadlessCanvasHost MenuScene(List<string> picked, out SkiaShape title, out SkiaShape after, Func<PopupId> opened = null)
+    static HeadlessCanvasHost MenuScene(List<string> picked, out SkiaShape title, out SkiaShape after, Func<PopupId> opened = null, Action<string> lineAction = null)
     {
         var host = new HeadlessCanvasHost(W, H);
         host.Canvas.AccessibilityManager.MinUpdateIntervalMs = 0;
@@ -302,7 +339,7 @@ public class PopupWindowTests
             AccessibilityRole = Aria.RoleMenuItem,
             AccessibilityCanInteract = true,
             AccessibilityLabel = text,
-        }.OnTapped(me => { picked.Add(text); me.Superview?.ClosePopupWindows(); });
+        }.OnTapped(me => { picked.Add(text); lineAction?.Invoke(text); me.Superview?.ClosePopupWindows(); });
 
         SkiaShape titleView = null;
         host.Canvas.Content = new SkiaStack
