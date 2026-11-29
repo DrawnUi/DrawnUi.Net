@@ -93,7 +93,7 @@ Please star ⭐ if you like it!
 ## What's New 1.11.0.1
 
   * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
-  * The packages target .NET 10 and .NET 11. .NET 9 apps use the 1.10.9.x packages, which target .NET 9 and .NET 10.
+  * The packages target .NET 10 and .NET 11, and the main branch is now this line. .NET 9 apps stay on the 1.10.9.x packages (.NET 9 and .NET 10): 1.10.9.9 is the final release of that line, and new features and fixes come in 1.11.
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
   * SkiaMasonry with `Split = 0` fits as many columns as its `MinimumColumnWidth` allows and recomputes them on resize: one column on a phone, more on a desktop.
   * A menu line that puts the keyboard on another control leaves it there when the menu closes.
