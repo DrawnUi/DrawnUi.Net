@@ -43,6 +43,43 @@ public class SplitChangeRelayoutTests
         Assert.All(layout.Views, v => Assert.True(v.DrawingRect.Right <= width + 0.01, $"past the width: right {v.DrawingRect.Right} of {width}"));
     }
 
+    /// <summary>A split Column and a split Wrap round their column width down: the last column never ends past the
+    /// layout (1000 wide, 3 columns, spacing 16 rounded to nearest ended at 1001).</summary>
+    [Theory]
+    [InlineData(LayoutType.Column, true)]
+    [InlineData(LayoutType.Wrap, true)]
+    [InlineData(LayoutType.Wrap, false)]
+    public void Split_columns_stay_inside_the_layout(LayoutType type, bool templated)
+    {
+        using var host = new HeadlessCanvasHost(1000, 900);
+        SkiaLayout layout = null;
+        var root = new SkiaLayout
+        {
+            Type = type,
+            Split = 3,
+            Spacing = 16,
+            HorizontalOptions = LayoutOptions.Fill,
+        }.Assign(out layout);
+        if (templated)
+        {
+            root.ItemsSource = Enumerable.Range(0, 9).ToList();
+            root.ItemTemplate = new DataTemplate(() => new SkiaShape { HorizontalOptions = LayoutOptions.Fill, HeightRequest = 40, BackgroundColor = Colors.Gray });
+        }
+        else
+        {
+            root.Children = Enumerable.Range(0, 9).Select(i => (SkiaControl)new SkiaShape { HorizontalOptions = LayoutOptions.Fill, HeightRequest = 40, BackgroundColor = Colors.Gray }).ToList();
+        }
+        host.Canvas.Content = root;
+        host.AdvanceFrames(8);
+
+        var rights = templated
+            ? layout.GetStackStructure().GetChildren().Where(c => c.WasMeasured).Select(c => c.Destination.Right).ToList()
+            : layout.Views.Select(v => v.DrawingRect.Right).ToList();
+        Assert.NotEmpty(rights);
+        Assert.All(rights, r => Assert.True(r <= 1000.01, $"past the width: right {r}"));
+        Assert.True(rights.Max() > 990, $"the last column reaches the end: {rights.Max()}");
+    }
+
     /// <summary>A templated masonry counts its columns the same way, and follows a MinimumColumnWidth change.</summary>
     [Fact]
     public void A_templated_masonry_follows_its_minimum_column_width()

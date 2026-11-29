@@ -1412,7 +1412,7 @@ public partial class SkiaLayout
                     float widthPerColumn;
                     if (Type == LayoutType.Column)
                     {
-                        widthPerColumn = (float)Math.Round(actualColumnsForRow > 1
+                        widthPerColumn = (float)Math.Floor(actualColumnsForRow > 1
                             ? (rectForChildrenPixels.Width - (actualColumnsForRow - 1) * Spacing * scale) / actualColumnsForRow
                             : rectForChildrenPixels.Width);
                     }
@@ -4972,7 +4972,7 @@ public partial class SkiaLayout
         {
             // Use content width (excluding margins/padding) like initial measurement does
             var contentWidth = GetContentWidthForBackgroundMeasurement();
-            return (float)Math.Round(columnsCount > 1
+            return (float)Math.Floor(columnsCount > 1
                 ? (contentWidth - (columnsCount - 1) * Spacing * RenderingScale) / columnsCount
                 : contentWidth);
         }
