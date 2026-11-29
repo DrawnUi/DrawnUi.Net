@@ -10,7 +10,7 @@ Build rich, fluid UI by drawing it. Every control is painted on one hardware-acc
 rendering engine on [SkiaSharp](https://github.com/mono/SkiaSharp) that works along your framework: .NET MAUI,
 Blazor, WebAssembly, WPF and OpenTK. Compose it in C# code, XAML or Razor, the way you already work.
 
-**.NET 9 apps:** use the 1.10.9.6 packages, the last ones with .NET 9 targets. Version 1.11 and later target .NET 10 and .NET 11.
+**.NET 9 apps:** use the 1.10.9.x packages, which target .NET 9 and .NET 10. Version 1.11 and later target .NET 10 and .NET 11.
 
 Docs: [drawnui.net](https://drawnui.net) · Playground: [drawfiddle.com](https://drawfiddle.com) · Blazor demo: [drawnui.net/sandbox](https://drawnui.net/sandbox/)
 
@@ -93,7 +93,7 @@ Please star ⭐ if you like it!
 ## What's New 1.11.0.1
 
   * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
-  * The packages target .NET 10 and .NET 11. .NET 9 apps keep the 1.10.9.6 packages, the last ones with .NET 9 targets.
+  * The packages target .NET 10 and .NET 11. .NET 9 apps use the 1.10.9.x packages, which target .NET 9 and .NET 10.
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
   * SkiaMasonry with `Split = 0` fits as many columns as its `MinimumColumnWidth` allows and recomputes them on resize: one column on a phone, more on a desktop.
   * A menu line that puts the keyboard on another control leaves it there when the menu closes.
