@@ -27,7 +27,7 @@ public static class HelloApp
     public static SkiaControl BuildContent()
     {
         var shell = new SkiaShell();
-        HelloHead.Shell = shell;
+        HelloHead.Attach(shell);
         // The Shapes and Shell pages need the shell itself, so the routes are attached after construction.
         shell.Routes = new Dictionary<string, Func<ShellArguments, SkiaControl>>
         {
@@ -92,7 +92,7 @@ public static class HelloApp
                     Margin = new Thickness(0, 40, 0, 0),
                     Children = new List<SkiaControl> { main },
                 },
-                new AppMenuBar(shell, "DrawnUI for OpenTK", () => $"DrawnUi.OpenTk {VersionOf(typeof(DrawnUiWindow))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                new AppMenuBar("DrawnUI for OpenTK", () => $"DrawnUi.OpenTk {VersionOf(typeof(DrawnUiWindow))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
                 {
                     VerticalOptions = LayoutOptions.Start,
                     ZIndex = 100,

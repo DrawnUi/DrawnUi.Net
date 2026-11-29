@@ -39,7 +39,7 @@ public partial class MainWindow : Window
         };
 
         var shell = new SkiaShell();
-        HelloHead.Shell = shell;
+        HelloHead.Attach(shell);
         // Ported pages register here as each module lands. The shell page needs the shell itself, so
         // the routes are attached after construction.
         shell.Routes = new Dictionary<string, Func<ShellArguments, SkiaControl>>
@@ -105,7 +105,7 @@ public partial class MainWindow : Window
                     Margin = new Thickness(0, 40, 0, 0),
                     Children = new List<SkiaControl> { main },
                 },
-                new AppMenuBar(shell, "DrawnUI for WPF", () => $"DrawnUi.Wpf {VersionOf(typeof(DrawnUiElement))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                new AppMenuBar("DrawnUI for WPF", () => $"DrawnUi.Wpf {VersionOf(typeof(DrawnUiElement))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
                 {
                     VerticalOptions = LayoutOptions.Start,
                     ZIndex = 100,

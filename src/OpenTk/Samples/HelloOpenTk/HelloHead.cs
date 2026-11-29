@@ -18,7 +18,28 @@ public static class HelloHead
     public const string EditorNote = "The OpenTK window forwards keys to the focused drawn editor: Left / Right, Shift+Left / Right select, Home / End, Backspace / Delete, Enter, Ctrl+A; Tab types four spaces; text arrives through GLFW character input.";
 
     /// <summary>The app shell, for pages built without one (ShapesPage's toast).</summary>
-    public static SkiaShell Shell { get; set; }
+    public static SkiaShell Shell { get; private set; }
+
+    /// <summary>Connects the shared pages and the app menu bar to the app shell.</summary>
+    public static void Attach(SkiaShell shell)
+    {
+        Shell = shell;
+        shell.RouteChanged += (_, route) => RouteChanged?.Invoke(route);
+    }
+
+    /// <summary>The shown screen's route changed ("" = root).</summary>
+    public static event Action<string> RouteChanged;
+
+    /// <summary>Shows a screen from the root, as picking it from the catalog does.</summary>
+    public static async Task GoToAsync(string route)
+    {
+        await Shell.PopToRootAsync();
+        await Shell.GoToAsync(route);
+    }
+
+    public static void OpenPopup(SkiaControl content) => _ = Shell.OpenPopupAsync(content);
+
+    public static void ClosePopup() => _ = Shell.ClosePopupAsync();
 
     /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
     public const bool HasEmojiFont = true;

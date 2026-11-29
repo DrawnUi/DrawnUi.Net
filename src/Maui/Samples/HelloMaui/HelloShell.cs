@@ -45,10 +45,13 @@ public class HelloShell : SkiaShell
         ["a11y"] = typeof(PageHost<AccessibilityPage>),
     };
 
+    private AppMenuBar _menuBar;
+
     /// <summary>Registers the routes and builds the canvas.</summary>
     public HelloShell()
     {
         Instance = this;
+        HelloHead.Attach(this);
 
         // tooltips in the app's popup palette (the menus' panel and edge), so they stand out on the #2B3035 cards
         Super.TooltipStyle = new TooltipStyle
@@ -78,11 +81,19 @@ public class HelloShell : SkiaShell
                     new SkiaLayer
                     {
                         Tag = "ShellLayout",
+                        Margin = new Thickness(0, 40, 0, 0), // under the app menu bar
                         Children = new List<SkiaControl>
                         {
                             new SkiaControl { Tag = "RootLayout" }, // replaced by the "root" route
                         },
                     }.Fill(),
+                    // the app menu bar of every Hello app (drawnui-hello-app rule 12): File, Help; a drawer when narrow
+                    new AppMenuBar(HelloHead.Title, () => $"DrawnUi.Maui {VersionOf(typeof(Canvas))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                    {
+                        VerticalOptions = LayoutOptions.Start,
+                        ZIndex = 100,
+                    }.Assign(out _menuBar),
+                    _menuBar.DrawerLayer,
 #if DEBUG
                     // debug builds only, like the React demo's dev-server counter
                     new SkiaLabelFps
