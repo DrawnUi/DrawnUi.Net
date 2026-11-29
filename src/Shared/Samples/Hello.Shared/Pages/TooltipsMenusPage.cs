@@ -195,8 +195,15 @@ public class TooltipsMenusPage : SkiaLayer
             return true;
         });
 
-        // real mouse moves over the page: a mouse resting on the bar never takes the highlight from the keyboard
-        this.WithGestures((me, args, apply) => NotePointer(args));
+        // real mouse moves over the page: a mouse resting on the bar never takes the highlight from the keyboard;
+        // a press anywhere off the bar takes the keyboard off it (Alt alone, then a click), as in desktop menu bars
+        this.WithGestures((me, args, apply) =>
+        {
+            if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && _onBar && !BarOpen
+                && !_tops.Any(t => t != null && t.DrawingRect.Contains(args.Event.Location.X, args.Event.Location.Y)))
+                LeaveBar();
+            return NotePointer(args);
+        });
 
         KeyboardManager.KeyDown += OnKeyDown;
         KeyboardManager.KeyUp += OnKeyUp;
@@ -211,6 +218,7 @@ public class TooltipsMenusPage : SkiaLayer
         {
             Superview.PopupWindowClosed -= OnPopupWindowClosed;
             Superview.AccessibilityManager.FocusChanged -= OnKeyboardFocus;
+            Superview.WindowActiveChanged -= OnWindowActiveChanged;
         }
         base.OnDisposing();
     }
@@ -524,11 +532,22 @@ public class TooltipsMenusPage : SkiaLayer
         _onBar = true;
         _back = Superview.KeyboardFocusNode as SkiaControl;
         HookKeyboardFocus(Superview);
+        Superview.WindowActiveChanged -= OnWindowActiveChanged;
+        Superview.WindowActiveChanged += OnWindowActiveChanged;
     }
 
     /// <summary>The bar lets go: menus closed, the keyboard back where it was.</summary>
+    // another window took the keyboard: the bar lets go of it, as desktop menu bars do
+    private void OnWindowActiveChanged(object sender, bool active)
+    {
+        if (!active && _onBar)
+            LeaveBar();
+    }
+
     private void LeaveBar()
     {
+        if (Superview != null)
+            Superview.WindowActiveChanged -= OnWindowActiveChanged;
         CloseMenu();
         _title = -1;
         _keys = false;

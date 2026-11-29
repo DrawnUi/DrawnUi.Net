@@ -115,6 +115,38 @@ public class HelloMenuBarTests
         return null;
     }
 
+    /// <summary>Alt alone puts the keyboard on the bar; a click anywhere off it (empty page, a button) or another window
+    /// taking the keyboard takes it off, as in desktop menu bars. The click still reaches the button.</summary>
+    [Fact]
+    public void A_click_off_the_bar_or_leaving_the_window_takes_the_keyboard_off_it()
+    {
+        using var bar = new Bar(true);
+        void Click(float x, float y)
+        {
+            bar.Host.Canvas.HandleDesktopPointerDown(x, y, W, H);
+            bar.Host.Canvas.HandleDesktopPointerUp(x, y, W, H);
+            bar.Settle();
+        }
+
+        bar.Alt();
+        Assert.Equal("File", bar.LitTitles);
+        Click(W - 20, H - 20); // empty page
+        Assert.Equal("", bar.LitTitles);
+
+        bar.Alt();
+        Assert.Equal("File", bar.LitTitles);
+        var button = Find(bar.Host.Canvas.Content as SkiaControl, c => c.AccessibilityRole == Aria.RoleButton && !c.GetAccessibilityPixelRect().IsEmpty)!;
+        var (x, y) = bar.Center(button);
+        Click(x, y);
+        Assert.Equal("", bar.LitTitles);
+
+        bar.Alt();
+        Assert.Equal("File", bar.LitTitles);
+        bar.Host.Canvas.OnWindowDeactivated();
+        bar.Settle();
+        Assert.Equal("", bar.LitTitles);
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
