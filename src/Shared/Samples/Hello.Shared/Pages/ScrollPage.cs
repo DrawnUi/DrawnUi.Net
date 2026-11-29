@@ -1,7 +1,6 @@
 using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Views;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 
@@ -164,7 +163,7 @@ public class ScrollPage : SkiaLayer
                                 Content = Rows(12, "Pull down"),
                             }
                             .Assign(out _refreshScroll)
-                            .Adapt(me => me.RefreshCommand = new System.Windows.Input.Command(StartRefresh)),
+                            .Adapt(me => me.RefreshCommand = new Command(StartRefresh)),
                             // Nested in a scrolling page the outer scroll wins a downward pan on this engine
                             // (harness-verified: standalone refreshes, nested does not), so the same command is
                             // reachable from a button too.

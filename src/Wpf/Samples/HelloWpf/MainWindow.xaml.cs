@@ -6,7 +6,6 @@ using Hello;
 using Hello.Pages;
 using SkiaSharp;
 using DrawnUi.Views;
-using Color = DrawnUi.Color;
 using Thickness = DrawnUi.Views.Thickness;
 
 namespace HelloWpf;
@@ -40,6 +39,7 @@ public partial class MainWindow : Window
         };
 
         var shell = new SkiaShell();
+        HelloHead.Shell = shell;
         // Ported pages register here as each module lands. The shell page needs the shell itself, so
         // the routes are attached after construction.
         shell.Routes = new Dictionary<string, Func<ShellArguments, SkiaControl>>

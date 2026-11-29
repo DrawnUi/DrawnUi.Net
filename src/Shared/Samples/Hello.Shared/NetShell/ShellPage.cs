@@ -2,7 +2,6 @@ using DrawnUi.Draw;
 using DrawnUi.Views;
 using DrawnUi.Infrastructure;
 using DrawnUi;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 

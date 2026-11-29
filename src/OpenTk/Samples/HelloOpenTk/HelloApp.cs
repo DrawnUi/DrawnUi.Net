@@ -8,7 +8,6 @@ using Hello.Pages;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using SkiaSharp;
-using Color = DrawnUi.Color;
 using Thickness = DrawnUi.Views.Thickness;
 
 namespace HelloOpenTk;
@@ -28,6 +27,7 @@ public static class HelloApp
     public static SkiaControl BuildContent()
     {
         var shell = new SkiaShell();
+        HelloHead.Shell = shell;
         // The Shapes and Shell pages need the shell itself, so the routes are attached after construction.
         shell.Routes = new Dictionary<string, Func<ShellArguments, SkiaControl>>
         {

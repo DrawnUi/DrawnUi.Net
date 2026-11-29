@@ -5,7 +5,6 @@ using DrawnUi.Testing;
 using DrawnUi.Views;
 using SkiaSharp;
 using Xunit;
-using Color = DrawnUi.Color;
 
 namespace DrawnUi.Net.Tests;
 

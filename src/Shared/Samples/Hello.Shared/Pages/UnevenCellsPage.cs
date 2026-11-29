@@ -2,7 +2,6 @@ using System.Windows.Input;
 using AppoMobi.Specials;
 using DrawnUi.Draw;
 using DrawnUi.Views;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 

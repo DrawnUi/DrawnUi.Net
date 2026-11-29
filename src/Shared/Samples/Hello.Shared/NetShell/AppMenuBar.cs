@@ -4,7 +4,6 @@ using DrawnUi.Models;
 using DrawnUi.Views;
 using SkiaSharp;
 
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 

@@ -2,7 +2,6 @@ using System.Diagnostics;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 
@@ -168,7 +167,7 @@ public class ImagesPage : SkiaLayer
                {
                    int running = manager.RunningCount, queued = manager.QueuedCount;
                    peak = Math.Max(peak, running);
-                   DrawnUi.MainThread.BeginInvokeOnMainThread(() =>
+                   MainThread.BeginInvokeOnMainThread(() =>
                    {
                        if (!done)
                            _queueStatus.Text = $"SkiaImageManager preload queue · running {running} · queued {queued} · peak {peak}";
@@ -179,7 +178,7 @@ public class ImagesPage : SkiaLayer
         }
 
         var elapsed = clock.ElapsedMilliseconds;
-        DrawnUi.MainThread.BeginInvokeOnMainThread(() =>
+        MainThread.BeginInvokeOnMainThread(() =>
         {
             done = true;
             _queueStatus.Text = $"SkiaImageManager preload queue · {PreloadSources.Count} loaded in {elapsed} ms · peak in flight {peak} (MaxParallelLoads={SkiaImageManager.MaxParallelLoads})";

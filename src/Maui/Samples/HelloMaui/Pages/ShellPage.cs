@@ -4,12 +4,12 @@ using DrawnUi.Infrastructure;
 using DrawnUi;
 using DrawnUi.Controls;
 
-namespace HelloMaui.Pages;
+namespace Hello.Pages;
 
 /// <summary>
 /// SkiaShell: pages with slide transitions, tabs with their own stacks, popups, modals, toasts and
 /// the Sandbox frosted-glass backdrop. Ported from HelloWpf / the React demo's ShellPage.tsx onto
-/// DrawnUi.Maui's own SkiaShell, which hosts this page (<see cref="HelloShell.Instance"/>).
+/// DrawnUi.Maui's own SkiaShell, which hosts this page (<see cref="HelloMaui.HelloShell.Instance"/>).
 /// </summary>
 public class ShellPage : SkiaLayer
 {
@@ -27,7 +27,7 @@ public class ShellPage : SkiaLayer
     /// <summary>Builds the page over the shell that hosts it.</summary>
     public ShellPage()
     {
-        _shell = HelloShell.Instance;
+        _shell = HelloMaui.HelloShell.Instance;
         HorizontalOptions = LayoutOptions.Fill;
         VerticalOptions = LayoutOptions.Fill;
 

@@ -3,7 +3,6 @@ using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 

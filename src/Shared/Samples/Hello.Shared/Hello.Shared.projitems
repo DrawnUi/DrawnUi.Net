@@ -8,10 +8,14 @@
   <PropertyGroup Label="Configuration">
     <Import_RootNamespace>Hello</Import_RootNamespace>
   </PropertyGroup>
-  <!-- The .NET Hello apps' screens (drawnui-hello-app): one copy for HelloWpf and HelloOpenTk. Each head adds its own
+  <!-- The .NET Hello apps' screens (drawnui-hello-app): one copy for HelloWpf, HelloOpenTk and HelloMaui. Each head adds its own
        HelloHead (name, head notes, minimized state) and its window / shell wiring. -->
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)UiTimer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Pages\*.cs" />
+  </ItemGroup>
+  <!-- written for DrawnUi.Net's SkiaShell (WPF, OpenTK); HelloMaui has its own ShellPage on DrawnUi.Maui's SkiaShell -->
+  <ItemGroup Condition="'$(UseMaui)' != 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)NetShell\*.cs" />
   </ItemGroup>
 </Project>

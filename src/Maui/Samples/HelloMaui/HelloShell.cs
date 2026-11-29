@@ -1,7 +1,8 @@
 ﻿using System.Reflection;
 using DrawnUi.Controls;
 using DrawnUi.Views;
-using HelloMaui.Pages;
+using Hello;
+using Hello.Pages;
 
 namespace HelloMaui;
 

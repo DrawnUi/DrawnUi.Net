@@ -6,7 +6,6 @@ using HelloOpenTk;
 using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
-using Color = DrawnUi.Color;
 using Style = DrawnUi.Draw.Style;
 using Setter = DrawnUi.Draw.Setter;
 

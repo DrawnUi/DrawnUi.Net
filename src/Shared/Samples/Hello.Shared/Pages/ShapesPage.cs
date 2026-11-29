@@ -1,7 +1,7 @@
+using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
-using Color = DrawnUi.Color;
 
 namespace Hello.Pages;
 
@@ -20,8 +20,8 @@ public class ShapesPage : SkiaLayer
         0.5, 0.76, 0.19, 1.0, 0.31, 0.61, 0.0, 0.38, 0.38, 0.38,
     };
 
-    /// <summary>Builds the page without a shell: the ContextMenu demo then shows no toast.</summary>
-    public ShapesPage() : this(null)
+    /// <summary>Builds the page with the head's app shell (<see cref="HelloHead.Shell"/>), which shows the ContextMenu demo's toast.</summary>
+    public ShapesPage() : this(HelloHead.Shell)
     {
     }
 
