@@ -218,6 +218,7 @@ public class DrawnUiWindow : GameWindow
     {
         base.OnMove(e);
         UpdateAtSpiWindow();
+        _canvas?.OnWindowMoved(); // menus and the tooltip in windows of their own close, as desktop menus do
     }
 
     protected override void OnFocusedChanged(FocusedChangedEventArgs e)
@@ -261,6 +262,10 @@ public class DrawnUiWindow : GameWindow
         if (DrawnView.IsWindowsThemeMessage((int)msg, lParam) && DrawnView.ReadWindowsSystemTheme() is { } theme)
             _canvas.SetSystemTheme(theme);
 
+        // a press on the title bar or the frame: menus and the tooltip close, as desktop menus do (a move closes them in OnMove)
+        if (msg is 0x00A1 /* WM_NCLBUTTONDOWN */ or 0x00A4 /* WM_NCRBUTTONDOWN */)
+            _canvas?.OnWindowMoved();
+
         if (_uiaProvider != null)
         {
             var uiaResult = _uiaProvider.HandleMessage(msg, wParam, lParam);
@@ -279,6 +284,7 @@ public class DrawnUiWindow : GameWindow
         GL.Viewport(0, 0, e.Width, e.Height);
         RecreateSurface(e.Width, e.Height);
         UpdateAtSpiWindow();
+        _canvas?.OnWindowMoved();
 
         // Linux (X11/Wayland) has no modal size loop: the render loop keeps running during a resize
         // and picks up the Repaint from RecreateSurface, so an extra (vsync-blocking) frame here would only add lag.

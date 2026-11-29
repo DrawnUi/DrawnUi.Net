@@ -1043,6 +1043,9 @@ namespace DrawnUi.Views
             var node = _keyboardFocusNode; // set from the UI thread
             if (node == null || !node.AccessibilityCanInteract) // no ring on a control the pointer cannot use right now
                 return;
+            // a menu line or a menu bar title shows the keyboard's place with its own selected look, as desktop menus do
+            if (node.AccessibilityRole is { } role && role.StartsWith(DrawnUi.Models.Aria.RoleMenuItem, StringComparison.Ordinal))
+                return;
 
             var rect = node.GetAccessibilityPixelRect(); // empty when not on screen
             if (rect.IsEmpty)

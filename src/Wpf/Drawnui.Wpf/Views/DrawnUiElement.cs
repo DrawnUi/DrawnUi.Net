@@ -871,6 +871,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     }
 
     private const int WM_MOUSEHWHEEL = 0x020E;
+    private const int WM_MOVE = 0x0003, WM_SIZE = 0x0005, WM_NCLBUTTONDOWN = 0x00A1, WM_NCRBUTTONDOWN = 0x00A4, WM_ENTERSIZEMOVE = 0x0231;
     private HwndSource _hwndSource;
 
     /// <summary>
@@ -881,6 +882,10 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     {
         if (DrawnView.IsWindowsThemeMessage(msg, lParam) && DrawnView.ReadWindowsSystemTheme() is { } theme)
             Canvas.SetSystemTheme(theme);
+
+        // a press on the title bar or the frame, a move or a resize: menus and the tooltip close, as desktop menus do
+        if (msg is WM_NCLBUTTONDOWN or WM_NCRBUTTONDOWN or WM_ENTERSIZEMOVE or WM_MOVE or WM_SIZE)
+            Canvas.OnWindowMoved();
 
         if (msg != WM_MOUSEHWHEEL || InputDisabled || !IsVisible)
             return IntPtr.Zero;
