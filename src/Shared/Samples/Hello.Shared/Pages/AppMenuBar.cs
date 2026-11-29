@@ -178,7 +178,8 @@ public sealed class AppMenuBar : SkiaShape
         var lines = new List<Line>
         {
             new("Home", string.IsNullOrEmpty(_route) ? null : () => _ = HelloHead.GoHomeAsync()),
-            new("Recent", Sub: RecentLines),
+            // dimmed until a screen was opened, as in native menus: the arrows pass it and Right goes on to Help
+            new("Recent", Sub: _recent.Count > 0 ? RecentLines : null),
         };
         if (HelloHead.CanSaveScreenshot)
         {
@@ -232,8 +233,6 @@ public sealed class AppMenuBar : SkiaShape
 
     private List<Line> RecentLines()
     {
-        if (_recent.Count == 0)
-            return new List<Line> { new("No recent screens") };
         return _recent.Select(route => new Line(TitleOf(route), () => OpenRecent(route))).ToList();
     }
 
@@ -356,6 +355,9 @@ public sealed class AppMenuBar : SkiaShape
     .OnHovered((me, on) =>
     {
         _hovered = on ? index : _hovered == index ? -1 : _hovered;
+        // a real move takes the highlight from the keyboard, as over the menu's lines
+        if (on && MouseTakesOver())
+            _keys = false;
         // while a menu is open, the mouse over another title opens that one
         if (on && IsOpen && _open != index && _open != Hamburger && MouseTakesOver())
         {
@@ -399,9 +401,12 @@ public sealed class AppMenuBar : SkiaShape
         foreach (var index in Enumerable.Range(0, _titles.Length).Append(Hamburger))
         {
             var node = TitleNode(index);
-            var strong = index == open || index == _title;
+            // one selection at a time: an open menu's title hands the selected look to the line the keyboard lit in it
+            // and keeps the open (hover) look until the selection comes back to the bar
+            var litInside = index == open && _keys && _lit >= 0;
+            var strong = !litInside && (index == open || index == _title);
             var hover = !strong && !_keys && index == _hovered;
-            node.BackgroundColor = strong ? Selected : hover ? Hover : Colors.Transparent;
+            node.BackgroundColor = strong ? Selected : index == open || hover ? Hover : Colors.Transparent;
             node.AccessibilityIsExpanded = index == open;
         }
     }
@@ -787,6 +792,7 @@ public sealed class AppMenuBar : SkiaShape
             var lit = i == _lit;
             _lines[i].View.BackgroundColor = lit && _keys ? Selected : lit ? LineHover : Colors.Transparent;
         }
+        PaintBar(); // the open title gives up the selected look while the keyboard lights a line
     }
 
     private void OnPopupWindowClosed(object sender, PopupId id)

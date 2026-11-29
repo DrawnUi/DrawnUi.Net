@@ -121,14 +121,11 @@ public class AppMenuBarTests
         using var app = new App(1000);
         Assert.False(app.HamburgerShown);
 
-        // nothing opened yet: Recent keeps its "›" and opens nothing
+        // nothing opened yet: Recent is dimmed, as in native menus, and opens nothing
         app.Alt(InputKey.KeyF);
         Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines);
         var recent = Find(app.Menu, c => c.AccessibilityLabel == "Recent");
-        Assert.True(recent.AccessibilityCanInteract);
-        Assert.NotNull(Find(recent, c => c is SkiaLabel { Text: "›" }));
-        app.Press(InputKey.Enter); // Home is dimmed on the catalog: the first line lit is Recent
-        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines);
+        Assert.False(recent.AccessibilityCanInteract);
         var at = recent.GetAccessibilityPixelRect();
         app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 1000, 700);
         app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 1000, 700);
@@ -149,6 +146,44 @@ public class AppMenuBarTests
     }
 
     /// <summary>File > Home goes back to the catalog from a screen; on the catalog it is dimmed.</summary>
+    [Fact]
+    public void One_selection_at_a_time_the_open_title_hands_it_to_the_lit_line()
+    {
+        var selected = Color.Parse("#0D6EFD");
+        using var app = new App(1000);
+        app.Go("images");
+        var file = Find(app.Bar, c => c.AccessibilityLabel == "File");
+        int Blue()
+        {
+            var n = 0;
+            void Count(SkiaControl c) { if (c == null) return; if (Equals(c.BackgroundColor, selected)) n++; foreach (var v in c.Views) Count(v); }
+            Count(app.Bar);
+            if (app.Host.Canvas.HasPopupWindows) Count(app.Host.Canvas.TopPopupWindow);
+            return n;
+        }
+
+        app.Alt(InputKey.KeyF); // File open from the keyboard, its first line lit: the line is the one selection
+        Assert.Equal(1, Blue());
+        Assert.NotEqual(selected, file.BackgroundColor);
+        app.Press(InputKey.ArrowLeft); // Help open, About lit: still one
+        Assert.Equal(1, Blue());
+        app.Press(InputKey.Escape); // menu closed, the keyboard back on the title: the title is the selection
+        Assert.Equal(1, Blue());
+        app.Press(InputKey.Escape);
+    }
+
+    [Fact]
+    public void On_the_catalog_right_from_file_goes_on_to_help()
+    {
+        using var app = new App(1000); // no screen opened yet: Recent has nothing and is dimmed
+        app.Alt(InputKey.KeyF);
+        Assert.DoesNotContain("Recent", app.Menu.Views.Where(v => v.AccessibilityCanInteract && v.AccessibilityRole == Aria.RoleMenuItem).Select(v => v.AccessibilityLabel));
+        app.Press(InputKey.ArrowRight);
+        Assert.Contains("About", app.Lines);
+        app.Press(InputKey.Escape);
+        app.Press(InputKey.Escape);
+    }
+
     [Fact]
     public void File_home_goes_back_to_the_catalog()
     {
@@ -241,7 +276,7 @@ public class AppMenuBarTests
         app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 400, 700);
         app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 400, 700);
         app.Settle();
-        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
+        Assert.Equal("Home | Recent | Save screenshot | Exit | About", app.Lines);
 
         app.Host.Canvas.HandleDesktopPointerDown(390, 600, 400, 700); // the dimmed page right of the drawer
         app.Host.Canvas.HandleDesktopPointerUp(390, 600, 400, 700);
@@ -270,7 +305,7 @@ public class AppMenuBarTests
         app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 1000, 700);
         app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 1000, 700);
         app.Settle();
-        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
+        Assert.Equal("Home | Recent | Save screenshot | Exit | About", app.Lines);
     }
 
     [Fact]
@@ -286,7 +321,7 @@ public class AppMenuBarTests
         }
 
         Click(at.MidX, at.MidY);
-        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
+        Assert.Equal("Home | Recent | Save screenshot | Exit | About", app.Lines);
         Click(100, 650); // inside the drawer, below its lines
         Assert.Equal("", app.Lines);
 
@@ -301,7 +336,7 @@ public class AppMenuBarTests
     {
         using var app = new App(400);
         app.Alt(InputKey.KeyH);
-        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
+        Assert.Equal("Home | Recent | Save screenshot | Exit | About", app.Lines);
         app.Press(InputKey.Escape);
         Assert.Equal("", app.Lines);
         Assert.False(app.Bar.DrawerLayer.Views[0].IsVisible);
