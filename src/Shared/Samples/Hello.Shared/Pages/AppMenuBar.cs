@@ -249,10 +249,25 @@ public sealed class AppMenuBar : SkiaShape
 
     private SkiaControl _aboutView;
 
+    private int _aboutDepth; // the shell's popup count with About open
+
+    // About is shown: it also closes without CloseAbout (a tap on the dimmed page, the shell's own Escape)
+    private bool AboutOpen
+    {
+        get
+        {
+            if (_aboutView != null && HelloHead.PopupsCount >= _aboutDepth)
+                return true;
+            _aboutView = null;
+            return false;
+        }
+    }
+
     private void ShowAbout()
     {
-        if (_aboutView != null)
+        if (AboutOpen)
             return;
+        _aboutDepth = HelloHead.PopupsCount + 1;
         HelloHead.OpenPopup(new SkiaShape
         {
             CornerRadius = 12,
@@ -947,7 +962,7 @@ public sealed class AppMenuBar : SkiaShape
         if (Suspended)
             return;
 
-        if (_aboutView != null)
+        if (AboutOpen)
         {
             // the key that opened it (Enter on About) was already used by the canvas
             if (!KeyboardManager.IsKeyHandled && key is InputKey.Escape or InputKey.Enter)

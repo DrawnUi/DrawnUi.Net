@@ -11,6 +11,11 @@
         <ApplicationIcon>icon.ico</ApplicationIcon>
     </PropertyGroup>
 
+    <!-- the window's own icon (title bar, taskbar), so the taskbar never shows a stale cached exe icon -->
+    <ItemGroup>
+        <Resource Include="icon.ico" />
+    </ItemGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\..\Drawnui.Wpf\DrawnUi.Wpf.csproj" />
         <ProjectReference Include="..\..\Addons\DrawnUi.Wpf.Game\DrawnUi.Wpf.Game.csproj" />

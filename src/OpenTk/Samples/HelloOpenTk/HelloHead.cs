@@ -56,6 +56,8 @@ public static class HelloHead
 
     public static void ClosePopup() => _ = Shell.ClosePopupAsync();
 
+    public static int PopupsCount => Shell.PopupsCount;
+
     /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
     public const bool HasEmojiFont = true;
 

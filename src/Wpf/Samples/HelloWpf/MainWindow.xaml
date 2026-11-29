@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
         Title="DrawnUI for WPF"
+        Icon="icon.ico"
         Width="980" Height="820"
         Background="#212529">
 

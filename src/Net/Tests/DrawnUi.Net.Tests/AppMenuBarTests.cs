@@ -189,6 +189,27 @@ public class AppMenuBarTests
         Assert.Equal(0, app.Shell.PopupsCount);
     }
 
+    /// <summary>About closed by a tap on the dimmed page (not its OK button) opens again, and the keys still reach the bar.</summary>
+    [Fact]
+    public void Help_about_closed_by_a_tap_outside_opens_again()
+    {
+        using var app = new App(1000);
+        app.Alt(InputKey.KeyH);
+        app.Press(InputKey.Enter);
+        Assert.Equal(1, app.Shell.PopupsCount);
+        app.Host.Canvas.HandleDesktopPointerDown(20, 650, 1000, 700); // the dimmed page around the dialog
+        app.Host.Canvas.HandleDesktopPointerUp(20, 650, 1000, 700);
+        for (var i = 0; i < 60 && app.Shell.PopupsCount > 0; i++)
+            app.Host.RenderFrame(16);
+        app.Settle();
+        Assert.Equal(0, app.Shell.PopupsCount);
+
+        app.Alt(InputKey.KeyH);
+        Assert.Equal("About", app.Lines); // the keys reach the bar again
+        app.Press(InputKey.Enter);
+        Assert.Equal(1, app.Shell.PopupsCount); // and About opens again
+    }
+
     [Fact]
     public void A_narrow_window_opens_a_full_height_drawer_holding_both_menus()
     {
