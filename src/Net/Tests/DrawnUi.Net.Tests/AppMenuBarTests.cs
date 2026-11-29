@@ -4,6 +4,7 @@ using DrawnUi.Models;
 using DrawnUi.Testing;
 using DrawnUi.Views;
 using Hello.Pages;
+using SkiaSharp;
 using Xunit;
 
 namespace DrawnUi.Net.Tests;
@@ -142,7 +143,7 @@ public class AppMenuBarTests
         app.Alt(InputKey.KeyF); // Home lit (a screen is open)
         app.Press(InputKey.ArrowDown);
         app.Press(InputKey.Enter); // Recent: Enter leads into it too
-        Assert.Equal("Back to File | SVG | Images", app.Lines);
+        Assert.Equal("SVG | Images", app.Lines);
     }
 
     /// <summary>File > Home goes back to the catalog from a screen; on the catalog it is dimmed.</summary>
@@ -193,7 +194,85 @@ public class AppMenuBarTests
         app.Home();
         app.Alt(InputKey.KeyF); // Home dimmed on the catalog: Recent lit
         app.Press(InputKey.ArrowRight); // into Recent, its first screen lit
-        Assert.Equal("Back to File | Images", app.Lines);
+        Assert.Equal("Images", app.Lines);
+        app.Press(InputKey.Enter);
+        Assert.Equal("", app.Lines);
+        Assert.EndsWith("images", app.Shell.Route ?? "");
+    }
+
+    /// <summary>A line that leads further opens its submenu in its own popup beside it under the mouse, as native menus
+    /// do: the menu stays open, the submenu's first line level with its line; another line closes it.</summary>
+    sealed class OwnWindows : IPopupWindowHost
+    {
+        public SKRect ScreenBounds() => new(0, 0, 3000, 2000);
+        public readonly Dictionary<PopupId, SKRect> Shown = new(); // canvas points
+        public void ShowPopup(PopupId id, SKImage image, SKRect canvasRect) { image.Dispose(); Shown[id] = canvasRect; }
+        public void HidePopup(PopupId id) => Shown.Remove(id);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)] // the desktop heads: each popup in its own window
+    public void Hovering_recent_opens_its_submenu_beside_it_and_the_menu_stays(bool ownWindows)
+    {
+        using var app = new App(1000);
+        var windows = new OwnWindows();
+        if (ownWindows)
+            app.Host.Canvas.PopupWindowHost = windows;
+        app.Go("images");
+        app.Home();
+        var file = Find(app.Bar, c => c.AccessibilityLabel == "File");
+        var at = file.GetAccessibilityPixelRect();
+        app.MoveMouse(at.MidX, at.MidY);
+        app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 1000, 700);
+        app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 1000, 700);
+        app.Settle();
+        var menu = app.Menu;
+        var recent = Find(menu, c => c.AccessibilityLabel == "Recent").GetAccessibilityPixelRect();
+        app.MoveMouse(recent.MidX - 20, recent.MidY);
+        app.MoveMouse(recent.MidX, recent.MidY);
+
+        Assert.Equal("Images", app.Lines); // the submenu is the top popup now
+        if (ownWindows)
+        {
+            // each in its own window: the submenu's window starts at the menu's right edge, level with Recent
+            Assert.Equal(2, windows.Shown.Count);
+            var rects = windows.Shown.Values.OrderBy(x => x.Left).ToList();
+            Assert.InRange(rects[1].Left, rects[0].Right - 3, rects[0].Right + 3);
+        }
+        else
+        {
+            var sub = app.Menu.GetAccessibilityPixelRect();
+            var parent = menu.GetAccessibilityPixelRect();
+            Assert.InRange(sub.Left, parent.Right - 3, parent.Right + 3);
+            var first = Find(app.Menu, c => c.AccessibilityLabel == "Images").GetAccessibilityPixelRect();
+            Assert.InRange(first.Top, recent.Top - 3, recent.Top + 3);
+        }
+        Assert.NotNull(Find(menu, c => c.AccessibilityLabel == "Home")); // the menu stays open
+
+        var save = Find(menu, c => c.AccessibilityLabel == "Save screenshot").GetAccessibilityPixelRect();
+        app.MoveMouse(save.MidX, save.MidY);
+        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines); // another line closes the submenu
+        app.Press(InputKey.Escape);
+        app.Press(InputKey.Escape);
+    }
+
+    /// <summary>By keyboard: Right opens the submenu on its first line, Left and Escape close it only, Enter picks.</summary>
+    [Fact]
+    public void Right_opens_the_submenu_left_and_escape_go_back_to_its_line()
+    {
+        using var app = new App(1000);
+        app.Go("images");
+        app.Home();
+        app.Alt(InputKey.KeyF); // Recent lit (Home dimmed on the catalog)
+        app.Press(InputKey.ArrowRight);
+        Assert.Equal("Images", app.Lines);
+        app.Press(InputKey.ArrowLeft);
+        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines);
+        app.Press(InputKey.ArrowRight);
+        app.Press(InputKey.Escape);
+        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines);
+        app.Press(InputKey.ArrowRight);
         app.Press(InputKey.Enter);
         Assert.Equal("", app.Lines);
         Assert.EndsWith("images", app.Shell.Route ?? "");
