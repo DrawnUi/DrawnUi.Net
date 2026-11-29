@@ -153,6 +153,7 @@ public sealed class AppMenuBar : SkiaShape
         {
             Superview.PopupWindowClosed -= OnPopupWindowClosed;
             Superview.WindowActiveChanged -= OnWindowActiveChanged;
+            Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
         }
         base.OnDisposing();
     }
@@ -789,6 +790,28 @@ public sealed class AppMenuBar : SkiaShape
         _back = Superview.KeyboardFocusNode as SkiaControl;
         Superview.WindowActiveChanged -= OnWindowActiveChanged;
         Superview.WindowActiveChanged += OnWindowActiveChanged;
+        Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
+        Superview.AccessibilityManager.FocusChanged += OnFocusMoved;
+    }
+
+    // Tab (or a screen reader) moved the keyboard focus off the bar and its menus: the bar lets go and leaves the
+    // focus where it went, as desktop menu bars do
+    private void OnFocusMoved(ISkiaAccessibilityNode node)
+    {
+        if (!_onBar || node is not SkiaControl control || IsMenuNode(control))
+            return;
+        _onBar = false;
+        LeaveBar();
+    }
+
+    private bool IsMenuNode(SkiaControl control)
+    {
+        for (var c = control; c != null; c = c.Parent as SkiaControl)
+        {
+            if (c.AccessibilityRole is { } role && role.StartsWith(Aria.RoleMenu, StringComparison.Ordinal) || ReferenceEquals(c, _aboutView))
+                return true;
+        }
+        return false;
     }
 
     // another window took the keyboard: the bar lets go of it, as desktop menu bars do
@@ -801,7 +824,10 @@ public sealed class AppMenuBar : SkiaShape
     private void LeaveBar()
     {
         if (Superview != null)
+        {
             Superview.WindowActiveChanged -= OnWindowActiveChanged;
+            Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
+        }
         CloseMenu();
         _title = -1;
         _keys = false;

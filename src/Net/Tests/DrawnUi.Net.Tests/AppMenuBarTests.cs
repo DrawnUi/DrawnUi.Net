@@ -291,6 +291,23 @@ public class AppMenuBarTests
         Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
     }
 
+    /// <summary>Alt alone, then Tab: the keyboard leaves the bar for the page, and the bar shows nothing lit.</summary>
+    [Fact]
+    public void Tab_takes_the_keyboard_off_the_bar()
+    {
+        using var app = new App(1000);
+        var file = Find(app.Bar, c => c.AccessibilityLabel == "File");
+        app.Shell.RootContent.AddSubView(new SkiaShape { WidthRequest = 100, HeightRequest = 60, AccessibilityRole = Aria.RoleButton, AccessibilityLabel = "Card", AccessibilityCanInteract = true });
+        app.Settle();
+        KeyboardManager.KeyboardPressed(InputKey.AltLeft);
+        KeyboardManager.KeyboardReleased(InputKey.AltLeft);
+        app.Settle();
+        Assert.NotEqual(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
+        app.Press(InputKey.Tab);
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
+        Assert.Equal("", app.Lines);
+    }
+
     [Fact]
     public void A_line_the_mouse_lit_clears_when_the_mouse_leaves()
     {
