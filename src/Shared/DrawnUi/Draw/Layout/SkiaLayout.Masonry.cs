@@ -104,12 +104,12 @@ public partial class SkiaLayout
     }
 
     /// <summary>
-    /// Column width of a masonry, the same as a Wrap with <see cref="Split"/> columns.
+    /// Column width of a masonry, whole pixels rounded down so the columns and their spacing fit the width.
     /// </summary>
     private float GetMasonryColumnWidth(float width, int columns, float scale)
     {
         return columns > 1
-            ? (float)Math.Round((width - (columns - 1) * Spacing * scale) / columns)
+            ? (float)Math.Floor((width - (columns - 1) * Spacing * scale) / columns) // down: the last column never ends past the width
             : width;
     }
 
