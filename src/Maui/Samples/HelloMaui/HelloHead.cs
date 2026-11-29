@@ -59,6 +59,8 @@ public static class HelloHead
 
     public static void ClosePopup() => _ = Shell.ClosePopupAsync(true);
 
+    public static int PopupsCount => Shell.Popups.NavigationStack.Count;
+
     /// <summary>The FontEmoji fallback face is registered (Text page): Windows only, see MauiProgram.</summary>
 #if WINDOWS
     public const bool HasEmojiFont = true;
