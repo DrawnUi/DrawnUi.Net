@@ -40,7 +40,7 @@ public class SplitChangeRelayoutTests
         Assert.Equal(columns, lefts);
         var expected = (width - (columns - 1) * 16f) / columns;
         Assert.Equal(expected, layout.Views[0].DrawingRect.Width, 1.5);
-        Assert.All(layout.Views, v => Assert.True(v.DrawingRect.Right <= width + 1.5, $"cut (columns are rounded to whole pixels): right {v.DrawingRect.Right} of {width}"));
+        Assert.All(layout.Views, v => Assert.True(v.DrawingRect.Right <= width + 0.01, $"past the width: right {v.DrawingRect.Right} of {width}"));
     }
 
     /// <summary>A templated masonry counts its columns the same way, and follows a MinimumColumnWidth change.</summary>
