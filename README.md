@@ -95,7 +95,8 @@ Please star ⭐ if you like it!
   * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
   * The packages target .NET 10 and .NET 11. .NET 9 apps keep the 1.10.9.6 packages, the last ones with .NET 9 targets.
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
-  * SkiaMasonry with `Split = 0` fits as many columns as the cells' `MinimumWidthRequest` allows and recomputes them on resize: one column on a phone, more on a desktop.
+  * SkiaMasonry with `Split = 0` fits as many columns as its `MinimumColumnWidth` allows and recomputes them on resize: one column on a phone, more on a desktop.
+  * A menu line that puts the keyboard on another control leaves it there when the menu closes.
   * Changing `Split` lays out a layout with plain children again.
   * Desktop: menus and tooltips close when the window is moved, resized or its title bar is pressed (WPF, OpenTK, MAUI Windows).
   * Menu lines show the keyboard position with their highlight, without a focus ring.
