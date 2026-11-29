@@ -81,6 +81,18 @@ namespace DrawnUi.Views
         }
 
         /// <summary>
+        /// The app's window is being moved or resized, or its title bar was pressed: the popup windows and the tooltip
+        /// close, as desktop menus do. Shown in windows of their own, they would stay behind where they opened. The
+        /// desktop heads call it from their window's messages.
+        /// </summary>
+        public void OnWindowMoved()
+        {
+            if (_popupLayer?.HasInteractive == true || _popupLayer?.IsVisible == true)
+                ClosePopupWindows();
+            CloseTooltipOnInput();
+        }
+
+        /// <summary>
         /// The app's window became the active window again (it has the keyboard). The desktop heads call it from their
         /// window's activation.
         /// </summary>

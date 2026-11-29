@@ -86,6 +86,13 @@ namespace DrawnUi.Views
         /// </summary>
         private Microsoft.UI.Xaml.Window _activationWindow;
 
+        // the window moved or was resized: menus and the tooltip in windows of their own close, as desktop menus do
+        private void OnPlatformWindowChanged(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowChangedEventArgs e)
+        {
+            if (e.DidPositionChange || e.DidSizeChange)
+                OnWindowMoved();
+        }
+
         private void OnPlatformWindowActivated(object sender, Microsoft.UI.Xaml.WindowActivatedEventArgs e)
         {
             if (e.WindowActivationState == Microsoft.UI.Xaml.WindowActivationState.Deactivated)
@@ -108,9 +115,13 @@ namespace DrawnUi.Views
             if (Handler?.MauiContext?.GetPlatformWindow() is { } platformWindow && !ReferenceEquals(platformWindow, _activationWindow))
             {
                 if (_activationWindow != null)
+                {
                     _activationWindow.Activated -= OnPlatformWindowActivated;
+                    _activationWindow.AppWindow.Changed -= OnPlatformWindowChanged;
+                }
                 _activationWindow = platformWindow;
                 platformWindow.Activated += OnPlatformWindowActivated;
+                platformWindow.AppWindow.Changed += OnPlatformWindowChanged;
             }
 
             (double X, double Y) CanvasOrigin()
@@ -875,6 +886,7 @@ namespace DrawnUi.Views
                 if (_activationWindow != null)
                 {
                     _activationWindow.Activated -= OnPlatformWindowActivated;
+                    _activationWindow.AppWindow.Changed -= OnPlatformWindowChanged;
                     _activationWindow = null;
                 }
                 if (Handler?.PlatformView is FrameworkElement element)
