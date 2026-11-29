@@ -888,9 +888,12 @@ public sealed class AppMenuBar : SkiaShape
     private void LetGoOnPress()
     {
         _onBar = false;
-        if (Superview?.KeyboardFocusNode is SkiaControl node && IsMenuNode(node))
-            Superview.KeyboardFocusNode = null;
+        var canvas = Superview;
+        if (canvas?.KeyboardFocusNode is SkiaControl node && IsMenuNode(node))
+            canvas.KeyboardFocusNode = null;
         LeaveBar();
+        if (canvas?.AccessibilityManager.FocusedNode is SkiaControl reader && IsMenuNode(reader))
+            canvas.AccessibilityManager.NotifyFocused(null);
     }
 
     private bool IsMenuNode(SkiaControl control)
