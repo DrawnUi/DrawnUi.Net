@@ -29,7 +29,7 @@ namespace DrawnUi.Views
                 AddSubView(_popupLayer);
             }
 
-            var popup = new PopupWindow(new PopupId(++_popupNextId), content, anchor, options);
+            var popup = new PopupWindow(new PopupId(++_popupNextId), content, anchor, options) { FocusRequestSerial = FocusRequestSerial };
 
             // opened from the keyboard (Enter on a focused control, Alt+F): the popup takes the keyboard focus, as
             // native menus do, and gives it back to what opened it when it closes
@@ -296,6 +296,9 @@ namespace DrawnUi.Views
         /// <summary>Opened from the keyboard: the node that gets the keyboard focus back when it closes with the focus inside.</summary>
         public ISkiaAccessibilityNode ReturnFocus { get; set; }
 
+        /// <summary>The canvas' focus request count when it opened: a request while it was open wins over <see cref="ReturnFocus"/>.</summary>
+        public int FocusRequestSerial { get; set; }
+
         /// <summary>Where its own window last showed it, canvas pixels; empty when not shown in a window.</summary>
         public SKRect ShownAt { get; set; }
         public PopupAnchor Anchor { get; }
@@ -410,7 +413,21 @@ namespace DrawnUi.Views
 
             // its nodes leave screen readers and keyboard navigation in the next frame, not at the next timed rebuild
             manager.ForceRebuildOnNextFrame();
-            if (hadKeyboard)
+            // the app put the keyboard on a control outside the popup while it was open (a line focusing the field it
+            // acts on, also one that had it already): the focus stays there, never back on the opener
+            var asked = _canvas.FocusRequestSerial != popup.FocusRequestSerial ? _canvas.FocusRequested : null;
+            if (asked is { IsDisposed: false } && ReferenceEquals(_canvas.FocusedChild, asked) && !IsInside(asked, popup.Root))
+            {
+                if (hadKeyboard && asked.AccessibilityRole != null)
+                    manager.RequestFocusReturn(asked); // the screen reader follows the app's control
+                else if (focus is SkiaControl onLine && IsInside(onLine, popup.Root))
+                {
+                    if (ReferenceEquals(_canvas.KeyboardFocusNode, focus))
+                        _canvas.KeyboardFocusNode = null;
+                    manager.NotifyFocused(null);
+                }
+            }
+            else if (hadKeyboard)
                 manager.RequestFocusReturn(popup.ReturnFocus);
             _canvas.Update();
 

@@ -3313,8 +3313,13 @@ namespace DrawnUi.Views
 
         public void ReportFocus(ISkiaGestureListener value, ISkiaGestureListener setter = null)
         {
-            if (value == _focusedChild || _reportingFocus || FocusLocked)
+            if (_reportingFocus || FocusLocked)
                 return;
+            if (value == _focusedChild)
+            {
+                NoteFocusRequest(value); // asked again for the control that has it: still the app's choice
+                return;
+            }
 
             System.Diagnostics.Debug.WriteLine($"[Canvas] ReportFocus {value} from {setter}");
 
@@ -3340,6 +3345,7 @@ namespace DrawnUi.Views
                 }
 
                 _focusedChild = value;
+                NoteFocusRequest(value);
                 Debug.WriteLine($"[FOCUSED] DrawnView ReportFocus to {_focusedChild}");
 
                 if (value != null)
@@ -3357,6 +3363,20 @@ namespace DrawnUi.Views
             finally
             {
                 _reportingFocus = false;
+            }
+        }
+
+        // Counts the focus requests that put the keyboard on a control (FocusedChild, a field focusing itself), with the
+        // last one: a popup closing after one does not give the focus back to its opener (drawnui-cross 6ct).
+        internal int FocusRequestSerial;
+        internal SkiaControl FocusRequested;
+
+        private void NoteFocusRequest(ISkiaGestureListener value)
+        {
+            if (value is SkiaControl control)
+            {
+                FocusRequestSerial++;
+                FocusRequested = control;
             }
         }
 
