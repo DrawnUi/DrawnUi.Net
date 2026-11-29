@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace DrawnUi.Draw;
 
@@ -83,6 +83,9 @@ public partial class SkiaScroll
     /// Had no panning just down+up with velocity more than threshold
     /// </summary>
     protected bool WasSwiping { get; set; }
+
+    // this press moved the content (set when panning starts, cleared on Down): its tap goes to no child
+    private bool _pannedThisPress;
 
     public bool IsUserFocused
     {
@@ -400,6 +403,7 @@ public partial class SkiaScroll
 
             // scroll chaining: a new gesture, decided again when it starts to drag
             _touchedInnerScroll = null;
+            _pannedThisPress = false;
             _dragDecided = false;
             _dragOwnedByInner = false;
             if (RespondsToGestures)
@@ -512,8 +516,12 @@ public partial class SkiaScroll
             }
         }
 
+        // a tap of a press this scroll panned (and maybe flung) is no tap, also when it arrives after Up (Android
+        // sends its own Tapped after Up for a press it saw as a micro-pan): Up already ended the pan
+        var tapAfterPan = args.Type == TouchActionResult.Tapped && _pannedThisPress;
+
         if (args.Type == TouchActionResult.Up ||
-            !IsUserPanning && (wrongDirection
+            !IsUserPanning && !tapAfterPan && (wrongDirection
                                || args.Type == TouchActionResult.Tapped || !RespondsToGestures))
         {
             var childConsumed = PassToChildren();
@@ -570,7 +578,7 @@ public partial class SkiaScroll
             {
                 case TouchActionResult.Tapped:
                     //case TouchActionResult.LongPressing:
-                    if (!passedToChildren && !IsUserPanning)
+                    if (!passedToChildren && !IsUserPanning && !tapAfterPan)
                     {
                         ResetPan();
                         //_panningStartOffsetPts = new(InternalViewportOffset.Units.X, InternalViewportOffset.Units.Y);
@@ -647,6 +655,7 @@ public partial class SkiaScroll
                         // panning already: the gesture is ours until Up. A move the other way is still consumed and
                         // applied along our axis; dropping it handed it to a parent (a side drawer slid away mid-scroll)
                         IsUserPanning = true;
+                        _pannedThisPress = true;
 
                         // arrival time, NOT now: a burst drained after a long frame must age out instead of
                         // seeding a fling from a flick that ended seconds ago
@@ -916,7 +925,7 @@ public partial class SkiaScroll
             return consumed;
         }
 
-        if (!passedToChildren) //will not pass when panning
+        if (!passedToChildren && !tapAfterPan) //will not pass when panning
         {
             return PassToChildren();
         }
