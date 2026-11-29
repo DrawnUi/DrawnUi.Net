@@ -91,4 +91,5 @@ var nativeSettings = new NativeWindowSettings
 
 using var window = new HelloWindow(new GameWindowSettings { UpdateFrequency = 0 }, nativeSettings, canvas);
 HelloApp.Window = window;
+Hello.HelloHead.CloseWindow = window.Close;
 window.Run();

@@ -1,3 +1,4 @@
+using System.IO;
 using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Models;
@@ -80,7 +81,7 @@ public sealed class AppMenuBar : SkiaShape
         _appName = appName;
         _menus = new[]
         {
-            new Menu("File", InputKey.KeyF, () => new List<Line> { new("Recent", Sub: RecentLines) }),
+            new Menu("File", InputKey.KeyF, FileLines),
             new Menu("Help", InputKey.KeyH, () => new List<Line> { new("About", ShowAbout) }),
         };
         _titles = new MenuNode[_menus.Length];
@@ -169,6 +170,64 @@ public sealed class AppMenuBar : SkiaShape
         _recent.Insert(0, route);
         if (_recent.Count > 5)
             _recent.RemoveAt(5);
+    }
+
+    /// <summary>File: Home, Recent; Save screenshot and Exit where the head can (desktop windows).</summary>
+    private List<Line> FileLines()
+    {
+        var lines = new List<Line>
+        {
+            new("Home", string.IsNullOrEmpty(_route) ? null : () => _ = HelloHead.GoHomeAsync()),
+            new("Recent", Sub: RecentLines),
+        };
+        if (HelloHead.CanSaveScreenshot)
+        {
+            lines.Add(new(null));
+            lines.Add(new("Save screenshot", SaveScreenshot));
+        }
+        if (HelloHead.CanExit)
+        {
+            lines.Add(new(null));
+            lines.Add(new("Exit", HelloHead.Exit));
+        }
+        return lines;
+    }
+
+    /// <summary>The window's picture as a PNG in Pictures\DrawnUI, the path in a toast.</summary>
+    private async void SaveScreenshot()
+    {
+        var canvas = Superview;
+        if (canvas == null)
+            return;
+        await Task.Delay(300); // the menu or the drawer leaves first, so the picture shows the screen alone
+        canvas.TakeScreenShot(image =>
+        {
+            // on the drawing thread: only the pixels are read here, the file is written off it
+            using (image)
+            {
+                var pixels = image.ToRasterImage(true);
+                Task.Run(() =>
+                {
+                    try
+                    {
+                        using (pixels)
+                        using (var png = pixels.Encode(SKEncodedImageFormat.Png, 100))
+                        {
+                            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "DrawnUI");
+                            Directory.CreateDirectory(folder);
+                            var path = Path.Combine(folder, $"{HelloHead.Title.Replace(' ', '-')}-{DateTime.Now:yyyyMMdd-HHmmss}.png");
+                            using (var file = File.Create(path))
+                                png.SaveTo(file);
+                            MainThread.BeginInvokeOnMainThread(() => HelloHead.Toast($"Screenshot saved to {path}"));
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        MainThread.BeginInvokeOnMainThread(() => HelloHead.Toast($"Screenshot not saved: {e.Message}"));
+                    }
+                });
+            }
+        });
     }
 
     private List<Line> RecentLines()
@@ -477,6 +536,11 @@ public sealed class AppMenuBar : SkiaShape
             });
             foreach (var line in _menus[m].Lines())
             {
+                if (line.Text == null)
+                {
+                    _drawerStack.AddSubView(Separator());
+                    continue;
+                }
                 if (line.Sub == null)
                 {
                     _drawerStack.AddSubView(LineView(line, back: false));

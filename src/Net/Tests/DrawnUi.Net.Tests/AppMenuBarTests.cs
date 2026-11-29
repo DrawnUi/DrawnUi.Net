@@ -123,17 +123,17 @@ public class AppMenuBarTests
 
         // nothing opened yet: Recent keeps its "›" and opens nothing
         app.Alt(InputKey.KeyF);
-        Assert.Equal("Recent", app.Lines);
+        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines);
         var recent = Find(app.Menu, c => c.AccessibilityLabel == "Recent");
         Assert.True(recent.AccessibilityCanInteract);
         Assert.NotNull(Find(recent, c => c is SkiaLabel { Text: "›" }));
-        app.Press(InputKey.Enter);
-        Assert.Equal("Recent", app.Lines);
+        app.Press(InputKey.Enter); // Home is dimmed on the catalog: the first line lit is Recent
+        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines);
         var at = recent.GetAccessibilityPixelRect();
         app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 1000, 700);
         app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 1000, 700);
         app.Settle();
-        Assert.Equal("Recent", app.Lines); // a click on it does not open an empty level either
+        Assert.Equal("Home | Recent | Save screenshot | Exit", app.Lines); // a click on it does not open an empty level either
         app.Press(InputKey.Escape); // closes the menu
         app.Press(InputKey.Escape); // leaves the bar
         Assert.Equal("", app.Lines);
@@ -142,9 +142,26 @@ public class AppMenuBarTests
         app.Home();
         app.Go("svg");
 
-        app.Alt(InputKey.KeyF);
+        app.Alt(InputKey.KeyF); // Home lit (a screen is open)
+        app.Press(InputKey.ArrowDown);
         app.Press(InputKey.Enter); // Recent: Enter leads into it too
         Assert.Equal("Back to File | SVG | Images", app.Lines);
+    }
+
+    /// <summary>File > Home goes back to the catalog from a screen; on the catalog it is dimmed.</summary>
+    [Fact]
+    public void File_home_goes_back_to_the_catalog()
+    {
+        using var app = new App(1000);
+        app.Go("images");
+        app.Alt(InputKey.KeyF);
+        Assert.True(Find(app.Menu, c => c.AccessibilityLabel == "Home").AccessibilityCanInteract);
+        app.Press(InputKey.Enter); // Home is the first line, lit
+        for (var i = 0; i < 300 && app.Shell.NavigationStack.Count > 0; i++)
+            app.Host.RenderFrame(16);
+        app.Settle();
+        app.Alt(InputKey.KeyF);
+        Assert.False(Find(app.Menu, c => c.AccessibilityLabel == "Home").AccessibilityCanInteract);
     }
 
     [Fact]
@@ -181,11 +198,13 @@ public class AppMenuBarTests
         app.Go("svg");
         app.Home();
         app.Alt(InputKey.KeyF); // the drawer: every menu's lines in one list, Recent's under its caption
-        Assert.Equal("SVG | About", app.Lines);
+        Assert.Equal("Home | SVG | Save screenshot | Exit | About", app.Lines);
         var drawer = Find(app.Bar.DrawerLayer, c => c is SkiaDrawer);
         Assert.Equal(700, drawer.MeasuredSize.Pixels.Height, 1); // the window's full height
 
-        app.Press(InputKey.ArrowDown); // SVG lit, Down: About
+        app.Press(InputKey.ArrowDown); // SVG lit, Down: Save screenshot, Exit, About
+        app.Press(InputKey.ArrowDown);
+        app.Press(InputKey.ArrowDown);
         app.Press(InputKey.Enter);
         Assert.Equal("", app.Lines); // picked: the drawer slid out, its layer hidden
         Assert.Equal(1, app.Shell.PopupsCount); // About shows
@@ -201,7 +220,7 @@ public class AppMenuBarTests
         app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 400, 700);
         app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 400, 700);
         app.Settle();
-        Assert.Equal("No recent screens | About", app.Lines);
+        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
 
         app.Host.Canvas.HandleDesktopPointerDown(390, 600, 400, 700); // the dimmed page right of the drawer
         app.Host.Canvas.HandleDesktopPointerUp(390, 600, 400, 700);
@@ -225,7 +244,7 @@ public class AppMenuBarTests
         app.Host.Canvas.HandleDesktopPointerDown(at.MidX, at.MidY, 1000, 700);
         app.Host.Canvas.HandleDesktopPointerUp(at.MidX, at.MidY, 1000, 700);
         app.Settle();
-        Assert.Equal("No recent screens | About", app.Lines);
+        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
     }
 
     [Fact]
@@ -241,7 +260,7 @@ public class AppMenuBarTests
         }
 
         Click(at.MidX, at.MidY);
-        Assert.Equal("No recent screens | About", app.Lines);
+        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
         Click(100, 650); // inside the drawer, below its lines
         Assert.Equal("", app.Lines);
 
@@ -256,7 +275,7 @@ public class AppMenuBarTests
     {
         using var app = new App(400);
         app.Alt(InputKey.KeyH);
-        Assert.Equal("No recent screens | About", app.Lines);
+        Assert.Equal("Home | No recent screens | Save screenshot | Exit | About", app.Lines);
         app.Press(InputKey.Escape);
         Assert.Equal("", app.Lines);
         Assert.False(app.Bar.DrawerLayer.Views[0].IsVisible);
