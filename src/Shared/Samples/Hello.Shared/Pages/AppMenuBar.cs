@@ -1,0 +1,962 @@
+using DrawnUi.Controls;
+using DrawnUi.Draw;
+using DrawnUi.Models;
+using DrawnUi.Views;
+using SkiaSharp;
+
+using Color = DrawnUi.Color;
+
+namespace Hello.Pages;
+
+/// <summary>
+/// The app's menu bar (drawnui-hello-app rule 12), on every page above the shell: File and Help as titles on a wide
+/// window, one hamburger button on a narrow one. A menu is one popup whose lines can lead further ("Recent ›", and in
+/// the hamburger "File ›" / "Help ›"): those replace its lines in place, with a "‹" line on top to go back, so a menu
+/// never runs out of a narrow window; a menu taller than the window scrolls. Mouse, keyboard (Alt alone onto the bar,
+/// Alt + a title's letter, arrows, Enter, Escape one level) and screen readers.
+/// </summary>
+public sealed class AppMenuBar : SkiaShape
+{
+    /// <summary>Below this width (points) the hamburger shows instead of the titles.</summary>
+    public const double Narrow = 500;
+
+    private static readonly Color BarColor = Color.Parse("#2B3035");
+    private static readonly Color Hover = Color.Parse("#495057");
+    private static readonly Color Selected = Color.Parse("#0D6EFD");
+    private static readonly Color LineHover = Color.Parse("#343B52");
+    private static readonly Color Muted = Color.Parse("#ADB5BD");
+    private static readonly Color Edge = Color.Parse("#3B4256");
+    private static readonly Color Accent = Color.Parse("#6EA8FE");
+
+    private const string HamburgerIcon = "<svg viewBox='0 0 24 24'><path fill='#fff' d='M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z'/></svg>";
+
+    /// <summary>A menu line. Text null: a separator. Sub: it leads to more lines. Run null and no Sub: dimmed.</summary>
+    public sealed record Line(string Text, Action Run = null, Func<List<Line>> Sub = null)
+    {
+        public bool Enabled => Run != null || Sub != null;
+    }
+
+    private sealed record Menu(string Title, InputKey Accelerator, Func<List<Line>> Lines);
+
+    /// <summary>A title, the hamburger or a menu line: Enter / Space of keyboard navigation and a screen reader's Invoke come here.</summary>
+    private sealed class MenuNode : SkiaShape
+    {
+        public Action Activated { get; set; }
+
+        public override void OnAccessibilityActivated() => Activated?.Invoke();
+    }
+
+    private readonly SkiaShell _shell;
+    private readonly Func<string> _about;
+    private readonly string _appName;
+    private readonly Menu[] _menus;
+    private readonly MenuNode[] _titles;
+    private readonly List<string> _recent = new();
+    private SkiaRow _titleRow;
+    private MenuNode _hamburger;
+    private string _route = "";
+    private bool _narrow;
+
+    // the open menu: its popup, the levels walked into (the first is the menu itself) and the lines on show
+    private PopupId _popup;
+    private int _open = -1; // index of the open menu; Hamburger for the hamburger menu
+    private const int Hamburger = int.MaxValue;
+    private readonly List<(string Title, List<Line> Lines)> _levels = new();
+    private readonly List<(MenuNode View, Line Line)> _lines = new();
+    private SkiaStack _stack;
+    private SkiaScroll _scroll;
+    private int _lit = -1;
+
+    // the keyboard on the bar: the title it is on (Hamburger for the hamburger), where it came from
+    private int _title = -1;
+    private bool _keys, _onBar, _altAlone;
+    private SkiaControl _back;
+    private (float X, float Y)? _pointerAt;
+    private int _pointerMoves, _keysMoves;
+
+    /// <param name="appName">"DrawnUI for &lt;Head&gt;": the drawer's and the About dialog's title.</param>
+    /// <param name="about">The library and Skia versions for the About dialog.</param>
+    public AppMenuBar(SkiaShell shell, string appName, Func<string> about)
+    {
+        _shell = shell;
+        _about = about;
+        _appName = appName;
+        _menus = new[]
+        {
+            new Menu("File", InputKey.KeyF, () => new List<Line> { new("Recent", Sub: RecentLines) }),
+            new Menu("Help", InputKey.KeyH, () => new List<Line> { new("About", ShowAbout) }),
+        };
+        _titles = new MenuNode[_menus.Length];
+
+        HorizontalOptions = LayoutOptions.Fill;
+        HeightRequest = 40;
+        BackgroundColor = BarColor;
+        Padding = new Thickness(8, 0);
+        Children = new List<SkiaControl>
+        {
+            new SkiaRow
+            {
+                Spacing = 2,
+                VerticalOptions = LayoutOptions.Center,
+                AccessibilityRole = Aria.RoleMenuBar,
+                AccessibilityLabel = "Menu bar",
+                Children = _menus.Select((menu, index) => (SkiaControl)Title(menu.Title, index)).ToList(),
+            }
+            .WithKeyboardWrap()
+            .Assign(out _titleRow),
+
+            new MenuNode
+            {
+                WidthRequest = 36,
+                HeightRequest = 32,
+                VerticalOptions = LayoutOptions.Center,
+                IsVisible = false,
+                AccessibilityRole = Aria.RoleMenuItem,
+                AccessibilityCanInteract = true,
+                AccessibilityLabel = "Menu",
+                AccessibilityIsExpanded = false,
+                Activated = () => ActivateTitle(Hamburger),
+                Children = new List<SkiaControl>
+                {
+                    new SkiaSvg { SvgString = HamburgerIcon, WidthRequest = 20, HeightRequest = 20, TintColor = Colors.White }.Center(),
+                },
+            }
+            .Assign(out _hamburger)
+            .OnHovered((me, on) => { _hovered = on ? Hamburger : _hovered == Hamburger ? -1 : _hovered; PaintBar(); })
+            .OnTapped((me, e) => TapTitle(Hamburger, e)),
+
+            // the line under the bar
+            new SkiaShape { HeightRequest = 1, HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.End, BackgroundColor = Color.Parse("#343A40"), Margin = new Thickness(-8, 0) },
+        };
+
+        // titles on a wide window, the hamburger on a narrow one
+        this.ObserveSelf((me, property) =>
+        {
+            if (property == nameof(Width) && me.Width > 0)
+                SetNarrow(me.Width < Narrow);
+        });
+
+        // real mouse moves: a mouse resting on the bar never takes the highlight from the keyboard
+        this.WithGestures((me, args, apply) => NotePointer(args));
+
+        DrawerLayer = CreateDrawerLayer();
+        _drawer.IsOpenChanged += OnDrawerIsOpenChanged;
+
+        shell.RouteChanged += OnRouteChanged;
+        KeyboardManager.KeyDown += OnKeyDown;
+        KeyboardManager.KeyUp += OnKeyUp;
+    }
+
+    public override void OnDisposing()
+    {
+        _shell.RouteChanged -= OnRouteChanged;
+        KeyboardManager.KeyDown -= OnKeyDown;
+        KeyboardManager.KeyUp -= OnKeyUp;
+        if (Superview != null)
+            Superview.PopupWindowClosed -= OnPopupWindowClosed;
+        base.OnDisposing();
+    }
+
+    #region Recent screens and About
+
+    private void OnRouteChanged(object sender, string route)
+    {
+        _route = route ?? "";
+        if (string.IsNullOrEmpty(route) || !_shell.Titles.ContainsKey(route))
+            return;
+        _recent.Remove(route);
+        _recent.Insert(0, route);
+        if (_recent.Count > 5)
+            _recent.RemoveAt(5);
+    }
+
+    private List<Line> RecentLines()
+    {
+        if (_recent.Count == 0)
+            return new List<Line> { new("No recent screens") };
+        return _recent.Select(route => new Line(_shell.Titles[route], () => OpenRecent(route))).ToList();
+    }
+
+    private async void OpenRecent(string route)
+    {
+        if (_route == route)
+            return;
+        await _shell.PopToRootAsync();
+        await _shell.GoToAsync(route);
+    }
+
+    private SkiaControl _aboutView;
+
+    private void ShowAbout()
+    {
+        if (_aboutView != null)
+            return;
+        _ = _shell.OpenPopupAsync(new SkiaShape
+        {
+            CornerRadius = 12,
+            BackgroundColor = Color.Parse("#262B3B"),
+            StrokeColor = Edge,
+            StrokeWidth = 1.5,
+            WidthRequest = 320,
+            Padding = new Thickness(24, 20),
+            HorizontalOptions = LayoutOptions.Center,
+            VerticalOptions = LayoutOptions.Center,
+            AccessibilityRole = Aria.RoleDialog,
+            AccessibilityLabel = "About",
+            Children = new List<SkiaControl>
+            {
+                new SkiaStack
+                {
+                    Spacing = 10,
+                    Children = new List<SkiaControl>
+                    {
+                        new SkiaSvg { Source = "images/drawnui.svg", WidthRequest = 96, HeightRequest = 80, HorizontalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation },
+                        new SkiaLabel(_appName) { FontSize = 20, FontFamily = "FontTextBold", TextColor = Colors.White, HorizontalOptions = LayoutOptions.Center },
+                        new SkiaLabel(_about()) { FontSize = 13, TextColor = Muted, HorizontalOptions = LayoutOptions.Center, HorizontalTextAlignment = DrawTextAlignment.Center },
+                        new SkiaLabel("github.com/DrawnUi/DrawnUi.Net") { FontSize = 13, TextColor = Accent, HorizontalOptions = LayoutOptions.Center },
+                        new MenuNode
+                        {
+                            CornerRadius = 8,
+                            BackgroundColor = Selected,
+                            Padding = new Thickness(28, 8),
+                            Margin = new Thickness(0, 8, 0, 0),
+                            HorizontalOptions = LayoutOptions.Center,
+                            AccessibilityRole = Aria.RoleButton,
+                            AccessibilityCanInteract = true,
+                            AccessibilityLabel = "OK",
+                            Activated = CloseAbout,
+                            Children = new List<SkiaControl> { new SkiaLabel("OK") { FontSize = 14, TextColor = Colors.White, AccessibilityRole = Aria.RolePresentation } },
+                        }
+                        .OnTapped(me => CloseAbout()),
+                    },
+                },
+            },
+        }
+        .Assign(out _aboutView));
+    }
+
+    private void CloseAbout()
+    {
+        if (_aboutView == null)
+            return;
+        _aboutView = null;
+        _ = _shell.ClosePopupAsync();
+        GiveBack();
+    }
+
+    #endregion
+
+    #region Bar
+
+    private int _hovered = -1;
+
+    private MenuNode Title(string title, int index) => new MenuNode
+    {
+        Padding = new Thickness(12, 6),
+        BackgroundColor = Colors.Transparent,
+        AccessibilityRole = Aria.RoleMenuItem,
+        AccessibilityCanInteract = true,
+        AccessibilityLabel = title,
+        AccessibilityIsExpanded = false,
+        Activated = () => ActivateTitle(index),
+        Children = new List<SkiaControl>
+        {
+            // the accelerator letter (Alt + it opens the menu) is underlined, as in desktop menu bars
+            new SkiaLabel
+            {
+                FontSize = 14,
+                TextColor = Colors.White,
+                AccessibilityRole = Aria.RolePresentation,
+                Spans =
+                {
+                    new TextSpan { Text = title[..1], Underline = true },
+                    new TextSpan { Text = title[1..] },
+                },
+            },
+        },
+    }
+    .Assign(out _titles[index])
+    .OnHovered((me, on) =>
+    {
+        _hovered = on ? index : _hovered == index ? -1 : _hovered;
+        // while a menu is open, the mouse over another title opens that one
+        if (on && IsOpen && _open != index && _open != Hamburger && MouseTakesOver())
+        {
+            _keys = false;
+            OpenMenu(index, keyboard: false);
+        }
+        PaintBar();
+    })
+    .OnTapped((me, e) => TapTitle(index, e));
+
+    private void TapTitle(int index, ControlTappedEventArgs e)
+    {
+        if (!Primary(e))
+            return;
+        _keys = false;
+        if (IsOpen && _open == index)
+            LeaveBar();
+        else
+            OpenMenu(index, keyboard: false);
+    }
+
+    private void SetNarrow(bool narrow)
+    {
+        if (_narrow == narrow && _titleRow.IsVisible != narrow)
+            return;
+        _narrow = narrow;
+        if (IsOpen)
+            LeaveBar();
+        _titleRow.IsVisible = !narrow;
+        _hamburger.IsVisible = narrow;
+    }
+
+    private bool IsOpen => _open == Hamburger ? _drawerOpen : _open != -1 && Superview?.IsPopupWindowOpen(_popup) == true;
+
+    private MenuNode TitleNode(int index) => index == Hamburger ? _hamburger : _titles[index];
+
+    /// <summary>The selected look where the keyboard is and on the open menu's title, the lighter hover under the mouse.</summary>
+    private void PaintBar()
+    {
+        var open = IsOpen ? _open : -1;
+        foreach (var index in Enumerable.Range(0, _titles.Length).Append(Hamburger))
+        {
+            var node = TitleNode(index);
+            var strong = index == open || index == _title;
+            var hover = !strong && !_keys && index == _hovered;
+            node.BackgroundColor = strong ? Selected : hover ? Hover : Colors.Transparent;
+            node.AccessibilityIsExpanded = index == open;
+        }
+    }
+
+    #endregion
+
+    #region Menus
+
+    /// <summary>Opens a title's menu (or the hamburger's) at its first level.</summary>
+    private void OpenMenu(int index, bool keyboard)
+    {
+        var canvas = Superview;
+        if (canvas == null)
+            return;
+        canvas.PopupWindowClosed -= OnPopupWindowClosed;
+        canvas.PopupWindowClosed += OnPopupWindowClosed;
+
+        CloseMenu();
+        _levels.Clear();
+        if (index == Hamburger)
+        {
+            OpenDrawer(keyboard, 0);
+            return;
+        }
+        _levels.Add((_menus[index].Title, _menus[index].Lines()));
+        OpenPopup(index, keyboard);
+    }
+
+    /// <summary>
+    /// The hamburger's menu, mobile style (<see cref="DrawerLayer"/>): a drawer over the full height of the window that
+    /// slides in from the left over a dimmed page and slides out again; a finger can drag it closed. It holds every menu
+    /// under its name (a line that leads further shows its lines under a caption) and scrolls when it is taller than the
+    /// window. A tap on the dimmed page, Escape or a picked line closes it.
+    /// </summary>
+    public SkiaLayer DrawerLayer { get; private set; }
+
+    private SkiaDrawer _drawer;
+    private SkiaLayer _dim;
+    private SkiaStack _drawerStack;
+    private SkiaScroll _drawerScroll;
+    private bool _drawerOpen;
+
+    private SkiaLayer CreateDrawerLayer() => new SkiaLayer
+    {
+        VerticalOptions = LayoutOptions.Fill,
+        IsVisible = false,
+        ZIndex = 200,
+        Children = new List<SkiaControl>
+        {
+            new SkiaLayer { VerticalOptions = LayoutOptions.Fill, BackgroundColor = Color.Parse("#99000000"), Opacity = 0 }
+                .Assign(out _dim)
+                .OnTapped(me => LeaveBar()), // the dimmed page: closes it
+            new SkiaDrawer
+            {
+                Direction = DrawerDirection.FromLeft,
+                HeaderSize = 0,
+                Bounces = false,
+                WidthRequest = 320,
+                HorizontalOptions = LayoutOptions.Start,
+                VerticalOptions = LayoutOptions.Fill,
+                Content = new SkiaShape
+                {
+                    HorizontalOptions = LayoutOptions.Fill,
+                    VerticalOptions = LayoutOptions.Fill,
+                    BackgroundColor = Color.Parse("#262B3B"),
+                    Children = new List<SkiaControl>
+                    {
+                        new SkiaStack
+                        {
+                            Spacing = 0,
+                            VerticalOptions = LayoutOptions.Fill,
+                            Children = new List<SkiaControl>
+                            {
+                                new SkiaLabel(_appName)
+                                {
+                                    FontSize = 18, FontFamily = "FontTextBold", TextColor = Colors.White, Margin = new Thickness(16, 18, 16, 10),
+                                    AccessibilityRole = Aria.RolePresentation,
+                                },
+                                new SkiaShape { HeightRequest = 1, HorizontalOptions = LayoutOptions.Fill, BackgroundColor = Edge },
+                                // every line in reach, whatever the window's height
+                                new SkiaScroll
+                                {
+                                    Orientation = ScrollOrientation.Vertical,
+                                    VerticalOptions = LayoutOptions.Fill,
+                                    Content = new SkiaStack
+                                    {
+                                        Spacing = 0,
+                                        Padding = new Thickness(4, 0, 4, 16),
+                                        AccessibilityRole = Aria.RoleMenu,
+                                        AccessibilityLabel = "Menu",
+                                    }
+                                    .WithKeyboardWrap()
+                                    .Assign(out _drawerStack),
+                                }
+                                .Assign(out _drawerScroll),
+                            },
+                        },
+                    },
+                }
+                .OnTapped(me => LeaveBar()), // a tap on the drawer's empty space closes it too (lines take their own taps)
+            }
+            .Assign(out _drawer),
+        },
+    }
+    .WithGestures((me, args, apply) => NotePointer(args));
+
+    private void OpenDrawer(bool keyboard, int section)
+    {
+        var canvas = Superview;
+        if (canvas == null || DrawerLayer == null)
+            return;
+        _open = Hamburger;
+        _title = -1;
+        _lines.Clear();
+        _lit = -1;
+        _drawerOpen = true;
+
+        // the menus' lines, built anew each time (Recent changes)
+        _drawerStack.ClearChildren();
+        var sectionStart = new int[_menus.Length];
+        for (var m = 0; m < _menus.Length; m++)
+        {
+            if (m > 0)
+                _drawerStack.AddSubView(Separator());
+            sectionStart[m] = _lines.Count;
+            _drawerStack.AddSubView(new SkiaLabel(_menus[m].Title.ToUpperInvariant())
+            {
+                FontSize = 12, FontAttributes = FontAttributes.Bold, TextColor = Accent, Margin = new Thickness(12, 12, 12, 4),
+                AccessibilityRole = Aria.RoleHeading,
+            });
+            foreach (var line in _menus[m].Lines())
+            {
+                if (line.Sub == null)
+                {
+                    _drawerStack.AddSubView(LineView(line, back: false));
+                    continue;
+                }
+                // a line that leads further: its lines under a caption, a step in
+                _drawerStack.AddSubView(new SkiaLabel(line.Text) { FontSize = 13, TextColor = Muted, Margin = new Thickness(12, 6, 12, 2), AccessibilityRole = Aria.RoleHeading });
+                foreach (var sub in line.Sub())
+                    _drawerStack.AddSubView(LineView(sub, back: false).WithMargin(12, 0, 0, 0));
+            }
+        }
+        _drawerScroll.ViewportOffsetY = 0;
+
+        _drawer.WidthRequest = Math.Min(320, canvas.Width * 0.85);
+        DrawerLayer.IsVisible = true;
+        _ = _dim.FadeToAsync(1, 200);
+        _drawer.IsOpen = true;
+
+        if (keyboard)
+        {
+            Keys();
+            var first = Enumerable.Range(sectionStart[section], _lines.Count - sectionStart[section]).FirstOrDefault(i => _lines[i].Line.Enabled, -1);
+            Light(first >= 0 ? first : Step(-1, InputKey.Home));
+        }
+        PaintLines();
+        PaintBar();
+    }
+
+    /// <summary>The drawer slides out and the dim fades; the layer hides once it is out.</summary>
+    private void CloseDrawer()
+    {
+        if (!_drawerOpen)
+            return;
+        _drawerOpen = false;
+        _drawer.IsOpen = false;
+        _ = HideDrawerLayer();
+    }
+
+    private async Task HideDrawerLayer()
+    {
+        await _dim.FadeToAsync(0, 200);
+        if (!_drawerOpen) // not opened again meanwhile
+            DrawerLayer.IsVisible = false;
+    }
+
+    /// <summary>A finger dragged the drawer closed.</summary>
+    private void OnDrawerIsOpenChanged(object sender, bool open)
+    {
+        if (!open && _drawerOpen && _open == Hamburger)
+            LeaveBar();
+    }
+
+    /// <summary>The popup of a menu, showing its deepest level.</summary>
+    private void OpenPopup(int index, bool keyboard)
+    {
+        var canvas = Superview;
+        _open = index;
+        _title = -1;
+        _popup = canvas.OpenPopupWindow(new SkiaShape
+        {
+            BackgroundColor = Color.Parse("#262B3B"),
+            StrokeColor = Edge,
+            StrokeWidth = 1,
+            WidthRequest = 240,
+            Padding = new Thickness(0, 4), // room above and below the lines; a highlight runs edge to edge
+            Shadows = new List<SkiaShadow> { new SkiaShadow { Blur = 12, Y = 4, Opacity = 0.45, Color = Colors.Black } },
+            Children = new List<SkiaControl>
+            {
+                // taller than the window: it scrolls, nothing is out of reach
+                new SkiaScroll
+                {
+                    Orientation = ScrollOrientation.Vertical,
+                    Content = new SkiaStack { Spacing = 0, AccessibilityRole = Aria.RoleMenu }
+                        .WithKeyboardWrap()
+                        .Assign(out _stack),
+                }
+                .Assign(out _scroll),
+            },
+        }
+        .WithGestures((me, args, apply) => NotePointer(args)), TitleNode(index));
+
+        ShowLevel(keyboard);
+        PaintBar();
+    }
+
+    /// <summary>Puts the lines of the deepest level in the open menu: a "‹" line first below the first level.</summary>
+    private void ShowLevel(bool keyboard)
+    {
+        var (title, lines) = _levels[^1];
+        _stack.ClearChildren();
+        _lines.Clear();
+        _stack.AccessibilityLabel = title;
+
+        if (_levels.Count > 1)
+        {
+            _stack.AddSubView(LineView(new Line($"‹  {_levels[^2].Title}", GoBack), back: true));
+            _stack.AddSubView(Separator());
+        }
+        foreach (var line in lines)
+            _stack.AddSubView(line.Text == null ? Separator() : LineView(line, back: false));
+
+        // as tall as its lines (measured, never guessed: a shorter scroll would shift them), never taller than the
+        // window under the bar: the menu scrolls then
+        var scale = Superview?.RenderingScale ?? 1f;
+        var content = _stack.Measure(240 * scale, float.PositiveInfinity, scale).Units.Height;
+        var room = Superview == null ? 600 : Superview.Height - 60;
+        _scroll.HeightRequest = Math.Min(content, Math.Max(120, room));
+        _scroll.ViewportOffsetY = 0;
+
+        _lit = -1;
+        if (keyboard)
+        {
+            Keys();
+            // the first line of the level, past its "‹" line (that one stays a Left / Up away)
+            var first = Step(-1, InputKey.Home);
+            if (_levels.Count > 1 && Step(first, InputKey.ArrowDown) is var next and > 0)
+                first = next;
+            Light(first);
+        }
+        PaintLines();
+    }
+
+    private static SkiaControl Separator() =>
+        new SkiaShape { HeightRequest = 1, HorizontalOptions = LayoutOptions.Fill, BackgroundColor = Edge, Margin = new Thickness(8, 4), AccessibilityRole = Aria.RoleSeparator };
+
+    private MenuNode LineView(Line line, bool back)
+    {
+        var index = _lines.Count;
+        var view = new MenuNode
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            Padding = new Thickness(12, 7),
+            AccessibilityRole = Aria.RoleMenuItem,
+            AccessibilityCanInteract = line.Enabled,
+            AccessibilityLabel = back ? $"Back to {_levels[^2].Title}" : line.Text,
+            AccessibilityIsExpanded = line.Sub != null ? false : null,
+            Activated = () => Pick(index),
+            Children = new List<SkiaControl>
+            {
+                new SkiaLabel(line.Text) { FontSize = 14, TextColor = line.Enabled ? Colors.White : Muted, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation },
+                new SkiaLabel(line.Sub != null ? "›" : "") { FontSize = 16, TextColor = Muted, HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation },
+            },
+        }
+        .OnHovered((me, on) =>
+        {
+            if (!on)
+            {
+                // the mouse left the line it lit: no line is lit (a line the keyboard lit stays)
+                if (!_keys && _lit == index)
+                {
+                    _lit = -1;
+                    PaintLines();
+                }
+                return;
+            }
+            // a menu opening under a resting mouse leaves the keyboard's line lit; a real move takes over
+            if (!MouseTakesOver() || !line.Enabled)
+                return;
+            _keys = false;
+            Light(index);
+        })
+        .OnTapped((me, e) =>
+        {
+            if (Primary(e))
+                Pick(index);
+        });
+        _lines.Add((view, line));
+        return view;
+    }
+
+    /// <summary>A line picked by a click, Enter or a screen reader: it runs, or leads to its lines.</summary>
+    private void Pick(int index)
+    {
+        if (index < 0 || index >= _lines.Count)
+            return;
+        var line = _lines[index].Line;
+        if (line.Sub != null)
+        {
+            // a submenu with nothing to pick (Recent before any screen was opened) does not open
+            var sub = line.Sub();
+            if (!sub.Any(l => l.Enabled))
+                return;
+            _levels.Add((line.Text, sub));
+            ShowLevel(keyboard: _keys);
+            return;
+        }
+        if (line.Run == null)
+            return;
+        LeaveBar();
+        line.Run();
+    }
+
+    private void GoBack()
+    {
+        if (_levels.Count < 2)
+            return;
+        _levels.RemoveAt(_levels.Count - 1);
+        ShowLevel(keyboard: _keys);
+    }
+
+    private void Light(int index)
+    {
+        _lit = index;
+        PaintLines();
+        if (index >= 0)
+            Superview?.SetAccessibilityFocus(_lines[index].View);
+    }
+
+    /// <summary>The usable line a key moves to: round past either end, dimmed lines skipped.</summary>
+    private int Step(int from, InputKey key)
+    {
+        var usable = Enumerable.Range(0, _lines.Count).Where(i => _lines[i].Line.Enabled).ToList();
+        if (usable.Count == 0)
+            return -1;
+        var at = usable.IndexOf(from);
+        return key switch
+        {
+            InputKey.Home => usable[0],
+            InputKey.End => usable[^1],
+            InputKey.ArrowDown => at < 0 ? usable[0] : usable[(at + 1) % usable.Count],
+            _ => at < 0 ? usable[^1] : usable[(at - 1 + usable.Count) % usable.Count],
+        };
+    }
+
+    private void PaintLines()
+    {
+        for (var i = 0; i < _lines.Count; i++)
+        {
+            var lit = i == _lit;
+            _lines[i].View.BackgroundColor = lit && _keys ? Selected : lit ? LineHover : Colors.Transparent;
+        }
+    }
+
+    private void OnPopupWindowClosed(object sender, PopupId id)
+    {
+        if (id != _popup || _open == -1)
+            return;
+        var open = _open;
+        _open = -1;
+        _lit = -1;
+        if (KeyboardManager.IsDispatchingKeyDown && _levels.Count > 1)
+        {
+            // Escape inside a level the menu led to: the canvas closed the popup, the menu comes back one level up
+            _levels.RemoveAt(_levels.Count - 1);
+            _closedByKey = true;
+            OpenPopup(open, keyboard: true);
+            PaintBar();
+            return;
+        }
+        if (KeyboardManager.IsDispatchingKeyDown)
+        {
+            // Escape: the canvas closed the menu; one level back, the keyboard stays on its title
+            _title = open;
+            _closedByKey = true;
+            Superview?.SetAccessibilityFocus(TitleNode(open));
+            PaintBar();
+            return;
+        }
+        LeaveBar(); // closed from outside: a click elsewhere, the window deactivated
+    }
+
+    private bool _closedByKey;
+
+    private void CloseMenu()
+    {
+        var open = _open;
+        _open = -1; // first: a menu closed here is no menu closed from outside
+        _lit = -1;
+        if (open == Hamburger)
+            CloseDrawer();
+        else if (open != -1)
+            Superview?.ClosePopupWindow(_popup);
+        PaintBar();
+    }
+
+    #endregion
+
+    #region Keyboard
+
+    private static bool Primary(ControlTappedEventArgs e) =>
+        (e.Parameters?.Event?.Pointer?.Button ?? AppoMobi.Gestures.MouseButton.Left) == AppoMobi.Gestures.MouseButton.Left;
+
+    private void Keys()
+    {
+        _keys = true;
+        _keysMoves = _pointerMoves;
+    }
+
+    private ISkiaGestureListener NotePointer(SkiaGesturesParameters args)
+    {
+        if (args.Type == AppoMobi.Gestures.TouchActionResult.Pointer)
+        {
+            var at = (args.Event.Location.X, args.Event.Location.Y);
+            if (_pointerAt != at)
+            {
+                _pointerAt = at;
+                _pointerMoves++;
+            }
+        }
+        return null;
+    }
+
+    private bool MouseTakesOver() => !_keys || _pointerMoves != _keysMoves;
+
+    private void EnterBar()
+    {
+        Keys();
+        if (_onBar || Superview == null)
+            return;
+        _onBar = true;
+        _back = Superview.KeyboardFocusNode as SkiaControl;
+    }
+
+    private void LeaveBar()
+    {
+        CloseMenu();
+        _title = -1;
+        _keys = false;
+        if (_onBar)
+        {
+            _onBar = false;
+            GiveBack();
+        }
+        PaintBar();
+    }
+
+    private void GiveBack()
+    {
+        var canvas = Superview;
+        if (canvas == null)
+            return;
+        canvas.SetAccessibilityFocus(_back); // wins over the canvas' return to the closed menu's title; null cancels it
+        if (_back == null)
+        {
+            canvas.KeyboardFocusNode = null;
+            canvas.AccessibilityManager.NotifyFocused(null);
+        }
+    }
+
+    private void ActivateTitle(int index)
+    {
+        EnterBar();
+        if (IsOpen && _open == index)
+        {
+            CloseMenu();
+            _title = index;
+            PaintBar();
+        }
+        else
+            OpenMenu(index, keyboard: true);
+    }
+
+    /// <summary>The bar's titles in keyboard order: File, Help when wide, the hamburger alone when narrow.</summary>
+    private int[] BarOrder => _narrow ? new[] { Hamburger } : Enumerable.Range(0, _titles.Length).ToArray();
+
+    private int Neighbour(int index, int step)
+    {
+        var order = BarOrder;
+        var at = Array.IndexOf(order, index);
+        return order[((at < 0 ? 0 : at) + step + order.Length) % order.Length];
+    }
+
+    // the Tooltips & Menus page has its own demo bar with the same letters: Alt is its own while it is open
+    private bool Suspended => _route == "menus" || Superview == null || IsDisposed;
+
+    private void OnKeyDown(object sender, InputKey key)
+    {
+        if (Suspended)
+            return;
+
+        if (_aboutView != null)
+        {
+            // the key that opened it (Enter on About) was already used by the canvas
+            if (!KeyboardManager.IsKeyHandled && key is InputKey.Escape or InputKey.Enter)
+                CloseAbout();
+            return;
+        }
+
+        _altAlone = key is InputKey.AltLeft or InputKey.AltRight
+                    && !KeyboardManager.IsControlPressed && !KeyboardManager.IsShiftPressed && !KeyboardManager.IsMetaPressed;
+
+        // Alt + a title's letter opens its menu, its first line lit; narrow: the hamburger menu, at that section
+        if (KeyboardManager.IsAltPressed)
+        {
+            var index = Array.FindIndex(_menus, m => m.Accelerator == key);
+            if (index < 0)
+                return;
+            EnterBar();
+            if (_narrow)
+            {
+                CloseMenu();
+                OpenDrawer(keyboard: true, index); // the drawer, the keyboard on that section's first line
+            }
+            else
+                OpenMenu(index, keyboard: true);
+            return;
+        }
+
+        var closedByKey = _closedByKey;
+        _closedByKey = false;
+        if (closedByKey && key == InputKey.Escape || KeyboardManager.IsKeyHandled && key is InputKey.Enter or InputKey.Space)
+            return;
+
+        if (!IsOpen)
+        {
+            // keyboard navigation (Tab) brought the keyboard to a title: the keys move on the bar from there
+            if (_title < 0 && Superview.KeyboardFocusNode is MenuNode node
+                && (node == _hamburger || Array.IndexOf(_titles, node) >= 0)
+                && key is InputKey.ArrowLeft or InputKey.ArrowRight or InputKey.ArrowDown)
+            {
+                EnterBar();
+                _title = node == _hamburger ? Hamburger : Array.IndexOf(_titles, node);
+            }
+            if (_title < 0)
+                return;
+
+            switch (key)
+            {
+                case InputKey.ArrowLeft:
+                    _title = Neighbour(_title, -1);
+                    break;
+                case InputKey.ArrowRight:
+                    _title = Neighbour(_title, 1);
+                    break;
+                case InputKey.ArrowDown:
+                case InputKey.Enter:
+                case InputKey.Space:
+                    OpenMenu(_title, keyboard: true);
+                    return;
+                case InputKey.Escape:
+                    LeaveBar();
+                    return;
+                default:
+                    return;
+            }
+            Keys();
+            Superview.SetAccessibilityFocus(TitleNode(_title));
+            PaintBar();
+            return;
+        }
+
+        if (key is not (InputKey.ArrowDown or InputKey.ArrowUp or InputKey.Home or InputKey.End or InputKey.ArrowLeft
+            or InputKey.ArrowRight or InputKey.Enter or InputKey.Space or InputKey.Escape))
+            return;
+
+        EnterBar(); // a menu the mouse opened: the keyboard comes along
+        var litLine = _lit >= 0 ? _lines[_lit].Line : null;
+        switch (key)
+        {
+            case InputKey.ArrowRight when litLine?.Sub != null:
+                Pick(_lit);
+                break;
+            case InputKey.ArrowLeft when _levels.Count > 1:
+                GoBack();
+                break;
+            case InputKey.ArrowLeft:
+            case InputKey.ArrowRight:
+                if (_open != Hamburger)
+                    OpenMenu(Neighbour(_open, key == InputKey.ArrowLeft ? -1 : 1), keyboard: true);
+                break;
+            case InputKey.Enter:
+            case InputKey.Space:
+                if (_lit >= 0)
+                    Pick(_lit);
+                break;
+            case InputKey.Escape:
+                if (_levels.Count > 1)
+                {
+                    GoBack();
+                    break;
+                }
+                var open = _open;
+                CloseMenu();
+                _title = open;
+                Superview.SetAccessibilityFocus(TitleNode(open));
+                PaintBar();
+                break;
+            default:
+                Keys();
+                Light(Step(_lit, key));
+                break;
+        }
+    }
+
+    /// <summary>Alt let go with nothing pressed with it: the keyboard goes onto the bar, or, when it is there, back where it was.</summary>
+    private void OnKeyUp(object sender, InputKey key)
+    {
+        if (Suspended || key is not (InputKey.AltLeft or InputKey.AltRight) || !_altAlone)
+            return;
+        _altAlone = false;
+        if (_open != -1 || _title >= 0)
+        {
+            LeaveBar();
+            return;
+        }
+        EnterBar();
+        _title = BarOrder[0];
+        Superview.SetAccessibilityFocus(TitleNode(_title));
+        PaintBar();
+    }
+
+    #endregion
+}

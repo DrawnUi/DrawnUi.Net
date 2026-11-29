@@ -25,6 +25,7 @@
 
     <!-- The Pong page hosts the shared game, the same code as every Pong sample. -->
     <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
 
     <!--
         The Hello app's assets, the same files and relative paths as every head (drawnui-hello-app skill), linked

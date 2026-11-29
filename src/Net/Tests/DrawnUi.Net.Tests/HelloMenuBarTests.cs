@@ -2,14 +2,14 @@ using DrawnUi.Draw;
 using DrawnUi.Models;
 using DrawnUi.Testing;
 using DrawnUi.Views;
-using HelloOpenTk.Pages;
+using Hello.Pages;
 using SkiaSharp;
 using Xunit;
 
 namespace DrawnUi.Net.Tests;
 
 /// <summary>
-/// The menu bar of the Hello apps' Tooltips &amp; Menus page (HelloOpenTk's copy, the same in HelloWpf, HelloMaui and
+/// The menu bar of the Hello apps' Tooltips &amp; Menus page (Hello.Shared, used by HelloWpf and HelloOpenTk; HelloMaui and
 /// HelloSlintNet) from the keyboard alone: Alt alone puts the
 /// keyboard on the bar, Left and Right go round the titles, Down opens a menu on its first line, the arrows go round its
 /// lines, Escape closes one level, leaving gives the keyboard back. Keys reach the canvas navigation first, then

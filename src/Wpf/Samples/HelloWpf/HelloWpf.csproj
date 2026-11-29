@@ -18,6 +18,7 @@
 
     <!-- The Pong page hosts the shared game, the same code as every Pong sample. -->
     <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
 
     <!--
         Assets are resolved relative to the output directory on this head — SkiaFontManager does

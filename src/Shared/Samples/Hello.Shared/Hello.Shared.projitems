@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>E014B1A2-5C3B-4B82-84B6-E8245BF8BC26</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>Hello</Import_RootNamespace>
+  </PropertyGroup>
+  <!-- The .NET Hello apps' screens (drawnui-hello-app): one copy for HelloWpf and HelloOpenTk. Each head adds its own
+       HelloHead (name, head notes, minimized state) and its window / shell wiring. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)UiTimer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Pages\*.cs" />
+  </ItemGroup>
+</Project>
