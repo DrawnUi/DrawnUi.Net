@@ -150,7 +150,10 @@ public sealed class AppMenuBar : SkiaShape
         KeyboardManager.KeyDown -= OnKeyDown;
         KeyboardManager.KeyUp -= OnKeyUp;
         if (Superview != null)
+        {
             Superview.PopupWindowClosed -= OnPopupWindowClosed;
+            Superview.WindowActiveChanged -= OnWindowActiveChanged;
+        }
         base.OnDisposing();
     }
 
@@ -366,11 +369,28 @@ public sealed class AppMenuBar : SkiaShape
     private SkiaScroll _drawerScroll;
     private bool _drawerOpen;
 
+    private SkiaLayer _drawerHost;
+
+    // Over the whole window, drawing nothing but the drawer when it is open. A press anywhere off the bar takes the
+    // keyboard off it, as in desktop menu bars (Alt alone, then a click on the page); the press goes on to what is under.
     private SkiaLayer CreateDrawerLayer() => new SkiaLayer
     {
         VerticalOptions = LayoutOptions.Fill,
-        IsVisible = false,
         ZIndex = 200,
+        Children = new List<SkiaControl> { CreateDrawerHost() },
+    }
+    .WithGestures((me, args, apply) =>
+    {
+        if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && _onBar && !IsOpen
+            && !DrawingRect.Contains(args.Event.Location.X, args.Event.Location.Y))
+            LeaveBar();
+        return NotePointer(args);
+    });
+
+    private SkiaLayer CreateDrawerHost() => new SkiaLayer
+    {
+        VerticalOptions = LayoutOptions.Fill,
+        IsVisible = false,
         Children = new List<SkiaControl>
         {
             new SkiaLayer { VerticalOptions = LayoutOptions.Fill, BackgroundColor = Color.Parse("#99000000"), Opacity = 0 }
@@ -428,7 +448,7 @@ public sealed class AppMenuBar : SkiaShape
             .Assign(out _drawer),
         },
     }
-    .WithGestures((me, args, apply) => NotePointer(args));
+    .Assign(out _drawerHost);
 
     private void OpenDrawer(bool keyboard, int section)
     {
@@ -470,7 +490,7 @@ public sealed class AppMenuBar : SkiaShape
         _drawerScroll.ViewportOffsetY = 0;
 
         _drawer.WidthRequest = Math.Min(320, canvas.Width * 0.85);
-        DrawerLayer.IsVisible = true;
+        _drawerHost.IsVisible = true;
         _ = _dim.FadeToAsync(1, 200);
         _drawer.IsOpen = true;
 
@@ -498,7 +518,7 @@ public sealed class AppMenuBar : SkiaShape
     {
         await _dim.FadeToAsync(0, 200);
         if (!_drawerOpen) // not opened again meanwhile
-            DrawerLayer.IsVisible = false;
+            _drawerHost.IsVisible = false;
     }
 
     /// <summary>A finger dragged the drawer closed.</summary>
@@ -767,10 +787,21 @@ public sealed class AppMenuBar : SkiaShape
             return;
         _onBar = true;
         _back = Superview.KeyboardFocusNode as SkiaControl;
+        Superview.WindowActiveChanged -= OnWindowActiveChanged;
+        Superview.WindowActiveChanged += OnWindowActiveChanged;
+    }
+
+    // another window took the keyboard: the bar lets go of it, as desktop menu bars do
+    private void OnWindowActiveChanged(object sender, bool active)
+    {
+        if (!active && _onBar)
+            LeaveBar();
     }
 
     private void LeaveBar()
     {
+        if (Superview != null)
+            Superview.WindowActiveChanged -= OnWindowActiveChanged;
         CloseMenu();
         _title = -1;
         _keys = false;

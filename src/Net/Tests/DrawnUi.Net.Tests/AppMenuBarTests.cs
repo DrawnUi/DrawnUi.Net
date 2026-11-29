@@ -85,7 +85,7 @@ public class AppMenuBarTests
         }
 
         public SkiaControl Menu => Host.Canvas.HasPopupWindows ? Find(Host.Canvas.TopPopupWindow, c => c.AccessibilityRole == Aria.RoleMenu)
-            : Bar.DrawerLayer.IsVisible ? Find(Bar.DrawerLayer, c => c.AccessibilityRole == Aria.RoleMenu) : null;
+            : Bar.DrawerLayer.Views[0].IsVisible ? Find(Bar.DrawerLayer, c => c.AccessibilityRole == Aria.RoleMenu) : null;
 
         public void MoveMouse(float x, float y)
         {
@@ -259,7 +259,36 @@ public class AppMenuBarTests
         Assert.Equal("No recent screens | About", app.Lines);
         app.Press(InputKey.Escape);
         Assert.Equal("", app.Lines);
-        Assert.False(app.Bar.DrawerLayer.IsVisible);
+        Assert.False(app.Bar.DrawerLayer.Views[0].IsVisible);
+    }
+
+    /// <summary>Alt alone puts the keyboard on the bar (File lit); a click on the page, or another window taking the
+    /// keyboard, takes it off, as in desktop menu bars.</summary>
+    [Fact]
+    public void Alt_alone_lights_the_bar_and_a_click_on_the_page_or_leaving_the_window_clears_it()
+    {
+        using var app = new App(1000);
+        var file = Find(app.Bar, c => c.AccessibilityLabel == "File");
+        void AltAlone()
+        {
+            KeyboardManager.KeyboardPressed(InputKey.AltLeft);
+            KeyboardManager.KeyboardReleased(InputKey.AltLeft);
+            app.Settle();
+        }
+
+        AltAlone();
+        Assert.NotEqual(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
+        app.Host.Canvas.HandleDesktopPointerDown(500, 400, 1000, 700); // the page
+        app.Host.Canvas.HandleDesktopPointerUp(500, 400, 1000, 700);
+        app.Settle();
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
+        Assert.Equal("", app.Lines);
+
+        AltAlone();
+        Assert.NotEqual(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
+        app.Host.Canvas.OnWindowDeactivated();
+        app.Settle();
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
     }
 
     [Fact]
