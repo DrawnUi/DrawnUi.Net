@@ -42,9 +42,19 @@ public partial class Canvas
         _desktopTrail.Clear();
         _desktopTrail.Add((_desktopPressTime, location));
         _desktopLongPressFired = false;
+        _desktopDragStarted = false;
         ScheduleDesktopLongPress(args);
         OnGestureEvent(TouchActionType.Pressed, args, TouchActionResult.Down);
     }
+
+    /// <summary>
+    /// Desktop heads (WPF, OpenTK): how far the pointer goes from the press, in points, before the first drag is sent;
+    /// under it a click stays a click. The same rule and value as AppoMobi gestures on Android
+    /// (TouchEffect.FirstPanThreshold, 5).
+    /// </summary>
+    public static float FirstPanThresholdPoints = 5f;
+
+    private bool _desktopDragStarted;
 
     public void HandleDesktopPointerMove(float x, float y, bool isDragging, float clientW, float clientH, PointerData? pointer = null)
     {
@@ -71,6 +81,22 @@ public partial class Canvas
 
         if (args.Distance.Delta.X != 0 || args.Distance.Delta.Y != 0)
         {
+            // the drag filters of AppoMobi gestures on Android (TouchEffect.SendActionPlatform): micro moves (under a pixel,
+            // or with almost no speed) are no drag, and the first drag waits until the pointer went FirstPanThresholdPoints
+            // from the press, so a click whose mouse moves a pixel or two stays a click. Nothing is lost: the next drag
+            // carries the whole move since the last one sent.
+            var density = Math.Max(0.1f, TouchEffect.Density);
+            if (Math.Abs(args.Distance.Delta.X) < 1 && Math.Abs(args.Distance.Delta.Y) < 1
+                || Math.Abs(args.Distance.Velocity.X / density) < 1 && Math.Abs(args.Distance.Velocity.Y / density) < 1)
+                return;
+            if (!_desktopDragStarted)
+            {
+                var start = FirstPanThresholdPoints * density;
+                if (Math.Abs(args.Distance.Total.X) < start && Math.Abs(args.Distance.Total.Y) < start)
+                    return;
+                _desktopDragStarted = true;
+            }
+
             OnGestureEvent(actionType, args, TouchActionResult.Panning);
 
             var moveThreshold = TouchEffect.TappedCancelMoveThresholdPoints * Math.Max(0.1f, TouchEffect.Density);
