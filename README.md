@@ -99,6 +99,9 @@ Please star ⭐ if you like it!
   * A menu line that puts the keyboard on another control leaves it there when the menu closes.
   * .NET MAUI: popups with an overlay blur the page behind them (`SkiaShell.PopupsBackgroundBlur`).
   * Changing `Split` lays out a layout with plain children again.
+  * Split columns (Column, Wrap, Masonry) always fit inside their layout.
+  * Lists answer like phone lists: a swipe never taps the row under it, and a press on a list that is still flinging no longer taps the row under it.
+  * WPF and OpenTK: a click whose mouse moves a pixel or two stays a click.
   * Desktop: menus and tooltips close when the window is moved, resized or its title bar is pressed (WPF, OpenTK, MAUI Windows).
   * Menu lines show the keyboard position with their highlight, without a focus ring.
   * Faster recycled lists: rows with an Image cache are drawn ahead of time, so scrolling stays smooth on slow phones.
