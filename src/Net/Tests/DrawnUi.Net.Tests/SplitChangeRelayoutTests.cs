@@ -43,6 +43,25 @@ public class SplitChangeRelayoutTests
         Assert.All(layout.Views, v => Assert.True(v.DrawingRect.Right <= width + 0.01, $"past the width: right {v.DrawingRect.Right} of {width}"));
     }
 
+    /// <summary>Split 0 measured with an unbounded width (a pass before the window has a size) takes one column; an
+    /// infinite column count cast to int is int.MaxValue on arm64 and threw OutOfMemoryException on Mac Catalyst.</summary>
+    [Fact]
+    public void A_masonry_with_split_0_measured_with_an_unbounded_width_takes_one_column()
+    {
+        var layout = new SkiaLayout
+        {
+            Type = LayoutType.Masonry,
+            MinimumColumnWidth = 300,
+            Spacing = 16,
+            Children = Enumerable.Range(0, 3).Select(i => (SkiaControl)new SkiaShape { WidthRequest = 100, HeightRequest = 60 }).ToList(),
+        };
+        var columns = (int)typeof(SkiaLayout).GetMethod("GetMasonryColumns", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+            .Invoke(layout, new object[] { float.PositiveInfinity, 2f });
+        Assert.Equal(1, columns);
+        var size = layout.Measure(float.PositiveInfinity, float.PositiveInfinity, 2f);
+        Assert.True(size.Pixels.Height > 0);
+    }
+
     /// <summary>A split Column and a split Wrap round their column width down: the last column never ends past the
     /// layout (1000 wide, 3 columns, spacing 16 rounded to nearest ended at 1001).</summary>
     [Theory]
