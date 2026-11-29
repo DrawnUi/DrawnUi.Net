@@ -96,7 +96,9 @@ public partial class SkiaLayout
             return split;
 
         var minimum = _minimumColumnWidthCached;
-        if (minimum <= 0 || width <= 0)
+        // an unbounded width (a measure pass before the window has a size) is one column: casting an infinite count
+        // to int gives int.MaxValue on arm64
+        if (minimum <= 0 || width <= 0 || !float.IsFinite(width))
             return 1;
 
         var spacing = Spacing * scale;
