@@ -97,6 +97,7 @@ Please star ⭐ if you like it!
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
   * SkiaMasonry with `Split = 0` fits as many columns as its `MinimumColumnWidth` allows and recomputes them on resize: one column on a phone, more on a desktop.
   * A menu line that puts the keyboard on another control leaves it there when the menu closes.
+  * .NET MAUI: popups with an overlay blur the page behind them (`SkiaShell.PopupsBackgroundBlur`).
   * Changing `Split` lays out a layout with plain children again.
   * Desktop: menus and tooltips close when the window is moved, resized or its title bar is pressed (WPF, OpenTK, MAUI Windows).
   * Menu lines show the keyboard position with their highlight, without a focus ring.
