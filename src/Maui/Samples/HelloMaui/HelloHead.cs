@@ -37,6 +37,24 @@ public static class HelloHead
         await Shell.GoToAsync(route);
     }
 
+    /// <summary>Back to the catalog.</summary>
+    public static Task GoHomeAsync() => Shell.PopToRootAsync();
+
+    public static void Toast(string text) => Shell.ShowToast(text, 4000);
+
+    /// <summary>Desktop windows (Windows, Mac): File shows Save screenshot (PNG to Pictures\DrawnUI) and Exit; phones have neither.</summary>
+#if WINDOWS || MACCATALYST
+    public const bool CanSaveScreenshot = true;
+
+    public const bool CanExit = true;
+#else
+    public const bool CanSaveScreenshot = false;
+
+    public const bool CanExit = false;
+#endif
+
+    public static void Exit() => Application.Current?.Quit();
+
     public static void OpenPopup(SkiaControl content) => _ = Shell.OpenPopupAsync(content);
 
     public static void ClosePopup() => _ = Shell.ClosePopupAsync(true);

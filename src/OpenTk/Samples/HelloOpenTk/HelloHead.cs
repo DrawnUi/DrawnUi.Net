@@ -37,6 +37,21 @@ public static class HelloHead
         await Shell.GoToAsync(route);
     }
 
+    /// <summary>Back to the catalog.</summary>
+    public static Task GoHomeAsync() => Shell.PopToRootAsync();
+
+    public static void Toast(string text) => Shell.ShowToast(text, 4000);
+
+    /// <summary>A desktop window: File shows Save screenshot (PNG to Pictures\DrawnUI) and Exit.</summary>
+    public const bool CanSaveScreenshot = true;
+
+    public const bool CanExit = true;
+
+    /// <summary>Closes the app window (set by Program).</summary>
+    public static Action CloseWindow { get; set; }
+
+    public static void Exit() => CloseWindow?.Invoke();
+
     public static void OpenPopup(SkiaControl content) => _ = Shell.OpenPopupAsync(content);
 
     public static void ClosePopup() => _ = Shell.ClosePopupAsync();
