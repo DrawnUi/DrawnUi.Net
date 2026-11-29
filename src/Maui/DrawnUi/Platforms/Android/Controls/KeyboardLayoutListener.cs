@@ -40,7 +40,9 @@ public class KeyboardLayoutListener : GlobalLayoutListener<DrawnUiBasePage>
             {
                 DisplayMetrics dm = rootView.Resources.DisplayMetrics;
                 var heightDiff = rootView.Bottom - rectangle.Bottom;
-                ret = (float)(heightDiff / dm.Density - Super.Screen.BottomInset);
+                // the visible frame can reach under the navigation bar (gesture navigation, edge to edge): with the
+                // keyboard hidden the difference is then smaller than the bottom inset, and the keyboard covers nothing
+                ret = (float)Math.Max(0, heightDiff / dm.Density - Super.Screen.BottomInset);
             }
             return ret;
         }
