@@ -701,7 +701,7 @@ public sealed class AppMenuBar : SkiaShape
             Children = new List<SkiaControl>
             {
                 new SkiaLabel(line.Text) { FontSize = 14, TextColor = line.Enabled ? Colors.White : Muted, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation },
-                new SkiaLabel(line.Sub != null ? "›" : "") { FontSize = 16, TextColor = Muted, HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation },
+                new SkiaLabel(line.Sub != null ? "›" : "") { FontSize = 14, TextColor = Muted, HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation },
             },
         }
         .OnHovered((me, on) =>
