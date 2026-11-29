@@ -132,6 +132,7 @@ public class HelloMenuBarTests
         Assert.Equal("File", bar.LitTitles);
         Click(W - 20, H - 20); // empty page
         Assert.Equal("", bar.LitTitles);
+        Assert.NotEqual("File", bar.Focus); // the press keeps what it reached: no title holds the keyboard
 
         bar.Alt();
         Assert.Equal("File", bar.LitTitles);
