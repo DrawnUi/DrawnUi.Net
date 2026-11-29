@@ -244,9 +244,9 @@ public class AppMenuBarTests
         {
             var sub = app.Menu.GetAccessibilityPixelRect();
             var parent = menu.GetAccessibilityPixelRect();
-            Assert.InRange(sub.Left, parent.Right - 3, parent.Right + 3);
+            Assert.InRange(sub.Left, parent.Right - 1.5f, parent.Right + 0.5f);
             var first = Find(app.Menu, c => c.AccessibilityLabel == "Images").GetAccessibilityPixelRect();
-            Assert.InRange(first.Top, recent.Top - 3, recent.Top + 3);
+            Assert.InRange(first.Top, recent.Top - 0.5f, recent.Top + 0.5f);
         }
         Assert.NotNull(Find(menu, c => c.AccessibilityLabel == "Home")); // the menu stays open
 

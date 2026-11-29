@@ -750,10 +750,10 @@ public sealed class AppMenuBar : SkiaShape
                 BackgroundColor = Colors.Transparent,
                 HorizontalOptions = LayoutOptions.End,
                 VerticalOptions = LayoutOptions.Start,
-                // on the line's outer edge: past its 12 pt padding to the right, up its 7 pt padding and the panel's 4 pt
-                // plus the point itself
+                // on the line's outer edge: past its 12 pt padding to the right, up its 7 pt padding, the panel's 4 pt
+                // padding and 1 pt stroke, plus the point itself
                 TranslationX = 12,
-                TranslationY = -12,
+                TranslationY = -13,
                 AccessibilityRole = Aria.RolePresentation,
             }.Assign(out SkiaShape mark));
             _marks[index] = mark;
