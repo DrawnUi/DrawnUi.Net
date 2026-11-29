@@ -19,12 +19,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <!-- the Hello pages name DrawnUi.Color plainly, as the Hello heads' HelloHead aliases it -->
-        <Using Include="DrawnUi.Color" Alias="Color" />
+        <!-- what the shared Hello pages need from a head: HelloOpenTk's (global usings, shell hooks) -->
+        <Compile Include="..\..\..\OpenTk\Samples\HelloOpenTk\HelloHead.cs" Link="Hello\HelloHead.cs" />
+        <Compile Include="..\..\..\Shared\Samples\Hello.Shared\Pages\Catalog.cs" Link="Hello\Catalog.cs" />
         <!-- the Hello apps' menu bar page, driven from the keyboard by HelloMenuBarTests -->
         <Compile Include="..\..\..\Shared\Samples\Hello.Shared\Pages\TooltipsMenusPage.cs" Link="Hello\TooltipsMenusPage.cs" />
         <!-- the Hello apps' app menu bar (Hello.Shared), driven by AppMenuBarTests -->
-        <Compile Include="..\..\..\Shared\Samples\Hello.Shared\NetShell\AppMenuBar.cs" Link="Hello\AppMenuBar.cs" />
+        <Compile Include="..\..\..\Shared\Samples\Hello.Shared\Pages\AppMenuBar.cs" Link="Hello\AppMenuBar.cs" />
     </ItemGroup>
 
     <ItemGroup>

@@ -9,9 +9,9 @@ namespace Hello.Pages;
 
 /// <summary>
 /// The app's menu bar (drawnui-hello-app rule 12), on every page above the shell: File and Help as titles on a wide
-/// window, one hamburger button on a narrow one. A menu is one popup whose lines can lead further ("Recent ›", and in
-/// the hamburger "File ›" / "Help ›"): those replace its lines in place, with a "‹" line on top to go back, so a menu
-/// never runs out of a narrow window; a menu taller than the window scrolls. Mouse, keyboard (Alt alone onto the bar,
+/// window, one hamburger button opening a full-height drawer on a narrow one. A dropdown's lines can lead further
+/// ("Recent ›"): those replace its lines in place, with a "‹" line on top to go back; a menu taller than the window
+/// scrolls. Drawn by DrawnUI on every head; the head's shell is reached through HelloHead (route, GoToAsync, popups). Mouse, keyboard (Alt alone onto the bar,
 /// Alt + a title's letter, arrows, Enter, Escape one level) and screen readers.
 /// </summary>
 public sealed class AppMenuBar : SkiaShape
@@ -45,7 +45,6 @@ public sealed class AppMenuBar : SkiaShape
         public override void OnAccessibilityActivated() => Activated?.Invoke();
     }
 
-    private readonly SkiaShell _shell;
     private readonly Func<string> _about;
     private readonly string _appName;
     private readonly Menu[] _menus;
@@ -75,9 +74,8 @@ public sealed class AppMenuBar : SkiaShape
 
     /// <param name="appName">"DrawnUI for &lt;Head&gt;": the drawer's and the About dialog's title.</param>
     /// <param name="about">The library and Skia versions for the About dialog.</param>
-    public AppMenuBar(SkiaShell shell, string appName, Func<string> about)
+    public AppMenuBar(string appName, Func<string> about)
     {
-        _shell = shell;
         _about = about;
         _appName = appName;
         _menus = new[]
@@ -141,14 +139,14 @@ public sealed class AppMenuBar : SkiaShape
         DrawerLayer = CreateDrawerLayer();
         _drawer.IsOpenChanged += OnDrawerIsOpenChanged;
 
-        shell.RouteChanged += OnRouteChanged;
+        HelloHead.RouteChanged += OnRouteChanged;
         KeyboardManager.KeyDown += OnKeyDown;
         KeyboardManager.KeyUp += OnKeyUp;
     }
 
     public override void OnDisposing()
     {
-        _shell.RouteChanged -= OnRouteChanged;
+        HelloHead.RouteChanged -= OnRouteChanged;
         KeyboardManager.KeyDown -= OnKeyDown;
         KeyboardManager.KeyUp -= OnKeyUp;
         if (Superview != null)
@@ -158,10 +156,10 @@ public sealed class AppMenuBar : SkiaShape
 
     #region Recent screens and About
 
-    private void OnRouteChanged(object sender, string route)
+    private void OnRouteChanged(string route)
     {
         _route = route ?? "";
-        if (string.IsNullOrEmpty(route) || !_shell.Titles.ContainsKey(route))
+        if (TitleOf(route) == null)
             return;
         _recent.Remove(route);
         _recent.Insert(0, route);
@@ -173,15 +171,17 @@ public sealed class AppMenuBar : SkiaShape
     {
         if (_recent.Count == 0)
             return new List<Line> { new("No recent screens") };
-        return _recent.Select(route => new Line(_shell.Titles[route], () => OpenRecent(route))).ToList();
+        return _recent.Select(route => new Line(TitleOf(route), () => OpenRecent(route))).ToList();
     }
 
-    private async void OpenRecent(string route)
+    private static string TitleOf(string route) =>
+        string.IsNullOrEmpty(route) ? null : Catalog.Samples.FirstOrDefault(x => x.Route == route)?.Title;
+
+    private void OpenRecent(string route)
     {
         if (_route == route)
             return;
-        await _shell.PopToRootAsync();
-        await _shell.GoToAsync(route);
+        _ = HelloHead.GoToAsync(route);
     }
 
     private SkiaControl _aboutView;
@@ -190,7 +190,7 @@ public sealed class AppMenuBar : SkiaShape
     {
         if (_aboutView != null)
             return;
-        _ = _shell.OpenPopupAsync(new SkiaShape
+        HelloHead.OpenPopup(new SkiaShape
         {
             CornerRadius = 12,
             BackgroundColor = Color.Parse("#262B3B"),
@@ -239,7 +239,7 @@ public sealed class AppMenuBar : SkiaShape
         if (_aboutView == null)
             return;
         _aboutView = null;
-        _ = _shell.ClosePopupAsync();
+        HelloHead.ClosePopup();
         GiveBack();
     }
 

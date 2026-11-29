@@ -33,13 +33,14 @@ public class AppMenuBarTests
             };
             Shell.Titles = new Dictionary<string, string> { ["images"] = "Images", ["svg"] = "SVG" };
             Shell.RootContent = new SkiaLayer { VerticalOptions = LayoutOptions.Fill };
+            Hello.HelloHead.Attach(Shell);
             Host.Canvas.Content = new SkiaLayer
             {
                 VerticalOptions = LayoutOptions.Fill,
                 Children = new List<SkiaControl>
                 {
                     new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Margin = new Thickness(0, 40, 0, 0), Children = new List<SkiaControl> { Shell } },
-                    new AppMenuBar(Shell, "DrawnUI for Tests", () => "DrawnUi test · SkiaSharp test") { VerticalOptions = LayoutOptions.Start, ZIndex = 100 }.Assign(out Bar),
+                    new AppMenuBar("DrawnUI for Tests", () => "DrawnUi test · SkiaSharp test") { VerticalOptions = LayoutOptions.Start, ZIndex = 100 }.Assign(out Bar),
                     Bar.DrawerLayer,
                 },
             };

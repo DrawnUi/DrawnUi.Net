@@ -13,7 +13,33 @@ public static class HelloHead
     public const string EditorNote = "The focused drawn editor is backed by a hidden native text control (TextBox / EditText / UITextView): the soft keyboard, IME composition, selection keys and the system clipboard come from the platform, the text and caret are drawn.";
 
     /// <summary>The app shell, for pages built without one (ShapesPage's toast).</summary>
-    public static SkiaShell Shell => HelloMaui.HelloShell.Instance;
+    public static SkiaShell Shell { get; private set; }
+
+    /// <summary>Connects the shared pages and the app menu bar to the app shell.</summary>
+    public static void Attach(SkiaShell shell)
+    {
+        Shell = shell;
+        // "///root/images" -> "images", the root screen -> ""
+        shell.RouteChanged += (_, _) =>
+        {
+            var last = shell.CurrentRouteAuto.Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "";
+            RouteChanged?.Invoke(last == "root" ? "" : last);
+        };
+    }
+
+    /// <summary>The shown screen's route changed ("" = root).</summary>
+    public static event Action<string> RouteChanged;
+
+    /// <summary>Shows a screen from the root, as picking it from the catalog does.</summary>
+    public static async Task GoToAsync(string route)
+    {
+        await Shell.PopToRootAsync();
+        await Shell.GoToAsync(route);
+    }
+
+    public static void OpenPopup(SkiaControl content) => _ = Shell.OpenPopupAsync(content);
+
+    public static void ClosePopup() => _ = Shell.ClosePopupAsync(true);
 
     /// <summary>The FontEmoji fallback face is registered (Text page): Windows only, see MauiProgram.</summary>
 #if WINDOWS
