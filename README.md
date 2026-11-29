@@ -90,8 +90,10 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.1
+## What's New 1.11.0.2
 
+  * Mac: a two-finger trackpad swipe glides on with macOS's own momentum, as in every Mac app, and a tap or click on the trackpad stops it on the first try. That tap only stops the list, the next one taps a row (AppoMobi.Maui.Gestures 3.11.12).
+  * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` lays out on Apple Silicon Macs and iPhones from the first measure, also before the window has a size.
   * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
   * The packages target .NET 10 and .NET 11, and the main branch is now this line. .NET 9 apps stay on the 1.10.9.x packages (.NET 9 and .NET 10): 1.10.9.9 is the final release of that line, and new features and fixes come in 1.11.
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.

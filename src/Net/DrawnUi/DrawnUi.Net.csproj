@@ -43,7 +43,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AppoMobi.Gestures" Version="3.11.11" />
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.12" />
         <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
         <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />
         <PackageReference Include="Svg.Skia" Version="4.9.0" />

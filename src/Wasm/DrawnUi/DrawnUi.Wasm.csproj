@@ -30,7 +30,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AppoMobi.Gestures" Version="3.11.11" />
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.12" />
         <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="$(DrawnUiHarfBuzzSharpVersion)" />
         <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
         <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />
