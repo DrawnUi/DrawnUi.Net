@@ -32,8 +32,8 @@ public partial class SkiaShell
             {
                 if (_willFreeze)
                 {
+                    // the page behind is frozen once into a tinted, blurred picture (see Draw), as a modal does
                     Backdrop.Blur = 0;
-                    BackgroundColor = _color;
                 }
                 else
                 {
@@ -105,6 +105,7 @@ public partial class SkiaShell
         }
 
         bool frozen;
+        private SKImage _snapshot;
         private readonly Color _color;
         private readonly bool _willFreeze;
 
@@ -114,10 +115,23 @@ public partial class SkiaShell
 
             if (_willFreeze && !frozen && LayoutReady && Backdrop != null)
             {
-                Backdrop.IsVisible = false;
+                _snapshot ??= Backdrop.GetImage();
+                if (_snapshot != null)
+                {
+                    frozen = true;
+                    _ = _shell.FreezeRootLayout(this, _snapshot, _animated, _color, SkiaShell.PopupsBackgroundBlur);
+                    Backdrop.IsVisible = false;
+                }
             }
 
             FinalizeDrawingWithRenderObject(context);
+        }
+
+        public override void OnWillDisposeWithChildren()
+        {
+            base.OnWillDisposeWithChildren();
+            if (_snapshot != null)
+                DisposeObject(_snapshot);
         }
 
         public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)

@@ -1553,6 +1553,12 @@ namespace DrawnUi.Controls
 
         public async Task CloseAllPopups()
         {
+            // popups that froze the page behind them give it back
+            foreach (var popup in Popups.NavigationStack.ToList())
+            {
+                if (FrozenLayers.ContainsKey(popup))
+                    await UnfreezeRootLayout(popup, false);
+            }
             await Popups.CloseAll();
             OnToastsStackChanged(Popups.NavigationStack.Count);
         }
