@@ -88,8 +88,11 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.7
+## What's New 1.10.9.8
 
+  * MAUI views inside SkiaMauiElement show on Android also when MAUI wraps them in a container (a view with a shadow or clip).
+  * MAUI views inside SkiaMauiElement are measured at the size they are given on Android, so their text wraps at words.
+  * Keyboard size on Android is 0 when the keyboard is hidden, also with gesture navigation.
   * Faster recycled lists: rows with an Image cache are drawn ahead of time, so scrolling stays smooth on slow phones.
   * Endless feeds keep loading for as long as you scroll, also in very long lists.
   * Lower memory use while scrolling.
