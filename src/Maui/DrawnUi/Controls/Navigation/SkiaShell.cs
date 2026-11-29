@@ -2278,7 +2278,29 @@ namespace DrawnUi.Controls
 
         public async Task PopToRootAsync()
         {
-            NavigationLayout.PopAllTabsToRoot();
+            await AwaitNavigationLock();
+
+            try
+            {
+                NavigationLayout.PopAllTabsToRoot();
+
+                // the screens it took off leave the stack and the route too, as PopAsync does for one: CurrentRouteAuto,
+                // RouteChanged and Navigated report the root, and a later PopAsync never pops a page already gone
+                var removed = NavigationStackScreens.LastOrDefault();
+                while (NavigationStackScreens.Count > 0)
+                {
+                    var inStack = NavigationStackScreens.Last.Value;
+                    NavigationStackScreens.RemoveLast();
+                    RemoveFromCurrentRouteNodes(inStack.Page as SkiaControl);
+                }
+
+                if (removed != null)
+                    OnNavigated(new(removed.Page as SkiaControl, CurrentRouteAuto, NavigationSource.Pop));
+            }
+            finally
+            {
+                UnlockNavigation();
+            }
         }
 
         public IReadOnlyList<Page> ModalStack

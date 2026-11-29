@@ -185,6 +185,21 @@ public class AppMenuBarTests
     }
 
     [Fact]
+    public void Enter_on_a_lit_recent_screen_opens_it()
+    {
+        using var app = new App(1000);
+        app.Host.Canvas.AccessibilityManager.MinUpdateIntervalMs = 1000; // as in an app: the snapshot rebuilds at most once a second
+        app.Go("images");
+        app.Home();
+        app.Alt(InputKey.KeyF); // Home dimmed on the catalog: Recent lit
+        app.Press(InputKey.ArrowRight); // into Recent, its first screen lit
+        Assert.Equal("Back to File | Images", app.Lines);
+        app.Press(InputKey.Enter);
+        Assert.Equal("", app.Lines);
+        Assert.EndsWith("images", app.Shell.Route ?? "");
+    }
+
+    [Fact]
     public void File_home_goes_back_to_the_catalog()
     {
         using var app = new App(1000);
