@@ -51,7 +51,7 @@ public partial class SkiaLayout
 
             if (_layout.Split > 1)
             {
-                sizePerChunk = (float)Math.Round(
+                sizePerChunk = (float)Math.Floor(
                     (maxAvailableSpace - (_layout.Split - 1) * _layout.Spacing * scale) / _layout.Split);
             }
 

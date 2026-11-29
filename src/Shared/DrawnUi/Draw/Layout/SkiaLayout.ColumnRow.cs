@@ -543,7 +543,7 @@ else
                         float widthPerColumn;
                         if (Type == LayoutType.Column)
                         {
-                            widthPerColumn = (float)Math.Round(columnsCount > 1
+                            widthPerColumn = (float)Math.Floor(columnsCount > 1
                                 ? (rectForChildrenPixels.Width - (columnsCount - 1) * Spacing * scale) / columnsCount
                                 : rectForChildrenPixels.Width);
                         }
@@ -887,7 +887,7 @@ else
                 // Inline CalculateWidthPerColumn with pre-calculated spacing
                 var widthPerColumn = isColumn
                     ? (columnsCount > 1
-                        ? (float)Math.Round((rectForChildrenPixels.Width - (columnsCount - 1) * spacingScaled) /
+                        ? (float)Math.Floor((rectForChildrenPixels.Width - (columnsCount - 1) * spacingScaled) /
                                             columnsCount)
                         : rectForChildrenPixels.Width)
                     : rectForChildrenPixels.Width;
@@ -1045,7 +1045,7 @@ else
                     // Inline CalculateWidthPerColumn with pre-calculated spacing
                     var widthPerColumn = isColumn
                         ? (columnsCount > 1
-                            ? (float)Math.Round((rectForChildrenPixels.Width - (columnsCount - 1) * spacingScaled) /
+                            ? (float)Math.Floor((rectForChildrenPixels.Width - (columnsCount - 1) * spacingScaled) /
                                                 columnsCount)
                             : rectForChildrenPixels.Width)
                         : rectForChildrenPixels.Width;
@@ -1252,7 +1252,7 @@ else
                     // Inline CalculateWidthPerColumn
                     var widthPerColumn = isColumn
                         ? (columnsCount > 1
-                            ? (float)Math.Round((rectForChildrenPixels.Width - (columnsCount - 1) * Spacing * scale) /
+                            ? (float)Math.Floor((rectForChildrenPixels.Width - (columnsCount - 1) * Spacing * scale) /
                                                 columnsCount)
                             : rectForChildrenPixels.Width)
                         : rectForChildrenPixels.Width;
@@ -1750,7 +1750,7 @@ else
         {
             if (Type == LayoutType.Column)
             {
-                return (float)Math.Round(columnsCount > 1
+                return (float)Math.Floor(columnsCount > 1
                     ? (rectForChildrenPixels.Width - (columnsCount - 1) * Spacing * scale) / columnsCount
                     : rectForChildrenPixels.Width);
             }
