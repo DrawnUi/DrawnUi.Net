@@ -117,6 +117,37 @@ public class AppMenuBarTests
     }
 
     [Fact]
+    public void Keys_the_bar_acts_on_are_reported_used_so_the_browser_heads_cancel_their_browser_action()
+    {
+        using var app = new App(1000);
+        bool Down(InputKey key) { KeyboardManager.KeyboardPressed(key); return KeyboardManager.LastKeyUsed; }
+        bool Up(InputKey key) { KeyboardManager.KeyboardReleased(key); var used = KeyboardManager.LastKeyUsed; app.Settle(); return used; }
+
+        // a key no one acts on stays the browser's
+        Assert.False(Down(InputKey.KeyQ));
+        Assert.False(Up(InputKey.KeyQ));
+
+        // Alt alone: its release puts the keyboard on the bar, the browser keeps its own menu out of it
+        Assert.False(Down(InputKey.AltLeft));
+        Assert.True(Up(InputKey.AltLeft));
+
+        // the arrows move on the bar and open the next menu
+        Assert.True(Down(InputKey.ArrowRight));
+        Assert.False(Up(InputKey.ArrowRight)); // the release itself does nothing
+        Assert.True(Down(InputKey.ArrowDown));
+        Up(InputKey.ArrowDown);
+        Assert.Equal("About", app.Lines);
+
+        // the mark does not outlive its key: the next key no one acts on is the browser's again
+        Assert.True(Down(InputKey.Escape));
+        Up(InputKey.Escape);
+        Assert.True(Down(InputKey.Escape)); // the bar lets the keyboard go
+        Up(InputKey.Escape);
+        Assert.False(Down(InputKey.KeyQ));
+        Up(InputKey.KeyQ);
+    }
+
+    [Fact]
     public void File_recent_lists_the_screens_opened_last_newest_first()
     {
         using var app = new App(1000);

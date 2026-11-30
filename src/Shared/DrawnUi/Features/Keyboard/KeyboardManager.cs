@@ -36,11 +36,20 @@ public partial class KeyboardManager
     private static InputKey _keyUsedByCanvas = InputKey.Unknown;
 
     /// <summary>
-    /// For heads: the canvas's keyboard navigation used <paramref name="key"/>, so the <see cref="KeyDown"/> raised next for
-    /// that key reports <see cref="IsKeyHandled"/>. Call it before <see cref="KeyboardPressed(InputKey, bool)"/>; the key's
-    /// release forgets it.
+    /// <paramref name="key"/> was used. A head calls it before <see cref="KeyboardPressed(InputKey, bool)"/> when the canvas's
+    /// keyboard navigation used the key, so the <see cref="KeyDown"/> raised next reports <see cref="IsKeyHandled"/>; the
+    /// key's release forgets it. A <see cref="KeyDown"/> or <see cref="KeyUp"/> handler that acts on the key calls it too:
+    /// the browser heads then cancel the browser's own action for that key (Alt let go putting the keyboard on the
+    /// browser's menu, an arrow scrolling the page), see <see cref="LastKeyUsed"/>.
     /// </summary>
     public static void MarkKeyHandled(InputKey key) => _keyUsedByCanvas = key;
+
+    /// <summary>
+    /// For heads: the key just pressed or let go was used, by the canvas's keyboard navigation or by a handler that called
+    /// <see cref="MarkKeyHandled"/>. Read it right after <see cref="KeyboardPressed(InputKey, bool)"/> or
+    /// <see cref="KeyboardReleased(InputKey, bool)"/>.
+    /// </summary>
+    public static bool LastKeyUsed { get; private set; }
 
     /// <summary>
     /// For the browser heads: the key of a DOM <c>KeyboardEvent.code</c>. The numpad's Enter is <see cref="InputKey.Enter"/>,
@@ -82,6 +91,7 @@ public partial class KeyboardManager
 
         IsKeyForOtherElement = forOtherElement;
         IsDispatchingKeyDown = true;
+        LastKeyUsed = false;
         try
         {
             CanvasKeyDown?.Invoke(key); // the canvas's own keys first (Escape closes a popup window)
@@ -91,6 +101,10 @@ public partial class KeyboardManager
         }
         finally
         {
+            // used by the canvas, or by a KeyDown handler that marked it
+            LastKeyUsed = key != InputKey.Unknown && (IsKeyHandled || _keyUsedByCanvas == key);
+            if (_keyUsedByCanvas == key)
+                _keyUsedByCanvas = InputKey.Unknown;
             IsKeyForOtherElement = false;
             IsKeyHandled = false;
             IsDispatchingKeyDown = false;
@@ -121,12 +135,17 @@ public partial class KeyboardManager
             _keyUsedByCanvas = InputKey.Unknown;
 
         IsKeyForOtherElement = forOtherElement;
+        LastKeyUsed = false;
         try
         {
             KeyUp?.Invoke(null, key);
         }
         finally
         {
+            // a KeyUp handler that marked it (Alt let go putting the keyboard on a menu bar)
+            LastKeyUsed = key != InputKey.Unknown && _keyUsedByCanvas == key;
+            if (LastKeyUsed)
+                _keyUsedByCanvas = InputKey.Unknown;
             IsKeyForOtherElement = false;
         }
     }

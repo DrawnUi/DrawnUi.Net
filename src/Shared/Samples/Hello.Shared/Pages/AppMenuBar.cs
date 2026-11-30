@@ -1093,6 +1093,9 @@ public sealed class AppMenuBar : SkiaShape
             var index = Array.FindIndex(_menus, m => m.Accelerator == key);
             if (index < 0)
                 return;
+            // every key the bar acts on is marked used: the browser then does nothing of its own with it (Alt let go
+            // would put the keyboard on the browser's menu, an arrow would scroll the page)
+            KeyboardManager.MarkKeyHandled(key);
             EnterBar();
             if (_narrow)
             {
@@ -1133,14 +1136,17 @@ public sealed class AppMenuBar : SkiaShape
                 case InputKey.ArrowDown:
                 case InputKey.Enter:
                 case InputKey.Space:
+                    KeyboardManager.MarkKeyHandled(key);
                     OpenMenu(_title, keyboard: true);
                     return;
                 case InputKey.Escape:
+                    KeyboardManager.MarkKeyHandled(key);
                     LeaveBar();
                     return;
                 default:
                     return;
             }
+            KeyboardManager.MarkKeyHandled(key);
             Keys();
             Superview.SetAccessibilityFocus(TitleNode(_title));
             PaintBar();
@@ -1151,6 +1157,7 @@ public sealed class AppMenuBar : SkiaShape
             or InputKey.ArrowRight or InputKey.Enter or InputKey.Space or InputKey.Escape))
             return;
 
+        KeyboardManager.MarkKeyHandled(key);
         EnterBar(); // a menu the mouse opened: the keyboard comes along
 
         // in the submenu: its lines; Left back to the menu (Escape: the canvas closed it, OnPopupWindowClosed)
@@ -1217,6 +1224,7 @@ public sealed class AppMenuBar : SkiaShape
         if (Suspended || key is not (InputKey.AltLeft or InputKey.AltRight) || !_altAlone)
             return;
         _altAlone = false;
+        KeyboardManager.MarkKeyHandled(key);
         if (_open != -1 || _title >= 0)
         {
             LeaveBar();

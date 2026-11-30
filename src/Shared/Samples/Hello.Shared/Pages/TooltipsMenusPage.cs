@@ -680,6 +680,8 @@ public class TooltipsMenusPage : SkiaLayer
             var index = Array.FindIndex(Menus, m => m.Accelerator == key);
             if (index >= 0)
             {
+                // every key the bar acts on is marked used: the browser then does nothing of its own with it
+                KeyboardManager.MarkKeyHandled(key);
                 EnterBar();
                 OpenMenu(index, keyboard: true);
             }
@@ -710,7 +712,10 @@ public class TooltipsMenusPage : SkiaLayer
                 var entry = Menus.SelectMany(m => m.Entries)
                     .FirstOrDefault(e => e.Text != null && e.Key != InputKey.Unknown && e.Key == key && e.Ctrl == ctrl);
                 if (entry != null)
+                {
+                    KeyboardManager.MarkKeyHandled(key);
                     Run(entry);
+                }
                 return;
             }
 
@@ -723,19 +728,20 @@ public class TooltipsMenusPage : SkiaLayer
                     _title = (_title + 1) % n;
                     break;
                 case InputKey.ArrowDown:
-                    OpenMenu(_title, keyboard: true);
-                    return;
                 case InputKey.Enter:
                 case InputKey.Space:
+                    KeyboardManager.MarkKeyHandled(key);
                     OpenMenu(_title, keyboard: true);
                     return;
                 case InputKey.Escape:
+                    KeyboardManager.MarkKeyHandled(key);
                     LeaveBar();
                     return;
                 default:
                     return;
             }
 
+            KeyboardManager.MarkKeyHandled(key);
             Keys();
             Superview.SetAccessibilityFocus(_tops[_title]);
             PaintBar();
@@ -747,6 +753,7 @@ public class TooltipsMenusPage : SkiaLayer
             return;
 
         // a menu the mouse opened: the keyboard comes along
+        KeyboardManager.MarkKeyHandled(key);
         EnterBar();
         switch (key)
         {
@@ -781,6 +788,7 @@ public class TooltipsMenusPage : SkiaLayer
             return;
 
         _altAlone = false;
+        KeyboardManager.MarkKeyHandled(key);
         if (_open >= 0 || _title >= 0)
         {
             LeaveBar();
