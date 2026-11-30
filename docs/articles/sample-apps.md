@@ -16,14 +16,7 @@ _A 3D dungeon runner: one SKMesh corridor, SkSL shaders, a HUD and drawn dialogs
 | DrawnUI for Rust | Web (WebAssembly), Windows, Linux, macOS, Android, iOS | [run.drawnui.net](https://run.drawnui.net) | [examples/dungeon](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/dungeon) |
 | DrawnUi.React | Web | [dungeonreact.drawnui.net](https://dungeonreact.drawnui.net) | [samples/dungeon](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/dungeon) |
 
-The same start screen in four browser tabs: .NET WebAssembly, Blazor, Rust and React.
-
-<div style="display:flex; flex-wrap:wrap; gap:8px;">
-  <a href="https://dungeonnet.drawnui.net"><img src="../images/samples/dungeon-net.jpg" alt="Dungeon Run, DrawnUI for .NET, pure WebAssembly" width="300" /></a>
-  <a href="https://dungeonblazor.drawnui.net"><img src="../images/samples/dungeon-blazor.jpg" alt="Dungeon Run, DrawnUI for .NET, Blazor WebAssembly" width="300" /></a>
-  <a href="https://run.drawnui.net"><img src="../images/samples/dungeon-rust.jpg" alt="Dungeon Run, DrawnUI for Rust, WebAssembly" width="300" /></a>
-  <a href="https://dungeonreact.drawnui.net"><img src="../images/samples/dungeon-react.jpg" alt="Dungeon Run, DrawnUi.React" width="300" /></a>
-</div>
+<a href="https://dungeonblazor.drawnui.net"><img src="../images/samples/dungeon-blazor.jpg" alt="Dungeon Run, DrawnUI for .NET, Blazor WebAssembly" width="300" /></a>
 
 ### Hello App
 
