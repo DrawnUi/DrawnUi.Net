@@ -25,26 +25,13 @@
         html, body { margin: 0; height: 100%; overflow: hidden; background: #212529; }
         #app, .drawn-host { height: 100%; display: flex; flex-direction: column; }
         .drawn-host > * { flex: 1 1 auto; min-height: 0; }
-        /* The loading screen, as the DrawnUI 3D galleries: the title over a glow, the download
-           progress, gone with the app's first drawn frame. */
+        /* The loading screen: a small grey DrawnUI mark and a thin grey progress line, quiet so it never draws the eye;
+           gone with the app's first drawn frame. */
         .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
-                  justify-content: center; gap: 22px;
-                  background: radial-gradient(ellipse at 50% 55%, #2b3035 0%, #212529 65%); }
-        .loader-title { font: 800 44px system-ui, sans-serif; letter-spacing: 2px; text-align: center; padding: 0 16px;
-                        background: linear-gradient(#ffffff, #c9c0ff 55%, #7c6cf2);
-                        -webkit-background-clip: text; background-clip: text; color: transparent;
-                        animation: loader-glow 1.6s ease-in-out infinite; }
-        .loader-bar { width: min(260px, 60vw); height: 4px; border-radius: 2px; overflow: hidden; background: #221f3a; }
-        .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.2s;
-                       background: linear-gradient(90deg, #7c6cf2, #c9c0ff); box-shadow: 0 0 10px #7c6cf2; }
-        .loader-text { font: 12px system-ui, sans-serif; letter-spacing: 3px; color: #8b86a8; }
-        .loader-text::after { content: " " var(--blazor-load-percentage-text, ""); }
-        @keyframes loader-glow {
-            0%, 100% { filter: drop-shadow(0 0 10px rgba(124, 108, 242, 0.45)); }
-            35% { filter: drop-shadow(0 0 22px rgba(124, 108, 242, 0.8)); }
-            60% { filter: drop-shadow(0 0 14px rgba(124, 108, 242, 0.55)); }
-        }
-        @media (prefers-reduced-motion: reduce) { .loader-title { animation: none; } }
+                  justify-content: center; gap: 10px; background: #212529; }
+        .loader-logo { width: 32px; height: 32px; filter: grayscale(1); opacity: 0.35; }
+        .loader-bar { width: 64px; height: 2px; border-radius: 1px; overflow: hidden; background: #2B3035; }
+        .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.2s; background: #495057; }
     </style>
     <script type="importmap"></script>
 </head>
@@ -52,9 +39,8 @@
 <body>
     <div id="app"></div>
     <div class="loader" role="progressbar" aria-label="Loading DrawnUI for Blazor" aria-valuemin="0" aria-valuemax="100">
-        <div class="loader-title">DRAWNUI FOR BLAZOR</div>
+        <img class="loader-logo" src="images/drawnui.svg" alt="" />
         <div class="loader-bar"><div class="loader-fill"></div></div>
-        <div class="loader-text">LOADING</div>
     </div>
     <script>
         // The loading screen; Blazor fills --blazor-load-percentage as its files arrive. The app calls this with its first
