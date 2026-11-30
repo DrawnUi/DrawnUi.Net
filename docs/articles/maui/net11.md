@@ -93,7 +93,7 @@ public class SceneDelegate : MauiUISceneDelegate
 </dict>
 ```
 
-3. A guard in `AppDelegate` for the app's exit, until MAUI ships its fix ([dotnet/maui #40438](https://github.com/dotnet/maui/issues/40438)):
+3. A guard in `AppDelegate` for the app's exit, needed up to MAUI 11.0.10. The fix ([dotnet/maui #40438](https://github.com/dotnet/maui/issues/40438)) ships with .NET MAUI 11 SR2; the guard is harmless there, so it can stay until the app moves to that release:
 
 ```csharp
 public override void WillTerminate(UIKit.UIApplication application)
