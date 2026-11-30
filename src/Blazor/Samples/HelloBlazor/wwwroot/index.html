@@ -28,10 +28,10 @@
         /* The loading screen: a small grey DrawnUI mark and a thin grey progress line, quiet so it never draws the eye;
            gone with the app's first drawn frame. */
         .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
-                  justify-content: center; gap: 10px; background: #212529; }
-        .loader-logo { width: 32px; height: 32px; filter: grayscale(1); opacity: 0.35; }
-        .loader-bar { width: 64px; height: 2px; border-radius: 1px; overflow: hidden; background: #2B3035; }
-        .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.2s; background: #495057; }
+                  justify-content: center; gap: 16px; background: #212529; }
+        .loader-logo { width: 72px; height: 72px; filter: grayscale(1); opacity: 0.6; }
+        .loader-bar { width: 120px; height: 3px; border-radius: 2px; overflow: hidden; background: #343A40; }
+        .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.2s; background: #6C757D; }
     </style>
     <script type="importmap"></script>
 </head>
