@@ -20,6 +20,9 @@ namespace DrawnUi.Draw
         public IFontCollection AddFont(string source, string alias)
         {
             SkiaFontManager.Instance.RegisterFont(alias, Resolve(source));
+            // the face with no weight given is the family's regular one: a SemiBold face added to the same family
+            // is then picked for weights near 600 only, never for plain text
+            SkiaFontManager.RegisterWeight(alias, FontWeight.Regular);
             return this;
         }
 
