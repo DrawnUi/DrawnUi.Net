@@ -29,8 +29,8 @@
            gone with the app's first drawn frame. */
         .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
                   justify-content: center; gap: 16px; background: #212529; }
-        .loader-logo { width: 122px; height: 122px; filter: grayscale(1); opacity: 0.6; }
-        .loader-bar { width: 122px; height: 3px; border-radius: 2px; overflow: hidden; background: #343A40; }
+        .loader-logo { width: 102px; height: 102px; }
+        .loader-bar { width: 102px; height: 3px; border-radius: 2px; overflow: hidden; background: #343A40; }
         .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.2s; background: #6C757D; }
     </style>
     <script type="importmap"></script>
@@ -39,7 +39,7 @@
 <body>
     <div id="app"></div>
     <div class="loader" role="progressbar" aria-label="Loading DrawnUI for Blazor" aria-valuemin="0" aria-valuemax="100">
-        <img class="loader-logo" src="images/drawnui.svg" alt="" />
+        <img class="loader-logo" src="drawnui_gray.svg" alt="" />
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
     <script>
