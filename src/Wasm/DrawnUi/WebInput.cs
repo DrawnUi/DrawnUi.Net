@@ -288,8 +288,9 @@ public static partial class WebInput
     /// (the DOM <c>KeyboardEvent.key</c> of a character key), null for other keys and shortcuts; raised right after the
     /// key as <see cref="KeyboardManager.KeyChar"/>, which a focused drawn editor types.
     /// </summary>
+    /// <returns>The key was used (<see cref="KeyboardManager.LastKeyUsed"/>): the page cancels the browser's own action.</returns>
     [JSExport]
-    public static void OnKeyDown(string code, bool forOtherElement, bool usedByCanvas, string text)
+    public static bool OnKeyDown(string code, bool forOtherElement, bool usedByCanvas, string text)
     {
         var key = MapCode(code);
 
@@ -300,17 +301,21 @@ public static partial class WebInput
         if (usedByCanvas)
             KeyboardManager.MarkKeyHandled(key);
         KeyboardManager.KeyboardPressed(key, forOtherElement);
+        var used = KeyboardManager.LastKeyUsed;
         if (!string.IsNullOrEmpty(text))
             KeyboardManager.KeyboardChar(text, forOtherElement);
+        return used;
     }
 
     /// <summary>
     /// Called by JS on keyup. See <see cref="OnKeyDown"/> for the code contract.
     /// </summary>
+    /// <returns>The key was used (<see cref="KeyboardManager.LastKeyUsed"/>): the page cancels the browser's own action.</returns>
     [JSExport]
-    public static void OnKeyUp(string code, bool forOtherElement)
+    public static bool OnKeyUp(string code, bool forOtherElement)
     {
         KeyboardManager.KeyboardReleased(MapCode(code), forOtherElement);
+        return KeyboardManager.LastKeyUsed;
     }
 
     private static InputKey MapCode(string? code) => KeyboardManager.MapBrowserCode(code);

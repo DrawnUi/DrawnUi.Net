@@ -983,12 +983,14 @@ function setupKeyboardHandlers() {
         if (e.repeat) return;
         const forDrawnUi = keyIsForDrawnUi(e);
         if (PREVENT_DEFAULT_KEYS.has(e.code) && forDrawnUi) e.preventDefault();
-        onKeyDown?.(e.code, !forDrawnUi, used, typedText(e));
+        // a key DrawnUI used (KeyboardManager.LastKeyUsed) does nothing of the browser's own (Alt let go would put the
+        // keyboard on the browser's menu)
+        if (onKeyDown?.(e.code, !forDrawnUi, used, typedText(e)) === true && forDrawnUi) e.preventDefault();
     });
     window.addEventListener('keyup', e => {
         const forDrawnUi = keyIsForDrawnUi(e);
         if (PREVENT_DEFAULT_KEYS.has(e.code) && forDrawnUi) e.preventDefault();
-        onKeyUp?.(e.code, !forDrawnUi);
+        if (onKeyUp?.(e.code, !forDrawnUi) === true && forDrawnUi) e.preventDefault();
     });
 }
 
