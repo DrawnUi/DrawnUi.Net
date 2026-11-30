@@ -551,9 +551,15 @@ namespace DrawnUi.Views
             if (args.Type == TouchActionResult.Down)
                 _swallowPress = false;
 
-            // the rest of a press that closed the popups goes nowhere
+            // the rest of a press that closed the popups goes nowhere; a mouse move with no button down or the wheel
+            // come after that press, and go where they are
+            if (_swallowPress && args.Type is TouchActionResult.Pointer or TouchActionResult.Wheel)
+            {
+                _swallowPress = false;
+                IsVisible = HasAny;
+            }
             if (_swallowPress)
-                return args.Type == TouchActionResult.Pointer ? null : this;
+                return this;
 
             if (!HasInteractive)
             {

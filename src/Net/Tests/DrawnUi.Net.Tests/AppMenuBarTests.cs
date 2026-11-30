@@ -117,6 +117,56 @@ public class AppMenuBarTests
     }
 
     [Fact]
+    public void The_wheel_scrolls_the_page_after_a_menu_was_opened_and_closed_with_clicks()
+    {
+        using var host = new HeadlessCanvasHost(1000, 700);
+        SkiaScroll scroll = null;
+        host.Canvas.Content = new SkiaLayer
+        {
+            VerticalOptions = LayoutOptions.Fill,
+            Children = new List<SkiaControl>
+            {
+                new SkiaScroll
+                {
+                    Margin = new Thickness(0, 40, 0, 0),
+                    VerticalOptions = LayoutOptions.Fill,
+                    Content = new SkiaLayer { HeightRequest = 4000, HorizontalOptions = LayoutOptions.Fill },
+                }.Assign(out scroll),
+                new AppMenuBar("DrawnUI for Tests", () => "") { VerticalOptions = LayoutOptions.Start, ZIndex = 100 },
+            },
+        };
+        void Settle() { for (var i = 0; i < 60 && host.NeedsFrame; i++) host.RenderFrame(16); host.AdvanceFrames(3); }
+        Settle();
+        var robot = new GestureRobot(host);
+
+        float Wheel()
+        {
+            var before = scroll.ViewportOffsetY;
+            robot.Hover(500, 400);
+            robot.WheelScroll(500, 400, -120);
+            host.AdvanceFrames(40);
+            return scroll.ViewportOffsetY - before;
+        }
+
+        Assert.NotEqual(0, Wheel());
+        robot.Tap(30, 20); // File opens
+        Settle();
+        Assert.True(host.Canvas.HasPopupWindows);
+        robot.Tap(30, 20); // and closes
+        Settle();
+        Assert.False(host.Canvas.HasPopupWindows);
+        Assert.NotEqual(0, Wheel());
+
+        // closed by a click on the page: that press taps nothing, the wheel after it scrolls
+        robot.Tap(30, 20);
+        Settle();
+        robot.Tap(500, 400);
+        Settle();
+        Assert.False(host.Canvas.HasPopupWindows);
+        Assert.NotEqual(0, Wheel());
+    }
+
+    [Fact]
     public void Keys_the_bar_acts_on_are_reported_used_so_the_browser_heads_cancel_their_browser_action()
     {
         using var app = new App(1000);
