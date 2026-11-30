@@ -37,7 +37,7 @@ public class TextPage : SkiaLayer
     private const string Arabic =
         "مرحبًا بكم في عصر العناصر البصرية المصممة\nحيث الدقة تلتقي بالإبداع في كل تفصيل\nنقدم لكم تجربة مستخدم فريدة ومتطورة\nاستمتع بالسلاسة والأداء العالي في التصميمات\nنحن نبتكر لنجعل تجربتكم أكثر تميزًا وسهولة";
 
-    private static readonly Color Body = Color.Parse("#DEE2E6");
+    private static readonly Color BodyText = Color.Parse("#DEE2E6");
     private static readonly Color Muted = Color.Parse("#ADB5BD");
 
     private SkiaLabel _tapped;
@@ -69,13 +69,13 @@ public class TextPage : SkiaLayer
                         new SkiaLabel("SkiaLabel") { FontSize = 24, TextColor = Colors.White, HorizontalOptions = LayoutOptions.Fill, HorizontalTextAlignment = DrawTextAlignment.Center },
 
                         Card("Word wrap · HorizontalOptions=Fill",
-                            new SkiaLabel(Lorem) { FontSize = 15, TextColor = Body, HorizontalOptions = LayoutOptions.Fill }),
+                            new SkiaLabel(Lorem) { FontSize = 15, TextColor = BodyText, HorizontalOptions = LayoutOptions.Fill }),
 
                         Card("Spans — TextSpan children: color, size, bold, italic, underline, strikeout, background, Tapped",
                             new SkiaLabel
                             {
                                 FontSize = 16,
-                                TextColor = Body,
+                                TextColor = BodyText,
                                 HorizontalOptions = LayoutOptions.Fill,
                                 FontFamilyFallback = "FontSymbols",
                                 Spans =
@@ -110,7 +110,7 @@ public class TextPage : SkiaLayer
                             {
                                 FontSize = 15,
                                 LineSpacing = 1.5,
-                                TextColor = Body,
+                                TextColor = BodyText,
                                 HorizontalOptions = LayoutOptions.Fill,
                                 Spans =
                                 {
@@ -136,7 +136,7 @@ public class TextPage : SkiaLayer
                             {
                                 FontSize = 14,
                                 LineSpacing = 1.5,
-                                TextColor = Body,
+                                TextColor = BodyText,
                                 LinkColor = Color.Parse("#A98EFF"),
                                 StrikeoutColor = Color.Parse("#FF6B6B"),
                                 HorizontalOptions = LayoutOptions.Fill,
@@ -147,7 +147,7 @@ public class TextPage : SkiaLayer
                             {
                                 FontSize = 15,
                                 LineSpacing = 1.3,
-                                TextColor = Body,
+                                TextColor = BodyText,
                                 HorizontalOptions = LayoutOptions.Fill,
                             }),
 
@@ -155,17 +155,17 @@ public class TextPage : SkiaLayer
                             new SkiaRichLabel(Markdown)
                             {
                                 FontSize = 15,
-                                TextColor = Body,
+                                TextColor = BodyText,
                                 HorizontalOptions = LayoutOptions.Fill,
                                 FontFamilyFallback = "FontSymbols,FontSymbols2",
                             }.Adapt(me => me.LinkTapped += (_, url) => _link.Text = $"Last link tapped: {url}"),
                             new SkiaLabel("Last link tapped: none") { FontSize = 13, TextColor = Muted }.Assign(out _link)),
 
                         Card("MaxLines=2 · TailTruncation (default)",
-                            new SkiaLabel(Lorem) { FontSize = 15, TextColor = Body, HorizontalOptions = LayoutOptions.Fill, MaxLines = 2 }),
+                            new SkiaLabel(Lorem) { FontSize = 15, TextColor = BodyText, HorizontalOptions = LayoutOptions.Fill, MaxLines = 2 }),
 
                         Card("LineSpacing=1.6",
-                            new SkiaLabel(Lorem) { FontSize = 14, TextColor = Body, HorizontalOptions = LayoutOptions.Fill, LineSpacing = 1.6, MaxLines = 3 }),
+                            new SkiaLabel(Lorem) { FontSize = 14, TextColor = BodyText, HorizontalOptions = LayoutOptions.Fill, LineSpacing = 1.6, MaxLines = 3 }),
 
                         Card("HorizontalTextAlignment Start / Center / End",
                             new SkiaWrap
@@ -210,7 +210,7 @@ public class TextPage : SkiaLayer
                                     },
                                     new SkiaLabel("Drop shadow")
                                     {
-                                        FontSize = 32, FontFamily = "FontTextBold", TextColor = Body,
+                                        FontSize = 32, FontFamily = "FontTextBold", TextColor = BodyText,
                                         DropShadowColor = Colors.Black, DropShadowSize = 2, DropShadowOffsetX = 3, DropShadowOffsetY = 3,
                                     },
                                     new SkiaLabel("Both + gradient fill")
@@ -226,12 +226,12 @@ public class TextPage : SkiaLayer
                         Card("FontFamilyFallback — symbols and emoji the text font lacks",
                             new SkiaLabel("Arrows ← ↑ → ↓ ⇒ ⇔  math ∑ ∞ ≈ ≠ ≤ ≥ √  misc ♥ ★ ✓ ✗ ⚠ via FontFamilyFallback=\"FontSymbols,FontSymbols2\"")
                             {
-                                FontSize = 16, TextColor = Body, FontFamilyFallback = "FontSymbols,FontSymbols2", HorizontalOptions = LayoutOptions.Fill,
+                                FontSize = 16, TextColor = BodyText, FontFamilyFallback = "FontSymbols,FontSymbols2", HorizontalOptions = LayoutOptions.Fill,
                             },
                             HelloHead.HasEmojiFont
                                 ? (SkiaControl)new SkiaLabel("Emoji 😀 😎 🤖 😂 👍 🙌 via FontFamilyFallback=\"FontEmoji\" (Noto Color Emoji faces + hands subset)")
                                 {
-                                    FontSize = 16, TextColor = Body, FontFamilyFallback = "FontEmoji", HorizontalOptions = LayoutOptions.Fill,
+                                    FontSize = 16, TextColor = BodyText, FontFamilyFallback = "FontEmoji", HorizontalOptions = LayoutOptions.Fill,
                                 }
                                 // no FontEmoji face on this head: AutoFont switches the emoji label to the system emoji face of
                                 // its first glyph (Apple Color Emoji, Noto Color Emoji), so the emoji get a label of their own
@@ -240,9 +240,9 @@ public class TextPage : SkiaLayer
                                     Spacing = 8,
                                     Children = new List<SkiaControl>
                                     {
-                                        new SkiaLabel("Emoji") { FontSize = 16, TextColor = Body, VerticalOptions = LayoutOptions.Center },
-                                        new SkiaLabel("😀 😎 🤖 😂 👍 🙌") { FontSize = 16, TextColor = Body, AutoFont = true, VerticalOptions = LayoutOptions.Center },
-                                        new SkiaLabel("via the system font (AutoFont=true picks the system emoji font)") { FontSize = 16, TextColor = Body, VerticalOptions = LayoutOptions.Center },
+                                        new SkiaLabel("Emoji") { FontSize = 16, TextColor = BodyText, VerticalOptions = LayoutOptions.Center },
+                                        new SkiaLabel("😀 😎 🤖 😂 👍 🙌") { FontSize = 16, TextColor = BodyText, AutoFont = true, VerticalOptions = LayoutOptions.Center },
+                                        new SkiaLabel("via the system font (AutoFont=true picks the system emoji font)") { FontSize = 16, TextColor = BodyText, VerticalOptions = LayoutOptions.Center },
                                     },
                                 },
                             // A glyph no font has becomes FallbackCharacter, a space by default.
@@ -252,18 +252,18 @@ public class TextPage : SkiaLayer
                             }),
 
                         Card("FontAttributes / FontWeight (weights registered via ConfigureFonts)",
-                            new SkiaLabel("Regular 400 — the family default") { FontSize = 16, TextColor = Body },
-                            new SkiaLabel("FontAttributes=Bold → nearest registered weight (600 Semibold)") { FontSize = 16, TextColor = Body, FontAttributes = FontAttributes.Bold, FontFamilyFallback = "FontSymbols,FontSymbols2" },
-                            new SkiaLabel("FontAttributes=Italic → synthetic skew when no italic face") { FontSize = 16, TextColor = Body, FontAttributes = FontAttributes.Italic, FontFamilyFallback = "FontSymbols,FontSymbols2" },
-                            new SkiaLabel("FontAttributes=BoldItalic") { FontSize = 16, TextColor = Body, FontAttributes = FontAttributes.Bold | FontAttributes.Italic },
-                            new SkiaLabel("FontWeight=600 explicit") { FontSize = 16, TextColor = Body, FontWeight = 600 }),
+                            new SkiaLabel("Regular 400 — the family default") { FontSize = 16, TextColor = BodyText },
+                            new SkiaLabel("FontAttributes=Bold → nearest registered weight (600 Semibold)") { FontSize = 16, TextColor = BodyText, FontAttributes = FontAttributes.Bold, FontFamilyFallback = "FontSymbols,FontSymbols2" },
+                            new SkiaLabel("FontAttributes=Italic → synthetic skew when no italic face") { FontSize = 16, TextColor = BodyText, FontAttributes = FontAttributes.Italic, FontFamilyFallback = "FontSymbols,FontSymbols2" },
+                            new SkiaLabel("FontAttributes=BoldItalic") { FontSize = 16, TextColor = BodyText, FontAttributes = FontAttributes.Bold | FontAttributes.Italic },
+                            new SkiaLabel("FontWeight=600 explicit") { FontSize = 16, TextColor = BodyText, FontWeight = 600 }),
 
                         Card("TextTransform · NoWrap · Padding",
-                            new SkiaLabel("uppercase transform applied at layout time") { FontSize = 14, TextColor = Body, TextTransform = TextTransform.Uppercase },
-                            new SkiaLabel("Titlecase transform applied at layout time") { FontSize = 14, TextColor = Body, TextTransform = TextTransform.Titlecase },
+                            new SkiaLabel("uppercase transform applied at layout time") { FontSize = 14, TextColor = BodyText, TextTransform = TextTransform.Uppercase },
+                            new SkiaLabel("Titlecase transform applied at layout time") { FontSize = 14, TextColor = BodyText, TextTransform = TextTransform.Titlecase },
                             new SkiaLabel("LineBreakMode=NoWrap keeps this on one line even when it is far too long for the card width, so it simply runs past the edge")
                             {
-                                FontSize = 14, TextColor = Body, LineBreakMode = LineBreakMode.NoWrap, HorizontalOptions = LayoutOptions.Fill,
+                                FontSize = 14, TextColor = BodyText, LineBreakMode = LineBreakMode.NoWrap, HorizontalOptions = LayoutOptions.Fill,
                             },
                             new SkiaLabel("Padding=(12, 6) + background")
                             {
@@ -273,7 +273,7 @@ public class TextPage : SkiaLayer
                         Card("Multiline text with explicit line breaks",
                             new SkiaLabel("Line one\nLine two is a bit longer\nLine three")
                             {
-                                FontSize = 14, TextColor = Body, HorizontalTextAlignment = DrawTextAlignment.Center, HorizontalOptions = LayoutOptions.Fill,
+                                FontSize = 14, TextColor = BodyText, HorizontalTextAlignment = DrawTextAlignment.Center, HorizontalOptions = LayoutOptions.Fill,
                             }),
                     },
                 },
@@ -328,7 +328,7 @@ public class TextPage : SkiaLayer
     private static SkiaLabel Aligned(string text, DrawTextAlignment alignment) => new(text)
     {
         FontSize = 13,
-        TextColor = Body,
+        TextColor = BodyText,
         WidthRequest = 215,
         HorizontalTextAlignment = alignment,
         BackgroundColor = Color.Parse("#22FFFFFF"),
@@ -338,7 +338,7 @@ public class TextPage : SkiaLayer
     private static SkiaLabel Boxed(string text, TextAlignment vertical) => new(text)
     {
         FontSize = 14,
-        TextColor = Body,
+        TextColor = BodyText,
         WidthRequest = 215,
         HeightRequest = 90,
         VerticalTextAlignment = vertical,

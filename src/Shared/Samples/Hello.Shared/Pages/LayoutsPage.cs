@@ -101,7 +101,7 @@ public class LayoutsPage : SkiaLayer
         new("Navigation", "SkiaShell"), new("Accessibility", "UIA"), new("License", "MIT"), new("Docs", "drawnui.net"),
     };
 
-    private static readonly Color Body = Color.Parse("#DEE2E6");
+    private static readonly Color BodyText = Color.Parse("#DEE2E6");
     private static readonly Color Muted = Color.Parse("#ADB5BD");
     private static readonly Color Well = Color.Parse("#1F2937");
 
@@ -176,7 +176,7 @@ public class LayoutsPage : SkiaLayer
                                     new SkiaShape { Type = ShapeType.Circle, BackgroundColor = Color.Parse("#6EA8FE"), WidthRequest = 36, LockRatio = 1 },
                                     new SkiaLabel("Margin = new Thickness(48, 0, 0, 0), VerticalOptions = Center — no second column to measure.")
                                     {
-                                        FontSize = 14, TextColor = Body, Margin = new Thickness(48, 0, 0, 0), VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.Fill,
+                                        FontSize = 14, TextColor = BodyText, Margin = new Thickness(48, 0, 0, 0), VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.Fill,
                                     },
                                 },
                             }),
@@ -317,7 +317,7 @@ public class LayoutsPage : SkiaLayer
                                     At(new SkiaShape { Type = ShapeType.Circle, BackgroundColor = Color.Parse("#6EA8FE"), WidthRequest = 40, LockRatio = 1, VerticalOptions = LayoutOptions.Start }, 0, 0),
                                     At(new SkiaLabel("The star column takes whatever the Auto column leaves, and this label wraps inside it. The row is Auto, so it grows with the text — the same layout a MAUI Grid would produce.")
                                     {
-                                        FontSize = 14, TextColor = Body, HorizontalOptions = LayoutOptions.Fill,
+                                        FontSize = 14, TextColor = BodyText, HorizontalOptions = LayoutOptions.Fill,
                                     }, 1, 0),
                                 },
                             }),
@@ -331,7 +331,7 @@ public class LayoutsPage : SkiaLayer
                                     .Select(t => (SkiaControl)new SkiaShape
                                     {
                                         Type = ShapeType.Rectangle, CornerRadius = 14, BackgroundColor = Color.Parse("#373B3E"),
-                                        Children = { new SkiaLabel(t) { FontSize = 13, TextColor = Body, Padding = new Thickness(12, 6) } },
+                                        Children = { new SkiaLabel(t) { FontSize = 13, TextColor = BodyText, Padding = new Thickness(12, 6) } },
                                     }).ToList(),
                             }),
 
