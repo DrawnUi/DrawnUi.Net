@@ -51,7 +51,7 @@ foreach (var toggle in Views.OfType<SkiaToggle>())
     toggle.ControlStyle = PrebuiltControlStyle.Material3;
 ```
 
-## Try it live
+## Try in browser
 
 One card per prebuilt style, built by the same code:
 

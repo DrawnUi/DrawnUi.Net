@@ -13,7 +13,7 @@ The 3D add-on runs everywhere DrawnUI runs: .NET MAUI (Android, iOS, Mac, Window
 
 <a href="https://add3d.drawnui.net"><img src="../images/add3d-hero.jpg" alt="Real 3D, right in your UI: a shop list with 3D thumbnails, a globe with a pin on London, a loyalty card and dice, drawn by DrawnUI" width="100%" /></a>
 
-## Try it now
+## Try in browser
 
 One gallery, seven heads, same code shape. Open it in your browser:
 
@@ -103,7 +103,7 @@ The 3D gallery is the same app in every framework:
 
 <img src="../images/add3d-scenes.jpg" alt="The 3D gallery and a sign-up form with a 3D mascot, drawn inside a normal app screen" width="100%" />
 
-| Framework | Runs on | Code | Try it |
+| Framework | Runs on | Code | Try in browser |
 |---|---|---|---|
 | DrawnUI for .NET, pure WebAssembly (DrawnUi.Web) | browser | [Add3dGalleryWeb](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wasm/Samples/Add3dGalleryWeb) | [add3dnet.drawnui.net](https://add3dnet.drawnui.net) |
 | DrawnUI for .NET, Blazor WebAssembly | browser | [Add3dGallery](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/Add3dGallery) | [add3dblazor.drawnui.net](https://add3dblazor.drawnui.net) |

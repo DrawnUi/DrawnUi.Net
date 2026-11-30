@@ -29,7 +29,7 @@ The same start screen in four browser tabs: .NET WebAssembly, Blazor, Rust and R
 
 _The same 20-screen catalog in every framework: layouts, text, images, shapes, shaders, gestures, shell, editor, accessibility, Pong and more._
 
-| Framework | Heads | Try it | Source |
+| Framework | Heads | Try in browser | Source |
 |---|---|---|---|
 | DrawnUI for .NET | Blazor WebAssembly, .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | [helloblazor.drawnui.net](https://helloblazor.drawnui.net) | [HelloBlazor](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/HelloBlazor), [HelloMaui](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Maui/Samples/HelloMaui), [HelloWpf](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/HelloWpf), [HelloOpenTk](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/HelloOpenTk) |
 | DrawnUI for Rust | Web (WebAssembly), Windows, Linux, macOS, Android, iOS | [hellorust.drawnui.net](https://hellorust.drawnui.net) | [examples/hellorust](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/hellorust) |
@@ -194,7 +194,7 @@ _VLESS + REALITY client, built with DrawnUI for Rust_
 ### DrawnCPC
 _Amstrad CPC 6128 emulator with catalogue of CPC games, demos and music, built with DrawnUI for Rust_
 - **Browse Code**: [Github repository](https://github.com/taublast/DrawnCPC)
-- **Try it**: [cpc.drawnui.net](https://cpc.drawnui.net) in your browser
+- **Try in browser**: [cpc.drawnui.net](https://cpc.drawnui.net)
 - **Architecture**: One Rust source drawn by DrawnUI for Rust, on desktop and web
 - **Features**: Desktop menu bar with keyboard navigation, popup windows, settings kept on desktop and web, tool screens (debugger, hex editor, selectable text), on-screen keyboard with phone layout, sound through drawnui-audio, accessibility throughout
 

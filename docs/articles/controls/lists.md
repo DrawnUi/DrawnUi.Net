@@ -84,7 +84,7 @@ The window serves vertical lists: a templated `SkiaStack` (one column or a `Spli
 
 `LoadMoreCommand` keeps its meaning: it fires only when the user reaches the true end of your source data — "paging within already-available data" is internal, "fetch more from the API" is yours.
 
-## Try it live
+## Try in browser
 
 The same list of 100 000 recycled rows in C#, React and Rust. Only the visible cells exist; scroll fast.
 

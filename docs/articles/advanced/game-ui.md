@@ -23,7 +23,7 @@ Play [Parallax](https://drawnui.net/sandbox/parallax-gameloop) in your browser: 
 - **Easy integration**  
     with other .NET MAUI native controls and layouts to use-platform-specific features.
 
-## Try it live
+## Try in browser
 
 <div data-drawfiddle="z0BSodtF" data-lang="csharp" data-title="Breakout with power-ups" data-height="560" data-autoplay="false"></div>
 
