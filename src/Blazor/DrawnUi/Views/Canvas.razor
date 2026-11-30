@@ -112,12 +112,14 @@
 
     /* text that took the focus (a long press selecting a word) shows its own selection: no ring, not the browser's either */
     .xaml-a11y-element[role="text"]:focus,
-    .xaml-a11y-element[role="heading"]:focus {
+    .xaml-a11y-element[role="heading"]:focus,
+    .xaml-a11y-element[role^="menuitem"]:focus {
         outline: none;
     }
 
-    /* the keyboard focus ring of controls */
-    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):focus-visible {
+    /* the keyboard focus ring of controls; a menu line or a menu bar title shows the keyboard's place with its own
+       selected look, as desktop menus do (no ring, as the engine's drawn ring on the other heads, DrawnView.DrawKeyboardFocus) */
+    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):not([role^="menuitem"]):focus-visible {
         outline: 3px solid rgba(0, 103, 244, 0.85);
         outline-offset: 1px;
         border-radius: 3px;
