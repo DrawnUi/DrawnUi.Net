@@ -28,9 +28,8 @@
         /* The loading screen, as the DrawnUI 3D galleries: the title over a glow, the download
            progress, gone with the app's first drawn frame. */
         .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
-                  justify-content: center; gap: 22px; transition: opacity 0.35s;
+                  justify-content: center; gap: 22px;
                   background: radial-gradient(ellipse at 50% 55%, #2b3035 0%, #212529 65%); }
-        .loader.done { opacity: 0; pointer-events: none; }
         .loader-title { font: 800 44px system-ui, sans-serif; letter-spacing: 2px; text-align: center; padding: 0 16px;
                         background: linear-gradient(#ffffff, #c9c0ff 55%, #7c6cf2);
                         -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -58,13 +57,9 @@
         <div class="loader-text">LOADING</div>
     </div>
     <script>
-        // The loading screen's exit; Blazor fills --blazor-load-percentage as its files arrive. Exit (called by the app after its first drawn frame).
-        window.helloLoaderDone = () => {
-            const loader = document.querySelector(".loader");
-            if (!loader) return;
-            loader.classList.add("done");
-            setTimeout(() => loader.remove(), 400);
-        };
+        // The loading screen; Blazor fills --blazor-load-percentage as its files arrive. The app calls this with its first
+        // drawn frame, and the screen goes at once: no fade, the app is there to see.
+        window.helloLoaderDone = () => document.querySelector(".loader")?.remove();
     </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
