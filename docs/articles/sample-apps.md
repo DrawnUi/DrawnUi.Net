@@ -31,20 +31,19 @@ _The same 20-screen catalog in every framework: layouts, text, images, shapes, s
 
 | Framework | Heads | Try it | Source |
 |---|---|---|---|
-| DrawnUI for .NET | .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | run the sample on desktop or a phone | [HelloMaui](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Maui/Samples/HelloMaui), [HelloWpf](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/HelloWpf), [HelloOpenTk](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/HelloOpenTk) |
+| DrawnUI for .NET | Blazor WebAssembly, .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | [helloblazor.drawnui.net](https://helloblazor.drawnui.net) | [HelloBlazor](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/HelloBlazor), [HelloMaui](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Maui/Samples/HelloMaui), [HelloWpf](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/HelloWpf), [HelloOpenTk](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/HelloOpenTk) |
 | DrawnUI for Rust | Web (WebAssembly), Windows, Linux, macOS, Android, iOS | [hellorust.drawnui.net](https://hellorust.drawnui.net) | [examples/hellorust](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/hellorust) |
 | DrawnUi.React | Web | [helloreact.drawnui.net](https://helloreact.drawnui.net) | [samples/demo](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/demo) |
 
-.NET in the browser has its own showcase, the [Blazor Sandbox](https://drawnui.net/sandbox/) (see below).
-
-The SVG screen on React and on Rust, side by side:
+Same home screen in three browser tabs: Blazor, Rust and React.
 
 <div style="display:flex; flex-wrap:wrap; gap:8px;">
-  <a href="https://helloreact.drawnui.net/#/svg"><img src="../images/samples/hello-react-svg.jpg" alt="Hello app SVG screen, DrawnUi.React" width="300" /></a>
-  <a href="https://hellorust.drawnui.net/#/svg"><img src="../images/samples/hello-rust-svg.jpg" alt="Hello app SVG screen, DrawnUI for Rust" width="300" /></a>
+  <a href="https://helloblazor.drawnui.net"><img src="../images/samples/hello-blazor.jpg" alt="Hello app home screen, DrawnUI for .NET, Blazor WebAssembly" width="300" /></a>
+  <a href="https://hellorust.drawnui.net"><img src="../images/samples/hello-rust.jpg" alt="Hello app home screen, DrawnUI for Rust" width="300" /></a>
+  <a href="https://helloreact.drawnui.net"><img src="../images/samples/hello-react.jpg" alt="Hello app home screen, DrawnUi.React" width="300" /></a>
 </div>
 
-And the code of its "TintColor" row, the same four tinted logos in each framework:
+Code of the SVG screen's "TintColor" row, same four tinted logos in each framework:
 
 # [C#](#tab/csharp)
 
