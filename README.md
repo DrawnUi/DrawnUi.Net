@@ -12,7 +12,18 @@ Blazor, WebAssembly, WPF and OpenTK. Compose it in C# code, XAML or Razor, the w
 
 **.NET 9 apps:** use the 1.10.9.x packages, which target .NET 9 and .NET 10. Version 1.11 and later target .NET 10 and .NET 11.
 
-Docs: [drawnui.net](https://drawnui.net) · Playground: [drawfiddle.com](https://drawfiddle.com) · Blazor demo: [drawnui.net/sandbox](https://drawnui.net/sandbox/)
+**Try it in your browser:**
+
+<table>
+<tr>
+<td align="center"><a href="https://helloreact.drawnui.net"><img src=".github/images/try-react.jpg" width="260" alt="Hello app in DrawnUI for React"></a><br><a href="https://helloreact.drawnui.net"><b>Hello app</b></a><br><sub>React sample, same app available for other frameworks</sub></td>
+<td align="center"><a href="https://drawfiddle.com"><img src=".github/images/try-fiddle.jpg" width="260" alt="DrawFiddle playground"></a><br><a href="https://drawfiddle.com"><b>Playground</b></a><br><sub>Write C#, TSX or Rust and run it</sub></td>
+</tr>
+</table>
+
+More samples for .NET, React and Rust, in the browser and on devices: [Sample apps](https://drawnui.net/articles/sample-apps.html)
+
+Docs: [drawnui.net](https://drawnui.net)
 
 ```csharp
 Content = new Canvas
