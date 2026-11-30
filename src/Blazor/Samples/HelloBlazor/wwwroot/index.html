@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DrawnUI for Blazor</title>
+    <meta name="description" content="DrawnUI for Blazor: a UI rendering engine on top of SkiaSharp. Layouts, controls, gestures, effects and animations, the same 20 screens as on .NET MAUI, WPF, React and Rust." />
+    <link rel="canonical" href="https://helloblazor.drawnui.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DrawnUI" />
+    <meta property="og:url" content="https://helloblazor.drawnui.net/" />
+    <meta property="og:title" content="DrawnUI for Blazor" />
+    <meta property="og:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DrawnUI for Blazor" />
+    <meta name="twitter:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="icon" href="favicon.ico" />
+    <meta name="theme-color" content="#212529" />
+    <style>
+        /* The canvas fills the window: every wrapper down to the canvas gets the full height. */
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #212529; }
+        #app, .drawn-host { height: 100%; display: flex; flex-direction: column; }
+        .drawn-host > * { flex: 1 1 auto; min-height: 0; }
+        /* The loading screen, as the DrawnUI 3D galleries: the title over a glow, the download
+           progress, gone with the app's first drawn frame. */
+        .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+                  justify-content: center; gap: 22px; transition: opacity 0.35s;
+                  background: radial-gradient(ellipse at 50% 55%, #2b3035 0%, #212529 65%); }
+        .loader.done { opacity: 0; pointer-events: none; }
+        .loader-title { font: 800 44px system-ui, sans-serif; letter-spacing: 2px; text-align: center; padding: 0 16px;
+                        background: linear-gradient(#ffffff, #c9c0ff 55%, #7c6cf2);
+                        -webkit-background-clip: text; background-clip: text; color: transparent;
+                        animation: loader-glow 1.6s ease-in-out infinite; }
+        .loader-bar { width: min(260px, 60vw); height: 4px; border-radius: 2px; overflow: hidden; background: #221f3a; }
+        .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.2s;
+                       background: linear-gradient(90deg, #7c6cf2, #c9c0ff); box-shadow: 0 0 10px #7c6cf2; }
+        .loader-text { font: 12px system-ui, sans-serif; letter-spacing: 3px; color: #8b86a8; }
+        .loader-text::after { content: " " var(--blazor-load-percentage-text, ""); }
+        @keyframes loader-glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(124, 108, 242, 0.45)); }
+            35% { filter: drop-shadow(0 0 22px rgba(124, 108, 242, 0.8)); }
+            60% { filter: drop-shadow(0 0 14px rgba(124, 108, 242, 0.55)); }
+        }
+        @media (prefers-reduced-motion: reduce) { .loader-title { animation: none; } }
+    </style>
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app"></div>
+    <div class="loader" role="progressbar" aria-label="Loading DrawnUI for Blazor" aria-valuemin="0" aria-valuemax="100">
+        <div class="loader-title">DRAWNUI FOR BLAZOR</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+        <div class="loader-text">LOADING</div>
+    </div>
+    <script>
+        // The loading screen's exit; Blazor fills --blazor-load-percentage as its files arrive. Exit (called by the app after its first drawn frame).
+        window.helloLoaderDone = () => {
+            const loader = document.querySelector(".loader");
+            if (!loader) return;
+            loader.classList.add("done");
+            setTimeout(() => loader.remove(), 400);
+        };
+    </script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+
+</html>

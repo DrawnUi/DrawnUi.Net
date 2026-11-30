@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>HelloBlazor</RootNamespace>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+        <WasmBuildNative>true</WasmBuildNative>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <!-- numbers read the same everywhere and as in the React demo ("0.005"); no ICU data to download at start -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- the published site builds on the released packages; true builds the DrawnUI source of this repo -->
+        <UseSource>false</UseSource>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseSource)' != 'true'">
+        <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.2" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseSource)' == 'true'">
+        <ProjectReference Include="..\..\DrawnUi.Wasm\DrawnUi.Blazor.Wasm.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Blazor.Game\DrawnUi.Blazor.Game.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <TrimmerRootAssembly Include="SkiaSharp" />
+    </ItemGroup>
+
+    <!-- The Pong page hosts the shared game, the same code as every Pong sample; the pages are the shared Hello code. -->
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+    <!--
+        The Hello app's assets, the same files and relative paths as every head (drawnui-hello-app skill), linked from
+        HelloWpf into wwwroot, where the browser loads them from. The dev server reads a static asset from wwwroot itself,
+        so the build copies them there too (git-ignored); publishing takes them from HelloWpf.
+    -->
+    <PropertyGroup>
+        <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
+    </PropertyGroup>
+    <ItemGroup>
+        <HelloAsset Include="$(HelloAssets)fonts\OpenSans-*.ttf;$(HelloAssets)fonts\Orbitron-*.ttf" Dir="fonts\" />
+        <HelloAsset Include="$(HelloAssets)images\**\*.*" Dir="images\%(RecursiveDir)" />
+        <HelloAsset Include="$(HelloAssets)shaders\**\*.*" Dir="shaders\%(RecursiveDir)" />
+        <HelloAsset Include="$(HelloAssets)anims\**\*.*" Dir="anims\%(RecursiveDir)" />
+        <HelloAsset Include="$(HelloAssets)lottie\**\*.*" Dir="lottie\%(RecursiveDir)" />
+        <Content Remove="wwwroot\fonts\**;wwwroot\images\**;wwwroot\shaders\**;wwwroot\anims\**;wwwroot\lottie\**" />
+        <Content Include="@(HelloAsset)" Link="wwwroot\%(Dir)%(Filename)%(Extension)" />
+    </ItemGroup>
+    <Target Name="CopyHelloAssets" BeforeTargets="Build">
+        <Copy SourceFiles="@(HelloAsset)" DestinationFiles="@(HelloAsset->'wwwroot\%(Dir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    </Target>
+
+</Project>
