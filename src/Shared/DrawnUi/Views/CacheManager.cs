@@ -69,10 +69,7 @@ public class CacheManager
     private void ReturnAndDispose(CachedObject obj)
     {
         if (obj.Surface != null)
-        {
-            _owner.ReturnSurface(obj.Surface);
-            obj.Surface = null;
-        }
+            obj.ReturnSurfaceTo = _owner.SurfaceReturner; // after its snapshot, with the object
         _owner.DisposeObject(obj);
     }
 
