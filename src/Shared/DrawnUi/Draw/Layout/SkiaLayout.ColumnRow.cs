@@ -2922,12 +2922,13 @@ else
                 }
 
 
+                var accessedAt = DateTime.UtcNow; // one clock read per frame, not one per visible cell
                 foreach (var cell in CollectionsMarshal.AsSpan(visibleElements))
                 {
                     // Update measured items access time for visible items
                     if (_measuredItems.TryGetValue(cell.ControlIndex, out var info))
                     {
-                        info.LastAccessed = DateTime.UtcNow;
+                        info.LastAccessed = accessedAt;
                         info.IsInViewport = true;
                     }
 

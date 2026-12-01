@@ -7945,22 +7945,22 @@ namespace DrawnUi.Draw
             bool isClipping = (WillClipBounds || Clipping != null
                                               || ClipWith != null || HasPlatformClip()) && useClipping;
 
+            // a plain rectangle clip goes to the canvas as a rect: a path rebuilt per draw of a moving control (every
+            // cached row of a scrolling list, every frame) cost a path reset and a rect added each time
+            bool clipToRect = false;
+
             if (isClipping)
             {
-                if (_preparedClipBounds == null)
-                {
-                    _preparedClipBounds = new SKPath();
-                    _preparedClipRect = null;
-                }
-
                 if (HasPlatformClip())
                 {
+                    _preparedClipBounds ??= new SKPath();
                     _preparedClipRect = null;
                     _preparedClipBounds.Reset();
                     GetPlatformClip(_preparedClipBounds, ctx.Destination, RenderingScale);
                 }
                 else if (ClipWith != null)
                 {
+                    _preparedClipBounds ??= new SKPath();
                     _preparedClipRect = null;
                     _preparedClipBounds.Reset();
                     ClipWith.CreateClip(null, true, _preparedClipBounds);
@@ -7980,12 +7980,18 @@ namespace DrawnUi.Draw
                             clipRect.Bottom + (float)Math.Round(expand.Bottom));
                     }
 
-                    if (Clipping != null || _preparedClipRect != clipRect)
+                    if (Clipping != null)
                     {
+                        _preparedClipBounds ??= new SKPath();
                         _preparedClipBounds.Reset();
                         _preparedClipBounds.AddRect(clipRect);
-                        Clipping?.Invoke(_preparedClipBounds, ctx.Destination);
-                        _preparedClipRect = Clipping == null ? clipRect : null;
+                        Clipping.Invoke(_preparedClipBounds, ctx.Destination);
+                        _preparedClipRect = null;
+                    }
+                    else
+                    {
+                        _preparedClipRect = clipRect;
+                        clipToRect = true;
                     }
                 }
             }
@@ -8039,7 +8045,11 @@ namespace DrawnUi.Draw
 
                 if (willRender)
                 {
-                    if (isClipping)
+                    if (clipToRect)
+                    {
+                        ctx.Context.Canvas.ClipRect(_preparedClipRect.Value, SKClipOperation.Intersect, ShouldClipAntialiased);
+                    }
+                    else if (isClipping)
                     {
                         //ctx.Canvas.ClipPath(_preparedClipBounds, SKClipOperation.Intersect, false);
                         ClipSmart(ctx.Context.Canvas, _preparedClipBounds);

@@ -46,6 +46,9 @@ namespace DrawnUi.Views
                 if (pool.TryTake(out var pooledSurface))
                 {
                     Interlocked.Add(ref _pooledBytes, -key.Bytes);
+                    // cleared here, on the thread about to record into it: a surface comes back when the cache that
+                    // held it is disposed, which the canvas does on the render thread
+                    pooledSurface.Canvas.Clear();
                     //Debug.WriteLine($"Reused surface {key.Width}x{key.Height}");
                     return pooledSurface;
                 }
@@ -69,9 +72,6 @@ namespace DrawnUi.Views
 
                 if (FreeBudgetFor(key))
                 {
-                    // Clear surface for reuse
-                    surface.Canvas.Clear();
-
                     if (pool.TryAdd(surface))
                     {
                         Interlocked.Add(ref _pooledBytes, key.Bytes);

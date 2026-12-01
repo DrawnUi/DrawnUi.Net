@@ -3477,9 +3477,34 @@ namespace DrawnUi.Draw
                 right = Math.Max(right, bounds.Right - advance);
         }
 
+        // the default font's metrics, read again only when that font changed: a native read per measure of every label
+        float _metricsSize = -1f, _metricsSkewX = float.NaN;
+        SKTypeface _metricsTypeface;
+        bool _metricsEmbolden;
+        SKFont _metricsFont;
+
         void UpdateFontMetrics(SKPaint paint, SKFont font)
         {
-            FontMetrics = font.Metrics;
+            if (ReferenceEquals(font, FontDefault))
+            {
+                var size = font.Size;
+                if (!ReferenceEquals(_metricsFont, font) || size != _metricsSize
+                    || !ReferenceEquals(_metricsTypeface, _fontDefaultTypeface)
+                    || _metricsEmbolden != _fontDefaultEmbolden || !_metricsSkewX.Equals(_fontDefaultSkewX))
+                {
+                    FontMetrics = font.Metrics;
+                    _metricsFont = font;
+                    _metricsSize = size;
+                    _metricsTypeface = _fontDefaultTypeface;
+                    _metricsEmbolden = _fontDefaultEmbolden;
+                    _metricsSkewX = _fontDefaultSkewX;
+                }
+            }
+            else
+            {
+                FontMetrics = font.Metrics;
+                _metricsFont = null;
+            }
             var ascent = -FontMetrics.Ascent;
             LineHeightPixels =
                 (float)Math.Round((ascent + FontMetrics.Descent) *
