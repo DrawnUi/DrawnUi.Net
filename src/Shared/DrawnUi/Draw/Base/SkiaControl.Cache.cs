@@ -1000,7 +1000,11 @@ public partial class SkiaControl
                 //surface.Canvas.Flush();
 
                 recordingContext.Context.Canvas.Translate(recordArea.Left, recordArea.Top);
-                recordingContext.Context.Canvas.Flush();
+                // a GPU cache is drawn on the same GPU context later in the frame, which flushes once at its end (Skia
+                // flushes by itself whenever GPU pixels are read back): a flush per recorded cache made every new
+                // GPU-cached row a separate submit, costly on mobile GPUs
+                if (surface.Context == null)
+                    recordingContext.Context.Canvas.Flush();
 
                 renderObject = new(usingCacheType, surface, recordArea, recordingArea)
                 {
