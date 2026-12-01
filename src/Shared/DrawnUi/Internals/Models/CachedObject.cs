@@ -302,16 +302,23 @@ public class CachedObject : ISkiaDisposable
 
             IsAlive = ObjectAliveType.Disposed;
 
-            if (!PreserveSourceFromDispose)
-            {
-                Surface?.Dispose();
-            }
+            var surface = PreserveSourceFromDispose ? null : Surface;
 
+            // the snapshots first: a raster surface written while a snapshot of it lives copies its pixels and keeps
+            // both copies until the surface itself is disposed
             Picture?.Dispose();
             Image?.Dispose(); // todo crash was here
             _pictureImage?.Dispose();
             _pictureImage = null;
- 
+
+            if (surface != null)
+            {
+                if (ReturnSurfaceTo != null)
+                    ReturnSurfaceTo(surface);
+                else
+                    surface.Dispose();
+            }
+
             Surface = null;
             Picture = null;
             Image = null;
@@ -323,6 +330,12 @@ public class CachedObject : ISkiaDisposable
     public string Tag { get; set; }
 
     public bool PreserveSourceFromDispose { get; set; }
+
+    /// <summary>
+    /// Takes the surface when this object is disposed, after its snapshot image is gone (a surface pool): the surface is
+    /// reused only once nothing holds a snapshot of it. Null = the surface is disposed with the object.
+    /// </summary>
+    public Action<SKSurface> ReturnSurfaceTo { get; set; }
 
     public SKBitmap GetBitmap()
     {
