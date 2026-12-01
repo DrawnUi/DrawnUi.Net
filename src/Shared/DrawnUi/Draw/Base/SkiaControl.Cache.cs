@@ -785,12 +785,12 @@ public partial class SkiaControl
 
             //check hardware context maybe changed
             if (IsCacheGPU && cache.Surface != null &&
-                cache.Surface.Context != null &&
+                cache.GpuContextHandle != IntPtr.Zero &&
                 context.Superview != null)
             {
                 //hardware context might change if we returned from background or the WebGL context was restored..
                 var gpu = context.Superview.GetGRContext();
-                if (gpu == null || gpu.Handle != cache.Surface.Context.Handle)
+                if (gpu == null || gpu.Handle != cache.GpuContextHandle)
                 {
                     CacheValidity = CacheValidityType.GraphicContextMismatch;
                     return false;
@@ -964,7 +964,7 @@ public partial class SkiaControl
                                          // a raster surface written while its snapshot lives copies its pixels and keeps
                                          // both until it is disposed: a fresh surface instead (the old one goes back to the
                                          // pool after its snapshot); a composite cache keeps its pixels, so it reuses
-                                         !IsCacheComposite && reuseSurfaceFrom.Image != null && reuseSurfaceFrom.Surface?.Context == null;
+                                         !IsCacheComposite && reuseSurfaceFrom.Image != null && reuseSurfaceFrom.GpuContextHandle == IntPtr.Zero;
 
                 SKSurface surface = null;
 

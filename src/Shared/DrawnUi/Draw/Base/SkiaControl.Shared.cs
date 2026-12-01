@@ -9884,7 +9884,16 @@ namespace DrawnUi.Draw
         {
             if (_orderedChildren == null || recalculate)
             {
-                _orderedChildren = Views.OrderBy(x => x.ZIndex).ToList();
+                // a new list each time (a draw may still walk the previous one); sorted only when the ZIndexes differ,
+                // stable like the OrderBy it replaces
+                var views = Views;
+                var ordered = new List<SkiaControl>(views);
+                var sorted = true;
+                for (var i = 1; i < ordered.Count && sorted; i++)
+                    sorted = ordered[i - 1].ZIndex <= ordered[i].ZIndex;
+                if (!sorted)
+                    ordered = ordered.OrderBy(x => x.ZIndex).ToList();
+                _orderedChildren = ordered;
             }
 
             return _orderedChildren;

@@ -221,7 +221,14 @@ public class CachedObject : ISkiaDisposable
         Bounds = bounds;
         RecordingArea = recordingArea;
         Image = surface.Snapshot();
+        GpuContextHandle = surface.Context?.Handle ?? IntPtr.Zero;
     }
+
+    /// <summary>
+    /// The GPU context the surface lives on, Zero for a CPU surface. Read once here: SkiaSharp looks the context object up
+    /// in its handle table on every Surface.Context read, which a validity check per cached control per frame paid.
+    /// </summary>
+    public IntPtr GpuContextHandle { get; }
 
     /// <summary>
     /// Image-only cache (no surface, no picture) — e.g. a plane rasterized OFF-thread into a worker-owned
@@ -235,7 +242,14 @@ public class CachedObject : ISkiaDisposable
         RecordingArea = recordingArea;
     }
 
-    public Guid Id = Guid.NewGuid();
+    /// <summary>A unique id, made when first read: a new Guid per cache cost a system random call on every record.</summary>
+    public Guid Id
+    {
+        get => _id == Guid.Empty ? _id = Guid.NewGuid() : _id;
+        set => _id = value;
+    }
+
+    private Guid _id;
     private SKSurface surface;
 
     /// <summary>
