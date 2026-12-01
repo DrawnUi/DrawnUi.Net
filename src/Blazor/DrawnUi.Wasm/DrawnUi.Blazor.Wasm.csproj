@@ -20,4 +20,9 @@
     <ProjectReference Include="..\DrawnUi\DrawnUi.Blazor.csproj" />
   </ItemGroup>
 
+  <!-- MSBuild for apps that reference this package: AOT on .NET 11 keeps SkiaSharp interpreted (see the file) -->
+  <ItemGroup>
+    <None Include="buildTransitive\DrawnUi.Blazor.Wasm.targets" Pack="true" PackagePath="buildTransitive\DrawnUi.Blazor.Wasm.targets" />
+  </ItemGroup>
+
 </Project>

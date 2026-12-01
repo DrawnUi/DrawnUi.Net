@@ -7,4 +7,14 @@
     -->
     <Import Project="$(MSBuildThisFileDirectory)DrawnUi.Wasm.props" />
 
+    <!--
+      Ahead-of-time compilation (RunAOTCompilation) on .NET 11: Mono's WebAssembly AOT compiler stops with an assertion
+      (sgen-alloc.c:409) on SkiaSharp 4.159's SkiaSharp, SkiaSharp.Skottie and HarfBuzzSharp assemblies. These three run
+      interpreted, everything else of the app is compiled ahead of time. An app turns it off with
+      <DrawnUiAotInterpretSkia>false</DrawnUiAotInterpretSkia> once its SkiaSharp compiles.
+    -->
+    <ItemGroup Condition="'$(RunAOTCompilation)' == 'true' And '$(DrawnUiAotInterpretSkia)' != 'false' And '$(TargetFramework)' != '' And $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+        <_AOT_InternalForceInterpretAssemblies Include="HarfBuzzSharp.dll;SkiaSharp.Skottie.dll;SkiaSharp.dll" />
+    </ItemGroup>
+
 </Project>
