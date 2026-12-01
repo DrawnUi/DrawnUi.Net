@@ -488,25 +488,6 @@ public partial class SkiaControl
         }
     }
 
-    // Picture recorders reused per thread: a new native recorder for every recorded Operations cache was the costliest
-    // single call of recording a row on phones. A child's cache recorded inside its parent's takes the next one.
-    [ThreadStatic] private static Stack<SKPictureRecorder> _pictureRecorders;
-
-    private static SKPictureRecorder RentPictureRecorder()
-    {
-        var pool = _pictureRecorders ??= new Stack<SKPictureRecorder>();
-        return pool.Count > 0 ? pool.Pop() : new SKPictureRecorder();
-    }
-
-    private static void ReturnPictureRecorder(SKPictureRecorder recorder)
-    {
-        var pool = _pictureRecorders ??= new Stack<SKPictureRecorder>();
-        if (pool.Count < 16)
-            pool.Push(recorder);
-        else
-            recorder.Dispose();
-    }
-
     public SKSurface CreateSurface(int width, int height, bool isGpu)
     {
         SKSurface surface = null;
@@ -932,8 +913,7 @@ public partial class SkiaControl
                         cacheRecordingArea.Bottom + (float)Math.Round(expand.Bottom));
                 }
 
-                var recorder = RentPictureRecorder();
-                try
+                using (var recorder = new SKPictureRecorder())
                 {
                     var recordingContext = context.CreateForRecordingOperations(recorder, cullRect);
                     var playbackDistorted = WillDrawDistorted(context.Context);
@@ -948,10 +928,6 @@ public partial class SkiaControl
                         PlaybackDistorted = playbackDistorted,
                         HasImageBlits = recordingContext.Context.HasImageBlits
                     };
-                }
-                finally
-                {
-                    ReturnPictureRecorder(recorder);
                 }
             }
             else if (usingCacheType != SkiaCacheType.None)
