@@ -466,13 +466,11 @@ public partial class SkiaControl
                     {
                         if (value == null || value.Surface.Handle != _renderObjectPrevious.Surface.Handle)
                         {
-                            //recycle surface, once its snapshot is disposed with the object
-                            kill.ReturnSurfaceTo = PoolForReturnedSurfaces;
+                            //recycle surface
+                            ReturnSurface(kill.Surface);
                         }
-                        else
-                        {
-                            kill.Surface = null; // the new object draws on it
-                        }
+
+                        kill.Surface = null;
                         //if (_renderObjectPrevious.Type == SkiaCacheType.ImageComposite)
                         //{
                         //    kill.Surface = null;
@@ -505,10 +503,6 @@ public partial class SkiaControl
 
         return surface;
     }
-
-    /// <summary>The canvas's surface pool, for a cache that gives its surface back when it is disposed (never this
-    /// control: a cache waiting in the dispose queue must not keep it alive). Null = the surface is disposed.</summary>
-    Action<SKSurface> PoolForReturnedSurfaces => (Superview as DrawnView)?.SurfaceReturner;
 
     public void ReturnSurface(SKSurface surface)
     {
@@ -585,8 +579,8 @@ public partial class SkiaControl
                         {
                             if (_renderObject.Surface != null && Superview is DrawnView view)
                             {
-                                // back to the pool once its snapshot is disposed with the object
-                                _renderObject.ReturnSurfaceTo = view.SurfaceReturner;
+                                view.ReturnSurface(_renderObject.Surface);
+                                _renderObject.Surface = null;
                             }
 
                             DisposeObject(_renderObject);
@@ -936,11 +930,7 @@ public partial class SkiaControl
                 var height = (int)recordArea.Height;
 
                 bool needCreateSurface = !CheckCachedObjectValid(reuseSurfaceFrom, recordingArea, context.Context) ||
-                                         usingCacheType == SkiaCacheType.GPU || //never reuse GPU surfaces
-                                         // a raster surface written while its snapshot lives copies its pixels and keeps
-                                         // both until it is disposed: a fresh surface instead (the old one goes back to the
-                                         // pool after its snapshot); a composite cache keeps its pixels, so it reuses
-                                         !IsCacheComposite && reuseSurfaceFrom.Image != null && reuseSurfaceFrom.GpuContextHandle == IntPtr.Zero;
+                                         usingCacheType == SkiaCacheType.GPU; //never reuse GPU surfaces
 
                 SKSurface surface = null;
 
@@ -956,10 +946,14 @@ public partial class SkiaControl
 
                     reuseSurfaceFrom.PreserveSourceFromDispose = true; //we will dispose that source in this new object
 
-                    // its old snapshot goes first: a surface drawn on while a snapshot of it lives copies its pixels (a
-                    // raster one keeps both copies until it is disposed); the surface keeps its pixels for the composite
-                    reuseSurfaceFrom.Image?.Dispose();
-                    reuseSurfaceFrom.Image = null;
+                    // a composite's old snapshot goes first: a surface drawn on while a snapshot of it lives copies its
+                    // pixels (a raster one keeps both copies until it is disposed); the surface keeps its pixels for the
+                    // composite. Other reused surfaces may still be on screen through that snapshot (double buffering).
+                    if (IsCacheComposite)
+                    {
+                        reuseSurfaceFrom.Image?.Dispose();
+                        reuseSurfaceFrom.Image = null;
+                    }
 
                     if (!IsCacheComposite)
                         surface.Canvas.Clear();
@@ -1374,9 +1368,8 @@ public partial class SkiaControl
             return;
 
         if (prepared.Surface != null && !ReferenceEquals(prepared.Surface, RenderObjectPreparing?.Surface))
-            prepared.ReturnSurfaceTo = PoolForReturnedSurfaces; // after its snapshot, with the object
-        else
-            prepared.Surface = null;
+            ReturnSurface(prepared.Surface);
+        prepared.Surface = null;
         DisposeObject(prepared);
     }
 

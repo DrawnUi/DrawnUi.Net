@@ -9,75 +9,10 @@ namespace DrawnUi.Net.Tests;
 
 /// <summary>
 /// A raster surface written while a snapshot of it lives copies its pixels and keeps both copies until the surface is
-/// disposed. So a bitmap cache gives its surface back to the pool only when it is disposed itself, its snapshot first,
-/// and a replaced cache never hands its surface to the next recording while its snapshot lives.
+/// disposed: a composite cache drops its old snapshot before it redraws on its kept surface.
 /// </summary>
 public class SurfaceSnapshotReuseTests
 {
-    private static (HeadlessCanvasHost Host, SkiaShape Box) Scene(SkiaCacheType cache)
-    {
-        var host = new HeadlessCanvasHost(300, 300, 2f, Colors.Black);
-        var box = new SkiaShape
-        {
-            WidthRequest = 120, HeightRequest = 60, BackgroundColor = Colors.Red, UseCache = cache,
-        };
-        host.Canvas.Content = new SkiaLayer { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill, Children = new List<SkiaControl> { box } };
-        host.AdvanceFrames(3);
-        return (host, box);
-    }
-
-    [Theory]
-    [InlineData(SkiaCacheType.Image)]
-    [InlineData(SkiaCacheType.ImageDoubleBuffered)]
-    public void AReplacedCacheReturnsItsSurfaceOnlyAfterItsSnapshot(SkiaCacheType cache)
-    {
-        var (host, box) = Scene(cache);
-        using var _ = host;
-        var replaced = new List<CachedObject>();
-        var returnedWithLiveSnapshot = 0;
-        var returned = 0;
-
-        for (var i = 0; i < 6; i++)
-        {
-            var old = box.RenderObject;
-            box.BackgroundColor = i % 2 == 0 ? Colors.Blue : Colors.Green;
-            for (var f = 0; f < 10 && ReferenceEquals(box.RenderObject, old); f++)
-            {
-                host.AdvanceFrames(1);
-                Thread.Sleep(5);
-            }
-            if (old != null && !ReferenceEquals(box.RenderObject, old) && !replaced.Contains(old))
-                replaced.Add(old);
-        }
-
-        Assert.NotEmpty(replaced);
-        foreach (var old in replaced)
-        {
-            // the next recording never drew on a surface whose snapshot still lived
-            Assert.False(box.RenderObject != null && old.Surface != null && !old.IsDisposed
-                         && ReferenceEquals(old.Surface, box.RenderObject.Surface) && old.Image != null,
-                "the new cache draws on the surface of a cache whose snapshot still lives");
-
-            if (old.IsDisposed || old.ReturnSurfaceTo == null)
-                continue;
-            var image = old.Image;
-            var back = old.ReturnSurfaceTo;
-            old.ReturnSurfaceTo = s =>
-            {
-                returned++;
-                if (image != null && image.Handle != IntPtr.Zero)
-                    returnedWithLiveSnapshot++;
-                back(s);
-            };
-        }
-
-        host.AdvanceFrames(30); // the dispose queue runs
-        foreach (var old in replaced)
-            old.Dispose();
-
-        Assert.Equal(0, returnedWithLiveSnapshot);
-    }
-
     [Fact]
     public void ACompositeCacheRedrawsOnItsSurfaceWithoutCopyingItsPixels()
     {
