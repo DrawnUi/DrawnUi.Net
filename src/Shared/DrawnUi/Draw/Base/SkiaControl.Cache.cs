@@ -1829,6 +1829,23 @@ public partial class SkiaControl
     }
 
     /// <summary>
+    /// A GPU-cached cell: the preparation worker binds and measures it ahead of the viewport like a <see cref="CanBakeAhead"/>
+    /// cell, and its cache is recorded at its first draw (a GPU surface belongs to the render thread). Not on
+    /// single-threaded WebAssembly, where preparation runs inside the frame.
+    /// </summary>
+    internal bool PreparesAheadWithoutBake
+    {
+        get
+        {
+#if BROWSER || WEB
+            return false;
+#else
+            return UsingCacheType == SkiaCacheType.GPU;
+#endif
+        }
+    }
+
+    /// <summary>
     /// Records the plain CPU-bitmap cache of a pooled cell the preparation worker has just bound and measured, on that
     /// thread, so the cell is drawn from its bitmap when it scrolls in instead of rasterizing in that frame. Child GPU
     /// caches paint live into it, as in a background bake.

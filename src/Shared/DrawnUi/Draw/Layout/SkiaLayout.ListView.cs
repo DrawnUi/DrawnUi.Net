@@ -891,12 +891,13 @@ public partial class SkiaLayout
         if (view == null)
             return;
 
-        if (bakeAhead && (!fromPool || !view.CanBakeAhead))
+        if (bakeAhead && (!fromPool || !(view.CanBakeAhead || view.PreparesAheadWithoutBake)))
         {
-            // bake-ahead prepares pool cells only (a row on screen belongs to the render thread)
+            // bake-ahead prepares pool cells only (a row on screen belongs to the render thread); a GPU-cached cell is
+            // bound and measured ahead without a bake (needsBitmap below stays false for it)
             if (fromPool)
             {
-                _bakeAheadUseless = !view.CanBakeAhead;
+                _bakeAheadUseless = true;
                 adapter.ReleaseMeasuringView(view);
             }
             return;
