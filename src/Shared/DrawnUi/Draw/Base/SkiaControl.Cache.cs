@@ -956,6 +956,11 @@ public partial class SkiaControl
 
                     reuseSurfaceFrom.PreserveSourceFromDispose = true; //we will dispose that source in this new object
 
+                    // its old snapshot goes first: a surface drawn on while a snapshot of it lives copies its pixels (a
+                    // raster one keeps both copies until it is disposed); the surface keeps its pixels for the composite
+                    reuseSurfaceFrom.Image?.Dispose();
+                    reuseSurfaceFrom.Image = null;
+
                     if (!IsCacheComposite)
                         surface.Canvas.Clear();
                 }
