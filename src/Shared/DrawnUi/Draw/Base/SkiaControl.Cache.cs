@@ -864,6 +864,23 @@ public partial class SkiaControl
         }
     }
 
+    // Picture recorders kept per thread for the Operations caches: a new recorder costs SkiaSharp a set of tracking
+    // objects every time, a kept one records again with the ones it has. A stack, since a recording can hold nested ones.
+    [ThreadStatic] private static Stack<SKPictureRecorder> _recorders;
+
+    private static SKPictureRecorder RentRecorder()
+    {
+        return (_recorders ??= new()).TryPop(out var recorder) ? recorder : new SKPictureRecorder();
+    }
+
+    private static void ReturnRecorder(SKPictureRecorder recorder, bool finished)
+    {
+        if (finished && _recorders.Count < 8)
+            _recorders.Push(recorder);
+        else
+            recorder.Dispose(); // left in the middle of a recording, or enough kept
+    }
+
     public virtual CachedObject CreateRenderingObject(
         DrawingContext context,
         SKRect recordingArea,
@@ -912,7 +929,9 @@ public partial class SkiaControl
                         cacheRecordingArea.Bottom + (float)Math.Round(expand.Bottom));
                 }
 
-                using (var recorder = new SKPictureRecorder())
+                var recorder = RentRecorder();
+                var recorded = false;
+                try
                 {
                     var recordingContext = context.CreateForRecordingOperations(recorder, cullRect);
                     var playbackDistorted = WillDrawDistorted(context.Context);
@@ -921,12 +940,17 @@ public partial class SkiaControl
                     action(recordingContext);
 
                     SKPicture skPicture = recorder.EndRecording();
+                    recorded = true;
                     renderObject = new(UsingCacheType, skPicture, context.Destination, cacheRecordingArea)
                     {
                         DataContext = this.ContextIndex,
                         PlaybackDistorted = playbackDistorted,
                         HasImageBlits = recordingContext.Context.HasImageBlits
                     };
+                }
+                finally
+                {
+                    ReturnRecorder(recorder, recorded);
                 }
             }
             else if (usingCacheType != SkiaCacheType.None)

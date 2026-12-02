@@ -1559,13 +1559,25 @@ namespace DrawnUi.Draw
 
                 if (i == 0 || line.IsNewParagraph)
                 {
-                    // paragraph direction and whether it needs the pass at all, from all its lines
-                    var sb = new System.Text.StringBuilder();
+                    // paragraph direction and whether it needs the pass at all, from all its lines;
+                    // the paragraph text is put together only when one of its lines has a right-to-left letter
+                    paragraphHasRtl = false;
+                    paragraphRtl = false;
                     for (int k = i; k < lines.Length && (k == i || lines[k] == null || !lines[k].IsNewParagraph); k++)
-                        sb.Append(lines[k]?.Value);
-                    var paragraph = sb.ToString();
-                    paragraphHasRtl = Bidi.HasRightToLeft(paragraph);
-                    paragraphRtl = paragraphHasRtl && Bidi.IsRightToLeftParagraph(paragraph);
+                    {
+                        if (lines[k]?.Value is { } value && Bidi.HasRightToLeft(value))
+                        {
+                            paragraphHasRtl = true;
+                            break;
+                        }
+                    }
+                    if (paragraphHasRtl)
+                    {
+                        var sb = new System.Text.StringBuilder();
+                        for (int k = i; k < lines.Length && (k == i || lines[k] == null || !lines[k].IsNewParagraph); k++)
+                            sb.Append(lines[k]?.Value);
+                        paragraphRtl = Bidi.IsRightToLeftParagraph(sb.ToString());
+                    }
                 }
 
                 if (!paragraphHasRtl || line.Spans == null || line.Spans.Count == 0)

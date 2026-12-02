@@ -1717,7 +1717,7 @@ namespace DrawnUi.Draw
         /// <summary>
         /// Holds visible prepared views with appropriate context, index is inside ItemsSource
         /// </summary>
-        private readonly Dictionary<int, SkiaControl> _cellsInUseViews = new(256);
+        private readonly Dictionary<int, SkiaControl> _cellsInUseViews = new(); // grows with the cells shown: every layout has one
 
 
         public void MarkAllViewsAsHidden()

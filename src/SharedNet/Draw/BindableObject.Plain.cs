@@ -214,7 +214,9 @@ namespace DrawnUi.Draw
                 return value;
 
             var defaultValue = property.GetDefaultValue(this);
-            if (defaultValue != null || property.HasExplicitDefaultValue)
+            // a default made for this object (a collection) is kept, so every read returns that one;
+            // a plain default is the property's own value and is returned again from there
+            if (property.DefaultValueCreator != null)
             {
                 lock (_valuesLock)
                 {
