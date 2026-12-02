@@ -102,13 +102,21 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.2
+## What's New 1.11.0.3
 
+  * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame, smoother scrolling on phones.
+  * Faster shadows: SkiaShape with a solid fill draws its shadows many times faster, with the same look.
+  * Recycled lists with GPU-cached rows prepare each row's drawing ahead on the list's worker.
+  * GPU caches do less work per frame: one flush less per cache, and their GPU context is read once.
+  * A moving control with a plain rectangle clip uses a fast rectangle clip instead of a path.
+  * Operations-cached controls draw content that reaches past their bounds, the same way uncached controls do.
+  * CustomizeLayerPaint applies once to a control's layer, whatever its cache type.
+  * The placeholder an ImageDoubleBuffered control shows before its first image follows the control's Opacity, transforms and clip.
   * Mac: a two-finger trackpad swipe glides on with macOS's own momentum, as in every Mac app, and a tap or click on the trackpad stops it on the first try. That tap only stops the list, the next one taps a row (AppoMobi.Maui.Gestures 3.11.12).
   * .NET MAUI: after `SkiaShell.PopToRootAsync` the shell reports the root: `CurrentRouteAuto`, `RouteChanged` and `Navigated` name it, and the navigation stack holds no screens.
   * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` lays out on Apple Silicon Macs and iPhones from the first measure, also before the window has a size.
   * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
-  * The packages target .NET 10 and .NET 11, and the main branch is now this line. .NET 9 apps stay on the 1.10.9.x packages (.NET 9 and .NET 10): 1.10.9.9 is the final release of that line, and new features and fixes come in 1.11.
+  * The packages target .NET 10 and .NET 11, and the main branch is now this line. .NET 9 apps stay on the 1.10.9.x packages (.NET 9 and .NET 10); new features come in 1.11.
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
   * SkiaMasonry with `Split = 0` fits as many columns as its `MinimumColumnWidth` allows and recomputes them on resize: one column on a phone, more on a desktop.
   * A menu line that puts the keyboard on another control leaves it there when the menu closes.
