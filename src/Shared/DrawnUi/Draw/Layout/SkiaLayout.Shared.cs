@@ -2189,12 +2189,16 @@ namespace DrawnUi.Draw
                 }
                 ApplyNewItemsSource = false;
 
+                // snapshot on the mutating thread: the deferred action runs on the render thread, where copying
+                // the live collection races the next mutation (torn copy, IndexOutOfRange / ArrayPlusOffTooSmall)
+                var contextsSnapshot = ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
+
                 //we could enter here from a different thread:
                 SafeAction(() =>
                 {
                     ChildrenFactory.InitializeTemplates(args, CreateContentFromTemplate, EffectiveItemsSource,
                         GetTemplatesPoolLimit(),
-                        GetTemplatesPoolPrefill());
+                        GetTemplatesPoolPrefill(), contextsSnapshot);
 
                     // same slot as the adapter's new slice: the frame after it draws cells, items and offset together
                     if (windowSlideInPlace)
@@ -2304,10 +2308,11 @@ ExistingLogic:
 // Fall back to existing logic if needed
             lock (LockMeasure)
             {
+                var contextsSnapshot = ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
                 SafeAction(() =>
                 {
                     ChildrenFactory.InitializeTemplates(args, CreateContentFromTemplate, EffectiveItemsSource,
-                        GetTemplatesPoolLimit(), GetTemplatesPoolPrefill());
+                        GetTemplatesPoolLimit(), GetTemplatesPoolPrefill(), contextsSnapshot);
                 });
 
                 Repaint();
@@ -2611,10 +2616,11 @@ ExistingLogic:
             // Reset requires full invalidation, but we can still be smarter about it
             lock (LockMeasure)
             {
+                var contextsSnapshot = ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
                 SafeAction(() =>
                 {
                     ChildrenFactory.InitializeTemplates(args, CreateContentFromTemplate, EffectiveItemsSource,
-                        GetTemplatesPoolLimit(), GetTemplatesPoolPrefill());
+                        GetTemplatesPoolLimit(), GetTemplatesPoolPrefill(), contextsSnapshot);
                     ResetScroll();
                     Invalidate();
                 });
