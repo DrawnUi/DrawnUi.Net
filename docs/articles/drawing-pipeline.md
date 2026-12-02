@@ -550,6 +550,14 @@ Understanding these optimizations is crucial for building high-performance Drawn
 - **Effect Batching** - Group similar drawing operations to reduce state changes
 - **Background Rendering** - Use double-buffered caching for complex animations
 
+### 4. App in the background
+
+While the app is hidden, DrawnUI asks for no frames and pauses its orientation sensor, so a backgrounded app uses about as much CPU as plain SkiaSharp (0.25-0.45% of one core on a mid-range Android phone). Both start again when the app comes back.
+
+- `Super.OnFrame` ticks once per screen refresh while the app shows, also on a still screen, and pauses while the app is hidden. On Android the app counts as hidden when none of its activities is visible.
+- `Super.DeviceOrientation` updates again after the app returns.
+- Code that must run in the background uses its own timer.
+
 ## Common Patterns
 
 ### Custom Control Drawing

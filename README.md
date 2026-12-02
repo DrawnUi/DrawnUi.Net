@@ -90,6 +90,8 @@ Please star ⭐ if you like it!
 
 ## What's New 1.10.9.10
 
+  * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
+  * Blazor and Wasm: `AddEmojis()` covers common symbol emoji too.
   * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame, smoother scrolling on phones.
   * Faster shadows: SkiaShape with a solid fill draws its shadows many times faster, with the same look.
   * Operations-cached controls draw content that reaches past their bounds, the same way uncached controls do.
