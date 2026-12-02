@@ -12,7 +12,7 @@ public static class FontCollectionExtensions
     private const string ContentRoot = "_content/DrawnUi.Blazor.Core/fonts/";
 
     /// <summary>
-    /// Registers a color emoji subset (NotoColorEmoji faces+hands tier, ~900 KB,
+    /// Registers a color emoji subset (NotoColorEmoji faces, hands and common symbols, ~990 KB,
     /// alias <c>FontEmoji</c>) so common emoji render instead of tofu.
     /// Downloaded at startup together with the other registered fonts.
     /// </summary>

@@ -37,7 +37,7 @@ await Super.UseDrawnUi(builder)
     })
     .ConfigureFonts(fonts =>
     {
-        // Lib-shipped subsets: emoji (~900 KB, alias FontEmoji) + text symbols
+        // Lib-shipped subsets: emoji (~990 KB, alias FontEmoji) + text symbols
         // (~285 KB, arrows/math/geometric) instead of the 23.7 MB full emoji font
         fonts.AddEmojis();
         fonts.AddSymbols();

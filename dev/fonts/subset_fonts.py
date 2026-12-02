@@ -10,7 +10,7 @@ versioned URLs). Output goes to OUT_DIRS (each browser head's wwwroot/fonts).
 
 Requires: pip install fonttools requests
 
-Note: NotoColorEmoji-Subset.ttf (faces+hands tier, ~900 KB) was produced
+Note: NotoColorEmoji-Subset.ttf (faces + hands + common symbols, ~990 KB) was produced
 separately from the full NotoColorEmoji — see the wasm-font-slimming skill
 for the recipe if it ever needs regeneration.
 """
