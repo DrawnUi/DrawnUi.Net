@@ -8612,10 +8612,14 @@ namespace DrawnUi.Draw
                 if (cache.Image != null || cache.HasImageBlits)
                     ctx.Context.HasImageBlits = true;
 
-                cache.Draw(ctx.Context.Canvas, context.Destination, _paintWithOpacity,
-                    cache.Image != null && WillDrawDistorted(ctx.Context)
-                        ? SkiaSamplingOptions.LinearLinear
-                        : SkiaSamplingOptions.NearestNoMip);
+                // _paintWithOpacity is opaque white source-over: a picture is drawn without it (no layer, see DrawPictureWithoutLayer)
+                if (cache.Picture != null)
+                    cache.DrawPictureWithoutLayer(ctx.Context.Canvas, context.Destination);
+                else
+                    cache.Draw(ctx.Context.Canvas, context.Destination, _paintWithOpacity,
+                        cache.Image != null && WillDrawDistorted(ctx.Context)
+                            ? SkiaSamplingOptions.LinearLinear
+                            : SkiaSamplingOptions.NearestNoMip);
             }
 
             // Apply chained post renderers - each snapshots from canvas, enabling shader-after-shader
