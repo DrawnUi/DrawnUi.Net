@@ -38,7 +38,8 @@ public partial class Super
     /// <summary>
     /// Activity lifecycle of the app (main thread): the frame loop stops while no activity is visible
     /// (every one Stopped) and starts again when one is, so a hidden app takes no CPU for frames,
-    /// as on iOS, where the display link stops in the background.
+    /// as on iOS, where the display link stops in the background. The orientation sensor listener
+    /// follows it: its events wake the main thread up to 200 times a second.
     /// </summary>
     internal static void OnActivityVisibility(bool visible)
     {
@@ -50,13 +51,19 @@ public partial class Super
                 _framesSuspended = false;
                 if (_loopStarted && _frameCallback != null && !_framePosted)
                     PostFrame();
+                if (_orientationDetected)
+                    _orientationListener?.Enable();
             }
         }
         else
         {
             _startedActivities = Math.Max(0, _startedActivities - 1);
             if (_startedActivities == 0)
+            {
                 _framesSuspended = true;
+                if (_orientationDetected)
+                    _orientationListener?.Disable();
+            }
         }
     }
 
@@ -129,7 +136,9 @@ public partial class Super
         _orientationListener = new OrientationListener(Android.Hardware.SensorDelay.Normal);
         if (_orientationListener.CanDetectOrientation())
         {
-            _orientationListener.Enable();
+            _orientationDetected = true;
+            if (!_framesSuspended)
+                _orientationListener.Enable();
         }
         else
         {
@@ -927,6 +936,7 @@ public partial class Super
     #region Device Orientation
 
     static OrientationListener _orientationListener;
+    static bool _orientationDetected;
 
     public class OrientationListener : Android.Views.OrientationEventListener
     {
