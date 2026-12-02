@@ -7,49 +7,56 @@ using Xunit;
 namespace DrawnUi.Net.Tests;
 
 /// <summary>
-/// What CustomizeLayerPaint sets on the layer paint applies once, whatever the control's cache: the cache is drawn
-/// inside that layer with a paint of its own.
+/// A control's layer (Opacity, what CustomizeLayerPaint sets) applies once, on every frame, whatever its cache: the
+/// cache is drawn inside that layer with a paint of its own, and so is a double-buffered control's placeholder.
 /// </summary>
 public class CustomizeLayerPaintOnceTests
 {
-    static byte Red(SkiaCacheType cache)
+    static List<byte> Reds(SkiaCacheType cache, bool opacity)
     {
         using var host = new HeadlessCanvasHost(100, 100, 1f, Colors.Black);
-        host.Canvas.Content = new SkiaShape
+        var shape = new SkiaShape
         {
             WidthRequest = 60, HeightRequest = 60, BackgroundColor = Colors.White, UseCache = cache,
             HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center,
-            // halves red, green and blue
-            CustomizeLayerPaint = (paint, _) => paint.ColorFilter = SKColorFilter.CreateColorMatrix(
+        };
+        if (opacity)
+            shape.Opacity = 0.5;
+        else // halves red, green and blue
+            shape.CustomizeLayerPaint = (paint, _) => paint.ColorFilter = SKColorFilter.CreateColorMatrix(
             [
                 0.5f, 0, 0, 0, 0,
                 0, 0.5f, 0, 0, 0,
                 0, 0, 0.5f, 0, 0,
                 0, 0, 0, 1, 0,
-            ]),
-        };
-        for (var i = 0; i < 40; i++)
+            ]);
+        host.Canvas.Content = shape;
+
+        var reds = new List<byte>();
+        for (var i = 0; i < 20; i++)
         {
-            host.AdvanceFrames(3);
-            using var probe = host.Snapshot();
-            using var pixels = probe.PeekPixels();
-            if (pixels.GetPixelColor(50, 50).Red > 0)
-                break;
-            Thread.Sleep(20);
+            host.RenderFrame(16);
+            using var image = host.Snapshot();
+            using var pixels = image.PeekPixels();
+            reds.Add(pixels.GetPixelColor(50, 50).Red);
+            Thread.Sleep(10); // a double-buffered bake lands on a worker
         }
 
-        using var image = host.Snapshot();
-        using var pixmap = image.PeekPixels();
-        return pixmap.GetPixelColor(50, 50).Red;
+        return reds;
     }
 
     [Theory]
-    [InlineData(SkiaCacheType.None)]
-    [InlineData(SkiaCacheType.Operations)]
-    [InlineData(SkiaCacheType.Image)]
-    [InlineData(SkiaCacheType.ImageDoubleBuffered)]
-    public void The_layer_paint_applies_once(SkiaCacheType cache)
+    [InlineData(SkiaCacheType.None, false)]
+    [InlineData(SkiaCacheType.Operations, false)]
+    [InlineData(SkiaCacheType.Image, false)]
+    [InlineData(SkiaCacheType.ImageDoubleBuffered, false)]
+    [InlineData(SkiaCacheType.None, true)]
+    [InlineData(SkiaCacheType.Operations, true)]
+    [InlineData(SkiaCacheType.Image, true)]
+    [InlineData(SkiaCacheType.ImageDoubleBuffered, true)]
+    public void The_layer_applies_once_on_every_frame(SkiaCacheType cache, bool opacity)
     {
-        Assert.InRange(Red(cache), 126, 129);
+        var reds = Reds(cache, opacity);
+        Assert.All(reds, red => Assert.InRange(red, 126, 129));
     }
 }

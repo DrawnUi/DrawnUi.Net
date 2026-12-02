@@ -3025,7 +3025,7 @@ else
                             if (child.IsVisible && slot.Width >= 1 && slot.Height >= 1)
                             {
                                 var placeholderRect = new SKRect(x, y, x + slot.Width, y + slot.Height);
-                                child.DrawPlaceholder(ctx.WithDestination(placeholderRect));
+                                child.DrawPlaceholderAsControl(ctx.WithDestination(placeholderRect));
 
                                 if (CollectPaintedBounds)
                                 {
