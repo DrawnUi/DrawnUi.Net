@@ -1336,6 +1336,26 @@ public partial class SkiaScroll
         ScrollTo(offset.X, offset.Y, speed, clamp);
     }
 
+    /// <summary>
+    /// Moves the content by <paramref name="dx"/>, <paramref name="dy"/> points from where it is, at once, kept inside the
+    /// content. Positive values move toward the end (down, right), as a finger dragging up or left. Calls made frame
+    /// after frame (an auto-scroll, a ticker, an animator of the app) count as scrolling, as a fling does:
+    /// <see cref="IsScrolling"/> stays true until a frame passes without a call, then <see cref="ScrollingEnded"/> fires.
+    /// </summary>
+    public virtual void ScrollBy(float dx, float dy)
+    {
+        if (ScrollLocked)
+            return;
+
+        var clamped = ClampOffsetHard(ViewportOffsetX - dx, ViewportOffsetY - dy);
+        ViewportOffsetX = clamped.X;
+        ViewportOffsetY = clamped.Y;
+        _scrollByFrames = 2; // this frame and one more: a call per frame keeps it scrolling
+    }
+
+    /// <summary>Frames left that count as scrolling after the last <see cref="ScrollBy"/>.</summary>
+    int _scrollByFrames;
+
     public virtual void ScrollTo(float x, float y, float maxSpeedSecs, bool clamp)
     {
         StopScrolling();
