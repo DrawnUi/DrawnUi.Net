@@ -7297,6 +7297,7 @@ namespace DrawnUi.Draw
                     kill3?.Dispose();
 
                     _paintWithOpacity?.Dispose();
+                    _paintCacheBlit?.Dispose();
                     _paintWithEffects?.Dispose();
                     _shadowLayerPaint?.Dispose();
                     _preparedClipBounds?.Dispose();
@@ -7901,8 +7902,6 @@ namespace DrawnUi.Draw
         private SKColorFilter _paintWithEffectsColorFilter;
         protected SKPaint _paintWithOpacity = null;
         private SKColor _paintWithOpacityColor;
-        private bool _paintWithOpacityIsAntialias;
-        private bool _paintWithOpacityIsDither;
         SKPath _preparedClipBounds = null;
 
         /// <summary>
@@ -8607,16 +8606,15 @@ namespace DrawnUi.Draw
                 static (ctx, s) => s.control.PaintRenderObject(ctx, s.context, s.cache));
         }
 
+        // The cache blit's own paint: the layer paint (_paintWithOpacity) carries opacity and what CustomizeLayerPaint
+        // set, applied once by the layer around this blit; sharing it applied them a second time inside.
+        SKPaint _paintCacheBlit;
+        bool _paintCacheBlitIsDither;
+
         void PaintRenderObject(DrawingContext ctx, DrawingContext context, CachedObject cache)
         {
-            if (_paintWithOpacity == null)
-            {
-                _paintWithOpacity = new SKPaint();
-            }
-
-            _paintWithOpacity.GuardColor(ref _paintWithOpacityColor, SKColors.White);
-            _paintWithOpacity.GuardIsAntialias(ref _paintWithOpacityIsAntialias, true);
-            _paintWithOpacity.GuardIsDither(ref _paintWithOpacityIsDither, IsDistorted);
+            _paintCacheBlit ??= new SKPaint { IsAntialias = true };
+            _paintCacheBlit.GuardIsDither(ref _paintCacheBlitIsDither, IsDistorted);
 
             if (EffectPostRenderers.Count == 0)
             {
@@ -8624,11 +8622,11 @@ namespace DrawnUi.Draw
                 if (cache.Image != null || cache.HasImageBlits)
                     ctx.Context.HasImageBlits = true;
 
-                // _paintWithOpacity is opaque white source-over: a picture is drawn without it (no layer, see DrawPictureWithoutLayer)
+                // the blit paint is opaque source-over: a picture is drawn without it (no layer, see DrawPictureWithoutLayer)
                 if (cache.Picture != null)
                     cache.DrawPictureWithoutLayer(ctx.Context.Canvas, context.Destination);
                 else
-                    cache.Draw(ctx.Context.Canvas, context.Destination, _paintWithOpacity,
+                    cache.Draw(ctx.Context.Canvas, context.Destination, _paintCacheBlit,
                         cache.Image != null && WillDrawDistorted(ctx.Context)
                             ? SkiaSamplingOptions.LinearLinear
                             : SkiaSamplingOptions.NearestNoMip);
