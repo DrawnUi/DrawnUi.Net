@@ -1257,7 +1257,7 @@ public partial class SkiaControl
                         // to show for one frame, then left a hole). A drawn cache never gets one painted over it
                         // (after a BindingContext change it did, for one frame). At the control's rect: an
                         // OperationsFull destination is the canvas clip.
-                        DrawPlaceholder(context.WithDestination(DrawingRect));
+                        DrawPlaceholderAsControl(context.WithDestination(DrawingRect));
 
                         // INVARIANT: painting a placeholder with NO cache and NO bake in flight
                         // means the rebuild signal was LOST (e.g. a recycle cancelled the offscreen
@@ -1368,6 +1368,16 @@ public partial class SkiaControl
     /// cell's cache was still being prepared (or its rebuild was lost). Override for custom skeletons.
     /// </summary>
     /// <param name="context"></param>
+    /// <summary>
+    /// Draws <see cref="DrawPlaceholder"/> where the cache would be drawn: with the control's opacity, transforms and
+    /// clip, like <see cref="DrawRenderObject(DrawingContext, CachedObject)"/>.
+    /// </summary>
+    public void DrawPlaceholderAsControl(DrawingContext context)
+    {
+        DrawWithClipAndTransforms(context, context.Destination, true, true, this,
+            static (ctx, me) => me.DrawPlaceholder(ctx));
+    }
+
     public virtual void DrawPlaceholder(DrawingContext context)
     {
         var color = BackgroundColor;
