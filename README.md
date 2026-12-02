@@ -90,6 +90,7 @@ Please star ⭐ if you like it!
 
 ## What's New 1.10.9.10
 
+  * `SkiaScroll.ScrollBy(dx, dy)`: scroll from code by a distance, with the same smooth path as a fling when called every frame.
   * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
   * Blazor and Wasm: `AddEmojis()` covers common symbol emoji too.
   * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame, smoother scrolling on phones.

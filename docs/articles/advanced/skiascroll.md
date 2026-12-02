@@ -137,6 +137,10 @@ Use SkiaScrollLooped for banners, carousels, or infinite galleries:
 // Scroll to an offset in points (down is negative); a time above 0 animates it
 myScroll.ScrollTo(0, -500, 0.3f, true);
 
+// Scroll by a distance from where it is (down and right are positive);
+// called every frame it scrolls like a fling: IsScrolling, ScrollingEnded
+myScroll.ScrollBy(0, 4);
+
 // Scroll to an item of the content layout by its index
 myScroll.ScrollToIndex(10, true);
 

@@ -150,6 +150,17 @@ myScroll.ScrollToTop(0.25f);
 myScroll.ScrollToBottom(0.25f);
 ```
 
+### Scrolling by a distance
+
+`ScrollBy(dx, dy)` moves the content by `dx`, `dy` points from where it is, at once, and keeps it inside the content. Positive values move toward the end (down, right).
+
+```csharp
+// Auto-scroll: call it every frame from a ticker or your own animator
+myScroll.ScrollBy(0, 4);
+```
+
+Called frame after frame, it counts as scrolling, as a fling does: `IsScrolling` is true, the content is not re-recorded into a picture each frame, and `ScrollingEnded` fires one frame after the last call.
+
 ### Virtualization
 
 Virtualization is on by default: a templated layout inside a `SkiaScroll` draws only the cells in the viewport (`Virtualisation="Enabled"` is the default of every control), and `RecyclingTemplate="Enabled"` (also the default) re-binds a small pool of cells as items scroll in and out.
