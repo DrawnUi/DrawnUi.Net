@@ -88,9 +88,14 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.9
+## What's New 1.10.9.10
 
-  * Final release of the 1.10.9.x line for .NET 9 and .NET 10. DrawnUI continues with 1.11 for .NET 10 and .NET 11, on the main branch: [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
+  * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame, smoother scrolling on phones.
+  * Faster shadows: SkiaShape with a solid fill draws its shadows many times faster, with the same look.
+  * Operations-cached controls draw content that reaches past their bounds, the same way uncached controls do.
+  * CustomizeLayerPaint applies once to a control's layer, whatever its cache type.
+  * The placeholder an ImageDoubleBuffered control shows before its first image follows the control's Opacity, transforms and clip.
+  * 1.10.9.x is the line for .NET 9 and .NET 10. DrawnUI continues with 1.11 for .NET 10 and .NET 11, on the main branch: [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
   * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` fits as many columns as the width allows and recounts them on resize: one column on a phone, more on a desktop.
   * Split columns (Column, Wrap, Masonry) always fit inside their layout.
