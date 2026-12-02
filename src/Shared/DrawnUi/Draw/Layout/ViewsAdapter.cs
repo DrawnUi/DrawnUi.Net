@@ -237,7 +237,7 @@ namespace DrawnUi.Draw
         /// <param name="poolSize"></param>
         /// <param name="reserve">Pre-create number of views to avoid lag spikes later, useful to do in backgound.</param>
         public void InitializeTemplates(NotifyCollectionChangedEventArgs args, Func<object> template, IList dataContexts,
-            int poolSize, int reserve = 0)
+            int poolSize, int reserve = 0, IList preCaptured = null)
         {
             if (IsDisposed || _parent != null && _parent.IsDisposing)
                 return;
@@ -291,8 +291,8 @@ namespace DrawnUi.Draw
                     InvalidateAllPooledCells();
                 }
 
-                InitializeSoft(false, dataContexts, poolSize);
-                SetTemplatesAvailable(dataContexts);
+                InitializeSoft(false, dataContexts, poolSize, preCaptured);
+                SetTemplatesAvailable(dataContexts, preCaptured);
             }
             else if (needReset)
             {
@@ -310,7 +310,7 @@ namespace DrawnUi.Draw
                     AddedMore = 0;
                 }
 
-                InitializeFull(false, template, dataContexts, poolSize, reserve); //.ConfigureAwait(false);
+                InitializeFull(false, template, dataContexts, poolSize, reserve, preCaptured); //.ConfigureAwait(false);
             }
             else
             {
@@ -327,7 +327,7 @@ namespace DrawnUi.Draw
                         break;
 
                     case NotifyCollectionChangedAction.Replace:
-                        result = HandleReplace(args, dataContexts);
+                        result = HandleReplace(args, dataContexts, preCaptured);
                         break;
 
                     case NotifyCollectionChangedAction.Move:
@@ -343,10 +343,10 @@ namespace DrawnUi.Draw
 
                 // Refresh the immutable snapshot from the just-mutated live collection so the render
                 // thread sees the new items without ever indexing the live collection (issue #300).
-                RefreshDataContexts(dataContexts);
+                RefreshDataContexts(dataContexts, preCaptured);
 
                 //looks like only itemssource has changed, resize pool, keep old templates, be fast
-                InitializeSoft(layoutChanged, dataContexts, poolSize);
+                InitializeSoft(layoutChanged, dataContexts, poolSize, preCaptured);
             }
         }
 
@@ -410,15 +410,16 @@ namespace DrawnUi.Draw
                 RefreshDataContexts(dataContexts, preCaptured);
         }
 
-        void SetTemplatesAvailable(IList dataContexts)
+        void SetTemplatesAvailable(IList dataContexts, IList preCaptured = null)
         {
-            RefreshDataContexts(dataContexts);
+            RefreshDataContexts(dataContexts, preCaptured);
             TemplatesInvalidated = false;
             TemplatesBusy = false;
             _parent.OnTemplatesAvailable();
         }
 
-        async void InitializeFull(bool measure, Func<object> template, IList dataContexts, int poolSize, int reserve = 0)
+        async void InitializeFull(bool measure, Func<object> template, IList dataContexts, int poolSize, int reserve = 0,
+            IList preCaptured = null)
         {
             if (LogEnabled)
                 Super.Log("[ViewsAdapter] InitializeFull");
@@ -479,13 +480,13 @@ namespace DrawnUi.Draw
                     await Task.Delay(10);
                 }
 
-                RefreshDataContexts(dataContexts);
+                RefreshDataContexts(dataContexts, preCaptured);
                 TemplatesInvalidated = false; //enable TemplatesAvailable otherwise beackground measure will fail
                 _parent.MeasureLayout(
                     new(_parent._lastMeasuredForWidth, _parent._lastMeasuredForHeight, _parent.RenderingScale), true);
             }
 
-            SetTemplatesAvailable(dataContexts);
+            SetTemplatesAvailable(dataContexts, preCaptured);
         }
 
         #endregion
@@ -1002,7 +1003,7 @@ namespace DrawnUi.Draw
             return true;
         }
 
-        private bool HandleReplace(NotifyCollectionChangedEventArgs args, IList newDataContexts)
+        private bool HandleReplace(NotifyCollectionChangedEventArgs args, IList newDataContexts, IList preCaptured = null)
         {
             if (args.NewItems == null || args.OldItems == null ||
                 args.NewStartingIndex < 0 || args.NewItems.Count != args.OldItems.Count)
@@ -1011,7 +1012,7 @@ namespace DrawnUi.Draw
             var startIndex = args.NewStartingIndex;
 
             // Update data contexts first
-            RefreshDataContexts(newDataContexts);
+            RefreshDataContexts(newDataContexts, preCaptured);
 
             // Update cached views with new contexts
             for (int i = 0; i < args.NewItems.Count; i++)
