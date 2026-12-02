@@ -91,6 +91,8 @@ DrawnExtensions.RegisterFont("FontGame", FontWeight.Bold, "/fonts/Orbitron-Bold.
 
 The registered fonts are preloaded during `UseDrawnUiAsync()`.
 
+Built-in subsets for symbols and emoji (`AddSymbols()`, `AddEmojis()`), what they cover and their download size: [Built-in symbol & emoji fonts](../web/getting-started.md#built-in-symbol--emoji-fonts-mind-the-payload).
+
 ## Trimming
 
 Blazor WebAssembly apps using DrawnUI may also need to root `SkiaSharp` for trimming:
