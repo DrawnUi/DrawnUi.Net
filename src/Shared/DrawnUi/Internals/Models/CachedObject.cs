@@ -144,6 +144,27 @@ public class CachedObject : ISkiaDisposable
     }
 
     /// <summary>
+    /// Draws a picture cache where <see cref="Draw(SKCanvas, SKRect, SKPaint, in SKSamplingOptions)"/> would draw it with an
+    /// opaque source-over paint, without the paint: Skia draws a picture with a paint inside a layer, an offscreen render
+    /// pass per cached control on a GPU (every SkiaLabel, Operations by default). Same pixels, as DrawnUI for Rust and
+    /// React draw pictures.
+    /// </summary>
+    public void DrawPictureWithoutLayer(SKCanvas canvas, SKRect destination)
+    {
+        LastDestination = destination;
+        var drawAt = CalculateDrawingOffset(destination);
+        try
+        {
+            canvas.DrawPicture(Picture, drawAt.X, drawAt.Y);
+            LastDrawnAt = new(drawAt.X, drawAt.Y, Bounds.Width + drawAt.X, Bounds.Height + drawAt.Y);
+        }
+        catch (Exception e)
+        {
+            Super.Log(e);
+        }
+    }
+
+    /// <summary>
     /// Stores the canvas-relative draw position(x, y), not the actual destination rect, these are relative offsets for the drawing operation, not absolute screen position.
     /// </summary>
     public SKRect LastDrawnAt;
