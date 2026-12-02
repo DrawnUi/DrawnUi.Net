@@ -484,6 +484,7 @@ Conditional: `AutoCache` on `SkiaScroll`/`SkiaDrawer` sets THEIR OWN `UseCache =
 - No cache, `UseCache="None"`: use when subtree is cached and you don't need to cache more. Or if the control is will be updating with new content with frequency close to canvas fps. - GPU-backed cache should preferably live at top cached container, not nested deeper in subtree. Nested GPU cache is possible only when you explicitly know that case is safe and beneficial.
 - `UseCache="GPU"`: use when layer is worth being stored as a GPU-backed bitmap. Best for small overlays with high frequency of redrawing, prefer small top overlays.
 - A GPU cache gets a fresh surface from Skia's pool each time it re-records: about 15 µs of CPU and 2 KB managed per re-record (measured 2026-11-12, desktop GL, 400x300). Skia recycles the same-size texture, so GPU memory stays flat. A GPU cache suits content that re-records rarely (state changes, while the parent repaints often); content that changes its own look every frame is better with no cache.
+- **Recycled list rows: `GPU` is the cell cache** (measured on an Android phone with a weak GPU, DrawnUi builds from 2026-12-02 on). Rows of 8 lines with text: `GPU` 437 frames in 5 s and 8 late frames, `ImageDoubleBuffered` 436 and 16, with less drawing-thread time (about 700 vs 1000 ms per 5 s scroll). In a recycled `MeasureFirst` list the preparation worker binds, measures and records every row ahead (`Image` / `ImageDoubleBuffered` rows into their bitmap, `GPU` rows into a picture the drawing thread plays into the GPU surface). Single-threaded web (Blazor) has no worker: there `GPU` rows draw about twice the frames of `Image` rows.
 - `UseCache="Image"`: use when layer is worth being stored as a CPU-bitmap and redrawn from it later instead of recalculations/logical paintings.
 - `UseCache="Operations"` will be stored as drawing commands. Must never be used over any child below having `GPU` tye of cache - might crash if GRContext changes. Useful for small vector-based controls or large animated containers to avoid storing large bitmaps.
 - Decide caching from both subtree cost and parent redraw frequency. Over live surfaces that repaint every frame, even small overlay controls can benefit from top-level cache if their own visuals are mostly stable between state changes.
@@ -491,6 +492,12 @@ Conditional: `AutoCache` on `SkiaScroll`/`SkiaDrawer` sets THEIR OWN `UseCache =
 - Frequently mutating does not automatically mean no cache. First ask what causes redraws: parent surface every frame, or subtree visuals themselves every frame. Cache helps in first case if subtree is stable; cache often loses in second case.
 - If parent cache already captures the whole reusable subtree, descendants commonly stay non-cached by omission unless they have their own separate reuse case.
 - If visual bug or native crash appears, inspect cache placement first.
+
+### What costs an offscreen layer in Skia (custom drawing, WhenPaint, own controls)
+
+- `canvas.DrawPicture(picture, x, y, paint)` with ANY paint draws into a temporary layer first (documented in Skia's `SkCanvas.h`, not in SkiaSharp's docs): an extra GPU pass per call. Draw a picture without a paint; put opacity or filters on one `SaveLayer` around a group instead. DrawnUI draws its own picture caches (every `SkiaLabel`, Operations by default) without a paint.
+- A paint with an `ImageFilter` (drop shadow, blur) makes a layer for ANY draw call, the size of what is drawn plus the filter's reach, and blurs all of it: on a phone CPU about 170 ms for a card-sized shape. A paint with a `MaskFilter` blur makes no layer and blurs only the shape's coverage (Skia has a fast path for rects and rounded rects): 0.8 ms vs 17 ms for the same 1080x1320 card on a desktop CPU, same look. `SkiaShape` draws a solid fill's `Shadows` this way; gradient fills keep the image filter.
+- `DrawImage`, `DrawRect`, text with a paint (alpha, color filter, blend mode): no layer.
 
 ### Cache machinery (only when debugging the cache system itself)
 
