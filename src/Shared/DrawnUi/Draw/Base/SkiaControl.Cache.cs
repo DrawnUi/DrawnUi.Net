@@ -646,6 +646,11 @@ public partial class SkiaControl
 
     public event EventHandler<CachedObject> CreatedCache;
 
+    /// <summary>
+    /// Diagnostics: GPU caches made by playing a picture the preparation worker recorded ahead.
+    /// </summary>
+    public static long CountGpuCachesFromPreparedPicture;
+
     public void DestroyRenderingObject()
     {
         RenderObject = null;
@@ -988,8 +993,25 @@ public partial class SkiaControl
                     VisualLayer = VisualLayer.CreateEmpty();
                 }
 
-                // Perform the drawing action
-                action(recordingContext);
+                // Perform the drawing action, or play the drawing the preparation worker recorded ahead for a GPU cache
+                var preparedPicture = usingCacheType == SkiaCacheType.GPU && _preparedGpuPicture != null
+                    ? TakePreparedGpuPicture(recordingArea)
+                    : null;
+                if (preparedPicture != null)
+                {
+                    var canvas = recordingContext.Context.Canvas;
+                    canvas.Save();
+                    canvas.Translate(recordingArea.Left - preparedPicture.RecordingArea.Left,
+                        recordingArea.Top - preparedPicture.RecordingArea.Top);
+                    canvas.DrawPicture(preparedPicture.Picture);
+                    canvas.Restore();
+                    preparedPicture.Dispose();
+                    Interlocked.Increment(ref CountGpuCachesFromPreparedPicture);
+                }
+                else
+                {
+                    action(recordingContext);
+                }
 
                 //surface.Canvas.Flush();
 
@@ -1110,7 +1132,8 @@ public partial class SkiaControl
     [ThreadStatic] private static SkiaDrawingContext _offscreenBakeFrameContext;
     [ThreadStatic] private static bool _offscreenBakeDistorted;
 
-    CachedObject RecordOffscreenBake(DrawingContext clone, SKRect recordArea, SKRect paintDestination, bool distorted)
+    CachedObject RecordOffscreenBake(DrawingContext clone, SKRect recordArea, SKRect paintDestination, bool distorted,
+        SkiaCacheType? cacheType = null)
     {
         var was = _recordingOffscreenBake;
         var wasFrameContext = _offscreenBakeFrameContext;
@@ -1122,7 +1145,7 @@ public partial class SkiaControl
         canvas?.OffscreenBakeStarted();
         try
         {
-            return CreateRenderingObject(clone, recordArea, RenderObjectPreparing, UsingCacheType,
+            return CreateRenderingObject(clone, recordArea, RenderObjectPreparing, cacheType ?? UsingCacheType,
                 (ctx) => { PaintWithEffects(ctx.WithDestination(paintDestination)); });
         }
         finally
@@ -1699,6 +1722,8 @@ public partial class SkiaControl
 
         set
         {
+            if (value)
+                _cacheInvalidations++; // only compared for a change: a lost concurrent increment still changes it
             if (_renderObjectNeedsUpdate != value)
             {
                 _renderObjectNeedsUpdate = value;
@@ -1707,6 +1732,7 @@ public partial class SkiaControl
     }
 
     bool _renderObjectNeedsUpdate = true;
+    long _cacheInvalidations;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public virtual void InvalidateCache()
@@ -1882,6 +1908,78 @@ public partial class SkiaControl
             CacheMadeAheadForAttach = true;
         }
     }
+
+    // a GPU-cached pool cell's drawing, recorded ahead by the preparation worker for its current content, and the
+    // invalidation count it was recorded at: the render thread plays it into the cell's new GPU surface instead of
+    // painting the cell there (see PreparesAheadWithoutBake)
+    CachedObject _preparedGpuPicture;
+    long _preparedGpuPictureStamp;
+
+    internal bool HasPreparedGpuPicture => _preparedGpuPicture != null && _preparedGpuPictureStamp == _cacheInvalidations;
+
+    /// <summary>
+    /// Records the drawing of a GPU-cached pooled cell the preparation worker has just bound and measured, on that thread:
+    /// at its first draw the render thread only plays it into the new GPU surface (a GPU surface belongs to the render
+    /// thread) instead of going through the cell's controls in that frame.
+    /// </summary>
+    internal void RecordPictureForPreparedGpuCell(DrawingContext clone, SKRect recordArea)
+    {
+        long stamp;
+        lock (LockDraw)
+        {
+            RenderObjectNeedsUpdate = true; // the GPU cache is made from the picture at the first draw
+            stamp = _cacheInvalidations;
+        }
+
+        var created = RecordOffscreenBake(clone, recordArea, recordArea, false, SkiaCacheType.Operations);
+        if (created?.Picture == null)
+        {
+            created?.Dispose();
+            return;
+        }
+
+        lock (LockDraw)
+        {
+            if (stamp != _cacheInvalidations || IsDisposed)
+            {
+                created.Dispose();
+                return;
+            }
+
+            _preparedGpuPicture?.Dispose();
+            _preparedGpuPicture = created;
+            _preparedGpuPictureStamp = stamp;
+            CacheMadeAheadForAttach = true;
+        }
+    }
+
+    /// <summary>
+    /// The picture recorded ahead for this content at this size, or null; the caller owns it.
+    /// </summary>
+    CachedObject TakePreparedGpuPicture(SKRect recordingArea)
+    {
+        CachedObject prepared;
+        long stamp;
+        lock (LockDraw)
+        {
+            prepared = _preparedGpuPicture;
+            stamp = _preparedGpuPictureStamp;
+            _preparedGpuPicture = null;
+        }
+
+        if (prepared == null)
+            return null;
+
+        if (stamp == _cacheInvalidations && IsPreparedPictureCurrent(prepared, recordingArea))
+            return prepared;
+
+        prepared.Dispose();
+        return null;
+    }
+
+    bool IsPreparedPictureCurrent(CachedObject prepared, SKRect recordingArea)
+        => Math.Abs(prepared.RecordingArea.Width - recordingArea.Width) < 0.5f
+           && Math.Abs(prepared.RecordingArea.Height - recordingArea.Height) < 0.5f;
 
     internal void QueueBakeForPreparedCell(DrawingContext clone, SKRect recordArea)
     {

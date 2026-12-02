@@ -959,7 +959,8 @@ public partial class SkiaLayout
                 var doubleBuffered = view.UsesCacheDoubleBuffering;
                 var needsBitmap = doubleBuffered
                     ? !view.OffscreenBakeBusy && (view.RenderObject == null || view.PixelsForeign)
-                    : fromPool && view.CanBakeAhead && (view.RenderObject == null || view.RenderObjectNeedsUpdate);
+                    : fromPool && (view.CanBakeAhead || view.PreparesAheadWithoutBake && !view.HasPreparedGpuPicture)
+                               && (view.RenderObject == null || view.RenderObjectNeedsUpdate);
                 if (needsBitmap && latest is { } frame)
                 {
                     var slot = Type == LayoutType.Row
@@ -971,6 +972,8 @@ public partial class SkiaLayout
                     {
                         if (doubleBuffered)
                             view.QueueBakeForPreparedCell(frame.WithDestination(area), area);
+                        else if (view.PreparesAheadWithoutBake)
+                            view.RecordPictureForPreparedGpuCell(frame.WithDestination(area), area);
                         else
                             view.RecordCacheForPreparedCell(frame.WithDestination(area), area);
                     }
