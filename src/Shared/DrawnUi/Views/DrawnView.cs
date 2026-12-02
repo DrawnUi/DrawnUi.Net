@@ -2325,14 +2325,6 @@ namespace DrawnUi.Views
         }
 
         /// <summary>
-        /// <see cref="ReturnSurface"/> as one delegate, for caches that give their surface back when they are disposed
-        /// (<see cref="CachedObject.ReturnSurfaceTo"/>): no new delegate per recorded cache.
-        /// </summary>
-        public Action<SKSurface> SurfaceReturner => _surfaceReturner ??= ReturnSurface;
-
-        private Action<SKSurface> _surfaceReturner;
-
-        /// <summary>
         /// Will Dispose if GPU of recycle CPU-one to be reused later.
         /// </summary>
         /// <param name="surface"></param>
