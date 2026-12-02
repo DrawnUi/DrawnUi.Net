@@ -19,7 +19,7 @@
     </PropertyGroup>
 
     <ItemGroup Condition="'$(UseSource)' != 'true'">
-        <PackageReference Include="DrawnUi.Maui" Version="1.11.0.2" />
+        <PackageReference Include="DrawnUi.Maui" Version="1.11.0.3" />
     </ItemGroup>
 
 	<PropertyGroup>
