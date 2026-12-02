@@ -179,7 +179,24 @@ namespace DrawnUi.Draw
         /// parameter so those never re-read the live collection off-thread. Fixes the Android tear where the
         /// render thread snapshotted ItemsSource while the main thread mutated it.
         /// </summary>
-        public IList CaptureContextsSnapshot(IList source) => CreateDataContextsSnapshot(source);
+        public IList CaptureContextsSnapshot(IList source)
+        {
+            var snapshot = CreateDataContextsSnapshot(source);
+            _latestCaptured = Tuple.Create(source, snapshot);
+            return snapshot;
+        }
+
+        /// <summary>
+        /// The newest snapshot <see cref="CaptureContextsSnapshot"/> took of this source on the mutating thread,
+        /// or null. For deferred work that runs later on the render thread and must not copy the live collection.
+        /// </summary>
+        public IList LatestCapturedSnapshotFor(IList source)
+        {
+            var latest = _latestCaptured;
+            return latest != null && ReferenceEquals(latest.Item1, source) ? latest.Item2 : null;
+        }
+
+        volatile Tuple<IList, IList> _latestCaptured;
 
         /// <summary>
         /// Returns the data context currently held at the given index in the render snapshot, or null.

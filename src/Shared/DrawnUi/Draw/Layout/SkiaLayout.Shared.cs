@@ -2095,6 +2095,8 @@ namespace DrawnUi.Draw
         }
 
 
+        bool _reenteringDeferredChange;
+
         /// <summary>
         /// Enhanced collection change handler with smart handling and fallback
         /// </summary>
@@ -2139,10 +2141,22 @@ namespace DrawnUi.Draw
                         Trace.WriteLine($"[SkiaLayout] {Tag} Templates busy, deferring change handling");
                     }
 
+                    // the re-entry runs on the render thread: record the current items here, on the mutating thread
+                    if (!_reenteringDeferredChange)
+                        ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
+
                     // Defer the change until templates are ready
                     PostponeInvalidation($"collection_change_{args.Action}", () =>
                     {
-                        OnItemsSourceCollectionChanged(sender, args); //re-enter
+                        _reenteringDeferredChange = true;
+                        try
+                        {
+                            OnItemsSourceCollectionChanged(sender, args); //re-enter
+                        }
+                        finally
+                        {
+                            _reenteringDeferredChange = false;
+                        }
                     });
                     return;
                 }
@@ -2191,7 +2205,9 @@ namespace DrawnUi.Draw
 
                 // snapshot on the mutating thread: the deferred action runs on the render thread, where copying
                 // the live collection races the next mutation (torn copy, IndexOutOfRange / ArrayPlusOffTooSmall)
-                var contextsSnapshot = ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
+                var contextsSnapshot = _reenteringDeferredChange
+                    ? ChildrenFactory.LatestCapturedSnapshotFor(EffectiveItemsSource)
+                    : ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
 
                 //we could enter here from a different thread:
                 SafeAction(() =>
