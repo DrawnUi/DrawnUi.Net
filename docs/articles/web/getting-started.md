@@ -148,18 +148,18 @@ DrawnUI ships subset fonts for glyph blocks most text fonts lack. On WASM these 
 | Call | Registers | Aliases | Size (uncompressed) |
 |------|-----------|---------|---------------------|
 | `fonts.AddSymbols()` | Noto Sans Math Symbols + Noto Sans Symbols 2 subsets | `FontSymbols`, `FontSymbols2` | ~285 KB (152 + 133) |
-| `fonts.AddEmojis()` | Noto Color Emoji subset | `FontEmoji` | ~920 KB |
+| `fonts.AddEmojis()` | Noto Color Emoji subset: faces, hands and common symbols | `FontEmoji` | ~990 KB |
 
 ```csharp
 .ConfigureFonts(fonts =>
 {
     fonts.AddFont("fonts/OpenSans-Regular.ttf", "FontText");
     fonts.AddSymbols();   // ↑ → ✓ ● math/arrows/dingbats — ~285 KB
-    // fonts.AddEmojis(); // color emoji — ~920 KB, add only if you render emoji
+    // fonts.AddEmojis(); // color emoji — ~990 KB, add only if you render emoji
 })
 ```
 
-`AddSymbols()` fills arrows/math/dingbats (e.g. `↑ → ✓`) that OpenSans and similar text fonts don't carry. `AddEmojis()` is the heavy one (~0.9 MB) — include it only if you actually render emoji glyphs. To trim further, subset these to just the codepoints you use (see the font-slimming workflow).
+`AddSymbols()` fills arrows/math/dingbats (e.g. `↑ → ✓`) that OpenSans and similar text fonts don't carry. `AddEmojis()` is the heavy one (~1 MB) — include it only if you actually render emoji glyphs. It covers faces, hands and common symbols such as ☕ ✨ 🌅 🌈 🎉 🎨 💚 💬 📊 📚 📤 🚀. An emoji outside the subset draws nothing: an app that uses other emoji ships its own subset font and registers it with `AddFont`. To trim further, subset these to just the codepoints you use (see the font-slimming workflow).
 
 ## Run
 
