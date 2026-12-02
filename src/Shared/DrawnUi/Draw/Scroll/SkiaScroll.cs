@@ -3450,9 +3450,17 @@ namespace DrawnUi.Draw
                 var posX = (float)(ViewportOffsetX * zoomedScale);
                 var posY = (float)(ViewportOffsetY * zoomedScale);
 
+                // ScrollBy calls frame after frame scroll too; one frame without a call ends it
+                var scrolledBy = _scrollByFrames > 0;
+                if (scrolledBy)
+                {
+                    _scrollByFrames--;
+                    RepaintNextFrame(); // a frame to come back to rest in
+                }
+
                 IsScrolling = _animatorFlingY.IsRunning || _animatorFlingX.IsRunning ||
                               _vectorAnimatorBounceY.IsRunning || _vectorAnimatorBounceX.IsRunning
-                              || _scrollerX.IsRunning || _scrollerY.IsRunning || IsUserPanning;
+                              || _scrollerX.IsRunning || _scrollerY.IsRunning || IsUserPanning || scrolledBy;
 
                 var needReposition =
                     zoomedScale != _zoomedScale ||
