@@ -363,6 +363,7 @@ namespace DrawnUi.Draw
 
             DrawPathShape?.Dispose();
 
+            DisposeShadowMasks();
             base.OnDisposing();
         }
 
@@ -496,6 +497,30 @@ namespace DrawnUi.Draw
         protected override void PaintWithShadows(DrawingContext ctx, Action render)
         {
             render(); //we will handle shadows by ourselves
+        }
+
+        readonly Dictionary<float, SKMaskFilter> _shadowMasks = new();
+
+        /// <summary>The blur of a solid fill's shadow, one per sigma in use (null for no blur).</summary>
+        SKMaskFilter GetShadowMask(float sigma)
+        {
+            if (sigma <= 0)
+                return null;
+            if (!_shadowMasks.TryGetValue(sigma, out var mask))
+            {
+                if (_shadowMasks.Count >= 8) // sizes or shadows changed: drop the old ones
+                    DisposeShadowMasks();
+                _shadowMasks[sigma] = mask = SKMaskFilter.CreateBlur(SKBlurStyle.Normal, sigma);
+            }
+
+            return mask;
+        }
+
+        void DisposeShadowMasks()
+        {
+            foreach (var mask in _shadowMasks.Values)
+                DisposeObject(mask);
+            _shadowMasks.Clear();
         }
 
         /// <summary>Parameters made by <see cref="AddPaintArguments"/>, with what they were made from.</summary>
@@ -826,8 +851,6 @@ namespace DrawnUi.Draw
             {
                 void RenderShadow(SkiaShadow shadow)
                 {
-                    SetupShadow(RenderingPaint, shadow, RenderingScale);
-
                     if (ClipBackgroundColor)
                     {
                         PrepareClipContentPath(arguments);
@@ -835,14 +858,48 @@ namespace DrawnUi.Draw
                         var saved = ctx.Context.Canvas.Save();
 
                         ClipSmart(ctx.Context.Canvas, ClipContentPath, SKClipOperation.Difference);
-                        PaintBackgroundPass();
+                        PaintShadowPass(shadow);
 
                         ctx.Context.Canvas.RestoreToCount(saved);
                     }
                     else
                     {
-                        PaintBackgroundPass();
+                        PaintShadowPass(shadow);
                     }
+                }
+
+                // The fill with its shadow under it. A solid fill takes a blurred copy of its shape (a mask filter,
+                // Skia's fast path for rects and rounded rects); a drop-shadow image filter gives the same pixels but
+                // blurs a whole layer, the most expensive part of a raster-cached card. Gradient, blend-mode and
+                // color-filter fills keep the image filter: their shadow follows the fill's alpha.
+                void PaintShadowPass(SkiaShadow shadow)
+                {
+                    if (!SetupBackgroundPaint(RenderingPaint, rectBackground))
+                        return;
+
+                    if (RenderingPaint.Shader != null || RenderingPaint.BlendMode != SKBlendMode.SrcOver
+                        || RenderingPaint.ColorFilter != null)
+                    {
+                        SetupShadow(RenderingPaint, shadow, RenderingScale);
+                        PaintBackgroundShape();
+                        return;
+                    }
+
+                    RenderingPaint.ImageFilter = null;
+                    var fill = RenderingPaint.Color;
+                    var color = GetShadowColor(shadow).ToSKColor();
+                    RenderingPaint.Color = color.WithAlpha((byte)Math.Round(color.Alpha * fill.Alpha / 255.0));
+                    RenderingPaint.MaskFilter = GetShadowMask((float)(shadow.Blur * RenderingScale));
+
+                    var saved = ctx.Context.Canvas.Save();
+                    ctx.Context.Canvas.Translate((float)(shadow.X * RenderingScale), (float)(shadow.Y * RenderingScale));
+                    PaintBackgroundShape();
+                    ctx.Context.Canvas.RestoreToCount(saved);
+
+                    RenderingPaint.MaskFilter = null;
+                    RenderingPaint.Color = fill;
+                    if (!shadow.ShadowOnly)
+                        PaintBackgroundShape();
                 }
 
                 if (PlatformShadow != null)
@@ -867,17 +924,20 @@ namespace DrawnUi.Draw
             void PaintBackgroundPass()
             {
                 if (SetupBackgroundPaint(RenderingPaint, rectBackground))
+                    PaintBackgroundShape();
+            }
+
+            void PaintBackgroundShape()
+            {
+                //correct radii for inner rounded rect, must be smaller than stroke!
+                if (WillStroke && StrokeWidth > 1)
                 {
-                    //correct radii for inner rounded rect, must be smaller than stroke!
-                    if (WillStroke && StrokeWidth > 1)
-                    {
-                        var backgroundRadii = GetCorrectedBackgroundRadii(radii, outRect, rectBackground);
-                        PaintBackground(ctx.Context, rectBackground, backgroundRadii, minSize, RenderingPaint);
-                    }
-                    else
-                    {
-                        PaintBackground(ctx.Context, rectBackground, radii, minSize, RenderingPaint);
-                    }
+                    var backgroundRadii = GetCorrectedBackgroundRadii(radii, outRect, rectBackground);
+                    PaintBackground(ctx.Context, rectBackground, backgroundRadii, minSize, RenderingPaint);
+                }
+                else
+                {
+                    PaintBackground(ctx.Context, rectBackground, radii, minSize, RenderingPaint);
                 }
             }
 

@@ -270,13 +270,15 @@ namespace DrawnUi.Draw
             }
         }
 
+        /// <summary>The color a shadow is drawn in: its Color, or with Opacity as alpha when Color is opaque.</summary>
+        public static Color GetShadowColor(SkiaShadow shadow)
+        {
+            return shadow.Color.Alpha == 1.0 ? shadow.Color.WithAlpha((float)shadow.Opacity) : shadow.Color;
+        }
+
         public static SKImageFilter CreateShadow(SkiaShadow shadow, float scale)
         {
-            var colorShadow = shadow.Color;
-            if (colorShadow.Alpha == 1.0)
-            {
-                colorShadow = shadow.Color.WithAlpha((float)shadow.Opacity);
-            }
+            var colorShadow = GetShadowColor(shadow);
 
             if (shadow.ShadowOnly)
             {
