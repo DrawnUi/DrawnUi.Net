@@ -24,6 +24,42 @@ public partial class Super
     static bool _loopStarting = false;
     static bool _loopStarted = false;
 
+    // main thread only: the frame loop posts one callback at a time, and none while no activity is visible
+    static bool _framePosted;
+    static bool _framesSuspended;
+    static int _startedActivities;
+
+    static void PostFrame()
+    {
+        _framePosted = true;
+        Choreographer.Instance.PostFrameCallback(_frameCallback);
+    }
+
+    /// <summary>
+    /// Activity lifecycle of the app (main thread): the frame loop stops while no activity is visible
+    /// (every one Stopped) and starts again when one is, so a hidden app takes no CPU for frames,
+    /// as on iOS, where the display link stops in the background.
+    /// </summary>
+    internal static void OnActivityVisibility(bool visible)
+    {
+        if (visible)
+        {
+            _startedActivities = Math.Max(1, _startedActivities + 1);
+            if (_framesSuspended)
+            {
+                _framesSuspended = false;
+                if (_loopStarted && _frameCallback != null && !_framePosted)
+                    PostFrame();
+            }
+        }
+        else
+        {
+            _startedActivities = Math.Max(0, _startedActivities - 1);
+            if (_startedActivities == 0)
+                _framesSuspended = true;
+        }
+    }
+
     public static event EventHandler OnFrame;
     static Looper Looper { get; set; }
     private static ThermalStateService _thermalService;
@@ -112,6 +148,10 @@ public partial class Super
         {
             _frameCallback = new FrameCallback((nanos) =>
             {
+                _framePosted = false;
+                if (_framesSuspended)
+                    return;
+
                 if (isRendering)
                     return;
 
@@ -131,7 +171,7 @@ public partial class Super
 
                     if (nanos - _lastFrameNanos < minIntervalNanos)
                     {
-                        Choreographer.Instance.PostFrameCallback(_frameCallback);
+                        PostFrame();
                         return;
                     }
                 }
@@ -148,7 +188,7 @@ public partial class Super
                 var vsyncStep = (long)(1_000_000_000.0 / (RefreshRate > 0 ? RefreshRate : 60));
                 VsyncFrameTimeNanos = nanos + vsyncStep;
                 RaiseFrame(OnFrame, EventArgs.Empty);
-                Choreographer.Instance.PostFrameCallback(_frameCallback);
+                PostFrame();
                 isRendering = false;
             });
 
@@ -169,7 +209,7 @@ public partial class Super
                                 if (!_loopStarted)
                                 {
                                     _loopStarted = true;
-                                    Choreographer.Instance.PostFrameCallback(_frameCallback);
+                                    PostFrame();
                                 }
                             }
 

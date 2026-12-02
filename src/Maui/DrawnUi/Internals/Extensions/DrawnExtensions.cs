@@ -212,6 +212,12 @@ public static partial class DrawnExtensions
 
                 Platform.ActivityStateChanged += (o, args) =>
                 {
+                    // every activity of the app: the frame loop runs while at least one is visible
+                    if (args.State == ActivityState.Started)
+                        Super.OnActivityVisibility(true);
+                    else if (args.State == ActivityState.Stopped)
+                        Super.OnActivityVisibility(false);
+
                     if (activityState != args.State)
                     {
                         if ((args.State == ActivityState.Resumed || args.State == ActivityState.Started)
