@@ -141,7 +141,7 @@ body { min-height: 100vh; }
 
 Fonts are the usual bulk of a WASM bundle: full color-emoji ≈ 20–24 MB, full CJK ≈ 25–28 MB; subsetting to what the app renders cuts that to hundreds of KB. `WasmFilesToBundle` is a NO-OP — fonts are static web assets under `wwwroot/fonts/`, fetched over HTTP at startup; subsetting the served file IS the win.
 
-**Check lib-shipped subsets FIRST**: the Blazor core package (`DrawnUi.Blazor.Core`, and `DrawnUi.Web` for pure Wasm) ships ready subsets as static web assets (built by `dev/fonts/subset_fonts.py` in the repo) — `fonts.AddEmojis()` (NotoColorEmoji faces+hands, ~900 KB, alias `FontEmoji`), `fonts.AddSymbols()` (~285 KB: Noto Sans Math + Symbols 2 subsets). Note: plain arrows U+2190–21FF live in Noto Sans Math, NOT Symbols 2.
+**Check lib-shipped subsets FIRST**: the Blazor core package (`DrawnUi.Blazor.Core`, and `DrawnUi.Web` for pure Wasm) ships ready subsets as static web assets (built by `dev/fonts/subset_fonts.py` in the repo) — `fonts.AddEmojis()` (NotoColorEmoji faces, hands and common symbols such as ☕ ✨ 🌈 🎉 🎨 💚 💬 📊 📚 📤 🚀, ~990 KB, alias `FontEmoji`; an emoji it lacks draws nothing, so check your texts against it and ship your own subset for the rest), `fonts.AddSymbols()` (~285 KB: Noto Sans Math + Symbols 2 subsets). Note: plain arrows U+2190–21FF live in Noto Sans Math, NOT Symbols 2.
 
 Strategy: startup subset under the real alias → per-language subsets (page reload on language switch) → stream full fonts only if arbitrary user content must render (else skip the stream AND the loading wait entirely).
 
