@@ -3411,6 +3411,15 @@ namespace DrawnUi.Draw
             // Content grew during an edge-cut fling (backward LoadMore prepend): bounds are fresh
             // now, restart the fling from the current position with its remaining velocity so it
             // decelerates naturally into the new content instead of slam-stopping at the old edge.
+            if (!_replanFlingY && _changeSpeed != null && _animatorFlingY != null && _animatorFlingY.IsRunning
+                && _flingCutEdgeY != ContentOffsetBounds.Top)
+            {
+                // the fling was cut to stop at the content end, and the end moved (LoadMore appended rows):
+                // without a re-plan it would stop dead at the old end
+                _replanFlingY = true;
+                _replanVelocityY = (float)_animatorFlingY.CurrentVelocity;
+            }
+
             if (_replanFlingY)
             {
                 _replanFlingY = false;
