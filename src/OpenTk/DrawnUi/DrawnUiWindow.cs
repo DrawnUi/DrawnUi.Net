@@ -320,7 +320,12 @@ public class DrawnUiWindow : GameWindow
         DrainMainThreadActions();
 
         if (_grContext == null || _surface == null || _drawable == null || ClientSize.X <= 0 || ClientSize.Y <= 0)
+        {
+            // nothing can be drawn (minimized: the client area is 0 x 0): sleep until an event or the DrawnUI timer
+            // wakes the loop, as for a clean canvas, instead of returning straight into the next pass
+            GLFW.WaitEventsTimeout(1.0 / Super.MaxFps);
             return;
+        }
 
         if (UpdateMode != UpdateModeType.Constant && _canvas.WasRendered && !_canvas.IsDirty)
         {
