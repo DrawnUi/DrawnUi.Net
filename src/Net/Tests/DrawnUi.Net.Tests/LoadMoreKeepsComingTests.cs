@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Testing;
@@ -145,6 +145,87 @@ public class LoadMoreKeepsComingTests
 
         Assert.NotNull(list.ItemsWindow);
         Assert.True(blank.Count == 0, "blank list: " + string.Join("; ", blank.Take(5)));
+    }
+
+
+    /// <summary>
+    /// A page added item by item pushes a flinging MeasureVisible feed past 300 items: the items window engages and
+    /// then slides. The rows on screen keep their items and their pixels through both: never a frame of
+    /// placeholders, never rows bound to other items.
+    /// </summary>
+    [Theory]
+    [InlineData(SkiaCacheType.Image)]
+    [InlineData(SkiaCacheType.ImageDoubleBuffered)]
+    public void WindowEngageDuringFlingKeepsRowsAndPixels(SkiaCacheType cache)
+    {
+        var host = new HeadlessCanvasHost(1080, 2400, 2.625f, Colors.Black);
+        var robot = new GestureRobot(host);
+        var items = new ObservableCollection<object>(Enumerable.Range(0, 50).Cast<object>());
+        var pendingFrame = -1;
+        var frame = 0;
+        var list = new SkiaStack
+        {
+            Spacing = 0,
+            RecyclingTemplate = RecyclingTemplate.Enabled,
+            MeasureItemsStrategy = MeasuringStrategy.MeasureVisible,
+            ItemTemplate = new DataTemplate(() => new Row(true) { UseCache = cache }),
+            ItemsSource = items,
+        };
+        var scroll = new SkiaScroll
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            LoadMoreOffset = 2000,
+            Content = list,
+        };
+        scroll.LoadMoreCommand = new Act(() =>
+        {
+            if (pendingFrame < 0 && items.Count < 450)
+                pendingFrame = frame + 25;
+        });
+        host.Canvas.Content = scroll;
+        for (var i = 0; i < 30; i++)
+        {
+            host.RenderFrame(16);
+            Thread.Sleep(5);
+        }
+
+        var bad = new List<string>();
+        var engagedAt = -1;
+        var lastStart = 0;
+        for (var fling = 0; fling < 60 && (engagedAt < 0 || frame < engagedAt + 80); fling++)
+        {
+            robot.Pan(200, 800, 200, 200, 60, 4);
+            for (var j = 0; j < 40; j++, frame++)
+            {
+                if (frame == pendingFrame)
+                {
+                    for (var i = 0; i < 50; i++) items.Add((object)items.Count); // a page, item by item
+                    pendingFrame = -1;
+                }
+                host.RenderFrame(16);
+                if (engagedAt < 0 && list.ItemsWindow != null)
+                    engagedAt = frame;
+
+                var fill = host.NonBackgroundFraction(Colors.Black);
+                if (fill < 0.001 || fill > 0.5) // nothing, or the gray placeholders over the whole list
+                    bad.Add($"frame {frame}: fill {fill:0.000}, window {list.ItemsWindow?.WindowStart}");
+                // a slide changes the window's items now and the rows with the next frame: compare once it settled
+                var start = list.ItemsWindow?.WindowStart ?? 0;
+                var settled = start == lastStart;
+                lastStart = start;
+                var source = (IList<object>)list.ItemsWindow?.Items ?? items;
+                if (settled)
+                foreach (var cell in list.ChildrenFactory.GetCellsInUse())
+                    if (cell.ContextIndex >= 0 && cell.ContextIndex < source.Count
+                        && !ReferenceEquals(cell.BindingContext, source[cell.ContextIndex]))
+                        bad.Add($"frame {frame}: row {cell.ContextIndex} shows item {cell.BindingContext}, not {source[cell.ContextIndex]}");
+                Thread.Sleep(3);
+            }
+        }
+
+        Assert.True(engagedAt >= 0, "the items window never engaged");
+        Assert.True(bad.Count == 0, string.Join("; ", bad.Take(5)));
     }
 
     /// <summary>

@@ -1898,6 +1898,10 @@ namespace DrawnUi.Draw
             // in-use views by their unchanged data-context to the new local indices, refresh the snapshot
             var snapshot = ChildrenFactory.CaptureContextsSnapshot(EffectiveItemsSource);
             ChildrenFactory.InitializeSoft(false, EffectiveItemsSource, GetTemplatesPoolLimit(), snapshot);
+            // the in-use views are still keyed by their global index: move them onto the local ones, as a head trim
+            // does, so the rows on screen keep their views and pixels instead of being rebound to other items
+            if (start > 0)
+                ChildrenFactory.ApplyRemoveShift(EffectiveItemsSource, 0, start, snapshot);
 
             UpdateProgressiveContentSize();
 
@@ -2454,12 +2458,15 @@ ExistingLogic:
             //   (planned with MeasureVisible + built-in window work).
             bool applyRefreshesAdapter = args.NewStartingIndex == 0
                                          || MeasureItemsStrategy == MeasuringStrategy.MeasureFirst;
+            // a page added item by item can engage the items window before these queued refreshes run: they then
+            // hold the full source and would bind the slice's rows to its items
+            var snapshotSource = EffectiveItemsSource;
 
             lock (LockMeasure)
             {
                 SafeAction(() =>
                 {
-                    if (!applyRefreshesAdapter)
+                    if (!applyRefreshesAdapter && ReferenceEquals(snapshotSource, EffectiveItemsSource))
                     {
                         // PRESERVE STRUCTURE: updates data contexts without destroying measurements
                         ChildrenFactory.InitializeSoft(false, EffectiveItemsSource, GetTemplatesPoolLimit(), contextsSnapshot);
