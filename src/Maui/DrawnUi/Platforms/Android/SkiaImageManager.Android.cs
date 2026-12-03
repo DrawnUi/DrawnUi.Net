@@ -12,7 +12,8 @@ public partial class SkiaImageManager
        }
      */
 
-    public static bool UseGlide = true;
+    [Obsolete("Glide is no longer used: web images load through SkiaImageManager and its disk cache (ImageDiskCache) on every platform.")]
+    public static bool UseGlide = false;
 
     static string PrefixNative = "native://";
 
@@ -39,22 +40,7 @@ public partial class SkiaImageManager
                 }
                 else
                 {
-                    if (UseGlide)
-                    {
-                        var glide = await source.LoadOriginalViaGlideWithRetry(Platform.CurrentActivity, cancel);
-                        if (glide != null)
-                        {
-                            SkiaImageManager.TraceLog($"[LoadImageOnPlatformAsync-GLIDE] loaded {source} ToSKBitmap");
-                            return glide.ToSKBitmap();
-                        }
-
-                        SkiaImageManager.TraceLog($"[LoadImageOnPlatformAsync-GLIDE] loaded NULL for {source}");
-                        return null;
-                    }
-                    else
-                    {
-                        return await LoadImageFromInternetAsync(uriSource, cancel);
-                    }
+                    return await LoadImageFromInternetAsync(uriSource, cancel);
                 }
             }
 

@@ -13,9 +13,9 @@ public static class ImageDiskCache
 {
     /// <summary>
     /// Save downloaded images on disk and load them from there on later requests, also after an app restart.
-    /// Default false.
+    /// Default true, false in the browser (the browser caches web images itself).
     /// </summary>
-    public static bool Enabled = false;
+    public static bool Enabled = !OperatingSystem.IsBrowser();
 
     /// <summary>
     /// Size limit of the cache folder in bytes. Default 250 MB. Above it the least recently used files are deleted
