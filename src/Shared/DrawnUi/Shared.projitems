@@ -87,6 +87,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImage.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.Budget.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.DiskCache.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SharedImageLoads.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageTiles.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Svg\SkiaSvg.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Layout\BuildRowLayout.cs" />
