@@ -387,6 +387,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.ExecuteScrollToIndexOrder
   - DrawnUi.Draw.SkiaScroll.ResetPosition
   - DrawnUi.Draw.SkiaScroll.SetContentOffset(System.Numerics.Vector2,System.Boolean,System.Boolean)
+  - DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
   - DrawnUi.Draw.SkiaScroll.ScrollTo(System.Single,System.Single,System.Single,System.Boolean)
   - DrawnUi.Draw.SkiaScroll.AccessibilityPage(System.Boolean,System.Boolean,System.Boolean)
   - DrawnUi.Draw.SkiaScroll.EnsureVisible(DrawnUi.Draw.SkiaControl,System.Single,System.Single)
@@ -441,6 +442,7 @@ items:
   - DrawnUi.Draw.SkiaControl.OnCacheCreated
   - DrawnUi.Draw.SkiaControl.OnCacheDestroyed
   - DrawnUi.Draw.SkiaControl.CreatedCache
+  - DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
   - DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   - DrawnUi.Draw.SkiaControl.DrawRenderObject(DrawnUi.Draw.DrawingContext,System.Single,System.Single,DrawnUi.Draw.CachedObject)
   - DrawnUi.Draw.SkiaControl.IsRenderObjectValid(SkiaSharp.SKSize,DrawnUi.Draw.CachedObject)
@@ -458,6 +460,7 @@ items:
   - DrawnUi.Draw.SkiaControl.IsCacheOperations
   - DrawnUi.Draw.SkiaControl.DoubleBufferedCacheIsStale
   - DrawnUi.Draw.SkiaControl.UseRenderingObject(DrawnUi.Draw.DrawingContext,SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.CacheValidity
   - DrawnUi.Draw.SkiaControl.GetOffscreenRenderingAction
@@ -518,6 +521,7 @@ items:
   - DrawnUi.Draw.SkiaControl.OnLayoutPositionChanged
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect,SkiaSharp.SKShader@,System.Int32@,SkiaSharp.SKRect@,DrawnUi.Draw.SkiaGradient@)
+  - DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
   - DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   - DrawnUi.Draw.SkiaControl.UpdatePlatformShadow
   - DrawnUi.Draw.SkiaControl.PlatformShadow
@@ -6732,6 +6736,49 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+  commentId: M:DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+  parent: DrawnUi.Draw.SkiaScroll
+  isExternal: true
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ScrollBy_System_Single_System_Single_
+  name: ScrollBy(float, float)
+  nameWithType: SkiaScroll.ScrollBy(float, float)
+  fullName: DrawnUi.Draw.SkiaScroll.ScrollBy(float, float)
+  nameWithType.vb: SkiaScroll.ScrollBy(Single, Single)
+  fullName.vb: DrawnUi.Draw.SkiaScroll.ScrollBy(Single, Single)
+  name.vb: ScrollBy(Single, Single)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+    name: ScrollBy
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ScrollBy_System_Single_System_Single_
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+    name: ScrollBy
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ScrollBy_System_Single_System_Single_
+  - name: (
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
 - uid: DrawnUi.Draw.SkiaScroll.ScrollTo(System.Single,System.Single,System.Single,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaScroll.ScrollTo(System.Single,System.Single,System.Single,System.Boolean)
   parent: DrawnUi.Draw.SkiaScroll
@@ -7803,6 +7850,13 @@ references:
   name: CreatedCache
   nameWithType: SkiaControl.CreatedCache
   fullName: DrawnUi.Draw.SkiaControl.CreatedCache
+- uid: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  commentId: F:DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CountGpuCachesFromPreparedPicture
+  name: CountGpuCachesFromPreparedPicture
+  nameWithType: SkiaControl.CountGpuCachesFromPreparedPicture
+  fullName: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
 - uid: DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   commentId: M:DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   parent: DrawnUi.Draw.SkiaControl
@@ -8262,6 +8316,31 @@ references:
     name: SKRect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  name: DrawPlaceholderAsControl(DrawingContext)
+  nameWithType: SkiaControl.DrawPlaceholderAsControl(DrawingContext)
+  fullName: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
@@ -9524,6 +9603,31 @@ references:
   - uid: DrawnUi.Draw.SkiaGradient
     name: SkiaGradient
     href: DrawnUi.Draw.SkiaGradient.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  name: GetShadowColor(SkiaShadow)
+  nameWithType: SkiaControl.GetShadowColor(SkiaShadow)
+  fullName: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)

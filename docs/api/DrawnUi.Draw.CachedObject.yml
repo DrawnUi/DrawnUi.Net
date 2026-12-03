@@ -18,8 +18,10 @@ items:
   - DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,SkiaSharp.SKRect,SkiaSharp.SKPaint,SkiaSharp.SKSamplingOptions@)
   - DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,System.Single,System.Single,SkiaSharp.SKPaint,DrawnUi.Draw.FilterQuality)
   - DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKSamplingOptions@)
+  - DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer(SkiaSharp.SKCanvas,SkiaSharp.SKRect)
   - DrawnUi.Draw.CachedObject.GetBitmap
   - DrawnUi.Draw.CachedObject.GetPictureImage(SkiaSharp.GRContext)
+  - DrawnUi.Draw.CachedObject.GpuContextHandle
   - DrawnUi.Draw.CachedObject.HasImageBlits
   - DrawnUi.Draw.CachedObject.Id
   - DrawnUi.Draw.CachedObject.Image
@@ -322,6 +324,42 @@ items:
   nameWithType.vb: CachedObject.Draw(SKCanvas, SKRect, SKPaint, SKSamplingOptions)
   fullName.vb: DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas, SkiaSharp.SKRect, SkiaSharp.SKPaint, SkiaSharp.SKSamplingOptions)
   name.vb: Draw(SKCanvas, SKRect, SKPaint, SKSamplingOptions)
+- uid: DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer(SkiaSharp.SKCanvas,SkiaSharp.SKRect)
+  commentId: M:DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer(SkiaSharp.SKCanvas,SkiaSharp.SKRect)
+  id: DrawPictureWithoutLayer(SkiaSharp.SKCanvas,SkiaSharp.SKRect)
+  parent: DrawnUi.Draw.CachedObject
+  langs:
+  - csharp
+  - vb
+  name: DrawPictureWithoutLayer(SKCanvas, SKRect)
+  nameWithType: CachedObject.DrawPictureWithoutLayer(SKCanvas, SKRect)
+  fullName: DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer(SkiaSharp.SKCanvas, SkiaSharp.SKRect)
+  type: Method
+  source:
+    id: DrawPictureWithoutLayer
+    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 151
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Draws a picture cache where <xref href="DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas%2cSkiaSharp.SKRect%2cSkiaSharp.SKPaint%2cSkiaSharp.SKSamplingOptions%40)" data-throw-if-not-resolved="false"></xref> would draw it with an
+
+    opaque source-over paint, without the paint: Skia draws a picture with a paint inside a layer, an offscreen render
+
+    pass per cached control on a GPU (every SkiaLabel, Operations by default). Same pixels, as DrawnUI for Rust and
+
+    React draw pictures.
+  example: []
+  syntax:
+    content: public void DrawPictureWithoutLayer(SKCanvas canvas, SKRect destination)
+    parameters:
+    - id: canvas
+      type: SkiaSharp.SKCanvas
+    - id: destination
+      type: SkiaSharp.SKRect
+    content.vb: Public Sub DrawPictureWithoutLayer(canvas As SKCanvas, destination As SKRect)
+  overload: DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer*
 - uid: DrawnUi.Draw.CachedObject.LastDrawnAt
   commentId: F:DrawnUi.Draw.CachedObject.LastDrawnAt
   id: LastDrawnAt
@@ -336,7 +374,7 @@ items:
   source:
     id: LastDrawnAt
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 148
+    startLine: 169
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -361,7 +399,7 @@ items:
   source:
     id: LastDestination
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 153
+    startLine: 174
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -386,7 +424,7 @@ items:
   source:
     id: Draw
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 162
+    startLine: 183
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -428,7 +466,7 @@ items:
   source:
     id: Draw
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 176
+    startLine: 197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -474,7 +512,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 208
+    startLine: 229
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -508,7 +546,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 216
+    startLine: 237
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -528,6 +566,36 @@ items:
   nameWithType.vb: CachedObject.New(SkiaCacheType, SKSurface, SKRect, SKRect)
   fullName.vb: DrawnUi.Draw.CachedObject.New(DrawnUi.Draw.SkiaCacheType, SkiaSharp.SKSurface, SkiaSharp.SKRect, SkiaSharp.SKRect)
   name.vb: New(SkiaCacheType, SKSurface, SKRect, SKRect)
+- uid: DrawnUi.Draw.CachedObject.GpuContextHandle
+  commentId: P:DrawnUi.Draw.CachedObject.GpuContextHandle
+  id: GpuContextHandle
+  parent: DrawnUi.Draw.CachedObject
+  langs:
+  - csharp
+  - vb
+  name: GpuContextHandle
+  nameWithType: CachedObject.GpuContextHandle
+  fullName: DrawnUi.Draw.CachedObject.GpuContextHandle
+  type: Property
+  source:
+    id: GpuContextHandle
+    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 251
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    The GPU context the surface lives on, Zero for a CPU surface. Read once here: SkiaSharp looks the context object up
+
+    in its handle table on every Surface.Context read, which a validity check per cached control per frame paid.
+  example: []
+  syntax:
+    content: public nint GpuContextHandle { get; }
+    parameters: []
+    return:
+      type: System.IntPtr
+    content.vb: Public ReadOnly Property GpuContextHandle As IntPtr
+  overload: DrawnUi.Draw.CachedObject.GpuContextHandle*
 - uid: DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKImage,SkiaSharp.SKRect,SkiaSharp.SKRect)
   commentId: M:DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKImage,SkiaSharp.SKRect,SkiaSharp.SKRect)
   id: '#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKImage,SkiaSharp.SKRect,SkiaSharp.SKRect)'
@@ -542,7 +610,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 229
+    startLine: 257
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -568,7 +636,7 @@ items:
   fullName.vb: DrawnUi.Draw.CachedObject.New(DrawnUi.Draw.SkiaCacheType, SkiaSharp.SKImage, SkiaSharp.SKRect, SkiaSharp.SKRect)
   name.vb: New(SkiaCacheType, SKImage, SKRect, SKRect)
 - uid: DrawnUi.Draw.CachedObject.Id
-  commentId: F:DrawnUi.Draw.CachedObject.Id
+  commentId: P:DrawnUi.Draw.CachedObject.Id
   id: Id
   parent: DrawnUi.Draw.CachedObject
   langs:
@@ -577,19 +645,23 @@ items:
   name: Id
   nameWithType: CachedObject.Id
   fullName: DrawnUi.Draw.CachedObject.Id
-  type: Field
+  type: Property
   source:
     id: Id
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 237
+    startLine: 266
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: 'A unique id, made when first read: a new Guid per cache cost a system random call on every record.'
+  example: []
   syntax:
-    content: public Guid Id
+    content: public Guid Id { get; set; }
+    parameters: []
     return:
       type: System.Guid
-    content.vb: Public Id As Guid
+    content.vb: Public Property Id As Guid
+  overload: DrawnUi.Draw.CachedObject.Id*
 - uid: DrawnUi.Draw.CachedObject.SurfaceIsRecycled
   commentId: P:DrawnUi.Draw.CachedObject.SurfaceIsRecycled
   id: SurfaceIsRecycled
@@ -604,7 +676,7 @@ items:
   source:
     id: SurfaceIsRecycled
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 243
+    startLine: 278
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -631,7 +703,7 @@ items:
   source:
     id: PlaybackDistorted
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 248
+    startLine: 283
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -658,7 +730,7 @@ items:
   source:
     id: HasImageBlits
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 253
+    startLine: 288
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -685,7 +757,7 @@ items:
   source:
     id: Picture
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 255
+    startLine: 290
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -710,7 +782,7 @@ items:
   source:
     id: Image
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 257
+    startLine: 292
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -735,7 +807,7 @@ items:
   source:
     id: GetPictureImage
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 265
+    startLine: 300
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -770,7 +842,7 @@ items:
   source:
     id: Bounds
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 290
+    startLine: 325
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -795,7 +867,7 @@ items:
   source:
     id: RecordingArea
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 292
+    startLine: 327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -820,7 +892,7 @@ items:
   source:
     id: Type
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 294
+    startLine: 329
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -845,7 +917,7 @@ items:
   source:
     id: Dispose
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 296
+    startLine: 331
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -871,7 +943,7 @@ items:
   source:
     id: IsDisposed
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 320
+    startLine: 355
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -896,7 +968,7 @@ items:
   source:
     id: Tag
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 322
+    startLine: 357
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -921,7 +993,7 @@ items:
   source:
     id: PreserveSourceFromDispose
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 324
+    startLine: 359
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -946,7 +1018,7 @@ items:
   source:
     id: GetBitmap
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 326
+    startLine: 361
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -970,7 +1042,7 @@ items:
   source:
     id: Surface
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 331
+    startLine: 366
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -995,7 +1067,7 @@ items:
   source:
     id: Children
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 333
+    startLine: 368
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1020,7 +1092,7 @@ items:
   source:
     id: IsAlive
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 335
+    startLine: 370
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1512,6 +1584,80 @@ references:
   name: SKSamplingOptions
   nameWithType: SKSamplingOptions
   fullName: SkiaSharp.SKSamplingOptions
+- uid: DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,SkiaSharp.SKRect,SkiaSharp.SKPaint,SkiaSharp.SKSamplingOptions@)
+  commentId: M:DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,SkiaSharp.SKRect,SkiaSharp.SKPaint,SkiaSharp.SKSamplingOptions@)
+  isExternal: true
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_Draw_SkiaSharp_SKCanvas_SkiaSharp_SKRect_SkiaSharp_SKPaint_SkiaSharp_SKSamplingOptions__
+  name: Draw(SKCanvas, SKRect, SKPaint, in SKSamplingOptions)
+  nameWithType: CachedObject.Draw(SKCanvas, SKRect, SKPaint, in SKSamplingOptions)
+  fullName: DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas, SkiaSharp.SKRect, SkiaSharp.SKPaint, in SkiaSharp.SKSamplingOptions)
+  nameWithType.vb: CachedObject.Draw(SKCanvas, SKRect, SKPaint, SKSamplingOptions)
+  fullName.vb: DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas, SkiaSharp.SKRect, SkiaSharp.SKPaint, SkiaSharp.SKSamplingOptions)
+  name.vb: Draw(SKCanvas, SKRect, SKPaint, SKSamplingOptions)
+  spec.csharp:
+  - uid: DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,SkiaSharp.SKRect,SkiaSharp.SKPaint,SkiaSharp.SKSamplingOptions@)
+    name: Draw
+    href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_Draw_SkiaSharp_SKCanvas_SkiaSharp_SKRect_SkiaSharp_SKPaint_SkiaSharp_SKSamplingOptions__
+  - name: (
+  - uid: SkiaSharp.SKCanvas
+    name: SKCanvas
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skcanvas
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKRect
+    name: SKRect
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKPaint
+    name: SKPaint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skpaint
+  - name: ','
+  - name: " "
+  - name: in
+  - name: " "
+  - uid: SkiaSharp.SKSamplingOptions
+    name: SKSamplingOptions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.sksamplingoptions
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.CachedObject.Draw(SkiaSharp.SKCanvas,SkiaSharp.SKRect,SkiaSharp.SKPaint,SkiaSharp.SKSamplingOptions@)
+    name: Draw
+    href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_Draw_SkiaSharp_SKCanvas_SkiaSharp_SKRect_SkiaSharp_SKPaint_SkiaSharp_SKSamplingOptions__
+  - name: (
+  - uid: SkiaSharp.SKCanvas
+    name: SKCanvas
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skcanvas
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKRect
+    name: SKRect
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKPaint
+    name: SKPaint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skpaint
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKSamplingOptions
+    name: SKSamplingOptions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.sksamplingoptions
+  - name: )
+- uid: DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer*
+  commentId: Overload:DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_DrawPictureWithoutLayer_SkiaSharp_SKCanvas_SkiaSharp_SKRect_
+  name: DrawPictureWithoutLayer
+  nameWithType: CachedObject.DrawPictureWithoutLayer
+  fullName: DrawnUi.Draw.CachedObject.DrawPictureWithoutLayer
 - uid: System.Single
   commentId: T:System.Single
   parent: System
@@ -1555,6 +1701,23 @@ references:
   name: SKSurface
   nameWithType: SKSurface
   fullName: SkiaSharp.SKSurface
+- uid: DrawnUi.Draw.CachedObject.GpuContextHandle*
+  commentId: Overload:DrawnUi.Draw.CachedObject.GpuContextHandle
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_GpuContextHandle
+  name: GpuContextHandle
+  nameWithType: CachedObject.GpuContextHandle
+  fullName: DrawnUi.Draw.CachedObject.GpuContextHandle
+- uid: System.IntPtr
+  commentId: T:System.IntPtr
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.intptr
+  name: nint
+  nameWithType: nint
+  fullName: nint
+  nameWithType.vb: IntPtr
+  fullName.vb: System.IntPtr
+  name.vb: IntPtr
 - uid: SkiaSharp.SKImage
   commentId: T:SkiaSharp.SKImage
   parent: SkiaSharp
@@ -1563,6 +1726,12 @@ references:
   name: SKImage
   nameWithType: SKImage
   fullName: SkiaSharp.SKImage
+- uid: DrawnUi.Draw.CachedObject.Id*
+  commentId: Overload:DrawnUi.Draw.CachedObject.Id
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_Id
+  name: Id
+  nameWithType: CachedObject.Id
+  fullName: DrawnUi.Draw.CachedObject.Id
 - uid: System.Guid
   commentId: T:System.Guid
   parent: System

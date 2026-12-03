@@ -32,11 +32,12 @@ items:
   - DrawnUi.Draw.ViewsAdapter.GetViewForPreparation(System.Int32,System.Boolean@)
   - DrawnUi.Draw.ViewsAdapter.GetViewsIterator
   - DrawnUi.Draw.ViewsAdapter.InitializeSoft(System.Boolean,System.Collections.IList,System.Int32,System.Collections.IList)
-  - DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32)
+  - DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32,System.Collections.IList)
   - DrawnUi.Draw.ViewsAdapter.InvalidateAllPooledCells
   - DrawnUi.Draw.ViewsAdapter.IsDisposed
   - DrawnUi.Draw.ViewsAdapter.IsViewPrepared(System.Int32)
   - DrawnUi.Draw.ViewsAdapter.IsViewRealizedForIndex(System.Int32)
+  - DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor(System.Collections.IList)
   - DrawnUi.Draw.ViewsAdapter.LogEnabled
   - DrawnUi.Draw.ViewsAdapter.MarkAllViewsAsHidden
   - DrawnUi.Draw.ViewsAdapter.MarkViewAsHidden(System.Int32)
@@ -250,6 +251,38 @@ items:
       type: System.Collections.IList
     content.vb: Public Function CaptureContextsSnapshot(source As IList) As IList
   overload: DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot*
+- uid: DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor(System.Collections.IList)
+  commentId: M:DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor(System.Collections.IList)
+  id: LatestCapturedSnapshotFor(System.Collections.IList)
+  parent: DrawnUi.Draw.ViewsAdapter
+  langs:
+  - csharp
+  - vb
+  name: LatestCapturedSnapshotFor(IList)
+  nameWithType: ViewsAdapter.LatestCapturedSnapshotFor(IList)
+  fullName: DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor(System.Collections.IList)
+  type: Method
+  source:
+    id: LatestCapturedSnapshotFor
+    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 192
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    The newest snapshot <xref href="DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot(System.Collections.IList)" data-throw-if-not-resolved="false"></xref> took of this source on the mutating thread,
+
+    or null. For deferred work that runs later on the render thread and must not copy the live collection.
+  example: []
+  syntax:
+    content: public IList LatestCapturedSnapshotFor(IList source)
+    parameters:
+    - id: source
+      type: System.Collections.IList
+    return:
+      type: System.Collections.IList
+    content.vb: Public Function LatestCapturedSnapshotFor(source As IList) As IList
+  overload: DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor*
 - uid: DrawnUi.Draw.ViewsAdapter.GetContextAt(System.Int32)
   commentId: M:DrawnUi.Draw.ViewsAdapter.GetContextAt(System.Int32)
   id: GetContextAt(System.Int32)
@@ -264,7 +297,7 @@ items:
   source:
     id: GetContextAt
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 187
+    startLine: 204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -285,28 +318,28 @@ items:
   nameWithType.vb: ViewsAdapter.GetContextAt(Integer)
   fullName.vb: DrawnUi.Draw.ViewsAdapter.GetContextAt(Integer)
   name.vb: GetContextAt(Integer)
-- uid: DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32)
-  commentId: M:DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32)
-  id: InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32)
+- uid: DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32,System.Collections.IList)
+  commentId: M:DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32,System.Collections.IList)
+  id: InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs,System.Func{System.Object},System.Collections.IList,System.Int32,System.Int32,System.Collections.IList)
   parent: DrawnUi.Draw.ViewsAdapter
   langs:
   - csharp
   - vb
-  name: InitializeTemplates(NotifyCollectionChangedEventArgs, Func<object>, IList, int, int)
-  nameWithType: ViewsAdapter.InitializeTemplates(NotifyCollectionChangedEventArgs, Func<object>, IList, int, int)
-  fullName: DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs, System.Func<object>, System.Collections.IList, int, int)
+  name: InitializeTemplates(NotifyCollectionChangedEventArgs, Func<object>, IList, int, int, IList)
+  nameWithType: ViewsAdapter.InitializeTemplates(NotifyCollectionChangedEventArgs, Func<object>, IList, int, int, IList)
+  fullName: DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs, System.Func<object>, System.Collections.IList, int, int, System.Collections.IList)
   type: Method
   source:
     id: InitializeTemplates
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 238
+    startLine: 255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   summary: Main method to initialize templates, can use InitializeTemplatesInBackground as an option.
   example: []
   syntax:
-    content: public void InitializeTemplates(NotifyCollectionChangedEventArgs args, Func<object> template, IList dataContexts, int poolSize, int reserve = 0)
+    content: public void InitializeTemplates(NotifyCollectionChangedEventArgs args, Func<object> template, IList dataContexts, int poolSize, int reserve = 0, IList preCaptured = null)
     parameters:
     - id: args
       type: System.Collections.Specialized.NotifyCollectionChangedEventArgs
@@ -322,11 +355,13 @@ items:
     - id: reserve
       type: System.Int32
       description: Pre-create number of views to avoid lag spikes later, useful to do in backgound.
-    content.vb: Public Sub InitializeTemplates(args As NotifyCollectionChangedEventArgs, template As Func(Of Object), dataContexts As IList, poolSize As Integer, reserve As Integer = 0)
+    - id: preCaptured
+      type: System.Collections.IList
+    content.vb: Public Sub InitializeTemplates(args As NotifyCollectionChangedEventArgs, template As Func(Of Object), dataContexts As IList, poolSize As Integer, reserve As Integer = 0, preCaptured As IList = Nothing)
   overload: DrawnUi.Draw.ViewsAdapter.InitializeTemplates*
-  nameWithType.vb: ViewsAdapter.InitializeTemplates(NotifyCollectionChangedEventArgs, Func(Of Object), IList, Integer, Integer)
-  fullName.vb: DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs, System.Func(Of Object), System.Collections.IList, Integer, Integer)
-  name.vb: InitializeTemplates(NotifyCollectionChangedEventArgs, Func(Of Object), IList, Integer, Integer)
+  nameWithType.vb: ViewsAdapter.InitializeTemplates(NotifyCollectionChangedEventArgs, Func(Of Object), IList, Integer, Integer, IList)
+  fullName.vb: DrawnUi.Draw.ViewsAdapter.InitializeTemplates(System.Collections.Specialized.NotifyCollectionChangedEventArgs, System.Func(Of Object), System.Collections.IList, Integer, Integer, System.Collections.IList)
+  name.vb: InitializeTemplates(NotifyCollectionChangedEventArgs, Func(Of Object), IList, Integer, Integer, IList)
 - uid: DrawnUi.Draw.ViewsAdapter.InitializeSoft(System.Boolean,System.Collections.IList,System.Int32,System.Collections.IList)
   commentId: M:DrawnUi.Draw.ViewsAdapter.InitializeSoft(System.Boolean,System.Collections.IList,System.Int32,System.Collections.IList)
   id: InitializeSoft(System.Boolean,System.Collections.IList,System.Int32,System.Collections.IList)
@@ -341,7 +376,7 @@ items:
   source:
     id: InitializeSoft
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 365
+    startLine: 382
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -375,7 +410,7 @@ items:
   source:
     id: ApplyInsertShift
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 505
+    startLine: 523
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -428,7 +463,7 @@ items:
   source:
     id: ApplyRemoveShift
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 520
+    startLine: 538
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -477,7 +512,7 @@ items:
   source:
     id: IsViewRealizedForIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 615
+    startLine: 633
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -518,7 +553,7 @@ items:
   source:
     id: PeekRealizedViewForIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 627
+    startLine: 645
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -557,7 +592,7 @@ items:
   source:
     id: IsViewPrepared
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 689
+    startLine: 707
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -587,7 +622,7 @@ items:
   source:
     id: GetViewForPreparation
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 724
+    startLine: 742
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -634,7 +669,7 @@ items:
   source:
     id: _HandleSmartCollectionChange
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 830
+    startLine: 848
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -672,7 +707,7 @@ items:
   source:
     id: ReleaseViewInUse
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1178
+    startLine: 1196
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -697,7 +732,7 @@ items:
   source:
     id: ReleaseViewInUseForIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1186
+    startLine: 1204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -727,7 +762,7 @@ items:
   source:
     id: ReleaseMeasuringView
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1222
+    startLine: 1240
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -761,7 +796,7 @@ items:
   source:
     id: GetCellInUseOrNull
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1242
+    startLine: 1260
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -798,7 +833,7 @@ items:
   source:
     id: GetCellsInUse
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1256
+    startLine: 1274
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -829,7 +864,7 @@ items:
   source:
     id: ReleaseCellByIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1265
+    startLine: 1283
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -859,7 +894,7 @@ items:
   source:
     id: GetViewForIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1288
+    startLine: 1306
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -907,7 +942,7 @@ items:
   source:
     id: GetOrCreateViewForIndexInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1389
+    startLine: 1407
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -943,7 +978,7 @@ items:
   source:
     id: ReleaseViewToPool
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1448
+    startLine: 1466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -977,7 +1012,7 @@ items:
   source:
     id: IsDisposed
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1511
+    startLine: 1529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1000,7 +1035,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1514
+    startLine: 1532
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1028,7 +1063,7 @@ items:
   source:
     id: Dispose
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1519
+    startLine: 1537
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1054,7 +1089,7 @@ items:
   source:
     id: UpdateVisibleViews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1536
+    startLine: 1554
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1076,7 +1111,7 @@ items:
   source:
     id: DisposeVisibleViews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1550
+    startLine: 1568
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1098,7 +1133,7 @@ items:
   source:
     id: DisposeViews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1566
+    startLine: 1584
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1120,7 +1155,7 @@ items:
   source:
     id: AttachView
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1575
+    startLine: 1593
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1152,7 +1187,7 @@ items:
   source:
     id: SetPoolMaxSize
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1661
+    startLine: 1679
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1187,7 +1222,7 @@ items:
   source:
     id: PoolCreatedCount
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1670
+    startLine: 1688
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1214,7 +1249,7 @@ items:
   source:
     id: PoolMaxSize
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1672
+    startLine: 1690
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1239,7 +1274,7 @@ items:
   source:
     id: PoolSize
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1685
+    startLine: 1703
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1264,7 +1299,7 @@ items:
   source:
     id: MarkAllViewsAsHidden
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1704
+    startLine: 1722
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1286,7 +1321,7 @@ items:
   source:
     id: MarkViewAsHidden
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1716
+    startLine: 1734
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1314,7 +1349,7 @@ items:
   source:
     id: AddedMore
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1744
+    startLine: 1762
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1339,7 +1374,7 @@ items:
   source:
     id: AddMoreToPool
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1751
+    startLine: 1769
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1373,7 +1408,7 @@ items:
   source:
     id: FillPool
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1775
+    startLine: 1793
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1409,7 +1444,7 @@ items:
   source:
     id: FillPool
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1795
+    startLine: 1813
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1443,7 +1478,7 @@ items:
   source:
     id: InvalidateAllPooledCells
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1814
+    startLine: 1832
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1470,7 +1505,7 @@ items:
   source:
     id: TotalCellsCount
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1833
+    startLine: 1851
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1495,7 +1530,7 @@ items:
   source:
     id: GetDebugInfo
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1841
+    startLine: 1859
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1519,7 +1554,7 @@ items:
   source:
     id: GetChildrenCount
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1852
+    startLine: 1870
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1543,7 +1578,7 @@ items:
   source:
     id: _lockTemplates
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1891
+    startLine: 1909
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1566,7 +1601,7 @@ items:
   source:
     id: TemplesInvalidating
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1896
+    startLine: 1914
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1589,7 +1624,7 @@ items:
   source:
     id: TemplatesInvalidated
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1900
+    startLine: 1918
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1614,7 +1649,7 @@ items:
   source:
     id: TemplatesBusy
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1913
+    startLine: 1931
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1637,7 +1672,7 @@ items:
   source:
     id: UpdateViews
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1919
+    startLine: 1937
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1665,7 +1700,7 @@ items:
   source:
     id: TemplatesAvailable
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1931
+    startLine: 1949
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1692,7 +1727,7 @@ items:
   source:
     id: GetViewsIterator
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1941
+    startLine: 1959
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1716,7 +1751,7 @@ items:
   source:
     id: DisposeWrapper
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1988
+    startLine: 2006
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1738,7 +1773,7 @@ items:
   source:
     id: PrintDebugVisible
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2000
+    startLine: 2018
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1760,7 +1795,7 @@ items:
   source:
     id: GetTemplateInstance
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2014
+    startLine: 2032
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1784,7 +1819,7 @@ items:
   source:
     id: ReleaseTemplateInstance
     path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2048
+    startLine: 2066
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2323,6 +2358,39 @@ references:
     name: Collections
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections
+- uid: DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot(System.Collections.IList)
+  commentId: M:DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot(System.Collections.IList)
+  isExternal: true
+  href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_CaptureContextsSnapshot_System_Collections_IList_
+  name: CaptureContextsSnapshot(IList)
+  nameWithType: ViewsAdapter.CaptureContextsSnapshot(IList)
+  fullName: DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot(System.Collections.IList)
+  spec.csharp:
+  - uid: DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot(System.Collections.IList)
+    name: CaptureContextsSnapshot
+    href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_CaptureContextsSnapshot_System_Collections_IList_
+  - name: (
+  - uid: System.Collections.IList
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.ilist
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.ViewsAdapter.CaptureContextsSnapshot(System.Collections.IList)
+    name: CaptureContextsSnapshot
+    href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_CaptureContextsSnapshot_System_Collections_IList_
+  - name: (
+  - uid: System.Collections.IList
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.ilist
+  - name: )
+- uid: DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor*
+  commentId: Overload:DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor
+  href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_LatestCapturedSnapshotFor_System_Collections_IList_
+  name: LatestCapturedSnapshotFor
+  nameWithType: ViewsAdapter.LatestCapturedSnapshotFor
+  fullName: DrawnUi.Draw.ViewsAdapter.LatestCapturedSnapshotFor
 - uid: DrawnUi.Draw.ViewsAdapter.GetContextAt*
   commentId: Overload:DrawnUi.Draw.ViewsAdapter.GetContextAt
   href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_GetContextAt_System_Int32_
@@ -2331,7 +2399,7 @@ references:
   fullName: DrawnUi.Draw.ViewsAdapter.GetContextAt
 - uid: DrawnUi.Draw.ViewsAdapter.InitializeTemplates*
   commentId: Overload:DrawnUi.Draw.ViewsAdapter.InitializeTemplates
-  href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_InitializeTemplates_System_Collections_Specialized_NotifyCollectionChangedEventArgs_System_Func_System_Object__System_Collections_IList_System_Int32_System_Int32_
+  href: DrawnUi.Draw.ViewsAdapter.html#DrawnUi_Draw_ViewsAdapter_InitializeTemplates_System_Collections_Specialized_NotifyCollectionChangedEventArgs_System_Func_System_Object__System_Collections_IList_System_Int32_System_Int32_System_Collections_IList_
   name: InitializeTemplates
   nameWithType: ViewsAdapter.InitializeTemplates
   fullName: DrawnUi.Draw.ViewsAdapter.InitializeTemplates
