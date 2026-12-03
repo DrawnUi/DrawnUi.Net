@@ -196,29 +196,7 @@ namespace DrawnUi.Draw
                                             _loopStarted = true;
                                             try
                                             {
-                                                var frameTick = 0L;
-                                                CompositionTarget.Rendering += (s, a) =>
-                                                {
-                                                    var cap = MaxFps;
-                                                    if (cap > 0)
-                                                    {
-                                                        // Accept one tick out of every N, N = RefreshRate / cap.
-                                                        // Counting ticks rather than measuring elapsed time: the
-                                                        // composition tick IS the vsync, so dividing it is exact,
-                                                        // while a wall-clock threshold skips whenever a tick lands
-                                                        // a hair early and pushes that frame a whole vsync late.
-                                                        var skipFrames = RefreshRate > 0
-                                                            ? (long)Math.Round(RefreshRate / cap)
-                                                            : 1;
-
-                                                        if (skipFrames < 1)
-                                                            skipFrames = 1;
-
-                                                        if (++frameTick % skipFrames != 0)
-                                                            return;
-                                                    }
-                                                    RaiseFrame(OnFrame, EventArgs.Empty);
-                                                };
+                                                AttachFrameLoop();
                                             }
                                             catch (Exception e)
                                             {
@@ -246,13 +224,89 @@ namespace DrawnUi.Draw
             {
                 Looper = new(() =>
                 {
-                    RaiseFrame(OnFrame, EventArgs.Empty);
+                    RaiseFrame(_onFrame, EventArgs.Empty);
                 });
 
                 Looper.StartOnMainThread(MaxFps > 0 ? MaxFps : RefreshRate);
             }
         }
 
+
+        static long _frameTick;
+        static int _idleTicks;
+        static volatile bool _frameLoopAttached;
+
+        /// <summary>
+        /// WinUI composes a frame every vsync for as long as a <c>CompositionTarget.Rendering</c> handler is attached,
+        /// which costs CPU on a still screen. The frame loop is attached while something needs frames: a canvas with
+        /// something to draw or a visibility to check, or an app handler on <see cref="OnFrame"/>.
+        /// </summary>
+        static void AttachFrameLoop()
+        {
+            if (_frameLoopAttached)
+                return;
+            _idleTicks = 0;
+            _frameLoopAttached = true;
+            CompositionTarget.Rendering += OnCompositionRendering;
+        }
+
+        /// <summary>A canvas has something to draw: the frame loop runs again if it was stopped while idle.</summary>
+        internal static void WakeFrameLoop()
+        {
+            _idleTicks = 0;
+            if (_frameLoopAttached || !_loopStarted)
+                return;
+            if (MainThread.IsMainThread)
+                AttachFrameLoop();
+            else
+                MainThread.BeginInvokeOnMainThread(AttachFrameLoop);
+        }
+
+        static void OnCompositionRendering(object sender, object args)
+        {
+            var cap = MaxFps;
+            if (cap > 0)
+            {
+                // Accept one tick out of every N, N = RefreshRate / cap.
+                // Counting ticks rather than measuring elapsed time: the
+                // composition tick IS the vsync, so dividing it is exact,
+                // while a wall-clock threshold skips whenever a tick lands
+                // a hair early and pushes that frame a whole vsync late.
+                var skipFrames = RefreshRate > 0
+                    ? (long)Math.Round(RefreshRate / cap)
+                    : 1;
+
+                if (skipFrames < 1)
+                    skipFrames = 1;
+
+                if (++_frameTick % skipFrames != 0)
+                    return;
+            }
+
+            RaiseFrame(_onFrame, EventArgs.Empty);
+
+            // about once a second of frames with no canvas update: stop if nobody else needs frames
+            if (++_idleTicks % 60 == 0 && !FramesNeeded())
+            {
+                _frameLoopAttached = false;
+                CompositionTarget.Rendering -= OnCompositionRendering;
+            }
+        }
+
+        static bool FramesNeeded()
+        {
+            var handler = _onFrame;
+            if (handler == null)
+                return false;
+            foreach (var listener in handler.GetInvocationList())
+            {
+                if (listener.Target is not DrawnView view)
+                    return true; // an app handler: it keeps its ticks
+                if (view.IsDirty || view.IsHiddenInViewTree || view.NeedCheckParentVisibility)
+                    return true;
+            }
+            return false;
+        }
 
         [DllImport("user32.dll")]
         public static extern bool SetFocus(IntPtr hWnd);
@@ -273,7 +327,18 @@ namespace DrawnUi.Draw
                 Looper?.SetTargetFps(fps > 0 ? fps : RefreshRate);
         }
 
-        public static event EventHandler OnFrame;
+        static EventHandler _onFrame;
+
+        /// <summary>Raised on every frame of the display, on the UI thread.</summary>
+        public static event EventHandler OnFrame
+        {
+            add
+            {
+                _onFrame += value;
+                WakeFrameLoop(); // a new listener gets its ticks also when the loop stopped on a still screen
+            }
+            remove => _onFrame -= value;
+        }
 
         /// <summary>
         /// Opens web link in native browser

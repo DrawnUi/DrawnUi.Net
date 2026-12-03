@@ -874,14 +874,12 @@ namespace DrawnUi.Views
                     element.EffectiveViewportChanged += ElementOnEffectiveViewportChanged;
                     element.LayoutUpdated += ElementOnLayoutUpdated;
                 }
-                CompositionTarget.Rendering -= OnRendering; // a handler swap subscribes again
-                CompositionTarget.Rendering += OnRendering;
                 SetupWindowsAccessibility();
             }
             else
             {
                 TeardownWindowsAccessibility();
-                CompositionTarget.Rendering -= OnRendering;
+                SubscribeVisibilityCheck(false);
                 // the app window lives on: its Activated event must not keep this canvas
                 if (_activationWindow != null)
                 {
@@ -903,6 +901,7 @@ namespace DrawnUi.Views
         {
             _checkVisibility = true;
             _viewportChangedTime = DateTime.UtcNow;
+            SubscribeVisibilityCheck(true);
             //Debug.WriteLine($"[DrawnView] CHANGED {Tag}");
         }
 
@@ -912,13 +911,31 @@ namespace DrawnUi.Views
             if (Handler?.PlatformView != null)
             {
                 NeedCheckParentVisibility = true;
+                Super.WakeFrameLoop();
             }
+        }
+
+        private bool _visibilityCheckSubscribed;
+
+        // a Rendering handler makes WinUI compose every vsync: attached only while a visibility check is pending
+        private void SubscribeVisibilityCheck(bool on)
+        {
+            if (on == _visibilityCheckSubscribed)
+                return;
+            _visibilityCheckSubscribed = on;
+            if (on)
+                CompositionTarget.Rendering += OnRendering;
+            else
+                CompositionTarget.Rendering -= OnRendering;
         }
 
         private void OnRendering(object sender, object e)
         {
             if (!_checkVisibility)
+            {
+                SubscribeVisibilityCheck(false);
                 return;
+            }
 
             var delay = DateTime.UtcNow - _viewportChangedTime;
             if (delay < _visibilityCheckDelay)
@@ -927,6 +944,7 @@ namespace DrawnUi.Views
             if (Handler?.PlatformView is FrameworkElement element)
             {
                 _checkVisibility = false;
+                SubscribeVisibilityCheck(false);
 
                 var hide = ! IsElementVisibleInParentChain(element);
                 if (hide != IsHiddenInViewTree)
@@ -990,6 +1008,7 @@ namespace DrawnUi.Views
         protected void UpdatePlatform()
         {
             IsDirty = true;
+            Super.WakeFrameLoop();
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
