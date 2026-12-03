@@ -12,7 +12,7 @@ The .NET MAUI getting started guide moved to [MAUI Installation and Setup](maui/
 
 ### Prerequisites
 
-Target .NET 9 or .NET 10.
+Target .NET 10 or .NET 11. .NET 9 apps use the DrawnUI 1.10.9.x packages.
 
 To make everything compile from first attempt You might also need at least the following MAUI setup inside your csproj:
 
@@ -26,9 +26,9 @@ To make everything compile from first attempt You might also need at least the f
 	</PropertyGroup>
 
     <ItemGroup>
-        <!-- .NET 9; on .NET 10 use 10.0.80 -->
-        <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.120" />
-        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.120" />
+        <!-- .NET 10; on .NET 11 see Moving to .NET 11 (maui/net11.md) -->
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
+        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.80" />
     </ItemGroup>
 
 ```

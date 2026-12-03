@@ -31,8 +31,8 @@ A simple interactive app featuring:
 
 ## Prerequisites
 
-- **.NET 9** or later
-- **MAUI 9.0.120** minimum (**10.0.80** on .NET 10)
+- **.NET 10** or later
+- **MAUI 10.0.80** minimum (**11.0.10** on .NET 11)
 - **Visual Studio 2022** or **VS Code** with MAUI extension
 
 ## Step 1: Create a New MAUI Project

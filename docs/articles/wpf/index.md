@@ -18,7 +18,7 @@ Host DrawnUI canvases inside a WPF window. `DrawnUiElement` is a normal `Framewo
 dotnet add package DrawnUi.Wpf
 ```
 
-Targets `net9.0-windows` and `net10.0-windows`. Windows only. For games add `DrawnUi.Wpf.Game`, see [Games](#games).
+Targets `net10.0-windows` and `net11.0-windows`. Windows only. For games add `DrawnUi.Wpf.Game`, see [Games](#games).
 
 ---
 

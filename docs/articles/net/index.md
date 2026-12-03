@@ -1,6 +1,6 @@
 # DrawnUi.Net
 
-`DrawnUi.Net` is the platform-agnostic DrawnUI target (`net9.0` and `net10.0`).
+`DrawnUi.Net` is the platform-agnostic DrawnUI target (`net10.0` and `net11.0`).
 
 ## Install
 

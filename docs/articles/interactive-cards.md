@@ -673,7 +673,7 @@ dotnet run
 
 **App won't start:**
 - Ensure you called `.UseDrawnUi()` in MauiProgram.cs
-- Verify .NET 9 or .NET 10 is installed
+- Verify .NET 10 or .NET 11 is installed
 - Check that MAUI workload is installed: `dotnet workload install maui`
 
 **App not animating:**
