@@ -102,8 +102,15 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.3
+## What's New 1.11.0.4
 
+  * Lists use same speed for fling
+  * A fling keeps going when LoadMore adds rows during it
+  * Long feeds keep the rows on screen in place while new pages load
+  * Recycled cells show their own content as soon as they are reused
+  * Downloaded images can be kept in a disk cache: SkiaImageManager.UseDiskCache, DiskCacheMaxBytes, DiskCacheFolder, ClearDiskCache(); on by default on Android, where web images now load through SkiaImageManager
+  * Picture loading follows the scroll: an image nobody shows any more frees its slot at once, and fast flings, wheel and touchpad scrolls wait to start new loads until the list slows down
+  * Idle windows use almost no CPU on Windows: WPF, MAUI Windows and minimized OpenTK windows
   * Smoother list scrolling on phones:
     * Lists create fewer temporary objects while scrolling, so memory cleanup pauses come less often.
     * Recycled lists with GPU-cached rows prepare each row's drawing ahead, off the render thread.

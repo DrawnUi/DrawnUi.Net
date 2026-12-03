@@ -21,8 +21,8 @@
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseSource)' != 'true'">
-        <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.3" />
-        <PackageReference Include="DrawnUi.Blazor.Wasm" Version="1.11.0.3" />
+        <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.4" />
+        <PackageReference Include="DrawnUi.Blazor.Wasm" Version="1.11.0.4" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseSource)' == 'true'">
