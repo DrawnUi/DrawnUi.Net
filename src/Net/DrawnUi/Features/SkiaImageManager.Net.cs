@@ -553,9 +553,9 @@ public partial class SkiaImageManager : IDisposable
     {
         try
         {
-            if (ImageDiskCache.Enabled)
+            if (SkiaImageManager.UseDiskCache)
             {
-                var cached = ImageDiskCache.TryLoad(uri);
+                var cached = SkiaImageManager.LoadFromDiskCache(uri);
                 if (cached != null)
                     return cached;
             }
@@ -566,8 +566,8 @@ public partial class SkiaImageManager : IDisposable
             await NetworkQueue.WaitAsync(CurrentPriority, cancel);
             try
             {
-                if (ImageDiskCache.Enabled)
-                    return await ImageDiskCache.DownloadAsync(client, uri, cancel);
+                if (SkiaImageManager.UseDiskCache)
+                    return await SkiaImageManager.DownloadToDiskCacheAsync(client, uri, cancel);
 
                 var bytes = await client.GetByteArrayAsync(uri, cancel);
                 return SKBitmap.Decode(bytes);

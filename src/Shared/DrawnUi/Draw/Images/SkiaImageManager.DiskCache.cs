@@ -5,43 +5,43 @@ namespace DrawnUi.Draw;
 
 /// <summary>
 /// Disk cache of downloaded images, kept between app starts: the original bytes of each web image are saved as one
-/// file named by a hash of its address, the least recently used files are deleted above <see cref="MaxBytes"/>,
+/// file named by a hash of its address, the least recently used files are deleted above <see cref="DiskCacheMaxBytes"/>,
 /// nothing expires. Files are decoded by Skia straight from disk, so a cache hit allocates no managed buffer.
-/// Used by <see cref="SkiaImageManager"/> for http(s) sources when <see cref="Enabled"/> is true.
+/// Used for http(s) sources when <see cref="UseDiskCache"/> is true; decoded pictures stay in the memory cache above it.
 /// </summary>
-public static class ImageDiskCache
+public partial class SkiaImageManager
 {
     /// <summary>
     /// Save downloaded images on disk and load them from there on later requests, also after an app restart.
     /// Default true, false in the browser (the browser caches web images itself).
     /// </summary>
-    public static bool Enabled = !OperatingSystem.IsBrowser();
+    public static bool UseDiskCache { get; set; } = !OperatingSystem.IsBrowser();
 
     /// <summary>
     /// Size limit of the cache folder in bytes. Default 250 MB. Above it the least recently used files are deleted
     /// in the background down to 90% of the limit.
     /// </summary>
-    public static long MaxBytes = 250L * 1024 * 1024;
+    public static long DiskCacheMaxBytes { get; set; } = 250L * 1024 * 1024;
 
-    static string _folder;
-    static bool _folderCreated;
+    static string _diskFolder;
+    static bool _diskFolderCreated;
 
     /// <summary>
     /// Folder holding the cached files. Default: the platform's cache folder (MAUI), else the user's local app data,
     /// in a "drawnui-images" subfolder. Set it before the first image loads.
     /// </summary>
-    public static string Folder
+    public static string DiskCacheFolder
     {
-        get => _folder ??= DefaultFolder();
+        get => _diskFolder ??= DefaultDiskCacheFolder();
         set
         {
-            _folder = value;
-            _folderCreated = false;
-            _knownBytes = -1;
+            _diskFolder = value;
+            _diskFolderCreated = false;
+            _diskKnownBytes = -1;
         }
     }
 
-    static string DefaultFolder()
+    static string DefaultDiskCacheFolder()
     {
 #if !BROWSER && !DRAWNUI_NET
         return Path.Combine(Microsoft.Maui.Storage.FileSystem.CacheDirectory, "drawnui-images");
@@ -55,7 +55,7 @@ public static class ImageDiskCache
     /// <summary>
     /// The cache file of this address (it may not exist).
     /// </summary>
-    public static string GetPath(Uri uri)
+    public static string GetDiskCachePath(Uri uri)
     {
         var url = uri.AbsoluteUri;
         Span<byte> hash = stackalloc byte[32];
@@ -70,22 +70,22 @@ public static class ImageDiskCache
             SHA256.HashData(Encoding.UTF8.GetBytes(url), hash);
         }
 
-        return Path.Combine(Folder, Convert.ToHexString(hash[..16]));
+        return Path.Combine(DiskCacheFolder, Convert.ToHexString(hash[..16]));
     }
 
     /// <summary>
     /// The cached image of this address decoded, or null when it is not cached. A file that no longer decodes is deleted.
     /// </summary>
-    public static SKBitmap TryLoad(Uri uri)
+    public static SKBitmap LoadFromDiskCache(Uri uri)
     {
-        var path = GetPath(uri);
+        var path = GetDiskCachePath(uri);
         if (!File.Exists(path))
             return null;
 
         var bitmap = SKBitmap.Decode(path);
         if (bitmap == null)
         {
-            TryDelete(path);
+            TryDeleteDiskFile(path);
             return null;
         }
 
@@ -105,17 +105,17 @@ public static class ImageDiskCache
     /// Downloads the image into the cache and returns it decoded, or null when the request fails or the data is not
     /// an image (nothing is cached then). The bytes go from the network to the file through a pooled buffer.
     /// </summary>
-    public static async Task<SKBitmap> DownloadAsync(HttpClient client, Uri uri, CancellationToken cancel)
+    public static async Task<SKBitmap> DownloadToDiskCacheAsync(HttpClient client, Uri uri, CancellationToken cancel)
     {
         using var response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancel);
         if (!response.IsSuccessStatusCode)
             return null;
 
-        var path = GetPath(uri);
-        if (!_folderCreated)
+        var path = GetDiskCachePath(uri);
+        if (!_diskFolderCreated)
         {
-            Directory.CreateDirectory(Folder);
-            _folderCreated = true;
+            Directory.CreateDirectory(DiskCacheFolder);
+            _diskFolderCreated = true;
         }
 
         var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
@@ -135,57 +135,57 @@ public static class ImageDiskCache
                 return null;
 
             File.Move(temp, path, true);
-            Added(length);
+            DiskCacheAdded(length);
             return bitmap;
         }
         finally
         {
-            TryDelete(temp);
+            TryDeleteDiskFile(temp);
         }
     }
 
     /// <summary>
     /// Deletes every cached file.
     /// </summary>
-    public static void Clear()
+    public static void ClearDiskCache()
     {
         try
         {
-            if (Directory.Exists(Folder))
-                Directory.Delete(Folder, true);
+            if (Directory.Exists(DiskCacheFolder))
+                Directory.Delete(DiskCacheFolder, true);
         }
         catch (Exception e)
         {
             Super.Log(e);
         }
 
-        _folderCreated = false;
-        Interlocked.Exchange(ref _knownBytes, 0);
+        _diskFolderCreated = false;
+        Interlocked.Exchange(ref _diskKnownBytes, 0);
     }
 
-    static long _knownBytes = -1; // -1 = folder not scanned yet
-    static int _trimming;
+    static long _diskKnownBytes = -1; // -1 = folder not scanned yet
+    static int _diskTrimming;
 
-    static void Added(long bytes)
+    static void DiskCacheAdded(long bytes)
     {
-        var known = Interlocked.Read(ref _knownBytes);
-        var total = known < 0 ? long.MaxValue : Interlocked.Add(ref _knownBytes, bytes);
-        if (total > MaxBytes && Interlocked.Exchange(ref _trimming, 1) == 0)
-            Task.Run(Trim);
+        var known = Interlocked.Read(ref _diskKnownBytes);
+        var total = known < 0 ? long.MaxValue : Interlocked.Add(ref _diskKnownBytes, bytes);
+        if (total > DiskCacheMaxBytes && Interlocked.Exchange(ref _diskTrimming, 1) == 0)
+            Task.Run(TrimDiskCache);
     }
 
     /// <summary>
-    /// Sums the folder and deletes the least recently used files down to 90% of <see cref="MaxBytes"/>; also removes
+    /// Sums the folder and deletes the least recently used files down to 90% of <see cref="DiskCacheMaxBytes"/>; also removes
     /// temporary files an interrupted download left behind.
     /// </summary>
-    static void Trim()
+    static void TrimDiskCache()
     {
         try
         {
-            var dir = new DirectoryInfo(Folder);
+            var dir = new DirectoryInfo(DiskCacheFolder);
             if (!dir.Exists)
             {
-                Interlocked.Exchange(ref _knownBytes, 0);
+                Interlocked.Exchange(ref _diskKnownBytes, 0);
                 return;
             }
 
@@ -197,7 +197,7 @@ public static class ImageDiskCache
                 if (file.Name.EndsWith(".tmp", StringComparison.Ordinal))
                 {
                     if (file.LastWriteTimeUtc < staleTemp)
-                        TryDelete(file.FullName);
+                        TryDeleteDiskFile(file.FullName);
                     continue;
                 }
 
@@ -205,20 +205,20 @@ public static class ImageDiskCache
                 total += file.Length;
             }
 
-            if (total > MaxBytes)
+            if (total > DiskCacheMaxBytes)
             {
-                var target = MaxBytes / 10 * 9;
+                var target = DiskCacheMaxBytes / 10 * 9;
                 files.Sort((a, b) => a.LastWriteTimeUtc.CompareTo(b.LastWriteTimeUtc));
                 foreach (var file in files)
                 {
                     if (total <= target)
                         break;
-                    if (TryDelete(file.FullName))
+                    if (TryDeleteDiskFile(file.FullName))
                         total -= file.Length;
                 }
             }
 
-            Interlocked.Exchange(ref _knownBytes, total);
+            Interlocked.Exchange(ref _diskKnownBytes, total);
         }
         catch (Exception e)
         {
@@ -226,11 +226,11 @@ public static class ImageDiskCache
         }
         finally
         {
-            Interlocked.Exchange(ref _trimming, 0);
+            Interlocked.Exchange(ref _diskTrimming, 0);
         }
     }
 
-    static bool TryDelete(string path)
+    static bool TryDeleteDiskFile(string path)
     {
         try
         {
