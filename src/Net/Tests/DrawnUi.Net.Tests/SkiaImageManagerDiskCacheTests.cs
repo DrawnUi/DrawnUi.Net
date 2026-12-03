@@ -6,21 +6,21 @@ using Xunit;
 namespace DrawnUi.Net.Tests;
 
 /// <summary>
-/// ImageDiskCache: a downloaded image is saved and loaded back from disk without the network, a response that is not
+/// SkiaImageManager disk cache: a downloaded image is saved and loaded back from disk without the network, a response that is not
 /// an image is not cached, and the folder is trimmed to the size limit by least recent use.
 /// </summary>
-[Collection("ImageDiskCache")]
-public class ImageDiskCacheTests : IDisposable
+[Collection("SkiaImageManagerDiskCache")]
+public class SkiaImageManagerDiskCacheTests : IDisposable
 {
     readonly string _folder = Path.Combine(Path.GetTempPath(), "drawnui-disk-cache-test-" + Guid.NewGuid().ToString("N"));
-    readonly long _maxBytes = ImageDiskCache.MaxBytes;
+    readonly long _maxBytes = SkiaImageManager.DiskCacheMaxBytes;
 
-    public ImageDiskCacheTests() => ImageDiskCache.Folder = _folder;
+    public SkiaImageManagerDiskCacheTests() => SkiaImageManager.DiskCacheFolder = _folder;
 
     public void Dispose()
     {
-        ImageDiskCache.Clear();
-        ImageDiskCache.MaxBytes = _maxBytes;
+        SkiaImageManager.ClearDiskCache();
+        SkiaImageManager.DiskCacheMaxBytes = _maxBytes;
     }
 
     sealed class Server : HttpMessageHandler
@@ -50,11 +50,11 @@ public class ImageDiskCacheTests : IDisposable
         using var client = new HttpClient(server);
         var uri = new Uri("https://example.test/a.png");
 
-        Assert.Null(ImageDiskCache.TryLoad(uri));
-        using (var downloaded = await ImageDiskCache.DownloadAsync(client, uri, CancellationToken.None))
+        Assert.Null(SkiaImageManager.LoadFromDiskCache(uri));
+        using (var downloaded = await SkiaImageManager.DownloadToDiskCacheAsync(client, uri, CancellationToken.None))
             Assert.Equal(32, downloaded.Width);
 
-        using var cached = ImageDiskCache.TryLoad(uri);
+        using var cached = SkiaImageManager.LoadFromDiskCache(uri);
         Assert.NotNull(cached);
         Assert.Equal(32, cached.Height);
         Assert.Equal(1, server.Requests);
@@ -68,8 +68,8 @@ public class ImageDiskCacheTests : IDisposable
         using var client = new HttpClient(server);
         var uri = new Uri("https://example.test/missing.png");
 
-        Assert.Null(await ImageDiskCache.DownloadAsync(client, uri, CancellationToken.None));
-        Assert.Null(ImageDiskCache.TryLoad(uri));
+        Assert.Null(await SkiaImageManager.DownloadToDiskCacheAsync(client, uri, CancellationToken.None));
+        Assert.Null(SkiaImageManager.LoadFromDiskCache(uri));
         Assert.Empty(Directory.GetFiles(_folder));
     }
 
@@ -79,17 +79,17 @@ public class ImageDiskCacheTests : IDisposable
         var body = Png(64);
         var server = new Server { Body = body };
         using var client = new HttpClient(server);
-        ImageDiskCache.MaxBytes = body.Length * 3 + 1; // room for 3
+        SkiaImageManager.DiskCacheMaxBytes = body.Length * 3 + 1; // room for 3
 
         var uris = Enumerable.Range(0, 5).Select(i => new Uri($"https://example.test/{i}.png")).ToArray();
         for (var i = 0; i < uris.Length; i++)
         {
-            (await ImageDiskCache.DownloadAsync(client, uris[i], CancellationToken.None))?.Dispose();
-            File.SetLastWriteTimeUtc(ImageDiskCache.GetPath(uris[i]), DateTime.UtcNow.AddMinutes(i - 10));
+            (await SkiaImageManager.DownloadToDiskCacheAsync(client, uris[i], CancellationToken.None))?.Dispose();
+            File.SetLastWriteTimeUtc(SkiaImageManager.GetDiskCachePath(uris[i]), DateTime.UtcNow.AddMinutes(i - 10));
             await WaitForTrimAsync();
         }
 
-        var kept = uris.Where(u => File.Exists(ImageDiskCache.GetPath(u))).ToArray();
+        var kept = uris.Where(u => File.Exists(SkiaImageManager.GetDiskCachePath(u))).ToArray();
         Assert.True(kept.Length <= 3, $"{kept.Length} files kept");
         Assert.Contains(uris[4], kept); // the newest stays
         Assert.DoesNotContain(uris[0], kept); // the oldest goes

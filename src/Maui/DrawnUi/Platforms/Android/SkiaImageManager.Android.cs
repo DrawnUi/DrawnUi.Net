@@ -12,7 +12,7 @@ public partial class SkiaImageManager
        }
      */
 
-    [Obsolete("Glide is no longer used: web images load through SkiaImageManager and its disk cache (ImageDiskCache) on every platform.")]
+    [Obsolete("Glide is no longer used: web images load through SkiaImageManager and its disk cache (UseDiskCache) on every platform.")]
     public static bool UseGlide = false;
 
     static string PrefixNative = "native://";
