@@ -6416,6 +6416,18 @@ namespace DrawnUi.Draw
             BindingContextWasSet = true;
             ExistingCacheWasRendered = false;
 
+            // A templated cell (ContextIndex set by its layout) took another item: its caches hold the previous
+            // item's pixels and a bake in flight records the previous item. Marked here, where every rebind path
+            // goes (pool, measuring, collection changes), so the cell shows its placeholder until the bake of the
+            // new item lands: never the old item, and never a re-record on the drawing thread when the new item
+            // has another height.
+            if (ContextIndex >= 0)
+            {
+                if (RenderObject != null || RenderObjectPrevious != null)
+                    PixelsForeign = true;
+                CancelOffscreenRendering();
+            }
+
             // a recycled cell under a still mouse now shows another item: hover is checked again
             if (IsHovered)
                 Superview?.RequestHoverCheck();
