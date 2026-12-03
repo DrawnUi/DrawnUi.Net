@@ -90,14 +90,19 @@ Please star ⭐ if you like it!
 
 ## What's New 1.10.9.10
 
-  * `SkiaScroll.ScrollBy(dx, dy)`: scroll from code by a distance, with the same smooth path as a fling when called every frame.
-  * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
-  * Blazor and Wasm: `AddEmojis()` covers common symbol emoji too.
-  * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame, smoother scrolling on phones.
+  * Smoother list scrolling on phones:
+    * Lists create fewer temporary objects while scrolling, so memory cleanup pauses come less often.
+    * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame.
   * Faster shadows: SkiaShape with a solid fill draws its shadows many times faster, with the same look.
-  * Operations-cached controls draw content that reaches past their bounds, the same way uncached controls do.
+  * New `SkiaScroll.ScrollBy(dx, dy)`: scroll from code by a distance, with the same smooth path as a fling when called every frame.
+  * Fixed a crash when a list's ItemsSource changes while the list loads more items or refreshes.
+  * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
+  * Operations-cached controls draw content that reaches past their bounds, like uncached controls.
   * CustomizeLayerPaint applies once to a control's layer, whatever its cache type.
   * The placeholder an ImageDoubleBuffered control shows before its first image follows the control's Opacity, transforms and clip.
+  * Blazor and Wasm:
+    * `AddEmojis()` covers common symbol emoji too.
+  * Right-to-left text has its own section in the Text docs: https://drawnui.net/articles/controls/text.html
   * 1.10.9.x is the line for .NET 9 and .NET 10. DrawnUI continues with 1.11 for .NET 10 and .NET 11, on the main branch: [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
   * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` fits as many columns as the width allows and recounts them on resize: one column on a phone, more on a desktop.
