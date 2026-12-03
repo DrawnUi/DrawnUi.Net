@@ -1167,6 +1167,16 @@ public partial class SkiaImageManager : IDisposable
     {
         try
         {
+            if (ImageDiskCache.Enabled)
+            {
+                var cached = ImageDiskCache.TryLoad(uriSource.Uri);
+                if (cached != null)
+                    return cached;
+
+                using HttpClient cacheClient = Super.Services.CreateHttpClient();
+                return await ImageDiskCache.DownloadAsync(cacheClient, uriSource.Uri, cancel);
+            }
+
             using HttpClient client = Super.Services.CreateHttpClient();
             var response = await client.GetAsync(uriSource.Uri, cancel);
             if (response.IsSuccessStatusCode)

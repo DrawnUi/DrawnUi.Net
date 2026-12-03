@@ -553,12 +553,22 @@ public partial class SkiaImageManager : IDisposable
     {
         try
         {
+            if (ImageDiskCache.Enabled)
+            {
+                var cached = ImageDiskCache.TryLoad(uri);
+                if (cached != null)
+                    return cached;
+            }
+
             var client = GetHttpClient();
             if (client == null)
                 return null;
             await NetworkQueue.WaitAsync(CurrentPriority, cancel);
             try
             {
+                if (ImageDiskCache.Enabled)
+                    return await ImageDiskCache.DownloadAsync(client, uri, cancel);
+
                 var bytes = await client.GetByteArrayAsync(uri, cancel);
                 return SKBitmap.Decode(bytes);
             }
