@@ -91,6 +91,63 @@ public class LoadMoreKeepsComingTests
     }
 
     /// <summary>
+    /// The page that pushes a MeasureVisible feed past 300 items engages the items window while the list is scrolled
+    /// far down: the list keeps drawing its rows through the engage, never a blank frame.
+    /// </summary>
+    [Fact]
+    public void WindowEngageKeepsRowsOnScreen()
+    {
+        var host = new HeadlessCanvasHost(411, 800, 2.625f, Colors.Black);
+        var items = new ObservableCollection<int>(Enumerable.Range(0, 50));
+        var pendingFrame = -1;
+        var frame = 0;
+        var list = new SkiaStack
+        {
+            Spacing = 0,
+            RecyclingTemplate = RecyclingTemplate.Enabled,
+            MeasureItemsStrategy = MeasuringStrategy.MeasureVisible,
+            ItemTemplate = new DataTemplate(() => new Row(true)),
+            ItemsSource = items,
+        };
+        var scroll = new SkiaScroll
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            LoadMoreOffset = 2000,
+            Content = list,
+        };
+        scroll.LoadMoreCommand = new Act(() =>
+        {
+            if (pendingFrame < 0 && items.Count < 400)
+                pendingFrame = frame + 20;
+        });
+        host.Canvas.Content = scroll;
+        for (var i = 0; i < 30; i++)
+        {
+            host.RenderFrame(16);
+            Thread.Sleep(5);
+        }
+
+        var blank = new List<string>();
+        for (frame = 0; frame < 3000 && (list.ItemsWindow == null || frame < pendingFrame + 60 || pendingFrame < 0) && items.Count < 400; frame++)
+        {
+            if (frame == pendingFrame)
+            {
+                for (var i = 0; i < 60; i++) items.Add(items.Count); // a page, item by item
+                pendingFrame = -1;
+            }
+            scroll.ScrollBy(0, 25);
+            host.RenderFrame(16);
+            if (host.NonBackgroundFraction(Colors.Black) < 0.001)
+                blank.Add($"frame {frame}, {items.Count} items, window {list.ItemsWindow?.WindowStart}");
+            Thread.Sleep(3);
+        }
+
+        Assert.NotNull(list.ItemsWindow);
+        Assert.True(blank.Count == 0, "blank list: " + string.Join("; ", blank.Take(5)));
+    }
+
+    /// <summary>
     /// A page appended while the list rests at the end of a full items window lands outside the window: the list must
     /// still draw a frame by itself, so the scroll slides the window to it. Drawn only when a frame was asked for, as
     /// an app is.
