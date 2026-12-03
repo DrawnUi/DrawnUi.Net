@@ -1106,15 +1106,9 @@ public partial class SkiaImageManager : IDisposable
     }
 
     /// <summary>
-    /// Controls whether LoadImageFromInternetAsync should use retry logic.
-    /// Default is true for iOS/Windows (where it's the fallback when Nuke/Glide is disabled),
-    /// false for Android (uses Glide retry).
+    /// Controls whether LoadImageFromInternetAsync retries a failed download (100, 200, 400 ms apart). Default true.
     /// </summary>
-#if ANDROID
-    public static bool EnableHttpRetry = false;
-#else
     public static bool EnableHttpRetry = true;
-#endif
 
     /// <summary>
     /// Maximum number of retry attempts for HTTP image loading.

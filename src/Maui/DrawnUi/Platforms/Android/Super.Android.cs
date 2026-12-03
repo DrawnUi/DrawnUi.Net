@@ -479,19 +479,6 @@ public partial class Super
         return statusBarHeight;
     }
 
-    //public static void ClearImagesCache()
-    //{
-    //    var glide = Glide.Get(Platform.CurrentActivity);
-    //    Task.Run(async () =>
-    //    {
-    //        glide.ClearDiskCache();
-    //    }).ConfigureAwait(false);
-
-    //    MainThread.BeginInvokeOnMainThread(() =>
-    //    {
-    //        glide.ClearMemory();
-    //    });
-    //}
 
 
     public static void SetNavigationBarColor(
