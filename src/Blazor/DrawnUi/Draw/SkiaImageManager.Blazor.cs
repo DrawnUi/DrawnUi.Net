@@ -8,7 +8,7 @@ namespace DrawnUi.Draw;
 public partial class SkiaImageManager : IDisposable
 {
     private readonly ConcurrentDictionary<string, CacheEntry> _cache = new(StringComparer.OrdinalIgnoreCase);
-    private readonly ConcurrentDictionary<string, Task<SKBitmap>> _inFlight = new(StringComparer.OrdinalIgnoreCase);
+    private readonly SharedImageLoads _inFlight = new();
     private readonly ConcurrentDictionary<string, string> _registeredSources = new(StringComparer.OrdinalIgnoreCase);
     private readonly SemaphoreSlim _initializeSemaphore = new(1, 1);
 
@@ -233,6 +233,10 @@ public partial class SkiaImageManager : IDisposable
     }
 
     public virtual Task<SKBitmap> LoadImageManagedAsync(ImageSource source, CancellationTokenSource token, LoadPriority priority = LoadPriority.Normal)
+        => LoadManagedAsync(source, token, priority, false);
+
+    /// <param name="keep">A preload: the load runs to the end even when every other request lets the picture go.</param>
+    private Task<SKBitmap> LoadManagedAsync(ImageSource source, CancellationTokenSource token, LoadPriority priority, bool keep)
     {
         if (source == null || source.IsEmpty)
         {
@@ -241,7 +245,7 @@ public partial class SkiaImageManager : IDisposable
 
         if (IsLoadingLocked)
         {
-            return LoadWhenUnlockedAsync(source, token, priority);
+            return LoadWhenUnlockedAsync(source, token, priority, keep);
         }
 
         var cacheKey = GetUriFromImageSource(source);
@@ -254,11 +258,12 @@ public partial class SkiaImageManager : IDisposable
                 return Task.FromResult(cached);
             }
 
-            var task = _inFlight.GetOrAdd(cacheKey, _ => LoadAndCacheAsync(source, cacheKey, priority, token.Token));
-            return CancelledByCancelAll(AwaitTrackedLoadAsync(cacheKey, task, token.Token), token);
+            var wanted = token?.Token ?? CancellationToken.None;
+            var shared = _inFlight.Join(cacheKey, abort => LoadAndCacheAsync(source, cacheKey, priority, abort.Token), wanted, keep);
+            return CancelledByCancelAll(AwaitTrackedLoadAsync(shared), token);
         }
 
-        return CancelledByCancelAll(LoadWithPriorityAsync(source, priority, token.Token), token);
+        return CancelledByCancelAll(LoadWithPriorityAsync(source, priority, token?.Token ?? CancellationToken.None), token);
     }
 
     private static async Task<SKBitmap> LoadWithPriorityAsync(ImageSource source, LoadPriority priority, CancellationToken cancel)
@@ -267,7 +272,7 @@ public partial class SkiaImageManager : IDisposable
         return await LoadImageOnPlatformAsync(source, cancel);
     }
 
-    private async Task<SKBitmap> LoadWhenUnlockedAsync(ImageSource source, CancellationTokenSource token, LoadPriority priority)
+    private async Task<SKBitmap> LoadWhenUnlockedAsync(ImageSource source, CancellationTokenSource token, LoadPriority priority, bool keep)
     {
         var cancellationToken = token?.Token ?? CancellationToken.None;
 
@@ -288,7 +293,7 @@ public partial class SkiaImageManager : IDisposable
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        return await LoadImageManagedAsync(source, token, priority);
+        return await LoadManagedAsync(source, token, priority, keep);
     }
 
     private static TaskCompletionSource<bool> CreateLoadingUnlockedSignal(bool completed = false)
@@ -302,28 +307,24 @@ public partial class SkiaImageManager : IDisposable
         return signal;
     }
 
-    private async Task<SKBitmap> AwaitTrackedLoadAsync(string cacheKey, Task<SKBitmap> task, CancellationToken cancellationToken)
+    private async Task<SKBitmap> AwaitTrackedLoadAsync(Task<SKBitmap> shared)
     {
-        try
-        {
-            var bitmap = await task.WaitAsync(cancellationToken);
-            if (bitmap == null)
-            {
-                return null;
-            }
-
-            return ReuseBitmaps ? bitmap : bitmap.Copy();
-        }
-        finally
-        {
-            _inFlight.TryRemove(cacheKey, out _);
-        }
+        var bitmap = await shared;
+        if (bitmap == null)
+            return null;
+        return ReuseBitmaps ? bitmap : bitmap.Copy();
     }
 
     private async Task<SKBitmap> LoadAndCacheAsync(ImageSource source, string cacheKey, LoadPriority priority, CancellationToken cancellationToken)
     {
         LoadingPriority.Value = priority;
         var bitmap = await LoadImageOnPlatformAsync(source, cancellationToken);
+        if (bitmap != null && cancellationToken.IsCancellationRequested)
+        {
+            bitmap.Dispose(); // let go while decoding: neither shown nor cached
+            return null;
+        }
+
         if (bitmap == null)
         {
             return null;
@@ -348,7 +349,7 @@ public partial class SkiaImageManager : IDisposable
             return;
         }
 
-        await LoadImageManagedAsync(source, cts, priority);
+        await LoadManagedAsync(source, cts, priority, true);
     }
 
     public virtual async Task PreloadImage(ImageSource source, CancellationTokenSource cancel = default)

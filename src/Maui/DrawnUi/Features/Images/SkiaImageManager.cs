@@ -351,6 +351,11 @@ public partial class SkiaImageManager : IDisposable
         /// </summary>
         public LoadPriority Priority { get; init; } = LoadPriority.Normal;
 
+        /// <summary>
+        /// Loaded for <see cref="SharedImageLoads"/>: the result is handed over uncopied, every request copies it.
+        /// </summary>
+        internal bool Shared { get; init; }
+
         public void Dispose()
         {
             if (_ownsCancel)
@@ -400,6 +405,12 @@ public partial class SkiaImageManager : IDisposable
     /// <param name="token"></param>
     /// <returns></returns>
     public virtual Task<SKBitmap> LoadImageManagedAsync(ImageSource source, CancellationTokenSource token, LoadPriority priority = LoadPriority.Normal)
+        => LoadManagedAsync(source, token, priority, false);
+
+    private readonly SharedImageLoads _sharedLoads = new();
+
+    /// <param name="keep">A preload: the load runs to the end even when every other request lets the picture go.</param>
+    private Task<SKBitmap> LoadManagedAsync(ImageSource source, CancellationTokenSource token, LoadPriority priority, bool keep)
     {
 
         var tcs = new TaskCompletionSource<SKBitmap>();
@@ -465,36 +476,42 @@ public partial class SkiaImageManager : IDisposable
             }
             else
             {
-                var urlAlreadyLoading = _trackLoadingBitmapsUris.ContainsKey(uri);
-                if (urlAlreadyLoading)
+                // one load per picture, shared by every request for it: aborted only when the last one lets it go
+                var wanted = token?.Token ?? CancellationToken.None;
+                return SharedLoadCopy(token, _sharedLoads.Join(uri, abort =>
                 {
-                    // we're currently loading the same image, save the task to pendingLoads
-                    TraceLog($"ImageLoadManager: Same image already loading, pausing task for UriImageSource {uri}");
-
-                    var pendingLoads = GetPendingLoadsDictionary(priority);
-                    var stack = pendingLoads.GetOrAdd(uri, _ => new ConcurrentStack<QueueItem>());
-                    stack.Push(tuple);
-                }
-                else
-                {
-                    // We're about to load this image, so add its Task to the loadingBitmaps dictionary
-                    _trackLoadingBitmapsUris[uri] = tcs.Task;
-
+                    var load = new TaskCompletionSource<SKBitmap>(TaskCreationOptions.RunContinuationsAsynchronously);
                     lock (lockObject)
                     {
-                        _queue.Enqueue(tuple, priority);
+                        _queue.Enqueue(new QueueItem(source, abort, load) { Priority = priority, Shared = true }, priority);
                     }
-
                     TraceLog($"ImageLoadManager: Enqueued {uri} (queue {_queue.Count})");
-                }
-
+                    return load.Task;
+                }, wanted, keep));
             }
-
-
-
         }
 
         return tcs.Task;
+    }
+
+    // the shared load hands one bitmap to every request: each gets its own copy unless bitmaps are reused
+    async Task<SKBitmap> SharedLoadCopy(CancellationTokenSource token, Task<SKBitmap> shared)
+    {
+        SKBitmap bitmap;
+        try
+        {
+            bitmap = await shared;
+        }
+        catch (OperationCanceledException) when (token != null && !token.IsCancellationRequested)
+        {
+            // CancelAll aborted the load under a request that still wanted it: the caller sees a cancel, not a failure
+            token.Cancel();
+            return null;
+        }
+
+        if (bitmap == null || ReuseBitmaps)
+            return bitmap;
+        return bitmap.Copy();
     }
 
     void LaunchProcessQueue()
@@ -523,15 +540,27 @@ public partial class SkiaImageManager : IDisposable
         {
             //do not limit local file loads
             bool useSemaphore = queueItem.Source is UriImageSource;
+            bool slotTaken = false;
+            var cancel = queueItem.Cancel?.Token ?? CancellationToken.None;
 
             try
             {
                 if (useSemaphore)
-                    await semaphoreLoad.WaitAsync(queueItem.Priority);
+                {
+                    // a load let go while waiting leaves the line at once
+                    await semaphoreLoad.WaitAsync(queueItem.Priority, cancel);
+                    slotTaken = true;
+                }
 
                 TraceLog($"ImageLoadManager: LoadImageOnPlatformAsync {queueItem.Source}");
 
-                SKBitmap bitmap = await LoadImageOnPlatformAsync(queueItem.Source, queueItem.Cancel.Token);
+                SKBitmap bitmap = await LoadImageOnPlatformAsync(queueItem.Source, cancel);
+
+                if (bitmap != null && cancel.IsCancellationRequested)
+                {
+                    bitmap.Dispose(); // let go while loading: neither shown nor cached
+                    bitmap = null;
+                }
 
                 // Add the loaded bitmap to the context cache
                 if (bitmap != null)
@@ -566,7 +595,7 @@ public partial class SkiaImageManager : IDisposable
                             _trackLoadingBitmapsUris.TryRemove(uri, out _);
                         }
 
-                    if (ReuseBitmaps)
+                    if (ReuseBitmaps || queueItem.Shared)
                     {
                         queueItem.Task.TrySetResult(bitmap);
                     }
@@ -648,7 +677,7 @@ public partial class SkiaImageManager : IDisposable
             }
             finally
             {
-                if (useSemaphore)
+                if (slotTaken)
                     semaphoreLoad.Release();
 
                 queueItem.Dispose();
@@ -939,24 +968,15 @@ public partial class SkiaImageManager : IDisposable
         var cacheKey = GetCacheKey(uri);
 
         // Check if the image is already cached or being loaded
-        if (_cachingProvider != null && _cachingProvider.Get<SKBitmap>(cacheKey).HasValue || _trackLoadingBitmapsUris.ContainsKey(uri))
+        if (_cachingProvider != null && _cachingProvider.Get<SKBitmap>(cacheKey).HasValue)
         {
-            TraceLog($"Preload: Image already cached or being loaded for Uri {uri}");
+            TraceLog($"Preload: Image already cached for Uri {uri}");
             return;
         }
 
-        var tcs = new TaskCompletionSource<SKBitmap>();
-        var tuple = new QueueItem(source, cts, tcs) { Priority = priority };
-
         try
         {
-            lock (lockObject)
-            {
-                _queue.Enqueue(tuple, priority);
-            }
-
-            // Await the loading to ensure it's completed before returning
-            await tcs.Task;
+            await LoadManagedAsync(source, cts, priority, true);
         }
         catch (Exception ex)
         {
@@ -1175,7 +1195,7 @@ public partial class SkiaImageManager : IDisposable
             var response = await client.GetAsync(uriSource.Uri, cancel);
             if (response.IsSuccessStatusCode)
             {
-                using (var stream = await response.Content.ReadAsStreamAsync())
+                using (var stream = await response.Content.ReadAsStreamAsync(cancel))
                 {
                     return SKBitmap.Decode(stream);
                 }
