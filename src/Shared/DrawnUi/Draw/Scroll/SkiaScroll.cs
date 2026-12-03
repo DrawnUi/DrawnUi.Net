@@ -1330,7 +1330,7 @@ namespace DrawnUi.Draw
 
         /// <summary>
         /// Use this to control how fast the scroll will decelerate.
-        /// Values 0.1 - 0.9 are the best, default is 0.2 (the iOS UIScrollView normal deceleration).
+        /// Values 0.1 - 0.9 are the best, default is 0.27: with the defaults of MaxVelocity and ChangeVelocityScrolled a fling travels as far as a native Android list.
         /// Usually you would set higher friction for ScrollView-like scrolls and much lower for CollectionView-like scrolls (0.1 or 0.2).
         /// For a picker: 05 - 0.9.
         /// </summary>
@@ -1344,7 +1344,7 @@ namespace DrawnUi.Draw
             nameof(FrictionScrolled),
             typeof(float),
             typeof(SkiaScroll),
-            .2f,
+            .27f,
             propertyChanged: FrictionValueChanged);
 
         public static readonly BindableProperty IgnoreWrongDirectionProperty = BindableProperty.Create(

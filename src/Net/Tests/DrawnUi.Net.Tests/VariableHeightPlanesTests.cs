@@ -130,6 +130,7 @@ public class VariableHeightPlanesTests
             Orientation = ScrollOrientation.Vertical,
             Virtualisation = VirtualisationType.Managed,
             ResetScrollPositionOnContentSizeChanged = false,
+            FrictionScrolled = 0.2f, // the flings below must land on rows that include a tall one
             HorizontalOptions = LayoutOptions.Fill,
             VerticalOptions = LayoutOptions.Fill,
             Content = list,
