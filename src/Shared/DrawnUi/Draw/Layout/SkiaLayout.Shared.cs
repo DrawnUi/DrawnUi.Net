@@ -1912,8 +1912,14 @@ namespace DrawnUi.Draw
             // TRANSITION, which is what the hook below is for.
             OnItemsWindowEngagedInPlace();
 
-            // measure any slice cells below the previous frontier (off-screen) in the background
-            Invalidate();
+            // MeasureVisible: slice cells below the previous frontier are measured in the background as the viewport
+            // nears them, as after an append. Its full measure (Invalidate) lays the list out again from its first
+            // item, away from the pinned viewport: the list drew nothing until it was measured down to it.
+            // The other strategies measure every slice item in the full measure.
+            if (MeasureItemsStrategy == MeasuringStrategy.MeasureVisible)
+                Repaint();
+            else
+                Invalidate();
 
             Debug.WriteLine(
                 $"[SkiaLayout] window engaged IN PLACE: slice [{start}..{end}), head {headPx:0.0}px pinned");
