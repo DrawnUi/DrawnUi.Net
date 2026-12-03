@@ -194,18 +194,21 @@ public partial class SkiaScroll
         // A notch arriving while the previous wheel scroll is still animating adds onto that scroll's
         // destination, not onto the barely-moved current offset: a fast spin travels N lines instead of
         // restarting from where the interrupted move got to (same rule as the React engine).
+        var baseY = offsetY;
+        var baseX = offsetX;
         if (this.Orientation == ScrollOrientation.Vertical)
         {
-            var baseY = _scrollerY != null && _scrollerY.IsRunning ? (float)_scrollerY.mMaxValue : offsetY;
+            baseY = _scrollerY != null && _scrollerY.IsRunning ? (float)_scrollerY.mMaxValue : offsetY;
             offsetY = baseY + WheelLineSize * lines;
         }
         else if (this.Orientation == ScrollOrientation.Horizontal)
         {
-            var baseX = _scrollerX != null && _scrollerX.IsRunning ? (float)_scrollerX.mMaxValue : offsetX;
+            baseX = _scrollerX != null && _scrollerX.IsRunning ? (float)_scrollerX.mMaxValue : offsetX;
             offsetX = baseX + WheelLineSize * lines;
         }
 
         var clamped = ClampOffsetHard(offsetX, offsetY);
+        UpdateWheelLoadingLock(Orientation == ScrollOrientation.Horizontal ? clamped.X - baseX : clamped.Y - baseY);
 
         // An event under half a notch (a precision touchpad, a free-spinning or high-resolution wheel) moves at
         // once: easing each of a stream of small events kept the content behind the fingers, and SpringOut

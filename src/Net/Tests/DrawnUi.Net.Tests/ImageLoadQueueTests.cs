@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
@@ -219,6 +219,52 @@ public class ImageLoadQueueTests
         host.Dispose();
 
         Assert.False(SkiaImageManager.Instance.IsLoadingLocked, "image loading stayed locked after the scroll was disposed");
+    }
+
+    /// <summary>
+    /// A wheel spinning the content faster than VelocityImageLoaderLock holds new picture loads like a fast fling: one
+    /// notch alone holds nothing, a fast spin holds, and the hold ends shortly after the wheel stops.
+    /// </summary>
+    [Fact]
+    public void FastWheel_HoldsImageLoading_UntilItStops()
+    {
+        using var host = new DrawnUi.Testing.HeadlessCanvasHost(300, 600, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = new SkiaScroll
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            ZoomLocked = true,
+            Content = new SkiaStack
+            {
+                Children = Enumerable.Range(0, 400).Select(i => (SkiaControl)new SkiaShape
+                {
+                    HeightRequest = 80,
+                    BackgroundColor = Colors.DarkSlateBlue,
+                    HorizontalOptions = LayoutOptions.Fill,
+                }).ToList()
+            }
+        };
+        host.AdvanceFrames(4);
+        var robot = new DrawnUi.Testing.GestureRobot(host);
+
+        robot.WheelScroll(150, 300, -120); // one notch: 150 pt
+        Assert.False(SkiaImageManager.Instance.IsLoadingLocked, "a single notch held image loading");
+        Thread.Sleep(400);
+
+        for (var i = 0; i < 6; i++) // notches 30 ms apart: 5000 pt/s
+        {
+            robot.WheelScroll(150, 300, -120);
+            Thread.Sleep(30);
+        }
+        Assert.True(SkiaImageManager.Instance.IsLoadingLocked, "a fast wheel did not hold image loading");
+
+        var released = false;
+        for (var i = 0; i < 100 && !released; i++)
+        {
+            Thread.Sleep(10);
+            released = !SkiaImageManager.Instance.IsLoadingLocked;
+        }
+        Assert.True(released, "image loading stayed held after the wheel stopped");
     }
 
     private static byte[] SkiaPng()
