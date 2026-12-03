@@ -277,9 +277,36 @@ public class DrawnUiElement : FrameworkElement, IDisposable
             }
         }
 
+        Canvas.FrameRequested -= OnCanvasFrameRequested;
+        Canvas.FrameRequested += OnCanvasFrameRequested;
         Canvas.Update();
-        CompositionTarget.Rendering += OnCompositionRendering;
+        AttachRendering(true);
     }
+
+    private bool _renderingAttached;
+    private int _idleTicks;
+
+    /// <summary>
+    /// WPF composes a frame every vsync for as long as a Rendering handler is attached, so the handler is attached
+    /// only while the canvas has frames to draw: an idle canvas costs no CPU.
+    /// </summary>
+    private void AttachRendering(bool on)
+    {
+        if (on && _running && !_renderingAttached)
+        {
+            _idleTicks = 0;
+            _renderingAttached = true;
+            CompositionTarget.Rendering += OnCompositionRendering;
+        }
+        else if (!on && _renderingAttached)
+        {
+            _renderingAttached = false;
+            CompositionTarget.Rendering -= OnCompositionRendering;
+        }
+    }
+
+    // raised on the thread that changed the canvas, once until the next frame starts
+    private void OnCanvasFrameRequested(object sender, EventArgs e) => Dispatcher.BeginInvoke(() => AttachRendering(true));
 
     private bool DrawGpuFrame(SKSurface surface, SKRect rect)
     {
@@ -455,7 +482,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
         _running = false;
         AttachWindowMessages(false);
-        CompositionTarget.Rendering -= OnCompositionRendering;
+        AttachRendering(false);
         Canvas.CloseTooltipOnInput();
         ReleaseSurface();
     }
@@ -479,7 +506,8 @@ public class DrawnUiElement : FrameworkElement, IDisposable
         _disposed = true;
         _running = false;
         Super.RemoveHotReloadListener(this);
-        CompositionTarget.Rendering -= OnCompositionRendering;
+        AttachRendering(false);
+        Canvas.FrameRequested -= OnCanvasFrameRequested;
         _a11yRefresh?.Stop();
         Canvas.AccessibilityManager.RebuildSkipped -= OnAccessibilityRebuildSkipped;
         Canvas.AccessibilityManager.ReaderRefocusRequested -= OnAccessibilityReaderRefocus;
@@ -563,8 +591,18 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     /// </summary>
     private void OnCompositionRendering(object sender, EventArgs e)
     {
-        if (!_running || !Canvas.CheckCanDraw() || !Canvas.CanDraw)
+        if (!_running)
             return;
+
+        if (!Canvas.CheckCanDraw() || !Canvas.CanDraw)
+        {
+            // nothing to draw for a while: stop the per-vsync composition until the canvas asks for a frame again
+            if (!Canvas.IsDirty && ++_idleTicks > 30)
+                AttachRendering(false);
+            return;
+        }
+
+        _idleTicks = 0;
 
         // WPF can raise Rendering more than once for the same frame; only the first one is drawn.
         if (e is RenderingEventArgs args)
