@@ -104,17 +104,28 @@ Please star ⭐ if you like it!
 
 ## What's New 1.11.0.3
 
-  * `SkiaScroll.ScrollBy(dx, dy)`: scroll from code by a distance, with the same smooth path as a fling when called every frame.
-  * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
-  * Blazor and Wasm: `AddEmojis()` covers common symbol emoji too.
-  * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame, smoother scrolling on phones.
+  * Smoother list scrolling on phones:
+    * Lists create fewer temporary objects while scrolling, so memory cleanup pauses come less often.
+    * Recycled lists with GPU-cached rows prepare each row's drawing ahead, off the render thread.
+    * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame.
+    * GPU caches do less work per frame: one flush less per cache, and their GPU context is read once.
+    * A moving control with a plain rectangle clip uses a fast rectangle clip.
+    * ImageComposite caches redraw their changed parts without copying the whole picture.
   * Faster shadows: SkiaShape with a solid fill draws its shadows many times faster, with the same look.
-  * Recycled lists with GPU-cached rows prepare each row's drawing ahead on the list's worker.
-  * GPU caches do less work per frame: one flush less per cache, and their GPU context is read once.
-  * A moving control with a plain rectangle clip uses a fast rectangle clip instead of a path.
-  * Operations-cached controls draw content that reaches past their bounds, the same way uncached controls do.
+  * New `SkiaScroll.ScrollBy(dx, dy)`: scroll from code by a distance, with the same smooth path as a fling when called every frame.
+  * Fixed a crash when a list's ItemsSource changes while the list loads more items or refreshes.
+  * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
+  * Fonts: a font added without a weight is its family's Regular face, so plain text and spans use Regular.
+  * Popup menus: a click outside that closes a menu taps nothing under it, and the mouse wheel works right after.
+  * Operations-cached controls draw content that reaches past their bounds, like uncached controls.
   * CustomizeLayerPaint applies once to a control's layer, whatever its cache type.
   * The placeholder an ImageDoubleBuffered control shows before its first image follows the control's Opacity, transforms and clip.
+  * Blazor and Wasm:
+    * Keys DrawnUI uses (menu arrows, Alt) stay with the app; the browser does not act on them too. Your own key handlers can claim a key with `KeyboardManager.MarkKeyHandled`.
+    * Menu lines show the keyboard position with their highlight, without the browser's focus ring.
+    * Apps on .NET 11 can be compiled ahead of time (`RunAOTCompilation`).
+    * `AddEmojis()` covers common symbol emoji too.
+  * Right-to-left text has its own section in the Text docs: https://drawnui.net/articles/controls/text.html
   * Mac: a two-finger trackpad swipe glides on with macOS's own momentum, as in every Mac app, and a tap or click on the trackpad stops it on the first try. That tap only stops the list, the next one taps a row (AppoMobi.Maui.Gestures 3.11.12).
   * .NET MAUI: after `SkiaShell.PopToRootAsync` the shell reports the root: `CurrentRouteAuto`, `RouteChanged` and `Navigated` name it, and the navigation stack holds no screens.
   * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` lays out on Apple Silicon Macs and iPhones from the first measure, also before the window has a size.
