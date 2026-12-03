@@ -119,6 +119,23 @@ Without spans, name the fonts to use for glyphs the label's own font does not ha
 
 A glyph that none of the fonts has becomes `FallbackCharacter`. With `AutoFont="True"` the whole label switches to the font of its first glyph instead.
 
+#### Right-to-left text
+
+Arabic, Hebrew and other right-to-left scripts are shaped in every `SkiaLabel`, `SkiaRichLabel` and `SkiaEditor`, with no setting. Mixed lines, such as Arabic with Latin words or digits, read in the right order, and brackets mirror.
+
+```xml
+<draw:SkiaLabel
+    Text="مرحبا بالعالم&#10;السعر: 25 دولارًا (مع الضريبة)"
+    FontFamilyFallback="FontArabic" />
+```
+
+- **Alignment follows each paragraph.** The direction comes from the paragraph's first strong letter. In a right-to-left paragraph `HorizontalTextAlignment` `Start` is the right edge and `End` the left edge, so the example above starts at the right with the default `Start`. `Center` stays centered; the `Fill` alignments stretch the lines and keep the last one at the paragraph's start. A paragraph of digits or symbols only reads left to right.
+- **The label stays where you put it.** `HorizontalOptions` places the label itself and does not change with the text's direction.
+- **Fonts.** The label's font must have the script's letters, or add one that has them through `FontFamilyFallback`, as in the example: a Noto Sans Arabic subset registered under the alias `FontArabic`. See [Fallback fonts](#fallback-fonts).
+- **Editing.** In `SkiaEditor` the caret and the selection follow right-to-left text, and a single-line editor starts right-to-left text at the field's right edge.
+
+The Hello app's Text page has a live "Right to left" card.
+
 ### Text Effects
 
 SkiaLabel supports various text effects:
