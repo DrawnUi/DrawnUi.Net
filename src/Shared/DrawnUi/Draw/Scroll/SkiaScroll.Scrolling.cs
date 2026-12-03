@@ -64,6 +64,12 @@ public partial class SkiaScroll
     /// </summary>
     protected float _replanVelocityY;
 
+    /// <summary>
+    /// The content end a duration-cut vertical fling was planned against. When the content grows or shrinks
+    /// while that fling runs (LoadMore appends rows), the fling is re-planned against the new end.
+    /// </summary>
+    protected float _flingCutEdgeY;
+
 
     public float ViewportOffsetY
     {
@@ -995,6 +1001,7 @@ public partial class SkiaScroll
                 _axis = _axis with { Y = closestPoint.Y };
                 _changeSpeed = animator.Parameters.DurationToValue(closestPoint.Y);
                 animator.Speed = _changeSpeed.Value;
+                _flingCutEdgeY = ContentOffsetBounds.Top;
             }
         }
 
