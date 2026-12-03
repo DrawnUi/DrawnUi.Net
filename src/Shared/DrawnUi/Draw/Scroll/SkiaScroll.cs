@@ -23,7 +23,11 @@ namespace DrawnUi.Draw
 
         public override void OnWillDisposeWithChildren()
         {
-            UpdateLoadingLock(false); // a fling cut by dispose never runs its stop
+            // a fling cut by dispose never runs its stop, a wheel hold never reaches its release
+            _wheelHoldTimer?.Dispose();
+            _wheelHoldTimer = null;
+            _wheelHoldsLoading = false;
+            UpdateLoadingLock(false);
 
             base.OnWillDisposeWithChildren();
 
@@ -1146,12 +1150,70 @@ namespace DrawnUi.Draw
         /// </summary>
         void UpdateLoadingLock(bool state)
         {
-            if (state == _locksImageLoading)
+            lock (_loadingLockGate)
+            {
+                _flingHoldsLoading = state;
+                state = _flingHoldsLoading || _wheelHoldsLoading;
+                if (state == _locksImageLoading)
+                    return;
+
+                _locksImageLoading = state;
+                if (state ? Interlocked.Increment(ref _imageLoadingLocks) == 1 : Interlocked.Decrement(ref _imageLoadingLocks) == 0)
+                    SkiaImageManager.Instance.IsLoadingLocked = state;
+            }
+        }
+
+        readonly object _loadingLockGate = new();
+        bool _flingHoldsLoading;
+        bool _wheelHoldsLoading;
+
+        /// <summary>
+        /// Wheel moves closer than this (milliseconds) are one spin: the speed of a move counts while the next one may
+        /// still come, and a hold ends this long after the last move. A busy browser delivers fast notches up to ~160 ms apart.
+        /// </summary>
+        public static double WheelHoldWindowMs = 250;
+
+        long _lastWheelMoveNanos;
+        long _wheelHoldUntilNanos;
+        System.Threading.Timer _wheelHoldTimer;
+
+        /// <summary>
+        /// A wheel or touchpad moving the content faster than <see cref="VelocityImageLoaderLock"/> holds new picture
+        /// loads, as a fast fling does. Speed = this move's distance / time since the previous move; one notch alone
+        /// holds nothing.
+        /// </summary>
+        void UpdateWheelLoadingLock(float movedPoints)
+        {
+            var now = Super.GetCurrentTimeNanos();
+            var window = (long)(WheelHoldWindowMs * 1_000_000);
+            var since = now - _lastWheelMoveNanos;
+            _lastWheelMoveNanos = now;
+            if (since <= 0 || since > window || Math.Abs(movedPoints) / (since / 1e9) < VelocityImageLoaderLock)
                 return;
 
-            _locksImageLoading = state;
-            if (state ? Interlocked.Increment(ref _imageLoadingLocks) == 1 : Interlocked.Decrement(ref _imageLoadingLocks) == 0)
-                SkiaImageManager.Instance.IsLoadingLocked = state;
+            lock (_loadingLockGate)
+            {
+                _wheelHoldUntilNanos = now + window;
+                _wheelHoldsLoading = true;
+                _wheelHoldTimer ??= new System.Threading.Timer(_ => ReleaseWheelLoadingLock());
+                _wheelHoldTimer.Change((int)WheelHoldWindowMs, Timeout.Infinite);
+            }
+            UpdateLoadingLock(_flingHoldsLoading);
+        }
+
+        void ReleaseWheelLoadingLock()
+        {
+            lock (_loadingLockGate)
+            {
+                var left = (_wheelHoldUntilNanos - Super.GetCurrentTimeNanos()) / 1_000_000;
+                if (left > 0)
+                {
+                    _wheelHoldTimer?.Change((int)left + 1, Timeout.Infinite);
+                    return;
+                }
+                _wheelHoldsLoading = false;
+            }
+            UpdateLoadingLock(_flingHoldsLoading);
         }
 
         void UpdateLoadingLock(Vector2 velocity)
