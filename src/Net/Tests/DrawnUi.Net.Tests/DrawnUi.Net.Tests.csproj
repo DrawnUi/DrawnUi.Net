@@ -16,6 +16,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\DrawnUi\DrawnUi.Net.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Net.Game\DrawnUi.Net.Game.csproj" />
     </ItemGroup>
 
     <ItemGroup>
