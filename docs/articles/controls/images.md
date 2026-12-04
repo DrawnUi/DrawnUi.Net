@@ -544,6 +544,25 @@ Over the budget, the pictures used longest ago leave the cache. A picture still 
 
 Cached pictures also refresh after `CacheLongevitySecs` (30 minutes by default), so a picture changed on the server shows; `RemoveFromCache(url)` refreshes one at once.
 
+#### Disk cache for web images
+
+Downloaded images are kept on disk and load from there next time, also after the app restarts. The original bytes of each web image are saved as one file, and Skia decodes it straight from disk. Decoded pictures still live in the memory cache above it.
+
+```csharp
+SkiaImageManager.UseDiskCache = true;                    // default: on, off in the browser (it caches web images itself)
+SkiaImageManager.DiskCacheMaxBytes = 250L * 1024 * 1024; // default 250 MB
+SkiaImageManager.DiskCacheFolder = myFolder;             // set before the first image loads
+SkiaImageManager.ClearDiskCache();                       // delete every cached file
+```
+
+Above `DiskCacheMaxBytes` the files used longest ago are deleted in the background, down to 90% of the limit. Nothing expires by age. The default folder is the platform's cache folder (MAUI), else the user's local app data, in a `drawnui-images` subfolder.
+
+#### Loading while scrolling
+
+Picture loading follows the scroll. An image that nobody shows any more frees its loading slot at once, so the pictures on screen come first. During a fast fling, a fast mouse wheel or a touchpad scroll, new loads wait until the list slows down, then the visible ones load.
+
+Wheel moves closer together than `SkiaScroll.WheelHoldWindowMs` (250 ms by default) count as one spin, and the wait ends that long after the last move. A busy browser can deliver fast notches up to about 160 ms apart.
+
 Configure the image manager:
 
 ```csharp
