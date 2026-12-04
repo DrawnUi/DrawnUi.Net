@@ -1,4 +1,4 @@
-using DrawnUi.Draw;
+﻿using DrawnUi.Draw;
 using DrawnUi.Models;
 using DrawnUi.Testing;
 using DrawnUi.Views;
@@ -198,8 +198,49 @@ public class PopupWindowTests
         public readonly List<(PopupId Id, SKRect Rect)> Shown = new();
         public readonly List<PopupId> Hidden = new();
         public SKRect ScreenBounds() => Screen;
-        public void ShowPopup(PopupId id, SKImage image, SKRect canvasRect) { image.Dispose(); Shown.Add((id, canvasRect)); }
+        public SKBitmap Last;
+        public void ShowPopup(PopupId id, SKImage image, SKRect canvasRect)
+        {
+            Last?.Dispose();
+            Last = SKBitmap.FromImage(image);
+            image.Dispose();
+            Shown.Add((id, canvasRect));
+        }
         public void HidePopup(PopupId id) => Hidden.Add(id);
+    }
+
+    /// <summary>
+    /// A popup in a window of its own keeps room for what its content draws outside its box (a shadow): the box stays
+    /// at the anchor, the window reaches that much further out and holds the shadow.
+    /// </summary>
+    [Fact]
+    public void OwnWindow_KeepsRoomForTheShadow_BoxStaysAtTheAnchor()
+    {
+        using var host = Scene(out _, out _);
+        var windows = new FakeHost();
+        host.Canvas.PopupWindowHost = windows;
+        var menu = new SkiaShape
+        {
+            WidthRequest = 120,
+            HeightRequest = 90,
+            BackgroundColor = Colors.DarkGray,
+            Shadows = new List<SkiaShadow> { new SkiaShadow { Blur = 12, Y = 4, Opacity = 0.6, Color = Colors.Black } },
+        };
+        host.Canvas.OpenPopupWindow(menu, new SKPoint(200, 150));
+        host.AdvanceFrames(3);
+
+        Assert.NotEmpty(windows.Shown);
+        var window = windows.Shown[^1].Rect;
+        var box = menu.GetAccessibilityPixelRect();
+        Assert.Equal(200, box.Left, 1.5);
+        Assert.Equal(150, box.Top, 1.5);
+        Assert.True(window.Left < box.Left - 4 && window.Top < box.Top - 4 && window.Right > box.Right + 4 && window.Bottom > box.Bottom + 4,
+            $"no room for the shadow: window {window}, box {box}");
+
+        // the shadow is in the picture, under the box
+        var below = windows.Last.GetPixel((int)(box.MidX - window.Left), (int)(box.Bottom + 4 - window.Top));
+        Assert.True(below.Alpha > 0, "the shadow under the box is not in the window's picture");
+        Assert.Equal(0, windows.Last.GetPixel(0, 0).Alpha); // the room's far corner stays clear
     }
 
     [Fact]
@@ -217,8 +258,9 @@ public class PopupWindowTests
         // placed inside the screen, not the canvas: past its right and bottom edges
         Assert.NotEmpty(windows.Shown);
         var rect = windows.Shown[^1].Rect;
-        Assert.Equal(350, rect.Left, 1.5);
-        Assert.Equal(380, rect.Top, 1.5);
+        var room = menu.AggregatedEffectsMarginPixels; // the window keeps room around the box for what it draws outside
+        Assert.Equal(350, rect.Left + room.Left, 1.5);
+        Assert.Equal(380, rect.Top + room.Top, 1.5);
         Assert.True(rect.Right > W && rect.Bottom > H);
 
         // nothing changed: no new picture
