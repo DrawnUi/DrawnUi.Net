@@ -1,4 +1,4 @@
-using DrawnUi.Controls;
+﻿using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Models;
 using DrawnUi.Testing;
@@ -316,10 +316,12 @@ public class AppMenuBarTests
         Assert.Equal("Images", app.Lines); // the submenu is the top popup now
         if (ownWindows)
         {
-            // each in its own window: the submenu's window starts at the menu's right edge, level with Recent
+            // each in its own window, with room for its shadow around the box: the submenu's box starts at the menu's
+            // right edge (both popups have the same look, so the same room)
             Assert.Equal(2, windows.Shown.Count);
+            var room = app.Host.Canvas.TopPopupWindow.AggregatedEffectsMarginPixels;
             var rects = windows.Shown.Values.OrderBy(x => x.Left).ToList();
-            Assert.InRange(rects[1].Left, rects[0].Right - 3, rects[0].Right + 3);
+            Assert.InRange(rects[1].Left + room.Left, rects[0].Right - room.Right - 3, rects[0].Right - room.Right + 3);
         }
         else
         {
