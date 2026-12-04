@@ -23,7 +23,7 @@ items:
   type: Class
   source:
     id: EdgeGlowAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -115,7 +115,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Field
   source:
     id: count
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -166,7 +166,7 @@ items:
   type: Property
   source:
     id: Color
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -191,7 +191,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -216,7 +216,7 @@ items:
   type: Property
   source:
     id: X
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -241,7 +241,7 @@ items:
   type: Property
   source:
     id: Y
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -266,7 +266,7 @@ items:
   type: Property
   source:
     id: GlowPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -291,7 +291,7 @@ items:
   type: Method
   source:
     id: OnRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -326,7 +326,7 @@ items:
   type: Method
   source:
     id: TransformReportedValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui

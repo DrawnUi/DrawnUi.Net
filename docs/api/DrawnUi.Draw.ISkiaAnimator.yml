@@ -26,7 +26,7 @@ items:
   type: Interface
   source:
     id: ISkiaAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -51,7 +51,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +85,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +110,7 @@ items:
   type: Property
   source:
     id: WasStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -135,7 +135,7 @@ items:
   type: Property
   source:
     id: Uid
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -160,7 +160,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: Pause
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -206,7 +206,7 @@ items:
   type: Method
   source:
     id: Resume
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -230,7 +230,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -258,7 +258,7 @@ items:
   type: Property
   source:
     id: Parent
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -283,7 +283,7 @@ items:
   type: Property
   source:
     id: IsDeactivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -310,7 +310,7 @@ items:
   type: Property
   source:
     id: IsPaused
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -337,7 +337,7 @@ items:
   type: Property
   source:
     id: IsHiddenInViewTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\ISkiaAnimator.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui

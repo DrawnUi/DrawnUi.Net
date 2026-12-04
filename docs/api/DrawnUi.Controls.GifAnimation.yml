@@ -27,7 +27,7 @@ items:
   type: Class
   source:
     id: GifAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Field
   source:
     id: LockFrames
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +85,7 @@ items:
   type: Property
   source:
     id: Frames
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +110,7 @@ items:
   type: Property
   source:
     id: Frame
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Method
   source:
     id: SeekFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -168,7 +168,7 @@ items:
   type: Method
   source:
     id: GetFrameNumber
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -198,7 +198,7 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -248,7 +248,7 @@ items:
   type: Property
   source:
     id: DurationMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 69
   assemblies:
   - DrawnUi.Maui
@@ -273,7 +273,7 @@ items:
   type: Property
   source:
     id: TotalFrames
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -298,7 +298,7 @@ items:
   type: Property
   source:
     id: FramesPositionsMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -323,7 +323,7 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -348,7 +348,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -374,7 +374,7 @@ items:
   type: Method
   source:
     id: LoadFromStream
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\GifAnimation.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui

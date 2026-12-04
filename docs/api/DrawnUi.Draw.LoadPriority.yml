@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: LoadPriority
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Field
   source:
     id: Low
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Field
   source:
     id: Normal
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +84,7 @@ items:
   type: Field
   source:
     id: High
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\LoadPriority.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui

@@ -40,7 +40,7 @@ items:
   type: Class
   source:
     id: SkiaBackdrop
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1340,7 +1340,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1381,7 +1381,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1412,7 +1412,7 @@ items:
   type: Field
   source:
     id: ImagePaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1435,7 +1435,7 @@ items:
   type: Field
   source:
     id: PaintImageFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1458,7 +1458,7 @@ items:
   type: Field
   source:
     id: PaintColorFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1481,7 +1481,7 @@ items:
   type: Property
   source:
     id: NeedInvalidateImageFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1506,7 +1506,7 @@ items:
   type: Property
   source:
     id: NeedInvalidateColorFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1531,7 +1531,7 @@ items:
   type: Method
   source:
     id: InvalidateImageFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1553,7 +1553,7 @@ items:
   type: Method
   source:
     id: InvalidateColorFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1575,7 +1575,7 @@ items:
   type: Field
   source:
     id: BlurProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1598,7 +1598,7 @@ items:
   type: Property
   source:
     id: Blur
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -1623,7 +1623,7 @@ items:
   type: Field
   source:
     id: BrightnessProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -1646,7 +1646,7 @@ items:
   type: Property
   source:
     id: Brightness
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -1671,7 +1671,7 @@ items:
   type: Field
   source:
     id: UseContextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1694,7 +1694,7 @@ items:
   type: Property
   source:
     id: UseContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -1719,7 +1719,7 @@ items:
   type: Property
   source:
     id: HasEffects
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1744,7 +1744,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -1769,7 +1769,7 @@ items:
   type: Property
   source:
     id: CanUseCacheDoubleBuffering
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1797,7 +1797,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1831,7 +1831,7 @@ items:
   type: Property
   source:
     id: Snapshot
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -1856,7 +1856,7 @@ items:
   type: Field
   source:
     id: CacheSourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 268
   assemblies:
   - DrawnUi.Maui
@@ -1879,7 +1879,7 @@ items:
   type: Property
   source:
     id: CacheSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 276
   assemblies:
   - DrawnUi.Maui
@@ -1904,7 +1904,7 @@ items:
   type: Method
   source:
     id: AttachSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 290
   assemblies:
   - DrawnUi.Maui
@@ -1926,7 +1926,7 @@ items:
   type: Method
   source:
     id: GetImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 303
   assemblies:
   - DrawnUi.Maui
@@ -1950,7 +1950,7 @@ items:
   type: Method
   source:
     id: OnScaleChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 315
   assemblies:
   - DrawnUi.Maui
@@ -1974,7 +1974,7 @@ items:
   type: Method
   source:
     id: BuildPaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 323
   assemblies:
   - DrawnUi.Maui

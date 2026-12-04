@@ -17,7 +17,7 @@ items:
   type: Interface
   source:
     id: IUiaValueProvider
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Method
   source:
     id: SetValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -98,7 +98,7 @@ items:
   type: Property
   source:
     id: Value
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -123,7 +123,7 @@ items:
   type: Property
   source:
     id: IsReadOnly
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui

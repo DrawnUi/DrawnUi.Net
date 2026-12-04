@@ -31,7 +31,7 @@ items:
   type: Class
   source:
     id: Sk3dView
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -66,7 +66,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Field
   source:
     id: Invalidated
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Field
   source:
     id: CameraDistance
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -139,7 +139,7 @@ items:
   type: Method
   source:
     id: Save
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -163,7 +163,7 @@ items:
   type: Method
   source:
     id: Restore
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -187,7 +187,7 @@ items:
   type: Method
   source:
     id: ApplyToCanvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -214,7 +214,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -238,7 +238,7 @@ items:
   type: Method
   source:
     id: OnReset
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -260,7 +260,7 @@ items:
   type: Method
   source:
     id: OnRestore
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -282,7 +282,7 @@ items:
   type: Method
   source:
     id: RotateXDegrees
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui
@@ -312,7 +312,7 @@ items:
   type: Method
   source:
     id: RotateYDegrees
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -342,7 +342,7 @@ items:
   type: Method
   source:
     id: RotateZDegrees
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -372,7 +372,7 @@ items:
   type: Method
   source:
     id: TranslateX
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -402,7 +402,7 @@ items:
   type: Method
   source:
     id: TranslateY
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -432,7 +432,7 @@ items:
   type: Method
   source:
     id: TranslateZ
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -462,7 +462,7 @@ items:
   type: Method
   source:
     id: Translate
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -496,7 +496,7 @@ items:
   type: Property
   source:
     id: Matrix
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\3D\Sk3dView.cs
     startLine: 178
   assemblies:
   - DrawnUi.Maui

@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: ThemeBindingManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -56,7 +56,7 @@ items:
   type: Property
   source:
     id: CurrentTheme
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -83,7 +83,7 @@ items:
   type: Method
   source:
     id: SetThemeProvider
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +110,7 @@ items:
   type: Method
   source:
     id: CreateBinding
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Method
   source:
     id: UpdateAllBindings
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -167,7 +167,7 @@ items:
   type: Property
   source:
     id: ActiveBindingCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui
@@ -194,7 +194,7 @@ items:
   type: Method
   source:
     id: Cleanup
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 156
   assemblies:
   - DrawnUi.Maui

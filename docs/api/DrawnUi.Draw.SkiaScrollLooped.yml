@@ -31,7 +31,7 @@ items:
   type: Class
   source:
     id: SkiaScrollLooped
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -176,6 +176,7 @@ items:
   - DrawnUi.Draw.SkiaScroll._scrollMaxX
   - DrawnUi.Draw.SkiaScroll._scrollMaxY
   - DrawnUi.Draw.SkiaScroll.StopScrolling
+  - DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
   - DrawnUi.Draw.SkiaScroll._minVelocitySnap
   - DrawnUi.Draw.SkiaScroll.snapMinimumVelocity
   - DrawnUi.Draw.SkiaScroll.BouncesProperty
@@ -337,6 +338,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.OffsetVisibleAnchorY(System.Single)
   - DrawnUi.Draw.SkiaScroll._replanFlingY
   - DrawnUi.Draw.SkiaScroll._replanVelocityY
+  - DrawnUi.Draw.SkiaScroll._flingCutEdgeY
   - DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   - DrawnUi.Draw.SkiaScroll._viewportOffsetY
   - DrawnUi.Draw.SkiaScroll.ViewportOffsetX
@@ -1391,7 +1393,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1416,7 +1418,7 @@ items:
   type: Field
   source:
     id: Debug
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1439,7 +1441,7 @@ items:
   type: Property
   source:
     id: ShouldInvalidateByChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1466,7 +1468,7 @@ items:
   type: Method
   source:
     id: InitializeScroller
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1496,7 +1498,7 @@ items:
   type: Method
   source:
     id: GetItemIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1534,7 +1536,7 @@ items:
   type: Method
   source:
     id: UpdateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 198
   assemblies:
   - DrawnUi.Maui
@@ -1558,7 +1560,7 @@ items:
   type: Method
   source:
     id: CalculateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1588,7 +1590,7 @@ items:
   type: Method
   source:
     id: OffsetOk
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -1620,7 +1622,7 @@ items:
   type: Method
   source:
     id: Snap
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -1650,7 +1652,7 @@ items:
   type: Method
   source:
     id: OnDrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -1677,7 +1679,7 @@ items:
   type: Method
   source:
     id: ClampOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 425
   assemblies:
   - DrawnUi.Maui
@@ -1715,7 +1717,7 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 443
   assemblies:
   - DrawnUi.Maui
@@ -1768,7 +1770,7 @@ items:
   type: Method
   source:
     id: ModifyViewportOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 454
   assemblies:
   - DrawnUi.Maui
@@ -1802,7 +1804,7 @@ items:
   type: Field
   source:
     id: CycleSpaceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 506
   assemblies:
   - DrawnUi.Maui
@@ -1825,7 +1827,7 @@ items:
   type: Property
   source:
     id: CycleSpace
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 513
   assemblies:
   - DrawnUi.Maui
@@ -1852,7 +1854,7 @@ items:
   type: Field
   source:
     id: IsBannerProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 525
   assemblies:
   - DrawnUi.Maui
@@ -1875,7 +1877,7 @@ items:
   type: Property
   source:
     id: IsBanner
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 534
   assemblies:
   - DrawnUi.Maui
@@ -3267,6 +3269,13 @@ references:
     href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_StopScrolling
   - name: (
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
+  commentId: F:DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_WheelHoldWindowMs
+  name: WheelHoldWindowMs
+  nameWithType: SkiaScroll.WheelHoldWindowMs
+  fullName: DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
 - uid: DrawnUi.Draw.SkiaScroll._minVelocitySnap
   commentId: F:DrawnUi.Draw.SkiaScroll._minVelocitySnap
   parent: DrawnUi.Draw.SkiaScroll
@@ -5568,6 +5577,13 @@ references:
   name: _replanVelocityY
   nameWithType: SkiaScroll._replanVelocityY
   fullName: DrawnUi.Draw.SkiaScroll._replanVelocityY
+- uid: DrawnUi.Draw.SkiaScroll._flingCutEdgeY
+  commentId: F:DrawnUi.Draw.SkiaScroll._flingCutEdgeY
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll__flingCutEdgeY
+  name: _flingCutEdgeY
+  nameWithType: SkiaScroll._flingCutEdgeY
+  fullName: DrawnUi.Draw.SkiaScroll._flingCutEdgeY
 - uid: DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   commentId: P:DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   parent: DrawnUi.Draw.SkiaScroll

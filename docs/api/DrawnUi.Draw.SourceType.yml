@@ -19,7 +19,7 @@ items:
   type: Enum
   source:
     id: SourceType
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -42,7 +42,7 @@ items:
   type: Field
   source:
     id: Unknown
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Url
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: LocalFile
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Field
   source:
     id: PackageFile
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -130,7 +130,7 @@ items:
   type: Field
   source:
     id: NativeStream
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui

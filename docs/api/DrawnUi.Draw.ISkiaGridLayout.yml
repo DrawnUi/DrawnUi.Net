@@ -25,7 +25,7 @@ items:
   type: Interface
   source:
     id: ISkiaGridLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Split
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Property
   source:
     id: DefaultColumnDefinition
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Property
   source:
     id: DefaultRowDefinition
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +202,7 @@ items:
   type: Property
   source:
     id: RowDefinitions
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -229,7 +229,7 @@ items:
   type: Property
   source:
     id: ColumnDefinitions
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -256,7 +256,7 @@ items:
   type: Property
   source:
     id: RowSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -283,7 +283,7 @@ items:
   type: Property
   source:
     id: ColumnSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -310,7 +310,7 @@ items:
   type: Method
   source:
     id: GetRow
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -341,7 +341,7 @@ items:
   type: Method
   source:
     id: GetRowSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -372,7 +372,7 @@ items:
   type: Method
   source:
     id: GetColumn
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -403,7 +403,7 @@ items:
   type: Method
   source:
     id: GetColumnSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGridLayout.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui

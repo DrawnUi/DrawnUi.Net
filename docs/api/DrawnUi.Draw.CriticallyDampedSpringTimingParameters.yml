@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: CriticallyDampedSpringTimingParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -54,7 +54,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -88,7 +88,7 @@ items:
   type: Property
   source:
     id: DurationSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -116,7 +116,7 @@ items:
   type: Method
   source:
     id: ValueAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -149,7 +149,7 @@ items:
   type: Method
   source:
     id: AmplitudeAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui

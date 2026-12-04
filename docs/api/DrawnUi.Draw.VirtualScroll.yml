@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: VirtualScroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -170,6 +170,7 @@ items:
   - DrawnUi.Draw.SkiaScroll._scrollMaxX
   - DrawnUi.Draw.SkiaScroll._scrollMaxY
   - DrawnUi.Draw.SkiaScroll.StopScrolling
+  - DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
   - DrawnUi.Draw.SkiaScroll._minVelocitySnap
   - DrawnUi.Draw.SkiaScroll.snapMinimumVelocity
   - DrawnUi.Draw.SkiaScroll.BouncesProperty
@@ -332,6 +333,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.OffsetVisibleAnchorY(System.Single)
   - DrawnUi.Draw.SkiaScroll._replanFlingY
   - DrawnUi.Draw.SkiaScroll._replanVelocityY
+  - DrawnUi.Draw.SkiaScroll._flingCutEdgeY
   - DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   - DrawnUi.Draw.SkiaScroll._viewportOffsetY
   - DrawnUi.Draw.SkiaScroll.ViewportOffsetX
@@ -1389,7 +1391,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1414,7 +1416,7 @@ items:
   type: Property
   source:
     id: IsContentActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1441,7 +1443,7 @@ items:
   type: Property
   source:
     id: UseVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1474,7 +1476,7 @@ items:
   type: Method
   source:
     id: SetDetectIndexChildPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1503,7 @@ items:
   type: Method
   source:
     id: SetContentSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1523,7 +1525,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1547,7 +1549,7 @@ items:
   type: Method
   source:
     id: GetMeasuredView
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -1587,7 +1589,7 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -3081,6 +3083,13 @@ references:
     href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_StopScrolling
   - name: (
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
+  commentId: F:DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_WheelHoldWindowMs
+  name: WheelHoldWindowMs
+  nameWithType: SkiaScroll.WheelHoldWindowMs
+  fullName: DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
 - uid: DrawnUi.Draw.SkiaScroll._minVelocitySnap
   commentId: F:DrawnUi.Draw.SkiaScroll._minVelocitySnap
   parent: DrawnUi.Draw.SkiaScroll
@@ -5475,6 +5484,13 @@ references:
   name: _replanVelocityY
   nameWithType: SkiaScroll._replanVelocityY
   fullName: DrawnUi.Draw.SkiaScroll._replanVelocityY
+- uid: DrawnUi.Draw.SkiaScroll._flingCutEdgeY
+  commentId: F:DrawnUi.Draw.SkiaScroll._flingCutEdgeY
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll__flingCutEdgeY
+  name: _flingCutEdgeY
+  nameWithType: SkiaScroll._flingCutEdgeY
+  fullName: DrawnUi.Draw.SkiaScroll._flingCutEdgeY
 - uid: DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   commentId: P:DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   parent: DrawnUi.Draw.SkiaScroll

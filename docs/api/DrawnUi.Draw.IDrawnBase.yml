@@ -56,7 +56,7 @@ items:
   type: Interface
   source:
     id: IDrawnBase
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +84,7 @@ items:
   type: Property
   source:
     id: DrawingRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Property
   source:
     id: IsVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -159,7 +159,7 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -184,7 +184,7 @@ items:
   type: Property
   source:
     id: IsDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -209,7 +209,7 @@ items:
   type: Method
   source:
     id: IsVisibleInViewTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -233,7 +233,7 @@ items:
   type: Method
   source:
     id: GetOnScreenVisibleArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -271,7 +271,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -295,7 +295,7 @@ items:
   type: Method
   source:
     id: InvalidateParents
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -319,7 +319,7 @@ items:
   type: Method
   source:
     id: ClipSmart
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -353,7 +353,7 @@ items:
   type: Method
   source:
     id: CreateClip
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -397,7 +397,7 @@ items:
   type: Method
   source:
     id: RegisterAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -424,7 +424,7 @@ items:
   type: Method
   source:
     id: UnregisterAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -449,7 +449,7 @@ items:
   type: Method
   source:
     id: UnregisterAllAnimatorsByType
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -476,7 +476,7 @@ items:
   type: Method
   source:
     id: RegisterGestureListener
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -501,7 +501,7 @@ items:
   type: Method
   source:
     id: UnregisterGestureListener
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -526,7 +526,7 @@ items:
   type: Property
   source:
     id: PostAnimators
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -553,7 +553,7 @@ items:
   type: Property
   source:
     id: Views
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -580,7 +580,7 @@ items:
   type: Method
   source:
     id: AddSubView
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -608,7 +608,7 @@ items:
   type: Method
   source:
     id: RemoveSubView
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -639,7 +639,7 @@ items:
   type: Property
   source:
     id: MeasuredSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -664,7 +664,7 @@ items:
   type: Property
   source:
     id: Destination
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -689,7 +689,7 @@ items:
   type: Property
   source:
     id: HeightRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -714,7 +714,7 @@ items:
   type: Property
   source:
     id: WidthRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -739,7 +739,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -764,7 +764,7 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -789,7 +789,7 @@ items:
   type: Property
   source:
     id: TranslationX
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -814,7 +814,7 @@ items:
   type: Property
   source:
     id: TranslationY
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -839,7 +839,7 @@ items:
   type: Property
   source:
     id: InputTransparent
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -864,7 +864,7 @@ items:
   type: Property
   source:
     id: IsClippedToBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -889,7 +889,7 @@ items:
   type: Property
   source:
     id: ClipEffects
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -914,7 +914,7 @@ items:
   type: Property
   source:
     id: UpdateLocks
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 114
   assemblies:
   - DrawnUi.Maui
@@ -939,7 +939,7 @@ items:
   type: Method
   source:
     id: InvalidateByChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -967,7 +967,7 @@ items:
   type: Method
   source:
     id: UpdateByChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -995,7 +995,7 @@ items:
   type: Property
   source:
     id: ShouldInvalidateByChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1020,7 +1020,7 @@ items:
   type: Property
   source:
     id: RenderingScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui
@@ -1045,7 +1045,7 @@ items:
   type: Property
   source:
     id: X
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 132
   assemblies:
   - DrawnUi.Maui
@@ -1070,7 +1070,7 @@ items:
   type: Property
   source:
     id: Y
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -1095,7 +1095,7 @@ items:
   type: Method
   source:
     id: InvalidateViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -1117,7 +1117,7 @@ items:
   type: Method
   source:
     id: Repaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui
@@ -1139,7 +1139,7 @@ items:
   type: Method
   source:
     id: InvalidateViewsList
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1161,7 +1161,7 @@ items:
   type: Method
   source:
     id: DisposeObject
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IDrawnBase.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui

@@ -28,7 +28,7 @@ items:
   type: Struct
   source:
     id: DrawingContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -58,7 +58,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -92,7 +92,7 @@ items:
   type: Method
   source:
     id: WithContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -119,7 +119,7 @@ items:
   type: Method
   source:
     id: WithDestination
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -146,7 +146,7 @@ items:
   type: Method
   source:
     id: WithScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -176,7 +176,7 @@ items:
   type: Method
   source:
     id: WithParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -206,7 +206,7 @@ items:
   type: Method
   source:
     id: WithArguments
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -240,7 +240,7 @@ items:
   type: Method
   source:
     id: WithArgument
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -270,7 +270,7 @@ items:
   type: Method
   source:
     id: GetArgument
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -307,7 +307,7 @@ items:
   type: Method
   source:
     id: CreateForRecordingImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -336,7 +336,7 @@ items:
   type: Method
   source:
     id: CreateForRecordingOperations
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -365,7 +365,7 @@ items:
   type: Property
   source:
     id: Context
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -392,7 +392,7 @@ items:
   type: Property
   source:
     id: Scale
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 141
   assemblies:
   - DrawnUi.Maui
@@ -419,7 +419,7 @@ items:
   type: Property
   source:
     id: Destination
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -446,7 +446,7 @@ items:
   type: Property
   source:
     id: Parameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui

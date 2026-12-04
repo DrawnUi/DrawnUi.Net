@@ -25,7 +25,7 @@ items:
   type: Interface
   source:
     id: ISkiaGestureListener
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -48,7 +48,7 @@ items:
   type: Method
   source:
     id: OnSkiaGestureEvent
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -83,7 +83,7 @@ items:
   type: Property
   source:
     id: InputTransparent
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Property
   source:
     id: LockFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -133,7 +133,7 @@ items:
   type: Property
   source:
     id: BlockGesturesBelow
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -158,7 +158,7 @@ items:
   type: Property
   source:
     id: CanDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -183,7 +183,7 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -208,7 +208,7 @@ items:
   type: Property
   source:
     id: Uid
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -233,7 +233,7 @@ items:
   type: Property
   source:
     id: ZIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -258,7 +258,7 @@ items:
   type: Property
   source:
     id: GestureListenerRegistrationTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -283,7 +283,7 @@ items:
   type: Method
   source:
     id: SetFrameworkFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -320,7 +320,7 @@ items:
   type: Method
   source:
     id: HitIsInside
-    path: C:\Dev\Cases\GitHub\DrawnUi-net11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
+    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureListener.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
