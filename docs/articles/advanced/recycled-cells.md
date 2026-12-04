@@ -150,26 +150,32 @@ Use `ReserveTemplates` to pre-allocate cell instances for smoother scrolling:
 
 ### 1. Use Appropriate Caching
 
-Pick the cell root cache from the measuring strategy:
+Pick the cell root cache from where the app runs. The measure strategy (`MeasureFirst`, `MeasureVisible`, `MeasureAll`) does not change the choice:
 
 ```xml
-<!-- MeasureVisible: plain Image is enough — measurement runs in background,
-     so the latency ImageDoubleBuffered hides is not on the hot path,
-     and you save the second surface per cell -->
+<!-- Phones and desktop (.NET MAUI, WPF, OpenTK): Image.
+     The list binds, measures and draws each row ahead of the scroll,
+     so a frame only shows rows that are ready -->
 <draw:SkiaDynamicDrawnCell UseCache="Image">
 
-<!-- MeasureFirst / MeasureAll, even-height rows with large cells -->
+<!-- Blazor and pure WebAssembly: GPU.
+     The browser runs on one thread, so each new row is drawn in its frame;
+     GPU rows draw about twice the frames of Image rows there -->
 <draw:SkiaDynamicDrawnCell UseCache="GPU">
 
-<!-- MeasureFirst / MeasureAll, other cases (varying heights etc.) -->
-<draw:SkiaDynamicDrawnCell UseCache="ImageDoubleBuffered">
-
-<!-- For complex layouts within cells -->
-<draw:SkiaLayout UseCache="Image">
-
-<!-- For text-only content -->
+<!-- Text-only content inside a cell -->
 <draw:SkiaLabel UseCache="Operations">
 ```
+
+Pick it in code when one app runs on both:
+
+```csharp
+UseCache = OperatingSystem.IsBrowser() ? SkiaCacheType.GPU : SkiaCacheType.Image;
+```
+
+- **Cells inside a `SkiaCachedStack`:** `Image`, or `Operations` for very light cells, on every platform. The stack records its cells into one picture, so keep GPU caches out of it. `SkiaCachedStack` chooses its own measure strategy; don't set one.
+- **In the browser,** a plain `SkiaStack` with `MeasureFirst` and GPU rows scrolls better than a `SkiaCachedStack`.
+- **`ImageDoubleBuffered`** is for heavy cells inside a `SkiaCachedStack` that keep redrawing themselves while visible (a live chart, streaming text), not for ordinary rows. It also lets a cell draw a placeholder while its first image is prepared (see the [News Feed tutorial](../news-feed-tutorial.md)).
 
 ### 2. Optimize Content Updates
 ```csharp
