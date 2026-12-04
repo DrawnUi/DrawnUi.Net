@@ -289,6 +289,7 @@ public class MyGame : DrawnUi.Gaming.DrawnGame   // alias: MauiGame = DrawnUi.Ga
 | `StartLoop(int delayMs=0)` | Begin game tick |
 | `StopLoop()` | Stop game tick |
 | `GameLoop(float deltaSeconds)` | Override - called every frame |
+| `AllowInBackground` | `InBackground.None` (default): the loop rests while the canvas draws no frames. `InBackground.Loop`: the loop keeps ticking at the display's rate with real time between ticks while the window is minimized or the tab hidden (an emulator or a game's music keeps going); nothing is drawn, the first frame after showing draws the current state. Same as DrawnUI for Rust `.allow_in_background(InBackground::Loop)`. Phones stop a backgrounded app unless it declares a background mode itself; a hidden browser tab ticks at full rate while the page plays sound |
 | `Pause()` / `Resume()` | App lifecycle hooks; set `IsPaused`, `Resume()` also resets `LastFrameTimeNanos` |
 | `OnPaused()` / `OnResumed()` | Override for pause/resume logic |
 | `LastFrameTimeNanos` | Protected - last frame timestamp (nanos) |
