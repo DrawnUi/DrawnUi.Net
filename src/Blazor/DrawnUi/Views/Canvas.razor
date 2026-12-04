@@ -196,6 +196,8 @@
                      style="@A11yNodeStyle(node)"
                      @onclick="() => OnA11yActivated(node)"
                      @onkeydown="(e) => OnA11yKeyDown(e, node)"
+                     @oncontextmenu="() => OnA11yContextMenu(node)"
+                     @oncontextmenu:preventDefault="@HasContextMenu(node)"
                      @onfocus="() => OnA11yFocus(node)"
                      @onblur="() => OnA11yBlur(node)">
                     @node.Label
@@ -1117,6 +1119,31 @@
         if (!node.CanInteract)
             return;
         SkiaAccessibilityManager.Activate(node.Source);
+    }
+
+    // the Menu key, Shift+F10 or a screen reader's "show menu" on a focused node: its context menu, at its center, as
+    // the pure WebAssembly head does. The browser's own menu stays away where a control there takes the request.
+    private void OnA11yContextMenu(AccessibilityNode node)
+    {
+        var scale = (float)Math.Max(0.1, RenderingScale);
+        var location = new System.Drawing.PointF(node.Rect.MidX * scale, node.Rect.MidY * scale);
+        var args = new TouchActionEventArgs(0, TouchActionType.ContextMenu, location, null, scale)
+        {
+            IsInsideView = true,
+            StartingLocation = location,
+            Distance = new TouchActionEventArgs.DistanceInfo(),
+        };
+        OnGestureEvent(TouchActionType.ContextMenu, args, TouchActionResult.ContextMenu);
+    }
+
+    private static bool HasContextMenu(AccessibilityNode node)
+    {
+        for (var c = node.Source as SkiaControl; c != null; c = c.Parent as SkiaControl)
+        {
+            if (c.ContextMenu != null)
+                return true;
+        }
+        return false;
     }
 
     private readonly Dictionary<int, ElementReference> _a11yElements = new();
