@@ -733,7 +733,9 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
 
     bool WantsFrames => _scene != null && (_autoRotate != 0 || _reset < 1 || _player.Busy || TiltMoving || _flingYaw != 0 || _flingPitch != 0
                                          // a slot reading iTime moves with time
-                                         || _surface != null && _surface.Animates(_materials));
+                                         || _surface != null && _surface.Animates(_materials)
+                                         // picks waiting for the GPU, or answers for the next frame
+                                         || _picks.Busy);
 
     /// <summary>The lean toward the pointer has not reached where the pointer says.</summary>
     bool TiltMoving
@@ -782,6 +784,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var delta = _lastNanos == 0 ? 0 : (nanos - _lastNanos) / 1_000_000_000f;
         _lastNanos = nanos;
         Advance(delta);
+        HandlePicks();
         Update();
         if (!WantsFrames)
             _loop?.Stop();
@@ -964,9 +967,9 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
             return null;
         ComputePose();
         var (from, dir) = Scene3D.Ray(ViewCamera(w, h), x / w, y / h);
-        if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t))
+        if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv))
             return null;
-        return new ModelHit(_scene.Nodes[node].Name, _scene.MaterialOf(node, primitive), from + dir * t);
+        return new ModelHit(_scene.Nodes[node].Name, _scene.MaterialOf(node, primitive), from + dir * t) { Normal = normal, Uv = uv };
     }
 
     (float W, float H) SizeInPoints()
@@ -1015,6 +1018,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     {
         if (_scene != null)
         {
+            PointerForSlots(args, apply);
             if (args.Type is TouchActionResult.Down or TouchActionResult.Up)
                 _pinch = 0;
             if (args.Type == TouchActionResult.Down)
@@ -1046,6 +1050,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
                 case TouchActionResult.Tapped when _camera != null && Tapped3D != null:
                     {
                         var p = PointInside(apply);
+                        if (TapOnGpu(p))
+                            return this;
                         if (HitTest(p.X, p.Y) is { } h3)
                         {
                             Tapped3D.Invoke(this, h3);
@@ -1153,6 +1159,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
                     if (Tapped3D == null)
                         return this;
                     var at = PointInside(apply);
+                    if (TapOnGpu(at))
+                        return this;
                     var hit = HitTest(at.X, at.Y);
                     if (hit != null)
                     {
@@ -1209,8 +1217,14 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         _gpuReady = true;
         ComputePose();
         var style = DaylightStyle(_look, _outlineWidth * scale, _outlineColor, _antialias, w, h, out var field);
-        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials, Field = field };
+        // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
+        var pick = _picks.Next(w, h);
+        style.Pick = pick;
+        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
         var image = Renderer3D.Draw(Superview, gr, _target, _items, 1, style, ViewCamera(w, h), w, h);
+        // Nothing asked or in flight: no answers to take (no delegates made per frame).
+        if (pick != null || _picks.Busy)
+            AfterPick(pick, w, h);
         _surface?.Drawn(gr, _scene.Materials.Select((m, i) => ($"material '{m.Name}'", _materials[i])));
         return image;
     }

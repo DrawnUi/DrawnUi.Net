@@ -12,6 +12,9 @@ internal static class Renderer3D
 {
     public static SKImage? Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h) => null;
 
+    /// <summary>No GPU here: every pick is left to the CPU (Taken stays null).</summary>
+    public static PickReport Picks { get; } = new();
+
     public static bool StartProgram(GRContext gr) => false;
 
     public static bool PrepareSlots(GRContext gr, Slots slots) => false;

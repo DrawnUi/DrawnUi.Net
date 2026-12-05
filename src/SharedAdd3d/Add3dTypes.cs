@@ -93,7 +93,14 @@ public readonly record struct Camera3D(Vector3 Position, Vector3 LookAt, float F
 /// <param name="Node">The glTF node's name ("" when it has none).</param>
 /// <param name="Material">The material's name ("" when it has none).</param>
 /// <param name="Point">Where the ray met the surface, in scene units.</param>
-public sealed record ModelHit(string Node, string Material, Vector3 Point);
+public sealed record ModelHit(string Node, string Material, Vector3 Point)
+{
+    /// <summary>The surface's direction there, facing the viewer.</summary>
+    public Vector3 Normal { get; init; }
+
+    /// <summary>The texture coordinate there (glTF: 0..1, v down); slots see the pointer as iMouse there.</summary>
+    public Vector2 Uv { get; init; }
+}
 
 /// <summary>Where loading a model's <see cref="SkiaModel3D.Source"/> stands.</summary>
 public enum LoadState3D
@@ -119,7 +126,14 @@ public readonly record struct PointOnScreen(float X, float Y, bool Occluded);
 /// <param name="Object">The object's name given to <see cref="SkiaScene3D.Add"/>.</param>
 /// <param name="Node">The node of its model ("" when it has none).</param>
 /// <param name="Material">The material of its model ("" when it has none).</param>
-public sealed record SceneHit(string Object, string Node, string Material);
+public sealed record SceneHit(string Object, string Node, string Material)
+{
+    /// <summary>The surface's direction there, facing the viewer.</summary>
+    public Vector3 Normal { get; init; }
+
+    /// <summary>The texture coordinate there (glTF: 0..1, v down); slots see the pointer as iMouse there.</summary>
+    public Vector2 Uv { get; init; }
+}
 
 /// <summary>
 /// An object's animation played with PlayOnce or Hold ended (<see cref="SkiaScene3D.AnimationEnded"/>).
@@ -314,6 +328,8 @@ internal struct RenderItem
     public Matrix4x4 Field;
     /// <summary>iMouse of its slots (fragCoord units).</summary>
     public Vector4 Mouse;
+    /// <summary>Who drew it, for a pick's answer (Picked.Item): a layer's object by its place among the layer's objects.</summary>
+    public int Key;
 }
 
 /// <summary>
@@ -515,6 +531,11 @@ internal struct RenderStyle
     public ShaderInputs Shaders;
     /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>
     public Shadows3D Shadows;
+    /// <summary>
+    /// A point to pick on the GPU after the frame: what a movement slot moved is where the GPU drew it, not where the
+    /// CPU ray finds it. Answered in <see cref="Renderer3D.Picks"/>.
+    /// </summary>
+    public PickRequest? Pick;
 }
 
 /// <summary>A control's frame: the texture it draws into with its depth buffer, and the image Skia shows of it.</summary>
@@ -535,4 +556,7 @@ internal sealed class RenderTarget
     public uint[] ShadowFrames, ShadowDepths;
     public int ShadowMapSize;
     public long? ShadowKey;
+    /// <summary>GL: a pick read back without waiting (Renderer3D.PickPending), and the pixel buffer it reads into.</summary>
+    public object PickPending;
+    public uint PickBuffer;
 }

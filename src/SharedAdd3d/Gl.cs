@@ -92,6 +92,14 @@ internal static unsafe class Gl
     static delegate* unmanaged<int, uint*, void> _glGenSamplers;
     static delegate* unmanaged<uint, uint, int, void> _glSamplerParameteri;
     static delegate* unmanaged<uint, void> _glDisableVertexAttribArray;
+    static delegate* unmanaged<int, int, int, int, uint, uint, void*, void> _glReadPixels;
+    static delegate* unmanaged<uint, uint> _glCheckFramebufferStatus;
+    static delegate* unmanaged<int, uint*, void> _glDeleteBuffers;
+    static delegate* unmanaged<uint, uint, nint> _glFenceSync;
+    static delegate* unmanaged<nint, uint, ulong, uint> _glClientWaitSync;
+    static delegate* unmanaged<nint, void> _glDeleteSync;
+    static delegate* unmanaged<uint, nint, nint, uint, void*> _glMapBufferRange;
+    static delegate* unmanaged<uint, byte> _glUnmapBuffer;
 
     static Gl()
     {
@@ -168,6 +176,14 @@ internal static unsafe class Gl
         _glGenSamplers = (delegate* unmanaged<int, uint*, void>)Load("glGenSamplers");
         _glSamplerParameteri = (delegate* unmanaged<uint, uint, int, void>)Load("glSamplerParameteri");
         _glDisableVertexAttribArray = (delegate* unmanaged<uint, void>)Load("glDisableVertexAttribArray");
+        _glReadPixels = (delegate* unmanaged<int, int, int, int, uint, uint, void*, void>)Load("glReadPixels");
+        _glCheckFramebufferStatus = (delegate* unmanaged<uint, uint>)Load("glCheckFramebufferStatus");
+        _glDeleteBuffers = (delegate* unmanaged<int, uint*, void>)Load("glDeleteBuffers");
+        _glFenceSync = (delegate* unmanaged<uint, uint, nint>)Load("glFenceSync");
+        _glClientWaitSync = (delegate* unmanaged<nint, uint, ulong, uint>)Load("glClientWaitSync");
+        _glDeleteSync = (delegate* unmanaged<nint, void>)Load("glDeleteSync");
+        _glMapBufferRange = (delegate* unmanaged<uint, nint, nint, uint, void*>)Load("glMapBufferRange");
+        _glUnmapBuffer = (delegate* unmanaged<uint, byte>)Load("glUnmapBuffer");
     }
 
     static nint Load(string name)
@@ -251,6 +267,14 @@ internal static unsafe class Gl
     public static void glGenSamplers(int n, uint* samplers) => _glGenSamplers(n, samplers);
     public static void glSamplerParameteri(uint sampler, uint pname, int param) => _glSamplerParameteri(sampler, pname, param);
     public static void glDisableVertexAttribArray(uint index) => _glDisableVertexAttribArray(index);
+    public static void glReadPixels(int x, int y, int width, int height, uint format, uint type, void* pixels) => _glReadPixels(x, y, width, height, format, type, pixels);
+    public static uint glCheckFramebufferStatus(uint target) => _glCheckFramebufferStatus(target);
+    public static void glDeleteBuffers(int n, uint* buffers) => _glDeleteBuffers(n, buffers);
+    public static nint glFenceSync(uint condition, uint flags) => _glFenceSync(condition, flags);
+    public static uint glClientWaitSync(nint sync, uint flags, ulong timeout) => _glClientWaitSync(sync, flags, timeout);
+    public static void glDeleteSync(nint sync) => _glDeleteSync(sync);
+    public static void* glMapBufferRange(uint target, nint offset, nint length, uint access) => _glMapBufferRange(target, offset, length, access);
+    public static byte glUnmapBuffer(uint target) => _glUnmapBuffer(target);
 #else
     /// <summary>GL ES 3 / WebGL2: the shaders are GLSL ES 300 as written.</summary>
     public static readonly bool Desktop = false;
@@ -305,6 +329,19 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glClearColor(float r, float g, float b, float a);
     [DllImport(Lib)] public static extern void glClearDepthf(float d);
     [DllImport(Lib)] public static extern void glClear(uint mask);
+    [DllImport(Lib)] public static extern void glReadPixels(int x, int y, int width, int height, uint format, uint type, void* pixels);
+    [DllImport(Lib)] public static extern uint glCheckFramebufferStatus(uint target);
+    [DllImport(Lib)] public static extern void glDeleteBuffers(int n, uint* buffers);
+    [DllImport(Lib)] public static extern nint glFenceSync(uint condition, uint flags);
+    [DllImport(Lib)] public static extern uint glClientWaitSync(nint sync, uint flags, ulong timeout);
+    [DllImport(Lib)] public static extern void glDeleteSync(nint sync);
+#if BROWSER
+    /// <summary>WebGL2's getBufferSubData (WebGL has no mapping).</summary>
+    [DllImport(Lib)] public static extern void glGetBufferSubData(uint target, nint offset, nint size, void* data);
+#else
+    [DllImport(Lib)] public static extern void* glMapBufferRange(uint target, nint offset, nint length, uint access);
+    [DllImport(Lib)] public static extern byte glUnmapBuffer(uint target);
+#endif
     [DllImport(Lib)] public static extern void glEnable(uint cap);
     [DllImport(Lib)] public static extern void glDisable(uint cap);
     [DllImport(Lib)] public static extern void glDepthMask(byte flag);

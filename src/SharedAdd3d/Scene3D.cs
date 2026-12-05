@@ -440,7 +440,53 @@ internal sealed partial class Scene3D
     /// </summary>
     public bool RayHit(ReadOnlySpan<Matrix4x4> pose, ReadOnlySpan<bool> hidden, ReadOnlySpan<MaterialOverride> materials,
         Vector3 from, Vector3 dir, out int hitNode, out int hitPrimitive, out float distance) =>
-        Ray(pose, hidden, materials, from, dir, float.MaxValue, false, out hitNode, out hitPrimitive, out distance);
+        Ray(pose, hidden, materials, from, dir, float.MaxValue, false, out hitNode, out hitPrimitive, out distance, out _);
+
+    /// <summary>
+    /// The nearest surface a ray meets, as <see cref="RayHit(ReadOnlySpan{Matrix4x4}, ReadOnlySpan{bool}, ReadOnlySpan{MaterialOverride}, Vector3, Vector3, out int, out int, out float)"/>,
+    /// with its normal there (world, facing the ray's start) and its texture coordinate.
+    /// </summary>
+    public bool RayHit(ReadOnlySpan<Matrix4x4> pose, ReadOnlySpan<bool> hidden, ReadOnlySpan<MaterialOverride> materials,
+        Vector3 from, Vector3 dir, out int hitNode, out int hitPrimitive, out float distance, out Vector3 normal, out Vector2 uv)
+    {
+        normal = default;
+        uv = default;
+        if (!Ray(pose, hidden, materials, from, dir, float.MaxValue, false, out hitNode, out hitPrimitive, out distance, out var triangle))
+            return false;
+        var primitive = Meshes[Nodes[hitNode].Mesh][hitPrimitive];
+        var idx = primitive.Indices;
+        uint ia = idx[triangle * 3], ib = idx[triangle * 3 + 1], ic = idx[triangle * 3 + 2];
+        Vector3 a, b, c;
+        var skin = Nodes[hitNode].Skin;
+        if (skin >= 0 && skin < Skins.Length && primitive.Joints.Length == primitive.Positions.Length)
+        {
+            PosedPositions(hitNode, primitive, pose, _rayScratch);
+            (a, b, c) = (_rayScratch[ia], _rayScratch[ib], _rayScratch[ic]);
+        }
+        else
+        {
+            var m = pose[hitNode];
+            (a, b, c) = (Vector3.Transform(primitive.Positions[ia], m), Vector3.Transform(primitive.Positions[ib], m), Vector3.Transform(primitive.Positions[ic], m));
+        }
+        var n = Vector3.Cross(b - a, c - a);
+        n = n.LengthSquared() > 0 ? Vector3.Normalize(n) : Vector3.UnitZ;
+        normal = Vector3.Dot(n, dir) > 0 ? -n : n;
+        // Barycentric weights of the hit point in the world triangle.
+        var p = from + dir * distance;
+        Vector3 e1 = b - a, e2 = c - a, ep = p - a;
+        float d11 = Vector3.Dot(e1, e1), d12 = Vector3.Dot(e1, e2), d22 = Vector3.Dot(e2, e2), dp1 = Vector3.Dot(ep, e1), dp2 = Vector3.Dot(ep, e2);
+        var det = d11 * d22 - d12 * d12;
+        float wb = 0, wc = 0;
+        if (MathF.Abs(det) > 1e-20f)
+        {
+            wb = (d22 * dp1 - d12 * dp2) / det;
+            wc = (d11 * dp2 - d12 * dp1) / det;
+        }
+        var uvs = primitive.Uvs;
+        if (uvs != null && uvs.Length == primitive.Positions.Length)
+            uv = uvs[ia] * (1 - wb - wc) + uvs[ib] * wb + uvs[ic] * wc;
+        return true;
+    }
 
     /// <summary>
     /// Whether any surface lies on the ray closer than <paramref name="limit"/> (in units of <paramref name="dir"/>):
@@ -448,16 +494,17 @@ internal sealed partial class Scene3D
     /// </summary>
     public bool RayBlocked(ReadOnlySpan<Matrix4x4> pose, ReadOnlySpan<bool> hidden, ReadOnlySpan<MaterialOverride> materials,
         Vector3 from, Vector3 dir, float limit) =>
-        Ray(pose, hidden, materials, from, dir, limit, true, out _, out _, out _);
+        Ray(pose, hidden, materials, from, dir, limit, true, out _, out _, out _, out _);
 
     /// <summary>Posed positions of skinned parts during a ray test, reused (rays run on the UI thread).</summary>
     [ThreadStatic] static Vector3[] _rayScratch;
 
     bool Ray(ReadOnlySpan<Matrix4x4> pose, ReadOnlySpan<bool> hidden, ReadOnlySpan<MaterialOverride> materials,
-        Vector3 from, Vector3 dir, float limit, bool anyHit, out int hitNode, out int hitPrimitive, out float distance)
+        Vector3 from, Vector3 dir, float limit, bool anyHit, out int hitNode, out int hitPrimitive, out float distance, out int hitTriangle)
     {
         hitNode = -1;
         hitPrimitive = -1;
+        hitTriangle = -1;
         distance = limit;
         for (var i = 0; i < Nodes.Length; i++)
         {
@@ -479,7 +526,7 @@ internal sealed partial class Scene3D
                         continue;
                     primitive.Tree ??= RayTree.Build(primitive.Positions, primitive.Indices);
                     if (primitive.Tree.Hit(primitive.Positions, primitive.Indices, Vector3.Transform(from, inverse),
-                            Vector3.TransformNormal(dir, inverse), ref distance, anyHit))
+                            Vector3.TransformNormal(dir, inverse), ref distance, anyHit, ref hitTriangle))
                     {
                         hitNode = i;
                         hitPrimitive = p;
@@ -505,6 +552,7 @@ internal sealed partial class Scene3D
                         distance = t;
                         hitNode = i;
                         hitPrimitive = p;
+                        hitTriangle = k / 3;
                         if (anyHit)
                             return true;
                     }

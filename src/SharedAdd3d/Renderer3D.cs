@@ -35,6 +35,11 @@ internal sealed unsafe class Renderer3D
         return new Vector4(toward.LengthSquared() > 0 ? Vector3.Normalize(toward) : Vector3.UnitZ, 0);
     }
 
+    [ThreadStatic] static PickReport _picks;
+
+    /// <summary>What the last Draw on this thread did with its pick (RenderStyle.Pick) and the picks answered since.</summary>
+    internal static PickReport Picks => _picks ??= new PickReport();
+
 #if !(IOS || MACCATALYST)
     // Apple heads draw with Metal only (MetalRenderer3D): no GL code is compiled there, so the app links no OpenGLES
     // (Mac Catalyst has none).
@@ -61,7 +66,7 @@ internal sealed unsafe class Renderer3D
     struct Uniforms
     {
         public int Model, ViewProj, Joints, Skinned, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Fog, FogColor, FogRange;
-        public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, Material, MaterialImage, MaterialImageResolution, Mouse;
+        public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
     }
@@ -369,6 +374,7 @@ internal sealed unsafe class Renderer3D
             OutlineColor = Loc("u_outline_color"),
             Field = Loc("u_field"),
             Pick = Loc("u_pick"),
+            PickId = Loc("u_pick_id"),
             Material = Loc("iMaterialIndex"),
             MaterialImage = Loc("iMaterialImage"),
             MaterialImageResolution = Loc("iMaterialImageResolution"),
@@ -641,7 +647,12 @@ internal sealed unsafe class Renderer3D
             // A new context: the old objects are left to the old one (deleted there, or gone with it).
             if (target.Context is GRContext old && Renderers.TryGetValue(old, out var owner))
                 lock (owner._released)
-                    owner._released.Add(new RenderTarget { Context = old, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths });
+                    owner._released.Add(new RenderTarget { Context = old, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
+            // A pick the old context was reading: the CPU answers it.
+            if (target.PickPending is PickPending lost)
+                Picks.Answered.Add((lost.Request, true, null));
+            target.PickPending = null;
+            target.PickBuffer = 0;
             target.MsaaFrame = target.MsaaColor = 0;
             target.ShadowFrames = target.ShadowDepths = null;
             target.ShadowMapSize = 0;
@@ -747,6 +758,13 @@ internal sealed unsafe class Renderer3D
                     Gl.glDeleteRenderbuffers(1, &id);
                 }
                 DeleteShadowMaps(t);
+                if (t.PickPending is PickPending pending)
+                    Gl.glDeleteSync(pending.Fence);
+                if (t.PickBuffer != 0)
+                {
+                    id = t.PickBuffer;
+                    Gl.glDeleteBuffers(1, &id);
+                }
             }
             _released.Clear();
         }
@@ -788,6 +806,7 @@ internal sealed unsafe class Renderer3D
     /// </summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
+        Picks.Clear();
         if (gr == null || w <= 0 || h <= 0)
             return null;
         if (gr.Backend != GRBackend.OpenGL)
@@ -982,6 +1001,54 @@ internal sealed unsafe class Renderer3D
             Gl.glDisable(BLEND);
         }
 
+        // A pick read earlier: answered once the GPU has its pixels (never waited for).
+        var picks = Picks;
+        if (target.PickPending is PickPending pending && ReadBack(pending.Fence, target.PickBuffer, _pickRead))
+        {
+            target.PickPending = null;
+            picks.Answered.Add((pending.Request, false, Picked.From(pending.Surfaces, _pickRead)));
+        }
+        if (style.Pick is { } request)
+        {
+            var taken = target.PickPending == null;
+            picks.Taken = taken;
+            var fbo = PickTarget();
+            if (taken && fbo == 0)
+                picks.Answered.Add((request, true, null));
+            else if (taken)
+            {
+                Gl.glDisable(BLEND);
+                Gl.glDepthMask(1);
+                Gl.glBindFramebuffer(FRAMEBUFFER, fbo);
+                Gl.glViewport(0, 0, 1, 1);
+                // The picked pixel made the whole 1 x 1 target.
+                float nx = (request.X + 0.5f) / w * 2 - 1, ny = 1 - (request.Y + 0.5f) / h * 2;
+                var vp = viewProj * Matrix4x4.CreateTranslation(-nx, -ny, 0) * Matrix4x4.CreateScale(w, h, 1);
+                var surfaces = new List<(int, int, int)>();
+                if (target.PickBuffer == 0)
+                {
+                    uint b;
+                    Gl.glGenBuffers(1, &b);
+                    target.PickBuffer = b;
+                }
+                // Respecified per pick: a fresh store, so the browser's readback copy starts clean.
+                Gl.glBindBuffer(PIXEL_PACK_BUFFER, target.PickBuffer);
+                Gl.glBufferData(PIXEL_PACK_BUFFER, 32, null, STREAM_READ);
+                for (var mode = 1; mode <= 2; mode++)
+                {
+                    Gl.glClearColor(0, 0, 0, 0);
+                    Gl.glClear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT);
+                    new Pass(this, style, vp, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = mode, Surfaces = surfaces }.Run(items, count);
+                    // Into the buffer (offset 0, then 16) without waiting.
+                    Gl.glReadPixels(0, 0, 1, 1, RGBA, FLOAT, (void*)((mode - 1) * 16));
+                }
+                Gl.glBindBuffer(PIXEL_PACK_BUFFER, 0);
+                target.PickPending = new PickPending(request, Gl.glFenceSync(SYNC_GPU_COMMANDS_COMPLETE, 0), surfaces);
+                Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+                Gl.glViewport(0, 0, w, h);
+            }
+        }
+
         Gl.glBindVertexArray(0);
         if (slotted)
             for (var k = 0u; k <= units + 1; k++)
@@ -1012,6 +1079,71 @@ internal sealed unsafe class Renderer3D
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
         gr.ResetContext();
         return target.Image;
+    }
+
+    const uint PIXEL_PACK_BUFFER = 0x88EB, STREAM_READ = 0x88E1, SYNC_GPU_COMMANDS_COMPLETE = 0x9117, RGBA32F = 0x8814;
+    const uint ALREADY_SIGNALED = 0x911A, CONDITION_SATISFIED = 0x911C, FRAMEBUFFER_COMPLETE = 0x8CD5, MAP_READ_BIT = 0x0001;
+
+    /// <summary>A pick being read back: what it asked, the fence after its reads, its surfaces by id.</summary>
+    sealed record PickPending(PickRequest Request, nint Fence, List<(int Item, int Node, int Primitive)> Surfaces);
+
+    readonly float[] _pickRead = new float[8];
+
+    /// <summary>The context's 1 x 1 pick target (a float color: points and normals as they are, and a depth); -1 = not made yet.</summary>
+    long _pickTarget = -1;
+
+    /// <summary>The 1 x 1 pick target, made once; 0 where the GL cannot draw into floats (WebGL2 without EXT_color_buffer_float): picks on the CPU.</summary>
+    uint PickTarget()
+    {
+        if (_pickTarget >= 0)
+            return (uint)_pickTarget;
+        uint color, depth, fbo;
+        Gl.glGenRenderbuffers(1, &color);
+        Gl.glBindRenderbuffer(RENDERBUFFER, color);
+        Gl.glRenderbufferStorage(RENDERBUFFER, RGBA32F, 1, 1);
+        Gl.glGenRenderbuffers(1, &depth);
+        Gl.glBindRenderbuffer(RENDERBUFFER, depth);
+        Gl.glRenderbufferStorage(RENDERBUFFER, DEPTH_COMPONENT24, 1, 1);
+        Gl.glGenFramebuffers(1, &fbo);
+        Gl.glBindFramebuffer(FRAMEBUFFER, fbo);
+        Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT0, RENDERBUFFER, color);
+        Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, depth);
+        if (Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
+        {
+            Gl.glDeleteFramebuffers(1, &fbo);
+            Gl.glDeleteRenderbuffers(1, &color);
+            Gl.glDeleteRenderbuffers(1, &depth);
+            fbo = 0;
+        }
+        Gl.glBindRenderbuffer(RENDERBUFFER, 0);
+        _pickTarget = fbo;
+        return fbo;
+    }
+
+    /// <summary>The pick's two pixels into <paramref name="read"/> once <paramref name="fence"/> has passed (asked with no timeout: never waits), the fence then deleted.</summary>
+    static bool ReadBack(nint fence, uint buffer, float[] read)
+    {
+        var done = Gl.glClientWaitSync(fence, 0, 0);
+        if (done != ALREADY_SIGNALED && done != CONDITION_SATISFIED)
+            return false;
+        Gl.glDeleteSync(fence);
+        Gl.glBindBuffer(PIXEL_PACK_BUFFER, buffer);
+        fixed (float* to = read)
+        {
+#if BROWSER
+            Gl.glGetBufferSubData(PIXEL_PACK_BUFFER, 0, 32, to);
+#else
+            var at = (float*)Gl.glMapBufferRange(PIXEL_PACK_BUFFER, 0, 32, MAP_READ_BIT);
+            if (at != null)
+            {
+                for (var i = 0; i < 8; i++)
+                    to[i] = at[i];
+                Gl.glUnmapBuffer(PIXEL_PACK_BUFFER);
+            }
+#endif
+        }
+        Gl.glBindBuffer(PIXEL_PACK_BUFFER, 0);
+        return true;
     }
 
     /// <summary>The shadow maps a program reads (units <see cref="ShadowUnit"/> and after); none = no shadows.</summary>
@@ -1102,7 +1234,10 @@ internal sealed unsafe class Renderer3D
         }
     }
 
-    /// <summary>One draw of every item through one view: Kind 0 = the frame, 3 = a shadow map (opaque surfaces only, depth).</summary>
+    /// <summary>
+    /// One draw of every item through one view: Kind 0 = the frame, 1-2 = a pick (one pixel, see the fragment shader's
+    /// pick block), 3 = a shadow map (opaque surfaces only, depth).
+    /// </summary>
     sealed class Pass
     {
         readonly Renderer3D _r;
@@ -1116,6 +1251,8 @@ internal sealed unsafe class Renderer3D
         readonly Slots _slots;
         readonly int _run;
         public int Kind;
+        /// <summary>A pick's surfaces (Kind 1): item, node and primitive by their id, counted from 1.</summary>
+        public List<(int Item, int Node, int Primitive)> Surfaces;
         Program3D _current;
         bool _outlinePass;
 
@@ -1193,7 +1330,7 @@ internal sealed unsafe class Renderer3D
                 var blendPass = pass == 2;
                 _current = null;
                 Gl.glCullFace(_outlinePass ? FRONT : BACK);
-                if (blendPass)
+                if (blendPass && Kind == 0)
                 {
                     Gl.glEnable(BLEND);
                     Gl.glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA);
@@ -1336,6 +1473,11 @@ internal sealed unsafe class Renderer3D
                     {
                         Gl.glUniform1i(u.Skinned, skin == 1 ? 1 : 0);
                         r._state.Skinned = skin;
+                    }
+                    if (Kind == 1)
+                    {
+                        Surfaces.Add((item.Key, i, k));
+                        Gl.glUniform1f(u.PickId, Surfaces.Count);
                     }
                     Gl.glBindVertexArray(vaos[k]);
                     Gl.glDrawElements(TRIANGLES, counts[k], UNSIGNED_INT, 0);

@@ -1,5 +1,6 @@
 #nullable disable
 using System.Numerics;
+using AppoMobi.Gestures;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
@@ -89,6 +90,33 @@ internal sealed class Surface3D
 
     /// <summary>A slot reads iTime: the surfaces move with time.</summary>
     public bool Animates(MaterialOverride[] materials) => Shaders.Reads("iTime", materials);
+
+    /// <summary>A slot reads iMouse: the press, drag and release are hit-tested for it.</summary>
+    public bool ReadsMouse(MaterialOverride[] materials) => Shaders.Reads("iMouse", materials);
+
+    /// <summary>A movement slot moves the surfaces (the control's or a material's): taps are picked on the GPU.</summary>
+    public bool Moves(MaterialOverride[] materials)
+    {
+        if (Shaders.Slots[Slot.Movement] != null)
+            return true;
+        if (materials != null)
+            foreach (var m in materials)
+                if (m.Shaders?[Slot.Movement] != null)
+                    return true;
+        return false;
+    }
+
+    /// <summary>A texture coordinate in the slots' pixels (fragCoord units), as iMouse gives it.</summary>
+    public Vector2 MouseAt(Vector2 uv) => uv * Shaders.Size;
+
+    /// <summary>What a pointer event is for slots reading iMouse: press, move, release; null = none.</summary>
+    public static PickKind? Pointer(TouchActionResult type) => type switch
+    {
+        TouchActionResult.Down => PickKind.Press,
+        TouchActionResult.Panning => PickKind.Move,
+        TouchActionResult.Up => PickKind.Release,
+        _ => null,
+    };
 
     public RenderStyle Style(Look look, float outline, Color outlineColor, bool antialias, Shadows3D shadows) => new()
     {

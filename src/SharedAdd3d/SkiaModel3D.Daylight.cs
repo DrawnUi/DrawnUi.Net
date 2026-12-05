@@ -1,5 +1,6 @@
 #nullable disable
 using System.Numerics;
+using AppoMobi.Gestures;
 using DrawnUi.Draw;
 using SkiaSharp;
 
@@ -14,6 +15,84 @@ public partial class SkiaModel3D
     long _frameNanos;
 
     Surface3D Surface => _surface ??= new Surface3D(Changed);
+
+    /// <summary>Taps and the pointer on the surfaces, picked on the GPU where a movement slot moved them (see Picker).</summary>
+    readonly Picker<ModelHit> _picks = new();
+    /// <summary>iMouse of the slots (fragCoord units): xy where the pointer is while pressed, zw where it went down.</summary>
+    Vector4 _mouse;
+    bool _pressed;
+
+    /// <summary>A movement slot moves the surfaces and the control has drawn on a GPU: picks wait for it.</summary>
+    bool PicksOnGpu => _gpuReady && _surface != null && _surface.Moves(_materials);
+
+    /// <summary>What is under this point (points from the corner): asked of the GPU (PicksOnGpu) or the CPU ray now.</summary>
+    void AskPick(PickKind kind, float x, float y)
+    {
+        var (w, h) = SizeInPoints();
+        if (w <= 0 || h <= 0)
+            return;
+        if (PicksOnGpu)
+            _picks.Ask(kind, x / w, y / h);
+        else
+            _picks.Answer(kind, kind == PickKind.Release ? null : HitTest(x, y), x / w, y / h);
+        Changed();
+    }
+
+    /// <summary>The press, drag and release, for slots reading iMouse.</summary>
+    void PointerForSlots(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
+    {
+        if (_surface == null || Surface3D.Pointer(args.Type) is not { } kind || !_surface.ReadsMouse(_materials))
+            return;
+        var at = PointInside(apply);
+        AskPick(kind, at.X, at.Y);
+    }
+
+    /// <summary>A tap for Tapped3D picked on the GPU after the next frame, where a movement slot drew the surfaces.</summary>
+    bool TapOnGpu(SKPoint at)
+    {
+        if (Tapped3D == null || !PicksOnGpu)
+            return false;
+        AskPick(PickKind.Tap, at.X, at.Y);
+        return true;
+    }
+
+    /// <summary>The picks answered since the last frame: taps to the app, the pointer into iMouse.</summary>
+    void HandlePicks()
+    {
+        foreach (var (kind, hit) in _picks.Take())
+        {
+            var at = hit != null && _surface != null ? _surface.MouseAt(hit.Uv) : (Vector2?)null;
+            switch (kind)
+            {
+                case PickKind.Tap when hit != null:
+                    Tapped3D?.Invoke(this, hit);
+                    break;
+                case PickKind.Press when at is { } p:
+                    _mouse = new Vector4(p.X, p.Y, p.X, p.Y);
+                    _pressed = true;
+                    break;
+                case PickKind.Move when at is { } p && _pressed:
+                    _mouse.X = p.X;
+                    _mouse.Y = p.Y;
+                    break;
+                case PickKind.Release when _pressed:
+                    _mouse.Z = _mouse.W = 0;
+                    _pressed = false;
+                    break;
+            }
+        }
+    }
+
+    /// <summary>After a render: what the GPU picked, or the CPU ray where this GPU does not pick.</summary>
+    void AfterPick(PickRequest? pick, int w, int h) =>
+        _picks.AfterDraw(pick != null, Renderer3D.Picks, w, h,
+            p => new ModelHit(_scene.Nodes[p.Node].Name, _scene.MaterialOf(p.Node, p.Primitive), p.Point) { Normal = p.Normal, Uv = p.Uv },
+            // No GPU pick here: the CPU ray, where the surfaces were before moving.
+            (fx, fy) =>
+            {
+                var (pw, ph) = SizeInPoints();
+                return HitTest(fx * pw, fy * ph);
+            });
 
     /// <summary>
     /// SkSL added to every surface unshaded, as light it gives off (a 2D <see cref="SkiaShaderEffect"/>'s text:

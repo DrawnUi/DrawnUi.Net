@@ -35,6 +35,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         public MaterialOverride[] Materials;
         public Matrix4x4[] Pose;
         public bool[] Hidden;
+        /// <summary>iMouse of its slots: only the touched object's slots see the pointer.</summary>
+        public Vector4 Mouse;
     }
 
     readonly List<ModelEntry> _models = new();
@@ -378,7 +380,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         get
         {
-            if (SlotsAnimate())
+            if (SlotsAnimate() || _picks.Busy)
                 return true;
             if (!_playing)
                 return false;
@@ -421,6 +423,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var delta = _lastNanos == 0 ? 0 : (nanos - _lastNanos) / 1_000_000_000f;
         _lastNanos = nanos;
         Advance(delta);
+        HandlePicks();
         Update();
         if (!WantsFrames)
             _loop?.Stop();
@@ -503,10 +506,10 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
                 continue;
             Pose(o);
             var scene = o.Model.Scene;
-            if (scene.RayHit(o.Pose, o.Hidden, o.Materials, from, dir, out var node, out var primitive, out var t) && t < bestDistance)
+            if (scene.RayHit(o.Pose, o.Hidden, o.Materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv) && t < bestDistance)
             {
                 bestDistance = t;
-                best = new SceneHit(o.Name, scene.Nodes[node].Name, scene.MaterialOf(node, primitive));
+                best = new SceneHit(o.Name, scene.Nodes[node].Name, scene.MaterialOf(node, primitive)) { Normal = normal, Uv = uv };
             }
         }
         return best;
@@ -522,9 +525,12 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <inheritdoc />
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
     {
+        PointerForSlots(args, apply);
         if (Tapped3D != null && args.Type == TouchActionResult.Tapped)
         {
             var at = PointInside(apply);
+            if (TapOnGpu(at))
+                return this;
             var hit = HitTest(at.X, at.Y);
             if (hit != null)
             {
@@ -559,18 +565,25 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         _gpuReady = true;
         var count = 0;
-        foreach (var o in _objects)
+        for (var k = 0; k < _objects.Count; k++)
         {
+            var o = _objects[k];
             if (!o.Visible)
                 continue;
             Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o) };
+            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k };
         }
         scale = MathF.Max(scale, 0.1f);
         var style = DaylightStyle(_outlineWidth * scale, count, w, h);
+        // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
+        var pick = _picks.Next(w, h);
+        style.Pick = pick;
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, Camera(w / scale, h / scale), w, h);
+        // Nothing asked or in flight: no answers to take (no delegates made per frame).
+        if (pick != null || _picks.Busy)
+            AfterPick(pick, w, h);
         _surface?.Drawn(gr, LabeledMaterials());
         // The items keep no objects alive past the frame.
         Array.Clear(_items, 0, count);

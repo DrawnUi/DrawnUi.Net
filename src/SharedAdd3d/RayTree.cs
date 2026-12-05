@@ -92,9 +92,10 @@ internal sealed class RayTree
 
     /// <summary>
     /// The nearest triangle the ray meets closer than <paramref name="distance"/> (in units of <paramref name="dir"/>),
-    /// which it then holds; with <paramref name="anyHit"/> the first one found. False when none.
+    /// which it then holds, and its number in <paramref name="triangle"/>; with <paramref name="anyHit"/> the first one
+    /// found. False when none.
     /// </summary>
-    public bool Hit(Vector3[] positions, uint[] indices, Vector3 from, Vector3 dir, ref float distance, bool anyHit)
+    public bool Hit(Vector3[] positions, uint[] indices, Vector3 from, Vector3 dir, ref float distance, bool anyHit, ref int triangle)
     {
         if (_used == 0)
             return false;
@@ -120,6 +121,7 @@ internal sealed class RayTree
                     if (Scene3D.RayTriangle(from, dir, a, b, c, out var t) && t < distance)
                     {
                         distance = t;
+                        triangle = _tris[i];
                         found = true;
                         if (anyHit)
                             return true;

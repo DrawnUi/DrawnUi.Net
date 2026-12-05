@@ -1,5 +1,6 @@
 #nullable disable
 using System.Numerics;
+using AppoMobi.Gestures;
 using DrawnUi.Draw;
 
 namespace DrawnUi.Add3d;
@@ -11,6 +12,108 @@ public partial class SkiaScene3D
     long _frameNanos;
 
     Surface3D Surface => _surface ??= new Surface3D(Changed);
+
+    /// <summary>Taps and the pointer on the objects, picked on the GPU where a movement slot moved them (see Picker).</summary>
+    readonly Picker<SceneHit> _picks = new();
+    /// <summary>The object the pointer went down on, while pressed: its slots see the drag.</summary>
+    Object3D _pressed;
+
+    /// <summary>A slot of the layer or of an object's material: <paramref name="ask"/> on any of them.</summary>
+    bool AnySlot(Func<MaterialOverride[], bool> ask)
+    {
+        if (_surface == null)
+            return false;
+        if (ask(null))
+            return true;
+        foreach (var o in _objects)
+            if (ask(o.Materials))
+                return true;
+        return false;
+    }
+
+    /// <summary>A movement slot moves surfaces and the layer has drawn on a GPU: picks wait for it.</summary>
+    bool PicksOnGpu => _gpuReady && AnySlot(m => _surface.Moves(m));
+
+    /// <summary>What is under this point (points from the corner): asked of the GPU (PicksOnGpu) or the CPU ray now.</summary>
+    void AskPick(PickKind kind, float x, float y)
+    {
+        var (w, h) = SizeInPoints();
+        if (w <= 0 || h <= 0)
+            return;
+        if (PicksOnGpu)
+            _picks.Ask(kind, x / w, y / h);
+        else
+            _picks.Answer(kind, kind == PickKind.Release ? null : HitTest(x, y), x / w, y / h);
+        Changed();
+    }
+
+    /// <summary>The press, drag and release, for slots reading iMouse.</summary>
+    void PointerForSlots(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
+    {
+        if (Surface3D.Pointer(args.Type) is not { } kind || !AnySlot(m => _surface.ReadsMouse(m)))
+            return;
+        var at = PointInside(apply);
+        AskPick(kind, at.X, at.Y);
+    }
+
+    /// <summary>A tap for Tapped3D picked on the GPU after the next frame, where a movement slot drew the surfaces.</summary>
+    bool TapOnGpu(SkiaSharp.SKPoint at)
+    {
+        if (Tapped3D == null || !PicksOnGpu)
+            return false;
+        AskPick(PickKind.Tap, at.X, at.Y);
+        return true;
+    }
+
+    /// <summary>The picks answered since the last frame: taps to the app, the pointer into the touched object's iMouse.</summary>
+    void HandlePicks()
+    {
+        foreach (var (kind, hit) in _picks.Take())
+        {
+            var o = hit != null && _byName.TryGetValue(hit.Object, out var found) ? found : null;
+            var at = o != null && _surface != null ? _surface.MouseAt(hit.Uv) : (Vector2?)null;
+            switch (kind)
+            {
+                case PickKind.Tap when hit != null:
+                    Tapped3D?.Invoke(this, hit);
+                    break;
+                case PickKind.Press when at is { } p:
+                    o.Mouse = new Vector4(p.X, p.Y, p.X, p.Y);
+                    _pressed = o;
+                    break;
+                case PickKind.Move when at is { } p && _pressed == o:
+                    o.Mouse.X = p.X;
+                    o.Mouse.Y = p.Y;
+                    break;
+                case PickKind.Release when _pressed != null:
+                    _pressed.Mouse.Z = _pressed.Mouse.W = 0;
+                    _pressed = null;
+                    break;
+            }
+        }
+    }
+
+    /// <summary>After a render: what the GPU picked, or the CPU ray where this GPU does not pick.</summary>
+    void AfterPick(PickRequest? pick, int w, int h) =>
+        _picks.AfterDraw(pick != null, Renderer3D.Picks, w, h,
+            // ponytail: an object removed or added at a lower place between a pick and its answer (a frame or two)
+            // shifts the key; key by a per-object id if games do that mid-tap. As DrawnUI for Rust.
+            p =>
+            {
+                if (p.Item < 0 || p.Item >= _objects.Count)
+                    return null;
+                var o = _objects[p.Item];
+                var scene = o.Model.Scene;
+                return p.Node < scene.Nodes.Length
+                    ? new SceneHit(o.Name, scene.Nodes[p.Node].Name, scene.MaterialOf(p.Node, p.Primitive)) { Normal = p.Normal, Uv = p.Uv }
+                    : null;
+            },
+            // No GPU pick here: the CPU ray, where the surfaces were before moving.
+            (fx, fy) =>
+            {
+                var (pw, ph) = SizeInPoints();
+                return HitTest(fx * pw, fy * ph);
+            });
 
     /// <summary>SkSL added to every object's surfaces unshaded (see <see cref="SkiaModel3D.GlowShader"/>); null = none.</summary>
     public string GlowShader { get => Surface.Shaders.Slots[Slot.Glow]; set => Surface.SetSlot(Slot.Glow, value); }
