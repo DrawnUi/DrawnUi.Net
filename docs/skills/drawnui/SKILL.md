@@ -671,7 +671,7 @@ Package `DrawnUi.Web` — DrawnUI in the browser as a standalone pure-WASM app. 
 
 ## GPU memory budget (Android)
 
-`Super.GpuResourceCacheBytes` sets the Skia GPU resource cache of a canvas when it creates its GPU context: -1 (default) = 12 screens of 4-byte pixels, the rule Android's own UI renderer uses (HWUI CacheManager: screen area x 48); 0 = Skia's default (256 MB); above 0 = that many bytes. Applied on Android (Vulkan and GL). Measured: a 10k-row list scroll keeps the same frames at 256, 64 or 24 MB; with Skia's default the cache simply fills with textures of rows scrolled past (373 MB), with the screen rule it stays near 120-180 MB. Raise it only for screens that draw more distinct large images per frame than the budget holds.
+`Super.GpuResourceCacheBytes` sets the Skia GPU resource cache of a canvas when it creates its GPU context: -1 (default) = 6 screens of 4-byte pixels (screen area x 24; Android's own UI renderer uses 12, measured: 6 keeps the same frames and placeholders with half the GPU memory); 0 = Skia's default (256 MB); above 0 = that many bytes. Applied on Android (Vulkan and GL). Measured: a 10k-row list scroll keeps the same frames at 256, 64 or 24 MB; with Skia's default the cache simply fills with textures of rows scrolled past (373 MB), with the screen rule it stays near the budget (Skia fills the cache up to its limit). Measured on an Android phone (1080x2186 drawable): 6 screens = 57 MB vs 12 screens = 113 MB, the same frames, about 58 MB less memory in a .NET list and about 110 MB less in a Rust photo shop. Raise it only for screens that draw more distinct large images per frame than the budget holds.
 
 ## A new ItemsSource keeps the recycled cells
 
