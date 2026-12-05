@@ -14,7 +14,7 @@ namespace DrawnUi.Add3d;
 /// size its height. An object lower on the field is drawn in front. The view is straight on, each object tilted
 /// forward by <see cref="Tilt"/> degrees, so a game moves them as it moves 2D sprites. Needs an accelerated canvas.
 /// </summary>
-public class SkiaScene3D : SkiaControl, IPrefetch3D
+public partial class SkiaScene3D : SkiaControl, IPrefetch3D
 {
     /// <summary>A model the layer can place: its scene, the point it stands on and its height at rest.</summary>
     sealed class ModelEntry
@@ -378,6 +378,8 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         get
         {
+            if (SlotsAnimate())
+                return true;
             if (!_playing)
                 return false;
             foreach (var o in _objects)
@@ -542,6 +544,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         if (w <= 0 || h <= 0 || _objects.Count == 0)
             return;
         _painted = true;
+        _frameNanos = ctx.Context.FrameTimeNanos;
         if (WantsFrames && _loop is not { IsRunning: true })
             UpdateTicking();
         var gr = Superview?.GetGRContext();
@@ -563,11 +566,12 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
             Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials };
+            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o) };
         }
         scale = MathF.Max(scale, 0.1f);
-        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = _antialias ? 4 : 1 };
+        var style = DaylightStyle(_outlineWidth * scale, count, w, h);
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, Camera(w / scale, h / scale), w, h);
+        _surface?.Drawn(gr, LabeledMaterials());
         // The items keep no objects alive past the frame.
         Array.Clear(_items, 0, count);
         return image;
@@ -581,7 +585,11 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         int w = (int)MathF.Round(MeasuredSize.Pixels.Width), h = (int)MathF.Round(MeasuredSize.Pixels.Height);
         if (_objects.Count > 0 && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
+        {
+            // Its programs start compiling first: the driver builds them side by side.
+            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials));
             Render(gr, w, h, RenderingScale);
+        }
     }
 
     /// <inheritdoc />
@@ -601,12 +609,14 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         base.SuperViewChanged();
         // its GPU images go the moment its canvas leaves the screen
         (_watch ??= new CanvasWatch(_target, null)).Follow(Superview);
+        _surface?.Follow(Superview);
     }
 
     /// <inheritdoc />
     public override void OnDisposing()
     {
         _watch?.Follow(null);
+        _surface?.Follow(null);
         _loop?.Dispose();
         _loop = null;
         Renderer3D.Release(_target);

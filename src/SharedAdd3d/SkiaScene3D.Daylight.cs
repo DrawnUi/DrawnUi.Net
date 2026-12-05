@@ -1,0 +1,150 @@
+#nullable disable
+using System.Numerics;
+using DrawnUi.Draw;
+
+namespace DrawnUi.Add3d;
+
+// The SkSL material slots, lights, shadows, tone mapping and fog of the layer. Same names as DrawnUI for Rust's.
+public partial class SkiaScene3D
+{
+    Surface3D _surface;
+    long _frameNanos;
+
+    Surface3D Surface => _surface ??= new Surface3D(Changed);
+
+    /// <summary>SkSL added to every object's surfaces unshaded (see <see cref="SkiaModel3D.GlowShader"/>); null = none.</summary>
+    public string GlowShader { get => Surface.Shaders.Slots[Slot.Glow]; set => Surface.SetSlot(Slot.Glow, value); }
+
+    /// <summary>SkSL giving the surfaces' base color (see <see cref="SkiaModel3D.ColorShader"/>); null = the material's own.</summary>
+    public string ColorShader { get => Surface.Shaders.Slots[Slot.Color]; set => Surface.SetSlot(Slot.Color, value); }
+
+    /// <summary>SkSL giving a tangent-space normal map (see <see cref="SkiaModel3D.NormalShader"/>); null = the mesh's normals.</summary>
+    public string NormalShader { get => Surface.Shaders.Slots[Slot.Normal]; set => Surface.SetSlot(Slot.Normal, value); }
+
+    /// <summary>SkSL moving each vertex (see <see cref="SkiaModel3D.MovementShader"/>); null = none.</summary>
+    public string MovementShader { get => Surface.Shaders.Slots[Slot.Movement]; set => Surface.SetSlot(Slot.Movement, value); }
+
+    /// <summary>SkSL whose alpha multiplies the surfaces' (see <see cref="SkiaModel3D.AlphaShader"/>); null = none.</summary>
+    public string AlphaShader { get => Surface.Shaders.Slots[Slot.Alpha]; set => Surface.SetSlot(Slot.Alpha, value); }
+
+    /// <summary>The slots' virtual width (512 by default).</summary>
+    public float ShaderWidth { get => Surface.Shaders.Size.X; set { Surface.Shaders.Size.X = MathF.Max(1, value); Update(); } }
+
+    /// <summary>The slots' virtual height (512 by default).</summary>
+    public float ShaderHeight { get => Surface.Shaders.Size.Y; set { Surface.Shaders.Size.Y = MathF.Max(1, value); Update(); } }
+
+    /// <summary>Sets a uniform the slots declare (their values in order).</summary>
+    public void SetShaderUniform(string name, params float[] values)
+    {
+        Surface.Shaders.SetUniform(name, values ?? Array.Empty<float>());
+        Update();
+    }
+
+    /// <summary>The image a <c>uniform shader name;</c> child of the slots reads; null = none.</summary>
+    public void SetShaderImage(string name, Texture3D image)
+    {
+        Surface.Shaders.SetImage(name, image);
+        Update();
+    }
+
+    public bool SetMaterialGlowShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Glow, sksl);
+    public bool SetMaterialColorShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Color, sksl);
+    public bool SetMaterialNormalShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Normal, sksl);
+    public bool SetMaterialMovementShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Movement, sksl);
+    public bool SetMaterialAlphaShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Alpha, sksl);
+
+    /// <summary>One slot of one material of one object, over the layer's; null = the layer's again. False when there is no such object or material.</summary>
+    bool SetMaterialShader(string name, string material, Slot slot, string sksl)
+    {
+        if (!_byName.TryGetValue(name, out var o))
+            return false;
+        var i = o.Model.Scene.MaterialNamed(material);
+        if (i < 0)
+            return false;
+        Surface3D.SetMaterialSlot(ref o.Materials[i], slot, sksl);
+        Surface.Error = null;
+        Changed();
+        return true;
+    }
+
+    /// <summary>Why a slot did not compile, one line per program ("object 'a', material 'x': ..."); null = none.</summary>
+    public string ShaderError => _surface?.Error;
+
+    /// <summary>
+    /// The lights on the layer, in field space: points, x right, y down the field (nearer), z height; empty (the
+    /// default) = the look's own light.
+    /// </summary>
+    public IReadOnlyList<Light> Lights { get => Surface.Own; set => Surface.SetLights(value); }
+
+    /// <summary>Lit by the canvas's lights (<see cref="DrawnUi.Views.DrawnView.SetLights"/>) instead of <see cref="Lights"/>.</summary>
+    public bool UseAppLights { get => _surface?.UseAppLights ?? false; set => Surface.SetUseAppLights(value); }
+
+    /// <summary>The objects shadow each other and the ground, from the look's light or the first sun and spot. OpenGL and WebGL2.</summary>
+    public bool Shadows { get => _surface?.Shadows.On ?? false; set { Surface.Shadows.On = value; Update(); } }
+
+    /// <summary>The ground under the objects showing only their shadows, this dark (0.35 by default, 0 = none).</summary>
+    public float GroundShadow { get => _surface?.Shadows.Ground ?? 0.35f; set { Surface.Shadows.Ground = Math.Clamp(value, 0, 1); Update(); } }
+
+    /// <summary>The shadows' edges, 0 hard to 1 very soft (0.5 by default).</summary>
+    public float ShadowSoftness { get => _surface?.Shadows.Soft ?? 0.5f; set { Surface.Shadows.Soft = Math.Clamp(value, 0, 1); Update(); } }
+
+    /// <summary>Film-like highlights and contrast for bright scenes; None by default.</summary>
+    public ToneMapping ToneMapping { get => _surface?.Tone ?? ToneMapping.None; set { Surface.Tone = value; Update(); } }
+
+    /// <summary>Light multiplier before tone mapping (1 by default).</summary>
+    public float Exposure { get => _surface?.Exposure ?? 1; set { Surface.Exposure = MathF.Max(0, value); Update(); } }
+
+    /// <summary>Far surfaces fade into the air's color, after tone mapping (none by default).</summary>
+    public Fog Fog { get => _surface?.Fog ?? default; set { Surface.Fog = value; Update(); } }
+
+    /// <summary>
+    /// World to field space around an object: its tilted frame back to the ground, its own up as height, its forward
+    /// as down the field.
+    /// </summary>
+    Matrix4x4 FieldSpace(Object3D o) =>
+        Matrix4x4.CreateTranslation(-o.X, o.Y, -o.Y) * Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ * Matrix4x4.CreateTranslation(o.X, o.Y, 0);
+
+    /// <summary>The shadows of the drawn objects, all standing on the layer's one ground; null without objects.</summary>
+    Shadows3D ShadowsOf(int count, int w, int h)
+    {
+        Vector3 lo = new(float.MaxValue), hi = new(float.MinValue);
+        Object3D first = null;
+        foreach (var o in _objects)
+        {
+            if (!o.Visible)
+                continue;
+            first ??= o;
+            var (a, b) = Shadows3D.Moved(Placement(o) * FieldSpace(o), o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            lo = Vector3.Min(lo, a);
+            hi = Vector3.Max(hi, b);
+        }
+        if (first == null)
+            return null;
+        // A ground point (x, y) is where an object standing there has its foot: the world point (x, -y, y); height
+        // goes along an object's tilted up.
+        var t = Math3D.Radians(_tilt);
+        var groundToWorld = new Matrix4x4(1, 0, 0, 0, 0, -1, 1, 0, 0, MathF.Cos(t), MathF.Sin(t), 0, 0, 0, 0, 1);
+        var s = Surface;
+        return Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(first)), lo, hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h);
+    }
+
+    RenderStyle DaylightStyle(float outline, int count, int w, int h)
+    {
+        var s = Surface;
+        s.BeforeRender(_frameNanos, Superview);
+        return s.Style(_look, outline, _outlineColor, _antialias, s.Shadows.On ? ShadowsOf(count, w, h) : null);
+    }
+
+    bool SlotsAnimate()
+    {
+        if (_surface == null)
+            return false;
+        foreach (var o in _objects)
+            if (o.Visible && _surface.Animates(o.Materials))
+                return true;
+        return _surface.Animates(null);
+    }
+
+    IEnumerable<(string, MaterialOverride)> LabeledMaterials() =>
+        _objects.SelectMany(o => o.Model.Scene.Materials.Select((m, i) => ($"object '{o.Name}', material '{m.Name}'", o.Materials[i])));
+}

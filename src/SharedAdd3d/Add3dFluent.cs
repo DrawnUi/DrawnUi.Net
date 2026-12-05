@@ -38,4 +38,11 @@ public static class Add3dFluent
         layer.Tapped3D += (_, hit) => action(layer, hit);
         return layer;
     }
+
+    /// <summary>
+    /// Builds these 3D programs after the next frames, as games compile their shaders while loading: a model or object
+    /// that shows up later draws in its first frame. Opt-in: call it while the loading screen shows, then wait for
+    /// <see cref="ShaderWarmup.IsDone"/> (or go on). Same as DrawnUI for Rust's <c>prepare_shaders</c>.
+    /// </summary>
+    public static ShaderWarmup PrepareShaders(this DrawnUi.Views.DrawnView canvas, params ShaderSet[] sets) => Warmup3D.Prepare(canvas, sets ?? Array.Empty<ShaderSet>());
 }

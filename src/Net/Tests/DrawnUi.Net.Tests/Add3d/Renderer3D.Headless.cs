@@ -14,6 +14,12 @@ internal static class Renderer3D
 
     public static bool StartProgram(GRContext gr) => false;
 
+    public static bool PrepareSlots(GRContext gr, Slots slots) => false;
+
+    public static string? SlotsError(GRContext gr, Slots slots) => null;
+
+    public static string? BuildSlots(GRContext gr, Slots slots) => null;
+
     public static void Release(RenderTarget target)
     {
     }

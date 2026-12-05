@@ -78,6 +78,20 @@ internal static unsafe class Gl
     static delegate* unmanaged<int, float, void> _glUniform1f;
     static delegate* unmanaged<int, float, float, void> _glUniform2f;
     static delegate* unmanaged<uint, int, uint, nint, void> _glDrawElements;
+    static delegate* unmanaged<int, int, int*, void> _glUniform1iv;
+    static delegate* unmanaged<int, int, int*, void> _glUniform2iv;
+    static delegate* unmanaged<int, int, int*, void> _glUniform3iv;
+    static delegate* unmanaged<int, int, int*, void> _glUniform4iv;
+    static delegate* unmanaged<int, int, float*, void> _glUniform1fv;
+    static delegate* unmanaged<int, int, float*, void> _glUniform2fv;
+    static delegate* unmanaged<int, int, byte, float*, void> _glUniformMatrix2fv;
+    static delegate* unmanaged<int, int, byte, float*, void> _glUniformMatrix3fv;
+    static delegate* unmanaged<float, float, void> _glPolygonOffset;
+    static delegate* unmanaged<int, uint*, void> _glDrawBuffers;
+    static delegate* unmanaged<uint, int, int, void> _glDrawArrays;
+    static delegate* unmanaged<int, uint*, void> _glGenSamplers;
+    static delegate* unmanaged<uint, uint, int, void> _glSamplerParameteri;
+    static delegate* unmanaged<uint, void> _glDisableVertexAttribArray;
 
     static Gl()
     {
@@ -140,6 +154,20 @@ internal static unsafe class Gl
         _glUniform1f = (delegate* unmanaged<int, float, void>)Load("glUniform1f");
         _glUniform2f = (delegate* unmanaged<int, float, float, void>)Load("glUniform2f");
         _glDrawElements = (delegate* unmanaged<uint, int, uint, nint, void>)Load("glDrawElements");
+        _glUniform1iv = (delegate* unmanaged<int, int, int*, void>)Load("glUniform1iv");
+        _glUniform2iv = (delegate* unmanaged<int, int, int*, void>)Load("glUniform2iv");
+        _glUniform3iv = (delegate* unmanaged<int, int, int*, void>)Load("glUniform3iv");
+        _glUniform4iv = (delegate* unmanaged<int, int, int*, void>)Load("glUniform4iv");
+        _glUniform1fv = (delegate* unmanaged<int, int, float*, void>)Load("glUniform1fv");
+        _glUniform2fv = (delegate* unmanaged<int, int, float*, void>)Load("glUniform2fv");
+        _glUniformMatrix2fv = (delegate* unmanaged<int, int, byte, float*, void>)Load("glUniformMatrix2fv");
+        _glUniformMatrix3fv = (delegate* unmanaged<int, int, byte, float*, void>)Load("glUniformMatrix3fv");
+        _glPolygonOffset = (delegate* unmanaged<float, float, void>)Load("glPolygonOffset");
+        _glDrawBuffers = (delegate* unmanaged<int, uint*, void>)Load("glDrawBuffers");
+        _glDrawArrays = (delegate* unmanaged<uint, int, int, void>)Load("glDrawArrays");
+        _glGenSamplers = (delegate* unmanaged<int, uint*, void>)Load("glGenSamplers");
+        _glSamplerParameteri = (delegate* unmanaged<uint, uint, int, void>)Load("glSamplerParameteri");
+        _glDisableVertexAttribArray = (delegate* unmanaged<uint, void>)Load("glDisableVertexAttribArray");
     }
 
     static nint Load(string name)
@@ -209,6 +237,20 @@ internal static unsafe class Gl
     public static void glUniform1f(int location, float value) => _glUniform1f(location, value);
     public static void glUniform2f(int location, float x, float y) => _glUniform2f(location, x, y);
     public static void glDrawElements(uint mode, int count, uint type, nint offset) => _glDrawElements(mode, count, type, offset);
+    public static void glUniform1iv(int location, int count, int* value) => _glUniform1iv(location, count, value);
+    public static void glUniform2iv(int location, int count, int* value) => _glUniform2iv(location, count, value);
+    public static void glUniform3iv(int location, int count, int* value) => _glUniform3iv(location, count, value);
+    public static void glUniform4iv(int location, int count, int* value) => _glUniform4iv(location, count, value);
+    public static void glUniform1fv(int location, int count, float* value) => _glUniform1fv(location, count, value);
+    public static void glUniform2fv(int location, int count, float* value) => _glUniform2fv(location, count, value);
+    public static void glUniformMatrix2fv(int location, int count, byte transpose, float* value) => _glUniformMatrix2fv(location, count, transpose, value);
+    public static void glUniformMatrix3fv(int location, int count, byte transpose, float* value) => _glUniformMatrix3fv(location, count, transpose, value);
+    public static void glPolygonOffset(float factor, float units) => _glPolygonOffset(factor, units);
+    public static void glDrawBuffers(int n, uint* bufs) => _glDrawBuffers(n, bufs);
+    public static void glDrawArrays(uint mode, int first, int count) => _glDrawArrays(mode, first, count);
+    public static void glGenSamplers(int n, uint* samplers) => _glGenSamplers(n, samplers);
+    public static void glSamplerParameteri(uint sampler, uint pname, int param) => _glSamplerParameteri(sampler, pname, param);
+    public static void glDisableVertexAttribArray(uint index) => _glDisableVertexAttribArray(index);
 #else
     /// <summary>GL ES 3 / WebGL2: the shaders are GLSL ES 300 as written.</summary>
     public static readonly bool Desktop = false;
@@ -278,6 +320,20 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glUniform1f(int location, float value);
     [DllImport(Lib)] public static extern void glUniform2f(int location, float x, float y);
     [DllImport(Lib)] public static extern void glDrawElements(uint mode, int count, uint type, nint offset);
+    [DllImport(Lib)] public static extern void glUniform1iv(int location, int count, int* value);
+    [DllImport(Lib)] public static extern void glUniform2iv(int location, int count, int* value);
+    [DllImport(Lib)] public static extern void glUniform3iv(int location, int count, int* value);
+    [DllImport(Lib)] public static extern void glUniform4iv(int location, int count, int* value);
+    [DllImport(Lib)] public static extern void glUniform1fv(int location, int count, float* value);
+    [DllImport(Lib)] public static extern void glUniform2fv(int location, int count, float* value);
+    [DllImport(Lib)] public static extern void glUniformMatrix2fv(int location, int count, byte transpose, float* value);
+    [DllImport(Lib)] public static extern void glUniformMatrix3fv(int location, int count, byte transpose, float* value);
+    [DllImport(Lib)] public static extern void glPolygonOffset(float factor, float units);
+    [DllImport(Lib)] public static extern void glDrawBuffers(int n, uint* bufs);
+    [DllImport(Lib)] public static extern void glDrawArrays(uint mode, int first, int count);
+    [DllImport(Lib)] public static extern void glGenSamplers(int n, uint* samplers);
+    [DllImport(Lib)] public static extern void glSamplerParameteri(uint sampler, uint pname, int param);
+    [DllImport(Lib)] public static extern void glDisableVertexAttribArray(uint index);
 #endif
 }
 #endif

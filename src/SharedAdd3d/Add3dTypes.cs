@@ -1,6 +1,7 @@
 #nullable disable
 using System.Numerics;
 using DrawnUi;
+using DrawnUi.Draw;
 
 namespace DrawnUi.Add3d;
 
@@ -17,6 +18,73 @@ public enum Look
 
     /// <summary>Each color as it is, no shading: an illustration (with an outline).</summary>
     Flat
+}
+
+/// <summary>How lit colors become screen colors (three.js toneMapping), after <c>Exposure</c>.</summary>
+public enum ToneMapping
+{
+    /// <summary>As they are, clipped at white (the default).</summary>
+    None,
+
+    /// <summary>The ACES filmic curve (three.js ACESFilmicToneMapping): a bright sun and deep shadows in one image,
+    /// highlights rolling off instead of clipping.</summary>
+    AcesFilmic,
+}
+
+/// <summary>The kinds of <see cref="Fog"/>.</summary>
+public enum FogKind
+{
+    None,
+    Linear,
+    Exp2,
+}
+
+/// <summary>
+/// Distance fog (three.js Fog / FogExp2): far surfaces fade toward the fog color, as air does over a city or a landscape.
+/// Distances in the units of the model and its <see cref="Camera3D"/>; drawn where the eye has a position (an app
+/// camera, a model viewer). Same as DrawnUI for Rust's <c>Fog</c>.
+/// </summary>
+public readonly record struct Fog(FogKind Kind, Color Color, float Near, float Far, float Density)
+{
+    /// <summary>No fog (the default).</summary>
+    public static Fog None => default;
+
+    /// <summary>Clear up to <paramref name="near"/>, fully the fog color from <paramref name="far"/> on, a straight blend between.</summary>
+    public static Fog Linear(Color color, float near, float far) => new(FogKind.Linear, color, near, far, 0);
+
+    /// <summary>Thicker with distance, never fully clear: 1 - exp(-(density * distance)^2).</summary>
+    public static Fog Exp2(Color color, float density) => new(FogKind.Exp2, color, 0, 0, density);
+}
+
+/// <summary>
+/// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
+/// y up as in glTF): where it is, the point it looks at, its vertical field of view in degrees, how near and far it sees.
+/// Same as DrawnUI for Rust's <c>Camera3D</c>.
+/// </summary>
+public readonly record struct Camera3D(Vector3 Position, Vector3 LookAt, float FovDeg, float Near, float Far)
+{
+    /// <summary>
+    /// One frame of a camera trailing <paramref name="target"/>: it glides toward target + offset and turns toward
+    /// target, <paramref name="stiffness"/> per second (about 5: catches up in under a second), the same on any frame
+    /// rate. Call it each frame with the frame's seconds, then set <see cref="SkiaModel3D.Camera"/>.
+    /// </summary>
+    public Camera3D Follow(Vector3 target, Vector3 offset, float seconds, float stiffness)
+    {
+        var k = 1 - MathF.Exp(-MathF.Max(stiffness, 0) * MathF.Max(seconds, 0));
+        return this with { Position = Vector3.Lerp(Position, target + offset, k), LookAt = Vector3.Lerp(LookAt, target, k) };
+    }
+
+    /// <summary>The scene seen through it at this width / height.</summary>
+    internal Matrix4x4 ViewProj(float aspect)
+    {
+        var toward = LookAt - Position;
+        toward = toward.LengthSquared() > 0 ? Vector3.Normalize(toward) : -Vector3.UnitZ;
+        // Looking straight up or down: z is up on screen instead of y.
+        var up = Vector3.Cross(toward, Vector3.UnitY).LengthSquared() < 1e-6f ? -Vector3.UnitZ * MathF.Sign(toward.Y) : Vector3.UnitY;
+        var near = MathF.Max(Near, 1e-4f);
+        return Matrix4x4.CreateLookAt(Position, Position + toward, up)
+            * Math3D.PerspectiveGl(Math3D.Radians(Math.Clamp(FovDeg, 1, 179)), aspect, near, MathF.Max(Far, near * 1.001f));
+    }
 }
 
 /// <summary>
@@ -87,6 +155,8 @@ internal struct MaterialOverride
     public bool HasRoughness;
     /// <summary>0 glossy .. 1 matte, in place of the file's roughness.</summary>
     public float Roughness;
+    /// <summary>The material's own SkSL slots over the control's (SetMaterialGlowShader, ...), null = none.</summary>
+    public Slots Shaders;
 }
 
 /// <summary>
@@ -240,6 +310,190 @@ internal struct RenderItem
     public Matrix4x4[] Pose;
     public bool[] Hidden;
     public MaterialOverride[] Materials;
+    /// <summary>World to the lights' space: field space for a layer's object, the model's own axes renamed for a model.</summary>
+    public Matrix4x4 Field;
+    /// <summary>iMouse of its slots (fragCoord units).</summary>
+    public Vector4 Mouse;
+}
+
+/// <summary>
+/// The SkSL slots of a control (each material may set its own over them) and what they read: the virtual size
+/// (fragCoord = uv * size, iResolution = size), iTime in seconds, the app's uniforms and the images given for
+/// <c>uniform shader</c> children.
+/// </summary>
+internal sealed class ShaderInputs
+{
+    public Slots Slots = Slots.Empty;
+    public Vector2 Size = new(512, 512);
+    public float Time;
+    public readonly List<(string Name, float[] Values)> Uniforms = new();
+    public readonly List<(string Name, Texture3D Image)> Images = new();
+    /// <summary>The app's lights as set, for the shadows they cast; empty = the look's own light.</summary>
+    public IReadOnlyList<Light> Lights = Array.Empty<Light>();
+
+    public void SetUniform(string name, float[] values)
+    {
+        for (var i = 0; i < Uniforms.Count; i++)
+            if (Uniforms[i].Name == name)
+            {
+                Uniforms[i] = (name, values);
+                return;
+            }
+        Uniforms.Add((name, values));
+    }
+
+    public void SetImage(string name, Texture3D image)
+    {
+        Images.RemoveAll(i => i.Name == name);
+        if (image != null)
+            Images.Add((name, image));
+    }
+
+    /// <summary>The app's lights; none = the look's own light again.</summary>
+    public void SetLights(IReadOnlyList<Light> lights)
+    {
+        Lights = lights?.ToArray() ?? Array.Empty<Light>();
+        Slots = Slots.WithLit(Lights.Count > 0);
+        foreach (var (name, values) in DrawnUi.Draw.Lights.Uniforms(Lights))
+            SetUniform(name, values);
+    }
+
+    /// <summary>A slot reads <paramref name="name"/> (iTime: the surface moves with time).</summary>
+    public bool Reads(string name, MaterialOverride[] materials)
+    {
+        if (Slots.Reads(name))
+            return true;
+        if (materials != null)
+            foreach (var m in materials)
+                if (m.Shaders != null && m.Shaders.Reads(name))
+                    return true;
+        return false;
+    }
+}
+
+/// <summary>A light casting shadows.</summary>
+internal struct Caster
+{
+    /// <summary>Its index among the app's lights as the light library counts them (Sky not counted); -1 = the look's own key light.</summary>
+    public int Light;
+    /// <summary>Field space to its depth map's clip space.</summary>
+    public Matrix4x4 ViewProj;
+    /// <summary>How far a point moves along its normal before the test, field units: about a texel and a half of the map there.</summary>
+    public float Bias;
+}
+
+/// <summary>
+/// A control's shadows: the lights casting them, how soft their edges are, and the floor under the objects that shows
+/// only their shadows. Everything in field space (the lights' space). Same as DrawnUI for Rust's <c>render::Shadows</c>.
+/// </summary>
+internal sealed class Shadows3D
+{
+    /// <summary>Lights casting shadows at most, per control: the first sun and the first spot.</summary>
+    public const int MaxCasters = 2;
+
+    /// <summary>The look's own key light, toward it, in world space.</summary>
+    public static readonly Vector3 OwnLight = Vector3.Normalize(new Vector3(0.4f, 0.8f, 0.6f));
+
+    public Caster[] Casters;
+    /// <summary>The side of each depth map, texels: about 1.5 per pixel of the control, 512 to 2048.</summary>
+    public int Map;
+    /// <summary>Edge softness: the depth map read at 4 x 4 points this many texels apart.</summary>
+    public float Soft;
+    /// <summary>The floor's darkness under a full shadow (0 = no floor), its corners in field space, field space to world.</summary>
+    public float Ground;
+    public Vector3[] GroundQuad;
+    public Matrix4x4 GroundToWorld;
+
+    /// <summary>
+    /// The shadows of objects within <paramref name="lo"/>..<paramref name="hi"/> (field space) lit by
+    /// <paramref name="lights"/> (field space; empty = the look's own key light, <paramref name="ownLight"/> toward
+    /// it): a shadow map for the first directional light and the first spot. <paramref name="soft"/> 0 (hard) to 1;
+    /// <paramref name="ground"/> the floor's darkness, 0 = none.
+    /// </summary>
+    public static Shadows3D Of(IReadOnlyList<Light> lights, Vector3 ownLight, Vector3 lo, Vector3 hi, float soft, float ground, in Matrix4x4 groundToWorld, int width, int height)
+    {
+        var center = (lo + hi) * 0.5f;
+        var radius = MathF.Max((hi - lo).Length() * 0.5f, 1e-4f);
+        var map = Math.Clamp((int)System.Numerics.BitOperations.RoundUpToPowerOf2((uint)Math.Max(1, Math.Max(width, height) * 3 / 2)), 512, 2048);
+        float Bias(float extent) => extent / map * 1.5f;
+        static Vector3 Up(Vector3 d) => MathF.Abs(d.Z) < 0.95f ? Vector3.UnitZ : Vector3.UnitY;
+        static Vector3 Unit(Vector3 v, Vector3 or) => v.LengthSquared() > 1e-12f ? Vector3.Normalize(v) : or;
+        Caster Sun(Vector3 toLight, int light)
+        {
+            var l = Unit(toLight, Vector3.UnitZ);
+            var view = Matrix4x4.CreateLookAt(center + l * radius * 3, center, Up(l));
+            // Deep enough to reach the floor where long shadows fall.
+            return new Caster { Light = light, ViewProj = view * Math3D.OrthographicGl(-radius, radius, -radius, radius, radius * 0.5f, radius * 14), Bias = Bias(2 * radius) };
+        }
+        Caster Spot(Vector3 position, Vector3 direction, float range, float outer, int light)
+        {
+            var d = Unit(direction, -Vector3.UnitZ);
+            var distance = (center - position).Length();
+            var far = range > 0 ? range : distance + radius * 8;
+            var near = MathF.Max(far * 0.002f, radius * 0.01f);
+            var fov = Math3D.Radians(Math.Clamp(outer * 2 + 4, 10, 160));
+            var view = Matrix4x4.CreateLookAt(position, position + d, Up(d));
+            return new Caster { Light = light, ViewProj = view * Math3D.PerspectiveGl(fov, 1, near, far), Bias = Bias(2 * MathF.Max(distance, radius) * MathF.Tan(fov * 0.5f)) };
+        }
+        var casters = new List<Caster>();
+        bool haveSun = false, haveSpot = false;
+        var index = 0;
+        foreach (var light in lights)
+        {
+            if (index == DrawnUi.Draw.Lights.Max)
+                break;
+            if (light.Kind == LightKind.Sky)
+                continue;
+            if (light.Kind == LightKind.Directional && !haveSun)
+            {
+                haveSun = true;
+                casters.Add(Sun(-light.Direction, index));
+            }
+            else if (light.Kind == LightKind.Spot && !haveSpot)
+            {
+                haveSpot = true;
+                casters.Add(Spot(light.Position, light.Direction, light.Range, light.Outer, index));
+            }
+            index++;
+        }
+        if (lights.Count == 0)
+            casters.Add(Sun(ownLight, -1));
+        float x = center.X, y = center.Y, z = lo.Z, r = radius * 6;
+        return new Shadows3D
+        {
+            Casters = casters.ToArray(),
+            Map = map,
+            // Reads up to 3 texels apart stay smooth (each is itself a 2 x 2 comparison); farther, steps show.
+            Soft = 0.5f + 2.5f * Math.Clamp(soft, 0, 1),
+            Ground = ground,
+            GroundQuad = new[] { new Vector3(x - r, y - r, z), new Vector3(x + r, y - r, z), new Vector3(x + r, y + r, z), new Vector3(x - r, y + r, z) },
+            GroundToWorld = groundToWorld,
+        };
+    }
+
+    /// <summary>The box around lo..hi moved by <paramref name="m"/>.</summary>
+    public static (Vector3 Lo, Vector3 Hi) Moved(in Matrix4x4 m, Vector3 lo, Vector3 hi)
+    {
+        var a = new Vector3(float.MaxValue);
+        var b = new Vector3(float.MinValue);
+        for (var i = 0; i < 8; i++)
+        {
+            var p = Vector3.Transform(new Vector3((i & 1) == 0 ? lo.X : hi.X, (i & 2) == 0 ? lo.Y : hi.Y, (i & 4) == 0 ? lo.Z : hi.Z), m);
+            a = Vector3.Min(a, p);
+            b = Vector3.Max(b, p);
+        }
+        return (a, b);
+    }
+}
+
+/// <summary>A control's shadows as set: on, the floor's darkness (0 = no floor), 0 = hard edges .. 1 = very soft.</summary>
+internal struct ShadowSettings
+{
+    public bool On;
+    public float Ground;
+    public float Soft;
+
+    public static ShadowSettings Default => new() { Ground = 0.35f, Soft = 0.5f };
 }
 
 /// <summary>How a control draws its objects: the look, and an outline around every shape.</summary>
@@ -252,6 +506,15 @@ internal struct RenderStyle
     public Vector4 OutlineColor;
     /// <summary>Samples per pixel asked for (smooth edges); 1 or 0 = none. The renderer uses at most what the GPU offers.</summary>
     public int Samples;
+    /// <summary>Tone mapping and exposure (1 = as lit).</summary>
+    public ToneMapping Tone;
+    public float Exposure;
+    /// <summary>Distance fog.</summary>
+    public Fog Fog;
+    /// <summary>The SkSL slots of the surfaces and their inputs; null = plain surfaces.</summary>
+    public ShaderInputs Shaders;
+    /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>
+    public Shadows3D Shadows;
 }
 
 /// <summary>A control's frame: the texture it draws into with its depth buffer, and the image Skia shows of it.</summary>
@@ -268,4 +531,8 @@ internal sealed class RenderTarget
     public object Native;
     public int Width, Height;
     public SkiaSharp.SKImage Image;
+    /// <summary>GL, with shadows: per casting light, a frame and its depth texture, their side, and what they show (null = to draw).</summary>
+    public uint[] ShadowFrames, ShadowDepths;
+    public int ShadowMapSize;
+    public long? ShadowKey;
 }

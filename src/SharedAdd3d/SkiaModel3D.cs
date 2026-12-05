@@ -17,7 +17,7 @@ namespace DrawnUi.Add3d;
 /// (<see cref="Tapped3D"/>). Drag to turn it. Needs an accelerated canvas (RenderingMode Accelerated), and no
 /// image cache on it or above it.
 /// </summary>
-public class SkiaModel3D : SkiaControl, IPrefetch3D
+public partial class SkiaModel3D : SkiaControl, IPrefetch3D
 {
     /// <summary>A node's own transform set from code: it replaces what the file and the animations give that part.</summary>
     struct NodeOverride
@@ -562,7 +562,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         var (w, h) = SizeInPoints();
         if (w <= 0 || h <= 0)
             return null;
-        var camera = Camera(w, h);
+        var camera = ViewCamera(w, h);
         var clip = Vector4.Transform(new Vector4(point, 1), camera);
         if (clip.W <= 1e-6f)
             return null;
@@ -731,7 +731,9 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         Update();
     }
 
-    bool WantsFrames => _scene != null && (_autoRotate != 0 || _reset < 1 || _player.Busy || TiltMoving || _flingYaw != 0 || _flingPitch != 0);
+    bool WantsFrames => _scene != null && (_autoRotate != 0 || _reset < 1 || _player.Busy || TiltMoving || _flingYaw != 0 || _flingPitch != 0
+                                         // a slot reading iTime moves with time
+                                         || _surface != null && _surface.Animates(_materials));
 
     /// <summary>The lean toward the pointer has not reached where the pointer says.</summary>
     bool TiltMoving
@@ -854,8 +856,10 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     }
 
     // a view nobody turns (no drag, no tilt, no auto turn) is fitted exactly as it is seen
-    Matrix4x4 Camera(float width, float height)
+    Matrix4x4 ViewCamera(float width, float height)
     {
+        if (_camera is { } app)
+            return app.ViewProj(width / MathF.Max(height, 1));
         var aspect = width / MathF.Max(height, 1);
         var (min, max) = FrameBox();
         if (!_orbit && _tilt == 0 && _autoRotate == 0)
@@ -959,7 +963,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         if (w <= 0 || h <= 0)
             return null;
         ComputePose();
-        var (from, dir) = Scene3D.Ray(Camera(w, h), x / w, y / h);
+        var (from, dir) = Scene3D.Ray(ViewCamera(w, h), x / w, y / h);
         if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t))
             return null;
         return new ModelHit(_scene.Nodes[node].Name, _scene.MaterialOf(node, primitive), from + dir * t);
@@ -1035,6 +1039,22 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
                 _multiTouch = false;
             switch (args.Type)
             {
+                // An app camera: only taps hit, the rest goes to the page around.
+                case TouchActionResult.Down when _camera != null && Tapped3D != null:
+                    base.ProcessGestures(args, apply);
+                    return this;
+                case TouchActionResult.Tapped when _camera != null && Tapped3D != null:
+                    {
+                        var p = PointInside(apply);
+                        if (HitTest(p.X, p.Y) is { } h3)
+                        {
+                            Tapped3D.Invoke(this, h3);
+                            return this;
+                        }
+                        break;
+                    }
+                case not TouchActionResult.Tapped when _camera != null:
+                    break;
                 case TouchActionResult.Pointer or TouchActionResult.Down or TouchActionResult.Panning when _tilt > 0:
                     {
                         if (args.Type == TouchActionResult.Down)
@@ -1157,6 +1177,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
             return;
         _drawn = true;
         _painted = true;
+        _frameNanos = ctx.Context.FrameTimeNanos;
         if (WantsFrames && _loop is not { IsRunning: true })
             UpdateTicking();
         if (_yaw != _shownYaw || _pitch != _shownPitch || _zoom != _shownZoom)
@@ -1187,9 +1208,11 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         _stale = false;
         _gpuReady = true;
         ComputePose();
-        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials };
-        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = _antialias ? 4 : 1 };
-        return Renderer3D.Draw(Superview, gr, _target, _items, 1, style, Camera(w, h), w, h);
+        var style = DaylightStyle(_look, _outlineWidth * scale, _outlineColor, _antialias, w, h, out var field);
+        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials, Field = field };
+        var image = Renderer3D.Draw(Superview, gr, _target, _items, 1, style, ViewCamera(w, h), w, h);
+        _surface?.Drawn(gr, _scene.Materials.Select((m, i) => ($"material '{m.Name}'", _materials[i])));
+        return image;
     }
 
     bool _gpuReady, _queued;
@@ -1200,7 +1223,11 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     {
         int w = (int)MathF.Round(MeasuredSize.Pixels.Width), h = (int)MathF.Round(MeasuredSize.Pixels.Height);
         if (_scene != null && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
+        {
+            // Its programs start compiling first: the driver builds them side by side.
+            _surface?.Prepare(gr, _materials);
             Render(gr, w, h, RenderingScale);
+        }
     }
 
     /// <inheritdoc />
@@ -1239,12 +1266,14 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         base.SuperViewChanged();
         // its GPU images go the moment its canvas leaves the screen
         (_watch ??= new CanvasWatch(_target, () => _stale = true)).Follow(Superview);
+        _surface?.Follow(Superview);
     }
 
     /// <inheritdoc />
     public override void OnDisposing()
     {
         _watch?.Follow(null);
+        _surface?.Follow(null);
         _loop?.Dispose();
         _loop = null;
         Renderer3D.Release(_target);

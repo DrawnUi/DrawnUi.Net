@@ -1,0 +1,95 @@
+using System.Numerics;
+using DrawnUi.Add3d;
+using DrawnUi.Draw;
+using Xunit;
+
+namespace DrawnUi.Net.Tests.Add3d;
+
+/// <summary>The SkSL slot translator, the light uniforms and the shadow casters: the CPU side of the daylight block.</summary>
+public class DaylightTests
+{
+    [Fact]
+    public void Slot_hoists_uniforms_and_renames_its_names()
+    {
+        var decls = new List<Decl>();
+        var code = Shaders3D.SlotCode(Slot.Glow, """
+            uniform float iTime;
+            uniform shader iImage1;
+            uniform float2 uA, uB[3];
+            float wave(float x) { return sin(x + iTime); }
+            half4 main(float2 p) { return iImage1.eval(p) * wave(p.x); }
+            """, decls);
+
+        Assert.Equal(new[] { "iTime", "iImage1", "uA", "uB" }, decls.Select(d => d.Name));
+        Assert.Equal("[3]", decls.Single(d => d.Name == "uB").Array);
+        Assert.Contains("#define main dui_glow\n", code);
+        Assert.Contains("#define wave dui_glow_wave\n", code);
+        Assert.Contains("#undef wave\n", code);
+        Assert.Contains("dui_eval(iImage1, p)", code);
+        // The uniforms are blanked out of the body, lines kept.
+        Assert.DoesNotContain("uniform", code);
+        Assert.Equal("uniform sampler2D iImage1;\n", Shaders3D.GlslDeclarations(decls.Where(d => d.Name == "iImage1")));
+    }
+
+    [Fact]
+    public void Slots_compare_by_content_and_material_slots_override()
+    {
+        var a = Slots.Empty.Set(Slot.Glow, "g").Set(Slot.Color, "c");
+        var b = Slots.Empty.Set(Slot.Color, "c").Set(Slot.Glow, "g");
+        Assert.Equal(a, b);
+        Assert.Equal(a.GetHashCode(), b.GetHashCode());
+        var material = Slots.Empty.Set(Slot.Color, "m");
+        var over = a.With(material);
+        Assert.Equal("g", over[Slot.Glow]);
+        Assert.Equal("m", over[Slot.Color]);
+        // asked per surface per frame: the same answer object again
+        Assert.Same(over, a.With(material));
+        Assert.NotEqual(a, a.WithLit(true));
+    }
+
+    [Fact]
+    public void Light_uniforms_skip_the_sky_and_carry_it_apart()
+    {
+        var lights = new[]
+        {
+            Light.Directional(new Vector3(0, 0, -1), Colors.White, 2),
+            Light.Sky(Colors.Blue, Colors.Gray),
+            Light.Spot(new Vector3(0, 0, 5), new Vector3(0, 0, -1), Colors.Red, 1, 10, 10, 20),
+        };
+        var u = Lights.Uniforms(lights).ToDictionary(p => p.Name, p => p.Values);
+        Assert.Equal(2, u["iLightCount"][0]);
+        Assert.Equal(2, u["iLightKind"][1]);
+        // white, intensity 2, linear
+        Assert.Equal(2, u["iLightColor"][0], 3);
+        Assert.Equal(1, u["iSkyTop"][2], 3);
+    }
+
+    [Fact]
+    public void Shadows_cast_from_the_first_sun_and_spot_or_the_own_light()
+    {
+        var lo = new Vector3(-1);
+        var hi = new Vector3(1);
+        var own = Shadows3D.Of(Array.Empty<Light>(), Shadows3D.OwnLight, lo, hi, 0.5f, 0.35f, Matrix4x4.Identity, 400, 300);
+        Assert.Single(own.Casters);
+        Assert.Equal(-1, own.Casters[0].Light);
+        Assert.Equal(1024, own.Map);
+
+        var lights = new[]
+        {
+            Light.Sky(Colors.Blue, Colors.Gray),
+            Light.Point(Vector3.Zero, Colors.White),
+            Light.Directional(new Vector3(0, 0, -1), Colors.White),
+            Light.Directional(new Vector3(1, 0, -1), Colors.White),
+            Light.Spot(new Vector3(0, 0, 5), new Vector3(0, 0, -1), Colors.White, 1, 10, 10, 20),
+        };
+        var s = Shadows3D.Of(lights, Shadows3D.OwnLight, lo, hi, 1, 0, Matrix4x4.Identity, 100, 100);
+        // light indices count lights without the sky: point 0, sun 1, second sun 2, spot 3
+        Assert.Equal(new[] { 1, 3 }, s.Casters.Select(c => c.Light));
+        Assert.Equal(512, s.Map);
+        Assert.Equal(3, s.Soft, 3);
+        // the scene's center lands inside the sun's depth map
+        var c = Vector4.Transform(new Vector4(0, 0, 0, 1), s.Casters[0].ViewProj);
+        Assert.InRange(c.X / c.W, -1, 1);
+        Assert.InRange(c.Z / c.W, -1, 1);
+    }
+}

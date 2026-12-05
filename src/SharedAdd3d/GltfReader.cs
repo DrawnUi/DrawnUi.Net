@@ -5,7 +5,7 @@ using SkiaSharp;
 
 namespace DrawnUi.Add3d;
 
-// ponytail: base color factor and texture only (no normal, metallic-roughness or emissive maps), no morph targets,
+// ponytail: no morph targets,
 // no sparse accessors, vertex colors ignored, CUBICSPLINE samplers read as linear. Add them when a model needs them.
 internal sealed partial class Scene3D
 {
@@ -150,13 +150,39 @@ internal sealed partial class Scene3D
                 if (pbr.TryGetProperty("roughnessFactor", out var rough) && rough.ValueKind == JsonValueKind.Number)
                     material.Roughness = Math.Clamp(rough.GetSingle(), 0, 1);
                 if (pbr.TryGetProperty("baseColorTexture", out var bct))
-                {
-                    var texture = Int(bct, "index");
-                    if (texture >= 0 && texture < _textures.Length)
-                        material.Texture = Int(_textures[texture], "source");
-                }
+                    material.Texture = Source(bct);
+                material.Metallic = pbr.TryGetProperty("metallicFactor", out var metal) && metal.ValueKind == JsonValueKind.Number ? Math.Clamp(metal.GetSingle(), 0, 1) : 1;
+                if (pbr.TryGetProperty("metallicRoughnessTexture", out var mrt))
+                    material.MetalRoughMap = Source(mrt);
+            }
+            else
+                material.Metallic = 1;
+            if (m.TryGetProperty("normalTexture", out var nt))
+            {
+                material.NormalMap = Source(nt);
+                material.NormalScale = nt.TryGetProperty("scale", out var scale) && scale.ValueKind == JsonValueKind.Number ? scale.GetSingle() : 1;
+            }
+            if (m.TryGetProperty("occlusionTexture", out var ot))
+            {
+                material.OcclusionMap = Source(ot);
+                material.OcclusionStrength = ot.TryGetProperty("strength", out var strength) && strength.ValueKind == JsonValueKind.Number ? strength.GetSingle() : 1;
+            }
+            if (m.TryGetProperty("emissiveTexture", out var et))
+                material.EmissiveMap = Source(et);
+            if (Floats(m, "emissiveFactor") is { Length: 3 } e)
+            {
+                var k = m.TryGetProperty("extensions", out var ext) && ext.TryGetProperty("KHR_materials_emissive_strength", out var es)
+                    && es.TryGetProperty("emissiveStrength", out var v) && v.ValueKind == JsonValueKind.Number ? v.GetSingle() : 1;
+                material.Emissive = new Vector3(e[0], e[1], e[2]) * k;
             }
             return material;
+        }
+
+        /// <summary>The image a texture reference ({"index": n}) shows, -1 = none.</summary>
+        int Source(JsonElement reference)
+        {
+            var texture = Int(reference, "index");
+            return texture >= 0 && texture < _textures.Length ? Int(_textures[texture], "source") : -1;
         }
 
         Primitive3D[] ReadMesh(JsonElement mesh)
@@ -177,6 +203,7 @@ internal sealed partial class Scene3D
                 var uv = Int(attributes, "TEXCOORD_0");
                 var joints = Int(attributes, "JOINTS_0");
                 var weights = Int(attributes, "WEIGHTS_0");
+                var tangent = Int(attributes, "TANGENT");
                 var indices = Int(p, "indices");
                 var primitive = new Primitive3D
                 {
@@ -187,7 +214,10 @@ internal sealed partial class Scene3D
                     Weights = weights >= 0 ? Vectors4(weights) : System.Array.Empty<Vector4>(),
                     Indices = indices >= 0 ? Accessor(indices, 1).Select(x => (uint)x).ToArray() : Enumerable.Range(0, n).Select(x => (uint)x).ToArray(),
                     Material = Int(p, "material"),
+                    Tangents = tangent >= 0 ? Vectors4(tangent) : System.Array.Empty<Vector4>(),
                 };
+                if (primitive.Tangents.Length != n)
+                    primitive.Tangents = System.Array.Empty<Vector4>();
                 if (primitive.Normals.Length != n)
                     primitive.Normals = Enumerable.Repeat(Vector3.UnitY, n).ToArray();
                 if (primitive.Uvs.Length != n)

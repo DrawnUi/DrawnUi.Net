@@ -18,9 +18,14 @@
     <Compile Include="$(MSBuildThisFileDirectory)GltfReader.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Player3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shapes3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shaders3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Gl.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Renderer3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaModel3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkiaModel3D.Daylight.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.Daylight.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Surface3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Warmup3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Prefetch3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)CanvasWatch.cs" />

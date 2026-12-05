@@ -31,6 +31,8 @@ internal sealed class Primitive3D
     /// <summary>Joint indices as floats, empty when not skinned.</summary>
     public Vector4[] Joints = Array.Empty<Vector4>();
     public Vector4[] Weights = Array.Empty<Vector4>();
+    /// <summary>glTF TANGENT (xyz, w = the bitangent's sign); empty = none, the normal map takes its frame from the texture coordinates.</summary>
+    public Vector4[] Tangents = Array.Empty<Vector4>();
     public uint[] Indices;
     public int Material = -1;
 
@@ -48,6 +50,15 @@ internal sealed class Material3D
     public float Roughness = 1;
     public bool DoubleSided;
     public bool Blend;
+    /// <summary>glTF metallicFactor (1 when a file leaves it out; 0 for shapes made in code).</summary>
+    public float Metallic;
+    /// <summary>The maps besides the base color, images by index in <see cref="Scene3D.Images"/>, -1 = none: tangent-space
+    /// normals (times <see cref="NormalScale"/>), metallic (blue) and roughness (green), light given off (sRGB, times
+    /// <see cref="Emissive"/>), ambient occlusion (red, <see cref="OcclusionStrength"/> of it shows).</summary>
+    public int NormalMap = -1, MetalRoughMap = -1, EmissiveMap = -1, OcclusionMap = -1;
+    public float NormalScale = 1, OcclusionStrength = 1;
+    /// <summary>Light the surface gives off, linear.</summary>
+    public Vector3 Emissive;
 }
 
 internal sealed class Image3D
