@@ -6,6 +6,7 @@
 
 Save under `~/.claude/skills/<name>/SKILL.md` (or your agent's skill folder) to teach your agent DrawnUI. Some skills are multi-file bundles — if a SKILL.md links to `references/*.md`, fetch those alongside it into the same folder, keeping the relative paths.
 
+- [DrawnUI for Rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md): cross-platform Rust GUI apps with the `drawnui` crate: setup, builders, desktop, Android, iOS and browser builds
 - [DrawnUI framework skill](https://drawnui.net/skills/drawnui/SKILL.md): controls, layouts, caching, gestures, virtualization — deep framework guidance
 - [DrawnUI fluent C# skill](https://drawnui.net/skills/drawnui-fluent/SKILL.md): fluent code-behind composition patterns for building UI in C#
 - [DrawnUI game dev skill](https://drawnui.net/skills/drawnui-game/SKILL.md): games on DrawnUi.Gaming.DrawnGame — game loop, sprite pooling, collision, input, MAUI+Blazor project templates, WASM startup optimization
@@ -45,7 +46,7 @@ DrawnUI for React (npm `drawnui-react`) is the same engine in TypeScript on Canv
 
 ## DrawnUI for Rust
 
-DrawnUI for Rust (crate `drawnui`) is the same engine in Rust on Skia (rust-skia), for Windows, macOS, Linux, iOS, Android and the browser (WebAssembly). Same controls and rules as the .NET version, with Rust names and fluent builders, preview.
+DrawnUI for Rust (crate `drawnui`, stable since 1.0, MIT) is a cross-platform GUI for Rust: one Rust source builds desktop apps for Windows, macOS and Linux, mobile apps for Android and iOS, and web apps in the browser (WebAssembly). Every control is drawn by Skia (rust-skia), so the app looks the same everywhere. Same controls and rules as the .NET version, with Rust names and fluent builders. Coding agents build DrawnUI Rust apps with the drawnui-rust skill below, from `cargo add drawnui` to the browser and Android builds.
 
 - [DrawnUI for Rust overview](https://drawnui.net/articles/rust/index.html)
 - [Source](https://github.com/DrawnUi/DrawnUi.Rust)
