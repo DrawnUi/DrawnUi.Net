@@ -1,3 +1,7 @@
+---
+description: "Gradients in DrawnUI for shapes, text and SVG icons: gradient types, how to apply them, and ready examples for common UI designs."
+---
+
 # Using Gradients in DrawnUi
 
 DrawnUi provides gradient support for shapes, text, and SVG icons, enabling visually rich and modern UI designs. This article covers the types of gradients available, how to apply them, and practical examples for common scenarios.

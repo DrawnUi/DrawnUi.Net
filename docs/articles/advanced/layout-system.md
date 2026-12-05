@@ -1,3 +1,7 @@
+---
+description: "Inside DrawnUI's layout system: how measure and arrange work, and how to extend it with your own layout types."
+---
+
 # Layout System Architecture
 
 This article covers the internal architecture of DrawnUi's layout system, designed for developers who want to understand how layouts work under the hood or extend the system with custom layout types.

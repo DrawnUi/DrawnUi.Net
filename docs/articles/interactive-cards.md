@@ -1,3 +1,7 @@
+---
+description: "Tutorial: an animated, interactive card gallery in DrawnUI with smooth animations, visual effects and touch interactions."
+---
+
 # Interactive Cards Tutorial
 
 Ready for something **impressive**? Let's build an animated, interactive card gallery that showcases the true power of DrawnUI! You'll create smooth animations, beautiful visual effects, and responsive touch interactions - all with better performance than native controls.

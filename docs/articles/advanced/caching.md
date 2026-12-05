@@ -1,3 +1,7 @@
+---
+description: "DrawnUI caching explained: Operations, Image, GPU and other cache types that skip repainting controls every frame, and how to pick one for 60 FPS."
+---
+
 # Caching System
 
 DrawnUI uses a render-object caching system to avoid re-painting controls every frame. Understanding it is essential for hitting 60fps on complex UIs.

@@ -1,3 +1,7 @@
+---
+description: "Create your first DrawnUI app for .NET MAUI from scratch in a few minutes: install the package, add a canvas and draw your first controls."
+---
+
 # Your First DrawnUI App
 
 This quickstart guide will help you create your first DrawnUi.Maui application from scratch in just a few minutes.

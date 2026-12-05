@@ -1,3 +1,7 @@
+---
+redirect_url: maui/getting-started.html
+---
+
 # Getting Started moved
 
 <script>

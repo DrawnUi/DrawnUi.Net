@@ -1,3 +1,7 @@
+---
+description: "Make Skia-drawn controls accessible in DrawnUI for .NET: roles, names, values, keyboard focus and screen readers, from the virtual tree DrawnUI keeps for you."
+---
+
 # Accessibility
 
 DrawnUI draws controls into a Skia surface. It does not create native controls, so screen readers and keyboard navigation need a parallel, virtual description of what is on screen. DrawnUI keeps that description for you and gives it to the accessibility system of each platform.

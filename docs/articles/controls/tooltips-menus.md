@@ -1,3 +1,7 @@
+---
+description: "Tooltips and context menus for drawn desktop apps: hints on any control under the mouse and popup windows for context menus and dropdowns."
+---
+
 # Tooltips and Menus
 
 Desktop apps expect two things from every control under the mouse: a short hint when the mouse rests on it, and a

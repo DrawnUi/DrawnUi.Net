@@ -1,3 +1,7 @@
+---
+description: "DrawnUI fluent C# extensions: build drawn UI in code with inline controls, Assign, Observe, OnTapped and layout helpers, no XAML required."
+---
+
 # DrawnUI Fluent C# Extensions - Developer Guide 🚀
 
 version 1.5a

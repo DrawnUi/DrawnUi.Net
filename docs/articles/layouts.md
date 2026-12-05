@@ -1,3 +1,7 @@
+---
+description: "Layouts in DrawnUI: SkiaLayout types for stacks, rows, grids and wrap, plus specialized layouts, for fast and flexible drawn UI."
+---
+
 # Layouts in DrawnUI
 
 DrawnUI provides powerful layout controls based on the `SkiaLayout` class for organizing and positioning UI elements efficiently. The core `SkiaLayout` supports various layout types through its `Type` property, and there are specialized derived classes for convenience.

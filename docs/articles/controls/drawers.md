@@ -1,3 +1,7 @@
+---
+description: "SkiaDrawer: sliding panels that open from any edge of the screen, with gestures and animation, for menus, sheets and side panels."
+---
+
 # Drawer Controls
 
 DrawnUI provides powerful drawer controls for creating sliding panels that can appear from any edge of the screen. This article covers the drawer components available in the framework.

@@ -1,3 +1,8 @@
+---
+description: "DrawnUi.Web runs DrawnUI in the browser as pure WebAssembly, without Blazor: a C# app drawing Skia controls on an HTML canvas."
+title: "C# WebAssembly UI without Blazor"
+---
+
 # DrawnUi.Web (Pure WebAssembly)
 
 `DrawnUi.Web` runs DrawnUI directly in the browser as a **pure .NET WebAssembly app — no Blazor**.

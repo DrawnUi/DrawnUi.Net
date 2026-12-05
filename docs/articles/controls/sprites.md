@@ -1,3 +1,7 @@
+---
+description: "Sprite animations in DrawnUI: SkiaSprite sheets for frame animations in games and lively UI."
+---
+
 # Sprite Controls
 
 DrawnUi provides specialized controls for rendering sprite-based animations. This article covers the sprite animation components available in the framework.

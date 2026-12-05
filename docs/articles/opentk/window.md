@@ -1,3 +1,7 @@
+---
+description: "Two ways to host DrawnUI in an OpenTK window: let DrawnUI run the render loop, or draw into a loop you own."
+---
+
 # OpenTK Window Patterns
 
 Two integration patterns depending on whether you own the render loop.

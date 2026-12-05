@@ -1,3 +1,7 @@
+---
+description: "Common problems and fixes when using DrawnUI with OpenTK on Windows and Linux."
+---
+
 # OpenTK FAQ
 
 Common problems and fixes when using DrawnUI with OpenTK.

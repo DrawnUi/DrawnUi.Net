@@ -1,3 +1,7 @@
+---
+description: "DrawnUI button controls: SkiaButton with platform-specific styles, custom drawn content and tap handling, in XAML and fluent C#."
+---
+
 # Button Controls
 
 DrawnUi provides highly customizable button controls with platform-specific styling and support for custom content.

@@ -1,3 +1,7 @@
+---
+description: "Sample apps built with DrawnUI: real apps and demos for .NET MAUI, Blazor, WPF, OpenTK, React and Rust, with source and live links."
+---
+
 # Sample Apps
 
 Explore real-world applications and demo projects built with DrawnUI to see the framework in action.

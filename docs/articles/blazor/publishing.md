@@ -1,3 +1,7 @@
+---
+description: "Publish Blazor WebAssembly apps that run fast on every PC: AOT compilation and server compression, explained with a real DrawnUI game."
+---
+
 # Publishing Blazor WASM: AOT and Server Compression
 
 This article exists because of one very bad evening. A DrawnUI game that ran at 144 FPS on the dev machine was *barely playable* on a fresh PC — stuttering, freezing, feeling broken. And after we fixed that, the deploy made the site look completely dead for two minutes on first load. Both problems were self-inflicted, both are invisible on a developer machine, and both take five lines to fix once you know they exist.

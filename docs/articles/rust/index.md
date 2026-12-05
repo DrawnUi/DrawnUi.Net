@@ -1,8 +1,18 @@
-# DrawnUI for Rust
+---
+title: "Cross-Platform Rust GUI: Desktop, Mobile and Web"
+description: "Build rich, fluid UI in Rust from one source for Windows, macOS, Linux, Android, iOS and the browser. Every control drawn by Skia: lists, animations, shaders."
+ogTitle: "DrawnUI for Rust: cross-platform GUI drawn with Skia"
+ogImage: "https://drawnui.net/images/rust-banner.jpg"
+jsonLd: '{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DrawnUI for Rust","description":"UI engine for Rust GUI apps: every control drawn by Skia, one Rust source for Windows, macOS, Linux, Android, iOS and the browser.","url":"https://drawnui.net/articles/rust/","codeRepository":"https://github.com/DrawnUi/DrawnUi.Rust","programmingLanguage":"Rust","runtimePlatform":["Windows","macOS","Linux","Android","iOS","WebAssembly"],"license":"https://opensource.org/licenses/MIT","image":"https://drawnui.net/images/rust-banner.jpg","author":{"@type":"Person","name":"Nick Kovalsky","url":"https://taublast.github.io/about/"}}'
+---
 
-DrawnUI for Rust is the DrawnUI engine in Rust, drawing with [Skia](https://skia.org) through rust-skia. One Rust source runs on Windows, macOS, Linux, iOS, Android and in the browser (WebAssembly). Every control is drawn by Skia, so an app looks the same on a phone, a desktop and a web page.
+# DrawnUI for Rust: Cross-Platform GUI
 
-The crate is stable since version 1.0, on [crates.io](https://crates.io/crates/drawnui).
+![DrawnUI for Rust: Hello app on a desktop window, in a browser and on phones, and Dungeon Run game](../../images/rust-banner.jpg)
+
+**Build rich, fluid UI by drawing it, from one Rust source, on every screen.** DrawnUI for Rust is a UI engine for Rust GUI apps: every control is painted by [Skia](https://skia.org) on one hardware-accelerated canvas, on Windows, macOS, Linux, iOS, Android and in the browser (WebAssembly). Layouts, smooth lists, animations, shaders, 3D transforms, gestures, keyboard and screen readers come built in, and your app shows the same pixels on a phone, a desktop and a web page.
+
+The `drawnui` crate is MIT licensed and stable since version 1.0, on [crates.io](https://crates.io/crates/drawnui).
 
 - Source: [github.com/DrawnUi/DrawnUi.Rust](https://github.com/DrawnUi/DrawnUi.Rust)
 - Crate: [`drawnui`](https://crates.io/crates/drawnui) · API docs: [docs.rs/drawnui](https://docs.rs/drawnui)
@@ -11,6 +21,17 @@ The crate is stable since version 1.0, on [crates.io](https://crates.io/crates/d
 - Emulator made with it: [cpc.drawnui.net](https://cpc.drawnui.net) (DrawnCPC, Amstrad CPC 6128 emulator, [source](https://github.com/taublast/DrawnCPC))
 - Agent skill: [drawnui-rust/SKILL.md](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md)
 - Porting a .NET DrawnUI app to Rust: [drawnui-port-net-to-rust/SKILL.md](https://hellorust.drawnui.net/skills/drawnui-port-net-to-rust/SKILL.md)
+
+## Why DrawnUI for Rust
+
+- **Complete UI engine, ready to use.** Rendering, layouts, gestures, a full set of UI controls and the building blocks to make your own: everything you need to create pixel-perfect apps, out of the box.
+- **Same pixels everywhere.** Every control is drawn by Skia, so your app looks the same on a phone, a desktop and a web page.
+- **Smooth by design.** No garbage collector, so a scroll or an animation runs without collection pauses. Caches keep finished parts of the screen as pictures or GPU textures and draw them again instead of repainting them.
+- **Fast on the web.** Your code and Skia live in one WebAssembly module and talk directly, with no JavaScript in between.
+- **Fluent and familiar.** Plain Rust builders: compose the controls, `observe` your state, handle a tap in one line.
+- **Accessible.** Screen readers on every platform, keyboard navigation with a focus ring, values a screen reader reads and changes.
+- **AI-ready.** Ready-made AI skill teaches Claude Code, Codex, Cursor and other coding agents to build DrawnUI apps the right way, from the first `cargo new` to the browser and Android builds.
+- **Nothing to set up.** Add one dependency. Skia comes prebuilt for your platform.
 
 ## Install
 
@@ -31,7 +52,9 @@ That is the only dependency. The first build downloads Skia prebuilt for your pl
 
 To start a new app, copy the starter template [`templates/app`](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/templates/app): an empty app with an icon, assets, a web page and build scripts for the desktop, the browser and Android. The browser and Android builds need a few link settings in `.cargo/config.toml`; the [repository README](https://github.com/DrawnUi/DrawnUi.Rust#getting-started) lists them per platform.
 
-## Usage
+## First app
+
+A counter: a label that shows your state and a button that changes it.
 
 ```rust
 use drawnui::prelude::*;
@@ -96,18 +119,28 @@ What an app does:
 
 These are the same rules as in DrawnUI for .NET, see [Accessibility](../advanced/accessibility.md). The [Accessibility page](https://hellorust.drawnui.net/#/a11y) of the demo shows them, and [`ACCESSIBILITY.md`](https://github.com/DrawnUi/DrawnUi.Rust/blob/main/ACCESSIBILITY.md) in the repository has the details and where each platform was checked.
 
-## Platforms
+## Desktop, Mobile and Web
 
 | Platform | Graphics | Skia prebuilt for |
 |---|---|---|
 | Windows | OpenGL | x64, ARM64 |
-| macOS | Metal | Apple silicon, Intel |
+| macOS | Metal, paced by the display | Apple silicon, Intel |
 | Linux | OpenGL, X11 and Wayland | x64, ARM64 |
-| iOS | Metal | devices, simulator |
+| iOS | Metal, 120 Hz on ProMotion screens | devices, simulator |
 | Android | Vulkan, with OpenGL ES as the fallback | arm64, armv7, x86_64, x86 |
 | Browser | WebGL2 (`wasm32-unknown-emscripten`) | all browsers with WebGL2 |
 
-In the browser your code and Skia live in one WebAssembly module and call each other directly, with no JavaScript in between. The [repository README](https://github.com/DrawnUi/DrawnUi.Rust#benchmarks) has the benchmarks.
+### Desktop GUI: Windows, macOS and Linux
+
+A desktop build is a plain Rust program with its own window. The mouse hovers, right-clicks and scrolls with the wheel or the touchpad, context menus and dropdowns open as popup windows that can reach past the app's edge, and Tab, the arrows, Enter and Escape move through every control, list, menu and dialog. [DrawnCPC](https://cpc.drawnui.net) shows a full desktop app: menu bar, settings, tool screens.
+
+### Mobile UI: Android and iOS
+
+The same source builds an Android app (a GameActivity packed with Gradle) and an iOS app. Touch gets fling scrolling, pull to refresh, carousels, drawers and recycled lists of 100 000 items; the editor brings up the on-screen keyboard; TalkBack and VoiceOver read every control. The starter template builds for Android, and [Net Connect](https://github.com/taublast/DrawnVpnClient) ships on Android and iOS from one Rust source.
+
+### Web: Rust GUI in the browser
+
+In the browser your code and Skia live in one WebAssembly module and call each other directly, with no JavaScript in between. The [repository README](https://github.com/DrawnUi/DrawnUi.Rust#benchmarks) has the benchmarks. Try it: [hellorust.drawnui.net](https://hellorust.drawnui.net) is the demo app, built for the web from the same code as the desktop.
 
 ## Samples
 
@@ -160,3 +193,25 @@ The same app, with the same pages and the same look, exists for .NET and React t
 DrawnUI for Rust has `DrawnGame`, as .NET and React do: a layout that runs your game loop, calls your code once per frame with the time that passed since the previous frame, and hands you the keys the player presses. You create your sprites once, move them on every frame, and the engine takes care of drawing, caching and input.
 
 The demo includes Pong, ported from the .NET sample: [play it here](https://hellorust.drawnui.net/#/pong), then open [the game's code](https://github.com/DrawnUi/DrawnUi.Rust/blob/main/examples/hellorust/src/pages/pong.rs). For a bigger example, [Dungeon Run](https://run.drawnui.net) draws its 3D world with SkMesh.
+
+## Questions
+
+### Can I build Android and iOS apps with Rust?
+
+Yes. One Rust source builds the Android app and the iOS app, next to the desktop and web builds. The starter template [`templates/app`](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/templates/app) has the Android build (cargo-ndk, NDK 26, a GameActivity packed with Gradle), and the [repository README](https://github.com/DrawnUi/DrawnUi.Rust#getting-started) lists the settings per platform.
+
+### Can a Rust GUI run in the browser?
+
+Yes: build for `wasm32-unknown-emscripten` and the app draws on a WebGL2 canvas, with a screen-reader layer and the page's own Tab order. [hellorust.drawnui.net](https://hellorust.drawnui.net), [run.drawnui.net](https://run.drawnui.net) and [cpc.drawnui.net](https://cpc.drawnui.net) are Rust apps running in your browser.
+
+### Do I get Skia itself?
+
+Yes. `drawnui::skia` is the full Skia API (rust-skia), downloaded prebuilt for your platform on the first build. Draw with it inside your own controls, write SkSL shaders, or build meshes with SkMesh, all on the same canvas as the controls.
+
+### How is DrawnUI different from egui, iced or Slint?
+
+egui rebuilds the UI from your code on each repaint (immediate mode), iced follows the Elm architecture, and Slint describes the UI in its own `.slint` language. DrawnUI keeps a tree of drawn controls that you build with plain Rust builders, caches what did not change, and brings controls made for phones as well as for the desktop: fling scrolling, recycled lists, carousels, drawers, shell navigation with pages, popups and toasts. Its controls are also the same as in DrawnUI for .NET and React.
+
+### Can my AI coding agent write DrawnUI apps?
+
+Yes. The [drawnui-rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md) teaches Claude Code, Codex, Cursor and other agents the crate, the builders and the build setup for every platform. See [AI Skills](../ai-skills.md).

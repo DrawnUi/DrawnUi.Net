@@ -1,3 +1,7 @@
+---
+description: "DrawnUI agent skills teach Claude Code, Codex, Cursor and other AI coding agents how DrawnUI really works, so they write correct apps from the start."
+---
+
 # AI Skills
 
 DrawnUI ships agent skills — focused instruction files that teach an AI coding agent how this framework actually works, so it stops guessing at APIs and layout rules.

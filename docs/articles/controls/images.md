@@ -1,3 +1,7 @@
+---
+description: "SkiaImage in DrawnUI: fast image rendering with caching, aspect modes, effects and transformations, for local files and URLs."
+---
+
 # Image Controls
 
 DrawnUI provides powerful image controls for high-performance image rendering with advanced features like effects, transformations, and sophisticated caching. This article covers the image components available in the framework.

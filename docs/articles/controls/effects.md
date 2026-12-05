@@ -1,3 +1,7 @@
+---
+description: "Visual effects in DrawnUI: drop shadows, glow, color filters and multi-pass shader chains on any control, without changing its layout."
+---
+
 # Visual Effects
 
 Every `SkiaControl` exposes a `VisualEffects` collection. Effects modify how a control is painted — drop shadows, glow, color filters, multi-pass shader chains — without changing its layout.

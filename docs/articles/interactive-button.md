@@ -1,3 +1,7 @@
+---
+description: "Tutorial: create a custom drawn control in DrawnUI, step by step, with a game-style button as the example."
+---
+
 # Creating Custom Drawn Controls: Game-Style Button Tutorial
 
 We will be building a custom drawn control, using a game-style button as our example. 
