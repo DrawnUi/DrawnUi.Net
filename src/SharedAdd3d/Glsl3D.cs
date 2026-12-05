@@ -5,13 +5,22 @@ using System.Text;
 namespace DrawnUi.Add3d;
 
 /// <summary>
-/// The GL ES programs of <see cref="Renderer3D"/> (with their slots, lights and cut) as Vulkan SPIR-V, through the
-/// native translator of DrawnUI for Rust (<c>drawnui-add3d-glsl</c>: its <c>vk_glsl</c> text pass and naga), so both
-/// engines turn the same text into the same program. Shipped prebuilt with the Android package.
+/// The GL ES programs of <see cref="Renderer3D"/> (with their slots, lights and cut) as Vulkan SPIR-V (Android) or
+/// Metal MSL (iOS, Mac Catalyst), through the native translator of DrawnUI for Rust (<c>drawnui-add3d-glsl</c>: its
+/// <c>vk_glsl</c> text pass and naga), so every backend of both engines draws the same text. Shipped prebuilt with
+/// the package: a shared library on Android, a static xcframework on Apple.
 /// </summary>
 internal static unsafe class Glsl3D
 {
+#if IOS || MACCATALYST
+    public const string Library = "__Internal";
+#else
     public const string Library = "drawnui_add3d_glsl";
+#endif
+
+    /// <summary>Metal: the buffer index of the vertex block, the fragment block and the joints in both stages (the
+    /// vertex streams take buffers 0 to 6); a texture at binding b is texture and sampler b / 2.</summary>
+    public static readonly int[] MslBuffers = { 8, 9, 10 };
 
     /// <summary>The vertex block, the fragment block and the joints: set 0, dynamic uniform buffers at these bindings.</summary>
     public const int VsBlock = 0, FsBlock = 1, Joints = 2;
@@ -37,6 +46,8 @@ internal static unsafe class Glsl3D
     public sealed class Program
     {
         public uint[] Vs, Fs;
+        /// <summary>Metal: both stages' MSL and their functions' names (<see cref="TranslateMsl"/>).</summary>
+        public string VsMsl, FsMsl, VsEntry, FsEntry;
         public Block[] Blocks;
         public Texture[] Textures;
     }
@@ -47,11 +58,21 @@ internal static unsafe class Glsl3D
     [DllImport(Library)]
     static extern void dui_glsl_free(byte* p, nuint len);
 
+#if IOS || MACCATALYST
+    [DllImport(Library)]
+    static extern int dui_glsl_translate_msl(byte* vs, nuint vsLen, byte* fs, nuint fsLen, byte* cache, nuint cacheLen, byte** output, nuint* outputLen);
+
+    /// <summary>The program of these two texts in MSL, as <see cref="Translate"/>.</summary>
+    public static Program TranslateMsl(string vs, string fs, string cacheDir) => Call(vs, fs, cacheDir, true);
+#endif
+
     /// <summary>
     /// The program of these two texts; <paramref name="cacheDir"/> keeps translated programs between launches (null =
     /// none). Throws with the compiler's message when the text does not compile.
     /// </summary>
-    public static Program Translate(string vs, string fs, string cacheDir)
+    public static Program Translate(string vs, string fs, string cacheDir) => Call(vs, fs, cacheDir, false);
+
+    static Program Call(string vs, string fs, string cacheDir, bool msl)
     {
         var v = Encoding.UTF8.GetBytes(vs);
         var f = Encoding.UTF8.GetBytes(fs);
@@ -60,7 +81,14 @@ internal static unsafe class Glsl3D
         nuint length;
         int code;
         fixed (byte* pv = v, pf = f, pc = c)
-            code = dui_glsl_translate(pv, (nuint)v.Length, pf, (nuint)f.Length, pc, (nuint)(c?.Length ?? 0), &output, &length);
+        {
+#if IOS || MACCATALYST
+            if (msl)
+                code = dui_glsl_translate_msl(pv, (nuint)v.Length, pf, (nuint)f.Length, pc, (nuint)(c?.Length ?? 0), &output, &length);
+            else
+#endif
+                code = dui_glsl_translate(pv, (nuint)v.Length, pf, (nuint)f.Length, pc, (nuint)(c?.Length ?? 0), &output, &length);
+        }
         try
         {
             var bytes = new ReadOnlySpan<byte>(output, (int)length);
@@ -74,7 +102,8 @@ internal static unsafe class Glsl3D
         }
     }
 
-    /// <summary>The translator's answer (its cache format, <c>vk_glsl.rs</c> <c>Translated::encode</c>); null when it does not read.</summary>
+    /// <summary>The translator's answer (its cache format, <c>vk_glsl.rs</c> <c>Translated::encode</c> or
+    /// <c>TranslatedMsl::encode</c>); null when it does not read.</summary>
     public static Program Decode(ReadOnlySpan<byte> bytes)
     {
         var at = 0;
@@ -116,9 +145,15 @@ internal static unsafe class Glsl3D
             return text;
         }
 
-        if (U(bytes) != 0x5649_5544) // "DUIV"
+        var magic = U(bytes);
+        Program program;
+        if (magic == 0x5649_5544) // "DUIV"
+            program = new Program { Vs = Words(bytes), Fs = Words(bytes) };
+        else if (magic == 0x4d49_5544) // "DUIM"
+            program = new Program { VsMsl = Text(bytes), FsMsl = Text(bytes), VsEntry = Text(bytes), FsEntry = Text(bytes) };
+        else
             return null;
-        var program = new Program { Vs = Words(bytes), Fs = Words(bytes), Blocks = new Block[3] };
+        program.Blocks = new Block[3];
         for (var k = 0; k < 3 && ok; k++)
         {
             var block = program.Blocks[k] = new Block { Size = U(bytes) };

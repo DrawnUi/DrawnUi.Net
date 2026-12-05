@@ -1,6 +1,7 @@
 #nullable disable
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using Foundation;
@@ -10,114 +11,26 @@ using SkiaSharp;
 namespace DrawnUi.Add3d;
 
 /// <summary>
-/// The 3D renderer on a canvas drawing with Metal (DrawnUi.Maui on iOS and Mac Catalyst): the GL renderer's shaders
-/// written in Metal Shading Language, drawn on the device and the command queue every DrawnUI Metal view shares. Each
-/// control renders into its own color texture with a Depth32Float buffer in one command buffer, committed on the queue
-/// while the canvas draws, so it runs before the work Skia commits for that frame; Metal tracks the texture between
-/// the two. Skia then samples the texture.
+/// The 3D renderer on a canvas drawing with Metal (DrawnUi.Maui on iOS and Mac Catalyst): the same drawing as the GL
+/// renderer from the same shader texts (<see cref="Programs3D"/>), every program (the plain one, each set of SkSL slots,
+/// the shadow floor) translated to MSL while the app runs (<see cref="Glsl3D"/>, the translator of DrawnUI for Rust),
+/// as the Vulkan renderer does with SPIR-V. Programs are built on a thread of their own; translated programs and their
+/// compiled pipelines (a Metal binary archive) are kept in the app's cache folder, so a later launch starts warm.
+/// The translated vertex shader turns y over: the image comes out bottom-up as on GL, the shadow maps keep GL's rows,
+/// and GL's counter-clockwise front faces are clockwise here. Each draw encodes one command buffer, committed on the
+/// canvas's queue while it draws (before Skia's work of that frame): the shadow maps first (each a depth-only pass),
+/// then the control's frame.
 /// </summary>
-internal static unsafe class MetalRenderer3D
+internal sealed unsafe class MetalRenderer3D
 {
     const int MaxJoints = 64;
-
-    // SharedAdd3d/Renderer3D.cs Vs and Fs in MSL: same math, depth mapped to 0..1, the image upright (top-left first).
-    const string Source = """
-#include <metal_stdlib>
-using namespace metal;
-
-struct DrawBlock {
-    float4x4 model;
-    float4x4 view_proj;
-    float4 color;
-    float4 light;
-    float4 outline_color;
-    float4 params; // x outline width (pixels), yz viewport
-    int4 flags;    // x skinned, y textured, z look, w outline pass
-    float4 eye;    // the eye (w = 1) or the direction toward the viewer (w = 0)
-    float4 material; // x roughness
-};
-
-struct VertexIn {
-    float3 pos [[attribute(0)]];
-    float3 nrm [[attribute(1)]];
-    float2 uv [[attribute(2)]];
-    float4 joints [[attribute(3)]];
-    float4 weights [[attribute(4)]];
-    float3 outline_nrm [[attribute(5)]];
-};
-
-struct VertexOut {
-    float4 position [[position]];
-    float3 nrm;
-    float2 uv;
-    float3 wpos;
-};
-
-vertex VertexOut model_vertex(VertexIn v [[stage_in]], constant DrawBlock& d [[buffer(6)]], constant float4x4* joints [[buffer(7)]]) {
-    float4x4 skin = float4x4(1.0);
-    if (d.flags.x != 0) {
-        skin = v.weights.x * joints[int(v.joints.x)] + v.weights.y * joints[int(v.joints.y)]
-             + v.weights.z * joints[int(v.joints.z)] + v.weights.w * joints[int(v.joints.w)];
-    }
-    float4x4 m = d.model * skin;
-    float3x3 m3 = float3x3(m[0].xyz, m[1].xyz, m[2].xyz);
-    VertexOut o;
-    o.nrm = m3 * v.nrm;
-    o.uv = v.uv;
-    float4 world = m * float4(v.pos, 1.0);
-    o.wpos = world.xyz;
-    o.position = d.view_proj * world;
-    if (d.params.x > 0.0) {
-        // The outline pass: the back faces pushed out along their smoothed normals, a fixed number of pixels on screen.
-        float4 n = d.view_proj * float4(m3 * v.outline_nrm, 0.0);
-        float2 dir = normalize(n.xy + float2(1e-6));
-        o.position.xy += dir * d.params.x * 2.0 / d.params.yz * o.position.w;
-        o.position.z += 0.002 * o.position.w;
-    }
-    // GL clip depth -1..1 to Metal's 0..1.
-    o.position.z = (o.position.z + o.position.w) * 0.5;
-    return o;
-}
-
-fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_facing]], constant DrawBlock& d [[buffer(0)]],
-                               texture2d<float> tex [[texture(0)]], sampler smp [[sampler(0)]]) {
-    if (d.flags.w != 0) return float4(d.outline_color.rgb * d.outline_color.a, d.outline_color.a);
-    float4 c = d.color;
-    // glTF colors are linear; textures are sRGB: light in linear, show in sRGB.
-    if (d.flags.y != 0) { float4 t = tex.sample(smp, i.uv); c *= float4(pow(t.rgb, float3(2.2)), t.a); }
-    if (c.a < 0.02) discard_fragment();
-    float3 n = normalize(i.nrm);
-    if (!front) n = -n;
-    float sun = max(dot(n, d.light.xyz), 0.0);
-    float sky = 0.5 + 0.5 * n.y;
-    float3 lit;
-    if (d.flags.z == 2) lit = c.rgb;
-    else if (d.flags.z == 1) lit = c.rgb * (sun > 0.35 ? 1.0 : 0.62);
-    else {
-        // Lit (DrawnUI for Rust's render.rs): a key light, a soft fill from the other side, the sky, and a
-        // highlight that only glossy materials get (roughness below 1).
-        float fill = max(dot(n, normalize(float3(-d.light.x, 0.3, -d.light.z))), 0.0);
-        lit = c.rgb * (0.24 + 0.20 * sky + 0.68 * sun + 0.22 * fill);
-        float gloss = 1.0 - clamp(d.material.x, 0.0, 1.0);
-        if (gloss > 0.01 && sun > 0.0) {
-            float3 v = d.eye.w > 0.5 ? normalize(d.eye.xyz - i.wpos) : normalize(d.eye.xyz);
-            float s = pow(max(dot(n, normalize(d.light.xyz + v)), 0.0), mix(6.0, 90.0, gloss * gloss));
-            lit += 0.55 * gloss * gloss * s;
-        }
-    }
-    return float4(pow(lit, float3(1.0 / 2.2)) * c.a, c.a);
-}
-""";
-
-    /// <summary>The uniforms of one draw, laid out as the MSL DrawBlock.</summary>
-    struct DrawBlock
-    {
-        public Matrix4x4 Model, ViewProj;
-        public Vector4 Color, Light, OutlineColor, Params;
-        public int Skinned, Textured, Look, OutlinePass;
-        /// <summary>The eye for the highlight (<see cref="Renderer3D.Eye"/>); X of Material = roughness.</summary>
-        public Vector4 Eye, Material;
-    }
+    /// <summary>Where a uniform block may start in the frame's buffer (Metal's constant buffer offsets on Mac need 256).</summary>
+    const int Align = 256;
+    /// <summary>The vertex streams: positions, normals, texture coordinates, joints, weights, outline normals, tangents.</summary>
+    const int Streams = 7;
+    static readonly int[] Sizes = { 3, 3, 2, 4, 4, 3, 4 };
+    /// <summary>SkSL inputs the draw sets itself: an app uniform of the same name is not written over them.</summary>
+    static readonly string[] Standard = { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
 
     /// <summary>A control's frame on Metal, in <see cref="RenderTarget.Native"/>.</summary>
     sealed class MtlTarget
@@ -128,6 +41,9 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         public IMTLTexture MsaaColor;
         public int Samples = 1;
         public MTLRenderPassDescriptor Pass;
+        /// <summary>With shadows: per casting light a depth map and the pass drawing into it.</summary>
+        public readonly List<(IMTLTexture Map, MTLRenderPassDescriptor Pass)> ShadowMaps = new();
+        public int ShadowSize;
 
         public void Dispose()
         {
@@ -135,37 +51,145 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
             Color?.Dispose();
             Depth?.Dispose();
             MsaaColor?.Dispose();
+            DisposeShadowMaps();
+        }
+
+        public void DisposeShadowMaps()
+        {
+            foreach (var (map, pass) in ShadowMaps)
+            {
+                pass.Dispose();
+                map.Dispose();
+            }
+            ShadowMaps.Clear();
         }
     }
 
-    /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each attribute.</summary>
+    /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each stream.</summary>
     sealed class GpuModel
     {
         public IMTLBuffer Buffer;
-        public nuint[][][] Offsets; // [mesh][primitive][0..5 attributes, 6 indices]
+        public nuint[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
         public int[][] Counts;
         public IMTLTexture[] Textures;
     }
 
-    static IntPtr _device;
-    static IMTLDevice _mtlDevice;
-    static IMTLRenderPipelineState _opaque, _blend;
-    /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers, and the pipelines drawing with
-    /// them, made the first time a control turns smooth edges on.</summary>
-    static int _msaaSamples = 1;
-    static IMTLRenderPipelineState _opaqueMsaa, _blendMsaa;
-    static IMTLFunction _vs, _fs;
-    static MTLVertexDescriptor _layout;
-    static IMTLDepthStencilState _depthWrite, _depthRead;
-    static IMTLSamplerState _sampler;
-    static IMTLTexture _white;
-    static bool _failed;
-    static ConditionalWeakTable<Scene3D, GpuModel> _models = new();
+    /// <summary>A buffer of one frame's uniforms; busy until the GPU finished the frame.</summary>
+    sealed class FrameBuffer
+    {
+        public IMTLBuffer Buffer;
+        public volatile bool Busy;
+    }
+
+    /// <summary>Where a uniform is in each stage's block (a uniform both stages read is written in both).</summary>
+    struct At
+    {
+        public bool InVs, InFs;
+        public Glsl3D.Member Vs, Fs;
+    }
+
+    /// <summary>A program on the device: its two functions, its blocks and textures and its pipelines.</summary>
+    sealed class Program
+    {
+        public Task Built;
+        /// <summary>Why it did not build; null = it did (or is not finished).</summary>
+        public string Error;
+        public Glsl3D.Program T;
+        public IMTLFunction Vs, Fs;
+        /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
+        public bool Blend;
+        public readonly Dictionary<int, IMTLRenderPipelineState> Pipelines = new();
+        public At Model, ViewProj, Pick, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured, Skinned,
+            Mouse, Field, MaterialIndex, MaterialImageResolution;
+        /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
+        public byte[] TemplateVs, TemplateFs;
+        public int TemplateRun = -1;
+
+        public At Find(string name)
+        {
+            var at = new At();
+            if (T.Blocks[Glsl3D.VsBlock].TryGet(name, out var m))
+            {
+                at.InVs = true;
+                at.Vs = m;
+            }
+            if (T.Blocks[Glsl3D.FsBlock].TryGet(name, out m))
+            {
+                at.InFs = true;
+                at.Fs = m;
+            }
+            return at;
+        }
+    }
+
+    /// <summary>One surface drawn: its program, its pipeline, its uniform offsets, its textures and what it draws.</summary>
+    struct DrawCall
+    {
+        public Program Program;
+        /// <summary>The shadow map it draws into; -1 = the frame.</summary>
+        public int Map;
+        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor.</summary>
+        public int Kind;
+        public bool Blend;
+        public MTLCullMode Cull;
+        public uint VsOffset, FsOffset, JointsOffset;
+        public int TexStart, TexCount;
+        public GpuModel Model;
+        public int Mesh, Primitive;
+        /// <summary>The floor's corners: their offset in the frame's buffer.</summary>
+        public uint Corners;
+    }
+
+    IntPtr _device;
+    IMTLDevice _mtl;
+    IMTLDepthStencilState _depthWrite, _depthRead;
+    IMTLSamplerState _sampler, _childSampler, _shadowSampler;
+    MTLVertexDescriptor _layout, _groundLayout;
+    /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers; 1 = none.</summary>
+    int _msaaSamples = 1;
+    IMTLTexture _white, _blankDepth;
+    /// <summary>The pipelines compiled on this device, kept between launches; null where the device has none (simulator).</summary>
+    IMTLBinaryArchive _archive;
+    readonly object _archiveGate = new();
+    ConditionalWeakTable<Scene3D, GpuModel> _models = new();
     // ponytail: like models, the texture of an image that is gone is freed only with the device.
     /// <summary>Images put on materials from code (Texture3D), by their pixels: uploaded once per device.</summary>
-    static ConditionalWeakTable<Image3D, IMTLTexture> _images = new();
-    static readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
-    static readonly Vector3 Light = Vector3.Normalize(new Vector3(0.4f, 0.8f, 0.6f));
+    ConditionalWeakTable<Image3D, IMTLTexture> _images = new();
+    /// <summary>1 x 1 textures of a color (sRGB), for iMaterialImage on surfaces without a texture.</summary>
+    readonly Dictionary<uint, IMTLTexture> _colorTextures = new();
+    /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
+    readonly Dictionary<Slots, Program> _programs = new();
+    Program _ground;
+    readonly List<FrameBuffer> _frames = new();
+    readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
+    // A frame's draws, uniforms and textures before they go to its buffer (kept: no allocation per frame).
+    readonly List<DrawCall> _draws = new();
+    byte[] _staging = new byte[64 * 1024];
+    int _used;
+    (IMTLTexture Texture, IMTLSamplerState Sampler)[] _textures = new (IMTLTexture, IMTLSamplerState)[256];
+    int _textureCount;
+    int _run;
+    bool _failed;
+    /// <summary>The camera's eye of the frame being drawn (<see cref="Renderer3D.Eye"/>).</summary>
+    Vector4 _eye;
+    static readonly float[] Identity = IdentityJoints();
+
+    /// <summary>One renderer per Metal device (every DrawnUI Metal view shares one).</summary>
+    static readonly Dictionary<IntPtr, MetalRenderer3D> Renderers = new();
+
+    /// <summary>The renderer each Skia context draws through, for the calls that only know the context (programs asked ahead).</summary>
+    static readonly ConditionalWeakTable<GRContext, MetalRenderer3D> ByContext = new();
+
+    /// <summary>Draws and program requests never run at the same time on one device.</summary>
+    readonly object _gate = new();
+
+    static float[] IdentityJoints()
+    {
+        var m = new float[MaxJoints * 16];
+        for (var j = 0; j < MaxJoints; j++)
+            m[j * 16] = m[j * 16 + 5] = m[j * 16 + 10] = m[j * 16 + 15] = 1;
+        return m;
+    }
 
     /// <summary>Frees a control's textures. Metal keeps them alive while a command buffer still uses them.</summary>
     public static void Release(RenderTarget target)
@@ -179,18 +203,68 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
     /// <summary>Draws the objects into the control's texture on the canvas's Metal device; null when it cannot.</summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
-        if (_failed || (canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view)
+        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view)
             return null;
         var device = view.Device;
         var queue = view.Queue;
         if (device == null || queue == null)
             return null;
+        MetalRenderer3D renderer;
+        lock (Renderers)
+            if (!Renderers.TryGetValue(device.Handle, out renderer))
+                Renderers[device.Handle] = renderer = new MetalRenderer3D();
+        ByContext.AddOrUpdate(gr, renderer);
+        lock (renderer._gate)
+            return renderer.DrawOn(device, queue, gr, target, items, count, style, viewProj, w, h);
+    }
+
+    /// <summary>Starts building the program of these slots on its own thread; true when it started just now.</summary>
+    public static bool PrepareSlots(GRContext gr, Slots slots)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return false;
+        lock (r._gate)
+        {
+            if (r._mtl == null || r._failed || r._programs.ContainsKey(slots))
+                return false;
+            r.Start(slots);
+            return true;
+        }
+    }
+
+    /// <summary>Builds the program of these slots now (waits for its thread); why it failed, null when it built.</summary>
+    public static string BuildSlots(GRContext gr, Slots slots)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return null;
+        lock (r._gate)
+            return r._mtl == null || r._failed ? null : r.Get(slots).Error;
+    }
+
+    /// <summary>Why the program of these slots did not build; null when it did or is not finished.</summary>
+    public static string SlotsError(GRContext gr, Slots slots)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return null;
+        lock (r._gate)
+            return r._programs.TryGetValue(slots, out var p) && p.Built.IsCompleted ? p.Error : null;
+    }
+
+    SKImage DrawOn(IMTLDevice device, IMTLCommandQueue queue, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    {
+        if (_failed)
+            return null;
         try
         {
             if (device.Handle != _device)
-                Init(device);
+                Init(device, queue);
+            if (Get(Slots.Empty).Error != null || Ready(_ground).Error != null)
+            {
+                _failed = true;
+                return null;
+            }
             var t = EnsureTarget(gr, target, w, h, style.Samples);
-            Render(queue, t, items, count, style, viewProj, w, h);
+            Render(queue, t, target, items, count, style, viewProj, w, h);
             return target.Image;
         }
         catch (Exception e)
@@ -202,60 +276,257 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         }
     }
 
-    /// <summary>A new device (the first one): the pipelines and the models are made on it.</summary>
-    static void Init(IMTLDevice device)
+    #region Device objects
+
+    /// <summary>A new device (the first one): the pipelines, samplers and models are made on it.</summary>
+    void Init(IMTLDevice device, IMTLCommandQueue queue)
     {
         _device = device.Handle;
-        _mtlDevice = device;
+        _mtl = device;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
+        _colorTextures.Clear();
+        _programs.Clear();
+        _frames.Clear();
 
-        using var library = device.CreateLibrary(Source, new MTLCompileOptions(), out var error);
-        if (library == null)
-            throw new InvalidOperationException($"shaders: {error?.LocalizedDescription}");
-        var vs = _vs = library.CreateFunction("model_vertex");
-        var fs = _fs = library.CreateFunction("model_fragment");
-
-        // One buffer per attribute, as the GL renderer: position, normal, uv, joints, weights, outline normal.
-        var layout = new MTLVertexDescriptor();
-        var sizes = new[] { 3, 3, 2, 4, 4, 3 };
-        for (var i = 0; i < 6; i++)
+        // One buffer per stream, as the GL renderer: position, normal, uv, joints, weights, outline normal, tangent.
+        _layout = new MTLVertexDescriptor();
+        for (var i = 0; i < Streams; i++)
         {
-            layout.Attributes[i].Format = sizes[i] == 2 ? MTLVertexFormat.Float2 : sizes[i] == 3 ? MTLVertexFormat.Float3 : MTLVertexFormat.Float4;
-            layout.Attributes[i].BufferIndex = (nuint)i;
-            layout.Attributes[i].Offset = 0;
-            layout.Layouts[i].Stride = (nuint)(sizes[i] * 4);
+            _layout.Attributes[i].Format = Sizes[i] == 2 ? MTLVertexFormat.Float2 : Sizes[i] == 3 ? MTLVertexFormat.Float3 : MTLVertexFormat.Float4;
+            _layout.Attributes[i].BufferIndex = (nuint)i;
+            _layout.Layouts[i].Stride = (nuint)(Sizes[i] * 4);
         }
-        _layout = layout;
-        _opaque = Pipeline(device, vs, fs, layout, false, 1);
-        _blend = Pipeline(device, vs, fs, layout, true, 1);
-        _opaqueMsaa = _blendMsaa = null;
+        // The shadow floor: its corners only.
+        _groundLayout = new MTLVertexDescriptor();
+        _groundLayout.Attributes[0].Format = MTLVertexFormat.Float3;
+        _groundLayout.Layouts[0].Stride = 12;
         _msaaSamples = Math.Max(1, Math3D.MsaaSamples(device.SupportsTextureSampleCount(4) ? 4 : device.SupportsTextureSampleCount(2) ? 2 : 1));
 
         _depthWrite = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = true });
         _depthRead = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = false });
+        // Materials' textures: repeat, mipmaps. Text and fine lines on a surface at an angle (a tilted card) stay sharp,
+        // as on GL and Vulkan.
         _sampler = device.CreateSamplerState(new MTLSamplerDescriptor
         {
             MinFilter = MTLSamplerMinMagFilter.Linear, MagFilter = MTLSamplerMinMagFilter.Linear, MipFilter = MTLSamplerMipFilter.Linear,
-            SAddressMode = MTLSamplerAddressMode.Repeat, TAddressMode = MTLSamplerAddressMode.Repeat,
-            // Text and fine lines on a surface at an angle (a tilted card) stay sharp, as on GL.
-            MaxAnisotropy = 8,
+            SAddressMode = MTLSamplerAddressMode.Repeat, TAddressMode = MTLSamplerAddressMode.Repeat, MaxAnisotropy = 8,
         });
+        // The slots' children, as 2D effects sample: linear, clamped, no mipmaps.
+        _childSampler = device.CreateSamplerState(new MTLSamplerDescriptor
+        {
+            MinFilter = MTLSamplerMinMagFilter.Linear, MagFilter = MTLSamplerMinMagFilter.Linear, MipFilter = MTLSamplerMipFilter.NotMipmapped,
+            SAddressMode = MTLSamplerAddressMode.ClampToEdge, TAddressMode = MTLSamplerAddressMode.ClampToEdge,
+        });
+        // The shadow maps, compared (a 2 x 2 comparison per read).
+        _shadowSampler = device.CreateSamplerState(new MTLSamplerDescriptor
+        {
+            MinFilter = MTLSamplerMinMagFilter.Linear, MagFilter = MTLSamplerMinMagFilter.Linear, MipFilter = MTLSamplerMipFilter.NotMipmapped,
+            SAddressMode = MTLSamplerAddressMode.ClampToEdge, TAddressMode = MTLSamplerAddressMode.ClampToEdge, CompareFunction = MTLCompareFunction.LessEqual,
+        });
+
+        _archive = OpenArchive();
+        // The plain program and the shadow floor's, built on their own threads while the rest is made.
+        Start(Slots.Empty);
+        _ground = Build(Programs3D.GroundVs, Programs3D.GroundFs, false, true);
         _white = UploadTexture(new Image3D { Width = 1, Height = 1, Rgba = new byte[] { 255, 255, 255, 255 } }, null);
+        // A 1 x 1 depth map at the far plane, read where no shadow map is: everything lit.
+        _blankDepth = DepthMap(1);
+        using var cb = queue.CommandBuffer();
+        using var pass = DepthPass(_blankDepth);
+        using var clear = cb.CreateRenderCommandEncoder(pass);
+        clear.EndEncoding();
+        cb.Commit();
     }
 
-    static IMTLRenderPipelineState Pipeline(IMTLDevice device, IMTLFunction vs, IMTLFunction fs, MTLVertexDescriptor layout, bool blend, int samples)
+    IMTLTexture DepthMap(int size)
     {
+        var info = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.Depth32Float, (nuint)size, (nuint)size, false);
+        info.Usage = MTLTextureUsage.RenderTarget | MTLTextureUsage.ShaderRead;
+        info.StorageMode = MTLStorageMode.Private;
+        return _mtl.CreateTexture(info);
+    }
+
+    /// <summary>A pass drawing depth only into <paramref name="map"/>, cleared to the far plane.</summary>
+    static MTLRenderPassDescriptor DepthPass(IMTLTexture map)
+    {
+        var pass = new MTLRenderPassDescriptor();
+        var depth = pass.DepthAttachment;
+        depth.Texture = map;
+        depth.LoadAction = MTLLoadAction.Clear;
+        depth.StoreAction = MTLStoreAction.Store;
+        depth.ClearDepth = 1;
+        return pass;
+    }
+
+    /// <summary>Where translated programs are kept: the app's cache folder; null = nothing kept.</summary>
+    static readonly Lazy<string> CacheDir = new(() =>
+    {
+        try
+        {
+            var dir = Path.Combine(Microsoft.Maui.Storage.FileSystem.Current.CacheDirectory, "drawnui-3d");
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+        catch
+        {
+            return null;
+        }
+    });
+
+    NSUrl ArchiveUrl => CacheDir.Value == null ? null : NSUrl.FromFilename(Path.Combine(CacheDir.Value, "pipelines.metallib"));
+
+    /// <summary>The binary archive of earlier launches, or a new one; null when the device keeps none.</summary>
+    IMTLBinaryArchive OpenArchive()
+    {
+        var url = ArchiveUrl;
+        if (url == null)
+            return null;
+        try
+        {
+            // An archive from another OS or GPU does not open: started again.
+            if (File.Exists(url.Path))
+            {
+                var kept = _mtl.CreateBinaryArchive(new MTLBinaryArchiveDescriptor { Url = url }, out var error);
+                if (kept != null)
+                    return kept;
+                File.Delete(url.Path);
+            }
+            return _mtl.CreateBinaryArchive(new MTLBinaryArchiveDescriptor(), out _);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>Writes the archive with the pipelines added since the last write.</summary>
+    // ponytail: pipelines of older shader texts stay in the archive; delete it when it grows past a few MB.
+    void SaveArchive()
+    {
+        var url = ArchiveUrl;
+        if (_archive == null || url == null)
+            return;
+        lock (_archiveGate)
+            if (!_archive.Serialize(url, out var error))
+                Super.Log($"[SkiaModel3D] Metal pipeline cache not saved: {error?.LocalizedDescription}");
+    }
+
+    /// <summary>Starts building the program of these slots on a thread of its own.</summary>
+    Program Start(Slots slots)
+    {
+        if (_programs.TryGetValue(slots, out var program))
+            return program;
+        var (vs, fs, _) = Programs3D.SlotTexts(slots);
+        program = Build(vs, fs, slots[Slot.Alpha] != null, false);
+        _programs[slots] = program;
+        return program;
+    }
+
+    /// <summary>The program of these slots, built (waits for its thread the first time).</summary>
+    Program Get(Slots slots) => Ready(Start(slots ?? Slots.Empty));
+
+    static Program Ready(Program p)
+    {
+        if (!p.Built.IsCompleted)
+            p.Built.Wait();
+        return p;
+    }
+
+    /// <summary>The program of these texts, translated and built with its pipelines for the frame's passes on a thread of its own.</summary>
+    Program Build(string vs, string fs, bool blend, bool ground)
+    {
+        var program = new Program { Blend = blend };
+        var samples = _msaaSamples;
+        program.Built = Task.Run(() =>
+        {
+            try
+            {
+                var t = Glsl3D.TranslateMsl(vs, fs, CacheDir.Value);
+                program.T = t;
+                program.Vs = Function(t.VsMsl, t.VsEntry);
+                program.Fs = Function(t.FsMsl, t.FsEntry);
+                Find(program);
+                // The pipelines a draw asks for at the app's antialias level, made now.
+                var counts = samples > 1 ? new[] { 1, samples } : new[] { 1 };
+                foreach (var s in counts)
+                {
+                    if (ground)
+                    {
+                        Pipeline(program, 2, s, true);
+                        continue;
+                    }
+                    Pipeline(program, 0, s, false);
+                    Pipeline(program, 0, s, true);
+                }
+                if (!ground)
+                    Pipeline(program, 1, 1, false);
+                SaveArchive();
+            }
+            catch (Exception e)
+            {
+                program.Error = e.Message;
+                Super.Log($"[SkiaModel3D] shader: {e.Message}");
+            }
+        });
+        return program;
+    }
+
+    IMTLFunction Function(string source, string entry)
+    {
+        using var library = _mtl.CreateLibrary(source, new MTLCompileOptions(), out var error);
+        if (library == null)
+            throw new InvalidOperationException(error?.LocalizedDescription ?? "the shader does not compile");
+        return library.CreateFunction(entry) ?? throw new InvalidOperationException($"no function {entry}");
+    }
+
+    static void Find(Program p)
+    {
+        p.Model = p.Find("u_model");
+        p.ViewProj = p.Find("u_view_proj");
+        p.Pick = p.Find("u_pick");
+        p.OutlinePass = p.Find("u_outline_pass");
+        p.Outline = p.Find("u_outline");
+        p.Color = p.Find("u_color");
+        p.Rough = p.Find("u_rough");
+        p.Cut = p.Find("u_cut");
+        p.Maps = p.Find("u_maps");
+        p.NormalScale = p.Find("u_normal_scale");
+        p.Metal = p.Find("u_metal");
+        p.Emissive = p.Find("u_emissive");
+        p.Occlusion = p.Find("u_occlusion_strength");
+        p.Textured = p.Find("u_textured");
+        p.Skinned = p.Find("u_skinned");
+        p.Mouse = p.Find("iMouse");
+        p.Field = p.Find("u_field");
+        p.MaterialIndex = p.Find("iMaterialIndex");
+        p.MaterialImageResolution = p.Find("iMaterialImageResolution");
+    }
+
+    static int PipelineKey(int kind, int samples, bool blend) => kind | samples << 2 | (blend ? 1 << 10 : 0);
+
+    /// <summary>
+    /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor) at a sample count, blended or
+    /// not: made the first time it is asked for. Culling is the encoder's.
+    /// </summary>
+    IMTLRenderPipelineState Pipeline(Program program, int kind, int samples, bool blend)
+    {
+        var key = PipelineKey(kind, samples, blend);
+        lock (program.Pipelines)
+            if (program.Pipelines.TryGetValue(key, out var made))
+                return made;
+        var shadow = kind == 1;
         var info = new MTLRenderPipelineDescriptor
         {
-            VertexFunction = vs,
-            FragmentFunction = fs,
-            VertexDescriptor = layout,
+            VertexFunction = program.Vs,
+            // A shadow map keeps the fragment stage for what cut slots and masks cut away; it writes no color.
+            FragmentFunction = program.Fs,
+            VertexDescriptor = kind == 2 ? _groundLayout : _layout,
             DepthAttachmentPixelFormat = MTLPixelFormat.Depth32Float,
-            RasterSampleCount = (nuint)samples,
+            RasterSampleCount = (nuint)(shadow ? 1 : samples),
         };
         var color = info.ColorAttachments[0];
-        color.PixelFormat = MTLPixelFormat.RGBA8Unorm;
+        color.PixelFormat = shadow ? MTLPixelFormat.Invalid : MTLPixelFormat.RGBA8Unorm;
         if (blend)
         {
             color.BlendingEnabled = true;
@@ -266,19 +537,31 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
             color.DestinationAlphaBlendFactor = MTLBlendFactor.OneMinusSourceAlpha;
             color.AlphaBlendOperation = MTLBlendOperation.Add;
         }
-        var state = device.CreateRenderPipelineState(info, out var error);
+        var archive = _archive;
+        if (archive != null)
+            info.BinaryArchives = new[] { archive };
+        var state = _mtl.CreateRenderPipelineState(info, out var error);
         if (state == null)
-            throw new InvalidOperationException($"pipeline: {error?.LocalizedDescription}");
+            Super.Log($"[SkiaModel3D] pipeline failed: {error?.LocalizedDescription}");
+        else if (archive != null)
+            lock (_archiveGate)
+                archive.AddRenderPipelineFunctions(info, out _);
+        lock (program.Pipelines)
+            program.Pipelines[key] = state;
         return state;
     }
 
+    #endregion
+
+    #region Uploads
+
     /// <summary>A texture with its mipmaps, as glGenerateMipmap. <paramref name="queue"/> null: no mipmaps (1x1).</summary>
-    static IMTLTexture UploadTexture(Image3D source, IMTLCommandQueue queue)
+    IMTLTexture UploadTexture(Image3D source, IMTLCommandQueue queue)
     {
         var mipmapped = queue != null && (source.Width > 1 || source.Height > 1);
         var info = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)source.Width, (nuint)source.Height, mipmapped);
         info.Usage = MTLTextureUsage.ShaderRead;
-        var texture = _mtlDevice.CreateTexture(info);
+        var texture = _mtl.CreateTexture(info);
         fixed (byte* p = source.Rgba)
             texture.ReplaceRegion(MTLRegion.Create2D(0, 0, source.Width, source.Height), 0, (IntPtr)p, (nuint)(source.Width * 4));
         if (mipmapped)
@@ -292,7 +575,7 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         return texture;
     }
 
-    static GpuModel Upload(Scene3D scene, IMTLCommandQueue queue)
+    GpuModel Upload(Scene3D scene, IMTLCommandQueue queue)
     {
         var model = new GpuModel
         {
@@ -303,17 +586,17 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         for (var i = 0; i < scene.Images.Length; i++)
             model.Textures[i] = UploadTexture(scene.Images[i], queue);
 
-        // All vertex and index data of the model in one buffer; attributes a primitive lacks get the values GL's
-        // generic attributes give (uv and joints 0, weight 1 on the first joint).
-        static nuint Align(nuint v) => (v + 15) & ~(nuint)15;
+        // All vertex and index data of the model in one buffer; streams a primitive lacks get the values GL's generic
+        // attributes give (uv and joints 0, weight 1 on the first joint, tangent w 0 = none).
+        static nuint AlignUp(nuint v) => (v + 15) & ~(nuint)15;
         nuint total = 0;
         foreach (var primitives in scene.Meshes)
         foreach (var p in primitives)
         {
             var n = (nuint)p.Positions.Length;
-            total += Align(n * 12) * 3 + Align(n * 8) + Align(n * 16) * 2 + Align((nuint)p.Indices.Length * 4);
+            total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4);
         }
-        var buffer = _mtlDevice.CreateBuffer(Math.Max(16, total), MTLResourceOptions.StorageModeShared);
+        var buffer = _mtl.CreateBuffer(Math.Max(16, total), MTLResourceOptions.StorageModeShared);
         var mapped = (byte*)buffer.Contents;
         nuint at = 0;
         nuint Put<T>(T[] data, int count, T fill) where T : unmanaged
@@ -326,7 +609,7 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
             else
                 for (var i = 0; i < count; i++)
                     dst[i] = fill;
-            at = Align(at + (nuint)(count * sizeof(T)));
+            at = AlignUp(at + (nuint)(count * sizeof(T)));
             return start;
         }
         for (var m = 0; m < scene.Meshes.Length; m++)
@@ -346,6 +629,7 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
                     Put(p.Joints, n, Vector4.Zero),
                     Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
                     Put(p.OutlineDirections(), n, Vector3.Zero),
+                    Put(p.Tangents, n, Vector4.Zero),
                     Put(p.Indices, p.Indices.Length, 0u),
                 };
                 model.Counts[m][k] = p.Indices.Length;
@@ -355,8 +639,8 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         return model;
     }
 
-    /// <summary>The texture of an image put on a material, uploaded the first time it is drawn.</summary>
-    static IMTLTexture ImageTexture(Image3D image, IMTLCommandQueue queue)
+    /// <summary>The texture of an image put on a material or a slot, uploaded the first time it is drawn.</summary>
+    IMTLTexture ImageTexture(Image3D image, IMTLCommandQueue queue)
     {
         if (!_images.TryGetValue(image, out var texture))
         {
@@ -366,7 +650,23 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         return texture;
     }
 
-    static GpuModel Model(Scene3D scene, IMTLCommandQueue queue)
+    /// <summary>A linear color as 8-bit sRGB (how images are stored), alpha as it is, packed RGBA.</summary>
+    static uint Srgb8(Vector4 c)
+    {
+        static uint E(float v) => (uint)MathF.Round(MathF.Pow(Math.Clamp(v, 0, 1), 1 / 2.2f) * 255);
+        return E(c.X) | E(c.Y) << 8 | E(c.Z) << 16 | (uint)MathF.Round(Math.Clamp(c.W, 0, 1) * 255) << 24;
+    }
+
+    /// <summary>A 1 x 1 texture of this color (sRGB), made the first time.</summary>
+    IMTLTexture ColorTexture(Vector4 color)
+    {
+        var key = Srgb8(color);
+        if (!_colorTextures.TryGetValue(key, out var t))
+            _colorTextures[key] = t = UploadTexture(new Image3D { Rgba = BitConverter.GetBytes(key), Width = 1, Height = 1 }, null);
+        return t;
+    }
+
+    GpuModel Model(Scene3D scene, IMTLCommandQueue queue)
     {
         if (!_models.TryGetValue(scene, out var model))
         {
@@ -376,21 +676,20 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         return model;
     }
 
-    static MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
+    #endregion
+
+    #region Frames
+
+    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
     {
         var samples = samplesWanted > 1 ? _msaaSamples : 1;
         var t = target.Native as MtlTarget;
-        if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null)
+        if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr)
             return t;
         // A resize, or smooth edges switched: Metal keeps the old textures alive while a command buffer uses them.
         Release(target);
 
         var msaa = samples > 1;
-        if (msaa && _opaqueMsaa == null)
-        {
-            _opaqueMsaa = Pipeline(_mtlDevice, _vs, _fs, _layout, false, samples);
-            _blendMsaa = Pipeline(_mtlDevice, _vs, _fs, _layout, true, samples);
-        }
         var colorInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
         colorInfo.Usage = MTLTextureUsage.RenderTarget | MTLTextureUsage.ShaderRead;
         colorInfo.StorageMode = MTLStorageMode.Private;
@@ -400,12 +699,12 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         if (msaa)
         {
             // The samples live only during the pass: on Apple GPUs they stay in tile memory (memoryless), no RAM.
-            var memoryless = _mtlDevice.SupportsFamily(MTLGpuFamily.Apple1);
+            var memoryless = _mtl.SupportsFamily(MTLGpuFamily.Apple1);
             depthInfo.TextureType = MTLTextureType.k2DMultisample;
             depthInfo.SampleCount = (nuint)samples;
             depthInfo.StorageMode = memoryless ? MTLStorageMode.Memoryless : MTLStorageMode.Private;
         }
-        t = new MtlTarget { Device = _device, Samples = samples, Color = _mtlDevice.CreateTexture(colorInfo), Depth = _mtlDevice.CreateTexture(depthInfo) };
+        t = new MtlTarget { Device = _device, Samples = samples, Color = _mtl.CreateTexture(colorInfo), Depth = _mtl.CreateTexture(depthInfo) };
         if (msaa)
         {
             var msaaInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
@@ -413,7 +712,7 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
             msaaInfo.SampleCount = (nuint)samples;
             msaaInfo.Usage = MTLTextureUsage.RenderTarget;
             msaaInfo.StorageMode = depthInfo.StorageMode;
-            t.MsaaColor = _mtlDevice.CreateTexture(msaaInfo);
+            t.MsaaColor = _mtl.CreateTexture(msaaInfo);
         }
 
         // Made once per size: the frames only reuse it.
@@ -439,80 +738,330 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         target.Context = gr;
         target.Width = w;
         target.Height = h;
-        // The texture keeps its identity: one image wraps it until the next resize. Metal's rows are top-left first.
+        target.ShadowKey = null;
+        // The texture keeps its identity: one image wraps it until the next resize. Its rows are in GL's order, so it is
+        // shown bottom-left first like the GL texture.
         using var backend = new GRBackendTexture(w, h, false, new GRMtlTextureInfo(t.Color.Handle));
-        target.Image = SKImage.FromTexture(gr, backend, GRSurfaceOrigin.TopLeft, SKColorType.Rgba8888, SKAlphaType.Premul);
+        target.Image = SKImage.FromTexture(gr, backend, GRSurfaceOrigin.BottomLeft, SKColorType.Rgba8888, SKAlphaType.Premul);
         return t;
     }
 
-    static void Render(IMTLCommandQueue queue, MtlTarget t, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    /// <summary>The target's shadow maps: <paramref name="count"/> of <paramref name="size"/>, made again when the size changed.</summary>
+    void EnsureShadowMaps(MtlTarget t, RenderTarget target, int count, int size)
     {
+        if (t.ShadowSize != size)
+        {
+            t.DisposeShadowMaps();
+            t.ShadowSize = size;
+        }
+        while (t.ShadowMaps.Count < count)
+        {
+            var map = DepthMap(size);
+            t.ShadowMaps.Add((map, DepthPass(map)));
+            target.ShadowKey = null;
+        }
+    }
+
+    /// <summary>A buffer the GPU is done with, holding at least <paramref name="size"/> bytes.</summary>
+    FrameBuffer NextFrame(int size)
+    {
+        foreach (var f in _frames)
+            if (!f.Busy)
+            {
+                if ((int)f.Buffer.Length < size)
+                {
+                    f.Buffer.Dispose();
+                    f.Buffer = _mtl.CreateBuffer((nuint)Math.Max(size, (int)f.Buffer.Length * 2), MTLResourceOptions.StorageModeShared);
+                }
+                return f;
+            }
+        var made = new FrameBuffer { Buffer = _mtl.CreateBuffer((nuint)Math.Max(size, 64 * 1024), MTLResourceOptions.StorageModeShared) };
+        _frames.Add(made);
+        return made;
+    }
+
+    #endregion
+
+    #region Drawing
+
+    /// <summary>Appends <paramref name="count"/> bytes at the next offset a uniform block may start at; their offset.</summary>
+    uint Push(int count)
+    {
+        var at = (_used + Align - 1) & ~(Align - 1);
+        if (at + count > _staging.Length)
+            Array.Resize(ref _staging, Math.Max(_staging.Length * 2, at + count));
+        _staging.AsSpan(_used, at + count - _used).Clear();
+        _used = at + count;
+        return (uint)at;
+    }
+
+    uint Push(ReadOnlySpan<byte> data)
+    {
+        var at = Push(data.Length);
+        data.CopyTo(_staging.AsSpan((int)at));
+        return at;
+    }
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, ReadOnlySpan<float> values)
+    {
+        if (at.InVs)
+            Glsl3D.Write(vs, at.Vs, values);
+        if (at.InFs)
+            Glsl3D.Write(fs, at.Fs, values);
+    }
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, float value) => Put(vs, fs, at, MemoryMarshal.CreateReadOnlySpan(ref value, 1));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, Vector3 value) => Put(vs, fs, at, MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, Vector4 value) => Put(vs, fs, at, MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, Matrix4x4 value) => Put(vs, fs, at, MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Program p, Span<byte> vs, Span<byte> fs, string name, ReadOnlySpan<float> values)
+    {
+        var at = p.Find(name);
+        Put(vs, fs, at, values);
+    }
+
+    void AddTexture(IMTLTexture texture, IMTLSamplerState sampler)
+    {
+        if (_textureCount + 1 > _textures.Length)
+            Array.Resize(ref _textures, _textures.Length * 2);
+        _textures[_textureCount++] = (texture, sampler);
+    }
+
+    /// <summary>One view of a frame: into the frame (<c>Map</c> -1) or into the shadow map of caster <c>Map</c>.</summary>
+    struct View
+    {
+        public Matrix4x4 ViewProj;
+        /// <summary>GL's u_pick: 0 the frame, 3 a shadow map.</summary>
+        public int Pick;
+        public bool Outline, Blend;
+        public int Map;
+    }
+
+    void Render(IMTLCommandQueue queue, MtlTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    {
+        var shaders = style.Shaders;
+        var slots = shaders?.Slots ?? Slots.Empty;
+        // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
+        var plain = Get(Slots.Empty);
+        var baseProgram = Get(slots);
+        if (baseProgram.Error != null)
+            baseProgram = plain;
         // Models and images first: an upload may commit its own command buffer (mipmaps).
+        if (shaders != null)
+            foreach (var (_, image) in shaders.Images)
+                ImageTexture(image.Pixels, queue);
+        var readsImage = Reads(slots);
         for (var o = 0; o < count; o++)
         {
             Model(items[o].Scene, queue);
-            foreach (var m in items[o].Materials)
-                if (m.Image != null)
-                    ImageTexture(m.Image.Pixels, queue);
+            if (items[o].Materials != null)
+                foreach (var m in items[o].Materials)
+                {
+                    if (m.Image != null)
+                        ImageTexture(m.Image.Pixels, queue);
+                    if (m.Shaders != null && !m.Shaders.IsEmpty)
+                    {
+                        Get(slots.With(m.Shaders));
+                        readsImage |= Reads(m.Shaders);
+                    }
+                }
         }
-
-        // ponytail: the command buffer and encoder are new ObjC wrappers each frame (Metal has no reusable ones).
-        using var cb = queue.CommandBuffer();
-        using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
-        encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
-        // GL's counter-clockwise front faces: Metal keeps the y-up clip space, so the winding stays.
-        encoder.SetFrontFacingWinding(MTLWinding.CounterClockwise);
-        encoder.SetFragmentSamplerState(_sampler, 0);
-
-        var block = new DrawBlock
-        {
-            ViewProj = viewProj,
-            Light = new Vector4(Light, 0),
-            OutlineColor = style.OutlineColor,
-            Params = new Vector4(0, w, h, 0),
-            Look = (int)style.Look,
-            Eye = Renderer3D.Eye(viewProj),
-        };
-        var state = new EncoderState { Cull = -1 };
-        // Opaque surfaces, each primitive with its outline right before it (the outline hull is pushed behind the
-        // surface and depth tested, so the picture is the one of a separate outline pass), then the blended ones.
-        // One pass over the objects instead of two: the joints, buffers and texture are bound once per primitive.
-        for (var pass = 0; pass < 2; pass++)
-        {
-            var blendPass = pass == 1;
-            encoder.SetRenderPipelineState(t.Samples > 1 ? blendPass ? _blendMsaa : _opaqueMsaa : blendPass ? _blend : _opaque);
-            encoder.SetDepthStencilState(blendPass ? _depthRead : _depthWrite);
+        // iMaterialImage on surfaces without a texture: a 1 x 1 of the color they draw.
+        if (readsImage)
             for (var o = 0; o < count; o++)
-                DrawItem(encoder, queue, items[o], !blendPass ? style.Outline : 0, blendPass, ref block, ref state);
+            {
+                var scene = items[o].Scene;
+                for (var i = 0; i < scene.Materials.Length; i++)
+                {
+                    var changed = items[o].Materials != null && i < items[o].Materials.Length ? items[o].Materials[i] : default;
+                    ColorTexture(changed.HasColor ? changed.Color : scene.Materials[i].Color);
+                }
+                ColorTexture(new Vector4(0.8f, 0.8f, 0.8f, 1));
+            }
+
+        // Shadows: per casting light a depth map, drawn again only when what it shows changed.
+        var shadows = style.Shadows;
+        var casters = shadows?.Casters ?? Array.Empty<Caster>();
+        var casting = Math.Min(casters.Length, Shadows3D.MaxCasters);
+        var drawMaps = false;
+        if (casting > 0)
+        {
+            EnsureShadowMaps(t, target, casting, shadows.Map);
+            // Movement and alpha slots can change them every frame: with those, drawn every frame.
+            static bool Moving(Slots s) => s != null && (s[Slot.Movement] != null || s[Slot.Alpha] != null);
+            var still = !Moving(slots);
+            for (var o = 0; o < count && still; o++)
+                if (items[o].Materials != null)
+                    foreach (var m in items[o].Materials)
+                        still &= !Moving(m.Shaders);
+            long? key = still ? Renderer3D.ShadowKey(casters, items, count) : null;
+            drawMaps = key == null || key != target.ShadowKey;
+            target.ShadowKey = key;
         }
 
-        encoder.EndEncoding();
-        cb.Commit();
+        _run++;
+        _eye = Renderer3D.Eye(viewProj);
+        _draws.Clear();
+        _used = 0;
+        _textureCount = 0;
+        // The joints of unskinned draws: identities at 0.
+        var noJoints = Push(MemoryMarshal.AsBytes(Identity.AsSpan()));
+        var imageSize = shaders?.Size ?? new Vector2(512, 512);
+        if (shaders != null)
+            foreach (var (name, image) in shaders.Images)
+                if (name == "iImage1")
+                    imageSize = new Vector2(image.Width, image.Height);
+
+        var views = 0;
+        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 3];
+        if (drawMaps)
+            for (var k = 0; k < casting; k++)
+                list[views++] = new View { ViewProj = casters[k].ViewProj, Pick = 3, Map = k };
+        if (style.Outline > 0)
+            list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
+        list[views++] = new View { ViewProj = viewProj, Map = -1 };
+        list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
+
+        for (var v = 0; v < views; v++)
+            for (var o = 0; o < count; o++)
+                Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+
+        // The floor showing the shadows, over what is drawn, under nothing that stands on it.
+        if (casting > 0 && shadows.Ground > 0)
+        {
+            var g = _ground;
+            var vsAt = Push((int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fsAt = Push((int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            var vs = _staging.AsSpan((int)vsAt, (int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fs = _staging.AsSpan((int)fsAt, (int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            Put(vs, fs, g.ViewProj, viewProj);
+            var toWorld = shadows.GroundToWorld;
+            Put(g, vs, fs, "u_ground_to_world", MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref toWorld, 1)));
+            var darkness = shadows.Ground;
+            Put(g, vs, fs, "u_ground", MemoryMarshal.CreateReadOnlySpan(ref darkness, 1));
+            ShadowValues(g, vs, fs, shadows, casting);
+            // GL's fan 0 1 2 3 as a strip.
+            var q = shadows.GroundQuad;
+            Span<Vector3> strip = stackalloc Vector3[] { q[0], q[1], q[3], q[2] };
+            var corners = Push(MemoryMarshal.AsBytes(strip));
+            var start = _textureCount;
+            foreach (var x in g.T.Textures)
+            {
+                var k = x.Name == "u_shadow1" ? 1 : 0;
+                AddTexture(k < casting ? t.ShadowMaps[k].Map : _blankDepth, _shadowSampler);
+            }
+            _draws.Add(new DrawCall
+            {
+                Program = g, Map = -1, Kind = 2, Blend = true, Cull = MTLCullMode.None, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
+                TexStart = start, TexCount = _textureCount - start, Corners = corners,
+            });
+        }
+
+        Record(queue, t, casting, drawMaps, w, h);
     }
 
-    /// <summary>Encoder state set during one frame, so a crowd of one model does not repeat it per object.</summary>
-    struct EncoderState
+    static bool Reads(Slots s)
     {
-        /// <summary>-1 = not set, else the <see cref="MTLCullMode"/>.</summary>
-        public int Cull;
-        public IntPtr Texture;
+        if (s == null)
+            return false;
+        foreach (var slot in Enum.GetValues<Slot>())
+            if (s[slot]?.Contains("iMaterialImage") == true)
+                return true;
+        return false;
     }
 
-    static void SetCull(IMTLRenderCommandEncoder encoder, ref EncoderState state, MTLCullMode mode)
+    /// <summary>The shadow values a program reads in the frame (none: no shadows, as in a shadow map).</summary>
+    static void ShadowValues(Program p, Span<byte> vs, Span<byte> fs, Shadows3D shadows, int casting)
     {
-        if (state.Cull == (int)mode)
+        float n = casting;
+        Put(p, vs, fs, "u_shadow_count", MemoryMarshal.CreateReadOnlySpan(ref n, 1));
+        if (casting == 0)
             return;
-        encoder.SetCullMode(mode);
-        state.Cull = (int)mode;
+        Span<float> vp = stackalloc float[16 * Shadows3D.MaxCasters];
+        Span<float> light = stackalloc float[Shadows3D.MaxCasters];
+        Span<float> bias = stackalloc float[Shadows3D.MaxCasters];
+        for (var k = 0; k < casting; k++)
+        {
+            var m = shadows.Casters[k].ViewProj;
+            MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref m, 1)).CopyTo(vp.Slice(16 * k));
+            light[k] = shadows.Casters[k].Light;
+            bias[k] = shadows.Casters[k].Bias;
+        }
+        Put(p, vs, fs, "u_shadow_vp", vp.Slice(0, 16 * casting));
+        Put(p, vs, fs, "u_shadow_light", light.Slice(0, casting));
+        Put(p, vs, fs, "u_shadow_bias", bias.Slice(0, casting));
+        var soft = shadows.Soft;
+        Put(p, vs, fs, "u_shadow_soft", MemoryMarshal.CreateReadOnlySpan(ref soft, 1));
     }
 
-    /// <param name="outline">The outline width in pixels drawn before each primitive (0 = none).</param>
-    static void DrawItem(IMTLRenderCommandEncoder encoder, IMTLCommandQueue queue, in RenderItem item, float outline, bool blendPass,
-        ref DrawBlock block, ref EncoderState state)
+    /// <summary>What a program reads for one view (GL's glUseProgram), made once per program and view of the frame.</summary>
+    void Template(Program p, in View view, int index, in RenderStyle style, Vector2 imageSize, int w, int h, int casting)
+    {
+        var run = _run * 8 + index;
+        if (p.TemplateRun == run)
+            return;
+        p.TemplateRun = run;
+        var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
+        var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
+        if (p.TemplateVs?.Length != vsSize)
+            p.TemplateVs = new byte[vsSize];
+        if (p.TemplateFs?.Length != fsSize)
+            p.TemplateFs = new byte[fsSize];
+        Span<byte> vs = p.TemplateVs, fs = p.TemplateFs;
+        vs.Clear();
+        fs.Clear();
+        Put(vs, fs, p.Pick, view.Pick);
+        Put(vs, fs, p.OutlinePass, view.Outline ? 1 : 0);
+        Put(vs, fs, p.Outline, view.Outline ? style.Outline : 0);
+        Put(vs, fs, p.ViewProj, view.ViewProj);
+        void Set(string name, ReadOnlySpan<float> values) => Put(p, p.TemplateVs, p.TemplateFs, name, values);
+        var light = Shadows3D.OwnLight;
+        Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
+        // The camera's eye in every view, shadow maps included (as on GL).
+        var eye = _eye;
+        Set("u_eye", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref eye, 1)));
+        Set("u_look", stackalloc float[] { (int)style.Look });
+        Set("u_tone", stackalloc float[] { style.Tone == ToneMapping.AcesFilmic ? 1 : 0 });
+        Set("u_exposure", stackalloc float[] { style.Exposure });
+        var fog = style.Fog;
+        var c = fog.Color;
+        var color = c == null ? Vector3.Zero : new Vector3(MathF.Pow(c.Red, 2.2f), MathF.Pow(c.Green, 2.2f), MathF.Pow(c.Blue, 2.2f));
+        Set("u_fog", stackalloc float[] { (int)fog.Kind });
+        Set("u_fog_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
+        if (fog.Kind == FogKind.Linear)
+            Set("u_fog_range", stackalloc float[] { fog.Near, fog.Far });
+        else
+            Set("u_fog_range", stackalloc float[] { fog.Density, 0 });
+        Set("u_viewport", stackalloc float[] { w, h });
+        var outlineColor = style.OutlineColor;
+        Set("u_outline_color", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref outlineColor, 1)));
+        var shaders = style.Shaders;
+        if (shaders != null)
+        {
+            Set("u_shader_size", stackalloc float[] { shaders.Size.X, shaders.Size.Y });
+            Set("iTime", stackalloc float[] { shaders.Time });
+            Set("iResolution", stackalloc float[] { shaders.Size.X, shaders.Size.Y });
+            Set("iImageResolution", stackalloc float[] { imageSize.X, imageSize.Y });
+            Set("iOffset", stackalloc float[] { 0, 0 });
+            foreach (var (name, values) in shaders.Uniforms)
+                if (Array.IndexOf(Standard, name) < 0)
+                    Set(name, values);
+        }
+        ShadowValues(p, vs, fs, style.Shadows, view.Pick == 0 ? casting : 0);
+    }
+
+    /// <summary>The surfaces of one object in one view: their uniforms, textures and draws.</summary>
+    void Surfaces(IMTLCommandQueue queue, MtlTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots, Program baseProgram, Program plain,
+        Vector2 imageSize, int casting, int w, int h)
     {
         var scene = item.Scene;
         var gpu = Model(scene, queue);
         var nodes = scene.Nodes;
+        var shaders = style.Shaders;
         for (var i = 0; i < nodes.Length; i++)
         {
             var node = nodes[i];
@@ -520,64 +1069,194 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
                 continue;
             var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
             var primitives = scene.Meshes[node.Mesh];
-            var jointsSet = false;
+            // A skinned mesh is placed by its joints only (glTF ignores its node's transform); the object's place is in
+            // the joints' world matrices.
+            var model = skinned ? Matrix4x4.Identity : item.Pose[i];
+            var joints = uint.MaxValue;
             for (var k = 0; k < primitives.Length; k++)
             {
                 var p = primitives[k];
                 var materialIndex = p.Material;
                 var material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
-                var changed = materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
-                if (changed.Hidden || (material?.Blend ?? false) != blendPass)
-                    continue;
-                if (!jointsSet)
+                var changed = item.Materials != null && materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
+                var program = baseProgram;
+                var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? slots.With(changed.Shaders) : slots;
+                var cut = Shaders3D.CutOf(material, changed, scene, keyed);
+                if (cut > 0)
+                    keyed = keyed.WithCut(true);
+                if (keyed != slots)
                 {
-                    // A skinned mesh is placed by its joints only (glTF ignores its node's transform).
-                    jointsSet = true;
-                    block.Model = skinned ? Matrix4x4.Identity : item.Pose[i];
-                    // Bound for every draw (the shader declares it); unskinned draws read none of it.
-                    var n = skinned ? Math.Max(1, scene.JointMatrices(node.Skin, item.Pose, _joints)) : 1;
-                    fixed (Matrix4x4* j = _joints)
-                        encoder.SetVertexBytes((IntPtr)j, (nuint)(n * sizeof(Matrix4x4)), 7);
+                    program = Get(keyed);
+                    if (program.Error != null)
+                        program = plain;
                 }
-                block.Color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
-                block.Material.X = changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1;
+                var blend = (material?.Blend ?? false) || program.Blend;
+                if (changed.Hidden || blend != view.Blend)
+                    continue;
+                if (joints == uint.MaxValue)
+                {
+                    joints = 0;
+                    if (skinned)
+                    {
+                        var n = scene.JointMatrices(node.Skin, item.Pose, _joints);
+                        for (var j = n; j < MaxJoints; j++)
+                            _joints[j] = Matrix4x4.Identity;
+                        joints = Push(MemoryMarshal.AsBytes(_joints.AsSpan()));
+                    }
+                }
+                Template(program, view, index, style, imageSize, w, h, casting);
+                var vsAt = Push(program.TemplateVs);
+                var fsAt = Push(program.TemplateFs);
+                var vs = _staging.AsSpan((int)vsAt, program.TemplateVs.Length);
+                var fs = _staging.AsSpan((int)fsAt, program.TemplateFs.Length);
+
+                var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
                 // An image put on the material from code, else the file's own.
+                var image = changed.Image?.Pixels ?? (material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture] : null);
                 var texture = changed.Image != null ? ImageTexture(changed.Image.Pixels, queue)
                     : material != null && material.Texture >= 0 && material.Texture < gpu.Textures.Length ? gpu.Textures[material.Texture] : null;
-                block.Textured = texture != null ? 1 : 0;
-                block.Skinned = skinned && p.Joints.Length > 0 ? 1 : 0;
+                IMTLTexture MapOf(int imageIndex) => material != null && imageIndex >= 0 && imageIndex < gpu.Textures.Length ? gpu.Textures[imageIndex] : null;
+                var normalMap = MapOf(material?.NormalMap ?? -1);
+                var mrMap = MapOf(material?.MetalRoughMap ?? -1);
+                var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
+                var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
+                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) : 0;
+                Put(vs, fs, program.Model, model);
+                Put(vs, fs, program.Color, color);
+                Put(vs, fs, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
+                Put(vs, fs, program.Cut, cut);
+                Put(vs, fs, program.Maps, maps);
+                Put(vs, fs, program.NormalScale, material?.NormalScale ?? 1);
+                Put(vs, fs, program.Metal, material?.Metallic ?? 0);
+                Put(vs, fs, program.Emissive, material?.Emissive ?? Vector3.Zero);
+                Put(vs, fs, program.Occlusion, material?.OcclusionStrength ?? 1);
+                Put(vs, fs, program.Textured, texture != null ? 1 : 0);
+                Put(vs, fs, program.Skinned, skinned && p.Joints.Length > 0 ? 1 : 0);
+                Put(vs, fs, program.Mouse, item.Mouse);
+                Put(vs, fs, program.Field, item.Field);
+                Put(vs, fs, program.MaterialIndex, materialIndex);
+                Put(vs, fs, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
 
-                var bound = texture ?? _white;
-                if (state.Texture != bound.Handle)
+                // The textures the program declares, from what this surface has.
+                var start = _textureCount;
+                foreach (var x in program.T.Textures)
+                    switch (x.Name)
+                    {
+                        case "u_texture": AddTexture(texture ?? _white, _sampler); break;
+                        case "u_normal_map": AddTexture(normalMap ?? _white, _sampler); break;
+                        case "u_mr_map": AddTexture(mrMap ?? _white, _sampler); break;
+                        case "u_emissive_map": AddTexture(emissiveMap ?? _white, _sampler); break;
+                        case "u_occlusion_map": AddTexture(occlusionMap ?? _white, _sampler); break;
+                        case "u_shadow0": AddTexture(view.Map < 0 && casting > 0 ? t.ShadowMaps[0].Map : _blankDepth, _shadowSampler); break;
+                        case "u_shadow1": AddTexture(view.Map < 0 && casting > 1 ? t.ShadowMaps[1].Map : _blankDepth, _shadowSampler); break;
+                        case "iMaterialImage":
+                            AddTexture(texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : _white), _childSampler);
+                            break;
+                        default:
+                            IMTLTexture child = null;
+                            if (shaders != null)
+                                foreach (var (name, img) in shaders.Images)
+                                    if (name == x.Name)
+                                        child = ImageTexture(img.Pixels, queue);
+                            AddTexture(child ?? _white, _childSampler);
+                            break;
+                    }
+                var cull = view.Outline ? MTLCullMode.Front : (material?.DoubleSided ?? false) ? MTLCullMode.None : MTLCullMode.Back;
+                _draws.Add(new DrawCall
                 {
-                    encoder.SetFragmentTexture(bound, 0);
-                    state.Texture = bound.Handle;
-                }
-                var at = gpu.Offsets[node.Mesh][k];
-                for (var a = 0; a < 6; a++)
-                    encoder.SetVertexBuffer(gpu.Buffer, at[a], (nuint)a);
-                var indices = (nuint)gpu.Counts[node.Mesh][k];
-
-                if (outline > 0)
-                {
-                    // The outline: the back faces pushed out, in the outline color.
-                    block.OutlinePass = 1;
-                    block.Params.X = outline;
-                    var ob = block;
-                    encoder.SetVertexBytes((IntPtr)(&ob), (nuint)sizeof(DrawBlock), 6);
-                    encoder.SetFragmentBytes((IntPtr)(&ob), (nuint)sizeof(DrawBlock), 0);
-                    SetCull(encoder, ref state, MTLCullMode.Front);
-                    encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, indices, MTLIndexType.UInt32, gpu.Buffer, at[6]);
-                    block.OutlinePass = 0;
-                    block.Params.X = 0;
-                }
-
-                var b = block;
-                encoder.SetVertexBytes((IntPtr)(&b), (nuint)sizeof(DrawBlock), 6);
-                encoder.SetFragmentBytes((IntPtr)(&b), (nuint)sizeof(DrawBlock), 0);
-                SetCull(encoder, ref state, (material?.DoubleSided ?? false) ? MTLCullMode.None : MTLCullMode.Back);
-                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, indices, MTLIndexType.UInt32, gpu.Buffer, at[6]);
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : 0, Blend = blend, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
+                    JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
+                });
             }
         }
     }
+
+    /// <summary>Encodes the frame into one command buffer and commits it: the shadow maps to draw, then the control's frame.</summary>
+    void Record(IMTLCommandQueue queue, MtlTarget t, int casting, bool drawMaps, int w, int h)
+    {
+        var frame = NextFrame(_used);
+        fixed (byte* src = _staging)
+            Buffer.MemoryCopy(src, (void*)frame.Buffer.Contents, (long)frame.Buffer.Length, _used);
+        frame.Busy = true;
+        // ponytail: the command buffer and encoders are new ObjC wrappers each frame (Metal has no reusable ones).
+        using var cb = queue.CommandBuffer();
+        cb.AddCompletedHandler(_ => frame.Busy = false);
+        if (drawMaps)
+            for (var k = 0; k < casting; k++)
+            {
+                using var maps = cb.CreateRenderCommandEncoder(t.ShadowMaps[k].Pass);
+                maps.SetViewport(new MTLViewport(0, 0, t.ShadowSize, t.ShadowSize, 0, 1));
+                // A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
+                maps.SetDepthBias(4, 1.5f, 0);
+                DrawAll(maps, frame.Buffer, k, 1);
+                maps.EndEncoding();
+            }
+        using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
+        encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
+        DrawAll(encoder, frame.Buffer, -1, t.Samples);
+        encoder.EndEncoding();
+        cb.Commit();
+    }
+
+    void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int samples)
+    {
+        // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
+        // clockwise here.
+        encoder.SetFrontFacingWinding(MTLWinding.Clockwise);
+        IMTLRenderPipelineState bound = null;
+        MTLCullMode? cull = null;
+        var depthWrite = (bool?)null;
+        for (var k = 0; k < _draws.Count; k++)
+        {
+            var d = _draws[k];
+            if (d.Map != map)
+                continue;
+            var pipeline = Pipeline(d.Program, d.Kind, d.Kind == 1 ? 1 : samples, d.Blend);
+            if (pipeline == null)
+                continue;
+            if (pipeline != bound)
+            {
+                encoder.SetRenderPipelineState(pipeline);
+                bound = pipeline;
+            }
+            var write = !d.Blend;
+            if (depthWrite != write)
+            {
+                encoder.SetDepthStencilState(write ? _depthWrite : _depthRead);
+                depthWrite = write;
+            }
+            if (cull != d.Cull)
+            {
+                encoder.SetCullMode(d.Cull);
+                cull = d.Cull;
+            }
+            encoder.SetVertexBuffer(uniforms, d.VsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.VsBlock]);
+            encoder.SetVertexBuffer(uniforms, d.JointsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Joints]);
+            encoder.SetFragmentBuffer(uniforms, d.FsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock]);
+            // ponytail: textures go to both stages (a movement slot may read a child in the vertex stage); bind per
+            // stage from the translator's report if the calls ever show in measurements.
+            var textures = d.Program.T.Textures;
+            for (var i = 0; i < d.TexCount; i++)
+            {
+                var (texture, sampler) = _textures[d.TexStart + i];
+                var at = (nuint)(textures[i].Binding / 2);
+                encoder.SetFragmentTexture(texture, at);
+                encoder.SetFragmentSamplerState(sampler, at);
+                encoder.SetVertexTexture(texture, at);
+                encoder.SetVertexSamplerState(sampler, at);
+            }
+            if (d.Model == null)
+            {
+                encoder.SetVertexBuffer(uniforms, d.Corners, 0);
+                encoder.DrawPrimitives(MTLPrimitiveType.TriangleStrip, 0, 4);
+                continue;
+            }
+            var streams = d.Model.Offsets[d.Mesh][d.Primitive];
+            for (var a = 0; a < Streams; a++)
+                encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
+            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)d.Model.Counts[d.Mesh][d.Primitive], MTLIndexType.UInt32, d.Model.Buffer, streams[Streams]);
+        }
+    }
+
+    #endregion
 }

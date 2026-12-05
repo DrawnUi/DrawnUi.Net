@@ -95,7 +95,7 @@ internal static class Warmup3D
 
     /// <summary>
     /// After a frame: the first one starts every pending program without waiting (the driver compiles them side by
-    /// side), the next one reads their status. A head without GL (Vulkan, Metal) builds at the first draw: reported done.
+    /// side), the next one reads their status. Vulkan and Metal build them on threads of their own the same way.
     /// </summary>
     static void Tick(DrawnView canvas, Pending p)
     {
@@ -104,7 +104,7 @@ internal static class Warmup3D
         var gr = canvas.GetGRContext();
         if (gr == null)
             return;
-        if (gr.Backend != GRBackend.OpenGL && gr.Backend != GRBackend.Vulkan)
+        if (gr.Backend != GRBackend.OpenGL && gr.Backend != GRBackend.Vulkan && gr.Backend != GRBackend.Metal)
         {
             foreach (var s in p.Slots)
                 p.Done[s] = "";

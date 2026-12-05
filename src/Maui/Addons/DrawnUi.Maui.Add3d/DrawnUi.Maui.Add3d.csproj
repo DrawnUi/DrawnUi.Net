@@ -36,6 +36,20 @@
         <Compile Remove="Apple\**" />
     </ItemGroup>
 
+    <!-- The same translator to Metal MSL, a static xcframework built on a Mac by dev/build-add3d-glsl-apple.sh from the
+         DrawnUi.Rust commit in Apple/Native/SOURCE.txt. -->
+    <ItemGroup Condition="$(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst'))">
+        <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+        <NativeReference Include="Apple\Native\drawnui_add3d_glsl.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <SmartLink>true</SmartLink>
+        </NativeReference>
+    </ItemGroup>
+    <ItemGroup>
+        <None Remove="Apple\Native\**" />
+    </ItemGroup>
+
     <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
 
     <ItemGroup>

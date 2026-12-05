@@ -202,15 +202,14 @@ internal sealed unsafe class Renderer3D
     }
 
 #if IOS || MACCATALYST
-    /// <summary>Metal compiles its pipeline at the first draw: nothing to start ahead.</summary>
+    /// <summary>Metal builds the plain program with its device, at the first draw: nothing to start ahead before it.</summary>
     internal static bool StartProgram(GRContext gr) => false;
 
-    /// <summary>Metal: slots are not drawn yet.</summary>
-    internal static bool PrepareSlots(GRContext gr, Slots slots) => false;
+    internal static bool PrepareSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal && MetalRenderer3D.PrepareSlots(gr, slots);
 
-    internal static string SlotsError(GRContext gr, Slots slots) => null;
+    internal static string SlotsError(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.SlotsError(gr, slots) : null;
 
-    internal static string BuildSlots(GRContext gr, Slots slots) => null;
+    internal static string BuildSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.BuildSlots(gr, slots) : null;
 #else
     static uint Shader(uint kind, string source)
     {
@@ -752,6 +751,7 @@ internal sealed unsafe class Renderer3D
             _released.Clear();
         }
     }
+#endif
 
     /// <summary>What the depth maps show: the lights' matrices, and per object its scene, the places of its nodes and what is hidden.</summary>
     internal static long ShadowKey(Caster[] casters, RenderItem[] items, int count)
@@ -781,7 +781,6 @@ internal sealed unsafe class Renderer3D
         // ponytail: a 32-bit hash; a collision keeps last frame's shadows one frame longer.
         return h.ToHashCode();
     }
-#endif
 
     /// <summary>
     /// Draws the objects into the control's texture in one pass and returns the image Skia shows of it (null when
