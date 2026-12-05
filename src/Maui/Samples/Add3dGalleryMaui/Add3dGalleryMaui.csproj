@@ -52,4 +52,13 @@
     <!-- The app itself (pages and models), shared with the Blazor and pure WebAssembly samples. -->
     <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
 
+    <!-- The add-on's Metal MSL translator. A NativeReference does not flow through a ProjectReference,
+         so the app has to name the xcframework itself or the link fails on the dui_glsl_* symbols. -->
+    <ItemGroup Condition="$(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst'))">
+        <NativeReference Include="..\..\Addons\DrawnUi.Maui.Add3d\Apple\Native\drawnui_add3d_glsl.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <SmartLink>true</SmartLink>
+        </NativeReference>
+    </ItemGroup>
 </Project>
