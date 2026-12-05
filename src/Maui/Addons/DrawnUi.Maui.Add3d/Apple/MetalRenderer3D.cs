@@ -150,10 +150,9 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
     static IntPtr _device;
     static IMTLDevice _mtlDevice;
     static IMTLRenderPipelineState _opaque, _blend;
-    /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers, and the pipelines drawing with
-    /// them, made the first time a control turns smooth edges on.</summary>
-    static int _msaaSamples = 1;
-    static IMTLRenderPipelineState _opaqueMsaa, _blendMsaa;
+    /// <summary>Smooth edges: the pipelines drawing with 2 and with 4 samples per pixel (opaque, blended), each made the
+    /// first time a control asks for that count.</summary>
+    static readonly IMTLRenderPipelineState[] _opaqueMsaa = new IMTLRenderPipelineState[2], _blendMsaa = new IMTLRenderPipelineState[2];
     static IMTLFunction _vs, _fs;
     static MTLVertexDescriptor _layout;
     static IMTLDepthStencilState _depthWrite, _depthRead;
@@ -229,8 +228,8 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         _layout = layout;
         _opaque = Pipeline(device, vs, fs, layout, false, 1);
         _blend = Pipeline(device, vs, fs, layout, true, 1);
-        _opaqueMsaa = _blendMsaa = null;
-        _msaaSamples = Math.Max(1, Math3D.MsaaSamples(device.SupportsTextureSampleCount(4) ? 4 : device.SupportsTextureSampleCount(2) ? 2 : 1));
+        Array.Clear(_opaqueMsaa);
+        Array.Clear(_blendMsaa);
 
         _depthWrite = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = true });
         _depthRead = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = false });
@@ -376,9 +375,21 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         return model;
     }
 
+    /// <summary>The sample count the device offers for <paramref name="wanted"/> (0, 2, 4): itself, else the other
+    /// multisampled one, else 1.</summary>
+    static int SampleCount(int wanted)
+    {
+        if (wanted < 2)
+            return 1;
+        var (asked, other) = wanted == 2 ? (2, 4) : (4, 2);
+        return _mtlDevice.SupportsTextureSampleCount((nuint)asked) ? asked : _mtlDevice.SupportsTextureSampleCount((nuint)other) ? other : 1;
+    }
+
+    static int MsaaIndex(int samples) => samples == 2 ? 0 : 1;
+
     static MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
     {
-        var samples = samplesWanted > 1 ? _msaaSamples : 1;
+        var samples = SampleCount(samplesWanted);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null)
             return t;
@@ -386,10 +397,10 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         Release(target);
 
         var msaa = samples > 1;
-        if (msaa && _opaqueMsaa == null)
+        if (msaa && _opaqueMsaa[MsaaIndex(samples)] == null)
         {
-            _opaqueMsaa = Pipeline(_mtlDevice, _vs, _fs, _layout, false, samples);
-            _blendMsaa = Pipeline(_mtlDevice, _vs, _fs, _layout, true, samples);
+            _opaqueMsaa[MsaaIndex(samples)] = Pipeline(_mtlDevice, _vs, _fs, _layout, false, samples);
+            _blendMsaa[MsaaIndex(samples)] = Pipeline(_mtlDevice, _vs, _fs, _layout, true, samples);
         }
         var colorInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
         colorInfo.Usage = MTLTextureUsage.RenderTarget | MTLTextureUsage.ShaderRead;
@@ -480,7 +491,7 @@ fragment float4 model_fragment(VertexOut i [[stage_in]], bool front [[front_faci
         for (var pass = 0; pass < 2; pass++)
         {
             var blendPass = pass == 1;
-            encoder.SetRenderPipelineState(t.Samples > 1 ? blendPass ? _blendMsaa : _opaqueMsaa : blendPass ? _blend : _opaque);
+            encoder.SetRenderPipelineState(t.Samples > 1 ? blendPass ? _blendMsaa[MsaaIndex(t.Samples)] : _opaqueMsaa[MsaaIndex(t.Samples)] : blendPass ? _blend : _opaque);
             encoder.SetDepthStencilState(blendPass ? _depthRead : _depthWrite);
             for (var o = 0; o < count; o++)
                 DrawItem(encoder, queue, items[o], !blendPass ? style.Outline : 0, blendPass, ref block, ref state);

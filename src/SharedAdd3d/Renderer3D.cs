@@ -483,7 +483,7 @@ void main() {
             target.Depth = id;
             target.Width = target.Height = 0;
         }
-        var samples = samplesWanted > 1 ? Math.Max(1, Math3D.MsaaSamples(_maxSamples)) : 1;
+        var samples = samplesWanted > 1 ? Math.Max(1, Math.Min(samplesWanted, Math3D.MsaaSamples(_maxSamples))) : 1;
         if (target.Width == w && target.Height == h && target.Samples == samples && target.Image != null)
             return;
         target.Image?.Dispose();

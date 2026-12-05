@@ -82,7 +82,6 @@ public partial class GalleryPage
                             MinZoom = 0.6f,
                             MaxZoom = 2.2f,
                             ResetOnDoubleTap = true,
-                            Antialias = true,
                             HorizontalOptions = LayoutOptions.Fill,
                             VerticalOptions = LayoutOptions.Fill,
                         }

@@ -77,7 +77,8 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     /// <summary>Something changed since the last 3D render (every change calls Update); false = its image can be shown again.</summary>
     bool _stale = true;
     Look _look;
-    bool _antialias;
+    /// <summary>Smooth edges: this control's own choice; null = the app's level.</summary>
+    bool? _antialias;
     Color _outlineColor = Colors.Black;
 
     /// <summary>
@@ -101,6 +102,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     SkiaModel3D(Scene3D scene, string error)
     {
         _player = new Player3D(null);
+        Add3dSettings.Follow(this);
         Attach(scene);
         Error = error;
         if (error != null)
@@ -451,13 +453,14 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     }
 
     /// <summary>
-    /// Smooth 3D edges (4x multisampling, or the most the GPU offers), off by default. On, the control's GPU frame
-    /// takes about four times the memory (a 300 x 200 point control at 3x: about 13 MB more); off, nothing extra is
-    /// allocated. Can be switched at any time.
+    /// Smooth 3D edges for this control only, on (4x multisampling, or the most the GPU offers) or off, whatever the
+    /// app's level (<see cref="Add3dSettings.Antialias"/>, 4x by default). Reads true when this control draws smooth
+    /// edges. On desktop and in the browser smoothing takes GPU memory (a 300 x 200 point control at 3x and 4x: about
+    /// 13 MB more). Can be switched at any time.
     /// </summary>
     public bool Antialias
     {
-        get => _antialias;
+        get => Add3dSettings.Samples(_antialias) > 0;
         set
         {
             if (_antialias == value)
@@ -1188,7 +1191,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         _gpuReady = true;
         ComputePose();
         _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials };
-        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = _antialias ? 4 : 1 };
+        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = Add3dSettings.Samples(_antialias) };
         return Renderer3D.Draw(Superview, gr, _target, _items, 1, style, Camera(w, h), w, h);
     }
 

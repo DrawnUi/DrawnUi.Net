@@ -16,6 +16,11 @@ namespace DrawnUi.Add3d;
 /// </summary>
 public class SkiaScene3D : SkiaControl, IPrefetch3D
 {
+    public SkiaScene3D()
+    {
+        Add3dSettings.Follow(this);
+    }
+
     /// <summary>A model the layer can place: its scene, the point it stands on and its height at rest.</summary>
     sealed class ModelEntry
     {
@@ -51,7 +56,8 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     float _tilt = 15, _outlineWidth;
     bool _playing = true;
     Look _look;
-    bool _antialias;
+    /// <summary>Smooth edges: this layer's own choice; null = the app's level.</summary>
+    bool? _antialias;
     Color _outlineColor = Colors.Black;
 
     #region PROPERTIES
@@ -79,12 +85,12 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     }
 
     /// <summary>
-    /// Smooth 3D edges (4x multisampling, or the most the GPU offers), off by default. On, the layer's GPU frame takes
-    /// about four times the memory; off, nothing extra is allocated. Can be switched at any time.
+    /// Smooth 3D edges for this layer only, on or off, whatever the app's level (<see cref="Add3dSettings.Antialias"/>,
+    /// 4x by default); see <see cref="SkiaModel3D.Antialias"/>. Reads true when this layer draws smooth edges.
     /// </summary>
     public bool Antialias
     {
-        get => _antialias;
+        get => Add3dSettings.Samples(_antialias) > 0;
         set
         {
             if (_antialias == value)
@@ -566,7 +572,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
             _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials };
         }
         scale = MathF.Max(scale, 0.1f);
-        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = _antialias ? 4 : 1 };
+        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = Add3dSettings.Samples(_antialias) };
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, Camera(w / scale, h / scale), w, h);
         // The items keep no objects alive past the frame.
         Array.Clear(_items, 0, count);

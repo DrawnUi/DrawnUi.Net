@@ -412,7 +412,6 @@ public partial class GalleryPage
         sofa.MinZoom = 0.55f;
         sofa.MaxZoom = 1.8f;
         sofa.ResetOnDoubleTap = true;
-        sofa.Antialias = true;
         sofa.HorizontalOptions = LayoutOptions.Fill;
         sofa.VerticalOptions = LayoutOptions.Fill;
         sofa.ViewChanged += (_, _) => PlaceSpots();
