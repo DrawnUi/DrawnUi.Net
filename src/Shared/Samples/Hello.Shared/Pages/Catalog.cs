@@ -12,8 +12,8 @@ public static class Catalog
     /// <summary>Every sample, in the order the React demo lists them.</summary>
     public static readonly IReadOnlyList<SampleEntry> Samples = new List<SampleEntry>
     {
-        new("cells", "Recycled cells", "100 000 items in a SkiaScroll, RecyclingTemplate + MeasureFirst, UseCache=Image"),
-        new("uneven", "Uneven cells", "Rows of different heights — MeasureVisible, LoadMore at both ends, ImageDoubleBuffered cells"),
+        new("cells", "Recycled cells", "100 000 items in a SkiaScroll, RecyclingTemplate + MeasureFirst, UseCache=Image (GPU in the browser)"),
+        new("uneven", "Uneven cells", "Rows of different heights — MeasureVisible, LoadMore at both ends, Image cells (GPU in the browser)"),
         new("images", "Images", "SkiaImage — every TransformAspect, alignment, clipping"),
         new("svg", "SVG", "SkiaSvg — file and inline sources, TintColor, LockRatio"),
         new("shapes", "Shapes", "SkiaShape — rectangle, circle, ellipse, arc, polygon, line, path; stroke, corner radii, clipping"),
