@@ -15,10 +15,13 @@ native="$repo/src/Maui/Addons/DrawnUi.Maui.Add3d/Apple/Native"
 targets="aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-ios-macabi x86_64-apple-ios-macabi"
 rustup target add $targets
 
-# A worktree at the pinned commit: the build never depends on what the checkout has open.
-work="${TMPDIR:-/tmp}/drawnui-add3d-glsl-$commit"
+# A worktree at the pinned commit: the build never depends on what the checkout has open. It sits beside the
+# DrawnUi.Rust checkout: its Cargo.toml patches crates to sibling checkouts (../rust-skia, ../android-activity).
+work="$(cd "$rust/.." && pwd)/drawnui-add3d-glsl-$commit"
 [ -d "$work" ] || git -C "$rust" worktree add --detach "$work" "$commit"
 trap 'git -C "$rust" worktree remove --force "$work"' EXIT
+# Its own target folder: a target-dir shared in ~/.cargo/config.toml would put the libraries elsewhere.
+export CARGO_TARGET_DIR="$work/target"
 export CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_PANIC=unwind
 for t in $targets; do
     (cd "$work" && cargo rustc -p drawnui-add3d-glsl --release --target "$t" --crate-type staticlib)
