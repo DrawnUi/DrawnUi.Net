@@ -248,20 +248,25 @@ public partial class SkiaImageManager : IDisposable
             return Task.FromResult<SKBitmap>(null);
         }
 
-        if (IsLoadingLocked)
-        {
-            return LoadWhenUnlockedAsync(source, token, priority, keep);
-        }
-
         var cacheKey = GetUriFromImageSource(source);
         if (UseCache && !string.IsNullOrEmpty(cacheKey))
         {
-            var cached = GetFromCache(cacheKey);
+            var cached = GetFromCache(cacheKey); // a memory hit is never held, also during a fling
             if (cached != null)
             {
                 TraceLog($"[BlazorSkiaImageManager] cache hit {cacheKey}");
                 return Task.FromResult(cached);
             }
+        }
+
+        // in the browser every other load is a fetch: it waits while a list flings
+        if (IsLoadingLocked)
+        {
+            return LoadWhenUnlockedAsync(source, token, priority, keep);
+        }
+
+        if (UseCache && !string.IsNullOrEmpty(cacheKey))
+        {
 
             var wanted = token?.Token ?? CancellationToken.None;
             var shared = _inFlight.Join(cacheKey, (abort, urgency) => LoadAndCacheAsync(source, cacheKey, urgency, abort.Token), wanted, keep, priority);

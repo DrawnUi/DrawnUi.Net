@@ -336,6 +336,42 @@ public class ImageLoadQueueTests
         Assert.True(released, "image loading stayed held after the wheel stopped");
     }
 
+    /// <summary>
+    /// During a fling only network downloads wait: a local file still loads, a picture already in memory comes back at
+    /// once, and a web address that is not on disk waits until the fling ends.
+    /// </summary>
+    [Fact]
+    public async Task Fling_HoldsOnlyNetworkLoads()
+    {
+        var manager = SkiaImageManager.Instance;
+        var file = Path.Combine(Path.GetTempPath(), $"dui-fling-{Guid.NewGuid():N}.png");
+        File.WriteAllBytes(file, SkiaPng());
+        var web = new Uri($"http://127.0.0.1:9/dui-fling-{Guid.NewGuid():N}.png"); // never cached, never answers
+        var waiting = new CancellationTokenSource();
+        try
+        {
+            manager.IsLoadingLocked = true;
+
+            var local = manager.LoadImageManagedAsync(ImageSource.FromFile(file), new CancellationTokenSource());
+            Assert.True(await Task.WhenAny(local, Task.Delay(5000)) == local, "a local file waited for the fling");
+            Assert.NotNull(await local);
+
+            var again = manager.LoadImageManagedAsync(ImageSource.FromFile(file), new CancellationTokenSource());
+            Assert.True(again.IsCompleted, "a picture in memory waited for the fling");
+
+            Assert.True(SkiaImageManager.NeedsNetwork(web));
+            var download = manager.LoadImageManagedAsync(ImageSource.FromUri(web), waiting);
+            await Task.Delay(300);
+            Assert.False(download.IsCompleted, "a network download started during the fling");
+        }
+        finally
+        {
+            manager.IsLoadingLocked = false;
+            waiting.Cancel();
+            File.Delete(file);
+        }
+    }
+
     private static byte[] SkiaPng()
     {
         using var bitmap = new SKBitmap(4, 4);

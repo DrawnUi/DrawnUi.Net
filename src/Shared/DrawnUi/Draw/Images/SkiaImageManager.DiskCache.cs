@@ -74,6 +74,18 @@ public partial class SkiaImageManager
     }
 
     /// <summary>
+    /// True when loading this address has to go to the network: an http(s) address that is not in the disk cache.
+    /// While a list flings (<see cref="IsLoadingLocked"/>) only these loads wait; files, app resources and disk-cached
+    /// pictures keep loading, so rows coming into view show them at once (as Glide and Coil hold only network loads).
+    /// </summary>
+    public static bool NeedsNetwork(Uri uri)
+    {
+        if (uri == null || !uri.IsAbsoluteUri || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            return false;
+        return !UseDiskCache || !File.Exists(GetDiskCachePath(uri));
+    }
+
+    /// <summary>
     /// The cached image of this address decoded, or null when it is not cached. A file that no longer decodes is deleted.
     /// </summary>
     public static SKBitmap LoadFromDiskCache(Uri uri)
