@@ -47,8 +47,8 @@ public static partial class DrawnExtensions
                     {
                         // scan time, default value is 60s
                         ExpirationScanFrequency = 300,
-                        // total count of cache items, default value is 10000
-                        SizeLimit = 100,
+                        // count of cache items: SkiaImageManager.CacheBudgetMb limits the pictures by size
+                        SizeLimit = 10000,
 
                         // below two settings are added in v0.8.0
                         // enable deep clone when reading object from cache or not, default value is true.

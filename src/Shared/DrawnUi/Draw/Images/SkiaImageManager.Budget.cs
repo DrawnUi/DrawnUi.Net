@@ -8,11 +8,37 @@ namespace DrawnUi.Draw;
 public partial class SkiaImageManager
 {
     /// <summary>
-    /// The most megabytes of decoded pictures the cache keeps, 128 by default. When a new picture goes over it, the
+    /// The most megabytes of decoded pictures the cache keeps. Default: on Android 10 % of the app's memory class
+    /// (7.5 % on a low-RAM device), 25 MB on a mid-range phone; 128 elsewhere. When a new picture goes over it, the
     /// pictures used longest ago leave the cache. A picture a control still shows stays alive with that control and is
     /// served from it again, never decoded twice. 0 or less = no limit.
     /// </summary>
-    public static int CacheBudgetMb { get; set; } = 128;
+    public static int CacheBudgetMb { get; set; } = DefaultCacheBudgetMb();
+
+    /// <summary>
+    /// The automatic <see cref="CacheBudgetMb"/> of this device (same rule as DrawnUI for Rust's Images::default_budget).
+    /// </summary>
+    public static int DefaultCacheBudgetMb()
+    {
+#if ANDROID
+        try
+        {
+            if (Android.App.Application.Context.GetSystemService(Android.Content.Context.ActivityService)
+                is Android.App.ActivityManager activities)
+            {
+                // with rows loaded ahead a miss reloads from disk before it shows: measured on a mid-range phone,
+                // 10 % keeps the same frames and no placeholders with 25 MB less memory than 20 %
+                var share = activities.IsLowRamDevice ? 0.075 : 0.10;
+                return Math.Max(8, (int)(activities.MemoryClass * share));
+            }
+        }
+        catch (Exception)
+        {
+            // no context yet: the desktop default below
+        }
+#endif
+        return 128;
+    }
 
     sealed class Tracked
     {
