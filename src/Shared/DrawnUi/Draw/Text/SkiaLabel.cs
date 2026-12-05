@@ -3561,7 +3561,12 @@ namespace DrawnUi.Draw
         float _linesUnboundedScale;
         float _linesUnboundedHeight;
 
-        protected static object LockSetup = new();
+        // per label: guards this label's text, spans and glyphs between the render thread, background bakes and the
+        // cell preparation worker; one lock per label, so labels drawn on different threads never wait on each other.
+        protected readonly object LockSetup = new();
+
+        // the font manager's caches are not thread-safe; resolving a font is rare (on a font change only)
+        static readonly object LockFonts = new();
 
         protected string _fontFamily;
         protected string _fontFamilyFallback;
@@ -3737,16 +3742,20 @@ namespace DrawnUi.Draw
                     _fontFamilyFallback = FontFamilyFallback;
                     _fontWeight = FontWeight;
 
-                    TypeFaceFallbacks = string.IsNullOrEmpty(FontFamilyFallback)
-                        ? Array.Empty<SKTypeface>()
-                        : FontFamilyFallback
-                            .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-                            .Select(alias => SkiaFontManager.Instance.GetFont(alias))
-                            .Where(face => face != null)
-                            .ToArray();
-                    TypeFaceFallback = TypeFaceFallbacks.Length > 0 ? TypeFaceFallbacks[0] : null;
+                    SKTypeface replaceFont;
+                    lock (LockFonts)
+                    {
+                        TypeFaceFallbacks = string.IsNullOrEmpty(FontFamilyFallback)
+                            ? Array.Empty<SKTypeface>()
+                            : FontFamilyFallback
+                                .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                                .Select(alias => SkiaFontManager.Instance.GetFont(alias))
+                                .Where(face => face != null)
+                                .ToArray();
+                        TypeFaceFallback = TypeFaceFallbacks.Length > 0 ? TypeFaceFallbacks[0] : null;
 
-                    var replaceFont = SkiaFontManager.Instance.GetFont(_fontFamily, _fontWeight);
+                        replaceFont = SkiaFontManager.Instance.GetFont(_fontFamily, _fontWeight);
+                    }
 
                     if (replaceFont == null)
                     {
