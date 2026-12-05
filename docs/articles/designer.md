@@ -1,3 +1,7 @@
+---
+description: "DrawnUI Designer attaches to your running app: its screens, live control tree and every property. Change values live and write them back to your C# code."
+---
+
 # DrawnUI Designer
 
 [DrawnUI Designer](https://github.com/DrawnUi/DrawnUi.Designer) attaches to your running DrawnUI app: it shows its

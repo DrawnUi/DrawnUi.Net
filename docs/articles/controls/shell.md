@@ -1,3 +1,7 @@
+---
+description: "SkiaShell, navigation for DrawnUI apps: pages, tabs, popups, modals and toasts, like .NET MAUI Shell with drawn transitions."
+---
+
 # SkiaShell
 
 SkiaShell is a powerful navigation framework for DrawnUi applications that provides full navigation capabilities similar to MAUI's Shell, but with the performance and customization benefits of direct SkiaSharp rendering.

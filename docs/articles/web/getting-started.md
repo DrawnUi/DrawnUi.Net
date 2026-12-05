@@ -1,3 +1,7 @@
+---
+description: "Create a standalone pure WebAssembly DrawnUI app in C#, no Blazor: project setup, canvas, first controls and running it in the browser."
+---
+
 # Getting Started — DrawnUi.Web
 
 This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).

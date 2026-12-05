@@ -1,3 +1,7 @@
+---
+description: "SkiaScroll in depth: high-performance scrolling for custom UIs, games and data-heavy apps, with virtualization, customization and best practices."
+---
+
 # Advanced Scrolling with SkiaScroll in DrawnUi
 
 DrawnUi's SkiaScroll control provides high-performance, flexible scrolling for custom UIs, games, dashboards, and data-heavy apps. This article covers advanced usage, virtualization, customization, and best practices for SkiaScroll and related controls.

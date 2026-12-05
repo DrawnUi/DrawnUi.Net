@@ -1,3 +1,7 @@
+---
+description: "Which DrawnUI Blazor package goes where: Blazor WebAssembly, Blazor Server and shared projects, and what each package brings."
+---
+
 # Blazor Packages
 
 This page explains what each DrawnUI Blazor package is for and which project should reference it.

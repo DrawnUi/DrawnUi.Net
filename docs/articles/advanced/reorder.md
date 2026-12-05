@@ -1,3 +1,7 @@
+---
+description: "Drag to reorder a DrawnUI list: the row follows the pointer, the list moves under it, and the row glides into its slot on release. Full recipe."
+---
+
 # Drag to Reorder a List
 
 A templated list the user reorders by dragging a row, with the list moving in place under the pointer and the row gliding into its slot on release. Nothing in DrawnUI is a "reorderable list" control: the recipe is a `SkiaScroll` + templated `SkiaLayout`, an `ObservableCollection`, gestures on a grip, and one floating copy of the row. Full source: `src/Maui/Samples/HelloMaui/Pages/ReorderPage.cs` + `ReorderCell.cs` (the React demo has the same page).

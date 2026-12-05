@@ -1,3 +1,7 @@
+---
+description: "Render DrawnUI locally in the browser with DrawnUi.Blazor.Wasm: Skia-drawn canvas UI with local input and animation in Blazor WebAssembly."
+---
+
 # Blazor WebAssembly
 
 Use `DrawnUi.Blazor.Wasm` when DrawnUI should render locally in the browser and process interaction locally.

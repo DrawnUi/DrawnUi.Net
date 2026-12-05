@@ -1,3 +1,7 @@
+---
+description: "Run DrawnUI in Blazor Server and InteractiveServer apps with DrawnUi.Blazor.Server, for event-driven canvas UI rendered on the server."
+---
+
 # Blazor Server
 
 Use `DrawnUi.Blazor.Server` when DrawnUI should live naturally inside a Blazor Server or `InteractiveServer` app and the target surface is event-driven rather than continuously animated.

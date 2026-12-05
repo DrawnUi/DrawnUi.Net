@@ -1,3 +1,7 @@
+---
+description: "Load images, Lottie files and fonts in DrawnUI on OpenTK: copy raw assets to the output directory and reference them by path."
+---
+
 # OpenTK Resources (Images, Lottie, Fonts)
 
 On the OpenTK head there is **no MAUI asset pipeline**. DrawnUI resolves a source string such as

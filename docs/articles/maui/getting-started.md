@@ -1,3 +1,7 @@
+---
+description: "Add DrawnUI to your .NET MAUI app: install the NuGet package, initialize it at startup and draw your first canvas."
+---
+
 # Getting Started with DrawnUI
 
 This guide will help you get started with DrawnUI in your .NET MAUI application.

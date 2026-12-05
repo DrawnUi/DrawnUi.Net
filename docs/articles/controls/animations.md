@@ -1,3 +1,7 @@
+---
+description: "Animation controls in DrawnUI: Lottie, GIF and other animated content drawn directly on the canvas with high performance."
+---
+
 # Animation Controls
 
 DrawnUI provides powerful controls for displaying animations directly on the canvas with high performance. This article covers the animation controls available in the framework.

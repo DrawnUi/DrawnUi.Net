@@ -1,3 +1,8 @@
+---
+description: "Run DrawnUI canvases in .NET MAUI apps on Windows, Android, iOS and Mac Catalyst: drawn controls, smooth lists, gestures and animations with SkiaSharp."
+title: ".NET MAUI Controls Drawn with Skia"
+---
+
 # .NET MAUI
 
 Run DrawnUI canvases inside a .NET MAUI app on Windows, Android, iOS and MacCatalyst.

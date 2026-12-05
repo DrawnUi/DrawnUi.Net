@@ -1,3 +1,7 @@
+---
+description: "Recycled cells in DrawnUI: reuse cell instances in long lists for less memory and smoother scrolling, with cache, measuring and template advice."
+---
+
 # Recycled Cells: Advanced Performance Techniques
 
 Recycled cells are a powerful performance optimization technique in DrawnUI that allows you to reuse cell instances when scrolling through large lists. This dramatically reduces memory usage and improves scrolling performance by avoiding the creation and destruction of UI elements.

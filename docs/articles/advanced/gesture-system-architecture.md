@@ -1,3 +1,7 @@
+---
+description: "How DrawnUI finds the control under your finger: hit testing, gesture routing and ownership on a Skia canvas where every control is drawn."
+---
+
 # DrawnUI Gesture System
 
 ---

@@ -1,3 +1,7 @@
+---
+description: "How DrawnUI draws a frame: from measure and arrange to painting and caching on a Skia canvas, step by step."
+---
+
 # Understanding the Drawing Pipeline
 
 DrawnUI's drawing pipeline transforms your logical UI controls into pixel-perfect drawings on a Skia canvas. 

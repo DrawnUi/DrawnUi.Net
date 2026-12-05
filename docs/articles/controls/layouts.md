@@ -1,3 +1,7 @@
+---
+description: "DrawnUI layout controls: stacks, rows, grids, wrap and absolute layouts, similar to .NET MAUI layouts and made for fast drawing with SkiaSharp."
+---
+
 # Layout Controls
 
 DrawnUI provides a powerful and flexible layout system for arranging controls with high performance. The system is similar to MAUI's native layout system but optimized for direct rendering with SkiaSharp.

@@ -1,6 +1,7 @@
 ---
 title: DrawnUI - Skia Rendering Engine for .NET, React and Rust
 description: A hardware-accelerated rendering engine that works along your framework, for .NET MAUI, Blazor, pure WebAssembly, OpenTK, WPF, React and Rust.
+jsonLd: '{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DrawnUI","description":"Hardware-accelerated rendering engine powered by Skia, used along the framework you already have: .NET (MAUI, Blazor, WebAssembly, OpenTK, WPF), React and Rust.","url":"https://drawnui.net/","codeRepository":"https://github.com/DrawnUi/DrawnUi.Net","programmingLanguage":["C#","TypeScript","Rust"],"runtimePlatform":["Windows","macOS","Linux","Android","iOS","WebAssembly"],"license":"https://opensource.org/licenses/MIT","image":"https://drawnui.net/images/og-banner.png","author":{"@type":"Person","name":"Nick Kovalsky","url":"https://taublast.github.io/about/"}}'
 ---
 
 <div style="position: relative; text-align: center; padding: 30px 0 70px 0; border-radius: 12px; overflow: hidden; background: #0b1220; color: white;">
@@ -348,7 +349,7 @@ dotnet add package DrawnUi.Blazor.Server</code></pre>
   <p>Use the <strong>drawnui</strong> crate to build one Rust app for Windows, macOS, Linux, iOS, Android and the browser.</p>
   <p><strong>Install:</strong></p>
   <pre style="white-space: pre-wrap;"><code>cargo add drawnui</code></pre>
-  <p><a href="articles/rust/index.md" style="color: #63b3ed; font-weight: 600; text-decoration: none;">Rust guide →</a></p>
+  <p><a href="articles/rust/index.md" style="color: #63b3ed; font-weight: 600; text-decoration: none;">Rust GUI guide →</a></p>
 </div>
 
 

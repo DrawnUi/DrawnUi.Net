@@ -1,3 +1,7 @@
+---
+description: "SkiaShape and SkiaSvg in DrawnUI: rectangles, circles, arcs, paths, strokes and gradients, and SVG icons drawn sharp at any size."
+---
+
 # SkiaShape
 
 SkiaShape is a versatile control for rendering various geometric shapes in DrawnUI. Unlike traditional shape controls, SkiaShape offers high-performance rendering through SkiaSharp while supporting advanced features like custom paths, shadows, gradients, and content hosting.
@@ -351,11 +355,11 @@ SkiaShape is drawn by the shared engine, so it looks the same on every DrawnUI h
 
 ---
 
-# SkiaSvg
+## SkiaSvg
 
 SkiaSvg is a specialized control for rendering SVG (Scalable Vector Graphics) files with high performance and quality. As a vector graphics control, it shares many characteristics with SkiaShape but is specifically designed for displaying complex SVG artwork, icons, and illustrations.
 
-## Why SVG in DrawnUi?
+### Why SVG in DrawnUi?
 
 SVG (Scalable Vector Graphics) offers several advantages for modern mobile applications:
 - **Resolution Independence**: SVGs scale perfectly to any size without pixelation
@@ -364,7 +368,7 @@ SVG (Scalable Vector Graphics) offers several advantages for modern mobile appli
 - **Performance**: Hardware-accelerated vector rendering through SkiaSharp
 - **Accessibility**: SVG content can include semantic information
 
-## Basic Usage
+### Basic Usage
 
 ```xml
 <draw:SkiaSvg
@@ -374,9 +378,9 @@ SVG (Scalable Vector Graphics) offers several advantages for modern mobile appli
     HeightRequest="64" />
 ```
 
-## Key Properties
+### Key Properties
 
-### Core Properties
+#### Core Properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -387,7 +391,7 @@ SVG (Scalable Vector Graphics) offers several advantages for modern mobile appli
 | `Aspect` | TransformAspect | AspectFitFill | How to scale the SVG within bounds. `Tile` repeats it at its natural size (one SVG unit per point) from the copy placed by `HorizontalAlignment` / `VerticalAlignment` |
 | `LockRatio` | double | 0 | Inherited from SkiaControl: locks the final size to the smaller (-1) or larger (1) of the requested width and height |
 
-### Styling Properties
+#### Styling Properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -399,7 +403,7 @@ SVG (Scalable Vector Graphics) offers several advantages for modern mobile appli
 | `FontAwesomeSecondaryColor` | Color | Gray | Fill for elements with `class="fa-secondary"` |
 | `Opacity` | double | 1.0 | Overall opacity of the SVG |
 
-### Loading Properties
+#### Loading Properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -407,21 +411,21 @@ SVG (Scalable Vector Graphics) offers several advantages for modern mobile appli
 
 The SVG text is cached by source, so every `SkiaSvg` with the same `Source` reuses one download.
 
-## SVG Source Options
+### SVG Source Options
 
-### Local Files
+#### Local Files
 On MAUI, place SVG files in your project's `Resources/Raw` folder. On WPF and OpenTK the file is read next to the executable, and on Blazor and WebAssembly it is fetched from the app's base address (`wwwroot`):
 ```xml
 <draw:SkiaSvg Source="icons/home.svg" />
 ```
 
-### Web URLs
+#### Web URLs
 Load SVG files from the internet:
 ```xml
 <draw:SkiaSvg Source="https://example.com/logo.svg" />
 ```
 
-### Embedded Resources
+#### Embedded Resources
 `Source` does not read embedded resources. Read the file yourself and set `SvgString`:
 ```csharp
 using var stream = typeof(App).Assembly.GetManifestResourceStream("MyAssembly.Icons.star.svg");
@@ -429,9 +433,9 @@ using var reader = new StreamReader(stream);
 mySvg.SvgString = reader.ReadToEnd();
 ```
 
-## Styling and Tinting
+### Styling and Tinting
 
-### Simple Tinting
+#### Simple Tinting
 Apply a single color tint to the entire SVG:
 ```xml
 <draw:SkiaSvg
@@ -441,7 +445,7 @@ Apply a single color tint to the entire SVG:
     HeightRequest="32" />
 ```
 
-### Override Fill and Stroke
+#### Override Fill and Stroke
 SkiaSvg has no per-element fill or stroke override. `TintColor` recolors the whole SVG, and Font Awesome duotone icons take two colors:
 ```xml
 <draw:SkiaSvg
@@ -450,7 +454,7 @@ SkiaSvg has no per-element fill or stroke override. `TintColor` recolors the who
     FontAwesomeSecondaryColor="White" />
 ```
 
-### Dynamic Color Changes
+#### Dynamic Color Changes
 Change colors based on state or themes:
 ```xml
 <draw:SkiaSvg
@@ -458,9 +462,9 @@ Change colors based on state or themes:
     TintColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}" />
 ```
 
-## Advanced Examples
+### Advanced Examples
 
-### SVG with Visual Effects
+#### SVG with Visual Effects
 Add shadows, glows, and other effects:
 ```xml
 <draw:SkiaSvg Source="logo.svg" TintColor="DarkBlue">
@@ -477,7 +481,7 @@ Add shadows, glows, and other effects:
 </draw:SkiaSvg>
 ```
 
-### Animated SVG Icon
+#### Animated SVG Icon
 Animate the control from code, for example on tap:
 ```xml
 <draw:SkiaSvg 
@@ -497,7 +501,7 @@ AnimatedIcon.OnTapped(async me =>
 });
 ```
 
-### SVG in Lists and Grids
+#### SVG in Lists and Grids
 Optimize SVG rendering in collections:
 ```xml
 <draw:SkiaScroll>
@@ -521,9 +525,9 @@ Optimize SVG rendering in collections:
 </draw:SkiaScroll>
 ```
 
-## Performance Optimization
+### Performance Optimization
 
-### Caching Strategies
+#### Caching Strategies
 Choose the right caching strategy for your use case:
 
 ```xml
@@ -537,16 +541,16 @@ Choose the right caching strategy for your use case:
 <draw:SkiaSvg UseCache="GPU" Source="animated-icon.svg" />
 ```
 
-### Loading Optimization
+#### Loading Optimization
 Load SVG files once at startup, before the first screen needs them. Blazor startup calls `SkiaSvg.InitializeAsync` for you; on other heads call it yourself:
 ```csharp
 SkiaSvg.RegisterSource("large-illustration.svg");
 await SkiaSvg.InitializeAsync();
 ```
 
-## SVG Compatibility
+### SVG Compatibility
 
-### Supported SVG Features
+#### Supported SVG Features
 - **Paths**: All path commands (M, L, C, Q, A, Z, etc.)
 - **Basic Shapes**: rect, circle, ellipse, line, polyline, polygon
 - **Styling**: fill, stroke, stroke-width, opacity
@@ -554,15 +558,15 @@ await SkiaSvg.InitializeAsync();
 - **Groups**: `<g>` elements with nested content
 - **Text**: Basic text rendering (limited font support)
 
-### Limitations
+#### Limitations
 - **Animations**: SVG animations are not supported (use DrawnUi animations instead)
 - **Scripting**: JavaScript in SVG is ignored
 - **External References**: External image/font references may not work
 - **Complex Filters**: Some SVG filter effects are not supported
 
-## Troubleshooting
+### Troubleshooting
 
-### Common Issues
+#### Common Issues
 
 **SVG not displaying:**
 - Verify the file path is correct
@@ -585,31 +589,31 @@ await SkiaSvg.InitializeAsync();
 - Use `Aspect` (default `AspectFitFill`) to keep proportions
 - Check the original SVG viewBox dimensions
 
-## Best Practices
+### Best Practices
 
-### 1. SVG Optimization
+#### 1. SVG Optimization
 - Use tools like SVGO to optimize SVG files
 - Remove unnecessary metadata and comments
 - Simplify complex paths where possible
 - Use appropriate precision for coordinates
 
-### 2. Color Management
+#### 2. Color Management
 - Design SVGs with `currentColor` for easy theming
 - Use consistent color naming in your design system
 - Test with different `TintColor` values during design
 
-### 3. Performance
+#### 3. Performance
 - Every `SkiaSvg` showing the same SVG text shares one parsed picture, and each keeps its own `TintColor`, `FillGradient`, size and aspect (FontAwesome colors make their own picture). Pages with many copies of one icon open fast: a page with 100 copies of an 11 KB SVG opens in 91 ms instead of 398 ms on a mid-range Android phone.
 - Cache frequently used icons with `UseCache="Operations"`
 - Use `UseCache="Image"` for icons that change colors often
 - Preload critical SVGs during app startup with `SkiaSvg.RegisterSource` and `SkiaSvg.InitializeAsync`
 
-### 4. Accessibility
+#### 4. Accessibility
 - Screen readers do not read SVG metadata: give meaningful icons an `AccessibilityRole` (for example `Aria.RoleImg`) and an `AccessibilityLabel`, see [Accessibility](../advanced/accessibility.md#accessibility-props)
 - Use semantic naming for SVG files
 - Ensure sufficient color contrast when tinting
 
-### 5. Responsive Design
+#### 5. Responsive Design
 - Design SVGs to work at multiple sizes
 - Test icon legibility at small sizes (16x16, 24x24)
 - Use consistent visual weight across icon sets

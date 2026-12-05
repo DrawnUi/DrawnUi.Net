@@ -1,3 +1,8 @@
+---
+description: "Draw rich, fluid UI on a canvas in Blazor with DrawnUI: Skia-drawn controls, layouts, gestures and animations for Blazor WebAssembly and Blazor Server."
+title: "Blazor Canvas UI Drawn with Skia"
+---
+
 # Blazor
 
 Use this section when DrawnUI is running inside a Blazor app.

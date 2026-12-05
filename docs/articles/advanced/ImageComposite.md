@@ -1,3 +1,7 @@
+---
+description: "ImageComposite cache in DrawnUI: redraw only the dirty regions of a cached layout and keep the rest, for complex screens where few children change."
+---
+
 # ImageComposite Cache Notes
 
 `SkiaCacheType.ImageComposite` (and its GPU variant `ImageCompositeGPU`) is a caching strategy that enables partial cache updates 

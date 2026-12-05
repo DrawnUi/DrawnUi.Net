@@ -1,3 +1,7 @@
+---
+description: "Embed native .NET MAUI controls such as WebView and MediaElement inside a DrawnUI canvas with SkiaMauiElement."
+---
+
 # Native Integration
 
 On .NET MAUI, DrawnUI provides seamless integration with native MAUI controls through the `SkiaMauiElement` control. This allows you to embed standard MAUI controls like WebView, MediaElement, and others within your DrawnUI canvas while maintaining hardware acceleration and performance.

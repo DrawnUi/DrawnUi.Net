@@ -1,3 +1,7 @@
+---
+description: "Blazor sample apps for DrawnUI: the three hosting patterns, Blazor WebAssembly, Blazor Server and hybrid, with source to run."
+---
+
 # Blazor Samples
 
 These samples show the three current DrawnUI hosting patterns for Blazor.
