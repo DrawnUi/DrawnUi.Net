@@ -298,7 +298,7 @@ public partial class SkiaImageManager : IDisposable
         get
         {
             lock (lockObject)
-                return _queue.Count + semaphoreLoad.QueuedCount;
+                return _queue.Count + _heldForFling.Count + semaphoreLoad.QueuedCount;
         }
     }
 
@@ -326,6 +326,12 @@ public partial class SkiaImageManager : IDisposable
             {
                 if (_queue.TryDequeue(out var item, out LoadPriority priority))
                     item.Cancel.Cancel();
+            }
+            lock (lockObject)
+            {
+                foreach (var (item, _) in _heldForFling)
+                    item.Cancel.Cancel();
+                _heldForFling.Clear();
             }
         }
     }
@@ -374,6 +380,9 @@ public partial class SkiaImageManager : IDisposable
 
     // highest priority first: LoadPriority.High has the largest value
     private readonly PriorityQueue<QueueItem, LoadPriority> _queue = new(Comparer<LoadPriority>.Create((a, b) => b.CompareTo(a)));
+
+    // network downloads taken off the queue during a fling, put back in order when it ends
+    private readonly List<(QueueItem Item, LoadPriority Priority)> _heldForFling = new();
 
     private readonly ConcurrentDictionary<string, Task<SKBitmap>> _trackLoadingBitmapsUris = new();
     private readonly ConcurrentDictionary<string, ConcurrentStack<QueueItem>> _pendingLoadsLow = new();
@@ -811,9 +820,41 @@ public partial class SkiaImageManager : IDisposable
             {
                 if (IsLoadingLocked)
                 {
-                    TraceLog($"ImageLoadManager: Loading Locked!");
-                    await Task.Delay(50);
+                    // during a fling only network downloads wait; files, resources and disk-cached pictures keep
+                    // loading, so rows coming into view show them at once
+                    QueueItem local = null;
+                    lock (lockObject)
+                    {
+                        while (local == null && _queue.TryDequeue(out var item, out var itemPriority))
+                        {
+                            if (item.Source is UriImageSource web && NeedsNetwork(web.Uri))
+                                _heldForFling.Add((item, itemPriority));
+                            else
+                                local = item;
+                        }
+                    }
+
+                    if (local == null)
+                    {
+                        await Task.Delay(50);
+                        continue;
+                    }
+
+                    Tasks.StartDelayedAsync(TimeSpan.FromMicroseconds(1), async () =>
+                    {
+                        await ExecuteLoadTask(local);
+                    });
                     continue;
+                }
+
+                lock (lockObject)
+                {
+                    if (_heldForFling.Count > 0)
+                    {
+                        foreach (var (item, itemPriority) in _heldForFling)
+                            _queue.Enqueue(item, itemPriority);
+                        _heldForFling.Clear();
+                    }
                 }
 
                 var freeSlots = MaxParallelLoads - semaphoreLoad.RunningCount;

@@ -230,15 +230,20 @@ public partial class SkiaImageManager : IDisposable
         if (source == null || source.IsEmpty)
             return Task.FromResult<SKBitmap>(null);
 
-        if (IsLoadingLocked)
-            return LoadWhenUnlockedAsync(source, token, priority, keep);
-
         var cacheKey = GetUriFromImageSource(source);
         if (UseCache && !string.IsNullOrEmpty(cacheKey))
         {
-            var cached = GetFromCache(cacheKey);
+            var cached = GetFromCache(cacheKey); // a memory hit is never held, also during a fling
             if (cached != null)
                 return Task.FromResult(cached);
+        }
+
+        // during a fling only network downloads wait; files and disk-cached pictures keep loading
+        if (IsLoadingLocked && source is UriImageSource web && NeedsNetwork(web.Uri))
+            return LoadWhenUnlockedAsync(source, token, priority, keep);
+
+        if (UseCache && !string.IsNullOrEmpty(cacheKey))
+        {
 
             var wanted = token?.Token ?? CancellationToken.None;
             var shared = _inFlight.Join(cacheKey, (abort, urgency) => LoadAndCacheAsync(source, cacheKey, urgency, abort.Token), wanted, keep, priority);
