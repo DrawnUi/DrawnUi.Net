@@ -111,7 +111,7 @@ Please star ⭐ if you like it!
   * Downloaded images can be kept in a disk cache: SkiaImageManager.UseDiskCache, DiskCacheMaxBytes, DiskCacheFolder, ClearDiskCache(); on by default on Android, where web images now load through SkiaImageManager
   * Picture loading follows the scroll: an image nobody shows any more frees its slot at once, and fast flings, wheel and touchpad scrolls wait to start new loads until the list slows down
   * Idle windows use almost no CPU on Windows: WPF, MAUI Windows and minimized OpenTK windows
-  * Smoother list scrolling on phones:
+  * Smoother list scrolling on phones ([setup guide](https://drawnui.net/articles/controls/smooth-lists.html)):
     * Lists create fewer temporary objects while scrolling, so memory cleanup pauses come less often.
     * Recycled lists with GPU-cached rows prepare each row's drawing ahead, off the render thread.
     * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame.

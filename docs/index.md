@@ -391,6 +391,7 @@ Perfect for apps requiring **custom UI designs**, **complex animations**, **game
 - **Caching system** for retained rendering
 - **Hardware acceleration** on all platforms
 - **Virtual controls** - no native overhead
+- **Smooth recycled lists** - up to 66% smoother in 1.11, [setup guide](articles/controls/smooth-lists.md)
 
 ### 🎨 **Unleash Creativity**
 - **Pixel-perfect** cross-platform consistency

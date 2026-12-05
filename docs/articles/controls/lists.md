@@ -11,6 +11,9 @@ Lists are where drawn UI pays off the most: instead of hundreds of native views,
 
 This is the general guide: how the pieces fit, which setup matches your content, and how lists behave with big data sources.
 
+> [!TIP]
+> Want the smoothest list right away? [Smooth Recycled Lists](smooth-lists.md) has the setup and code for contacts, feeds and endless feeds.
+
 ## Anatomy
 
 ```xml
