@@ -1,9 +1,12 @@
 ---
+ogImage: "https://drawnui.net/images/react-banner.jpg"
 description: "DrawnUI for React draws your React UI on a canvas with Skia (CanvasKit): layouts, lists, gestures, animations and shaders, composed in JSX."
 title: "React Canvas UI with Skia and CanvasKit"
 ---
 
 # DrawnUI for React
+
+![DrawnUI for React: Hello app in desktop browsers, on iPhone and on Android](../../images/react-banner.jpg)
 
 DrawnUI for React is the DrawnUI engine in TypeScript, running on [CanvasKit](https://skia.org/docs/user/modules/canvaskit/) (Skia compiled to WebAssembly) in the browser. React composes the control tree through a custom `react-reconciler` renderer. React never touches the canvas: it creates, updates and removes engine controls, and the engine measures, arranges and paints them.
 
