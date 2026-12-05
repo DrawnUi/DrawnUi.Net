@@ -11,7 +11,7 @@ DrawnUI 1.11 lists scroll up to 66% smoother. On a mid-range Android phone, the 
 
 ## Recipe
 
-1. **DrawnUI 1.11 or later.**
+1. **DrawnUI 1.11.0.5 or later** (1.10.9.12 or later on .NET 9 and 10).
 2. **Accelerated canvas:** `RenderingMode = RenderingModeType.Accelerated`.
 3. **One `SkiaScroll` with one templated `SkiaStack`** inside.
 4. **`RecyclingTemplate = Enabled`:** a small pool of rows is reused while you scroll.
