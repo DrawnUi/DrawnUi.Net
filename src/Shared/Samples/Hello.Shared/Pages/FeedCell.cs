@@ -26,7 +26,7 @@ public class FeedCell : SkiaDynamicDrawnCell
         HorizontalOptions = LayoutOptions.Fill;
         Padding = new Thickness(16, 12, 16, 12);
         BackgroundColor = Color.Parse("#111827");
-        UseCache = SkiaCacheType.ImageDoubleBuffered; // previous bitmap shown while a cell is re-recorded
+        UseCache = OperatingSystem.IsBrowser() ? SkiaCacheType.GPU : SkiaCacheType.Image; // drawn ahead off screen; the browser has no worker, so GPU there
 
         Children = new List<SkiaControl>
         {

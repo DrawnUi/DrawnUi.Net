@@ -26,7 +26,7 @@ public class ContactCell : SkiaDynamicDrawnCell
         HorizontalOptions = LayoutOptions.Fill;
         Padding = new Thickness(12, 10);
         BackgroundColor = Color.Parse("#111827");
-        UseCache = SkiaCacheType.Image; // one bitmap per cell, blitted while scrolling
+        UseCache = OperatingSystem.IsBrowser() ? SkiaCacheType.GPU : SkiaCacheType.Image; // drawn ahead off screen; the browser has no worker, so GPU there
         AnimationTapped = SkiaTouchAnimation.Ripple;
         AccessibilityRole = DrawnUi.Models.Aria.RoleButton; // a node: Tab / arrows reach it, Enter taps it
 
