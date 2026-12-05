@@ -1,0 +1,6 @@
+drawnui_add3d_glsl.xcframework: the 3D add-on's GL ES to Metal MSL translator (crate drawnui-add3d-glsl of
+DrawnUi.Rust, the same vk_glsl text pass and naga that DrawnUI for Rust uses), built by dev/build-add3d-glsl-apple.sh.
+repository: https://github.com/DrawnUi/DrawnUi.Rust
+commit: db1d214
+profile: release, fat LTO, one codegen unit, static library, debug symbols stripped
+slices: ios-arm64, ios-arm64-simulator, ios-arm64_x86_64-maccatalyst
