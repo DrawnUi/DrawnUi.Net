@@ -108,14 +108,14 @@ internal sealed class Surface3D
     {
         if (Error != null || gr == null)
             return;
-        var lines = new List<string>();
+        List<string> lines = null;
         var own = Renderer3D.SlotsError(gr, Shaders.Slots);
         if (own != null)
-            lines.Add(own);
+            (lines ??= new()).Add(own);
         foreach (var (label, m) in materials)
             if (m.Shaders != null && !m.Shaders.IsEmpty && Renderer3D.SlotsError(gr, Shaders.Slots.With(m.Shaders)) is { } error)
-                lines.Add($"{label}: {error}");
-        if (lines.Count > 0)
+                (lines ??= new()).Add($"{label}: {error}");
+        if (lines != null)
             Error = string.Join("\n", lines.Distinct());
     }
 

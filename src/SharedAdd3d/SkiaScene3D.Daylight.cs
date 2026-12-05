@@ -145,6 +145,12 @@ public partial class SkiaScene3D
         return _surface.Animates(null);
     }
 
-    IEnumerable<(string, MaterialOverride)> LabeledMaterials() =>
-        _objects.SelectMany(o => o.Model.Scene.Materials.Select((m, i) => ($"object '{o.Name}', material '{m.Name}'", o.Materials[i])));
+    // Only the materials with their own slots: the others have no program to check (and no label is built for them).
+    IEnumerable<(string, MaterialOverride)> LabeledMaterials()
+    {
+        foreach (var o in _objects)
+            for (var i = 0; i < o.Materials.Length; i++)
+                if (o.Materials[i].Shaders is { IsEmpty: false })
+                    yield return ($"object '{o.Name}', material '{o.Model.Scene.Materials[i].Name}'", o.Materials[i]);
+    }
 }

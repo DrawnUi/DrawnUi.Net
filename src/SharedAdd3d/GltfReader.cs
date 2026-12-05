@@ -142,6 +142,7 @@ internal sealed partial class Scene3D
                 Name = Str(m, "name") ?? "",
                 DoubleSided = m.TryGetProperty("doubleSided", out var ds) && ds.ValueKind == JsonValueKind.True,
                 Blend = Str(m, "alphaMode") == "BLEND",
+                Mask = Str(m, "alphaMode") == "MASK" ? (m.TryGetProperty("alphaCutoff", out var cutoff) && cutoff.ValueKind == JsonValueKind.Number ? cutoff.GetSingle() : 0.5f) : -1,
             };
             if (m.TryGetProperty("pbrMetallicRoughness", out var pbr))
             {

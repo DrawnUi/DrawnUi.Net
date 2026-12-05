@@ -50,6 +50,8 @@ internal sealed class Material3D
     public float Roughness = 1;
     public bool DoubleSided;
     public bool Blend;
+    /// <summary>glTF MASK: the alpha under which the surface is cut away; -1 for other modes.</summary>
+    public float Mask = -1;
     /// <summary>glTF metallicFactor (1 when a file leaves it out; 0 for shapes made in code).</summary>
     public float Metallic;
     /// <summary>The maps besides the base color, images by index in <see cref="Scene3D.Images"/>, -1 = none: tangent-space
@@ -67,6 +69,23 @@ internal sealed class Image3D
     public byte[] Rgba;
     public int Width;
     public int Height;
+
+    int _minAlpha = -1;
+
+    /// <summary>Its lowest alpha (255 for none): whether a texel can cut a surface away. Read once.</summary>
+    public int MinAlpha
+    {
+        get
+        {
+            if (_minAlpha >= 0)
+                return _minAlpha;
+            var min = 255;
+            var rgba = Rgba ?? Array.Empty<byte>();
+            for (var i = 3; i < rgba.Length && min > 0; i += 4)
+                min = Math.Min(min, rgba[i]);
+            return _minAlpha = min;
+        }
+    }
 }
 
 internal sealed class Skin3D

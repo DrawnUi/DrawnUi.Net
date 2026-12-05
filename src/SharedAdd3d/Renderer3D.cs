@@ -152,6 +152,7 @@ in vec2 v_uv;
 in vec4 v_tan;
 uniform vec4 u_color;
 uniform float u_rough;
+uniform float u_cut;
 // The material's maps (`scene::Maps`): which are on (1 normal, 2 metallic-roughness, 4 emissive,
 // 8 occlusion), their textures and factors.
 uniform int u_maps;
@@ -244,7 +245,9 @@ void main() {
 #ifdef DUI_ALPHA
     c.a *= dui_alpha(v_uv * u_shader_size).a;
 #endif
-    if (c.a < 0.02) discard;
+#ifdef DUI_CUT
+    if (c.a < u_cut) discard;
+#endif
     if (u_pick == 3) { o_color = vec4(0.0); return; }
     // A pick (one pixel under a tap), two passes: the surface (its id, signed as the normal's z),
     // the texture coordinate and the normal's x; then the point and the normal's y.
@@ -365,10 +368,10 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     /// <paramref name="source"/> (VS or FS) with these slots: the SkSL prelude, their uniforms declared once, each slot's
     /// function, <c>DUI_&lt;SLOT&gt;</c> defined for each; the uniforms it declares go into <paramref name="decls"/>.
     /// </summary>
-    static string WithSlots(string source, Slots slots, Slot[] stage, bool lights, List<Decl> decls)
+    static string WithSlots(string source, Slots slots, Slot[] stage, bool lights, bool cut, List<Decl> decls)
     {
         var used = stage.Where(s => slots[s] != null).ToArray();
-        if (used.Length == 0 && !lights)
+        if (used.Length == 0 && !lights && !cut)
             return source;
         var own = new List<Decl>();
         var code = new StringBuilder();
@@ -386,6 +389,8 @@ vec4 dui_eval(sampler2D s, vec2 p) {
             insert.Append("#define DUI_").Append(slot.Name().ToUpperInvariant()).Append('\n');
         if (lights)
             insert.Append("#define DUI_LIGHTS\n");
+        if (cut)
+            insert.Append("#define DUI_CUT\n");
         insert.Append(SkslPrelude).Append('\n');
         var seen = new HashSet<string>();
         own.RemoveAll(d => !seen.Add(d.Name));
@@ -408,8 +413,8 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots)
     {
         var decls = new List<Decl>();
-        var vs = WithSlots(Vs, slots, VertexSlots, false, decls);
-        var fs = WithSlots(Fs, slots, FragmentSlots, slots.Lit, decls);
+        var vs = WithSlots(Vs, slots, VertexSlots, false, false, decls);
+        var fs = WithSlots(Fs, slots, FragmentSlots, slots.Lit, slots.Cut, decls);
         return (vs, fs, decls);
     }
 
@@ -455,7 +460,7 @@ vec4 dui_eval(sampler2D s, vec2 p) {
 
     struct Uniforms
     {
-        public int Model, ViewProj, Joints, Skinned, Color, Textured, Texture, Light, Rough, Eye, Look, Tone, Exposure, Fog, FogColor, FogRange;
+        public int Model, ViewProj, Joints, Skinned, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Fog, FogColor, FogRange;
         public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
@@ -477,6 +482,12 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         public bool Blend;
         /// <summary>The run that last wrote its per-run uniforms.</summary>
         public int Primed;
+        // The values its per-surface uniforms hold now: written again only when they change (a crowd of one model
+        // repeats the same materials object after object, and each write is a call into the driver).
+        public Vector4 LastColor = new(float.NaN);
+        public float LastRough = float.NaN, LastCut = float.NaN, LastNormalScale = float.NaN, LastMetal = float.NaN, LastOcclusion = float.NaN;
+        public int LastMaps = int.MinValue, LastMaterial = int.MinValue;
+        public Vector3 LastEmissive = new(float.NaN);
     }
 
     /// <summary>One model on the GPU: per mesh, per primitive its vertex array and index count; its textures.</summary>
@@ -639,6 +650,39 @@ vec4 dui_eval(sampler2D s, vec2 p) {
             return Gl.glGetUniformLocation(program, p);
     }
 
+    // A uniform written only when its value changes; NaN / MinValue = never written.
+    static void Uniform(int at, ref float last, float value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform1f(at, value);
+    }
+
+    static void Uniform(int at, ref int last, int value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform1i(at, value);
+    }
+
+    static void Uniform(int at, ref Vector3 last, Vector3 value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform3fv(at, 1, (float*)&value);
+    }
+
+    static void Uniform(int at, ref Vector4 last, Vector4 value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform4fv(at, 1, (float*)&value);
+    }
+
     static uint Link(string vs, string fs, out uint v, out uint f)
     {
         v = Shader(VERTEX_SHADER, vs);
@@ -712,6 +756,7 @@ vec4 dui_eval(sampler2D s, vec2 p) {
             Texture = Loc("u_texture"),
             Light = Loc("u_light"),
             Rough = Loc("u_rough"),
+            Cut = Loc("u_cut"),
             Eye = Loc("u_eye"),
             Look = Loc("u_look"),
             Tone = Loc("u_tone"),
@@ -1573,9 +1618,13 @@ vec4 dui_eval(sampler2D s, vec2 p) {
                     var material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
                     var changed = item.Materials != null && materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
                     var program = _base;
-                    if (changed.Shaders != null && !changed.Shaders.IsEmpty)
+                    var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? _slots.With(changed.Shaders) : _slots;
+                    var cut = Shaders3D.CutOf(material, changed, scene, keyed);
+                    if (cut > 0)
+                        keyed = keyed.WithCut(true);
+                    if (keyed != _slots)
                     {
-                        program = r.Get(_slots.With(changed.Shaders));
+                        program = r.Get(keyed);
                         if (program.Error != null)
                             program = r.Get(Slots.Empty);
                     }
@@ -1624,10 +1673,10 @@ vec4 dui_eval(sampler2D s, vec2 p) {
                             Gl.glDisable(CULL_FACE);
                         r._state.Cull = cull ? 1 : 2;
                     }
-                    Gl.glUniform4fv(u.Color, 1, (float*)&color);
-                    Gl.glUniform1f(u.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
-                    if (u.Material >= 0)
-                        Gl.glUniform1i(u.Material, materialIndex);
+                    Uniform(u.Color, ref program.LastColor, color);
+                    Uniform(u.Rough, ref program.LastRough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
+                    Uniform(u.Cut, ref program.LastCut, cut);
+                    Uniform(u.Material, ref program.LastMaterial, materialIndex);
                     if (u.MaterialImage >= 0)
                     {
                         // The material's base texture, else a 1 x 1 of its color (sRGB, as images are).
@@ -1654,12 +1703,11 @@ vec4 dui_eval(sampler2D s, vec2 p) {
                         if (maps != 0)
                             Gl.glActiveTexture(TEXTURE0);
                     }
-                    Gl.glUniform1i(u.Maps, maps);
-                    Gl.glUniform1f(u.NormalScale, material?.NormalScale ?? 1);
-                    Gl.glUniform1f(u.Metal, material?.Metallic ?? 0);
-                    var emissive = material?.Emissive ?? Vector3.Zero;
-                    Gl.glUniform3fv(u.Emissive, 1, (float*)&emissive);
-                    Gl.glUniform1f(u.OcclusionStrength, material?.OcclusionStrength ?? 1);
+                    Uniform(u.Maps, ref program.LastMaps, maps);
+                    Uniform(u.NormalScale, ref program.LastNormalScale, material?.NormalScale ?? 1);
+                    Uniform(u.Metal, ref program.LastMetal, material?.Metallic ?? 0);
+                    Uniform(u.Emissive, ref program.LastEmissive, material?.Emissive ?? Vector3.Zero);
+                    Uniform(u.OcclusionStrength, ref program.LastOcclusion, material?.OcclusionStrength ?? 1);
                     if (r._state.Texture != texture + 1)
                     {
                         Gl.glUniform1i(u.Textured, texture != 0 ? 1 : 0);

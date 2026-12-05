@@ -24,10 +24,12 @@ internal sealed class Slots : IEquatable<Slots>
 
     public readonly string[] Texts = new string[5];
     public bool Lit;
+    /// <summary>The program that cuts surfaces away (<c>discard</c> under <c>u_cut</c>); see <c>Shaders3D.CutOf</c>.</summary>
+    public bool Cut;
 
     public string this[Slot slot] => Texts[(int)slot];
 
-    public bool IsEmpty => !Lit && Texts.All(t => t == null);
+    public bool IsEmpty => !Lit && !Cut && Texts.All(t => t == null);
 
     /// <summary>These slots with the ones <paramref name="over"/> sets in their place (a material's over its model's).</summary>
     public Slots With(Slots over)
@@ -38,7 +40,7 @@ internal sealed class Slots : IEquatable<Slots>
         var last = _with;
         if (last.Over == over)
             return last.Result;
-        var s = new Slots { Lit = Lit };
+        var s = new Slots { Lit = Lit, Cut = Cut };
         for (var i = 0; i < 5; i++)
             s.Texts[i] = over.Texts[i] ?? Texts[i];
         _with = (over, s);
@@ -50,7 +52,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public Slots Set(Slot slot, string sksl)
     {
-        var s = new Slots { Lit = Lit };
+        var s = new Slots { Lit = Lit, Cut = Cut };
         Texts.CopyTo(s.Texts, 0);
         s.Texts[(int)slot] = string.IsNullOrEmpty(sksl) ? null : sksl;
         return s;
@@ -60,14 +62,29 @@ internal sealed class Slots : IEquatable<Slots>
     {
         if (lit == Lit)
             return this;
-        var s = new Slots { Lit = lit };
+        var s = new Slots { Lit = lit, Cut = Cut };
         Texts.CopyTo(s.Texts, 0);
         return s;
     }
 
+    /// <summary>These slots in the program that cuts, or the one that never does (asked per surface: kept).</summary>
+    public Slots WithCut(bool cut)
+    {
+        if (cut == Cut)
+            return this;
+        if (_other == null)
+        {
+            _other = new Slots { Lit = Lit, Cut = cut, _other = this };
+            Texts.CopyTo(_other.Texts, 0);
+        }
+        return _other;
+    }
+
+    Slots _other;
+
     public bool Reads(string name) => Texts.Any(t => t != null && t.Contains(name));
 
-    public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Texts.AsSpan().SequenceEqual(other.Texts);
+    public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Texts.AsSpan().SequenceEqual(other.Texts);
 
     public override bool Equals(object obj) => obj is Slots s && Equals(s);
 
@@ -77,6 +94,7 @@ internal sealed class Slots : IEquatable<Slots>
             return _hash;
         var h = new HashCode();
         h.Add(Lit);
+        h.Add(Cut);
         foreach (var t in Texts)
             h.Add(t);
         return _hash = h.ToHashCode() | 1;
@@ -96,6 +114,26 @@ internal static class Shaders3D
     static readonly string[] SlotNames = { "glow", "color", "normal", "movement", "alpha" };
 
     public static string Name(this Slot slot) => SlotNames[(int)slot];
+
+    /// <summary>
+    /// The alpha under which a surface's fragments are cut away (<c>discard</c>): its glTF MASK cutoff, 0.02 where a
+    /// fragment can come out (nearly) transparent, 0 where none can. Surfaces at 0 draw through programs without
+    /// <c>discard</c>, which keep the GPU's early depth test: on tiled mobile GPUs a <c>discard</c> anywhere in a program
+    /// turns it off for all its pixels. Errs toward cutting. Same as DrawnUI for Rust's <c>render::cut_of</c>.
+    /// </summary>
+    internal static float CutOf(Material3D material, in MaterialOverride changed, Scene3D scene, Slots slots)
+    {
+        const float low = 0.02f;
+        if (material != null && material.Mask >= 0)
+            return material.Mask;
+        if ((material?.Blend ?? false) || slots[Slot.Color] != null || slots[Slot.Alpha] != null)
+            return low;
+        var alpha = changed.HasColor ? changed.Color.W : material?.Color.W ?? 1;
+        var texel = changed.Image != null ? changed.Image.Pixels.MinAlpha
+            : material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture].MinAlpha : 255;
+        return alpha * texel / 255f < low ? low : 0;
+    }
+
 
     /// <summary>Swaps y and z: from a model's axes (y up, z toward the front) to the lights' (y toward the front, z up), and back.</summary>
     public static readonly System.Numerics.Matrix4x4 SwapYZ = new(1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1);

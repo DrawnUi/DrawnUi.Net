@@ -92,4 +92,26 @@ public class DaylightTests
         Assert.InRange(c.X / c.W, -1, 1);
         Assert.InRange(c.Z / c.W, -1, 1);
     }
+
+    [Fact]
+    public void Only_surfaces_that_can_come_out_transparent_cut()
+    {
+        var scene = new Scene3D { Images = new[] { new Image3D { Rgba = new byte[] { 9, 9, 9, 255, 9, 9, 9, 0 }, Width = 2, Height = 1 } } };
+        Material3D M(float alpha, bool blend = false, float mask = -1, int texture = -1) =>
+            new() { Color = new Vector4(1, 1, 1, alpha), Blend = blend, Mask = mask, Texture = texture };
+        var plain = Slots.Empty;
+        Assert.Equal(0f, Shaders3D.CutOf(M(1), default, scene, plain));
+        Assert.Equal(0f, Shaders3D.CutOf(null, default, scene, plain));
+        Assert.Equal(0.5f, Shaders3D.CutOf(M(1, mask: 0.5f), default, scene, plain));
+        Assert.Equal(0.02f, Shaders3D.CutOf(M(0.5f, blend: true), default, scene, plain));
+        Assert.Equal(0.02f, Shaders3D.CutOf(M(0.01f), default, scene, plain));
+        // a texel at alpha 0 cuts
+        Assert.Equal(0.02f, Shaders3D.CutOf(M(1, texture: 0), default, scene, plain));
+        Assert.Equal(0.02f, Shaders3D.CutOf(M(1), new MaterialOverride { HasColor = true, Color = Vector4.Zero }, scene, plain));
+        Assert.Equal(0.02f, Shaders3D.CutOf(M(1), default, scene, plain.Set(Slot.Alpha, "half4 main(float2 p) { return half4(1); }")));
+        // the cutting program is its own key, asked again: the same object
+        Assert.NotEqual(plain, plain.WithCut(true));
+        Assert.Same(plain.WithCut(true), plain.WithCut(true));
+        Assert.Same(plain, plain.WithCut(true).WithCut(false));
+    }
 }
