@@ -806,15 +806,30 @@ namespace DrawnUi.Draw
             // visible rows is reused instead of keeping a baked cell for every item of the source.
             var first = _parent.FirstVisibleIndexLocal;
             var last = _parent.LastVisibleIndexLocal;
-            var reach = 3 * Math.Max(1, last - first + 1);
+            if (first < 0 || last < first)
+                return IndexOfContext(contexts, taggedContext, 0, contexts.Count - 1) < 0;
 
-            for (int i = 0; i < contexts.Count; i++)
+            // only the protected band is scanned: this runs for every parked cell under the pool lock, and a
+            // scan of the whole source made the render thread wait on that lock while the list grew
+            var reach = 3 * Math.Max(1, last - first + 1);
+            return IndexOfContext(contexts, taggedContext, Math.Max(0, first - reach),
+                Math.Min(contexts.Count - 1, last + reach)) < 0;
+        }
+
+        private static int IndexOfContext(IList contexts, object context, int from, int to)
+        {
+            if (contexts is object[] array) // the snapshot: direct reads, the non-generic IList indexer of an array is slow
             {
-                if (ReferenceEquals(contexts[i], taggedContext))
-                    return first >= 0 && last >= first && (i < first - reach || i > last + reach);
+                for (int i = from; i <= to; i++)
+                    if (ReferenceEquals(array[i], context))
+                        return i;
+                return -1;
             }
 
-            return true;
+            for (int i = from; i <= to; i++)
+                if (ReferenceEquals(contexts[i], context))
+                    return i;
+            return -1;
         }
 
         #endregion
