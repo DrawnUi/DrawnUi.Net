@@ -1,0 +1,5 @@
+libdrawnui_add3d_glsl.so: the 3D add-on's GL ES to Vulkan SPIR-V translator (crate drawnui-add3d-glsl of DrawnUi.Rust,
+the same vk_glsl text pass and naga that DrawnUI for Rust uses), built by dev/build-add3d-glsl.ps1.
+repository: https://github.com/DrawnUi/DrawnUi.Rust
+commit: 0a2fb59d0debd7a033d0a6225eb4ad51da196726
+profile: release, fat LTO, one codegen unit, stripped; NDK 26, platform 26, 16 KB pages

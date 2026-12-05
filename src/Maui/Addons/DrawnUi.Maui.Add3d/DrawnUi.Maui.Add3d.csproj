@@ -27,6 +27,16 @@
         <EmbeddedResource Include="Platforms\Android\Shaders\*.spv" LogicalName="%(Filename)%(Extension)" />
     </ItemGroup>
 
+    <!-- The GL ES to SPIR-V translator of DrawnUI for Rust (drawnui-add3d-glsl), prebuilt by dev/build-add3d-glsl.ps1 from
+         the DrawnUi.Rust commit in Platforms/Android/Native/SOURCE.txt: the 3D programs with the app's SkSL slots are
+         translated while the app runs, as in DrawnUI for Rust. -->
+    <ItemGroup Condition="$(TargetFramework.Contains('android'))">
+        <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+        <AndroidNativeLibrary Include="Platforms\Android\Native\arm64-v8a\libdrawnui_add3d_glsl.so" Abi="arm64-v8a" />
+        <AndroidNativeLibrary Include="Platforms\Android\Native\x86_64\libdrawnui_add3d_glsl.so" Abi="x86_64" />
+        <None Remove="Platforms\Android\Native\**" />
+    </ItemGroup>
+
     <!-- The Metal renderer: iOS and Mac Catalyst only. -->
     <ItemGroup Condition="!$(TargetFramework.Contains('-ios')) And !$(TargetFramework.Contains('maccatalyst'))">
         <Compile Remove="Apple\**" />
