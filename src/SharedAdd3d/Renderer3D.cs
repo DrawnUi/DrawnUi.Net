@@ -1221,9 +1221,9 @@ internal sealed unsafe class Renderer3D
                 var primitives = scene.Meshes[node.Mesh];
                 var vaos = gpu.Vaos[node.Mesh];
                 var counts = gpu.Counts[node.Mesh];
-                var jointCount = 0;
-                if (skinned)
-                    jointCount = scene.JointMatrices(node.Skin, item.Pose, r._joints);
+                // The joints are posed once per node, at its first surface drawn in this pass (none in a pass that
+                // draws none of it, as the blended pass of an opaque crowd).
+                var jointCount = -1;
                 // The node's matrices go to the program of its first surface (again when a surface after it takes another program).
                 Program3D nodeSet = null;
                 for (var k = 0; k < primitives.Length; k++)
@@ -1258,6 +1258,8 @@ internal sealed unsafe class Renderer3D
                         // place is in the joints' world matrices.
                         nodeSet = program;
                         var model = skinned ? Matrix4x4.Identity : item.Pose[i];
+                        if (skinned && jointCount < 0)
+                            jointCount = scene.JointMatrices(node.Skin, item.Pose, r._joints);
                         if (skinned)
                             fixed (Matrix4x4* j = r._joints)
                                 Gl.glUniformMatrix4fv(u.Joints, jointCount, 0, (float*)j);

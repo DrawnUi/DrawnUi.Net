@@ -101,8 +101,22 @@ public partial class SkiaScene3D
     /// World to field space around an object: its tilted frame back to the ground, its own up as height, its forward
     /// as down the field.
     /// </summary>
-    Matrix4x4 FieldSpace(Object3D o) =>
-        Matrix4x4.CreateTranslation(-o.X, o.Y, -o.Y) * Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ * Matrix4x4.CreateTranslation(o.X, o.Y, 0);
+    Matrix4x4 FieldSpace(Object3D o)
+    {
+        // Translation (-x, y, -y), the tilt and the axis swap (made once per tilt), translation (x, y, 0): every
+        // object every frame, so the two translations are folded in without matrix products.
+        if (_fieldTilt != _tilt)
+        {
+            _fieldTilt = _tilt;
+            _fieldTurn = Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ;
+        }
+        var m = _fieldTurn;
+        m.Translation = Vector3.TransformNormal(new Vector3(-o.X, o.Y, -o.Y), m) + new Vector3(o.X, o.Y, 0);
+        return m;
+    }
+
+    float _fieldTilt = float.NaN;
+    Matrix4x4 _fieldTurn;
 
     /// <summary>The shadows of the drawn objects, all standing on the layer's one ground; null without objects.</summary>
     Shadows3D ShadowsOf(int count, int w, int h)
@@ -139,10 +153,15 @@ public partial class SkiaScene3D
     {
         if (_surface == null)
             return false;
+        if (_surface.Animates(null))
+            return true;
+        // Asked every frame for every object: only their own material slots, the control's are read above.
         foreach (var o in _objects)
-            if (o.Visible && _surface.Animates(o.Materials))
-                return true;
-        return _surface.Animates(null);
+            if (o.Visible && o.Materials != null)
+                foreach (var m in o.Materials)
+                    if (m.Shaders != null && m.Shaders.Reads("iTime"))
+                        return true;
+        return false;
     }
 
     // Only the materials with their own slots: the others have no program to check (and no label is built for them).

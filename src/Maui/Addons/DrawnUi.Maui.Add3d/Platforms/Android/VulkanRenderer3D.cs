@@ -1539,15 +1539,7 @@ internal sealed unsafe class VulkanRenderer3D
         Record(t, casting, drawMaps, w, h);
     }
 
-    static bool Reads(Slots s)
-    {
-        if (s == null)
-            return false;
-        foreach (var slot in Enum.GetValues<Slot>())
-            if (s[slot]?.Contains("iMaterialImage") == true)
-                return true;
-        return false;
-    }
+    static bool Reads(Slots s) => s != null && s.Reads("iMaterialImage");
 
     /// <summary>The shadow values a program reads in the frame (none: no shadows, as in a shadow map).</summary>
     static void ShadowValues(Program p, Span<byte> vs, Span<byte> fs, Shadows3D shadows, int casting)

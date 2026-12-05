@@ -82,7 +82,14 @@ internal sealed class Slots : IEquatable<Slots>
 
     Slots _other;
 
-    public bool Reads(string name) => Texts.Any(t => t != null && t.Contains(name));
+    /// <summary>A slot uses <paramref name="name"/>. Asked per object every frame: no allocation.</summary>
+    public bool Reads(string name)
+    {
+        foreach (var t in Texts)
+            if (t != null && t.Contains(name, StringComparison.Ordinal))
+                return true;
+        return false;
+    }
 
     public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Texts.AsSpan().SequenceEqual(other.Texts);
 
