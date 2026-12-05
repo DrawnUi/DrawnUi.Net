@@ -394,7 +394,7 @@ internal sealed unsafe class Renderer3D
     }
 
     /// <summary>
-    /// Starts the plain program on this context ahead of the first 3D draw (GL only), called after a frame once a 3D
+    /// Starts the plain program on this context ahead of the first 3D draw, called after a frame once a 3D
     /// control is on the canvas (<see cref="Prefetch3D"/>); true when it started just now.
     /// </summary>
     internal static bool StartProgram(GRContext gr) => PrepareSlots(gr, Slots.Empty);
@@ -402,6 +402,10 @@ internal sealed unsafe class Renderer3D
     /// <summary>Starts the program of these slots on this context ahead of the frame that first draws it; true when it started just now.</summary>
     internal static bool PrepareSlots(GRContext gr, Slots slots)
     {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.PrepareSlots(gr, slots);
+#endif
         if (gr?.Backend != GRBackend.OpenGL)
             return false;
         var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
@@ -412,12 +416,24 @@ internal sealed unsafe class Renderer3D
     }
 
     /// <summary>Builds the program of these slots on this context now (waits for its compile); why it failed, null when it compiled.</summary>
-    internal static string BuildSlots(GRContext gr, Slots slots) =>
-        gr?.Backend == GRBackend.OpenGL ? Renderers.GetValue(gr, _ => new Renderer3D()).Get(slots).Error : null;
+    internal static string BuildSlots(GRContext gr, Slots slots)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.BuildSlots(gr, slots);
+#endif
+        return gr?.Backend == GRBackend.OpenGL ? Renderers.GetValue(gr, _ => new Renderer3D()).Get(slots).Error : null;
+    }
 
     /// <summary>Why the program of these slots did not compile on this context; null when it did or is not built yet.</summary>
-    internal static string SlotsError(GRContext gr, Slots slots) =>
-        gr != null && Renderers.TryGetValue(gr, out var r) && r._programs.TryGetValue(slots, out var p) && p.Ready ? p.Error : null;
+    internal static string SlotsError(GRContext gr, Slots slots)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.SlotsError(gr, slots);
+#endif
+        return gr != null && Renderers.TryGetValue(gr, out var r) && r._programs.TryGetValue(slots, out var p) && p.Ready ? p.Error : null;
+    }
 
     /// <summary>The context's own objects, made at the first draw.</summary>
     void FirstDraw()
@@ -738,7 +754,7 @@ internal sealed unsafe class Renderer3D
     }
 
     /// <summary>What the depth maps show: the lights' matrices, and per object its scene, the places of its nodes and what is hidden.</summary>
-    static long ShadowKey(Caster[] casters, RenderItem[] items, int count)
+    internal static long ShadowKey(Caster[] casters, RenderItem[] items, int count)
     {
         var h = new HashCode();
         void Matrix(in Matrix4x4 m)

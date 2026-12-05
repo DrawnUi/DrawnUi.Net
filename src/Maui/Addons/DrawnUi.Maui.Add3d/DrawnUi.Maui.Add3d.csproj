@@ -21,12 +21,6 @@
         <ProjectReference Include="..\..\DrawnUi\DrawnUi.Maui.csproj" />
     </ItemGroup>
 
-    <!-- Vulkan shaders: Platforms/Android/Shaders/model.vert and model.frag compiled with the NDK's glslc
-         (shader-tools folder, option -O, target env vulkan1.0) and checked in, so building needs no shader tools. -->
-    <ItemGroup Condition="$(TargetFramework.Contains('android'))">
-        <EmbeddedResource Include="Platforms\Android\Shaders\*.spv" LogicalName="%(Filename)%(Extension)" />
-    </ItemGroup>
-
     <!-- The GL ES to SPIR-V translator of DrawnUI for Rust (drawnui-add3d-glsl), prebuilt by dev/build-add3d-glsl.ps1 from
          the DrawnUi.Rust commit in Platforms/Android/Native/SOURCE.txt: the 3D programs with the app's SkSL slots are
          translated while the app runs, as in DrawnUI for Rust. -->

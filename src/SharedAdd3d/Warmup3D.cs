@@ -104,7 +104,7 @@ internal static class Warmup3D
         var gr = canvas.GetGRContext();
         if (gr == null)
             return;
-        if (gr.Backend != GRBackend.OpenGL)
+        if (gr.Backend != GRBackend.OpenGL && gr.Backend != GRBackend.Vulkan)
         {
             foreach (var s in p.Slots)
                 p.Done[s] = "";

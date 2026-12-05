@@ -127,6 +127,14 @@ internal static unsafe class Vk3d
     public const uint ATTACHMENT_STORE_OP_STORE = 0, ATTACHMENT_STORE_OP_DONT_CARE = 1;
     public const uint SUBPASS_CONTENTS_INLINE = 0;
     public const uint PIPELINE_BIND_POINT_GRAPHICS = 0;
+    public const uint STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO = 17;
+    public const uint FORMAT_D24_UNORM_S8_UINT = 129;
+    public const uint FORMAT_FEATURE_SAMPLED_IMAGE_BIT = 0x1, FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT = 0x1000;
+    public const uint IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL = 4;
+    public const uint DESCRIPTOR_TYPE_SAMPLER = 0, DESCRIPTOR_TYPE_SAMPLED_IMAGE = 2;
+    public const uint PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP = 4;
+    public const uint COMPARE_OP_LESS_OR_EQUAL = 3;
+    public const uint FILTER_NEAREST = 0, SAMPLER_MIPMAP_MODE_NEAREST = 0, SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE = 2;
 
     [StructLayout(LayoutKind.Sequential)]
     public struct MemoryRequirements { public ulong size, alignment; public uint memoryTypeBits; }
@@ -354,6 +362,12 @@ internal static unsafe class Vk3d
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    public struct PipelineCacheCreateInfo { public uint sType; public IntPtr pNext; public uint flags; public nuint initialDataSize; public void* pInitialData; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct ClearDepthStencilValue { public float depth; public uint stencil; }
+
+    [StructLayout(LayoutKind.Sequential)]
     public struct ClearValue { public float r, g, b, a; }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -422,6 +436,14 @@ internal static unsafe class Vk3d
     [DllImport(Lib)] public static extern int vkFreeDescriptorSets(IntPtr device, ulong pool, uint count, ulong* sets);
     [DllImport(Lib)] public static extern void vkUpdateDescriptorSets(IntPtr device, uint writeCount, WriteDescriptorSet* writes, uint copyCount, IntPtr copies);
 
+    [DllImport(Lib)] public static extern int vkCreatePipelineCache(IntPtr device, PipelineCacheCreateInfo* info, IntPtr allocator, ulong* cache);
+    [DllImport(Lib)] public static extern int vkGetPipelineCacheData(IntPtr device, ulong cache, nuint* size, void* data);
+    [DllImport(Lib)] public static extern void vkDestroyPipeline(IntPtr device, ulong pipeline, IntPtr allocator);
+    [DllImport(Lib)] public static extern void vkDestroyShaderModule(IntPtr device, ulong module, IntPtr allocator);
+    [DllImport(Lib)] public static extern void vkDestroyPipelineLayout(IntPtr device, ulong layout, IntPtr allocator);
+    [DllImport(Lib)] public static extern void vkDestroyDescriptorSetLayout(IntPtr device, ulong layout, IntPtr allocator);
+    [DllImport(Lib)] public static extern int vkResetDescriptorPool(IntPtr device, ulong pool, uint flags);
+
     [DllImport(Lib)] public static extern int vkCreateCommandPool(IntPtr device, CommandPoolCreateInfo* info, IntPtr allocator, ulong* pool);
     [DllImport(Lib)] public static extern int vkAllocateCommandBuffers(IntPtr device, CommandBufferAllocateInfo* info, IntPtr* buffers);
     [DllImport(Lib)] public static extern int vkResetCommandBuffer(IntPtr commandBuffer, uint flags);
@@ -440,6 +462,8 @@ internal static unsafe class Vk3d
     [DllImport(Lib)] public static extern void vkCmdBindDescriptorSets(IntPtr cb, uint bindPoint, ulong layout, uint firstSet, uint count, ulong* sets, uint dynamicOffsetCount, uint* dynamicOffsets);
     [DllImport(Lib)] public static extern void vkCmdBindVertexBuffers(IntPtr cb, uint firstBinding, uint count, ulong* buffers, ulong* offsets);
     [DllImport(Lib)] public static extern void vkCmdBindIndexBuffer(IntPtr cb, ulong buffer, ulong offset, uint indexType);
+    [DllImport(Lib)] public static extern void vkCmdDraw(IntPtr cb, uint vertexCount, uint instanceCount, uint firstVertex, uint firstInstance);
+    [DllImport(Lib)] public static extern void vkCmdClearDepthStencilImage(IntPtr cb, ulong image, uint layout, ClearDepthStencilValue* value, uint rangeCount, ImageSubresourceRange* ranges);
     [DllImport(Lib)] public static extern void vkCmdDrawIndexed(IntPtr cb, uint indexCount, uint instanceCount, uint firstIndex, int vertexOffset, uint firstInstance);
     [DllImport(Lib)] public static extern void vkCmdPipelineBarrier(IntPtr cb, uint srcStageMask, uint dstStageMask, uint dependencyFlags,
         uint memoryBarrierCount, IntPtr memoryBarriers, uint bufferBarrierCount, IntPtr bufferBarriers, uint imageBarrierCount, ImageMemoryBarrier* imageBarriers);
