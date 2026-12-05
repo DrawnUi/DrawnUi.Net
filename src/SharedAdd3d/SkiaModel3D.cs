@@ -42,7 +42,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     bool _tiltOn;
     /// <summary>The view at the last <see cref="ViewChanged"/>.</summary>
     float _shownYaw = float.NaN, _shownPitch, _shownZoom;
-    readonly RenderItem[] _items = new RenderItem[1];
+    readonly RenderItem[] _items = new RenderItem[2];
     bool _hiddenDirty = true;
     ActionOnTickAnimator _loop;
     long _lastNanos;
@@ -734,6 +734,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     bool WantsFrames => _scene != null && (_autoRotate != 0 || _reset < 1 || _player.Busy || TiltMoving || _flingYaw != 0 || _flingPitch != 0
                                          // a slot reading iTime moves with time
                                          || _surface != null && _surface.Animates(_materials)
+                                         // snow or rain falling
+                                         || _particles != null
                                          // picks waiting for the GPU, or answers for the next frame
                                          || _picks.Busy);
 
@@ -1221,11 +1223,22 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var pick = _picks.Next(w, h);
         style.Pick = pick;
         _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
-        var image = Renderer3D.Draw(Superview, gr, _target, _items, 1, style, ViewCamera(w, h), w, h);
+        var viewProj = ViewCamera(w, h);
+        var count = 1;
+        if (_particles != null)
+        {
+            // Snow or rain: a second object over the scene, falling through the box around it.
+            var b = _builtParticles = _particles.Build(_scene.BoundsMin, _scene.BoundsMax, _builtParticles);
+            b.Face(viewProj);
+            b.Apply(Surface.Shaders);
+            _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = Particles3D.Materials, Field = field, Key = Particles3D.Key };
+        }
+        var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
         // Nothing asked or in flight: no answers to take (no delegates made per frame).
         if (pick != null || _picks.Busy)
             AfterPick(pick, w, h);
-        _surface?.Drawn(gr, _scene.Materials.Select((m, i) => ($"material '{m.Name}'", _materials[i])));
+        _surface?.Drawn(gr, _scene.Materials.Select((m, i) => ($"material '{m.Name}'", _materials[i]))
+            .Concat(_particles != null ? Particles3D.Materials.Select(m => ("particles", m)) : Enumerable.Empty<(string, MaterialOverride)>()));
         return image;
     }
 
@@ -1239,7 +1252,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         if (_scene != null && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
         {
             // Its programs start compiling first: the driver builds them side by side.
-            _surface?.Prepare(gr, _materials);
+            _surface?.Prepare(gr, _particles != null ? _materials.Concat(Particles3D.Materials) : _materials);
             Render(gr, w, h, RenderingScale);
         }
     }

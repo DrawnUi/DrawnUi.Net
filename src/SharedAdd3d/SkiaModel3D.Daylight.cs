@@ -154,6 +154,25 @@ public partial class SkiaModel3D
     /// <summary>Why a slot did not compile, one line per program (a material's named); null = none. The surfaces draw plain.</summary>
     public string ShaderError => _surface?.Error;
 
+    Particles3D _particles;
+    Particles3D.Built _builtParticles;
+
+    /// <summary>Snow or rain over the model, in the model's own units (<see cref="Particles3D"/>); null (the default) = none.</summary>
+    public Particles3D Particles
+    {
+        get => _particles;
+        set
+        {
+            if (_particles == value)
+                return;
+            _particles = value;
+            if (value == null)
+                _builtParticles = null;
+            _ = Surface;
+            Changed();
+        }
+    }
+
     /// <summary>
     /// The lights on the model, in its own space (x right, y toward its front, z up, the model's center at 0 and its
     /// framed sphere of radius 1); empty (the default) = the look's own light.

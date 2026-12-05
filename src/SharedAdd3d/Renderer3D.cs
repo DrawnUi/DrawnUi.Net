@@ -947,7 +947,8 @@ internal sealed unsafe class Renderer3D
             static bool Moving(Slots s) => s != null && (s[Slot.Movement] != null || s[Slot.Alpha] != null);
             var still = !Moving(slots);
             for (var o = 0; o < count && still; o++)
-                if (items[o].Materials != null)
+                // snow and rain cast no shadow: their slots never redraw the maps
+                if (items[o].Materials != null && items[o].Key != Particles3D.Key)
                     foreach (var m in items[o].Materials)
                         still &= !Moving(m.Shaders);
             long? key = still ? ShadowKey(casters, items, count) : null;
@@ -1337,7 +1338,9 @@ internal sealed unsafe class Renderer3D
                     Gl.glDepthMask(0);
                 }
                 for (var o = 0; o < count; o++)
-                    DrawItem(items[o], blendPass);
+                    // Snow and rain are never picked (a tap goes through them) and cast no shadow.
+                    if (Kind == 0 || items[o].Key != Particles3D.Key)
+                        DrawItem(items[o], blendPass);
             }
             Gl.glDisable(BLEND);
             Gl.glDepthMask(1);

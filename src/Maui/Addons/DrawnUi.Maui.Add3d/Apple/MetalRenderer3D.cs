@@ -895,7 +895,8 @@ internal sealed unsafe class MetalRenderer3D
             static bool Moving(Slots s) => s != null && (s[Slot.Movement] != null || s[Slot.Alpha] != null);
             var still = !Moving(slots);
             for (var o = 0; o < count && still; o++)
-                if (items[o].Materials != null)
+                // snow and rain cast no shadow: their slots never redraw the maps
+                if (items[o].Materials != null && items[o].Key != Particles3D.Key)
                     foreach (var m in items[o].Materials)
                         still &= !Moving(m.Shaders);
             long? key = still ? Renderer3D.ShadowKey(casters, items, count) : null;

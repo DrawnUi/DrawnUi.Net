@@ -29,6 +29,10 @@ public partial class GalleryPage : DrawnGame
     Scenery _scenery;
     Button3D _chestButton;
     readonly Button3D[] _mobButtons = new Button3D[MobCounts.Length];
+    /// <summary>The weather over the mobs: Clear, Snow, Rain (same in DrawnUI for Rust).</summary>
+    static readonly string[] Weathers = { "Clear", "Snow", "Rain" };
+    readonly Button3D[] _weatherButtons = new Button3D[Weathers.Length];
+    int _weather;
     Switch3D _drawnSwitch;
     bool _drawnMobs;
 
@@ -403,6 +407,17 @@ public partial class GalleryPage : DrawnGame
                                 }),
                         }
                     },
+                    // The weather over the field: one radio group of its own.
+                    new SkiaWrap
+                    {
+                        Spacing = 8,
+                        HorizontalOptions = LayoutOptions.Start,
+                        AccessibilityRole = Aria.RoleRadioGroup,
+                        AccessibilityLabel = "Weather",
+                        Children = Weathers.Select((name, i) => (SkiaControl)new Button3D(name, Theme.Quiet, 90) { AccessibilityRole = Aria.RoleRadio }
+                            .Assign(out _weatherButtons[i])
+                            .OnTapped(_ => SetWeather(i))).ToList(),
+                    },
                 }
             },
         }
@@ -531,6 +546,24 @@ public partial class GalleryPage : DrawnGame
             _mobButtons[i].AccessibilityIsPressed = on;
         }
         _drawnSwitch.IsToggled = _drawnMobs;
+        for (var i = 0; i < Weathers.Length; i++)
+        {
+            _weatherButtons[i].Fill = i == _weather ? Theme.Accent : Theme.Quiet;
+            _weatherButtons[i].AccessibilityIsPressed = i == _weather;
+        }
+    }
+
+    /// <summary>Clear, snow or rain over the mobs' field.</summary>
+    internal void SetWeather(int i)
+    {
+        _weather = i;
+        _field.Particles = i switch
+        {
+            1 => Particles3D.Snow(1500).Wind(-12, 0),
+            2 => Particles3D.Rain(2500).Wind(-60, 0),
+            _ => null,
+        };
+        UpdateMobButtons();
     }
 
     /// <summary>The drawn look of the mobs: toon shading and the gallery's ink outline (same in DrawnUI for Rust).</summary>

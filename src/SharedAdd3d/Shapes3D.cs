@@ -41,6 +41,31 @@ public sealed class Mesh3D
     }
 
     /// <summary>
+    /// <paramref name="count"/> particles for <see cref="Particles3D"/>: one quad each, its four corners all at 0 and
+    /// facing up (all lit alike); the movement slot spreads them toward the camera. The texture coordinates hold both
+    /// the particle and the corner: particle i owns the cell (i % grid, i / grid) of a grid x grid square
+    /// (<see cref="ParticleGrid"/>), its corners inside it.
+    /// </summary>
+    internal static Mesh3D Particles(int count)
+    {
+        var mesh = new Mesh3D();
+        var grid = ParticleGrid(count);
+        // Inside the cell, clear of its edges: the cell is found again with floor() on the GPU.
+        const float lo = 0.05f, hi = 0.95f;
+        for (var i = 0; i < count; i++)
+        {
+            float cx = i % grid, cy = i / grid;
+            Vector2 At(float u, float v) => new((cx + u) / grid, (cy + v) / grid);
+            // bottom left, bottom right, top right, top left (v down)
+            mesh.Quad(Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.UnitY, new[] { At(lo, hi), At(hi, hi), At(hi, lo), At(lo, lo) });
+        }
+        return mesh;
+    }
+
+    /// <summary>The side of the square of cells <see cref="Particles"/> gives its particles.</summary>
+    internal static int ParticleGrid(int count) => Math.Max(1, (int)MathF.Ceiling(MathF.Sqrt(Math.Max(1, count))));
+
+    /// <summary>
     /// A profile turned around the vertical axis: (radius, height) points from bottom to top (a cup, a vase, a coin's
     /// rim). Each step of the profile is its own band, so corners stay sharp. An image wraps once around and runs from
     /// the top of the profile to its bottom, by length along it.

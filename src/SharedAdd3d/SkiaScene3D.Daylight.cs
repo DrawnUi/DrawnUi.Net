@@ -239,8 +239,7 @@ public partial class SkiaScene3D
             return null;
         // A ground point (x, y) is where an object standing there has its foot: the world point (x, -y, y); height
         // goes along an object's tilted up.
-        var t = Math3D.Radians(_tilt);
-        var groundToWorld = new Matrix4x4(1, 0, 0, 0, 0, -1, 1, 0, 0, MathF.Cos(t), MathF.Sin(t), 0, 0, 0, 0, 1);
+        var groundToWorld = GroundToWorld();
         var s = Surface;
         return Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(first)), lo, hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h);
     }
@@ -252,8 +251,60 @@ public partial class SkiaScene3D
         return s.Style(_look, outline, _outlineColor, _antialias, s.Shadows.On ? ShadowsOf(count, w, h) : null);
     }
 
+    Particles3D _particles;
+    Particles3D.Built _builtParticles;
+
+    /// <summary>
+    /// Snow or rain over the field (<see cref="Particles3D"/>), in points: x across, y the height over the ground, z down
+    /// the field. Null (the default) = none.
+    /// </summary>
+    public Particles3D Particles
+    {
+        get => _particles;
+        set
+        {
+            if (_particles == value)
+                return;
+            _particles = value;
+            if (value == null)
+                _builtParticles = null;
+            _ = Surface;
+            Changed();
+        }
+    }
+
+    /// <summary>A ground point (x, y) and a height to the world: an object standing at (x, y) has its foot at (x, -y, y), its up tilted with the layer.</summary>
+    Matrix4x4 GroundToWorld()
+    {
+        var t = Math3D.Radians(_tilt);
+        return new Matrix4x4(1, 0, 0, 0, 0, -1, 1, 0, 0, MathF.Cos(t), MathF.Sin(t), 0, 0, 0, 0, 1);
+    }
+
+    /// <summary>
+    /// The snow or rain after the <paramref name="count"/> objects: by default from a height of half the layer, over
+    /// every ground point that shows, those whose fall ends past the bottom edge included.
+    /// </summary>
+    int AddParticles(int count, float w, float h, in Matrix4x4 viewProj)
+    {
+        var ground = GroundToWorld();
+        var height = h * 0.5f / 1.25f;
+        var b = _builtParticles = _particles.Build(Vector3.Zero, new Vector3(w, height, h + height * 1.25f * MathF.Cos(Math3D.Radians(_tilt))), _builtParticles);
+        // x, height, down the field to the ground's x, y, height, then to the world
+        var swap = new Matrix4x4(1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1);
+        Array.Fill(b.Pose, swap * ground);
+        b.Face(viewProj);
+        b.Apply(Surface.Shaders);
+        Matrix4x4.Invert(ground, out var field);
+        if (count == _items.Length)
+            Array.Resize(ref _items, count * 2);
+        _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = Particles3D.Materials, Field = field, Key = Particles3D.Key };
+        return count;
+    }
+
     bool SlotsAnimate()
     {
+        if (_particles != null)
+            return true;
         if (_surface == null)
             return false;
         if (_surface.Animates(null))
@@ -274,5 +325,8 @@ public partial class SkiaScene3D
             for (var i = 0; i < o.Materials.Length; i++)
                 if (o.Materials[i].Shaders is { IsEmpty: false })
                     yield return ($"object '{o.Name}', material '{o.Model.Scene.Materials[i].Name}'", o.Materials[i]);
+        if (_particles != null)
+            foreach (var m in Particles3D.Materials)
+                yield return ("particles", m);
     }
 }

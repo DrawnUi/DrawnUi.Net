@@ -26,6 +26,8 @@ internal sealed class Slots : IEquatable<Slots>
     public bool Lit;
     /// <summary>The program that cuts surfaces away (<c>discard</c> under <c>u_cut</c>); see <c>Shaders3D.CutOf</c>.</summary>
     public bool Cut;
+    /// <summary>A material's slots that replace the control's instead of going over them (snow and rain keep their own look).</summary>
+    public bool Alone;
 
     public string this[Slot slot] => Texts[(int)slot];
 
@@ -42,7 +44,7 @@ internal sealed class Slots : IEquatable<Slots>
             return last.Result;
         var s = new Slots { Lit = Lit, Cut = Cut };
         for (var i = 0; i < 5; i++)
-            s.Texts[i] = over.Texts[i] ?? Texts[i];
+            s.Texts[i] = over.Alone ? over.Texts[i] : over.Texts[i] ?? Texts[i];
         _with = (over, s);
         return s;
     }
@@ -52,7 +54,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public Slots Set(Slot slot, string sksl)
     {
-        var s = new Slots { Lit = Lit, Cut = Cut };
+        var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone };
         Texts.CopyTo(s.Texts, 0);
         s.Texts[(int)slot] = string.IsNullOrEmpty(sksl) ? null : sksl;
         return s;
@@ -91,7 +93,7 @@ internal sealed class Slots : IEquatable<Slots>
         return false;
     }
 
-    public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Texts.AsSpan().SequenceEqual(other.Texts);
+    public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Alone == other.Alone && Texts.AsSpan().SequenceEqual(other.Texts);
 
     public override bool Equals(object obj) => obj is Slots s && Equals(s);
 
@@ -102,6 +104,7 @@ internal sealed class Slots : IEquatable<Slots>
         var h = new HashCode();
         h.Add(Lit);
         h.Add(Cut);
+        h.Add(Alone);
         foreach (var t in Texts)
             h.Add(t);
         return _hash = h.ToHashCode() | 1;

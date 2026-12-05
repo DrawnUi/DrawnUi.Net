@@ -547,7 +547,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         base.Paint(ctx);
         var dest = ctx.Destination;
         int w = (int)MathF.Round(dest.Width), h = (int)MathF.Round(dest.Height);
-        if (w <= 0 || h <= 0 || _objects.Count == 0)
+        if (w <= 0 || h <= 0 || _objects.Count == 0 && _particles == null)
             return;
         _painted = true;
         _frameNanos = ctx.Context.FrameTimeNanos;
@@ -580,7 +580,10 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
         var pick = _picks.Next(w, h);
         style.Pick = pick;
-        var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, Camera(w / scale, h / scale), w, h);
+        var viewProj = Camera(w / scale, h / scale);
+        if (_particles != null)
+            count = AddParticles(count, w / scale, h / scale, viewProj);
+        var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
         // Nothing asked or in flight: no answers to take (no delegates made per frame).
         if (pick != null || _picks.Busy)
             AfterPick(pick, w, h);
@@ -597,10 +600,10 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     void IPrefetch3D.Prefetch(GRContext gr)
     {
         int w = (int)MathF.Round(MeasuredSize.Pixels.Width), h = (int)MathF.Round(MeasuredSize.Pixels.Height);
-        if (_objects.Count > 0 && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
+        if ((_objects.Count > 0 || _particles != null) && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
         {
             // Its programs start compiling first: the driver builds them side by side.
-            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials));
+            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials).Concat(_particles != null ? Particles3D.Materials : Array.Empty<MaterialOverride>()));
             Render(gr, w, h, RenderingScale);
         }
     }
