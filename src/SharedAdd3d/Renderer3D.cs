@@ -1244,6 +1244,8 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         Gl.glVertexAttrib4f(3, 0, 0, 0, 0);
         Gl.glVertexAttrib4f(4, 1, 0, 0, 0);
         Gl.glVertexAttrib4f(6, 0, 0, 0, 0);
+        // the GL state cache starts each draw empty: the last draw ended with culling and blending off
+        _state = default;
         var camera = new Pass(this, style, viewProj, Eye(viewProj), w, h, units, imageSize, baseProgram, slots);
 
         // Shadows first: each casting light's depth map, the objects seen from the light.
