@@ -153,7 +153,7 @@ The fastest way to run shared DrawnUI code on desktop: a tiny OpenTK head over y
 
 ## Samples (in-repo)
 
-- `src/OpenTk/Samples/HelloOpenTk` — the DrawnUI Hello app (20 screens, `drawnui-hello-app` skill): `DrawnUiWindow` + `Dynamic`, `SkiaShell`, pages shared in spirit with HelloWpf (copied, WPF timers ported to a window-thread `UiTimer`), assets linked from HelloWpf, a window subclass feeding `KeyboardManager`. Linux: `pwsh dev\hello-opentk-linux.ps1` (publish linux-x64 on Windows, copy into WSL, start on X11; `-NoBuild` to restart). `SkiaShell` and `Super.HotReload` are shared by the .NET desktop heads (WPF, OpenTK).
+- `src/OpenTk/Samples/HelloOpenTk` — the DrawnUI Hello app (20 screens): `DrawnUiWindow` + `Dynamic`, `SkiaShell`, pages shared in spirit with HelloWpf (copied, WPF timers ported to a window-thread `UiTimer`), assets linked from HelloWpf, a window subclass feeding `KeyboardManager`. Linux: `pwsh dev\hello-opentk-linux.ps1` (publish linux-x64 on Windows, copy into WSL, start on X11; `-NoBuild` to restart). `SkiaShell` and `Super.HotReload` are shared by the .NET desktop heads (WPF, OpenTK).
 - Not wired in `DrawnUiWindow` yet: Up / Down in a multiline editor, Ctrl+C / X / V for editors.
 - `src/OpenTk/Samples/OpenTkPong` — fully-drawn game: `DrawnUiWindow` + `Constant`, `RescalingCanvas`, DWM chrome, key mapper, single-file publish. Shares game code with MAUI/Web heads via `Pong.Shared.projitems`.
 - `src/OpenTk/Samples/OpenTkGpuHost` — event-driven low-power UI: `Dynamic` + `UpdateFrequency=0`.
