@@ -162,6 +162,7 @@ Always use fluent extension methods — never `+=` events or commands wired outs
 | Context menu (right click / long press / Menu key on the web heads) | `.OnContextMenu((me, e) => true)` — `true` = handled (browser menu suppressed), `false` = browser menu shows |
 | Editor text changed (`SkiaEditor`) | `.OnTextChanged(text => { ... })` |
 | Editor focus (`SkiaEditor`) | `.OnFocusChanged((me, focused) => { ... })` |
+| Editor on a dark design (`SkiaEditor`) | `BackgroundColor = Colors.Transparent` or the field color: the default look fills the field light gray |
 | Label text + sender | `.OnTextChanged((lbl, text) => { ... })` |
 | Arbitrary setup | `.Adapt(me => { me.X = ...; })` |
 | Post-build wiring (touching Assign'd refs) | `.Initialize(me => { ... })` |
