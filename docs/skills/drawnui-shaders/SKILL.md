@@ -287,3 +287,4 @@ half4 main(float2 p) {
 - Slots in different stages that must agree on a value (movement places a particle, glow colors it) compute it from the same inputs with a sin-free hash (section 6). A `sin` hash can give different numbers per stage or per GPU.
 - No statement after an unconditional `return`: the Vulkan / Metal translation rejects unreachable code, and the surface then draws plain (the control's shader error names the cause).
 - Many slot sets on one screen: warm their programs up while loading (section 8 applies to 3D too).
+- Lengthening one phase of a particle's life (smoke rising high above a short flame): make the box taller and the life longer at the same climb rate, squeeze the other phases into a smaller share of the life, and raise the particle count in the same ratio, so the short phase keeps its size and density.
