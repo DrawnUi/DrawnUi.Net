@@ -283,6 +283,7 @@ half4 main(float2 p) {
 | movement | Vertex stage: rgb is added to the vertex position in model units, before skinning. |
 
 - Inputs: `fragCoord = uv * shaderSize` (y down), `iResolution` = shader size (512 x 512 by default), `iTime` (a slot that reads it redraws every frame while on screen), `iMouse` mapped onto the surface. Declare 3D extras as uniforms when needed: `iPosition`, `iNormal`, `iViewDirection`, `iMaterialIndex`, and `uniform shader iMaterialImage` (the material's own texture, so a color slot can tint it instead of replacing it).
-- Slots that must agree on a value (movement places a particle, glow colors it) compute it from the same inputs with a sin-free hash (section 6). A `sin` hash can give different numbers per stage or per GPU.
+- A look that depends on one value, like a particle's age, is drawn by one slot; don't split it across color and glow. Example: fire particles stay black in the color slot, and the glow slot draws the whole look (flame first, then grey smoke). That gives one value per fragment and one program less.
+- Slots in different stages that must agree on a value (movement places a particle, glow colors it) compute it from the same inputs with a sin-free hash (section 6). A `sin` hash can give different numbers per stage or per GPU.
 - No statement after an unconditional `return`: the Vulkan / Metal translation rejects unreachable code, and the surface then draws plain (the control's shader error names the cause).
 - Many slot sets on one screen: warm their programs up while loading (section 8 applies to 3D too).
