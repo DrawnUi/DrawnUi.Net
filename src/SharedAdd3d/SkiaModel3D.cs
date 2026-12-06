@@ -1231,14 +1231,14 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
             var b = _builtParticles = _particles.Build(_scene.BoundsMin, _scene.BoundsMax, _builtParticles);
             b.Face(viewProj);
             b.Apply(Surface.Shaders);
-            _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = Particles3D.Materials, Field = field, Key = Particles3D.Key };
+            _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.Materials, Field = field, Key = Particles3D.Key };
         }
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
         // Nothing asked or in flight: no answers to take (no delegates made per frame).
         if (pick != null || _picks.Busy)
             AfterPick(pick, w, h);
         _surface?.Drawn(gr, _scene.Materials.Select((m, i) => ($"material '{m.Name}'", _materials[i]))
-            .Concat(_particles != null ? Particles3D.Materials.Select(m => ("particles", m)) : Enumerable.Empty<(string, MaterialOverride)>()));
+            .Concat(_particles != null ? _particles.Materials.Select(m => ("particles", m)) : Enumerable.Empty<(string, MaterialOverride)>()));
         return image;
     }
 
@@ -1252,7 +1252,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         if (_scene != null && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
         {
             // Its programs start compiling first: the driver builds them side by side.
-            _surface?.Prepare(gr, _particles != null ? _materials.Concat(Particles3D.Materials) : _materials);
+            _surface?.Prepare(gr, _particles != null ? _materials.Concat(_particles.Materials) : _materials);
             Render(gr, w, h, RenderingScale);
         }
     }

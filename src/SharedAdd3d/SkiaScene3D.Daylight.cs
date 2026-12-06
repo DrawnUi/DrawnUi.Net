@@ -297,7 +297,7 @@ public partial class SkiaScene3D
         Matrix4x4.Invert(ground, out var field);
         if (count == _items.Length)
             Array.Resize(ref _items, count * 2);
-        _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = Particles3D.Materials, Field = field, Key = Particles3D.Key };
+        _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.Materials, Field = field, Key = Particles3D.Key };
         return count;
     }
 
@@ -326,7 +326,7 @@ public partial class SkiaScene3D
                 if (o.Materials[i].Shaders is { IsEmpty: false })
                     yield return ($"object '{o.Name}', material '{o.Model.Scene.Materials[i].Name}'", o.Materials[i]);
         if (_particles != null)
-            foreach (var m in Particles3D.Materials)
+            foreach (var m in _particles.Materials)
                 yield return ("particles", m);
     }
 }

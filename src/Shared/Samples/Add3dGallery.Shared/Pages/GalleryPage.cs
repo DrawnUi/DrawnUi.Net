@@ -29,8 +29,8 @@ public partial class GalleryPage : DrawnGame
     Scenery _scenery;
     Button3D _chestButton;
     readonly Button3D[] _mobButtons = new Button3D[MobCounts.Length];
-    /// <summary>The weather over the mobs: Clear, Snow, Rain (same in DrawnUI for Rust).</summary>
-    static readonly string[] Weathers = { "Clear", "Snow", "Rain" };
+    /// <summary>What falls over the mobs: Clear, Snow, Rain, Confetti (same in DrawnUI for Rust).</summary>
+    static readonly string[] Weathers = { "Clear", "Snow", "Rain", "Confetti" };
     readonly Button3D[] _weatherButtons = new Button3D[Weathers.Length];
     int _weather;
     Switch3D _drawnSwitch;
@@ -553,7 +553,7 @@ public partial class GalleryPage : DrawnGame
         }
     }
 
-    /// <summary>Clear, snow or rain over the mobs' field.</summary>
+    /// <summary>Clear, snow, rain or confetti over the mobs' field.</summary>
     internal void SetWeather(int i)
     {
         _weather = i;
@@ -561,6 +561,7 @@ public partial class GalleryPage : DrawnGame
         {
             1 => Particles3D.Snow(1500).Wind(-12, 0),
             2 => Particles3D.Rain(2500).Wind(-60, 0),
+            3 => Particles3D.Confetti(700).Wind(-8, 0),
             _ => null,
         };
         UpdateMobButtons();

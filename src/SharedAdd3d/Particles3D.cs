@@ -12,16 +12,18 @@ static file class ParticleColors
 }
 
 /// <summary>What falls (<see cref="Particles3D"/>).</summary>
-public enum Weather
+public enum ParticleKind
 {
     /// <summary>Flakes drifting down, swaying.</summary>
     Snow,
     /// <summary>Thin streaks falling fast, leaning with the wind.</summary>
     Rain,
+    /// <summary>Strips of colored paper fluttering down, flipping and spinning.</summary>
+    Confetti,
 }
 
 /// <summary>
-/// Snow or rain over a 3D control (<c>Particles</c> on <see cref="SkiaModel3D"/> and <see cref="SkiaScene3D"/>): how many,
+/// Snow, rain or confetti over a 3D control (<c>Particles</c> on <see cref="SkiaModel3D"/> and <see cref="SkiaScene3D"/>): how many,
 /// where, how fast, the wind. Placed every frame on the GPU from time alone, one quad each that faces the camera (a
 /// flake) or lies along its fall (a drop); nothing per particle on the CPU.
 /// <code>
@@ -34,21 +36,24 @@ public enum Weather
 /// </summary>
 public sealed record Particles3D
 {
-    Particles3D(Weather weather, int count, Color color, float opacity)
+    Particles3D(ParticleKind kind, int count, Color color, float opacity)
     {
-        Kind = weather;
+        Kind = kind;
         Count = Math.Max(0, count);
         _color = color;
         _opacity = opacity;
     }
 
     /// <summary><paramref name="count"/> snowflakes, white.</summary>
-    public static Particles3D Snow(int count) => new(Weather.Snow, count, Colors.White, 0.95f);
+    public static Particles3D Snow(int count) => new(ParticleKind.Snow, count, Colors.White, 0.95f);
 
     /// <summary><paramref name="count"/> raindrops, pale blue grey streaks.</summary>
-    public static Particles3D Rain(int count) => new(Weather.Rain, count, ParticleColors.Rain, 0.45f);
+    public static Particles3D Rain(int count) => new(ParticleKind.Rain, count, ParticleColors.Rain, 0.45f);
 
-    public Weather Kind { get; }
+    /// <summary><paramref name="count"/> strips of paper in bright colors (pink, yellow, green, blue, violet).</summary>
+    public static Particles3D Confetti(int count) => new(ParticleKind.Confetti, count, Colors.White, 1);
+
+    public ParticleKind Kind { get; }
 
     public int Count { get; }
 
@@ -98,6 +103,7 @@ public sealed record Particles3D
         uniform float3 iParticleVary;
         uniform float3 iParticleRight;
         uniform float3 iParticleUp;
+        uniform float2 iParticleLook;
         float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
         half4 main(float2 fragCoord) {
             float2 cell = fragCoord / iResolution * iParticleVary.z;
@@ -106,6 +112,13 @@ public sealed record Particles3D
             float2 p = (fract(cell) - 0.5) / 0.45;
             float h = hash(id);
             float k = hash(id.yx + 0.31);
+            if (iParticleLook.y > 1.5) {
+                // confetti: the strip flips about its length and spins in view
+                float flip = iTime * (3.0 + 5.0 * hash(id + 0.71)) + h * 6.2832;
+                float spin = iTime * (0.6 + 1.6 * k) * (k > 0.5 ? 1.0 : -1.0) + k * 6.2832;
+                p.y *= cos(flip);
+                p = float2(p.x * cos(spin) - p.y * sin(spin), p.x * sin(spin) + p.y * cos(spin));
+            }
             float t = iTime * (iParticleVary.x + iParticleVary.y * k);
             float fall = fract(h + t * iParticleMotion.x / iParticleBox.y);
             float sx = t * iParticleMotion.y + iParticleMotion.w * sin(t * 1.7 + h * 6.2832);
@@ -143,39 +156,79 @@ public sealed record Particles3D
             float ex = fract(hash(id + 0.17) + sx / iParticleBox.x);
             float ez = fract(hash(id + 0.53) + sz / iParticleBox.z);
             float edge = min(min(ex, 1.0 - ex), min(ez, 1.0 - ez));
-            // a flake: round, soft at its rim; a streak: soft across, thinning toward both ends
-            float shape = iParticleLook.y > 0.5 ? (1.0 - smoothstep(0.2, 1.0, abs(p.x))) * (1.0 - smoothstep(0.3, 1.0, abs(p.y)))
+            // a flake: round, soft at its rim; a streak: soft across, thinning toward both ends;
+            // confetti: a strip with crisp edges
+            float shape = iParticleLook.y > 1.5 ? 1.0 - smoothstep(0.85, 1.0, max(abs(p.x), abs(p.y)))
+                : iParticleLook.y > 0.5 ? (1.0 - smoothstep(0.2, 1.0, abs(p.x))) * (1.0 - smoothstep(0.3, 1.0, abs(p.y)))
                 : 1.0 - smoothstep(0.35, 1.0, length(p));
             float a = iParticleLook.x * shape * smoothstep(0.0, 0.05, fall) * (1.0 - smoothstep(0.9, 1.0, fall)) * smoothstep(0.0, 0.03, edge);
             return half4(a);
         }
         """;
 
+    /// <summary>The slot that colors confetti: one of five bright colors per strip, darker while it turns its edge to the viewer.</summary>
+    const string Tint = """
+        uniform float iTime;
+        uniform float2 iResolution;
+        uniform float3 iParticleVary;
+        float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+        half4 main(float2 fragCoord) {
+            float2 id = (floor(fragCoord / iResolution * iParticleVary.z) + 0.5) / iParticleVary.z;
+            float h = hash(id);
+            float flip = iTime * (3.0 + 5.0 * hash(id + 0.71)) + h * 6.2832;
+            float n = floor(hash(id + 0.91) * 5.0);
+            half3 c = n < 1.0 ? half3(1.0, 0.39, 0.52) : n < 2.0 ? half3(1.0, 0.77, 0.24) : n < 3.0 ? half3(0.30, 0.79, 0.55)
+                : n < 4.0 ? half3(0.36, 0.55, 1.0) : half3(0.70, 0.40, 1.0);
+            return half4(c * (0.55 + 0.45 * abs(cos(flip))), 1.0);
+        }
+        """;
+
     /// <summary>
-    /// The material of the particles: the movement and fade slots alone (a control's own slots never paint them),
-    /// shared by every control.
+    /// The material of the particles: the movement and fade slots alone (a control's own slots never paint them), and
+    /// confetti's colors; shared by every control.
     /// </summary>
-    internal static readonly MaterialOverride[] Materials =
+    static readonly MaterialOverride[] Falling =
     {
         new() { Shaders = new Slots { Alone = true }.Set(Slot.Movement, Move).Set(Slot.Alpha, Fade) },
     };
+    static readonly MaterialOverride[] Paper =
+    {
+        new() { Shaders = new Slots { Alone = true }.Set(Slot.Movement, Move).Set(Slot.Alpha, Fade).Set(Slot.Color, Tint) },
+    };
+
+    /// <summary>The material of these particles (<see cref="Falling"/>, <see cref="Paper"/>).</summary>
+    internal MaterialOverride[] Materials => Kind == ParticleKind.Confetti ? Paper : Falling;
 
     /// <summary>Ready to draw over a scene whose box is lo..hi; <paramref name="old"/> is kept when its mesh still fits.</summary>
     internal Built Build(Vector3 lo, Vector3 hi, Built old)
     {
         var (a, b) = AreaIn(lo, hi);
         var span = Vector3.Max(b - a, new Vector3(1e-3f));
-        var snow = Kind == Weather.Snow;
-        var size = _size ?? (snow ? MathF.Max(span.X, span.Z) / 160 : span.Y / 14);
-        var speed = _speed ?? (snow ? span.Y / 9 : span.Y / 0.8f);
-        var built = old != null && old.Count == Count && old.Color == _color ? old : new Built(Count, _color);
+        var (size, speed) = Kind switch
+        {
+            ParticleKind.Snow => (_size ?? MathF.Max(span.X, span.Z) / 160, _speed ?? span.Y / 9),
+            ParticleKind.Rain => (_size ?? span.Y / 14, _speed ?? span.Y / 0.8f),
+            _ => (_size ?? MathF.Max(span.X, span.Z) / 60, _speed ?? span.Y / 6),
+        };
+        var built = old != null && old.Count == Count && old.Color == _color && old.Kind == Kind ? old : new Built(Count, _color, Kind);
         built.Set("iParticleLow", a.X, a.Y, a.Z);
         built.Set("iParticleBox", span.X, span.Y, span.Z);
-        built.Set("iParticleMotion", speed, _wind.X, _wind.Y, snow ? size * 4 : 0);
-        built.Set("iParticleVary", snow ? 0.6f : 0.9f, snow ? 0.8f : 0.2f, Mesh3D.ParticleGrid(Count));
-        built.Set("iParticleLook", _opacity, snow ? 0 : 1);
-        built.Half = snow ? new Vector2(size * 0.5f) : new Vector2(size * 0.04f, size * 0.5f);
-        built.Fall = snow ? null : Vector3.Normalize(new Vector3(_wind.X, -MathF.Max(speed, 1e-4f), _wind.Y));
+        var (vary, sway) = Kind switch
+        {
+            ParticleKind.Snow => (new Vector2(0.6f, 0.8f), size * 4),
+            ParticleKind.Rain => (new Vector2(0.9f, 0.2f), 0f),
+            _ => (new Vector2(0.7f, 0.6f), size * 3),
+        };
+        built.Set("iParticleMotion", speed, _wind.X, _wind.Y, sway);
+        built.Set("iParticleVary", vary.X, vary.Y, Mesh3D.ParticleGrid(Count));
+        built.Set("iParticleLook", _opacity, (float)Kind);
+        built.Half = Kind switch
+        {
+            ParticleKind.Snow => new Vector2(size * 0.5f),
+            ParticleKind.Rain => new Vector2(size * 0.04f, size * 0.5f),
+            _ => new Vector2(size * 0.5f, size * 0.22f),
+        };
+        built.Fall = Kind == ParticleKind.Rain ? Vector3.Normalize(new Vector3(_wind.X, -MathF.Max(speed, 1e-4f), _wind.Y)) : null;
         return built;
     }
 
@@ -187,6 +240,7 @@ public sealed record Particles3D
     {
         public readonly int Count;
         public readonly Color Color;
+        public readonly ParticleKind Kind;
         public readonly Scene3D Scene;
         public readonly Matrix4x4[] Pose;
         public readonly bool[] Hidden;
@@ -196,10 +250,11 @@ public sealed record Particles3D
         readonly int _node;
         readonly List<(string Name, float[] Values)> _uniforms = new();
 
-        public Built(int count, Color color)
+        public Built(int count, Color color, ParticleKind kind)
         {
             Count = count;
             Color = color;
+            Kind = kind;
             Scene = new Model3D().Part("particles", Mesh3D.Particles(count), color).ToScene();
             Pose = new Matrix4x4[Scene.Nodes.Length];
             Array.Fill(Pose, Matrix4x4.Identity);

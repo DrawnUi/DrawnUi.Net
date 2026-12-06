@@ -42,9 +42,27 @@ public class ParticlesTests
     public void ParticleSlotsReplaceTheControls()
     {
         var control = Slots.Empty.Set(Slot.Color, "half4 main(float2 p) { return half4(1); }");
-        var own = Particles3D.Materials[0].Shaders;
+        var own = Particles3D.Snow(1).Materials[0].Shaders;
         var drawn = control.With(own);
         Assert.Null(drawn[Slot.Color]);
         Assert.NotNull(drawn[Slot.Movement]);
+    }
+
+    [Fact]
+    public void ConfettiHasItsOwnMeshColorsAndFlatStrips()
+    {
+        var snow = Particles3D.Snow(10).Build(Lo, Hi, null);
+        // same count and color as the snow: a new mesh all the same, with the color slot
+        var confetti = Particles3D.Confetti(10);
+        var c = confetti.Build(Lo, Hi, snow);
+        Assert.NotSame(snow, c);
+        Assert.NotNull(confetti.Materials[0].Shaders[Slot.Color]);
+        Assert.Null(Particles3D.Snow(10).Materials[0].Shaders[Slot.Color]);
+        // a strip, wider than tall, facing the camera
+        var applied = new ShaderInputs();
+        c.Face(Matrix4x4.Identity);
+        c.Apply(applied);
+        Assert.Equal(2f, applied.Uniforms.First(u => u.Name == "iParticleLook").Values[1]);
+        Assert.True(applied.Uniforms.First(u => u.Name == "iParticleRight").Values[0] > applied.Uniforms.First(u => u.Name == "iParticleUp").Values[1] * 2);
     }
 }

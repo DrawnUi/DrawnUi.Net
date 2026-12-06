@@ -603,7 +603,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         if ((_objects.Count > 0 || _particles != null) && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
         {
             // Its programs start compiling first: the driver builds them side by side.
-            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials).Concat(_particles != null ? Particles3D.Materials : Array.Empty<MaterialOverride>()));
+            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials).Concat(_particles != null ? _particles.Materials : Array.Empty<MaterialOverride>()));
             Render(gr, w, h, RenderingScale);
         }
     }
