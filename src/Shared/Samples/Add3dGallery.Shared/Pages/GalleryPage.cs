@@ -29,8 +29,8 @@ public partial class GalleryPage : DrawnGame
     Scenery _scenery;
     Button3D _chestButton;
     readonly Button3D[] _mobButtons = new Button3D[MobCounts.Length];
-    /// <summary>What falls over the mobs: Clear, Snow, Rain, Confetti (same in DrawnUI for Rust).</summary>
-    static readonly string[] Weathers = { "Clear", "Snow", "Rain", "Confetti" };
+    /// <summary>What falls over the mobs: Clear, Snow, Rain, Confetti, Campfire (same in DrawnUI for Rust).</summary>
+    static readonly string[] Weathers = { "Clear", "Snow", "Rain", "Confetti", "Campfire" };
     readonly Button3D[] _weatherButtons = new Button3D[Weathers.Length];
     int _weather;
     Switch3D _drawnSwitch;
@@ -413,7 +413,7 @@ public partial class GalleryPage : DrawnGame
                         Spacing = 8,
                         HorizontalOptions = LayoutOptions.Start,
                         AccessibilityRole = Aria.RoleRadioGroup,
-                        AccessibilityLabel = "Weather",
+                        AccessibilityLabel = "Over the field",
                         Children = Weathers.Select((name, i) => (SkiaControl)new Button3D(name, Theme.Quiet, 90) { AccessibilityRole = Aria.RoleRadio }
                             .Assign(out _weatherButtons[i])
                             .OnTapped(_ => SetWeather(i))).ToList(),
@@ -553,7 +553,7 @@ public partial class GalleryPage : DrawnGame
         }
     }
 
-    /// <summary>Clear, snow, rain or confetti over the mobs' field.</summary>
+    /// <summary>Clear, snow, rain, confetti or a campfire over the mobs' field.</summary>
     internal void SetWeather(int i)
     {
         _weather = i;
@@ -562,6 +562,8 @@ public partial class GalleryPage : DrawnGame
             1 => Particles3D.Snow(1500).Wind(-12, 0),
             2 => Particles3D.Rain(2500).Wind(-60, 0),
             3 => Particles3D.Confetti(700).Wind(-8, 0),
+            // on the middle of the ground band, the mobs walking through it
+            4 => Particles3D.Fire(400).Area(new System.Numerics.Vector3(478, 0, 218), new System.Numerics.Vector3(522, 150, 242)).Wind(-10, 0),
             _ => null,
         };
         UpdateMobButtons();

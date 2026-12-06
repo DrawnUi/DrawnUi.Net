@@ -65,4 +65,24 @@ public class ParticlesTests
         Assert.Equal(2f, applied.Uniforms.First(u => u.Name == "iParticleLook").Values[1]);
         Assert.True(applied.Uniforms.First(u => u.Name == "iParticleRight").Values[0] > applied.Uniforms.First(u => u.Name == "iParticleUp").Values[1] * 2);
     }
+
+    [Fact]
+    public void FireRisesFromAColumnOnTheFloorAndGlows()
+    {
+        var applied = new ShaderInputs();
+        var fire = Particles3D.Fire(10);
+        var f = fire.Build(Lo, Hi, null);
+        f.Face(Matrix4x4.Identity);
+        f.Apply(applied);
+        // a column a fifth of the scene wide, on its floor, in the middle
+        Assert.Equal(new[] { 40f, 0, 40 }, applied.Uniforms.First(u => u.Name == "iParticleLow").Values);
+        Assert.Equal(20f, applied.Uniforms.First(u => u.Name == "iParticleBox").Values[0]);
+        Assert.Equal((float)ParticleKind.Fire, applied.Uniforms.First(u => u.Name == "iParticleLook").Values[1]);
+        Assert.NotNull(fire.Materials[0].Shaders[Slot.Glow]);
+        Assert.NotNull(fire.Materials[0].Shaders[Slot.Color]);
+        // smoke keeps its own color: no color slot, no glow
+        var smoke = Particles3D.Smoke(10).Materials[0].Shaders;
+        Assert.Null(smoke[Slot.Glow]);
+        Assert.Null(smoke[Slot.Color]);
+    }
 }
