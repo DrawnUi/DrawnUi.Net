@@ -556,6 +556,13 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var gr = Superview?.GetGRContext();
         if (gr == null)
             return;
+        // Nothing changed since the last render (a parent redraws: the page scrolls, a sibling moves): its image
+        // again, no 3D pass (as SkiaModel3D).
+        if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == w && _target.Height == h)
+        {
+            ctx.Context.Canvas.DrawImage(_target.Image, SKRect.Create(dest.Left, dest.Top, w, h));
+            return;
+        }
         var image = Render(gr, w, h, ctx.Scale);
         if (image != null)
             ctx.Context.Canvas.DrawImage(image, SKRect.Create(dest.Left, dest.Top, w, h));
@@ -563,6 +570,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
 
     SKImage Render(GRContext gr, int w, int h, float scale)
     {
+        _stale = false;
         _gpuReady = true;
         var count = 0;
         for (var k = 0; k < _objects.Count; k++)
@@ -617,6 +625,16 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             _queued = Prefetch3D.Add(this);
     }
 
+    /// <summary>Something it draws changed since its last render: the next paint renders.</summary>
+    bool _stale = true;
+
+    /// <inheritdoc />
+    public override void Update()
+    {
+        _stale = true;
+        base.Update();
+    }
+
     CanvasWatch _watch;
 
     /// <inheritdoc />
@@ -624,7 +642,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         base.SuperViewChanged();
         // its GPU images go the moment its canvas leaves the screen
-        (_watch ??= new CanvasWatch(_target, null)).Follow(Superview);
+        (_watch ??= new CanvasWatch(_target, () => _stale = true)).Follow(Superview);
         _surface?.Follow(Superview);
     }
 
