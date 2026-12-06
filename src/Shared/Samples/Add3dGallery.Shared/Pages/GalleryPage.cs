@@ -563,7 +563,7 @@ public partial class GalleryPage : DrawnGame
             2 => Particles3D.Rain(2500).Wind(-60, 0),
             3 => Particles3D.Confetti(700).Wind(-8, 0),
             // on the middle of the ground band, the mobs walking through it
-            4 => Particles3D.Fire(400).Area(new System.Numerics.Vector3(478, 0, 218), new System.Numerics.Vector3(522, 150, 242)).Wind(-10, 0),
+            4 => Particles3D.Fire(700).Area(new System.Numerics.Vector3(478, 0, 218), new System.Numerics.Vector3(522, 300, 242)).Wind(-24, 0),
             _ => null,
         };
         UpdateMobButtons();
