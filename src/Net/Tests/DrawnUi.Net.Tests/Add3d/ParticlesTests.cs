@@ -79,7 +79,7 @@ public class ParticlesTests
         Assert.Equal(20f, applied.Uniforms.First(u => u.Name == "iParticleBox").Values[0]);
         Assert.Equal((float)ParticleKind.Fire, applied.Uniforms.First(u => u.Name == "iParticleLook").Values[1]);
         Assert.NotNull(fire.Materials[0].Shaders[Slot.Glow]);
-        Assert.NotNull(fire.Materials[0].Shaders[Slot.Color]);
+        Assert.Null(fire.Materials[0].Shaders[Slot.Color]);
         // smoke keeps its own color: no color slot, no glow
         var smoke = Particles3D.Smoke(10).Materials[0].Shaders;
         Assert.Null(smoke[Slot.Glow]);

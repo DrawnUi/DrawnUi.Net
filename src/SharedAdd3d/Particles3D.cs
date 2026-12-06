@@ -64,7 +64,7 @@ public sealed record Particles3D
     /// <paramref name="count"/> flames rising from the bottom of the box (its <see cref="Area"/>), narrowing as they climb
     /// and turning to dark smoke near the top. The flames glow: they stay bright in the dark.
     /// </summary>
-    public static Particles3D Fire(int count) => new(ParticleKind.Fire, count, Colors.White, 0.9f);
+    public static Particles3D Fire(int count) => new(ParticleKind.Fire, count, Colors.Black, 0.9f);
 
     /// <summary>
     /// <paramref name="count"/> puffs of grey smoke rising from the bottom of the box (its <see cref="Area"/>), growing and
@@ -229,16 +229,10 @@ public sealed record Particles3D
         uniform float3 iParticleBox;
         uniform float4 iParticleMotion;
         uniform float3 iParticleVary;
-        uniform float2 iParticleLook;
         float hash(float2 p) { float3 q = fract(float3(p.xyx) * float3(443.897, 441.423, 437.195)); q += dot(q, q.yzx + 19.19); return fract((q.x + q.y) * q.z); }
         half4 main(float2 fragCoord) {
             float2 id = (floor(fragCoord / iResolution * iParticleVary.z) + 0.5) / iParticleVary.z;
             float h = hash(id);
-            if (iParticleLook.y > 2.5) {
-                float k = hash(id.yx + 0.31);
-                float life = fract(h + iTime * (iParticleVary.x + iParticleVary.y * k) * iParticleMotion.x / iParticleBox.y);
-                return half4(half3(0.30 + 0.08 * k) * smoothstep(0.35, 0.6, life), 1.0);
-            }
             float flip = iTime * (3.0 + 5.0 * hash(id + 0.71)) + h * 6.2832;
             float n = floor(hash(id + 0.91) * 5.0);
             half3 c = n < 1.0 ? half3(1.0, 0.39, 0.52) : n < 2.0 ? half3(1.0, 0.77, 0.24) : n < 3.0 ? half3(0.30, 0.79, 0.55)
@@ -248,8 +242,9 @@ public sealed record Particles3D
         """;
 
     /// <summary>
-    /// The slot that lights a flame: white-yellow at its birth, orange, then deep red as it becomes smoke; brighter at its
-    /// heart. Added after the scene's light and tone, so fire glows in the dark.
+    /// The slot that draws fire on its black particles: a flame white-yellow at its birth, orange, then deep red, brighter
+    /// at its heart, then thin grey smoke. Added after the scene's light and tone, so fire glows in the dark. The whole
+    /// look lives in this one slot (no color slot): one life per fragment, the same on every GPU.
     /// </summary>
     const string Glow = """
         uniform float iTime;
@@ -268,7 +263,9 @@ public sealed record Particles3D
             half3 c = mix(half3(1.0, 0.92, 0.6), half3(1.0, 0.55, 0.12), smoothstep(0.05, 0.35, life));
             c = mix(c, half3(0.7, 0.12, 0.03), smoothstep(0.2, 0.45, life));
             float heart = 1.0 - 0.35 * smoothstep(0.0, 1.0, length(p));
-            return half4(c * heart * (1.0 - smoothstep(0.35, 0.6, life)), 1.0);
+            // then thin grey smoke
+            float smoke = smoothstep(0.35, 0.6, life);
+            return half4(mix(c * heart, half3(0.30 + 0.08 * k), smoke), 1.0);
         }
         """;
 
@@ -287,7 +284,7 @@ public sealed record Particles3D
 
     static readonly MaterialOverride[] Flames =
     {
-        new() { Shaders = new Slots { Alone = true }.Set(Slot.Movement, Move).Set(Slot.Alpha, Fade).Set(Slot.Color, Tint).Set(Slot.Glow, Glow) },
+        new() { Shaders = new Slots { Alone = true }.Set(Slot.Movement, Move).Set(Slot.Alpha, Fade).Set(Slot.Glow, Glow) },
     };
 
     /// <summary>The material of these particles (<see cref="Falling"/>, <see cref="Paper"/>, <see cref="Flames"/>).</summary>
