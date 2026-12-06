@@ -336,7 +336,7 @@ public partial class GalleryPage : DrawnGame
     };
 
     SkiaControl MobsCard() => WideCard("3D mobs on a 2D field",
-        "Many 3D monsters from one model, moved like sprites and drawn by one layer in one pass. Tap one to hit it.", new SkiaStack
+        "Many 3D monsters from one model, moved like sprites and drawn by one layer in one pass. Tap one to make it jump.", new SkiaStack
     {
         Spacing = 10,
         Children =
@@ -366,7 +366,7 @@ public partial class GalleryPage : DrawnGame
                                     }
                                     .Model("slime", Theme.Mob)
                                     .View3D("3D mobs on a 2D field").Assign(out _field)
-                                    .OnTapped3D((me, hit) => me.PlayOnce(hit.Object, "CharacterArmature|HitRecieve")),
+                                    .OnTapped3D((me, hit) => Jump(hit.Object)),
                             }
                         },
                     }
