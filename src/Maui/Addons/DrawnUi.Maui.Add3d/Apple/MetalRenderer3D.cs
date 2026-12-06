@@ -44,6 +44,12 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>With shadows: per casting light a depth map and the pass drawing into it.</summary>
         public readonly List<(IMTLTexture Map, MTLRenderPassDescriptor Pass)> ShadowMaps = new();
         public int ShadowSize;
+        /// <summary>A pick's float pixel, its depth, its pass and the buffer its two pixels are copied to; made the first time the control is picked on.</summary>
+        public IMTLTexture PickColor, PickDepth;
+        public MTLRenderPassDescriptor PickPass;
+        public IMTLBuffer PickBuffer;
+        /// <summary>A pick whose pixels the GPU is still writing: nothing waits for it.</summary>
+        public Picking Pending;
 
         public void Dispose()
         {
@@ -52,6 +58,10 @@ internal sealed unsafe class MetalRenderer3D
             Depth?.Dispose();
             MsaaColor?.Dispose();
             DisposeShadowMaps();
+            PickPass?.Dispose();
+            PickColor?.Dispose();
+            PickDepth?.Dispose();
+            PickBuffer?.Dispose();
         }
 
         public void DisposeShadowMaps()
@@ -63,6 +73,15 @@ internal sealed unsafe class MetalRenderer3D
             }
             ShadowMaps.Clear();
         }
+    }
+
+    /// <summary>A pick on its way back: what it asked, the surfaces its first pass numbered, and whether its command buffer finished.</summary>
+    sealed class Picking
+    {
+        public PickRequest Request;
+        public List<(int Item, int Node, int Primitive)> Surfaces;
+        public volatile bool Done;
+        public volatile bool Failed;
     }
 
     /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each stream.</summary>
@@ -99,7 +118,7 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, IMTLRenderPipelineState> Pipelines = new();
-        public At Model, ViewProj, Pick, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured, Skinned,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured, Skinned,
             Mouse, Field, MaterialIndex, MaterialImageResolution;
         /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
         public byte[] TemplateVs, TemplateFs;
@@ -128,8 +147,10 @@ internal sealed unsafe class MetalRenderer3D
         public Program Program;
         /// <summary>The shadow map it draws into; -1 = the frame.</summary>
         public int Map;
-        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor.</summary>
+        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick's pixel.</summary>
         public int Kind;
+        /// <summary>The pick pass it draws in (1, 2); 0 = none.</summary>
+        public int Pick;
         public bool Blend;
         public MTLCullMode Cull;
         public uint VsOffset, FsOffset, JointsOffset;
@@ -462,7 +483,10 @@ internal sealed unsafe class MetalRenderer3D
                     Pipeline(program, 0, s, true);
                 }
                 if (!ground)
+                {
                     Pipeline(program, 1, 1, false);
+                    Pipeline(program, 3, 1, false);
+                }
                 SaveArchive();
             }
             catch (Exception e)
@@ -487,6 +511,7 @@ internal sealed unsafe class MetalRenderer3D
         p.Model = p.Find("u_model");
         p.ViewProj = p.Find("u_view_proj");
         p.Pick = p.Find("u_pick");
+        p.PickId = p.Find("u_pick_id");
         p.OutlinePass = p.Find("u_outline_pass");
         p.Outline = p.Find("u_outline");
         p.Color = p.Find("u_color");
@@ -508,7 +533,7 @@ internal sealed unsafe class MetalRenderer3D
     static int PipelineKey(int kind, int samples, bool blend) => kind | samples << 2 | (blend ? 1 << 10 : 0);
 
     /// <summary>
-    /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor) at a sample count, blended or
+    /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick) at a sample count, blended or
     /// not: made the first time it is asked for. Culling is the encoder's.
     /// </summary>
     IMTLRenderPipelineState Pipeline(Program program, int kind, int samples, bool blend)
@@ -525,10 +550,11 @@ internal sealed unsafe class MetalRenderer3D
             FragmentFunction = program.Fs,
             VertexDescriptor = kind == 2 ? _groundLayout : _layout,
             DepthAttachmentPixelFormat = MTLPixelFormat.Depth32Float,
-            RasterSampleCount = (nuint)(shadow ? 1 : samples),
+            RasterSampleCount = (nuint)(shadow || kind == 3 ? 1 : samples),
         };
         var color = info.ColorAttachments[0];
-        color.PixelFormat = shadow ? MTLPixelFormat.Invalid : MTLPixelFormat.RGBA8Unorm;
+        // A pick reads the point and the normal as they are: a float pixel.
+        color.PixelFormat = shadow ? MTLPixelFormat.Invalid : kind == 3 ? MTLPixelFormat.RGBA32Float : MTLPixelFormat.RGBA8Unorm;
         if (blend)
         {
             color.BlendingEnabled = true;
@@ -688,6 +714,12 @@ internal sealed unsafe class MetalRenderer3D
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr)
             return t;
+        // A pick the old target still waited for: the CPU ray answers it.
+        if (t?.Pending is { } lost)
+        {
+            t.Pending = null;
+            Renderer3D.Picks.Answered.Add((lost.Request, true, null));
+        }
         // A resize, or smooth edges switched: Metal keeps the old textures alive while a command buffer uses them.
         Release(target);
 
@@ -746,6 +778,34 @@ internal sealed unsafe class MetalRenderer3D
         using var backend = new GRBackendTexture(w, h, false, new GRMtlTextureInfo(t.Color.Handle));
         target.Image = SKImage.FromTexture(gr, backend, GRSurfaceOrigin.BottomLeft, SKColorType.Rgba8888, SKAlphaType.Premul);
         return t;
+    }
+
+    /// <summary>The target's pick pixel (one float pixel, its depth, its pass, a shared buffer for the two pixels), made the first time.</summary>
+    void PickTarget(MtlTarget t)
+    {
+        if (t.PickPass != null)
+            return;
+        var colorInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA32Float, 1, 1, false);
+        colorInfo.Usage = MTLTextureUsage.RenderTarget;
+        colorInfo.StorageMode = MTLStorageMode.Private;
+        var depthInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.Depth32Float, 1, 1, false);
+        depthInfo.Usage = MTLTextureUsage.RenderTarget;
+        depthInfo.StorageMode = MTLStorageMode.Private;
+        t.PickColor = _mtl.CreateTexture(colorInfo);
+        t.PickDepth = _mtl.CreateTexture(depthInfo);
+        // Shared: the CPU reads it without a copy once the GPU is done.
+        t.PickBuffer = _mtl.CreateBuffer(32, MTLResourceOptions.StorageModeShared);
+        t.PickPass = new MTLRenderPassDescriptor();
+        var color = t.PickPass.ColorAttachments[0];
+        color.Texture = t.PickColor;
+        color.LoadAction = MTLLoadAction.Clear;
+        color.StoreAction = MTLStoreAction.Store;
+        color.ClearColor = new MTLClearColor(0, 0, 0, 0);
+        var depth = t.PickPass.DepthAttachment;
+        depth.Texture = t.PickDepth;
+        depth.LoadAction = MTLLoadAction.Clear;
+        depth.StoreAction = MTLStoreAction.DontCare;
+        depth.ClearDepth = 1;
     }
 
     /// <summary>The target's shadow maps: <paramref name="count"/> of <paramref name="size"/>, made again when the size changed.</summary>
@@ -837,7 +897,7 @@ internal sealed unsafe class MetalRenderer3D
     struct View
     {
         public Matrix4x4 ViewProj;
-        /// <summary>GL's u_pick: 0 the frame, 3 a shadow map.</summary>
+        /// <summary>GL's u_pick: 0 the frame, 1 and 2 a pick's passes, 3 a shadow map.</summary>
         public int Pick;
         public bool Outline, Blend;
         public int Map;
@@ -919,8 +979,35 @@ internal sealed unsafe class MetalRenderer3D
                 if (name == "iImage1")
                     imageSize = new Vector2(image.Width, image.Height);
 
+        // A pick drawn earlier: answered once its command buffer finished, never waited for.
+        var picks = Renderer3D.Picks;
+        if (t.Pending is { Done: true } pending)
+        {
+            t.Pending = null;
+            if (pending.Failed)
+                picks.Answered.Add((pending.Request, true, null));
+            else
+            {
+                new ReadOnlySpan<float>((void*)t.PickBuffer.Contents, 8).CopyTo(_pickRead);
+                picks.Answered.Add((pending.Request, false, Picked.From(pending.Surfaces, _pickRead)));
+            }
+        }
+        // A pick asked now: drawn after the frame into one float pixel. Busy with an earlier one: the control asks again
+        // next frame.
+        Picking picking = null;
+        if (style.Pick is { } request)
+        {
+            picks.Taken = t.Pending == null;
+            if (t.Pending == null)
+            {
+                PickTarget(t);
+                picking = new Picking { Request = request, Surfaces = new List<(int, int, int)>() };
+            }
+        }
+        _pickSurfaces = picking?.Surfaces;
+
         var views = 0;
-        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 3];
+        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 7];
         if (drawMaps)
             for (var k = 0; k < casting; k++)
                 list[views++] = new View { ViewProj = casters[k].ViewProj, Pick = 3, Map = k };
@@ -928,10 +1015,24 @@ internal sealed unsafe class MetalRenderer3D
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
+        // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
+        if (picking != null)
+        {
+            var asked = picking.Request;
+            float nx = (asked.X + 0.5f) / w * 2 - 1, ny = 1 - (asked.Y + 0.5f) / h * 2;
+            var vp = viewProj * Matrix4x4.CreateTranslation(-nx, -ny, 0) * Matrix4x4.CreateScale(w, h, 1);
+            for (var mode = 1; mode <= 2; mode++)
+            {
+                list[views++] = new View { ViewProj = vp, Pick = mode, Map = -1 };
+                list[views++] = new View { ViewProj = vp, Pick = mode, Blend = true, Map = -1 };
+            }
+        }
 
         for (var v = 0; v < views; v++)
             for (var o = 0; o < count; o++)
-                Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+                // Snow and rain are never picked: a tap goes through them.
+                if (list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key)
+                    Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
         if (casting > 0 && shadows.Ground > 0)
@@ -964,8 +1065,14 @@ internal sealed unsafe class MetalRenderer3D
             });
         }
 
-        Record(queue, t, casting, drawMaps, w, h);
+        Record(queue, t, casting, drawMaps, w, h, picking);
+        if (picking != null)
+            t.Pending = picking;
     }
+
+    /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
+    List<(int Item, int Node, int Primitive)> _pickSurfaces;
+    readonly float[] _pickRead = new float[8];
 
     static bool Reads(Slots s) => s != null && s.Reads("iMaterialImage");
 
@@ -996,7 +1103,7 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>What a program reads for one view (GL's glUseProgram), made once per program and view of the frame.</summary>
     void Template(Program p, in View view, int index, in RenderStyle style, Vector2 imageSize, int w, int h, int casting)
     {
-        var run = _run * 8 + index;
+        var run = _run * 16 + index;
         if (p.TemplateRun == run)
             return;
         p.TemplateRun = run;
@@ -1142,8 +1249,8 @@ internal sealed unsafe class MetalRenderer3D
                         case "u_mr_map": AddTexture(mrMap ?? _white, _sampler); break;
                         case "u_emissive_map": AddTexture(emissiveMap ?? _white, _sampler); break;
                         case "u_occlusion_map": AddTexture(occlusionMap ?? _white, _sampler); break;
-                        case "u_shadow0": AddTexture(view.Map < 0 && casting > 0 ? t.ShadowMaps[0].Map : _blankDepth, _shadowSampler); break;
-                        case "u_shadow1": AddTexture(view.Map < 0 && casting > 1 ? t.ShadowMaps[1].Map : _blankDepth, _shadowSampler); break;
+                        case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map : _blankDepth, _shadowSampler); break;
+                        case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map : _blankDepth, _shadowSampler); break;
                         case "iMaterialImage":
                             AddTexture(texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : _white), _childSampler);
                             break;
@@ -1156,18 +1263,27 @@ internal sealed unsafe class MetalRenderer3D
                             AddTexture(child ?? _white, _childSampler);
                             break;
                     }
+                if (view.Pick == 1)
+                {
+                    _pickSurfaces.Add((item.Key, i, k));
+                    Put(vs, fs, program.PickId, (float)_pickSurfaces.Count);
+                }
+                var picking = view.Pick is 1 or 2;
                 var cull = view.Outline ? MTLCullMode.Front : (material?.DoubleSided ?? false) ? MTLCullMode.None : MTLCullMode.Back;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : 0, Blend = blend, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
                 });
             }
         }
     }
 
-    /// <summary>Encodes the frame into one command buffer and commits it: the shadow maps to draw, then the control's frame.</summary>
-    void Record(IMTLCommandQueue queue, MtlTarget t, int casting, bool drawMaps, int w, int h)
+    /// <summary>
+    /// Encodes the frame into one command buffer and commits it: the shadow maps to draw, the control's frame, then with
+    /// <paramref name="picking"/> a pick's two passes, each copied to the target's buffer.
+    /// </summary>
+    void Record(IMTLCommandQueue queue, MtlTarget t, int casting, bool drawMaps, int w, int h, Picking picking)
     {
         var frame = NextFrame(_used);
         fixed (byte* src = _staging)
@@ -1175,7 +1291,15 @@ internal sealed unsafe class MetalRenderer3D
         frame.Busy = true;
         // ponytail: the command buffer and encoders are new ObjC wrappers each frame (Metal has no reusable ones).
         using var cb = queue.CommandBuffer();
-        cb.AddCompletedHandler(_ => frame.Busy = false);
+        cb.AddCompletedHandler(done =>
+        {
+            frame.Busy = false;
+            if (picking != null)
+            {
+                picking.Failed = done.Status == MTLCommandBufferStatus.Error;
+                picking.Done = true;
+            }
+        });
         if (drawMaps)
             for (var k = 0; k < casting; k++)
             {
@@ -1183,17 +1307,30 @@ internal sealed unsafe class MetalRenderer3D
                 maps.SetViewport(new MTLViewport(0, 0, t.ShadowSize, t.ShadowSize, 0, 1));
                 // A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
                 maps.SetDepthBias(4, 1.5f, 0);
-                DrawAll(maps, frame.Buffer, k, 1);
+                DrawAll(maps, frame.Buffer, k, 0, 1);
                 maps.EndEncoding();
             }
         using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
         encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
-        DrawAll(encoder, frame.Buffer, -1, t.Samples);
+        DrawAll(encoder, frame.Buffer, -1, 0, t.Samples);
         encoder.EndEncoding();
+        if (picking != null)
+            for (var mode = 1; mode <= 2; mode++)
+            {
+                using (var pick = cb.CreateRenderCommandEncoder(t.PickPass))
+                {
+                    pick.SetViewport(new MTLViewport(0, 0, 1, 1, 0, 1));
+                    DrawAll(pick, frame.Buffer, -1, mode, 1);
+                    pick.EndEncoding();
+                }
+                using var blit = cb.BlitCommandEncoder;
+                blit.CopyFromTexture(t.PickColor, 0, 0, new MTLOrigin(0, 0, 0), new MTLSize(1, 1, 1), t.PickBuffer, (nuint)((mode - 1) * 16), 16, 16);
+                blit.EndEncoding();
+            }
         cb.Commit();
     }
 
-    void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int samples)
+    void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int pick, int samples)
     {
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
         // clockwise here.
@@ -1204,9 +1341,9 @@ internal sealed unsafe class MetalRenderer3D
         for (var k = 0; k < _draws.Count; k++)
         {
             var d = _draws[k];
-            if (d.Map != map)
+            if (d.Map != map || d.Pick != pick)
                 continue;
-            var pipeline = Pipeline(d.Program, d.Kind, d.Kind == 1 ? 1 : samples, d.Blend);
+            var pipeline = Pipeline(d.Program, d.Kind, d.Kind is 1 or 3 ? 1 : samples, d.Blend);
             if (pipeline == null)
                 continue;
             if (pipeline != bound)
