@@ -48,7 +48,15 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>With shadows: per casting light a depth map and the frame drawing into it.</summary>
         public readonly List<(GpuTexture Map, ulong Frame)> ShadowMaps = new();
         public int ShadowSize;
+        /// <summary>A pick's float pixel and its depth, their frame, and the buffer its two pixels are copied to; made the first time the control is picked on.</summary>
+        public ulong PickColor, PickColorMemory, PickColorView, PickDepth, PickDepthMemory, PickDepthView, PickFrame, PickBuffer, PickBufferMemory;
+        public byte* PickMapped;
+        /// <summary>A pick whose pixels the GPU is still writing: nothing waits for it.</summary>
+        public Picking Pending;
     }
+
+    /// <summary>A pick on its way back: what it asked, the surfaces its first pass numbered, and the submission that draws it.</summary>
+    sealed record Picking(PickRequest Request, List<(int Item, int Node, int Primitive)> Surfaces, Submission Slot, ulong Serial);
 
     sealed class GpuTexture
     {
@@ -72,6 +80,8 @@ internal sealed unsafe class VulkanRenderer3D
         public byte* Mapped;
         public ulong Size;
         public readonly List<ulong> Pools = new();
+        /// <summary>Counts the slot's submissions: a pick knows its own is finished once the slot moved on.</summary>
+        public ulong Serial;
     }
 
     /// <summary>Where a uniform is in each stage's block (a uniform both stages read is written in both).</summary>
@@ -92,7 +102,7 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, ulong> Pipelines = new();
-        public At Model, ViewProj, Pick, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured, Skinned,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured, Skinned,
             Mouse, Field, MaterialIndex, MaterialImageResolution;
         /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
         public byte[] TemplateVs, TemplateFs;
@@ -121,8 +131,10 @@ internal sealed unsafe class VulkanRenderer3D
         public Program Program;
         /// <summary>The shadow map it draws into; -1 = the frame.</summary>
         public int Map;
-        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor.</summary>
+        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick's pixel.</summary>
         public int Kind;
+        /// <summary>The pick pass it draws in (1, 2); 0 = none.</summary>
+        public int Pick;
         public bool Blend;
         public uint Cull;
         public uint VsOffset, FsOffset, JointsOffset;
@@ -136,7 +148,7 @@ internal sealed unsafe class VulkanRenderer3D
     IntPtr _device, _physical, _queue;
     uint _family;
     uint _depthFormat, _shadowFormat;
-    ulong _renderPass, _renderPassMsaa, _shadowPass, _uniformsLayout, _pool, _descriptorPool, _sampler, _childSampler, _shadowSampler, _cache;
+    ulong _renderPass, _renderPassMsaa, _shadowPass, _pickPass, _uniformsLayout, _pool, _descriptorPool, _sampler, _childSampler, _shadowSampler, _cache;
     /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers for our color and depth; 1 = none.</summary>
     uint _msaaSamples = 1;
     Submission[] _slots;
@@ -385,6 +397,8 @@ internal sealed unsafe class VulkanRenderer3D
         _renderPass = MakeRenderPass(1);
         _renderPassMsaa = _msaaSamples > 1 ? MakeRenderPass(_msaaSamples) : 0;
         _shadowPass = MakeShadowPass();
+        // A pick reads the point and the normal as they are: into a float pixel, where the device can draw one.
+        _pickPass = (Features(FORMAT_R32G32B32A32_SFLOAT) & FORMAT_FEATURE_COLOR_ATTACHMENT_BIT) != 0 ? MakePickPass() : 0;
 
         var uniforms = stackalloc DescriptorSetLayoutBinding[3];
         for (uint b = 0; b < 3; b++)
@@ -582,6 +596,52 @@ internal sealed unsafe class VulkanRenderer3D
         };
         ulong pass;
         Check(vkCreateRenderPass(_device, &info, IntPtr.Zero, &pass), "render pass");
+        return pass;
+    }
+
+    /// <summary>
+    /// A pass into a pick's one float pixel and its depth, the pixel left ready to copy to the CPU's buffer; drawn twice
+    /// per pick, each waiting for the copy of the one before.
+    /// </summary>
+    ulong MakePickPass()
+    {
+        var attachments = stackalloc AttachmentDescription[2];
+        attachments[0] = new AttachmentDescription
+        {
+            format = FORMAT_R32G32B32A32_SFLOAT, samples = 1, loadOp = ATTACHMENT_LOAD_OP_CLEAR, storeOp = ATTACHMENT_STORE_OP_STORE,
+            stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+        };
+        attachments[1] = new AttachmentDescription
+        {
+            format = _depthFormat, samples = 1, loadOp = ATTACHMENT_LOAD_OP_CLEAR, storeOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
+        };
+        var color = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+        var depth = new AttachmentReference { attachment = 1, layout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL };
+        var subpass = new SubpassDescription { pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount = 1, pColorAttachments = &color, pDepthStencilAttachment = &depth };
+        var draw = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+        var deps = stackalloc SubpassDependency[2];
+        // Before: the copy of the pass before has read the pixel.
+        deps[0] = new SubpassDependency
+        {
+            srcSubpass = SUBPASS_EXTERNAL, dstSubpass = 0, srcStageMask = PIPELINE_STAGE_TRANSFER_BIT | draw, dstStageMask = draw,
+            dstAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+        };
+        // After: the pixel is written before it is copied.
+        deps[1] = new SubpassDependency
+        {
+            srcSubpass = 0, dstSubpass = SUBPASS_EXTERNAL, srcStageMask = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, dstStageMask = PIPELINE_STAGE_TRANSFER_BIT,
+            srcAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT, dstAccessMask = ACCESS_TRANSFER_READ_BIT,
+        };
+        var info = new RenderPassCreateInfo
+        {
+            sType = STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, attachmentCount = 2, pAttachments = attachments, subpassCount = 1, pSubpasses = &subpass,
+            dependencyCount = 2, pDependencies = deps,
+        };
+        ulong pass;
+        Check(vkCreateRenderPass(_device, &info, IntPtr.Zero, &pass), "pick pass");
         return pass;
     }
 
@@ -787,6 +847,7 @@ internal sealed unsafe class VulkanRenderer3D
         p.Model = p.Find("u_model");
         p.ViewProj = p.Find("u_view_proj");
         p.Pick = p.Find("u_pick");
+        p.PickId = p.Find("u_pick_id");
         p.OutlinePass = p.Find("u_outline_pass");
         p.Outline = p.Find("u_outline");
         p.Color = p.Find("u_color");
@@ -808,7 +869,7 @@ internal sealed unsafe class VulkanRenderer3D
     static int PipelineKey(int kind, uint samples, bool blend, uint cull) => kind | (int)samples << 2 | (blend ? 1 << 10 : 0) | (int)cull << 11;
 
     /// <summary>
-    /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor) at a sample count, blended or
+    /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick) at a sample count, blended or
     /// not, with a cull mode: made the first time it is asked for.
     /// </summary>
     ulong Pipeline(Program program, int kind, uint samples, bool blend, uint cull)
@@ -817,7 +878,7 @@ internal sealed unsafe class VulkanRenderer3D
         lock (program.Pipelines)
             if (program.Pipelines.TryGetValue(key, out var made))
                 return made;
-        var renderPass = kind == 1 ? _shadowPass : samples > 1 ? _renderPassMsaa : _renderPass;
+        var renderPass = kind == 1 ? _shadowPass : kind == 3 ? _pickPass : samples > 1 ? _renderPassMsaa : _renderPass;
         if (renderPass == 0)
             return 0;
         var main = stackalloc byte[] { (byte)'m', (byte)'a', (byte)'i', (byte)'n', 0 };
@@ -1103,6 +1164,7 @@ internal sealed unsafe class VulkanRenderer3D
     {
         var samples = samplesWanted > 1 ? (int)_msaaSamples : 1;
         var t = target.Native as VkTarget;
+        var old = t;
         if (t != null && t.Owner != this)
         {
             // The control moved to another canvas: its old objects are freed by the old canvas.
@@ -1114,6 +1176,12 @@ internal sealed unsafe class VulkanRenderer3D
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null
             && target.Context == gr)
             return t;
+        // A pick the old target still waited for: the CPU ray answers it.
+        if (old?.Pending is { } lost)
+        {
+            old.Pending = null;
+            Renderer3D.Picks.Answered.Add((lost.Request, true, null));
+        }
         target.Image?.Dispose();
         target.Image = null;
         if (t != null && t.Device == _device)
@@ -1232,6 +1300,40 @@ internal sealed unsafe class VulkanRenderer3D
             vkFreeMemory(_device, t.MsaaColorMemory, IntPtr.Zero);
         }
         DestroyShadowMaps(t);
+        if (t.PickFrame != 0)
+        {
+            vkDestroyFramebuffer(_device, t.PickFrame, IntPtr.Zero);
+            vkDestroyImageView(_device, t.PickColorView, IntPtr.Zero);
+            vkDestroyImage(_device, t.PickColor, IntPtr.Zero);
+            vkFreeMemory(_device, t.PickColorMemory, IntPtr.Zero);
+            vkDestroyImageView(_device, t.PickDepthView, IntPtr.Zero);
+            vkDestroyImage(_device, t.PickDepth, IntPtr.Zero);
+            vkFreeMemory(_device, t.PickDepthMemory, IntPtr.Zero);
+            vkDestroyBuffer(_device, t.PickBuffer, IntPtr.Zero);
+            vkFreeMemory(_device, t.PickBufferMemory, IntPtr.Zero);
+            t.PickFrame = 0;
+        }
+    }
+
+    /// <summary>The target's pick pixel, made the first time; false where the device cannot draw one.</summary>
+    bool PickTarget(VkTarget t)
+    {
+        if (t.PickFrame != 0)
+            return true;
+        if (_pickPass == 0)
+            return false;
+        (t.PickColor, t.PickColorMemory, t.PickColorView) = Image(1, 1, 1, FORMAT_R32G32B32A32_SFLOAT, IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT, IMAGE_ASPECT_COLOR_BIT);
+        (t.PickDepth, t.PickDepthMemory, t.PickDepthView) = Image(1, 1, 1, _depthFormat, IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, IMAGE_ASPECT_DEPTH_BIT);
+        var views = stackalloc ulong[] { t.PickColorView, t.PickDepthView };
+        var info = new FramebufferCreateInfo
+        {
+            sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = _pickPass, attachmentCount = 2, pAttachments = views, width = 1, height = 1, layers = 1,
+        };
+        ulong frame;
+        Check(vkCreateFramebuffer(_device, &info, IntPtr.Zero, &frame), "pick framebuffer");
+        t.PickBuffer = HostBuffer(32, BUFFER_USAGE_TRANSFER_DST_BIT, out t.PickBufferMemory, out t.PickMapped);
+        t.PickFrame = frame;
+        return true;
     }
 
     void DeleteReleased()
@@ -1277,6 +1379,7 @@ internal sealed unsafe class VulkanRenderer3D
         var fence = slot.Fence;
         vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue);
         vkResetFences(_device, 1, &fence);
+        slot.Serial++;
         foreach (var pool in slot.Pools)
             vkResetDescriptorPool(_device, pool, 0);
         vkResetCommandBuffer(slot.Commands, 0);
@@ -1408,7 +1511,7 @@ internal sealed unsafe class VulkanRenderer3D
     struct View
     {
         public Matrix4x4 ViewProj;
-        /// <summary>GL's u_pick: 0 the frame, 3 a shadow map.</summary>
+        /// <summary>GL's u_pick: 0 the frame, 1 and 2 a pick's passes, 3 a shadow map.</summary>
         public int Pick;
         public bool Outline, Blend;
         public int Map;
@@ -1491,8 +1594,33 @@ internal sealed unsafe class VulkanRenderer3D
                 if (name == "iImage1")
                     imageSize = new Vector2(image.Width, image.Height);
 
+        // A pick drawn earlier: answered once its submission finished, never waited for.
+        var picks = Renderer3D.Picks;
+        if (t.Pending is { } pending && (pending.Slot.Serial != pending.Serial || vkGetFenceStatus(_device, pending.Slot.Fence) == SUCCESS))
+        {
+            t.Pending = null;
+            new ReadOnlySpan<float>(t.PickMapped, 8).CopyTo(_pickRead);
+            picks.Answered.Add((pending.Request, false, Picked.From(pending.Surfaces, _pickRead)));
+        }
+        // A pick asked now: drawn after the frame into one float pixel. Busy with an earlier one: the control asks again
+        // next frame; no float pixel here: the CPU ray answers it.
+        PickRequest? pick = null;
+        if (style.Pick is { } request)
+        {
+            if (t.Pending != null)
+                picks.Taken = false;
+            else if (!PickTarget(t))
+            {
+                picks.Taken = true;
+                picks.Answered.Add((request, true, null));
+            }
+            else
+                pick = request;
+        }
+        _pickSurfaces = pick != null ? new List<(int, int, int)>() : null;
+
         var views = 0;
-        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 3];
+        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 7];
         if (drawMaps)
             for (var k = 0; k < casting; k++)
                 list[views++] = new View { ViewProj = casters[k].ViewProj, Pick = 3, Map = k };
@@ -1500,10 +1628,23 @@ internal sealed unsafe class VulkanRenderer3D
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
+        // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
+        if (pick is { } asked)
+        {
+            float nx = (asked.X + 0.5f) / w * 2 - 1, ny = 1 - (asked.Y + 0.5f) / h * 2;
+            var vp = viewProj * Matrix4x4.CreateTranslation(-nx, -ny, 0) * Matrix4x4.CreateScale(w, h, 1);
+            for (var mode = 1; mode <= 2; mode++)
+            {
+                list[views++] = new View { ViewProj = vp, Pick = mode, Map = -1 };
+                list[views++] = new View { ViewProj = vp, Pick = mode, Blend = true, Map = -1 };
+            }
+        }
 
         for (var v = 0; v < views; v++)
             for (var o = 0; o < count; o++)
-                Surfaces(t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+                // Snow and rain are never picked: a tap goes through them.
+                if (list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key)
+                    Surfaces(t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
         if (casting > 0 && shadows.Ground > 0)
@@ -1537,8 +1678,17 @@ internal sealed unsafe class VulkanRenderer3D
             });
         }
 
-        Record(t, casting, drawMaps, w, h);
+        Record(t, casting, drawMaps, w, h, pick != null);
+        if (pick is { } taken)
+        {
+            t.Pending = new Picking(taken, _pickSurfaces, _slots[(_nextSlot + SubmissionCount - 1) % SubmissionCount], _slots[(_nextSlot + SubmissionCount - 1) % SubmissionCount].Serial);
+            picks.Taken = true;
+        }
     }
+
+    /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
+    List<(int Item, int Node, int Primitive)> _pickSurfaces;
+    readonly float[] _pickRead = new float[8];
 
     static bool Reads(Slots s) => s != null && s.Reads("iMaterialImage");
 
@@ -1569,7 +1719,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>What a program reads for one view (GL's glUseProgram), made once per program and view of the frame.</summary>
     void Template(Program p, in View view, int index, in RenderStyle style, Vector2 imageSize, int w, int h, int casting)
     {
-        var run = _run * 8 + index;
+        var run = _run * 16 + index;
         if (p.TemplateRun == run)
             return;
         p.TemplateRun = run;
@@ -1719,8 +1869,8 @@ internal sealed unsafe class VulkanRenderer3D
                         case "u_mr_map": AddTexture(mrMap?.View ?? blank, read, _sampler); break;
                         case "u_emissive_map": AddTexture(emissiveMap?.View ?? blank, read, _sampler); break;
                         case "u_occlusion_map": AddTexture(occlusionMap?.View ?? blank, read, _sampler); break;
-                        case "u_shadow0": AddTexture(view.Map < 0 && casting > 0 ? t.ShadowMaps[0].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
-                        case "u_shadow1": AddTexture(view.Map < 0 && casting > 1 ? t.ShadowMaps[1].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
+                        case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
+                        case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
                         case "iMaterialImage":
                             AddTexture((texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : null))?.View ?? blank, read, _childSampler);
                             break;
@@ -1733,18 +1883,27 @@ internal sealed unsafe class VulkanRenderer3D
                             AddTexture(child?.View ?? blank, read, _childSampler);
                             break;
                     }
+                if (view.Pick == 1)
+                {
+                    _pickSurfaces.Add((item.Key, i, k));
+                    Put(vs, fs, program.PickId, (float)_pickSurfaces.Count);
+                }
+                var picking = view.Pick is 1 or 2;
                 var cull = view.Outline ? CULL_MODE_FRONT_BIT : (material?.DoubleSided ?? false) ? CULL_MODE_NONE : CULL_MODE_BACK_BIT;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : 0, Blend = blend, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
                 });
             }
         }
     }
 
-    /// <summary>Records the frame into the next slot and submits it: the shadow maps to draw, then the control's frame.</summary>
-    void Record(VkTarget t, int casting, bool drawMaps, int w, int h)
+    /// <summary>
+    /// Records the frame into the next slot and submits it: the shadow maps to draw, the control's frame, then with
+    /// <paramref name="picking"/> a pick's two passes, each copied to the target's buffer.
+    /// </summary>
+    void Record(VkTarget t, int casting, bool drawMaps, int w, int h, bool picking)
     {
         var slot = NextSlot();
         // Room for the last block's whole bound range.
@@ -1799,13 +1958,35 @@ internal sealed unsafe class VulkanRenderer3D
             {
                 var size = (uint)t.ShadowSize;
                 Begin(cb, _shadowPass, t.ShadowMaps[k].Frame, size, size, 1, clears + 1);
-                DrawAll(cb, slot, sets, k, 1);
+                DrawAll(cb, slot, sets, k, 0, 1);
                 vkCmdEndRenderPass(cb);
             }
         var msaa = t.Samples > 1;
         Begin(cb, msaa ? _renderPassMsaa : _renderPass, t.Framebuffer, (uint)w, (uint)h, msaa ? 3u : 2u, clears);
-        DrawAll(cb, slot, sets, -1, (uint)t.Samples);
+        DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples);
         vkCmdEndRenderPass(cb);
+        if (picking)
+        {
+            for (var mode = 1; mode <= 2; mode++)
+            {
+                Begin(cb, _pickPass, t.PickFrame, 1, 1, 2, clears);
+                DrawAll(cb, slot, sets, -1, mode, 1);
+                vkCmdEndRenderPass(cb);
+                var region = new BufferImageCopy
+                {
+                    bufferOffset = (ulong)(mode - 1) * 16, imageSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 },
+                    imageExtent = new Extent3D { width = 1, height = 1, depth = 1 },
+                };
+                vkCmdCopyImageToBuffer(cb, t.PickColor, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, t.PickBuffer, 1, &region);
+            }
+            // The CPU reads the two pixels once the submission finished.
+            var toHost = new BufferMemoryBarrier
+            {
+                sType = STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER, srcAccessMask = ACCESS_TRANSFER_WRITE_BIT, dstAccessMask = ACCESS_HOST_READ_BIT,
+                srcQueueFamilyIndex = QUEUE_FAMILY_IGNORED, dstQueueFamilyIndex = QUEUE_FAMILY_IGNORED, buffer = t.PickBuffer, size = ~0ul,
+            };
+            vkCmdPipelineBarrier(cb, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_HOST_BIT, 0, 0, IntPtr.Zero, 1, (IntPtr)(&toHost), 0, null);
+        }
         Check(vkEndCommandBuffer(cb), "end");
         Submit(slot);
     }
@@ -1837,7 +2018,7 @@ internal sealed unsafe class VulkanRenderer3D
         vkCmdSetScissor(cb, 0, 1, &scissor);
     }
 
-    void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, uint samples)
+    void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, int pick, uint samples)
     {
         ulong bound = 0;
         var buffers = stackalloc ulong[Streams];
@@ -1847,9 +2028,9 @@ internal sealed unsafe class VulkanRenderer3D
         for (var k = 0; k < _draws.Count; k++)
         {
             var d = _draws[k];
-            if (d.Map != map)
+            if (d.Map != map || d.Pick != pick)
                 continue;
-            var pipeline = Pipeline(d.Program, d.Kind, d.Kind == 1 ? 1 : samples, d.Blend, d.Cull);
+            var pipeline = Pipeline(d.Program, d.Kind, d.Kind is 1 or 3 ? 1 : samples, d.Blend, d.Cull);
             if (pipeline == 0)
                 continue;
             if (pipeline != bound)

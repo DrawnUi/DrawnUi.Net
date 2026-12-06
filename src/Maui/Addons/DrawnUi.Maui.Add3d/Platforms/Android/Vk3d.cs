@@ -42,6 +42,7 @@ internal static unsafe class Vk3d
     public const uint STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO = 40;
     public const uint STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO = 42;
     public const uint STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO = 43;
+    public const uint STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER = 44;
     public const uint STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER = 45;
 
     public const uint FORMAT_R8G8B8A8_UNORM = 37;
@@ -52,6 +53,7 @@ internal static unsafe class Vk3d
     public const uint FORMAT_X8_D24_UNORM_PACK32 = 125;
     public const uint FORMAT_D32_SFLOAT = 126;
 
+    public const uint FORMAT_FEATURE_COLOR_ATTACHMENT_BIT = 0x80;
     public const uint FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT = 0x200;
 
     public const uint IMAGE_USAGE_TRANSFER_SRC_BIT = 0x1;
@@ -63,6 +65,7 @@ internal static unsafe class Vk3d
     public const uint IMAGE_TYPE_2D = 1, IMAGE_TILING_OPTIMAL = 0;
 
     public const uint BUFFER_USAGE_TRANSFER_SRC_BIT = 0x1;
+    public const uint BUFFER_USAGE_TRANSFER_DST_BIT = 0x2;
     public const uint BUFFER_USAGE_UNIFORM_BUFFER_BIT = 0x10;
     public const uint BUFFER_USAGE_INDEX_BUFFER_BIT = 0x40;
     public const uint BUFFER_USAGE_VERTEX_BUFFER_BIT = 0x80;
@@ -89,6 +92,7 @@ internal static unsafe class Vk3d
     public const uint PIPELINE_STAGE_FRAGMENT_SHADER_BIT = 0x80;
     public const uint PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT = 0x400;
     public const uint PIPELINE_STAGE_TRANSFER_BIT = 0x1000;
+    public const uint PIPELINE_STAGE_HOST_BIT = 0x4000;
 
     public const uint ACCESS_SHADER_READ_BIT = 0x20;
     public const uint ACCESS_COLOR_ATTACHMENT_READ_BIT = 0x80;
@@ -97,6 +101,7 @@ internal static unsafe class Vk3d
     public const uint ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT = 0x400;
     public const uint ACCESS_TRANSFER_READ_BIT = 0x800;
     public const uint ACCESS_TRANSFER_WRITE_BIT = 0x1000;
+    public const uint ACCESS_HOST_READ_BIT = 0x2000;
 
     public const uint SUBPASS_EXTERNAL = ~0u;
 
@@ -391,6 +396,13 @@ internal static unsafe class Vk3d
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    public struct BufferMemoryBarrier
+    {
+        public uint sType; public IntPtr pNext; public uint srcAccessMask, dstAccessMask, srcQueueFamilyIndex, dstQueueFamilyIndex;
+        public ulong buffer, offset, size;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
     public struct BufferImageCopy
     {
         public ulong bufferOffset; public uint bufferRowLength, bufferImageHeight; public ImageSubresourceLayers imageSubresource;
@@ -451,6 +463,7 @@ internal static unsafe class Vk3d
     [DllImport(Lib)] public static extern int vkEndCommandBuffer(IntPtr commandBuffer);
     [DllImport(Lib)] public static extern int vkCreateFence(IntPtr device, FenceCreateInfo* info, IntPtr allocator, ulong* fence);
     [DllImport(Lib)] public static extern int vkWaitForFences(IntPtr device, uint count, ulong* fences, uint waitAll, ulong timeout);
+    [DllImport(Lib)] public static extern int vkGetFenceStatus(IntPtr device, ulong fence);
     [DllImport(Lib)] public static extern int vkResetFences(IntPtr device, uint count, ulong* fences);
     [DllImport(Lib)] public static extern int vkQueueSubmit(IntPtr queue, uint count, SubmitInfo* submits, ulong fence);
 
@@ -467,6 +480,7 @@ internal static unsafe class Vk3d
     [DllImport(Lib)] public static extern void vkCmdDrawIndexed(IntPtr cb, uint indexCount, uint instanceCount, uint firstIndex, int vertexOffset, uint firstInstance);
     [DllImport(Lib)] public static extern void vkCmdPipelineBarrier(IntPtr cb, uint srcStageMask, uint dstStageMask, uint dependencyFlags,
         uint memoryBarrierCount, IntPtr memoryBarriers, uint bufferBarrierCount, IntPtr bufferBarriers, uint imageBarrierCount, ImageMemoryBarrier* imageBarriers);
+    [DllImport(Lib)] public static extern void vkCmdCopyImageToBuffer(IntPtr cb, ulong image, uint layout, ulong buffer, uint count, BufferImageCopy* regions);
     [DllImport(Lib)] public static extern void vkCmdCopyBufferToImage(IntPtr cb, ulong buffer, ulong image, uint layout, uint count, BufferImageCopy* regions);
     [DllImport(Lib)] public static extern void vkCmdBlitImage(IntPtr cb, ulong src, uint srcLayout, ulong dst, uint dstLayout, uint count, ImageBlit* regions, uint filter);
 }
