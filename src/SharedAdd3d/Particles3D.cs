@@ -133,7 +133,7 @@ public sealed record Particles3D
         uniform float3 iParticleRight;
         uniform float3 iParticleUp;
         uniform float2 iParticleLook;
-        float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+        float hash(float2 p) { float3 q = fract(float3(p.xyx) * float3(443.897, 441.423, 437.195)); q += dot(q, q.yzx + 19.19); return fract((q.x + q.y) * q.z); }
         half4 main(float2 fragCoord) {
             float2 cell = fragCoord / iResolution * iParticleVary.z;
             float2 id = (floor(cell) + 0.5) / iParticleVary.z;
@@ -186,7 +186,7 @@ public sealed record Particles3D
         uniform float4 iParticleMotion;
         uniform float3 iParticleVary;
         uniform float2 iParticleLook;
-        float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+        float hash(float2 p) { float3 q = fract(float3(p.xyx) * float3(443.897, 441.423, 437.195)); q += dot(q, q.yzx + 19.19); return fract((q.x + q.y) * q.z); }
         half4 main(float2 fragCoord) {
             float2 cell = fragCoord / iResolution * iParticleVary.z;
             float2 id = (floor(cell) + 0.5) / iParticleVary.z;
@@ -230,7 +230,7 @@ public sealed record Particles3D
         uniform float4 iParticleMotion;
         uniform float3 iParticleVary;
         uniform float2 iParticleLook;
-        float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+        float hash(float2 p) { float3 q = fract(float3(p.xyx) * float3(443.897, 441.423, 437.195)); q += dot(q, q.yzx + 19.19); return fract((q.x + q.y) * q.z); }
         half4 main(float2 fragCoord) {
             float2 id = (floor(fragCoord / iResolution * iParticleVary.z) + 0.5) / iParticleVary.z;
             float h = hash(id);
@@ -257,7 +257,7 @@ public sealed record Particles3D
         uniform float3 iParticleBox;
         uniform float4 iParticleMotion;
         uniform float3 iParticleVary;
-        float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+        float hash(float2 p) { float3 q = fract(float3(p.xyx) * float3(443.897, 441.423, 437.195)); q += dot(q, q.yzx + 19.19); return fract((q.x + q.y) * q.z); }
         half4 main(float2 fragCoord) {
             float2 cell = fragCoord / iResolution * iParticleVary.z;
             float2 id = (floor(cell) + 0.5) / iParticleVary.z;
