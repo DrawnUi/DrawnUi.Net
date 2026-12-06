@@ -384,7 +384,10 @@ internal sealed unsafe class MetalRenderer3D
             return null;
         try
         {
-            // An archive from another OS or GPU does not open: started again.
+            // An archive from another OS or GPU does not open, and one grown past 8 MB with the pipelines of shader
+            // texts the app no longer has (nothing removes them) is dropped: started again.
+            if (File.Exists(url.Path) && new FileInfo(url.Path).Length > 8 * 1024 * 1024)
+                File.Delete(url.Path);
             if (File.Exists(url.Path))
             {
                 var kept = _mtl.CreateBinaryArchive(new MTLBinaryArchiveDescriptor { Url = url }, out var error);
@@ -400,8 +403,7 @@ internal sealed unsafe class MetalRenderer3D
         }
     }
 
-    /// <summary>Writes the archive with the pipelines added since the last write.</summary>
-    // ponytail: pipelines of older shader texts stay in the archive; delete it when it grows past a few MB.
+    /// <summary>Writes the archive with the pipelines added since the last write (OpenArchive drops it past 8 MB).</summary>
     void SaveArchive()
     {
         var url = ArchiveUrl;
