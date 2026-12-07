@@ -148,9 +148,11 @@ internal sealed unsafe class VulkanRenderer3D
     IntPtr _device, _physical, _queue;
     uint _family;
     uint _depthFormat, _shadowFormat;
-    ulong _renderPass, _renderPassMsaa, _shadowPass, _pickPass, _uniformsLayout, _pool, _descriptorPool, _sampler, _childSampler, _shadowSampler, _cache;
-    /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers for our color and depth; 1 = none.</summary>
-    uint _msaaSamples = 1;
+    ulong _renderPass, _shadowPass, _pickPass, _uniformsLayout, _pool, _descriptorPool, _sampler, _childSampler, _shadowSampler, _cache;
+    /// <summary>Smooth edges: the sample counts (2, 4 as bits) the device offers for our color and depth.</summary>
+    uint _msaaCounts;
+    /// <summary>The multisampled render passes, 2 then 4 samples, each made the first time something asks for that count.</summary>
+    readonly ulong[] _renderPassMsaa = new ulong[2];
     Submission[] _slots;
     int _nextSlot;
     GpuTexture _white, _blankDepth;
@@ -393,9 +395,9 @@ internal sealed unsafe class VulkanRenderer3D
             shadowFormats.FirstOrDefault(f => (Features(f) & map) == map, FORMAT_D16_UNORM));
         var linearShadows = (Features(_shadowFormat) & FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT) != 0;
 
-        _msaaSamples = MsaaSamples();
+        _msaaCounts = MsaaCounts();
         _renderPass = MakeRenderPass(1);
-        _renderPassMsaa = _msaaSamples > 1 ? MakeRenderPass(_msaaSamples) : 0;
+        Array.Clear(_renderPassMsaa);
         _shadowPass = MakeShadowPass();
         // A pick reads the point and the normal as they are: into a float pixel, where the device can draw one.
         _pickPass = (Features(FORMAT_R32G32B32A32_SFLOAT) & FORMAT_FEATURE_COLOR_ATTACHMENT_BIT) != 0 ? MakePickPass() : 0;
@@ -499,17 +501,37 @@ internal sealed unsafe class VulkanRenderer3D
         return buffer;
     }
 
-    /// <summary>The most samples per pixel (4, 2 or 1) both our color and our depth format can be drawn with.</summary>
-    uint MsaaSamples()
+    /// <summary>The sample counts (2, 4 as bits) both our color and our depth format can be drawn with.</summary>
+    uint MsaaCounts()
     {
         ImageFormatProperties color, depth;
         var usage = IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
         if (vkGetPhysicalDeviceImageFormatProperties(_physical, FORMAT_R8G8B8A8_UNORM, IMAGE_TYPE_2D, IMAGE_TILING_OPTIMAL, IMAGE_USAGE_COLOR_ATTACHMENT_BIT | usage, 0, &color) != SUCCESS
             || vkGetPhysicalDeviceImageFormatProperties(_physical, _depthFormat, IMAGE_TYPE_2D, IMAGE_TILING_OPTIMAL, IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | usage, 0, &depth) != SUCCESS)
+            return 0;
+        return color.sampleCounts & depth.sampleCounts & 6;
+    }
+
+    /// <summary>The sample count the device offers for <paramref name="wanted"/> (0, 2, 4): itself, else the other
+    /// multisampled one, else 1.</summary>
+    uint SampleCount(int wanted)
+    {
+        if (wanted < 2)
             return 1;
-        var both = color.sampleCounts & depth.sampleCounts;
-        var max = (both & 64) != 0 ? 64 : (both & 32) != 0 ? 32 : (both & 16) != 0 ? 16 : (both & 8) != 0 ? 8 : (both & 4) != 0 ? 4 : (both & 2) != 0 ? 2 : 1;
-        return (uint)Math.Max(1, Math3D.MsaaSamples(max));
+        var (asked, other) = wanted == 2 ? (2u, 4u) : (4u, 2u);
+        return (_msaaCounts & asked) != 0 ? asked : (_msaaCounts & other) != 0 ? other : 1;
+    }
+
+    /// <summary>The multisampled render pass of a sample count (2 or 4), made the first time it is asked for.</summary>
+    ulong RenderPassMsaa(uint samples)
+    {
+        var i = samples == 2 ? 0 : 1;
+        lock (_renderPassMsaa)
+        {
+            if (_renderPassMsaa[i] == 0)
+                _renderPassMsaa[i] = MakeRenderPass(samples);
+            return _renderPassMsaa[i];
+        }
     }
 
     /// <summary>
@@ -769,7 +791,7 @@ internal sealed unsafe class VulkanRenderer3D
         var program = new Program { Blend = blend };
         var device = _device;
         var cache = _cache;
-        var samples = _msaaSamples;
+        var samples = SampleCount(Add3dSettings.Samples(null));
         program.Built = Task.Run(() =>
         {
             try
@@ -878,7 +900,7 @@ internal sealed unsafe class VulkanRenderer3D
         lock (program.Pipelines)
             if (program.Pipelines.TryGetValue(key, out var made))
                 return made;
-        var renderPass = kind == 1 ? _shadowPass : kind == 3 ? _pickPass : samples > 1 ? _renderPassMsaa : _renderPass;
+        var renderPass = kind == 1 ? _shadowPass : kind == 3 ? _pickPass : samples > 1 ? RenderPassMsaa(samples) : _renderPass;
         if (renderPass == 0)
             return 0;
         var main = stackalloc byte[] { (byte)'m', (byte)'a', (byte)'i', (byte)'n', 0 };
@@ -1162,7 +1184,7 @@ internal sealed unsafe class VulkanRenderer3D
 
     VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
     {
-        var samples = samplesWanted > 1 ? (int)_msaaSamples : 1;
+        var samples = (int)SampleCount(samplesWanted);
         var t = target.Native as VkTarget;
         var old = t;
         if (t != null && t.Owner != this)
@@ -1220,7 +1242,7 @@ internal sealed unsafe class VulkanRenderer3D
         }
         var info = new FramebufferCreateInfo
         {
-            sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = msaa ? _renderPassMsaa : _renderPass, attachmentCount = msaa ? 3u : 2u,
+            sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = msaa ? RenderPassMsaa((uint)samples) : _renderPass, attachmentCount = msaa ? 3u : 2u,
             pAttachments = views, width = (uint)w, height = (uint)h, layers = 1,
         };
         ulong framebuffer;
@@ -1962,7 +1984,7 @@ internal sealed unsafe class VulkanRenderer3D
                 vkCmdEndRenderPass(cb);
             }
         var msaa = t.Samples > 1;
-        Begin(cb, msaa ? _renderPassMsaa : _renderPass, t.Framebuffer, (uint)w, (uint)h, msaa ? 3u : 2u, clears);
+        Begin(cb, msaa ? RenderPassMsaa((uint)t.Samples) : _renderPass, t.Framebuffer, (uint)w, (uint)h, msaa ? 3u : 2u, clears);
         DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples);
         vkCmdEndRenderPass(cb);
         if (picking)

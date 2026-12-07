@@ -166,8 +166,6 @@ internal sealed unsafe class MetalRenderer3D
     IMTLDepthStencilState _depthWrite, _depthRead;
     IMTLSamplerState _sampler, _childSampler, _shadowSampler;
     MTLVertexDescriptor _layout, _groundLayout;
-    /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers; 1 = none.</summary>
-    int _msaaSamples = 1;
     IMTLTexture _white, _blankDepth;
     /// <summary>The pipelines compiled on this device, kept between launches; null where the device has none (simulator).</summary>
     IMTLBinaryArchive _archive;
@@ -322,7 +320,6 @@ internal sealed unsafe class MetalRenderer3D
         _groundLayout = new MTLVertexDescriptor();
         _groundLayout.Attributes[0].Format = MTLVertexFormat.Float3;
         _groundLayout.Layouts[0].Stride = 12;
-        _msaaSamples = Math.Max(1, Math3D.MsaaSamples(device.SupportsTextureSampleCount(4) ? 4 : device.SupportsTextureSampleCount(2) ? 2 : 1));
 
         _depthWrite = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = true });
         _depthRead = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = false });
@@ -460,7 +457,7 @@ internal sealed unsafe class MetalRenderer3D
     Program Build(string vs, string fs, bool blend, bool ground)
     {
         var program = new Program { Blend = blend };
-        var samples = _msaaSamples;
+        var samples = SampleCount(Add3dSettings.Samples(null));
         program.Built = Task.Run(() =>
         {
             try
@@ -708,9 +705,19 @@ internal sealed unsafe class MetalRenderer3D
 
     #region Frames
 
+    /// <summary>The sample count the device offers for <paramref name="wanted"/> (0, 2, 4): itself, else the other
+    /// multisampled one, else 1.</summary>
+    int SampleCount(int wanted)
+    {
+        if (wanted < 2 || _mtl == null)
+            return 1;
+        var (asked, other) = wanted == 2 ? (2, 4) : (4, 2);
+        return _mtl.SupportsTextureSampleCount((nuint)asked) ? asked : _mtl.SupportsTextureSampleCount((nuint)other) ? other : 1;
+    }
+
     MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
     {
-        var samples = samplesWanted > 1 ? _msaaSamples : 1;
+        var samples = SampleCount(samplesWanted);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr)
             return t;

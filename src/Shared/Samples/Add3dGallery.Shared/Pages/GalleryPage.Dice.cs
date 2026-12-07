@@ -145,7 +145,6 @@ public partial class GalleryPage
                             Pitch = 32,
                             // room for a die turned on its corner and hopping
                             FrameMargin = 0.5f,
-                            Antialias = true,
                             HorizontalOptions = LayoutOptions.Fill,
                             VerticalOptions = LayoutOptions.Fill,
                             AccessibilityRole = Aria.RoleImg,

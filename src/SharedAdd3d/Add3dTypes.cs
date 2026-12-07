@@ -103,6 +103,66 @@ public sealed record ModelHit(string Node, string Material, Vector3 Point)
 }
 
 /// <summary>Where loading a model's <see cref="SkiaModel3D.Source"/> stands.</summary>
+/// <summary>
+/// How smooth the edges of 3D controls are (multisampling): the app's level for every 3D control that does not set its
+/// own <c>Antialias</c>. A setting for players too, as in a game's graphics menu: <see cref="Add3dSettings.Antialias"/>
+/// changes it while the app runs and every 3D control redraws at once.
+/// </summary>
+public enum Antialias3D
+{
+    /// <summary>Hard edges; nothing extra drawn or kept.</summary>
+    Off,
+    /// <summary>2 samples a pixel.</summary>
+    X2,
+    /// <summary>4 samples a pixel (the default), or the most the GPU offers.</summary>
+    X4,
+}
+
+/// <summary>Settings shared by every 3D control of the app.</summary>
+public static class Add3dSettings
+{
+    static Antialias3D _antialias = Antialias3D.X4;
+    static readonly List<WeakReference<SkiaControl>> Smoothed = new();
+
+    /// <summary>
+    /// The smooth-edges level of every 3D control that does not set its own <c>Antialias</c> (X4 until the app sets
+    /// another). Setting it redraws every 3D control at the new level. Smoothing costs GPU memory on desktop and in the
+    /// browser (about 28 more bytes per pixel of a control at 4x); on phones it stays in the GPU's tile memory.
+    /// </summary>
+    public static Antialias3D Antialias
+    {
+        get => _antialias;
+        set
+        {
+            if (_antialias == value)
+                return;
+            _antialias = value;
+            lock (Smoothed)
+            {
+                Smoothed.RemoveAll(w => !w.TryGetTarget(out _));
+                foreach (var w in Smoothed)
+                    if (w.TryGetTarget(out var control))
+                        control.Update();
+            }
+        }
+    }
+
+    /// <summary>A 3D control follows the level (redrawn when it changes).</summary>
+    internal static void Follow(SkiaControl control)
+    {
+        lock (Smoothed)
+            Smoothed.Add(new WeakReference<SkiaControl>(control));
+    }
+
+    /// <summary>Samples a pixel for a control: its own choice (on = 4) or the app's level.</summary>
+    internal static int Samples(bool? own) => own switch
+    {
+        true => 4,
+        false => 0,
+        _ => _antialias switch { Antialias3D.Off => 0, Antialias3D.X2 => 2, _ => 4 },
+    };
+}
+
 public enum LoadState3D
 {
     /// <summary>The file is on its way.</summary>

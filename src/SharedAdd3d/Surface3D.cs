@@ -118,12 +118,12 @@ internal sealed class Surface3D
         _ => null,
     };
 
-    public RenderStyle Style(Look look, float outline, Color outlineColor, bool antialias, Shadows3D shadows) => new()
+    public RenderStyle Style(Look look, float outline, Color outlineColor, bool? antialias, Shadows3D shadows) => new()
     {
         Look = look,
         Outline = outline,
         OutlineColor = Math3D.Srgb(outlineColor),
-        Samples = antialias ? 4 : 1,
+        Samples = Add3dSettings.Samples(antialias),
         Tone = Tone,
         Exposure = Exposure,
         Fog = Fog,

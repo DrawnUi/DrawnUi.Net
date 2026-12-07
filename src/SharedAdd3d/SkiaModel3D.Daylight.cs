@@ -232,7 +232,7 @@ public partial class SkiaModel3D
         return Matrix4x4.CreateTranslation(-(min + max) * 0.5f) * Matrix4x4.CreateScale(1 / radius) * Shaders3D.SwapYZ;
     }
 
-    RenderStyle DaylightStyle(Look look, float outline, Color outlineColor, bool antialias, int w, int h, out Matrix4x4 field)
+    RenderStyle DaylightStyle(Look look, float outline, Color outlineColor, bool? antialias, int w, int h, out Matrix4x4 field)
     {
         var s = Surface;
         s.BeforeRender(_frameNanos, Superview);
