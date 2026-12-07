@@ -67,4 +67,46 @@ public class Math3DTests
         Assert.Equal(2, Math3D.SampleChoice(upTo2, 4, false));
         Assert.Equal(1, Math3D.SampleChoice(upTo4, 0, false));
     }
+
+    /// <summary>
+    /// Culling may only drop what its pass draws nowhere: for the scene pass (the camera, pose * vp) and a shadow map's
+    /// pass (the light, pose * field * vp, as the vertex shader places it), a surface with any vertex inside the pass's
+    /// clip volume is kept. Random cameras, lights, fields and poses (port of Rust's culling test).
+    /// </summary>
+    [Fact]
+    public void Culling_keeps_every_surface_its_pass_draws()
+    {
+        var scene = new Model3D().Part("barrel", Mesh3D.Cylinder(0.3f, 1), DrawnUi.Draw.Colors.White).ToScene();
+        var node = Array.FindIndex(scene.Nodes, n => n.Mesh >= 0);
+        var primitive = scene.Meshes[scene.Nodes[node].Mesh][0];
+        var random = new Random(7);
+        float R(float a, float b) => a + (b - a) * random.NextSingle();
+        Quaternion Turn() => Quaternion.CreateFromYawPitchRoll(R(-3, 3), R(-3, 3), R(-3, 3));
+        Vector3 Place(float s) => new(R(-s, s), R(-s, s), R(-s, s));
+        int drawnCount = 0, culled = 0;
+        for (var n = 0; n < 4000; n++)
+        {
+            var field = Matrix4x4.CreateFromQuaternion(Turn()) * Matrix4x4.CreateTranslation(Place(6));
+            var pose = Matrix4x4.CreateScale(R(0.5f, 2)) * Matrix4x4.CreateFromQuaternion(Turn()) * Matrix4x4.CreateTranslation(Place(6));
+            var shadow = R(0, 1) < 0.5f;
+            var view = Matrix4x4.CreateLookAt(Place(12) + new Vector3(0, 0, 15), Vector3.Zero, Vector3.UnitY);
+            var vp = view * (shadow ? Math3D.OrthographicGl(-4, 4, -4, 4, 1, 40) : Math3D.PerspectiveGl(0.8f, 1.5f, 0.5f, 60));
+            var poses = Enumerable.Repeat(pose, scene.Nodes.Length).ToArray();
+            var item = new RenderItem { Scene = scene, Pose = poses, Hidden = new bool[poses.Length], Field = field };
+            var toClip = (shadow ? pose * field : pose) * vp;
+            var drawn = primitive.Positions.Any(p =>
+            {
+                var c = Vector4.Transform(new Vector4(p, 1), toClip);
+                return c.W > 0 && MathF.Abs(c.X) <= c.W && MathF.Abs(c.Y) <= c.W && MathF.Abs(c.Z) <= c.W;
+            });
+            var keep = new Frustum3D(vp).MayShow(item, node, primitive, shadow);
+            Assert.True(!drawn || keep, $"culled a surface its {(shadow ? "shadow" : "scene")} pass draws");
+            if (drawn)
+                drawnCount++;
+            else if (!keep)
+                culled++;
+        }
+        // Both cases happen: surfaces drawn, and surfaces culled (the test sees both sides).
+        Assert.True(drawnCount > 200 && culled > 200, $"drawn {drawnCount}, culled {culled}");
+    }
 }

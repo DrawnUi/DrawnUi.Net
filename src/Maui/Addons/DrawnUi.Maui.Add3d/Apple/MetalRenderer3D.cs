@@ -1583,6 +1583,9 @@ internal sealed unsafe class MetalRenderer3D
         var gpu = Model(scene, queue);
         var nodes = scene.Nodes;
         var shaders = style.Shaders;
+        // Surfaces outside the view's frustum (the camera's, a light's for a shadow map) are not drawn.
+        var frustum = new Frustum3D(view.ViewProj);
+        var kept = Frustum3D.Kept(item, slots);
         for (var i = 0; i < nodes.Length; i++)
         {
             var node = nodes[i];
@@ -1615,6 +1618,8 @@ internal sealed unsafe class MetalRenderer3D
                 }
                 var blend = (material?.Blend ?? false) || program.Blend;
                 if (changed.Hidden || blend != view.Blend)
+                    continue;
+                if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
                     continue;
                 if (joints == uint.MaxValue)
                 {

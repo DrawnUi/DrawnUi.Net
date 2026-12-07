@@ -347,6 +347,55 @@ internal struct NodeTransform
 }
 
 /// <summary>Colors and the GL math both engines share.</summary>
+/// <summary>
+/// A pass's frustum (the camera's, or a light's for a shadow map): surfaces whose sphere at rest is outside it are
+/// not drawn. Same as DrawnUI for Rust's frustum and may_show.
+/// </summary>
+internal readonly struct Frustum3D
+{
+    readonly Vector4 _left, _right, _bottom, _top, _near, _far;
+
+    /// <summary>The six planes of <paramref name="vp"/>, each with a normal of length 1 (a point inside is on the positive side of all).</summary>
+    public Frustum3D(in Matrix4x4 vp)
+    {
+        // System.Numerics multiplies rows: clip = point * vp, so x, y, z and w are vp's columns.
+        Vector4 x = new(vp.M11, vp.M21, vp.M31, vp.M41), y = new(vp.M12, vp.M22, vp.M32, vp.M42);
+        Vector4 z = new(vp.M13, vp.M23, vp.M33, vp.M43), w = new(vp.M14, vp.M24, vp.M34, vp.M44);
+        static Vector4 N(Vector4 p) => p / MathF.Max(new Vector3(p.X, p.Y, p.Z).Length(), 1e-12f);
+        (_left, _right, _bottom, _top, _near, _far) = (N(w + x), N(w - x), N(w + y), N(w - y), N(w + z), N(w - z));
+    }
+
+    /// <summary>
+    /// Whether primitive <paramref name="p"/> of <paramref name="item"/>'s node <paramref name="node"/> may show in this
+    /// frustum. A skinned mesh is placed by its joints: always kept. A shadow map's pass places objects in the lights'
+    /// space (the item's field, as the vertex shader does): its planes are tested there.
+    /// </summary>
+    public bool MayShow(in RenderItem item, int node, Primitive3D p, bool shadow)
+    {
+        var scene = item.Scene;
+        if (scene.Nodes[node].Skin >= 0 && scene.Nodes[node].Skin < scene.Skins.Length)
+            return true;
+        var pose = shadow ? item.Pose[node] * item.Field : item.Pose[node];
+        var (center, radius) = p.Sphere;
+        var at = Vector3.Transform(center, pose);
+        var r = -radius * MathF.Max(new Vector3(pose.M11, pose.M12, pose.M13).Length(), MathF.Max(new Vector3(pose.M21, pose.M22, pose.M23).Length(), new Vector3(pose.M31, pose.M32, pose.M33).Length()));
+        static float D(Vector4 plane, Vector3 at) => plane.X * at.X + plane.Y * at.Y + plane.Z * at.Z + plane.W;
+        return D(_left, at) >= r && D(_right, at) >= r && D(_bottom, at) >= r && D(_top, at) >= r && D(_near, at) >= r && D(_far, at) >= r;
+    }
+
+    /// <summary>Never culled: snow and rain, and objects whose slots move vertices (their bounds at rest do not hold).</summary>
+    public static bool Kept(in RenderItem item, Slots slots)
+    {
+        if (item.Key == Particles3D.Key || slots?[Slot.Movement] != null)
+            return true;
+        if (item.Materials != null)
+            foreach (var m in item.Materials)
+                if (m.Shaders?[Slot.Movement] != null)
+                    return true;
+        return false;
+    }
+}
+
 internal static class Math3D
 {
     /// <summary>

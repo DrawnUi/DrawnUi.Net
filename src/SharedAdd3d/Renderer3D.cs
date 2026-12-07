@@ -1417,6 +1417,7 @@ internal sealed unsafe partial class Renderer3D
         readonly Renderer3D _r;
         readonly RenderStyle _style;
         readonly Matrix4x4 _viewProj;
+        readonly Frustum3D _frustum;
         public readonly Vector4 Eye;
         readonly int _w, _h;
         readonly uint _units;
@@ -1437,6 +1438,7 @@ internal sealed unsafe partial class Renderer3D
             _r = r;
             _style = style;
             _viewProj = viewProj;
+            _frustum = new Frustum3D(viewProj);
             Eye = eye;
             _w = w;
             _h = h;
@@ -1543,6 +1545,8 @@ internal sealed unsafe partial class Renderer3D
             var scene = item.Scene;
             var gpu = r.Model(scene);
             var nodes = scene.Nodes;
+            // Surfaces outside the pass's frustum are not drawn.
+            var kept = Frustum3D.Kept(item, _slots);
             for (var i = 0; i < nodes.Length; i++)
             {
                 var node = nodes[i];
@@ -1578,6 +1582,8 @@ internal sealed unsafe partial class Renderer3D
                     }
                     var blend = (material?.Blend ?? false) || program.Blend;
                     if (changed.Hidden || blend != blendPass)
+                        continue;
+                    if (!kept && !_frustum.MayShow(item, i, p, Kind == 3))
                         continue;
                     if (_current != program)
                     {

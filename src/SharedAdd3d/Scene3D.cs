@@ -18,6 +18,11 @@ internal sealed class Primitive3D
 {
     public Vector3[] Positions;
     public Vector3[] Normals;
+    (Vector3, float)? _sphere;
+
+    /// <summary>The sphere around this primitive at rest (its box's middle and half diagonal), in the mesh's own space; made the first time.</summary>
+    public (Vector3 Center, float Radius) Sphere => _sphere ??= Positions.Length == 0 ? (Vector3.Zero, 0)
+        : Positions.Aggregate((Lo: new Vector3(float.MaxValue), Hi: new Vector3(float.MinValue)), (b, v) => (Vector3.Min(b.Lo, v), Vector3.Max(b.Hi, v)), b => ((b.Lo + b.Hi) * 0.5f, (b.Hi - b.Lo).Length() * 0.5f));
     /// <summary>The directions an outline pushes each vertex along, given by a shape made in code; null = <see cref="OutlineDirections"/> makes them.</summary>
     public Vector3[] OutlineNormals;
 
