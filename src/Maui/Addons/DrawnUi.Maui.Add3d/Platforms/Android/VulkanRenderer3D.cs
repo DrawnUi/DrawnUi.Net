@@ -31,6 +31,15 @@ internal sealed unsafe class VulkanRenderer3D
     const int Streams = 7;
     static readonly uint[] Strides = { 12, 12, 8, 16, 16, 12, 16 };
     static readonly uint[] Formats = { FORMAT_R32G32B32_SFLOAT, FORMAT_R32G32B32_SFLOAT, FORMAT_R32G32_SFLOAT, FORMAT_R32G32B32A32_SFLOAT, FORMAT_R32G32B32A32_SFLOAT, FORMAT_R32G32B32_SFLOAT, FORMAT_R32G32B32A32_SFLOAT };
+    /// <summary>
+    /// Bytes per object in an instanced draw (GL's InstanceFloats): its matrix's 3 rows, its color, its field space's
+    /// place, its matrix the frame before; per input its location and offset (formats: vec4, the field's place vec3).
+    /// </summary>
+    const uint InstanceStride = 144;
+    static readonly (uint Location, uint Offset)[] InstanceInputs = { (7, 0), (8, 16), (9, 32), (10, 48), (15, 64), (11, 80), (12, 96), (13, 112), (14, 128) };
+    const uint VERTEX_INPUT_RATE_INSTANCE = 1;
+    /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
+    static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
     /// <summary>SkSL inputs the draw sets itself: an app uniform of the same name is not written over them.</summary>
     static readonly string[] Standard = { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
 
@@ -135,7 +144,9 @@ internal sealed unsafe class VulkanRenderer3D
         public bool Blend;
         public readonly Dictionary<int, ulong> Pipelines = new();
         public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured,
-            Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity;
+            Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
+        /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
+        public bool ReadsMaterialImage;
         /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
         public byte[] TemplateVs, TemplateFs;
         public int TemplateRun = -1;
@@ -175,7 +186,18 @@ internal sealed unsafe class VulkanRenderer3D
         public int Mesh, Primitive;
         /// <summary>The floor's corners: their offset in the slot's buffer.</summary>
         public uint Corners;
+        /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the slot's buffer and count.</summary>
+        public uint Instances, Copies;
     }
+
+    /// <summary>What surfaces drawn in one instanced call share (GL's BatchKey; the view follows from the group's list).</summary>
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn);
+
+    /// <summary>The instanced draws of the view being listed: per key its draw and its objects' rows.</summary>
+    readonly Dictionary<InstanceKey, (int Draw, List<float> Rows)> _groups = new();
+    readonly Stack<List<float>> _rowLists = new();
+    /// <summary>The row a draw of one object reads (never used: u_instanced is off there).</summary>
+    uint _oneRow;
 
     IntPtr _device, _physical, _queue;
     uint _family;
@@ -1084,7 +1106,12 @@ internal sealed unsafe class VulkanRenderer3D
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
         p.Mouse = p.Find("iMouse");
-        p.Field = p.Find("u_field");
+        // Instanced programs keep the field's turn in u_field_one (u_field is per copy there).
+        p.Field = p.Find("u_field_one");
+        if (!p.Field.InVs && !p.Field.InFs)
+            p.Field = p.Find("u_field");
+        p.Instanced = p.Find("u_instanced");
+        p.ReadsMaterialImage = p.T.Textures.Any(x => x.Name == "iMaterialImage");
         p.MaterialIndex = p.Find("iMaterialIndex");
         p.MaterialImageResolution = p.Find("iMaterialImageResolution");
         p.Before = p.Find("u_before");
@@ -1115,17 +1142,29 @@ internal sealed unsafe class VulkanRenderer3D
         var ground = kind == 2;
         // A pass after the scene: a triangle made from the vertex index, over the whole frame, no depth.
         var streams = post ? 0u : ground ? 1u : Streams;
-        var bindings = stackalloc VertexInputBindingDescription[Streams];
-        var attributes = stackalloc VertexInputAttributeDescription[Streams];
+        var bindings = stackalloc VertexInputBindingDescription[Streams + 1];
+        var attributes = stackalloc VertexInputAttributeDescription[Streams + 9];
         for (uint i = 0; i < streams; i++)
         {
             bindings[i] = new VertexInputBindingDescription { binding = i, stride = Strides[i] };
             attributes[i] = new VertexInputAttributeDescription { location = i, binding = i, format = Formats[i] };
         }
+        var bindingCount = streams;
+        var attributeCount = streams;
+        // A mesh's objects: one row each (InstanceInputs), one row for a draw of one.
+        if (streams == Streams)
+        {
+            bindings[bindingCount++] = new VertexInputBindingDescription { binding = Streams, stride = InstanceStride, inputRate = VERTEX_INPUT_RATE_INSTANCE };
+            foreach (var (location, offset) in InstanceInputs)
+                attributes[attributeCount++] = new VertexInputAttributeDescription
+                {
+                    location = location, binding = Streams, format = location == 15 ? FORMAT_R32G32B32_SFLOAT : FORMAT_R32G32B32A32_SFLOAT, offset = offset,
+                };
+        }
         var vertexInput = new PipelineVertexInputStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO, vertexBindingDescriptionCount = streams, pVertexBindingDescriptions = bindings,
-            vertexAttributeDescriptionCount = streams, pVertexAttributeDescriptions = attributes,
+            sType = STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO, vertexBindingDescriptionCount = bindingCount, pVertexBindingDescriptions = bindings,
+            vertexAttributeDescriptionCount = attributeCount, pVertexAttributeDescriptions = attributes,
         };
         var assembly = new PipelineInputAssemblyStateCreateInfo
         {
@@ -1989,6 +2028,7 @@ internal sealed unsafe class VulkanRenderer3D
         _textureCount = 0;
         // The joints of unskinned draws: identities at 0.
         var noJoints = Push(MemoryMarshal.AsBytes(Identity.AsSpan()));
+        _oneRow = Push((int)InstanceStride);
         var imageSize = shaders?.Size ?? new Vector2(512, 512);
         if (shaders != null)
             foreach (var (name, image) in shaders.Images)
@@ -2069,10 +2109,23 @@ internal sealed unsafe class VulkanRenderer3D
         }
 
         for (var v = 0; v < views; v++)
+        {
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
                 if (list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key)
                     Surfaces(t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+            // The view's instanced draws read their objects' rows.
+            foreach (var (d, rows) in _groups.Values)
+            {
+                var call = _draws[d];
+                call.Instances = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(rows)));
+                call.Copies = (uint)(rows.Count / (InstanceStride / 4));
+                _draws[d] = call;
+                rows.Clear();
+                _rowLists.Push(rows);
+            }
+            _groups.Clear();
+        }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
         if (casting > 0 && shadows.Ground > 0)
@@ -2371,6 +2424,25 @@ internal sealed unsafe class VulkanRenderer3D
                     continue;
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
                     continue;
+                var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
+                // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
+                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && (program.Instanced.InVs || program.Instanced.InFs);
+                List<float> rows = null;
+                if (instanced)
+                {
+                    var f = item.Field;
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                        program.ReadsMaterialImage ? color : default, item.Mouse,
+                        new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
+                    if (_groups.TryGetValue(key, out var group))
+                    {
+                        Row(group.Rows, model, color, f, BeforeOf(style, view, item, i, model, false));
+                        continue;
+                    }
+                    rows = _rowLists.Count > 0 ? _rowLists.Pop() : new List<float>();
+                    Row(rows, model, color, f, BeforeOf(style, view, item, i, model, false));
+                    _groups[key] = (_draws.Count, rows);
+                }
                 if (joints == uint.MaxValue)
                 {
                     joints = 0;
@@ -2388,7 +2460,6 @@ internal sealed unsafe class VulkanRenderer3D
                 var vs = _staging.AsSpan((int)vsAt, program.TemplateVs.Length);
                 var fs = _staging.AsSpan((int)fsAt, program.TemplateFs.Length);
 
-                var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
                 // An image put on the material from code, else the file's own.
                 var image = changed.Image?.Pixels ?? (material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture] : null);
                 var texture = changed.Image != null ? ImageTexture(changed.Image.Pixels)
@@ -2411,15 +2482,14 @@ internal sealed unsafe class VulkanRenderer3D
                 Put(vs, fs, program.Textured, texture != null ? 1 : 0);
                 Put(vs, fs, program.Mouse, item.Mouse);
                 Put(vs, fs, program.Field, item.Field);
+                Put(vs, fs, program.Instanced, instanced ? 1 : 0);
                 Put(vs, fs, program.MaterialIndex, materialIndex);
                 Put(vs, fs, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
                 if (style.Velocity && view.Map < 0 && view.Pick == 0)
                 {
                     // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the camera's
                     // move only; a new object: where it is now, no blur). Blended surfaces leave the move under them.
-                    var camera = style.Before ?? view.ViewProj;
-                    var before = skinned ? camera : item.Before != null && i < item.Before.Length ? item.Before[i] * camera : model * view.ViewProj;
-                    Put(vs, fs, program.Before, before);
+                    Put(vs, fs, program.Before, BeforeOf(style, view, item, i, model, skinned));
                     Put(vs, fs, program.Velocity, view.Blend ? 0 : 1);
                 }
 
@@ -2462,9 +2532,34 @@ internal sealed unsafe class VulkanRenderer3D
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
+                    Instances = _oneRow, Copies = 1,
                 });
             }
         }
+    }
+
+    /// <summary>
+    /// Where a node was the frame before, as the frame's camera sees it: its camera, its matrix then (a skinned mesh: the
+    /// camera's move only; a new object: where it is now, no blur). Identity outside the motion-blurred frame.
+    /// </summary>
+    static Matrix4x4 BeforeOf(in RenderStyle style, in View view, in RenderItem item, int node, in Matrix4x4 model, bool skinned)
+    {
+        if (!(style.Velocity && view.Map < 0 && view.Pick == 0))
+            return Matrix4x4.Identity;
+        var camera = style.Before ?? view.ViewProj;
+        return skinned ? camera : item.Before != null && node < item.Before.Length ? item.Before[node] * camera : model * view.ViewProj;
+    }
+
+    /// <summary>An object's row of an instanced draw (<see cref="InstanceStride"/>): GL reads matrices by columns, so its rows are System.Numerics' columns.</summary>
+    static void Row(List<float> rows, in Matrix4x4 m, Vector4 color, in Matrix4x4 field, in Matrix4x4 before)
+    {
+        Span<float> r = stackalloc float[20]
+        {
+            m.M11, m.M21, m.M31, m.M41, m.M12, m.M22, m.M32, m.M42, m.M13, m.M23, m.M33, m.M43,
+            color.X, color.Y, color.Z, color.W, field.M41, field.M42, field.M43, field.M44,
+        };
+        rows.AddRange(r);
+        rows.AddRange(MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in before), 1)));
     }
 
     /// <summary>
@@ -2618,8 +2713,8 @@ internal sealed unsafe class VulkanRenderer3D
     void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, int pick, uint samples, int target = 0)
     {
         ulong bound = 0;
-        var buffers = stackalloc ulong[Streams];
-        var offsets = stackalloc ulong[Streams];
+        var buffers = stackalloc ulong[Streams + 1];
+        var offsets = stackalloc ulong[Streams + 1];
         var dynamicOffsets = stackalloc uint[3];
         var uniforms = slot.Set;
         for (var k = 0; k < _draws.Count; k++)
@@ -2659,9 +2754,12 @@ internal sealed unsafe class VulkanRenderer3D
                 buffers[a] = d.Model.Buffer;
                 offsets[a] = streams[a];
             }
-            vkCmdBindVertexBuffers(cb, 0, Streams, buffers, offsets);
+            // The objects' rows, in the slot's buffer.
+            buffers[Streams] = slot.Buffer;
+            offsets[Streams] = d.Instances;
+            vkCmdBindVertexBuffers(cb, 0, Streams + 1, buffers, offsets);
             vkCmdBindIndexBuffer(cb, d.Model.Buffer, streams[Streams], INDEX_TYPE_UINT32);
-            vkCmdDrawIndexed(cb, (uint)d.Model.Counts[d.Mesh][d.Primitive], 1, 0, 0, 0);
+            vkCmdDrawIndexed(cb, (uint)d.Model.Counts[d.Mesh][d.Primitive], d.Copies, 0, 0, 0);
         }
     }
 
