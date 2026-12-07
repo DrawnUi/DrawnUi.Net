@@ -201,7 +201,7 @@ public partial class SkiaModel3D
     public Fog Fog { get => _surface?.Fog ?? default; set { Surface.Fog = value; Update(); } }
 
     /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL for now.</summary>
-    public Bloom Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
+    public Bloom? Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
 
     /// <summary>
     /// A camera the app places instead of the framed view (null = the framed view). While set, drags, pinches, the wheel

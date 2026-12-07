@@ -153,11 +153,12 @@ internal sealed unsafe partial class Renderer3D
     /// scene plus its glow, tone mapped, into <paramref name="output"/>. <paramref name="aa"/>: smooth the edges in the last
     /// pass (the scene drawn without multisampling).
     /// </summary>
-    void PostPasses(Post3D p, Bloom bloom, ToneMapping tone, float exposure, uint output, bool aa)
+    void PostPasses(Post3D p, Bloom? glowAsked, ToneMapping tone, float exposure, uint output, bool aa)
     {
         PostPrograms();
-        var n = bloom != null ? p.Down.Length : 0;
-        var radius = Math.Clamp(bloom?.Radius ?? 0, 0, 1);
+        var bloom = glowAsked ?? default;
+        var n = glowAsked != null ? p.Down.Length : 0;
+        var radius = Math.Clamp(bloom.Radius, 0, 1);
         float Factor(int i) => BloomFactors[i] + (1.2f - 2 * BloomFactors[i]) * radius;
         Gl.glDisable(DEPTH_TEST);
         Gl.glDisable(CULL_FACE);

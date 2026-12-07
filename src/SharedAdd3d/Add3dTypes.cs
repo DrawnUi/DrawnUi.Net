@@ -66,7 +66,7 @@ public readonly record struct Fog(FogKind Kind, Color Color, float Near, float F
 /// <param name="Radius">How far the glow spreads, 0 (tight around the bright parts) to 1 (wide haze).</param>
 /// <param name="Threshold">Linear brightness a part needs to glow: 1 = brighter than white only (emissive materials
 /// with a strength over 1, fire, lamps); 0 = everything glows a little.</param>
-public sealed record Bloom(float Strength = 1, float Radius = 0.4f, float Threshold = 1);
+public readonly record struct Bloom(float Strength = 1, float Radius = 0.4f, float Threshold = 1);
 
 /// <summary>
 /// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
@@ -600,7 +600,7 @@ internal struct RenderStyle
     /// <summary>Distance fog.</summary>
     public Fog Fog;
     /// <summary>A glow around the bright parts; null = none.</summary>
-    public Bloom Bloom;
+    public Bloom? Bloom;
     /// <summary>Set by the renderer while it draws for <see cref="Bloom"/>: surfaces write linear light, the last pass tone maps.</summary>
     public bool Hdr;
     /// <summary>The SkSL slots of the surfaces and their inputs; null = plain surfaces.</summary>

@@ -18,7 +18,7 @@ internal sealed class Surface3D
     public ToneMapping Tone;
     public float Exposure = 1;
     public Fog Fog;
-    public Bloom Bloom;
+    public Bloom? Bloom;
     /// <summary>The lights the app set on the control (<c>Lights</c>).</summary>
     public IReadOnlyList<Light> Own = Array.Empty<Light>();
     public bool UseAppLights;
