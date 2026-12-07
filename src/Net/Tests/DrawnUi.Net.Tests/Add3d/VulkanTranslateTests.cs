@@ -36,6 +36,11 @@ public class VulkanTranslateTests
                      Slots.Empty.WithLit(true).WithCut(true),
                      Slots.Empty.Set(Slot.Color, color),
                      Slots.Empty.Set(Slot.Alpha, "half4 main(float2 p) { return half4(0.5); }").WithCut(true),
+                     // the variants: skinned meshes, one and two shadow maps read
+                     Slots.Empty.Variant(true, 0),
+                     Slots.Empty.WithLit(true).Variant(false, 1),
+                     Slots.Empty.WithLit(true).Variant(true, 2),
+                     Slots.Empty.Set(Slot.Color, color).Variant(true, 1),
                  })
         {
             var (vs, fs, _) = Programs3D.SlotTexts(slots);

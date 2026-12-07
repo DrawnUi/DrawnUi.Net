@@ -118,7 +118,7 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, IMTLRenderPipelineState> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured, Skinned,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution;
         /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
         public byte[] TemplateVs, TemplateFs;
@@ -520,7 +520,6 @@ internal sealed unsafe class MetalRenderer3D
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
-        p.Skinned = p.Find("u_skinned");
         p.Mouse = p.Find("iMouse");
         p.Field = p.Find("u_field");
         p.MaterialIndex = p.Find("iMaterialIndex");
@@ -913,10 +912,19 @@ internal sealed unsafe class MetalRenderer3D
     void Render(IMTLCommandQueue queue, MtlTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         var shaders = style.Shaders;
-        var slots = shaders?.Slots ?? Slots.Empty;
+        var shadows = style.Shadows;
+        var casters = shadows?.Casters ?? Array.Empty<Caster>();
+        var casting = Math.Min(casters.Length, Shadows3D.MaxCasters);
+        // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
+        var skins = false;
+        for (var o = 0; o < count && !skins; o++)
+            skins = items[o].Scene.Skins.Length > 0;
+        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting);
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
-        var plain = Get(Slots.Empty);
+        var plain = Get(Slots.Empty.Variant(false, casting));
         var baseProgram = Get(slots);
+        if (skins)
+            Get(slots.Variant(true, casting));
         if (baseProgram.Error != null)
             baseProgram = plain;
         // Models and images first: an upload may commit its own command buffer (mipmaps).
@@ -935,6 +943,8 @@ internal sealed unsafe class MetalRenderer3D
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
                     {
                         Get(slots.With(m.Shaders));
+                        if (skins)
+                            Get(slots.With(m.Shaders).Variant(true, casting));
                         readsImage |= Reads(m.Shaders);
                     }
                 }
@@ -953,9 +963,6 @@ internal sealed unsafe class MetalRenderer3D
             }
 
         // Shadows: per casting light a depth map, drawn again only when what it shows changed.
-        var shadows = style.Shadows;
-        var casters = shadows?.Casters ?? Array.Empty<Caster>();
-        var casting = Math.Min(casters.Length, Shadows3D.MaxCasters);
         var drawMaps = false;
         if (casting > 0)
         {
@@ -1193,11 +1200,13 @@ internal sealed unsafe class MetalRenderer3D
                 var cut = Shaders3D.CutOf(material, changed, scene, keyed);
                 if (cut > 0)
                     keyed = keyed.WithCut(true);
+                var skinVariant = skinned && p.Joints.Length > 0;
+                keyed = keyed.Variant(skinVariant, slots.Shadows);
                 if (keyed != slots)
                 {
                     program = Get(keyed);
                     if (program.Error != null)
-                        program = plain;
+                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows)) : plain;
                 }
                 var blend = (material?.Blend ?? false) || program.Blend;
                 if (changed.Hidden || blend != view.Blend)
@@ -1240,7 +1249,6 @@ internal sealed unsafe class MetalRenderer3D
                 Put(vs, fs, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, program.Textured, texture != null ? 1 : 0);
-                Put(vs, fs, program.Skinned, skinned && p.Joints.Length > 0 ? 1 : 0);
                 Put(vs, fs, program.Mouse, item.Mouse);
                 Put(vs, fs, program.Field, item.Field);
                 Put(vs, fs, program.MaterialIndex, materialIndex);

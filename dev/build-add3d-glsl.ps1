@@ -16,8 +16,9 @@ $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "C:\Tools\Android\and
 $ndk = Get-ChildItem (Join-Path $sdk "ndk") -Directory | Where-Object Name -like "26.*" | Select-Object -Last 1
 if (-not $ndk) { throw "NDK 26 not found under $sdk\ndk" }
 
-# A worktree at the pinned commit: the build never depends on what the checkout has open.
-$work = Join-Path ([IO.Path]::GetTempPath()) "drawnui-add3d-glsl-$Commit"
+# A worktree at the pinned commit: the build never depends on what the checkout has open. Next to the checkout, so
+# the workspace's sibling patches (../android-activity) resolve as they do there.
+$work = Join-Path (Split-Path (Resolve-Path $Rust).Path -Parent) "drawnui-add3d-glsl-$Commit"
 if (-not (Test-Path $work)) { git -C $Rust worktree add --detach $work $Commit; if ($LASTEXITCODE) { throw "worktree failed" } }
 $out = Join-Path $work "target\glsl-out"
 $saved = @{}

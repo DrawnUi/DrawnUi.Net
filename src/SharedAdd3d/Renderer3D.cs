@@ -65,7 +65,7 @@ internal sealed unsafe class Renderer3D
 
     struct Uniforms
     {
-        public int Model, ViewProj, Joints, Skinned, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Fog, FogColor, FogRange;
+        public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Fog, FogColor, FogRange;
         public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
@@ -152,8 +152,6 @@ internal sealed unsafe class Renderer3D
         public int Cull;
         /// <summary>The texture bound on unit 0 + 1.</summary>
         public uint Texture;
-        /// <summary>1 = skinned, 2 = not.</summary>
-        public int Skinned;
     }
 
     DrawState _state;
@@ -354,7 +352,6 @@ internal sealed unsafe class Renderer3D
             Model = Loc("u_model"),
             ViewProj = Loc("u_view_proj"),
             Joints = Loc("u_joints"),
-            Skinned = Loc("u_skinned"),
             Color = Loc("u_color"),
             Textured = Loc("u_textured"),
             Texture = Loc("u_texture"),
@@ -842,10 +839,19 @@ internal sealed unsafe class Renderer3D
         if (_released.Count > 0)
             DeleteReleased(gr);
         var shaders = style.Shaders;
-        var slots = shaders?.Slots ?? Slots.Empty;
+        var shadows = style.Shadows;
+        var casters = shadows?.Casters ?? Array.Empty<Caster>();
+        // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
+        var maps = Math.Min(casters.Length, Shadows3D.MaxCasters);
+        var skins = false;
+        for (var o = 0; o < count && !skins; o++)
+            skins = items[o].Scene.Skins.Length > 0;
+        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, maps);
         // Every program this draw uses, built now (the first time a set of slots is drawn on this context).
-        var plain = Get(Slots.Empty);
+        var plain = Get(Slots.Empty.Variant(false, maps));
         var baseProgram = Get(slots);
+        if (skins)
+            Get(slots.Variant(true, maps));
         if (baseProgram.Error != null)
             baseProgram = plain;
         var units = 0u;
@@ -862,10 +868,12 @@ internal sealed unsafe class Renderer3D
                     if (m.Image != null)
                         ImageTexture(m.Image.Pixels);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
+                    {
                         Get(slots.With(m.Shaders));
+                        if (skins)
+                            Get(slots.With(m.Shaders).Variant(true, maps));
+                    }
                 }
-        var shadows = style.Shadows;
-        var casters = shadows?.Casters ?? Array.Empty<Caster>();
         if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _groundProgram == 0)
             GroundProgram();
         for (var o = 0; o < count; o++)
@@ -1285,7 +1293,6 @@ internal sealed unsafe class Renderer3D
             Gl.glUniform1i(u.OutlinePass, _outlinePass ? 1 : 0);
             Gl.glUniform1f(u.Outline, _outlinePass ? _style.Outline : 0);
             _r._state.Texture = 0;
-            _r._state.Skinned = 0;
             if (p.Primed == _run)
                 return;
             p.Primed = _run;
@@ -1377,11 +1384,13 @@ internal sealed unsafe class Renderer3D
                     var cut = Shaders3D.CutOf(material, changed, scene, keyed);
                     if (cut > 0)
                         keyed = keyed.WithCut(true);
+                    var skinVariant = skinned && p.Joints.Length > 0;
+                    keyed = keyed.Variant(skinVariant, _slots.Shadows);
                     if (keyed != _slots)
                     {
                         program = r.Get(keyed);
                         if (program.Error != null)
-                            program = r.Get(Slots.Empty);
+                            program = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows));
                     }
                     var blend = (material?.Blend ?? false) || program.Blend;
                     if (changed.Hidden || blend != blendPass)
@@ -1470,12 +1479,6 @@ internal sealed unsafe class Renderer3D
                         Gl.glUniform1i(u.Textured, texture != 0 ? 1 : 0);
                         Gl.glBindTexture(TEXTURE_2D, texture);
                         r._state.Texture = texture + 1;
-                    }
-                    var skin = skinned && p.Joints.Length > 0 ? 1 : 2;
-                    if (r._state.Skinned != skin)
-                    {
-                        Gl.glUniform1i(u.Skinned, skin == 1 ? 1 : 0);
-                        r._state.Skinned = skin;
                     }
                     if (Kind == 1)
                     {
