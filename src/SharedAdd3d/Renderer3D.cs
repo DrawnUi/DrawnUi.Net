@@ -65,7 +65,7 @@ internal sealed unsafe partial class Renderer3D
 
     struct Uniforms
     {
-        public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Hdr, Fog, FogColor, FogRange;
+        public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Hdr, Velocity, Before, Fog, FogColor, FogRange;
         public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
@@ -363,6 +363,8 @@ internal sealed unsafe partial class Renderer3D
             Tone = Loc("u_tone"),
             Exposure = Loc("u_exposure"),
             Hdr = Loc("u_hdr"),
+            Velocity = Loc("u_velocity"),
+            Before = Loc("u_before"),
             Fog = Loc("u_fog"),
             FogColor = Loc("u_fog_color"),
             FogRange = Loc("u_fog_range"),
@@ -638,20 +640,20 @@ internal sealed unsafe partial class Renderer3D
         return model;
     }
 
-    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr)
+    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion)
     {
         if (target.Context != gr)
         {
             // A new context: the old objects are left to the old one (deleted there, or gone with it).
             if (target.Context is GRContext old && Renderers.TryGetValue(old, out var owner))
                 lock (owner._released)
-                    owner._released.Add(new RenderTarget { Context = old, Post = target.Post, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
+                    owner._released.Add(new RenderTarget { Context = old, Post = target.Post, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, MsaaVelocity = target.MsaaVelocity, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
             // A pick the old context was reading: the CPU answers it.
             if (target.PickPending is PickPending lost)
                 Picks.Answered.Add((lost.Request, true, null));
             target.PickPending = null;
             target.PickBuffer = 0;
-            target.MsaaFrame = target.MsaaColor = 0;
+            target.MsaaFrame = target.MsaaColor = target.MsaaVelocity = 0;
             target.Post = null;
             target.ShadowFrames = target.ShadowDepths = null;
             target.ShadowMapSize = 0;
@@ -669,7 +671,7 @@ internal sealed unsafe partial class Renderer3D
             target.Width = target.Height = 0;
         }
         var samples = samplesWanted > 1 ? Math.Max(1, Math.Min(samplesWanted, Math3D.MsaaSamples(_maxSamples))) : 1;
-        if (target.Width == w && target.Height == h && target.SamplesAsked == samples && target.Hdr == hdr && target.Image != null)
+        if (target.Width == w && target.Height == h && target.SamplesAsked == samples && target.Hdr == hdr && target.Motion == motion && target.Image != null)
             return;
         target.Image?.Dispose();
         target.Image = null;
@@ -700,6 +702,29 @@ internal sealed unsafe partial class Renderer3D
             Gl.glBindFramebuffer(FRAMEBUFFER, target.MsaaFrame);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT0, RENDERBUFFER, target.MsaaColor);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, target.Depth);
+            // Motion blur's velocity, multisampled as the color; averaged on the resolve.
+            if (motion)
+            {
+                if (target.MsaaVelocity == 0)
+                {
+                    Gl.glGenRenderbuffers(1, &id);
+                    target.MsaaVelocity = id;
+                }
+                Gl.glBindRenderbuffer(RENDERBUFFER, target.MsaaVelocity);
+                Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, RG16F, w, h);
+                Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT1, RENDERBUFFER, target.MsaaVelocity);
+                var both = stackalloc uint[] { COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+                Gl.glDrawBuffers(2, both);
+            }
+            else if (target.MsaaVelocity != 0)
+            {
+                Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT1, RENDERBUFFER, 0);
+                id = target.MsaaVelocity;
+                Gl.glDeleteRenderbuffers(1, &id);
+                target.MsaaVelocity = 0;
+                var one = COLOR_ATTACHMENT0;
+                Gl.glDrawBuffers(1, &one);
+            }
             if (hdr && Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
             {
                 // No multisampled half floats here: drawn without, the last pass smooths the edges (FXAA).
@@ -717,7 +742,10 @@ internal sealed unsafe partial class Renderer3D
                 Gl.glDeleteFramebuffers(1, &id);
                 id = target.MsaaColor;
                 Gl.glDeleteRenderbuffers(1, &id);
-                target.MsaaFrame = target.MsaaColor = 0;
+                id = target.MsaaVelocity;
+                if (id != 0)
+                    Gl.glDeleteRenderbuffers(1, &id);
+                target.MsaaFrame = target.MsaaColor = target.MsaaVelocity = 0;
             }
             Gl.glRenderbufferStorage(RENDERBUFFER, DEPTH_COMPONENT24, w, h);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, target.Depth);
@@ -726,6 +754,7 @@ internal sealed unsafe partial class Renderer3D
         target.Height = h;
         target.Samples = samples;
         target.Hdr = hdr;
+        target.Motion = motion;
         // The texture keeps its identity: one image wraps it until the next resize. The frame is imported bottom-left.
         using var backend = new GRBackendTexture(w, h, false, new GRGlTextureInfo(TEXTURE_2D, target.Color, RGBA8));
         target.Image = SKImage.FromTexture(gr, backend, GRSurfaceOrigin.BottomLeft, SKColorType.Rgba8888, SKAlphaType.Premul);
@@ -765,6 +794,9 @@ internal sealed unsafe partial class Renderer3D
                     Gl.glDeleteFramebuffers(1, &id);
                     id = t.MsaaColor;
                     Gl.glDeleteRenderbuffers(1, &id);
+                    id = t.MsaaVelocity;
+                    if (id != 0)
+                        Gl.glDeleteRenderbuffers(1, &id);
                 }
                 DeleteShadowMaps(t);
                 FreePost(t);
@@ -893,15 +925,19 @@ internal sealed unsafe partial class Renderer3D
         for (var o = 0; o < count; o++)
             Model(items[o].Scene);
         // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
-        var hdr = style.Bloom != null && !_noHalfFloat;
+        // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it make the
+        // control's texture; with motion blur a velocity image is drawn with the scene.
+        var hdr = (style.Bloom != null || style.MotionBlur != null) && !_noHalfFloat;
+        var motion = hdr && style.MotionBlur != null;
         // ponytail: a plain cap; Rust also rounds down where the GPU lacks the count (Mali GL: 2 stored as 4).
         if (hdr)
             style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
-        EnsureTarget(gr, target, w, h, style.Samples, hdr);
-        var post = EnsurePost(target, hdr, w, h);
+        EnsureTarget(gr, target, w, h, style.Samples, hdr, motion);
+        var post = EnsurePost(target, hdr, motion, w, h);
         if (hdr && post == null)
-            EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = false);
+            EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = false, false);
         style.Hdr = hdr;
+        style.Velocity = motion;
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
         var slotted = baseProgram != plain;
@@ -1105,10 +1141,25 @@ internal sealed unsafe partial class Renderer3D
         {
             Gl.glBindFramebuffer(READ_FRAMEBUFFER, target.MsaaFrame);
             Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, post?.Frame ?? target.Frame);
-            Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+            if (motion)
+            {
+                // One target at a time: the color, then the velocity.
+                var buffers = stackalloc uint[] { COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+                var second = stackalloc uint[] { 0, COLOR_ATTACHMENT1 };
+                Gl.glReadBuffer(COLOR_ATTACHMENT0);
+                Gl.glDrawBuffers(1, buffers);
+                Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+                Gl.glReadBuffer(COLOR_ATTACHMENT1);
+                Gl.glDrawBuffers(2, second);
+                Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+                Gl.glReadBuffer(COLOR_ATTACHMENT0);
+                Gl.glDrawBuffers(2, buffers);
+            }
+            else
+                Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
         }
         if (post != null)
-            PostPasses(post, style.Bloom, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
+            PostPasses(post, style.Bloom, style.MotionBlur, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
         Gl.glBindFramebuffer(FRAMEBUFFER, 0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
         gr.ResetContext();
@@ -1285,6 +1336,8 @@ internal sealed unsafe partial class Renderer3D
         readonly Slots _slots;
         readonly int _run;
         public int Kind;
+        /// <summary>This pass draws the velocity image too: the camera's pass with motion blur on.</summary>
+        bool _velocity => Kind == 0 && _style.Velocity;
         /// <summary>A pick's surfaces (Kind 1): item, node and primitive by their id, counted from 1.</summary>
         public List<(int Item, int Node, int Primitive)> Surfaces;
         Program3D _current;
@@ -1337,6 +1390,9 @@ internal sealed unsafe partial class Renderer3D
             Gl.glUniform1f(u.Exposure, _style.Exposure);
             // With bloom: light out as it is (linear, brighter than white kept), the last pass tone maps it.
             Gl.glUniform1i(u.Hdr, _style.Hdr ? 1 : 0);
+            // Without motion blur no surface writes a move (with it: per node, DrawItem).
+            if (!_velocity)
+                Gl.glUniform1i(u.Velocity, 0);
             var fog = _style.Fog;
             var c = fog.Color;
             var color = c == null ? Vector3.Zero : new Vector3(MathF.Pow(c.Red, 2.2f), MathF.Pow(c.Green, 2.2f), MathF.Pow(c.Blue, 2.2f));
@@ -1440,6 +1496,18 @@ internal sealed unsafe partial class Renderer3D
                             fixed (Matrix4x4* j = r._joints)
                                 Gl.glUniformMatrix4fv(u.Joints, jointCount, 0, (float*)j);
                         Gl.glUniformMatrix4fv(u.Model, 1, 0, (float*)&model);
+                        if (_velocity)
+                        {
+                            // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the
+                            // camera's move only; a new object: where it is now, no blur).
+                            var camera = _style.Before ?? _viewProj;
+                            var before = skinned ? camera
+                                : item.Before != null && i < item.Before.Length ? item.Before[i] * camera
+                                : model * _viewProj;
+                            Gl.glUniformMatrix4fv(u.Before, 1, 0, (float*)&before);
+                            // Blended surfaces leave the move of what is under them.
+                            Gl.glUniform1i(u.Velocity, blendPass ? 0 : 1);
+                        }
                         if (u.Mouse >= 0)
                         {
                             var mouse = item.Mouse;

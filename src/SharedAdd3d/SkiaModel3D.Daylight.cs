@@ -203,6 +203,9 @@ public partial class SkiaModel3D
     /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL for now.</summary>
     public Bloom? Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
 
+    /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL for now.</summary>
+    public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
+
     /// <summary>
     /// A camera the app places instead of the framed view (null = the framed view). While set, drags, pinches, the wheel
     /// and double taps go to the page around; taps still hit.

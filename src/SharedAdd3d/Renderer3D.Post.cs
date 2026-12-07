@@ -12,7 +12,10 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal sealed unsafe partial class Renderer3D
 {
-    const uint RGBA16F = 0x881A, HALF_FLOAT = 0x140B;
+    const uint RGBA16F = 0x881A, HALF_FLOAT = 0x140B, RG16F = 0x822F, RG = 0x8227, COLOR_ATTACHMENT1 = 0x8CE1;
+
+    /// <summary>Motion blur: tile side in pixels (the longest smear it draws), and the first step's block side.</summary>
+    const int BlurTile = 32, BlurBlock = 8;
 
     /// <summary>Levels of the glow's chain, and how much each adds (radius 0 keeps these, 1 widens them).</summary>
     const int BloomLevels = 4;
@@ -30,22 +33,31 @@ internal sealed unsafe partial class Renderer3D
         public int W, H;
         public uint Frame, Color, Depth;
         public Level[] Down, Up;
+        /// <summary>Motion blur's images (null without it): the velocity (the scene frame's second target), the blurred
+        /// scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
+        public uint Velocity;
+        public Level Blurred, Blocks, Tiles, Near;
+        public bool Motion;
     }
 
     /// <summary>The GL cannot draw into half floats (WebGL2 without EXT_color_buffer_float): bloom stays off, said once.</summary>
     static bool _noHalfFloat;
 
-    uint _postVao, _postDown, _postUp, _postLast;
+    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur;
+    int _tilesVelocity, _tilesScale, _tilesSize, _tilesTile, _tilesStep, _tilesMax, _nearTiles;
+    int _blurScene, _blurVelocity, _blurNear, _blurShutter, _blurSamples, _blurSize;
     int _downSrc, _downTexel, _downThreshold;
     int _upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain;
     int _lastScene, _lastBloom, _lastStrength, _lastTone, _lastExposure, _lastBlur, _lastBlurred, _lastNear, _lastAa;
 
-    static Level HalfFloatLevel(int w, int h)
+    static Level HalfFloatLevel(int w, int h) => FloatLevel(w, h, RGBA16F, RGBA);
+
+    static Level FloatLevel(int w, int h, uint internalFormat, uint format)
     {
         uint texture, frame;
         Gl.glGenTextures(1, &texture);
         Gl.glBindTexture(TEXTURE_2D, texture);
-        Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA16F, w, h, 0, RGBA, HALF_FLOAT, null);
+        Gl.glTexImage2D(TEXTURE_2D, 0, (int)internalFormat, w, h, 0, format, HALF_FLOAT, null);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, (int)CLAMP_TO_EDGE);
@@ -72,6 +84,15 @@ internal sealed unsafe partial class Renderer3D
             FreeLevel(l);
         foreach (var l in p.Up)
             FreeLevel(l);
+        if (p.Motion)
+        {
+            FreeLevel(p.Blurred);
+            FreeLevel(p.Blocks);
+            FreeLevel(p.Tiles);
+            FreeLevel(p.Near);
+            uint v = p.Velocity;
+            Gl.glDeleteTextures(1, &v);
+        }
         uint id = p.Frame;
         Gl.glDeleteFramebuffers(1, &id);
         id = p.Color;
@@ -82,9 +103,9 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>The bloom frames of this size (made or re-made here), null without bloom or where the GL cannot draw half floats.</summary>
-    static Post3D EnsurePost(RenderTarget t, bool on, int w, int h)
+    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, int w, int h)
     {
-        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h))
+        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h || old.Motion != motion))
         {
             FreePost(t);
             if (!on || _noHalfFloat)
@@ -109,7 +130,25 @@ internal sealed unsafe partial class Renderer3D
             down.Add(HalfFloatLevel(sw, sh));
         }
         var up = down.Take(Math.Max(0, down.Count - 1)).Select(l => HalfFloatLevel(l.W, l.H)).ToArray();
-        t.Post = new Post3D { W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up };
+        var post = new Post3D { W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up, Motion = motion };
+        if (motion)
+        {
+            post.Blurred = HalfFloatLevel(Math.Max(1, w / 2), Math.Max(1, h / 2));
+            var velocity = FloatLevel(w, h, RG16F, RG);
+            // The velocity texture goes on the scene frame as its second target; its own frame is not needed.
+            uint vf = velocity.Frame;
+            Gl.glDeleteFramebuffers(1, &vf);
+            post.Velocity = velocity.Texture;
+            Gl.glBindFramebuffer(FRAMEBUFFER, scene.Frame);
+            Gl.glFramebufferTexture2D(FRAMEBUFFER, COLOR_ATTACHMENT1, TEXTURE_2D, velocity.Texture, 0);
+            var both = stackalloc uint[] { COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+            Gl.glDrawBuffers(2, both);
+            int tw = (w + BlurTile - 1) / BlurTile, th = (h + BlurTile - 1) / BlurTile;
+            post.Blocks = HalfFloatLevel((w + BlurBlock - 1) / BlurBlock, (h + BlurBlock - 1) / BlurBlock);
+            post.Tiles = HalfFloatLevel(tw, th);
+            post.Near = HalfFloatLevel(tw, th);
+        }
+        t.Post = post;
         if (!complete)
         {
             Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom is off");
@@ -136,6 +175,14 @@ internal sealed unsafe partial class Renderer3D
         _postDown = Make(PostDownFs);
         _postUp = Make(PostUpFs);
         _postLast = Make(PostLastFs);
+        _postTiles = Make(PostTilesFs);
+        _postNear = Make(PostNearFs);
+        _postBlur = Make(PostBlurFs);
+        (_tilesVelocity, _tilesScale, _tilesSize, _tilesTile, _tilesStep, _tilesMax) = (Location(_postTiles, "u_velocity"), Location(_postTiles, "u_scale"),
+            Location(_postTiles, "u_size"), Location(_postTiles, "u_tile"), Location(_postTiles, "u_step"), Location(_postTiles, "u_max"));
+        _nearTiles = Location(_postNear, "u_tiles");
+        (_blurScene, _blurVelocity, _blurNear, _blurShutter, _blurSamples, _blurSize) = (Location(_postBlur, "u_scene"), Location(_postBlur, "u_velocity"),
+            Location(_postBlur, "u_near"), Location(_postBlur, "u_shutter"), Location(_postBlur, "u_samples"), Location(_postBlur, "u_size"));
         (_downSrc, _downTexel, _downThreshold) = (Location(_postDown, "u_src"), Location(_postDown, "u_texel"), Location(_postDown, "u_threshold"));
         (_upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain) = (Location(_postUp, "u_small"), Location(_postUp, "u_texel"),
             Location(_postUp, "u_small_gain"), Location(_postUp, "u_level"), Location(_postUp, "u_level_gain"));
@@ -149,11 +196,11 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>
-    /// After the scene is drawn into <paramref name="p"/>'s frame (resolved): the glow's chain down and back up, then the
+    /// After the scene is drawn into <paramref name="p"/>'s frame (resolved): motion blur along the velocity image, the glow's chain down and back up, then the
     /// scene plus its glow, tone mapped, into <paramref name="output"/>. <paramref name="aa"/>: smooth the edges in the last
     /// pass (the scene drawn without multisampling).
     /// </summary>
-    void PostPasses(Post3D p, Bloom? glowAsked, ToneMapping tone, float exposure, uint output, bool aa)
+    void PostPasses(Post3D p, Bloom? glowAsked, MotionBlur? blur, ToneMapping tone, float exposure, uint output, bool aa)
     {
         PostPrograms();
         var bloom = glowAsked ?? default;
@@ -176,6 +223,50 @@ internal sealed unsafe partial class Renderer3D
             Gl.glActiveTexture(TEXTURE0 + unit);
             Gl.glBindTexture(TEXTURE_2D, texture);
         }
+        // Motion blur: the blurred scene (half size) and the tiles' moves the last pass picks by.
+        var mb = blur ?? default;
+        var blurred = blur != null && p.Motion;
+        if (blurred)
+        {
+            var shutter = Math.Clamp(mb.Shutter, 0, 2);
+            // The largest move in each tile, then in each tile's neighbourhood.
+            Gl.glUseProgram(_postTiles);
+            Gl.glUniform1i(_tilesVelocity, 0);
+            Gl.glUniform1f(_tilesMax, BlurTile);
+            DrawInto(p.Blocks);
+            Bind(0, p.Velocity);
+            Gl.glUniform2f(_tilesScale, p.W * shutter, p.H * shutter);
+            Gl.glUniform2f(_tilesSize, p.W, p.H);
+            Gl.glUniform1i(_tilesTile, BlurBlock);
+            Gl.glUniform1i(_tilesStep, 2);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+            DrawInto(p.Tiles);
+            Bind(0, p.Blocks.Texture);
+            Gl.glUniform2f(_tilesScale, 1, 1);
+            Gl.glUniform2f(_tilesSize, p.Blocks.W, p.Blocks.H);
+            Gl.glUniform1i(_tilesTile, BlurTile / BlurBlock);
+            Gl.glUniform1i(_tilesStep, 1);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+            Gl.glUseProgram(_postNear);
+            DrawInto(p.Near);
+            Bind(0, p.Tiles.Texture);
+            Gl.glUniform1i(_nearTiles, 0);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+            Gl.glUseProgram(_postBlur);
+            DrawInto(p.Blurred);
+            Bind(0, p.Color);
+            Bind(1, p.Velocity);
+            Bind(2, p.Near.Texture);
+            Gl.glUniform1i(_blurScene, 0);
+            Gl.glUniform1i(_blurVelocity, 1);
+            Gl.glUniform1i(_blurNear, 2);
+            Gl.glUniform1f(_blurShutter, shutter);
+            Gl.glUniform1i(_blurSamples, Math.Clamp(mb.Samples, 2, 32));
+            Gl.glUniform2f(_blurSize, p.W, p.H);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+            Bind(2, 0);
+        }
+        // The glow reads the scene as drawn.
         if (n >= 2)
         {
             Gl.glUseProgram(_postDown);
@@ -217,7 +308,9 @@ internal sealed unsafe partial class Renderer3D
         Gl.glUniform1f(_lastStrength, glow ? MathF.Max(bloom.Strength, 0) : 0);
         Gl.glUniform1i(_lastTone, tone == ToneMapping.AcesFilmic ? 1 : 0);
         Gl.glUniform1f(_lastExposure, exposure);
-        Gl.glUniform1i(_lastBlur, 0);
+        Gl.glUniform1i(_lastBlur, blurred ? 1 : 0);
+        Bind(2, blurred ? p.Blurred.Texture : 0);
+        Bind(3, blurred ? p.Near.Texture : 0);
         Gl.glUniform1i(_lastBlurred, 2);
         Gl.glUniform1i(_lastNear, 3);
         Gl.glUniform1i(_lastAa, aa ? 1 : 0);

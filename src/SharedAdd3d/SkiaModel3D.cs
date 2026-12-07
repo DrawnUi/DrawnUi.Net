@@ -43,6 +43,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     /// <summary>The view at the last <see cref="ViewChanged"/>.</summary>
     float _shownYaw = float.NaN, _shownPitch, _shownZoom;
     readonly RenderItem[] _items = new RenderItem[2];
+    readonly Before3D _before = new();
     bool _hiddenDirty = true;
     ActionOnTickAnimator _loop;
     long _lastNanos;
@@ -1225,8 +1226,11 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
         var pick = _picks.Next(w, h);
         style.Pick = pick;
-        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
         var viewProj = ViewCamera(w, h);
+        // Motion blur: where the surfaces were the frame before (none yet = where they are).
+        var blur = _surface?.MotionBlur != null;
+        style.Before = blur && _before.Pose != null ? _before.ViewProj : null;
+        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Before = blur ? _before.Pose : null, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
         var count = 1;
         if (_particles != null)
         {
@@ -1237,6 +1241,12 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
             _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.Materials, Field = field, Key = Particles3D.Key };
         }
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
+        // A move blurred this frame: one more once it stops, so the still image is sharp.
+        if (_before.Keep(blur, viewProj, _pose))
+        {
+            _stale = true;
+            Update();
+        }
         // Nothing asked or in flight: no answers to take (no delegates made per frame).
         if (pick != null || _picks.Busy)
             AfterPick(pick, w, h);

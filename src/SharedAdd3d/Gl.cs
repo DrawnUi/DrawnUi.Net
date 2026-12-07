@@ -88,6 +88,7 @@ internal static unsafe class Gl
     static delegate* unmanaged<int, int, byte, float*, void> _glUniformMatrix3fv;
     static delegate* unmanaged<float, float, void> _glPolygonOffset;
     static delegate* unmanaged<int, uint*, void> _glDrawBuffers;
+    static delegate* unmanaged<uint, void> _glReadBuffer;
     static delegate* unmanaged<uint, int, int, void> _glDrawArrays;
     static delegate* unmanaged<int, uint*, void> _glGenSamplers;
     static delegate* unmanaged<uint, uint, int, void> _glSamplerParameteri;
@@ -172,6 +173,7 @@ internal static unsafe class Gl
         _glUniformMatrix3fv = (delegate* unmanaged<int, int, byte, float*, void>)Load("glUniformMatrix3fv");
         _glPolygonOffset = (delegate* unmanaged<float, float, void>)Load("glPolygonOffset");
         _glDrawBuffers = (delegate* unmanaged<int, uint*, void>)Load("glDrawBuffers");
+        _glReadBuffer = (delegate* unmanaged<uint, void>)Load("glReadBuffer");
         _glDrawArrays = (delegate* unmanaged<uint, int, int, void>)Load("glDrawArrays");
         _glGenSamplers = (delegate* unmanaged<int, uint*, void>)Load("glGenSamplers");
         _glSamplerParameteri = (delegate* unmanaged<uint, uint, int, void>)Load("glSamplerParameteri");
@@ -263,6 +265,7 @@ internal static unsafe class Gl
     public static void glUniformMatrix3fv(int location, int count, byte transpose, float* value) => _glUniformMatrix3fv(location, count, transpose, value);
     public static void glPolygonOffset(float factor, float units) => _glPolygonOffset(factor, units);
     public static void glDrawBuffers(int n, uint* bufs) => _glDrawBuffers(n, bufs);
+    public static void glReadBuffer(uint src) => _glReadBuffer(src);
     public static void glDrawArrays(uint mode, int first, int count) => _glDrawArrays(mode, first, count);
     public static void glGenSamplers(int n, uint* samplers) => _glGenSamplers(n, samplers);
     public static void glSamplerParameteri(uint sampler, uint pname, int param) => _glSamplerParameteri(sampler, pname, param);
@@ -367,6 +370,7 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glUniformMatrix3fv(int location, int count, byte transpose, float* value);
     [DllImport(Lib)] public static extern void glPolygonOffset(float factor, float units);
     [DllImport(Lib)] public static extern void glDrawBuffers(int n, uint* bufs);
+    [DllImport(Lib)] public static extern void glReadBuffer(uint src);
     [DllImport(Lib)] public static extern void glDrawArrays(uint mode, int first, int count);
     [DllImport(Lib)] public static extern void glGenSamplers(int n, uint* samplers);
     [DllImport(Lib)] public static extern void glSamplerParameteri(uint sampler, uint pname, int param);

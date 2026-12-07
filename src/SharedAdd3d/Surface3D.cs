@@ -19,6 +19,7 @@ internal sealed class Surface3D
     public float Exposure = 1;
     public Fog Fog;
     public Bloom? Bloom;
+    public MotionBlur? MotionBlur;
     /// <summary>The lights the app set on the control (<c>Lights</c>).</summary>
     public IReadOnlyList<Light> Own = Array.Empty<Light>();
     public bool UseAppLights;
@@ -129,6 +130,7 @@ internal sealed class Surface3D
         Exposure = Exposure,
         Fog = Fog,
         Bloom = Bloom,
+        MotionBlur = MotionBlur,
         Shaders = Shaders,
         Shadows = shadows,
     };

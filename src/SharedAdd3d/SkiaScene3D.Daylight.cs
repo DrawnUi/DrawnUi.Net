@@ -203,6 +203,9 @@ public partial class SkiaScene3D
     /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL for now.</summary>
     public Bloom? Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
 
+    /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL for now.</summary>
+    public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
+
     /// <summary>
     /// World to field space around an object: its tilted frame back to the ground, its own up as height, its forward
     /// as down the field.

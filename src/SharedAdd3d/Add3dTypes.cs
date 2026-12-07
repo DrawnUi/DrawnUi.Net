@@ -69,6 +69,16 @@ public readonly record struct Fog(FogKind Kind, Color Color, float Near, float F
 public readonly record struct Bloom(float Strength = 1, float Radius = 0.4f, float Threshold = 1);
 
 /// <summary>
+/// Motion blur: what moves on screen between two frames (the camera, a turning model, a running mob) is smeared along
+/// its path, as a camera with an open shutter sees it. Each pixel knows how far its surface moved since the frame
+/// before, and the image is blurred along that path in a last pass. Same as DrawnUI for Rust's <c>MotionBlur</c>.
+/// </summary>
+/// <param name="Shutter">How long the shutter stays open, as a part of the time between frames: 0.5 (the default)
+/// blurs over half of each move, 1 over all of it.</param>
+/// <param name="Samples">Reads along each pixel's path (4 to 16, 8 by default): more is smoother on fast moves.</param>
+public readonly record struct MotionBlur(float Shutter = 0.5f, int Samples = 8);
+
+/// <summary>
 /// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
 /// y up as in glTF): where it is, the point it looks at, its vertical field of view in degrees, how near and far it sees.
 /// Same as DrawnUI for Rust's <c>Camera3D</c>.
@@ -423,6 +433,8 @@ internal struct RenderItem
 {
     public Scene3D Scene;
     public Matrix4x4[] Pose;
+    /// <summary>Its pose the frame before, for motion blur (null = it was not there: no blur).</summary>
+    public Matrix4x4[] Before;
     public bool[] Hidden;
     public MaterialOverride[] Materials;
     /// <summary>World to the lights' space: field space for a layer's object, the model's own axes renamed for a model.</summary>
@@ -630,8 +642,14 @@ internal struct RenderStyle
     public Fog Fog;
     /// <summary>A glow around the bright parts; null = none.</summary>
     public Bloom? Bloom;
+    /// <summary>Motion blur; null = none.</summary>
+    public MotionBlur? MotionBlur;
+    /// <summary>The camera of the frame before (null = no frame before: no blur this frame).</summary>
+    public Matrix4x4? Before;
     /// <summary>Set by the renderer while it draws for <see cref="Bloom"/>: surfaces write linear light, the last pass tone maps.</summary>
     public bool Hdr;
+    /// <summary>Set by the renderer while it draws a velocity image (motion blur) with the scene.</summary>
+    public bool Velocity;
     /// <summary>The SkSL slots of the surfaces and their inputs; null = plain surfaces.</summary>
     public ShaderInputs Shaders;
     /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>
@@ -643,6 +661,30 @@ internal struct RenderStyle
     public PickRequest? Pick;
 }
 
+/// <summary>Motion blur: a control's camera and node poses of the frame before.</summary>
+internal sealed class Before3D
+{
+    public Matrix4x4 ViewProj;
+    /// <summary>null = no frame before.</summary>
+    public Matrix4x4[] Pose;
+
+    /// <summary>After a frame: keeps its camera and poses (forgets them without blur); true when they moved since the frame before.</summary>
+    public bool Keep(bool blur, in Matrix4x4 viewProj, Matrix4x4[] pose)
+    {
+        if (!blur || pose == null)
+        {
+            Pose = null;
+            return false;
+        }
+        var moved = Pose != null && (ViewProj != viewProj || !Pose.AsSpan().SequenceEqual(pose));
+        if (Pose == null || Pose.Length != pose.Length)
+            Pose = new Matrix4x4[pose.Length];
+        pose.CopyTo(Pose, 0);
+        ViewProj = viewProj;
+        return moved;
+    }
+}
+
 /// <summary>A control's frame: the texture it draws into with its depth buffer, and the image Skia shows of it.</summary>
 internal sealed class RenderTarget
 {
@@ -651,6 +693,10 @@ internal sealed class RenderTarget
     public uint Frame, Color, Depth;
     /// <summary>GL, smooth edges on: the multisampled frame drawn into, resolved into Frame's texture; 0 when off.</summary>
     public uint MsaaFrame, MsaaColor;
+    /// <summary>GL, smooth edges and motion blur on: the multisampled velocity, resolved into the post frame's; 0 when off.</summary>
+    public uint MsaaVelocity;
+    /// <summary>GL: made with a velocity target (motion blur).</summary>
+    public bool Motion;
     /// <summary>Samples per pixel the frame was made with (1 = none), and the count asked for it.</summary>
     public int Samples = 1, SamplesAsked = 1;
     /// <summary>GL: made for bloom (a half-float scene, then the passes after it, in <see cref="Post"/>).</summary>

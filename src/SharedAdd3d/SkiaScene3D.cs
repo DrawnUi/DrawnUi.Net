@@ -39,6 +39,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         public Player3D Player;
         public MaterialOverride[] Materials;
         public Matrix4x4[] Pose;
+        /// <summary>Motion blur: its pose the frame before, null = it was not drawn then.</summary>
+        public Matrix4x4[] Before;
         public bool[] Hidden;
         /// <summary>iMouse of its slots: only the touched object's slots see the pointer.</summary>
         public Vector4 Mouse;
@@ -50,6 +52,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     readonly List<(string Model, string Error)> _errors = new();
     readonly RenderTarget _target = new();
     RenderItem[] _items = new RenderItem[16];
+    /// <summary>Motion blur: the camera of the frame before, null = none.</summary>
+    Matrix4x4? _beforeCamera;
     NodeTransform[] _locals = Array.Empty<NodeTransform>();
     ActionOnTickAnimator _loop;
     long _lastNanos;
@@ -579,6 +583,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         _stale = false;
         _gpuReady = true;
         var count = 0;
+        // Motion blur: where each object was the frame before, if it was drawn then.
+        var blur = _surface?.MotionBlur != null;
         for (var k = 0; k < _objects.Count; k++)
         {
             var o = _objects[k];
@@ -587,7 +593,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k };
+            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k };
         }
         scale = MathF.Max(scale, 0.1f);
         var style = DaylightStyle(_outlineWidth * scale, count, w, h);
@@ -595,6 +601,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var pick = _picks.Next(w, h);
         style.Pick = pick;
         var viewProj = Camera(w / scale, h / scale);
+        style.Before = blur ? _beforeCamera : null;
         if (_particles != null)
             count = AddParticles(count, w / scale, h / scale, viewProj);
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
@@ -602,9 +609,35 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         if (pick != null || _picks.Busy)
             AfterPick(pick, w, h);
         _surface?.Drawn(gr, LabeledMaterials());
+        // A move blurred this frame: one more once it stops, so the still image is sharp.
+        if (KeepBefore(blur, viewProj))
+        {
+            _stale = true;
+            Update();
+        }
         // The items keep no objects alive past the frame.
         Array.Clear(_items, 0, count);
         return image;
+    }
+
+    /// <summary>After a frame: keeps the camera and the drawn objects' poses (forgets them without blur); true when something moved.</summary>
+    bool KeepBefore(bool blur, in Matrix4x4 viewProj)
+    {
+        var moved = blur && _beforeCamera is { } was && was != viewProj;
+        _beforeCamera = blur ? viewProj : null;
+        foreach (var o in _objects)
+        {
+            if (!blur || !o.Visible)
+            {
+                o.Before = null;
+                continue;
+            }
+            moved |= o.Before != null && !o.Before.AsSpan().SequenceEqual(o.Pose);
+            if (o.Before == null || o.Before.Length != o.Pose.Length)
+                o.Before = new Matrix4x4[o.Pose.Length];
+            o.Pose.CopyTo(o.Before, 0);
+        }
+        return moved;
     }
 
     bool _gpuReady, _queued;
