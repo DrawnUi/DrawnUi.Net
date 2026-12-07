@@ -159,6 +159,35 @@ public static class Add3dSettings
         }
     }
 
+#if ANDROID || IOS || MACCATALYST
+    static Antialias3D _hdrAntialias = Antialias3D.X2;
+#else
+    static Antialias3D _hdrAntialias = Antialias3D.X4;
+#endif
+
+    /// <summary>
+    /// The most smooth-edges a 3D control uses while it draws with bloom (X2 on phones, X4 on desktop and in the
+    /// browser): there each sample is a half-float pixel, and on a phone 4x costs about 4 ms a frame over 1x with no
+    /// visible difference at phone density. X4 = as without bloom. A control's own <c>Antialias</c> is capped too.
+    /// </summary>
+    public static Antialias3D HdrAntialias
+    {
+        get => _hdrAntialias;
+        set
+        {
+            if (_hdrAntialias == value)
+                return;
+            _hdrAntialias = value;
+            lock (Smoothed)
+                foreach (var w in Smoothed)
+                    if (w.TryGetTarget(out var control))
+                        control.Update();
+        }
+    }
+
+    /// <summary>Samples a pixel at most while drawing with bloom.</summary>
+    internal static int HdrSamples => _hdrAntialias switch { Antialias3D.Off => 0, Antialias3D.X2 => 2, _ => 4 };
+
     /// <summary>A 3D control follows the level (redrawn when it changes).</summary>
     internal static void Follow(SkiaControl control)
     {

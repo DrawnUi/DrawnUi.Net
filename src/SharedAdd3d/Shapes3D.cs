@@ -489,6 +489,8 @@ public sealed class Model3D
         public Quaternion Rotation = Quaternion.Identity;
         public Vector3 Scale = Vector3.One;
         public string Parent;
+        public Vector3 Emissive;
+        public float Metallic, Roughness = 1;
     }
 
     readonly List<PartInfo> _parts = new();
@@ -521,6 +523,27 @@ public sealed class Model3D
 
     /// <summary>Hangs the last part under another one by name: it moves, turns and hides with it.</summary>
     public Model3D Inside(string parent) => Last(p => p.Parent = parent);
+
+    /// <summary>
+    /// Makes the last part give off light in <paramref name="color"/>, <paramref name="strength"/> times as bright (glTF
+    /// emissiveFactor and KHR_materials_emissive_strength): a lamp, a screen, embers. Over 1 it is brighter than white,
+    /// which <see cref="Bloom"/> turns into a glow.
+    /// </summary>
+    public Model3D Emissive(Color color, float strength) => Last(p =>
+    {
+        var linear = Math3D.Linear(color);
+        p.Emissive = new Vector3(linear.X, linear.Y, linear.Z) * MathF.Max(strength, 0);
+    });
+
+    /// <summary>
+    /// The last part's surface, as glTF says it: <paramref name="metallic"/> 0 (paint, plastic, stone) to 1 (bare metal, in
+    /// its own color), <paramref name="roughness"/> 0 (polished, mirrors what is around it) to 1 (matte, the default).
+    /// </summary>
+    public Model3D Surface(float metallic, float roughness) => Last(p =>
+    {
+        p.Metallic = Math.Clamp(metallic, 0, 1);
+        p.Roughness = Math.Clamp(roughness, 0, 1);
+    });
 
     /// <summary>The scene of these parts, made once and shared by every control that shows this model.</summary>
     internal Scene3D ToScene()
@@ -561,6 +584,9 @@ public sealed class Model3D
                 Name = p.Name,
                 Color = Math3D.Linear(color),
                 Blend = color.Alpha < 1,
+                Emissive = p.Emissive,
+                Metallic = p.Metallic,
+                Roughness = p.Roughness,
             };
         }
         return _scene = Scene3D.Assemble(nodes, meshes, materials);

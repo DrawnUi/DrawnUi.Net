@@ -894,10 +894,13 @@ internal sealed unsafe partial class Renderer3D
             Model(items[o].Scene);
         // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
         var hdr = style.Bloom != null && !_noHalfFloat;
+        // ponytail: a plain cap; Rust also rounds down where the GPU lacks the count (Mali GL: 2 stored as 4).
+        if (hdr)
+            style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
         EnsureTarget(gr, target, w, h, style.Samples, hdr);
         var post = EnsurePost(target, hdr, w, h);
         if (hdr && post == null)
-            EnsureTarget(gr, target, w, h, style.Samples, hdr = false);
+            EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = false);
         style.Hdr = hdr;
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).

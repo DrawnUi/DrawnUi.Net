@@ -57,6 +57,16 @@ public class Shapes3DTests
     }
 
     [Fact]
+    public void Emissive_and_surface_reach_the_material()
+    {
+        var m = new Model3D().Part("lamp", Mesh3D.Sphere(1), Colors.White).Emissive(Colors.Red, 3).Surface(1.5f, 0.25f)
+            .ToScene().Materials[0];
+        Assert.Equal(new Vector3(3, 0, 0), m.Emissive);
+        Assert.Equal(1, m.Metallic);
+        Assert.Equal(0.25f, m.Roughness);
+    }
+
+    [Fact]
     public void Round_shapes_point_their_normals_out()
     {
         Assert.True(NormalsPointOut(Mesh3D.Sphere(1), _ => Vector3.Zero), "sphere");
