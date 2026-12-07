@@ -53,6 +53,9 @@ internal static unsafe class Gl
     static delegate* unmanaged<uint, uint, int, int, void> _glRenderbufferStorage;
     static delegate* unmanaged<uint, int, uint, int, int, void> _glRenderbufferStorageMultisample;
     static delegate* unmanaged<uint, uint, uint, int, int*, void> _glGetInternalformativ;
+    static delegate* unmanaged<uint, uint, void> _glVertexAttribDivisor;
+    static delegate* unmanaged<uint, int, uint, nint, int, void> _glDrawElementsInstanced;
+    static delegate* unmanaged<uint, int, int, int, int, int, uint, uint, void*, void> _glTexSubImage2D;
     static delegate* unmanaged<int, int, int, int, int, int, int, int, uint, uint, void> _glBlitFramebuffer;
     static delegate* unmanaged<uint, int*, void> _glGetIntegerv;
     static delegate* unmanaged<int, uint*, void> _glGenFramebuffers;
@@ -138,6 +141,9 @@ internal static unsafe class Gl
         _glBindRenderbuffer = (delegate* unmanaged<uint, uint, void>)Load("glBindRenderbuffer");
         _glRenderbufferStorage = (delegate* unmanaged<uint, uint, int, int, void>)Load("glRenderbufferStorage");
         _glRenderbufferStorageMultisample = (delegate* unmanaged<uint, int, uint, int, int, void>)Load("glRenderbufferStorageMultisample");
+        _glVertexAttribDivisor = (delegate* unmanaged<uint, uint, void>)Load("glVertexAttribDivisor");
+        _glDrawElementsInstanced = (delegate* unmanaged<uint, int, uint, nint, int, void>)Load("glDrawElementsInstanced");
+        _glTexSubImage2D = (delegate* unmanaged<uint, int, int, int, int, int, uint, uint, void*, void>)Load("glTexSubImage2D");
         // OpenGL 4.2: optional, a 3.3 context reports no sample list (desktop GPUs have every count).
         _glGetInternalformativ = (delegate* unmanaged<uint, uint, uint, int, int*, void>)OpenTK.Windowing.GraphicsLibraryFramework.GLFW.GetProcAddress("glGetInternalformativ");
         _glBlitFramebuffer = (delegate* unmanaged<int, int, int, int, int, int, int, int, uint, uint, void>)Load("glBlitFramebuffer");
@@ -232,6 +238,9 @@ internal static unsafe class Gl
     public static void glBindRenderbuffer(uint target, uint renderbuffer) => _glBindRenderbuffer(target, renderbuffer);
     public static void glRenderbufferStorage(uint target, uint internalformat, int width, int height) => _glRenderbufferStorage(target, internalformat, width, height);
     public static void glRenderbufferStorageMultisample(uint target, int samples, uint internalformat, int width, int height) => _glRenderbufferStorageMultisample(target, samples, internalformat, width, height);
+    public static void glVertexAttribDivisor(uint index, uint divisor) => _glVertexAttribDivisor(index, divisor);
+    public static void glDrawElementsInstanced(uint mode, int count, uint type, nint offset, int instances) => _glDrawElementsInstanced(mode, count, type, offset, instances);
+    public static void glTexSubImage2D(uint target, int level, int x, int y, int width, int height, uint format, uint type, void* pixels) => _glTexSubImage2D(target, level, x, y, width, height, format, type, pixels);
     public static void glGetInternalformativ(uint target, uint internalformat, uint pname, int count, int* values)
     {
         if (_glGetInternalformativ == null)
@@ -331,6 +340,9 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glBindRenderbuffer(uint target, uint renderbuffer);
     [DllImport(Lib)] public static extern void glRenderbufferStorage(uint target, uint internalformat, int width, int height);
     [DllImport(Lib)] public static extern void glRenderbufferStorageMultisample(uint target, int samples, uint internalformat, int width, int height);
+    [DllImport(Lib)] public static extern void glVertexAttribDivisor(uint index, uint divisor);
+    [DllImport(Lib)] public static extern void glDrawElementsInstanced(uint mode, int count, uint type, nint offset, int instances);
+    [DllImport(Lib)] public static extern void glTexSubImage2D(uint target, int level, int x, int y, int width, int height, uint format, uint type, void* pixels);
     [DllImport(Lib)] public static extern void glGetInternalformativ(uint target, uint internalformat, uint pname, int count, int* values);
     [DllImport(Lib)] public static extern void glBlitFramebuffer(int srcX0, int srcY0, int srcX1, int srcY1, int dstX0, int dstY0, int dstX1, int dstY1, uint mask, uint filter);
     [DllImport(Lib)] public static extern void glGetIntegerv(uint pname, int* data);
