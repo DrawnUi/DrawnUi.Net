@@ -193,6 +193,8 @@ internal sealed unsafe class VulkanRenderer3D
     ulong _postLevelPass, _postOutputPass, _envSampler;
     /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
     Program[] _post;
+    /// <summary>Bloom built ahead (<see cref="ShaderSet.Bloom"/>): its passes and the scene's half-float pipelines.</summary>
+    Task _bloom;
     Program _envBack;
     readonly List<PostDraw> _postDraws = new();
     /// <summary>The panoramas on the device by their id: their levels with mipmaps and their rough bands.</summary>
@@ -342,6 +344,50 @@ internal sealed unsafe class VulkanRenderer3D
         }
     }
 
+    /// <summary>
+    /// Bloom ready before its first frame (<see cref="ShaderSet.Bloom"/>): its passes and the half-float pipelines of the
+    /// plain program and the shadow floor at the app's antialias level, built on a thread; true when it started just now.
+    /// </summary>
+    public static bool PrepareBloom(GRContext gr)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return false;
+        lock (r._gate)
+        {
+            if (r._device == IntPtr.Zero || r._failed || !r._hdr || r._bloom != null)
+                return false;
+            var post = r.StartPost();
+            var (plain, ground) = (r.Start(Slots.Empty), r._ground);
+            var samples = r.SampleCount(Math.Min(Add3dSettings.Samples(null), Add3dSettings.HdrSamples), true);
+            var (device, cache) = (r._device, r._cache);
+            r._bloom = Task.Run(() =>
+            {
+                Task.WaitAll(post.Select(p => p.Built).Append(plain.Built).Append(ground.Built).ToArray());
+                if (plain.Error != null || ground.Error != null)
+                    return;
+                foreach (var s in samples > 1 ? new[] { 1u, samples } : new[] { 1u })
+                {
+                    foreach (var b in new[] { false, true })
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
+                            r.Pipeline(plain, 0, s, b, cull, 1);
+                    r.Pipeline(ground, 2, s, true, CULL_MODE_NONE, 1);
+                }
+                r.SavePipelines(device, cache);
+            });
+            return true;
+        }
+    }
+
+    /// <summary>Waits for <see cref="PrepareBloom"/>'s thread.</summary>
+    public static void BuildBloom(GRContext gr)
+    {
+        Task bloom = null;
+        if (gr != null && ByContext.TryGetValue(gr, out var r))
+            lock (r._gate)
+                bloom = r._bloom;
+        bloom?.Wait();
+    }
+
     /// <summary>Builds the program of these slots now (waits for its thread); why it failed, null when it built.</summary>
     public static string BuildSlots(GRContext gr, Slots slots)
     {
@@ -434,6 +480,7 @@ internal sealed unsafe class VulkanRenderer3D
         _envs.Clear();
         _programs.Clear();
         _post = null;
+        _bloom = null;
         _envBack = null;
         lock (_released)
             _released.Clear();
@@ -940,7 +987,8 @@ internal sealed unsafe class VulkanRenderer3D
 
     /// <summary>
     /// The program of these texts, translated and built on a thread of its own with the pipelines a draw asks for:
-    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 none (a pass after the scene).
+    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 a pass after the scene into a level, 3 the last
+    /// one into the control's image.
     /// </summary>
     Program Build(string vs, string fs, bool blend, int prebuild)
     {
@@ -961,7 +1009,9 @@ internal sealed unsafe class VulkanRenderer3D
                 MakeLayouts(device, program);
                 Find(program);
                 // The pipelines a draw asks for at the app's antialias level, made now.
-                var counts = prebuild == 2 ? Array.Empty<uint>() : samples > 1 ? new[] { 1u, samples } : new[] { 1u };
+                if (prebuild >= 2)
+                    Pipeline(program, prebuild + 2, 1, false, CULL_MODE_NONE);
+                var counts = prebuild >= 2 ? Array.Empty<uint>() : samples > 1 ? new[] { 1u, samples } : new[] { 1u };
                 foreach (var s in counts)
                 {
                     if (prebuild == 1)
@@ -1250,12 +1300,14 @@ internal sealed unsafe class VulkanRenderer3D
         return Ready(_envBack).Error == null ? _envBack : null;
     }
 
-    /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built the first time; null when one did not build.</summary>
+    /// <summary>The passes after the scene, started on their threads the first time (the last one draws into the control's image).</summary>
+    Program[] StartPost() => _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
+        .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
+
+    /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
     Program[] PostPrograms()
     {
-        _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
-            .Select(fs => Build(Programs3D.PostVs, fs, false, 2)).ToArray();
-        foreach (var p in _post)
+        foreach (var p in StartPost())
             if (Ready(p).Error != null)
                 return null;
         return _post;

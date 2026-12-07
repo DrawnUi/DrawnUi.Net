@@ -20,6 +20,15 @@ public sealed class ShaderSet
     public ShaderSet Movement(string sksl) => With(Slot.Movement, sksl);
     public ShaderSet Alpha(string sksl) => With(Slot.Alpha, sksl);
 
+    internal bool WithBloom;
+
+    /// <summary>Also bloom's passes (Bloom or MotionBlur on a control): the first control with bloom then starts without building them.</summary>
+    public ShaderSet Bloom(bool on = true)
+    {
+        WithBloom = on;
+        return this;
+    }
+
     /// <summary>Lit by lights (any light set on the control or the canvas).</summary>
     public ShaderSet Lit(bool on = true)
     {
@@ -67,6 +76,8 @@ internal static class Warmup3D
         /// <summary>Built: "" = compiled, else why not.</summary>
         public readonly Dictionary<Slots, string> Done = new();
         public bool Started;
+        /// <summary>Bloom's passes asked for and not built yet.</summary>
+        public bool Bloom;
     }
 
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DrawnView, Pending> Canvases = new();
@@ -85,6 +96,7 @@ internal static class Warmup3D
         foreach (var s in slots)
             if (!pending.Slots.Contains(s) && !pending.Done.ContainsKey(s))
                 pending.Slots.Add(s);
+        pending.Bloom |= sets.Any(s => s?.WithBloom == true);
         canvas.Update();
         return new ShaderWarmup(canvas, slots);
     }
@@ -99,7 +111,7 @@ internal static class Warmup3D
     /// </summary>
     static void Tick(DrawnView canvas, Pending p)
     {
-        if (canvas == null || p.Slots.Count == 0)
+        if (canvas == null || p.Slots.Count == 0 && !p.Bloom)
             return;
         var gr = canvas.GetGRContext();
         if (gr == null)
@@ -109,19 +121,25 @@ internal static class Warmup3D
             foreach (var s in p.Slots)
                 p.Done[s] = "";
             p.Slots.Clear();
+            p.Bloom = false;
             return;
         }
         if (!p.Started)
         {
             foreach (var s in p.Slots)
                 Renderer3D.PrepareSlots(gr, s);
+            if (p.Bloom)
+                Renderer3D.PrepareBloom(gr);
             p.Started = true;
             canvas.Update();
             return;
         }
         foreach (var s in p.Slots)
             p.Done[s] = Renderer3D.BuildSlots(gr, s) ?? "";
+        if (p.Bloom)
+            Renderer3D.BuildBloom(gr);
         p.Slots.Clear();
+        p.Bloom = false;
         p.Started = false;
         canvas.Update();
     }

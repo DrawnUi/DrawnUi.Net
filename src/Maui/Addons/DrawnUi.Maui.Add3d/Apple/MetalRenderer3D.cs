@@ -238,6 +238,8 @@ internal sealed unsafe class MetalRenderer3D
     Program _envBack;
     /// <summary>The passes after the scene did not build on this device: bloom and motion blur stay off.</summary>
     bool _noPost;
+    /// <summary>Bloom built ahead (<see cref="ShaderSet.Bloom"/>): its passes and the scene's half-float pipelines.</summary>
+    Task _bloom;
     readonly List<PostDraw> _postDraws = new();
     /// <summary>The panoramas on the device by their id: their levels with mipmaps and their rough bands.</summary>
     readonly Dictionary<long, (IMTLTexture Levels, IMTLTexture Rough)> _envs = new();
@@ -301,6 +303,48 @@ internal sealed unsafe class MetalRenderer3D
             r.Start(slots);
             return true;
         }
+    }
+
+    /// <summary>
+    /// Bloom ready before its first frame (<see cref="ShaderSet.Bloom"/>): its passes and the half-float pipelines of the
+    /// plain program and the shadow floor at the app's antialias level, built on a thread; true when it started just now.
+    /// </summary>
+    public static bool PrepareBloom(GRContext gr)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return false;
+        lock (r._gate)
+        {
+            if (r._mtl == null || r._failed || r._noPost || r._bloom != null)
+                return false;
+            var post = r.StartPost();
+            var (plain, ground) = (r.Start(Slots.Empty), r._ground);
+            var samples = r.SampleCount(Math.Min(Add3dSettings.Samples(null), Add3dSettings.HdrSamples));
+            r._bloom = Task.Run(() =>
+            {
+                Task.WaitAll(post.Select(p => p.Built).Append(plain.Built).Append(ground.Built).ToArray());
+                if (plain.Error != null || ground.Error != null)
+                    return;
+                foreach (var s in samples > 1 ? new[] { 1, samples } : new[] { 1 })
+                {
+                    r.Pipeline(plain, 0, s, false, 1);
+                    r.Pipeline(plain, 0, s, true, 1);
+                    r.Pipeline(ground, 2, s, true, 1);
+                }
+                r.SaveArchive();
+            });
+            return true;
+        }
+    }
+
+    /// <summary>Waits for <see cref="PrepareBloom"/>'s thread.</summary>
+    public static void BuildBloom(GRContext gr)
+    {
+        Task bloom = null;
+        if (gr != null && ByContext.TryGetValue(gr, out var r))
+            lock (r._gate)
+                bloom = r._bloom;
+        bloom?.Wait();
     }
 
     /// <summary>Builds the program of these slots now (waits for its thread); why it failed, null when it built.</summary>
@@ -376,6 +420,7 @@ internal sealed unsafe class MetalRenderer3D
         _frames.Clear();
         _envs.Clear();
         _post = null;
+        _bloom = null;
         _envBack = null;
         _noPost = false;
 
@@ -533,7 +578,8 @@ internal sealed unsafe class MetalRenderer3D
 
     /// <summary>
     /// The program of these texts, translated and built on a thread of its own with the pipelines a draw asks for:
-    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 none (a pass after the scene).
+    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 a pass after the scene into a level, 3 the last
+    /// one into the control's image.
     /// </summary>
     Program Build(string vs, string fs, bool blend, int prebuild)
     {
@@ -549,7 +595,9 @@ internal sealed unsafe class MetalRenderer3D
                 program.Fs = Function(t.FsMsl, t.FsEntry);
                 Find(program);
                 // The pipelines a draw asks for at the app's antialias level, made now.
-                var counts = prebuild == 2 ? Array.Empty<int>() : samples > 1 ? new[] { 1, samples } : new[] { 1 };
+                if (prebuild >= 2)
+                    Pipeline(program, prebuild + 2, 1, false);
+                var counts = prebuild >= 2 ? Array.Empty<int>() : samples > 1 ? new[] { 1, samples } : new[] { 1 };
                 foreach (var s in counts)
                 {
                     if (prebuild == 1)
@@ -725,12 +773,14 @@ internal sealed unsafe class MetalRenderer3D
         return Ready(_envBack).Error == null ? _envBack : null;
     }
 
-    /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built the first time; null when one did not build.</summary>
+    /// <summary>The passes after the scene, started on their threads the first time (the last one draws into the control's image).</summary>
+    Program[] StartPost() => _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
+        .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
+
+    /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
     Program[] PostPrograms()
     {
-        _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
-            .Select(fs => Build(Programs3D.PostVs, fs, false, 2)).ToArray();
-        foreach (var p in _post)
+        foreach (var p in StartPost())
             if (Ready(p).Error != null)
                 return null;
         return _post;

@@ -217,6 +217,14 @@ internal sealed unsafe partial class Renderer3D
     internal static string SlotsError(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.SlotsError(gr, slots) : null;
 
     internal static string BuildSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.BuildSlots(gr, slots) : null;
+
+    internal static bool PrepareBloom(GRContext gr) => gr?.Backend == GRBackend.Metal && MetalRenderer3D.PrepareBloom(gr);
+
+    internal static void BuildBloom(GRContext gr)
+    {
+        if (gr?.Backend == GRBackend.Metal)
+            MetalRenderer3D.BuildBloom(gr);
+    }
 #else
     static uint Shader(uint kind, string source)
     {
@@ -437,6 +445,32 @@ internal sealed unsafe partial class Renderer3D
             return VulkanRenderer3D.BuildSlots(gr, slots);
 #endif
         return gr?.Backend == GRBackend.OpenGL ? Renderers.GetValue(gr, _ => new Renderer3D()).Get(slots).Error : null;
+    }
+
+    /// <summary>Starts bloom's passes on this context ahead of the frame that first draws it (<see cref="ShaderSet.Bloom"/>); true when they started just now.</summary>
+    internal static bool PrepareBloom(GRContext gr)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.PrepareBloom(gr);
+#endif
+        if (gr?.Backend != GRBackend.OpenGL)
+            return false;
+        var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
+        if (renderer._postLast != 0)
+            return false;
+        // GL's scene in half floats uses the same programs: the passes are all bloom adds.
+        renderer.PostPrograms();
+        return true;
+    }
+
+    /// <summary>Waits for what <see cref="PrepareBloom"/> started (GL links on the driver's side: nothing to wait for).</summary>
+    internal static void BuildBloom(GRContext gr)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            VulkanRenderer3D.BuildBloom(gr);
+#endif
     }
 
     /// <summary>Why the program of these slots did not compile on this context; null when it did or is not built yet.</summary>
