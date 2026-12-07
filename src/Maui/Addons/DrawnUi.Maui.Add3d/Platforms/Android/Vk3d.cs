@@ -46,6 +46,8 @@ internal static unsafe class Vk3d
     public const uint STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER = 45;
 
     public const uint FORMAT_R8G8B8A8_UNORM = 37;
+    public const uint FORMAT_R16G16_SFLOAT = 83;
+    public const uint FORMAT_R16G16B16A16_SFLOAT = 97;
     public const uint FORMAT_R32G32_SFLOAT = 103;
     public const uint FORMAT_R32G32B32_SFLOAT = 106;
     public const uint FORMAT_R32G32B32A32_SFLOAT = 109;
@@ -53,7 +55,7 @@ internal static unsafe class Vk3d
     public const uint FORMAT_X8_D24_UNORM_PACK32 = 125;
     public const uint FORMAT_D32_SFLOAT = 126;
 
-    public const uint FORMAT_FEATURE_COLOR_ATTACHMENT_BIT = 0x80;
+    public const uint FORMAT_FEATURE_COLOR_ATTACHMENT_BIT = 0x80, FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT = 0x100;
     public const uint FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT = 0x200;
 
     public const uint IMAGE_USAGE_TRANSFER_SRC_BIT = 0x1;

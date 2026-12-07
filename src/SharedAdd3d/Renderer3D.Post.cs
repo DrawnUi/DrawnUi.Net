@@ -16,11 +16,11 @@ internal sealed unsafe partial class Renderer3D
     const uint RGBA16F = 0x881A, HALF_FLOAT = 0x140B, RG16F = 0x822F, RG = 0x8227, COLOR_ATTACHMENT1 = 0x8CE1;
 
     /// <summary>Motion blur: tile side in pixels (the longest smear it draws), and the first step's block side.</summary>
-    const int BlurTile = 32, BlurBlock = 8;
+    internal const int BlurTile = 32, BlurBlock = 8;
 
     /// <summary>Levels of the glow's chain, and how much each adds (radius 0 keeps these, 1 widens them).</summary>
-    const int BloomLevels = 4;
-    static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
+    internal const int BloomLevels = 4;
+    internal static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
 
     struct Level
     {
