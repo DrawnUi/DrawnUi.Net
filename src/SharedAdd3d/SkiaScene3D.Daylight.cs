@@ -207,6 +207,12 @@ public partial class SkiaScene3D
     public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
 
     /// <summary>
+    /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
+    /// none (the default). Until the panorama is read the layer draws with the sky. Drawn on GL for now.
+    /// </summary>
+    public Environment3D? Environment { get => _surface?.Environment; set { Surface.Environment = value; Update(); } }
+
+    /// <summary>
     /// World to field space around an object: its tilted frame back to the ground, its own up as height, its forward
     /// as down the field.
     /// </summary>
@@ -254,7 +260,7 @@ public partial class SkiaScene3D
     {
         var s = Surface;
         s.BeforeRender(_frameNanos, Superview);
-        return s.Style(_look, outline, _outlineColor, _antialias, s.Shadows.On ? ShadowsOf(count, w, h) : null);
+        return s.Style(this, _look, outline, _outlineColor, _antialias, s.Shadows.On ? ShadowsOf(count, w, h) : null);
     }
 
     Particles3D _particles;

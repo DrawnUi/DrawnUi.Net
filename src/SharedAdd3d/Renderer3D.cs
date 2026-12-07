@@ -57,8 +57,11 @@ internal sealed unsafe partial class Renderer3D
     const uint VERTEX_SHADER = 0x8B31, FRAGMENT_SHADER = 0x8B30, COMPILE_STATUS = 0x8B81, LINK_STATUS = 0x8B82;
 
     /// <summary>The first texture unit of a material's maps: normal, metallic-roughness, emissive, occlusion.</summary>
-    // ponytail: below ShadowUnit, above the slots' children while a slot reads at most 7 images.
+    // ponytail: below ShadowUnit, above the slots' children while a slot reads at most 6 images.
     const uint MapUnit = 10;
+
+    /// <summary>The environment's panorama (<c>u_env</c>) and its rough bands (<c>u_env_rough</c>), under the maps and over the slots' children.</summary>
+    const uint EnvUnit = 9, EnvRoughUnit = 8;
 
     /// <summary>The first texture unit of the shadow maps: above the material's, the slots' children and iMaterialImage.</summary>
     const uint ShadowUnit = 14;
@@ -69,6 +72,7 @@ internal sealed unsafe partial class Renderer3D
         public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
+        public int Env, EnvRough, EnvOn, EnvSh, EnvLook;
     }
 
     /// <summary>One program: the plain one (no slots) or one set of SkSL slots, and where its SkSL's inputs are (-1: not declared).</summary>
@@ -395,6 +399,11 @@ internal sealed unsafe partial class Renderer3D
             EmissiveMap = Loc("u_emissive_map"),
             OcclusionMap = Loc("u_occlusion_map"),
             OcclusionStrength = Loc("u_occlusion_strength"),
+            Env = Loc("u_env"),
+            EnvRough = Loc("u_env_rough"),
+            EnvOn = Loc("u_env_on"),
+            EnvSh = Loc("u_env_sh"),
+            EnvLook = Loc("u_env_look"),
         };
     }
 
@@ -981,6 +990,13 @@ internal sealed unsafe partial class Renderer3D
         }
         for (var k = 0u; k < 4; k++)
             Gl.glBindSampler(MapUnit + k, 0);
+        var env = EnvTextures(style.Env);
+        Gl.glActiveTexture(TEXTURE0 + EnvUnit);
+        Gl.glBindSampler(EnvUnit, 0);
+        Gl.glBindTexture(TEXTURE_2D, env.Levels);
+        Gl.glActiveTexture(TEXTURE0 + EnvRoughUnit);
+        Gl.glBindSampler(EnvRoughUnit, 0);
+        Gl.glBindTexture(TEXTURE_2D, env.Rough);
         Gl.glActiveTexture(TEXTURE0);
         // Skia samples its images through sampler objects and leaves one bound to the unit: a bound sampler overrides
         // the texture's own filtering, and the pictures on the model came out unfiltered (hard, stepped edges).
@@ -1044,6 +1060,9 @@ internal sealed unsafe partial class Renderer3D
             }
             Gl.glActiveTexture(TEXTURE0);
         }
+        // The environment behind everything: no depth, the scene draws over it.
+        if (style.Env != null && style.Environment is { Background: true } e)
+            EnvBackground(style.Env.Look(e), viewProj, style);
         camera.Run(items, count);
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
@@ -1125,7 +1144,7 @@ internal sealed unsafe partial class Renderer3D
                 Gl.glBindTexture(TEXTURE_2D, 0);
                 Gl.glBindSampler(1 + k, 0);
             }
-        for (var unit = MapUnit; unit < ShadowUnit + Shadows3D.MaxCasters; unit++)
+        for (var unit = EnvRoughUnit; unit < ShadowUnit + Shadows3D.MaxCasters; unit++)
         {
             Gl.glActiveTexture(TEXTURE0 + unit);
             Gl.glBindTexture(TEXTURE_2D, 0);
@@ -1256,7 +1275,7 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>Writes what the slots read: the standard inputs, the app's uniforms, the children's units.</summary>
-    static void SlotInputs(Program3D p, ShaderInputs shaders, Vector2 imageSize, uint units)
+    static void SlotInputs(Program3D p, ShaderInputs shaders, Vector2 imageSize, uint units, bool skyOff = false)
     {
         if (shaders == null)
             return;
@@ -1274,6 +1293,8 @@ internal sealed unsafe partial class Renderer3D
                     v = values;
             if (v == null)
                 continue;
+            if (skyOff && name is "iSkyTop" or "iSkyBottom")
+                v = new float[v.Length];
             var per = n < 0 ? n * n : n;
             var count = Math.Min(v.Length / per, length);
             if (count == 0)
@@ -1406,7 +1427,19 @@ internal sealed unsafe partial class Renderer3D
             var outlineColor = _style.OutlineColor;
             Gl.glUniform4fv(u.OutlineColor, 1, (float*)&outlineColor);
             _r.ShadowUniforms(u, Kind == 0 ? _style.Shadows : null);
-            SlotInputs(p, _style.Shaders, _imageSize, _units);
+            // An environment lights from all around in place of the lights' sky.
+            var env = _style.Env;
+            Gl.glUniform1i(u.Env, (int)EnvUnit);
+            Gl.glUniform1i(u.EnvRough, (int)EnvRoughUnit);
+            Gl.glUniform1i(u.EnvOn, env != null ? 1 : 0);
+            if (env != null)
+            {
+                fixed (float* sh = env.Sh)
+                    Gl.glUniform4fv(u.EnvSh, 9, sh);
+                var look = env.Look(_style.Environment.Value);
+                Gl.glUniform4fv(u.EnvLook, 1, (float*)&look);
+            }
+            SlotInputs(p, _style.Shaders, _imageSize, _units, env != null);
         }
 
         public void Run(RenderItem[] items, int count)

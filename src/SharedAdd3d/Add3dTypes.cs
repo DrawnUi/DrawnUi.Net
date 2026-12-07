@@ -646,6 +646,9 @@ internal struct RenderStyle
     public MotionBlur? MotionBlur;
     /// <summary>The camera of the frame before (null = no frame before: no blur this frame).</summary>
     public Matrix4x4? Before;
+    /// <summary>Light and reflections from a panorama, with <see cref="Env"/> its data once read (null = the lights' sky).</summary>
+    public Environment3D? Environment;
+    public EnvData Env;
     /// <summary>Set by the renderer while it draws for <see cref="Bloom"/>: surfaces write linear light, the last pass tone maps.</summary>
     public bool Hdr;
     /// <summary>Set by the renderer while it draws a velocity image (motion blur) with the scene.</summary>

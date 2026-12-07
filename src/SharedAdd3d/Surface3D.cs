@@ -20,6 +20,7 @@ internal sealed class Surface3D
     public Fog Fog;
     public Bloom? Bloom;
     public MotionBlur? MotionBlur;
+    public Environment3D? Environment;
     /// <summary>The lights the app set on the control (<c>Lights</c>).</summary>
     public IReadOnlyList<Light> Own = Array.Empty<Light>();
     public bool UseAppLights;
@@ -120,8 +121,11 @@ internal sealed class Surface3D
         _ => null,
     };
 
-    public RenderStyle Style(Look look, float outline, Color outlineColor, bool? antialias, Shadows3D shadows) => new()
+    /// <summary>The control's style this frame; <paramref name="owner"/> is redrawn once its environment is read.</summary>
+    public RenderStyle Style(SkiaControl owner, Look look, float outline, Color outlineColor, bool? antialias, Shadows3D shadows) => new()
     {
+        Environment = Environment,
+        Env = Environment?.Image?.Data(owner),
         Look = look,
         Outline = outline,
         OutlineColor = Math3D.Srgb(outlineColor),

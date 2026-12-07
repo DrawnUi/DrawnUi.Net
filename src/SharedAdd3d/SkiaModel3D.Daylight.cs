@@ -207,6 +207,12 @@ public partial class SkiaModel3D
     public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
 
     /// <summary>
+    /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
+    /// none (the default). Until the panorama is read the model draws with the sky. Drawn on GL for now.
+    /// </summary>
+    public Environment3D? Environment { get => _surface?.Environment; set { Surface.Environment = value; Update(); } }
+
+    /// <summary>
     /// A camera the app places instead of the framed view (null = the framed view). While set, drags, pinches, the wheel
     /// and double taps go to the page around; taps still hit.
     /// </summary>
@@ -250,6 +256,6 @@ public partial class SkiaModel3D
             Matrix4x4.Invert(field, out var toWorld);
             shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, field), lo, hi, s.Shadows.Soft, s.Shadows.Ground, toWorld, w, h);
         }
-        return s.Style(look, outline, outlineColor, antialias, shadows);
+        return s.Style(this, look, outline, outlineColor, antialias, shadows);
     }
 }

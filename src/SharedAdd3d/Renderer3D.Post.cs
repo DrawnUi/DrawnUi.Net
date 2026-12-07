@@ -5,6 +5,7 @@ using static DrawnUi.Add3d.Programs3D;
 namespace DrawnUi.Add3d;
 
 #if !(IOS || MACCATALYST)
+using System.Numerics;
 /// <summary>
 /// GL: the passes after the scene, as DrawnUI for Rust's render.rs. With bloom the scene is drawn into a half-float
 /// frame (light brighter than white kept), its bright parts blurred over a chain of smaller frames and added back, then
@@ -43,7 +44,74 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The GL cannot draw into half floats (WebGL2 without EXT_color_buffer_float): bloom stays off, said once.</summary>
     static bool _noHalfFloat;
 
-    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur;
+    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur, _envBack;
+    int _envBackEnv, _envBackLook, _envBackInverse, _envBackHdr, _envBackTone, _envBackExposure;
+
+    /// <summary>The panoramas on this context by their id: their levels as mipmaps, and their rough bands.</summary>
+    // ponytail: kept for the context's life; free them when an app swaps many panoramas.
+    readonly Dictionary<long, (uint Levels, uint Rough)> _envs = new();
+
+    /// <summary>A panorama's textures (half floats, around in x, clamped in y), made the first time; none = (0, 0).</summary>
+    (uint Levels, uint Rough) EnvTextures(EnvData data)
+    {
+        if (data == null)
+            return default;
+        if (_envs.TryGetValue(data.Id, out var have))
+            return have;
+        static uint Upload((int W, int H, ushort[] Px)[] levels)
+        {
+            uint texture;
+            Gl.glGenTextures(1, &texture);
+            Gl.glBindTexture(TEXTURE_2D, texture);
+            for (var k = 0; k < levels.Length; k++)
+                fixed (ushort* px = levels[k].Px)
+                    Gl.glTexImage2D(TEXTURE_2D, k, (int)RGBA16F, levels[k].W, levels[k].H, 0, RGBA, HALF_FLOAT, px);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)(levels.Length > 1 ? LINEAR_MIPMAP_LINEAR : LINEAR));
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, 0x2901); // REPEAT: the seam
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_T, (int)CLAMP_TO_EDGE);
+            Gl.glTexParameteri(TEXTURE_2D, 0x813D, levels.Length - 1); // MAX_LEVEL
+            Gl.glBindTexture(TEXTURE_2D, 0);
+            return texture;
+        }
+        return _envs[data.Id] = (Upload(data.Levels), Upload([data.Rough]));
+    }
+
+    /// <summary>The panorama behind the scene: a full-screen pass at far depth, writing no depth and no move.</summary>
+    void EnvBackground(Vector4 look, in Matrix4x4 viewProj, in RenderStyle style)
+    {
+        if (_envBack == 0)
+        {
+            _envBack = Link(PostVs, EnvBackgroundFs, out var v, out var f);
+            int ok;
+            Gl.glGetProgramiv(_envBack, LINK_STATUS, &ok);
+            if (ok == 0)
+                Super.Log($"[SkiaModel3D] environment shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
+            (_envBackEnv, _envBackLook, _envBackInverse) = (Location(_envBack, "u_env"), Location(_envBack, "u_env_look"), Location(_envBack, "u_inverse"));
+            (_envBackHdr, _envBackTone, _envBackExposure) = (Location(_envBack, "u_hdr"), Location(_envBack, "u_tone"), Location(_envBack, "u_exposure"));
+            uint vao;
+            if (_postVao == 0)
+            {
+                Gl.glGenVertexArrays(1, &vao);
+                _postVao = vao;
+            }
+        }
+        Matrix4x4.Invert(viewProj, out var inverse);
+        Gl.glUseProgram(_envBack);
+        Gl.glBindVertexArray(_postVao);
+        Gl.glDisable(DEPTH_TEST);
+        Gl.glDepthMask(0);
+        Gl.glUniform1i(_envBackEnv, (int)EnvUnit);
+        Gl.glUniform4fv(_envBackLook, 1, (float*)&look);
+        Gl.glUniformMatrix4fv(_envBackInverse, 1, 0, (float*)&inverse);
+        Gl.glUniform1i(_envBackHdr, style.Hdr ? 1 : 0);
+        Gl.glUniform1i(_envBackTone, style.Tone == ToneMapping.AcesFilmic ? 1 : 0);
+        Gl.glUniform1f(_envBackExposure, style.Exposure);
+        Gl.glDrawArrays(TRIANGLES, 0, 3);
+        Gl.glBindVertexArray(0);
+        Gl.glEnable(DEPTH_TEST);
+        Gl.glDepthMask(1);
+    }
     int _tilesVelocity, _tilesScale, _tilesSize, _tilesTile, _tilesStep, _tilesMax, _nearTiles;
     int _blurScene, _blurVelocity, _blurNear, _blurShutter, _blurSamples, _blurSize;
     int _downSrc, _downTexel, _downThreshold;
@@ -191,8 +259,11 @@ internal sealed unsafe partial class Renderer3D
         (_lastBlur, _lastBlurred, _lastNear, _lastAa) = (Location(_postLast, "u_blur"), Location(_postLast, "u_blurred"),
             Location(_postLast, "u_near"), Location(_postLast, "u_aa"));
         uint vao;
-        Gl.glGenVertexArrays(1, &vao);
-        _postVao = vao;
+        if (_postVao == 0)
+        {
+            Gl.glGenVertexArrays(1, &vao);
+            _postVao = vao;
+        }
     }
 
     /// <summary>
