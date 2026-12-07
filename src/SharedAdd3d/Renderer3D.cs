@@ -63,6 +63,15 @@ internal sealed unsafe partial class Renderer3D
 
     /// <summary>The environment's panorama (<c>u_env</c>) and its rough bands (<c>u_env_rough</c>), under the maps and over the slots' children.</summary>
     const uint EnvUnit = 9, EnvRoughUnit = 8;
+    /// <summary>The units under the environment's, from 1, for the slots' children: their images, then an empty unit (a child without an image), then iMaterialImage when a slot reads it.</summary>
+    internal const uint ChildUnits = EnvRoughUnit - 1;
+
+    // Every fixed unit keeps its own place within GL ES 3's 16 fragment units (a broken layout does not compile).
+    const byte UnitsInPlace = ChildUnits + 1 == EnvRoughUnit && EnvUnit == EnvRoughUnit + 1 && MapUnit == EnvUnit + 1
+        && MapUnit + 4 <= ShadowUnit && ShadowUnit + Shadows3D.MaxCasters <= 16 ? 0 : 256;
+
+    /// <summary>A slot reads iMaterialImage (its own unit, after the children's).</summary>
+    static bool ReadsMaterialImage(Slots s) => s != null && s.Texts.Any(t => t != null && t.Contains("iMaterialImage"));
 
     /// <summary>The first texture unit of the shadow maps: above the material's, the slots' children and iMaterialImage.</summary>
     const uint ShadowUnit = 14;
@@ -1013,7 +1022,12 @@ internal sealed unsafe partial class Renderer3D
         var units = 0u;
         if (shaders != null)
         {
-            units = (uint)shaders.Images.Count;
+            var readsMaterial = ReadsMaterialImage(shaders.Slots);
+            for (var o = 0; o < count && !readsMaterial; o++)
+                if (items[o].Materials != null)
+                    foreach (var m in items[o].Materials)
+                        readsMaterial |= ReadsMaterialImage(m.Shaders);
+            units = Math3D.ChildImages(shaders.Images.Count, readsMaterial, ChildUnits);
             foreach (var (_, image) in shaders.Images)
                 ImageTexture(image.Pixels);
         }
@@ -1437,7 +1451,7 @@ internal sealed unsafe partial class Renderer3D
             if (name == "iMaterialImage")
                 unit = units + 1;
             else
-                for (var k = 0; k < shaders.Images.Count; k++)
+                for (var k = 0; k < units; k++)
                     if (shaders.Images[k].Name == name)
                         unit = (uint)k;
             Gl.glUniform1i(at, 1 + (int)unit);

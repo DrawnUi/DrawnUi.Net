@@ -440,6 +440,23 @@ internal static class Math3D
     public static int MsaaSamples(int max) => max < 2 ? 0 : Math.Min(max, 4);
 
     /// <summary>
+    /// How many of a slot's images get a texture unit on GL: as many as fit in <paramref name="childUnits"/> with the
+    /// empty unit and, when a slot reads iMaterialImage, its unit. The others read the empty unit, said once in the log.
+    /// </summary>
+    internal static uint ChildImages(int images, bool readsMaterial, uint childUnits)
+    {
+        var fit = childUnits - 1 - (readsMaterial ? 1u : 0u);
+        if (images > fit && !_saidImages)
+        {
+            _saidImages = true;
+            Super.Log($"[SkiaModel3D] a shader slot reads {images} images; {fit} fit with OpenGL (iMaterialImage takes one), the others read nothing");
+        }
+        return Math.Min((uint)images, fit);
+    }
+
+    static bool _saidImages;
+
+    /// <summary>
     /// The sample count a device with <paramref name="counts"/> (bit n set = it has n samples) takes for
     /// <paramref name="asked"/> (0, 2, 4): itself, else the other multisampled one, else 1. <paramref name="down"/> (the
     /// HDR cap lowered it): never more than asked (Mali has 1 and 4: 2 gives 1). DrawnUI for Rust's sample_choice.

@@ -109,4 +109,22 @@ public class Math3DTests
         // Both cases happen: surfaces drawn, and surfaces culled (the test sees both sides).
         Assert.True(drawnCount > 200 && culled > 200, $"drawn {drawnCount}, culled {culled}");
     }
+
+    /// <summary>A slot's children, iMaterialImage and the environment never share a GL texture unit (children from 1, environment rough bands on 8).</summary>
+    [Fact]
+    public void Slot_children_stay_under_the_environment_units()
+    {
+        const uint childUnits = 7, envRoughUnit = 8;
+        for (var images = 0; images < 10; images++)
+            foreach (var material in new[] { false, true })
+            {
+                var units = Math3D.ChildImages(images, material, childUnits);
+                Assert.True(units <= images);
+                // Images on 1..units, the empty unit after them, then iMaterialImage.
+                Assert.True(1 + units + (material ? 1u : 0u) < envRoughUnit, $"{images} images, material {material}");
+            }
+        Assert.Equal(6u, Math3D.ChildImages(6, false, childUnits));
+        Assert.Equal(5u, Math3D.ChildImages(6, true, childUnits));
+        Assert.Equal(5u, Math3D.ChildImages(5, true, childUnits));
+    }
 }
