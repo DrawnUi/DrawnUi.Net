@@ -1,11 +1,22 @@
 #nullable disable
+using System.Numerics;
 using DrawnUi.Draw;
 using static DrawnUi.Add3d.Programs3D;
 
 namespace DrawnUi.Add3d;
 
+/// <summary>The passes after the scene: their sizes and weights, the same on every backend (GL, Vulkan, Metal).</summary>
+internal sealed partial class Renderer3D
+{
+    /// <summary>Motion blur: tile side in pixels (the longest smear it draws), and the first step's block side.</summary>
+    internal const int BlurTile = 32, BlurBlock = 8;
+
+    /// <summary>Levels of the glow's chain, and how much each adds (radius 0 keeps these, 1 widens them).</summary>
+    internal const int BloomLevels = 4;
+    internal static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
+}
+
 #if !(IOS || MACCATALYST)
-using System.Numerics;
 /// <summary>
 /// GL: the passes after the scene, as DrawnUI for Rust's render.rs. With bloom the scene is drawn into a half-float
 /// frame (light brighter than white kept), its bright parts blurred over a chain of smaller frames and added back, then
@@ -14,13 +25,6 @@ using System.Numerics;
 internal sealed unsafe partial class Renderer3D
 {
     const uint RGBA16F = 0x881A, HALF_FLOAT = 0x140B, RG16F = 0x822F, RG = 0x8227, COLOR_ATTACHMENT1 = 0x8CE1;
-
-    /// <summary>Motion blur: tile side in pixels (the longest smear it draws), and the first step's block side.</summary>
-    internal const int BlurTile = 32, BlurBlock = 8;
-
-    /// <summary>Levels of the glow's chain, and how much each adds (radius 0 keeps these, 1 widens them).</summary>
-    internal const int BloomLevels = 4;
-    internal static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
 
     struct Level
     {

@@ -200,15 +200,15 @@ public partial class SkiaModel3D
     /// <summary>Far surfaces fade into the air's color, after tone mapping (<see cref="Add3d.Fog.None"/> by default).</summary>
     public Fog Fog { get => _surface?.Fog ?? default; set { Surface.Fog = value; Update(); } }
 
-    /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL and Vulkan (Android); not yet on Metal.</summary>
+    /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public Bloom? Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
 
-    /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL and Vulkan (Android); not yet on Metal.</summary>
+    /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
 
     /// <summary>
     /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
-    /// none (the default). Until the panorama is read the model draws with the sky. Drawn on GL and Vulkan (Android); not yet on Metal.
+    /// none (the default). Until the panorama is read the model draws with the sky. Drawn on GL, Vulkan and Metal.
     /// </summary>
     public Environment3D? Environment { get => _surface?.Environment; set { Surface.Environment = value; Update(); } }
 
