@@ -200,6 +200,9 @@ public partial class SkiaModel3D
     /// <summary>Far surfaces fade into the air's color, after tone mapping (<see cref="Add3d.Fog.None"/> by default).</summary>
     public Fog Fog { get => _surface?.Fog ?? default; set { Surface.Fog = value; Update(); } }
 
+    /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL for now.</summary>
+    public Bloom Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
+
     /// <summary>
     /// A camera the app places instead of the framed view (null = the framed view). While set, drags, pinches, the wheel
     /// and double taps go to the page around; taps still hit.

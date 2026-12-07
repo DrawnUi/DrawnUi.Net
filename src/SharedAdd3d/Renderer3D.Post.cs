@@ -1,0 +1,230 @@
+#nullable disable
+using DrawnUi.Draw;
+using static DrawnUi.Add3d.Programs3D;
+
+namespace DrawnUi.Add3d;
+
+#if !(IOS || MACCATALYST)
+/// <summary>
+/// GL: the passes after the scene, as DrawnUI for Rust's render.rs. With bloom the scene is drawn into a half-float
+/// frame (light brighter than white kept), its bright parts blurred over a chain of smaller frames and added back, then
+/// the last pass tone maps the sum into the control's texture.
+/// </summary>
+internal sealed unsafe partial class Renderer3D
+{
+    const uint RGBA16F = 0x881A, HALF_FLOAT = 0x140B;
+
+    /// <summary>Levels of the glow's chain, and how much each adds (radius 0 keeps these, 1 widens them).</summary>
+    const int BloomLevels = 4;
+    static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
+
+    struct Level
+    {
+        public uint Frame, Texture;
+        public int W, H;
+    }
+
+    /// <summary>A control's frames after the scene: the half-float scene frame with its depth, the chain down and up.</summary>
+    sealed class Post3D
+    {
+        public int W, H;
+        public uint Frame, Color, Depth;
+        public Level[] Down, Up;
+    }
+
+    /// <summary>The GL cannot draw into half floats (WebGL2 without EXT_color_buffer_float): bloom stays off, said once.</summary>
+    static bool _noHalfFloat;
+
+    uint _postVao, _postDown, _postUp, _postLast;
+    int _downSrc, _downTexel, _downThreshold;
+    int _upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain;
+    int _lastScene, _lastBloom, _lastStrength, _lastTone, _lastExposure, _lastBlur, _lastBlurred, _lastNear, _lastAa;
+
+    static Level HalfFloatLevel(int w, int h)
+    {
+        uint texture, frame;
+        Gl.glGenTextures(1, &texture);
+        Gl.glBindTexture(TEXTURE_2D, texture);
+        Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA16F, w, h, 0, RGBA, HALF_FLOAT, null);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, (int)CLAMP_TO_EDGE);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_T, (int)CLAMP_TO_EDGE);
+        Gl.glGenFramebuffers(1, &frame);
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+        Gl.glFramebufferTexture2D(FRAMEBUFFER, COLOR_ATTACHMENT0, TEXTURE_2D, texture, 0);
+        return new Level { Frame = frame, Texture = texture, W = w, H = h };
+    }
+
+    static void FreeLevel(in Level l)
+    {
+        uint id = l.Frame;
+        Gl.glDeleteFramebuffers(1, &id);
+        id = l.Texture;
+        Gl.glDeleteTextures(1, &id);
+    }
+
+    static void FreePost(RenderTarget t)
+    {
+        if (t.Post is not Post3D p)
+            return;
+        foreach (var l in p.Down)
+            FreeLevel(l);
+        foreach (var l in p.Up)
+            FreeLevel(l);
+        uint id = p.Frame;
+        Gl.glDeleteFramebuffers(1, &id);
+        id = p.Color;
+        Gl.glDeleteTextures(1, &id);
+        id = p.Depth;
+        Gl.glDeleteRenderbuffers(1, &id);
+        t.Post = null;
+    }
+
+    /// <summary>The bloom frames of this size (made or re-made here), null without bloom or where the GL cannot draw half floats.</summary>
+    static Post3D EnsurePost(RenderTarget t, bool on, int w, int h)
+    {
+        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h))
+        {
+            FreePost(t);
+            if (!on || _noHalfFloat)
+                return null;
+        }
+        if (t.Post is Post3D made)
+            return made;
+        var scene = HalfFloatLevel(w, h);
+        uint depth;
+        Gl.glGenRenderbuffers(1, &depth);
+        Gl.glBindRenderbuffer(RENDERBUFFER, depth);
+        Gl.glRenderbufferStorage(RENDERBUFFER, DEPTH_COMPONENT24, w, h);
+        Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, depth);
+        var complete = Gl.glCheckFramebufferStatus(FRAMEBUFFER) == FRAMEBUFFER_COMPLETE;
+        var down = new List<Level>();
+        // The chain starts at a quarter of the size: the bright pass's 4 reads cover 4 x 4.
+        int sw = w / 2, sh = h / 2;
+        while (down.Count < BloomLevels && sw >= 4 && sh >= 4)
+        {
+            sw /= 2;
+            sh /= 2;
+            down.Add(HalfFloatLevel(sw, sh));
+        }
+        var up = down.Take(Math.Max(0, down.Count - 1)).Select(l => HalfFloatLevel(l.W, l.H)).ToArray();
+        t.Post = new Post3D { W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up };
+        if (!complete)
+        {
+            Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom is off");
+            _noHalfFloat = true;
+            FreePost(t);
+            return null;
+        }
+        return (Post3D)t.Post;
+    }
+
+    void PostPrograms()
+    {
+        if (_postLast != 0)
+            return;
+        uint Make(string fs)
+        {
+            var id = Link(PostVs, fs, out var v, out var f);
+            int ok;
+            Gl.glGetProgramiv(id, LINK_STATUS, &ok);
+            if (ok == 0)
+                Super.Log($"[SkiaModel3D] post shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
+            return id;
+        }
+        _postDown = Make(PostDownFs);
+        _postUp = Make(PostUpFs);
+        _postLast = Make(PostLastFs);
+        (_downSrc, _downTexel, _downThreshold) = (Location(_postDown, "u_src"), Location(_postDown, "u_texel"), Location(_postDown, "u_threshold"));
+        (_upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain) = (Location(_postUp, "u_small"), Location(_postUp, "u_texel"),
+            Location(_postUp, "u_small_gain"), Location(_postUp, "u_level"), Location(_postUp, "u_level_gain"));
+        (_lastScene, _lastBloom, _lastStrength, _lastTone, _lastExposure) = (Location(_postLast, "u_scene"), Location(_postLast, "u_bloom"),
+            Location(_postLast, "u_strength"), Location(_postLast, "u_tone"), Location(_postLast, "u_exposure"));
+        (_lastBlur, _lastBlurred, _lastNear, _lastAa) = (Location(_postLast, "u_blur"), Location(_postLast, "u_blurred"),
+            Location(_postLast, "u_near"), Location(_postLast, "u_aa"));
+        uint vao;
+        Gl.glGenVertexArrays(1, &vao);
+        _postVao = vao;
+    }
+
+    /// <summary>
+    /// After the scene is drawn into <paramref name="p"/>'s frame (resolved): the glow's chain down and back up, then the
+    /// scene plus its glow, tone mapped, into <paramref name="output"/>. <paramref name="aa"/>: smooth the edges in the last
+    /// pass (the scene drawn without multisampling).
+    /// </summary>
+    void PostPasses(Post3D p, Bloom bloom, ToneMapping tone, float exposure, uint output, bool aa)
+    {
+        PostPrograms();
+        var n = bloom != null ? p.Down.Length : 0;
+        var radius = Math.Clamp(bloom?.Radius ?? 0, 0, 1);
+        float Factor(int i) => BloomFactors[i] + (1.2f - 2 * BloomFactors[i]) * radius;
+        Gl.glDisable(DEPTH_TEST);
+        Gl.glDisable(CULL_FACE);
+        Gl.glDisable(BLEND);
+        Gl.glBindVertexArray(_postVao);
+        for (var unit = 0u; unit < 4; unit++)
+            Gl.glBindSampler(unit, 0);
+        void DrawInto(in Level l)
+        {
+            Gl.glBindFramebuffer(FRAMEBUFFER, l.Frame);
+            Gl.glViewport(0, 0, l.W, l.H);
+        }
+        static void Bind(uint unit, uint texture)
+        {
+            Gl.glActiveTexture(TEXTURE0 + unit);
+            Gl.glBindTexture(TEXTURE_2D, texture);
+        }
+        if (n >= 2)
+        {
+            Gl.glUseProgram(_postDown);
+            Gl.glUniform1i(_downSrc, 0);
+            for (var i = 0; i < n; i++)
+            {
+                var (from, fw, fh) = i == 0 ? (p.Color, p.W, p.H) : (p.Down[i - 1].Texture, p.Down[i - 1].W, p.Down[i - 1].H);
+                DrawInto(p.Down[i]);
+                Bind(0, from);
+                Gl.glUniform2f(_downTexel, 1f / fw, 1f / fh);
+                Gl.glUniform1f(_downThreshold, i == 0 ? MathF.Max(bloom.Threshold, 0) : -1);
+                Gl.glDrawArrays(TRIANGLES, 0, 3);
+            }
+            Gl.glUseProgram(_postUp);
+            Gl.glUniform1i(_upSmall, 0);
+            Gl.glUniform1i(_upLevel, 1);
+            for (var i = n - 2; i >= 0; i--)
+            {
+                // The smallest level's own bright parts, or the glow gathered below this level.
+                var (from, gain) = i == n - 2 ? (p.Down[n - 1], Factor(n - 1)) : (p.Up[i + 1], 1f);
+                DrawInto(p.Up[i]);
+                Bind(0, from.Texture);
+                Bind(1, p.Down[i].Texture);
+                Gl.glUniform2f(_upTexel, 1f / from.W, 1f / from.H);
+                Gl.glUniform1f(_upSmallGain, gain);
+                Gl.glUniform1f(_upLevelGain, Factor(i));
+                Gl.glDrawArrays(TRIANGLES, 0, 3);
+            }
+        }
+        Gl.glUseProgram(_postLast);
+        Gl.glBindFramebuffer(FRAMEBUFFER, output);
+        Gl.glViewport(0, 0, p.W, p.H);
+        Bind(0, p.Color);
+        // A control too small for the chain shows the scene alone.
+        var glow = n >= 2 && p.Up.Length > 0;
+        Bind(1, glow ? p.Up[0].Texture : p.Color);
+        Gl.glUniform1i(_lastScene, 0);
+        Gl.glUniform1i(_lastBloom, 1);
+        Gl.glUniform1f(_lastStrength, glow ? MathF.Max(bloom.Strength, 0) : 0);
+        Gl.glUniform1i(_lastTone, tone == ToneMapping.AcesFilmic ? 1 : 0);
+        Gl.glUniform1f(_lastExposure, exposure);
+        Gl.glUniform1i(_lastBlur, 0);
+        Gl.glUniform1i(_lastBlurred, 2);
+        Gl.glUniform1i(_lastNear, 3);
+        Gl.glUniform1i(_lastAa, aa ? 1 : 0);
+        Gl.glDrawArrays(TRIANGLES, 0, 3);
+        for (var unit = 0u; unit < 4; unit++)
+            Bind(unit, 0);
+        Gl.glBindVertexArray(0);
+        Gl.glUseProgram(0);
+    }
+}
+#endif

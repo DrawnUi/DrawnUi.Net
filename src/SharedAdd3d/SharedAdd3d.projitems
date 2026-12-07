@@ -8,7 +8,7 @@
   <PropertyGroup Label="Configuration">
     <Import_RootNamespace>DrawnUi.Add3d</Import_RootNamespace>
   </PropertyGroup>
-  <!-- The 3D add-on: pure C#, compiled into each head's add-on package. Renderer3D.cs is the only GL file; it calls
+  <!-- The 3D add-on: pure C#, compiled into each head's add-on package. Renderer3D.cs (+ .Post.cs) are the only GL files; it calls
        the head's Gl class (e.g. Blazor/Addons/DrawnUi.Blazor.Add3d/Gl.Blazor.cs). -->
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
@@ -25,6 +25,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Programs3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shaders3D.Texts.g.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Renderer3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Renderer3D.Post.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaModel3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaModel3D.Daylight.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.Daylight.cs" />

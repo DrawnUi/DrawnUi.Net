@@ -57,6 +57,18 @@ public readonly record struct Fog(FogKind Kind, Color Color, float Near, float F
 }
 
 /// <summary>
+/// A glow around the bright parts of the image (three.js UnrealBloomPass): fire, lamps, lit windows, emissive materials,
+/// the sun on water. The image is drawn with light brighter than white kept, the parts brighter than
+/// <paramref name="Threshold"/> are blurred over a chain of smaller copies and added back, then tone mapping and exposure
+/// make screen colors of it all. Same as DrawnUI for Rust's <c>Bloom</c>.
+/// </summary>
+/// <param name="Strength">How much glow is added (1 = as bright as the parts it comes from).</param>
+/// <param name="Radius">How far the glow spreads, 0 (tight around the bright parts) to 1 (wide haze).</param>
+/// <param name="Threshold">Linear brightness a part needs to glow: 1 = brighter than white only (emissive materials
+/// with a strength over 1, fire, lamps); 0 = everything glows a little.</param>
+public sealed record Bloom(float Strength = 1, float Radius = 0.4f, float Threshold = 1);
+
+/// <summary>
 /// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
 /// y up as in glTF): where it is, the point it looks at, its vertical field of view in degrees, how near and far it sees.
 /// Same as DrawnUI for Rust's <c>Camera3D</c>.
@@ -587,6 +599,10 @@ internal struct RenderStyle
     public float Exposure;
     /// <summary>Distance fog.</summary>
     public Fog Fog;
+    /// <summary>A glow around the bright parts; null = none.</summary>
+    public Bloom Bloom;
+    /// <summary>Set by the renderer while it draws for <see cref="Bloom"/>: surfaces write linear light, the last pass tone maps.</summary>
+    public bool Hdr;
     /// <summary>The SkSL slots of the surfaces and their inputs; null = plain surfaces.</summary>
     public ShaderInputs Shaders;
     /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>
@@ -606,8 +622,11 @@ internal sealed class RenderTarget
     public uint Frame, Color, Depth;
     /// <summary>GL, smooth edges on: the multisampled frame drawn into, resolved into Frame's texture; 0 when off.</summary>
     public uint MsaaFrame, MsaaColor;
-    /// <summary>Samples per pixel the frame was made with (1 = none).</summary>
-    public int Samples = 1;
+    /// <summary>Samples per pixel the frame was made with (1 = none), and the count asked for it.</summary>
+    public int Samples = 1, SamplesAsked = 1;
+    /// <summary>GL: made for bloom (a half-float scene, then the passes after it, in <see cref="Post"/>).</summary>
+    public bool Hdr;
+    public object Post;
     /// <summary>The objects of a renderer other than GL (Vulkan, Metal), null on GL.</summary>
     public object Native;
     public int Width, Height;

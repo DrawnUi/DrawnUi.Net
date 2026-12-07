@@ -16,7 +16,7 @@ namespace DrawnUi.Add3d;
 /// of DrawnUI for Rust (render.rs), so both engines draw the same. One program per distinct set of SkSL slots
 /// (<see cref="Slots"/>; none = the plain program).
 /// </summary>
-internal sealed unsafe class Renderer3D
+internal sealed unsafe partial class Renderer3D
 {
     static readonly Vector3 Light = Shadows3D.OwnLight;
 
@@ -65,7 +65,7 @@ internal sealed unsafe class Renderer3D
 
     struct Uniforms
     {
-        public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Fog, FogColor, FogRange;
+        public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Hdr, Fog, FogColor, FogRange;
         public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
@@ -362,6 +362,7 @@ internal sealed unsafe class Renderer3D
             Look = Loc("u_look"),
             Tone = Loc("u_tone"),
             Exposure = Loc("u_exposure"),
+            Hdr = Loc("u_hdr"),
             Fog = Loc("u_fog"),
             FogColor = Loc("u_fog_color"),
             FogRange = Loc("u_fog_range"),
@@ -637,20 +638,21 @@ internal sealed unsafe class Renderer3D
         return model;
     }
 
-    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
+    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr)
     {
         if (target.Context != gr)
         {
             // A new context: the old objects are left to the old one (deleted there, or gone with it).
             if (target.Context is GRContext old && Renderers.TryGetValue(old, out var owner))
                 lock (owner._released)
-                    owner._released.Add(new RenderTarget { Context = old, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
+                    owner._released.Add(new RenderTarget { Context = old, Post = target.Post, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
             // A pick the old context was reading: the CPU answers it.
             if (target.PickPending is PickPending lost)
                 Picks.Answered.Add((lost.Request, true, null));
             target.PickPending = null;
             target.PickBuffer = 0;
             target.MsaaFrame = target.MsaaColor = 0;
+            target.Post = null;
             target.ShadowFrames = target.ShadowDepths = null;
             target.ShadowMapSize = 0;
             target.ShadowKey = null;
@@ -667,10 +669,11 @@ internal sealed unsafe class Renderer3D
             target.Width = target.Height = 0;
         }
         var samples = samplesWanted > 1 ? Math.Max(1, Math.Min(samplesWanted, Math3D.MsaaSamples(_maxSamples))) : 1;
-        if (target.Width == w && target.Height == h && target.Samples == samples && target.Image != null)
+        if (target.Width == w && target.Height == h && target.SamplesAsked == samples && target.Hdr == hdr && target.Image != null)
             return;
         target.Image?.Dispose();
         target.Image = null;
+        target.SamplesAsked = samples;
         Gl.glBindTexture(TEXTURE_2D, target.Color);
         Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, w, h, 0, RGBA, UNSIGNED_BYTE, null);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
@@ -692,12 +695,20 @@ internal sealed unsafe class Renderer3D
             Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, DEPTH_COMPONENT24, w, h);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, 0);
             Gl.glBindRenderbuffer(RENDERBUFFER, target.MsaaColor);
-            Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, RGBA8, w, h);
+            // With bloom the scene is half floats, resolved into the half-float scene frame.
+            Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, hdr ? RGBA16F : RGBA8, w, h);
             Gl.glBindFramebuffer(FRAMEBUFFER, target.MsaaFrame);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT0, RENDERBUFFER, target.MsaaColor);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, target.Depth);
+            if (hdr && Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
+            {
+                // No multisampled half floats here: drawn without, the last pass smooths the edges (FXAA).
+                samples = 1;
+                Gl.glBindRenderbuffer(RENDERBUFFER, target.Depth);
+                Gl.glBindFramebuffer(FRAMEBUFFER, target.Frame);
+            }
         }
-        else
+        if (samples <= 1)
         {
             if (target.MsaaFrame != 0)
             {
@@ -714,6 +725,7 @@ internal sealed unsafe class Renderer3D
         target.Width = w;
         target.Height = h;
         target.Samples = samples;
+        target.Hdr = hdr;
         // The texture keeps its identity: one image wraps it until the next resize. The frame is imported bottom-left.
         using var backend = new GRBackendTexture(w, h, false, new GRGlTextureInfo(TEXTURE_2D, target.Color, RGBA8));
         target.Image = SKImage.FromTexture(gr, backend, GRSurfaceOrigin.BottomLeft, SKColorType.Rgba8888, SKAlphaType.Premul);
@@ -755,6 +767,7 @@ internal sealed unsafe class Renderer3D
                     Gl.glDeleteRenderbuffers(1, &id);
                 }
                 DeleteShadowMaps(t);
+                FreePost(t);
                 if (t.PickPending is PickPending pending)
                     Gl.glDeleteSync(pending.Fence);
                 if (t.PickBuffer != 0)
@@ -832,8 +845,9 @@ internal sealed unsafe class Renderer3D
         return Renderers.GetValue(gr, _ => new Renderer3D()).DrawOn(gr, target, items, count, style, viewProj, w, h);
     }
 
-    SKImage DrawOn(GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    SKImage DrawOn(GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle asked, in Matrix4x4 viewProj, int w, int h)
     {
+        var style = asked;
         if (!_ready)
             FirstDraw();
         if (_released.Count > 0)
@@ -878,8 +892,14 @@ internal sealed unsafe class Renderer3D
             GroundProgram();
         for (var o = 0; o < count; o++)
             Model(items[o].Scene);
-        EnsureTarget(gr, target, w, h, style.Samples);
-        var frame = target.MsaaFrame != 0 ? target.MsaaFrame : target.Frame;
+        // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
+        var hdr = style.Bloom != null && !_noHalfFloat;
+        EnsureTarget(gr, target, w, h, style.Samples, hdr);
+        var post = EnsurePost(target, hdr, w, h);
+        if (hdr && post == null)
+            EnsureTarget(gr, target, w, h, style.Samples, hdr = false);
+        style.Hdr = hdr;
+        var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
         var slotted = baseProgram != plain;
         if (!slotted)
@@ -1081,9 +1101,11 @@ internal sealed unsafe class Renderer3D
         if (target.MsaaFrame != 0)
         {
             Gl.glBindFramebuffer(READ_FRAMEBUFFER, target.MsaaFrame);
-            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, target.Frame);
+            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, post?.Frame ?? target.Frame);
             Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
         }
+        if (post != null)
+            PostPasses(post, style.Bloom, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
         Gl.glBindFramebuffer(FRAMEBUFFER, 0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
         gr.ResetContext();
@@ -1310,6 +1332,8 @@ internal sealed unsafe class Renderer3D
             Gl.glUniform1i(u.Look, (int)_style.Look);
             Gl.glUniform1i(u.Tone, _style.Tone == ToneMapping.AcesFilmic ? 1 : 0);
             Gl.glUniform1f(u.Exposure, _style.Exposure);
+            // With bloom: light out as it is (linear, brighter than white kept), the last pass tone maps it.
+            Gl.glUniform1i(u.Hdr, _style.Hdr ? 1 : 0);
             var fog = _style.Fog;
             var c = fog.Color;
             var color = c == null ? Vector3.Zero : new Vector3(MathF.Pow(c.Red, 2.2f), MathF.Pow(c.Green, 2.2f), MathF.Pow(c.Blue, 2.2f));
