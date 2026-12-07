@@ -131,6 +131,9 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         return source[..at] + insert + source[end..];
     }
 
+    /// <summary>The synced texts with LF line ends whatever the checkout made of them, as DrawnUI for Rust composes them.</summary>
+    static readonly string MainVsLf = MainVs.Replace("\r\n", "\n"), MainFsLf = MainFs.Replace("\r\n", "\n");
+
     internal static readonly Slot[] VertexSlots = { Slot.Movement };
     internal static readonly Slot[] FragmentSlots = { Slot.Color, Slot.Alpha, Slot.Normal, Slot.Glow };
 
@@ -138,8 +141,8 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots)
     {
         var decls = new List<Decl>();
-        var vs = WithSlots(MainVs, slots, VertexSlots, false, false, slots.Skinned, decls);
-        var fs = WithSlots(MainFs, slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
+        var vs = WithSlots(MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
+        var fs = WithSlots(MainFsLf, slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n");
