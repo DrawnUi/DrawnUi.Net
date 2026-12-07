@@ -483,6 +483,37 @@ internal sealed unsafe partial class Renderer3D
         return gr != null && Renderers.TryGetValue(gr, out var r) && r._programs.TryGetValue(slots, out var p) && p.Ready ? p.Error : null;
     }
 
+    /// <summary>
+    /// The most samples <paramref name="format"/> takes as a renderbuffer, at most <paramref name="asked"/>; 0 = none.
+    /// A GPU may store a count it lacks with more samples (Mali: 2 as 4), so the HDR cap asks the list. Asked once per count.
+    /// </summary>
+    int CountsBelow(uint format, int asked)
+    {
+        if (_countsBelow.TryGetValue((format, asked), out var known))
+            return known;
+        const uint SAMPLES = 0x80A9, NUM_SAMPLE_COUNTS = 0x9380;
+        var n = 0;
+        var counts = stackalloc int[8];
+        try
+        {
+            Gl.glGetInternalformativ(RENDERBUFFER, format, NUM_SAMPLE_COUNTS, 1, &n);
+            n = Math.Clamp(n, 0, 8);
+            if (n > 0)
+                Gl.glGetInternalformativ(RENDERBUFFER, format, SAMPLES, n, counts);
+        }
+        catch (EntryPointNotFoundException)
+        {
+            n = 0;
+        }
+        var best = n == 0 ? asked : 0;
+        for (var i = 0; i < n; i++)
+            if (counts[i] <= asked)
+                best = Math.Max(best, counts[i]);
+        return _countsBelow[(format, asked)] = best;
+    }
+
+    readonly Dictionary<(uint, int), int> _countsBelow = new();
+
     /// <summary>The context's own objects, made at the first draw.</summary>
     void FirstDraw()
     {
@@ -683,7 +714,7 @@ internal sealed unsafe partial class Renderer3D
         return model;
     }
 
-    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion)
+    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool down = false)
     {
         if (target.Context != gr)
         {
@@ -714,6 +745,8 @@ internal sealed unsafe partial class Renderer3D
             target.Width = target.Height = 0;
         }
         var samples = samplesWanted > 1 ? Math.Max(1, Math.Min(samplesWanted, Math3D.MsaaSamples(_maxSamples))) : 1;
+        if (down && samples > 1)
+            samples = Math.Max(1, CountsBelow(RGBA16F, samples));
         if (target.Width == w && target.Height == h && target.SamplesAsked == samples && target.Hdr == hdr && target.Motion == motion && target.Image != null)
             return;
         target.Image?.Dispose();
@@ -972,10 +1005,11 @@ internal sealed unsafe partial class Renderer3D
         // control's texture; with motion blur a velocity image is drawn with the scene.
         var hdr = (style.Bloom != null || style.MotionBlur != null) && !_noHalfFloat;
         var motion = hdr && style.MotionBlur != null;
-        // ponytail: a plain cap; Rust also rounds down where the GPU lacks the count (Mali GL: 2 stored as 4).
+        // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
+        var down = hdr && Add3dSettings.HdrSamples < style.Samples;
         if (hdr)
             style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
-        EnsureTarget(gr, target, w, h, style.Samples, hdr, motion);
+        EnsureTarget(gr, target, w, h, style.Samples, hdr, motion, down);
         var post = EnsurePost(target, hdr, motion, w, h);
         if (hdr && post == null)
             EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = false, false);

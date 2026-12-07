@@ -55,4 +55,16 @@ public class Math3DTests
                 Close(expected[row, col], world[i][row, col]);
         }
     }
+
+    [Fact]
+    public void The_hdr_cap_never_takes_more_samples_than_asked()
+    {
+        const uint mali = 1 | 4, upTo4 = 1 | 2 | 4, upTo2 = 1 | 2;
+        Assert.Equal(1, Math3D.SampleChoice(mali, 2, true)); // the HDR cap of 2 on a GPU with 1 and 4 only
+        Assert.Equal(4, Math3D.SampleChoice(mali, 2, false)); // an app's own 2x stays as before
+        Assert.Equal(2, Math3D.SampleChoice(upTo4, 2, true));
+        Assert.Equal(4, Math3D.SampleChoice(mali, 4, false));
+        Assert.Equal(2, Math3D.SampleChoice(upTo2, 4, false));
+        Assert.Equal(1, Math3D.SampleChoice(upTo4, 0, false));
+    }
 }

@@ -358,7 +358,8 @@ internal sealed unsafe class VulkanRenderer3D
                 return false;
             var post = r.StartPost();
             var (plain, ground) = (r.Start(Slots.Empty), r._ground);
-            var samples = r.SampleCount(Math.Min(Add3dSettings.Samples(null), Add3dSettings.HdrSamples), true);
+            var asked = Add3dSettings.Samples(null);
+            var samples = r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), true, Add3dSettings.HdrSamples < asked);
             var (device, cache) = (r._device, r._cache);
             r._bloom = Task.Run(() =>
             {
@@ -439,11 +440,13 @@ internal sealed unsafe class VulkanRenderer3D
                 _hdr = hdr = false;
                 Super.Log("[SkiaModel3D] the passes after the scene did not build; bloom and motion blur are off");
             }
+            // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
+            var down = hdr && Add3dSettings.HdrSamples < s.Samples;
             if (hdr)
                 s.Samples = Math.Min(s.Samples, Add3dSettings.HdrSamples);
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, down);
             Render(t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -647,14 +650,7 @@ internal sealed unsafe class VulkanRenderer3D
 
     /// <summary>The sample count the device offers for <paramref name="wanted"/> (0, 2, 4): itself, else the other
     /// multisampled one, else 1.</summary>
-    uint SampleCount(int wanted, bool hdr = false)
-    {
-        if (wanted < 2)
-            return 1;
-        var counts = hdr ? _hdrMsaa : _msaaCounts;
-        var (asked, other) = wanted == 2 ? (2u, 4u) : (4u, 2u);
-        return (counts & asked) != 0 ? asked : (counts & other) != 0 ? other : 1;
-    }
+    uint SampleCount(int wanted, bool hdr = false, bool down = false) => (uint)Math3D.SampleChoice(hdr ? _hdrMsaa : _msaaCounts, wanted, down);
 
     /// <summary>The scene's pass at a sample count: <paramref name="target"/> 0 into the control's image, 1 in half
     /// floats, 2 in half floats with the velocity image; made the first time it is asked for.</summary>
@@ -1462,9 +1458,9 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Frames
 
-    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion)
+    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool down)
     {
-        var samples = (int)SampleCount(samplesWanted, hdr);
+        var samples = (int)SampleCount(samplesWanted, hdr, down);
         var t = target.Native as VkTarget;
         var old = t;
         if (t != null && t.Owner != this)

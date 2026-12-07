@@ -390,6 +390,19 @@ internal static class Math3D
     /// </summary>
     public static int MsaaSamples(int max) => max < 2 ? 0 : Math.Min(max, 4);
 
+    /// <summary>
+    /// The sample count a device with <paramref name="counts"/> (bit n set = it has n samples) takes for
+    /// <paramref name="asked"/> (0, 2, 4): itself, else the other multisampled one, else 1. <paramref name="down"/> (the
+    /// HDR cap lowered it): never more than asked (Mali has 1 and 4: 2 gives 1). DrawnUI for Rust's sample_choice.
+    /// </summary>
+    public static int SampleChoice(uint counts, int asked, bool down)
+    {
+        if (asked < 2)
+            return 1;
+        var (first, other) = asked == 2 ? (2, down ? 1 : 4) : (4, 2);
+        return (counts & first) != 0 ? first : (counts & other) != 0 ? other : 1;
+    }
+
     /// <summary>Rotations around x, y, z in degrees, as glam's EulerRot::XYZ (x * y * z).</summary>
     public static Quaternion Euler(float x, float y, float z) =>
         Quaternion.CreateFromAxisAngle(Vector3.UnitX, Radians(x))

@@ -319,7 +319,8 @@ internal sealed unsafe class MetalRenderer3D
                 return false;
             var post = r.StartPost();
             var (plain, ground) = (r.Start(Slots.Empty), r._ground);
-            var samples = r.SampleCount(Math.Min(Add3dSettings.Samples(null), Add3dSettings.HdrSamples));
+            var asked = Add3dSettings.Samples(null);
+            var samples = r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), Add3dSettings.HdrSamples < asked);
             r._bloom = Task.Run(() =>
             {
                 Task.WaitAll(post.Select(p => p.Built).Append(plain.Built).Append(ground.Built).ToArray());
@@ -389,11 +390,13 @@ internal sealed unsafe class MetalRenderer3D
                 hdr = false;
                 Super.Log("[SkiaModel3D] the passes after the scene did not build; bloom and motion blur are off");
             }
+            // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
+            var down = hdr && Add3dSettings.HdrSamples < s.Samples;
             if (hdr)
                 s.Samples = Math.Min(s.Samples, Add3dSettings.HdrSamples);
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, down);
             Render(queue, t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -437,6 +440,7 @@ internal sealed unsafe class MetalRenderer3D
         _groundLayout.Attributes[0].Format = MTLVertexFormat.Float3;
         _groundLayout.Layouts[0].Stride = 12;
 
+        _sampleCounts = 1u | (device.SupportsTextureSampleCount(2) ? 2u : 0) | (device.SupportsTextureSampleCount(4) ? 4u : 0);
         _depthWrite = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = true });
         _depthRead = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = false });
         // Materials' textures: repeat, mipmaps. Text and fine lines on a surface at an angle (a tilted card) stay sharp,
@@ -893,17 +897,14 @@ internal sealed unsafe class MetalRenderer3D
 
     /// <summary>The sample count the device offers for <paramref name="wanted"/> (0, 2, 4): itself, else the other
     /// multisampled one, else 1.</summary>
-    int SampleCount(int wanted)
-    {
-        if (wanted < 2 || _mtl == null)
-            return 1;
-        var (asked, other) = wanted == 2 ? (2, 4) : (4, 2);
-        return _mtl.SupportsTextureSampleCount((nuint)asked) ? asked : _mtl.SupportsTextureSampleCount((nuint)other) ? other : 1;
-    }
+    int SampleCount(int wanted, bool down = false) => _mtl == null ? 1 : Math3D.SampleChoice(_sampleCounts, wanted, down);
 
-    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion)
+    /// <summary>The device's sample counts (bit n = n samples), asked once.</summary>
+    uint _sampleCounts;
+
+    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool down)
     {
-        var samples = SampleCount(samplesWanted);
+        var samples = SampleCount(samplesWanted, down);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr
             && t.Hdr == hdr && t.Motion == motion)
@@ -997,17 +998,17 @@ internal sealed unsafe class MetalRenderer3D
                 a.StoreAction = MTLStoreAction.Store;
                 return l;
             }
-            var down = new List<MtlLevel>();
+            var chain = new List<MtlLevel>();
             // The chain starts at a quarter of the size: the bright pass's 4 reads cover 4 x 4.
             int sw = w / 2, sh = h / 2;
-            while (down.Count < Renderer3D.BloomLevels && sw >= 4 && sh >= 4)
+            while (chain.Count < Renderer3D.BloomLevels && sw >= 4 && sh >= 4)
             {
                 sw /= 2;
                 sh /= 2;
-                down.Add(Level(sw, sh));
+                chain.Add(Level(sw, sh));
             }
-            t.Down = down.ToArray();
-            t.Up = down.Take(Math.Max(0, down.Count - 1)).Select(l => Level(l.W, l.H)).ToArray();
+            t.Down = chain.ToArray();
+            t.Up = chain.Take(Math.Max(0, chain.Count - 1)).Select(l => Level(l.W, l.H)).ToArray();
             if (motion)
             {
                 const int tile = Renderer3D.BlurTile, block = Renderer3D.BlurBlock;

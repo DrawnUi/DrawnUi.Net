@@ -23,6 +23,12 @@ internal static class Renderer3D
 
     public static string? BuildSlots(GRContext gr, Slots slots) => null;
 
+    public static bool PrepareBloom(GRContext gr) => false;
+
+    public static void BuildBloom(GRContext gr)
+    {
+    }
+
     public static void Release(RenderTarget target)
     {
     }
