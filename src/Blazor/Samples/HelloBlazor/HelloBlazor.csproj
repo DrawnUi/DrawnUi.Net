@@ -47,7 +47,9 @@
         <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
     </PropertyGroup>
     <ItemGroup>
-        <HelloAsset Include="$(HelloAssets)fonts\OpenSans-*.ttf;$(HelloAssets)fonts\Orbitron-*.ttf" Dir="fonts\" />
+        <HelloAsset Include="$(HelloAssets)fonts\OpenSans-*.ttf;$(HelloAssets)fonts\Orbitron-*.ttf;$(HelloAssets)fonts\NotoSansArabic-Subset.ttf" Dir="fonts\" />
+        <!-- the Text page's emoji (faces, 🌐 🚒 🙎🏽 👻 🐴 and the skin tones), HelloReact's subset: the library's FontEmoji lacks them -->
+        <HelloAsset Include="fonts\NotoColorEmoji-Hello.ttf" Dir="fonts\" />
         <HelloAsset Include="$(HelloAssets)images\**\*.*" Dir="images\%(RecursiveDir)" />
         <HelloAsset Include="$(HelloAssets)shaders\**\*.*" Dir="shaders\%(RecursiveDir)" />
         <HelloAsset Include="$(HelloAssets)anims\**\*.*" Dir="anims\%(RecursiveDir)" />

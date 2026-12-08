@@ -145,6 +145,8 @@ public class TextPage : SkiaLayer
                         Card("Right to left — Arabic, shaped and in bidirectional order · starts at the right (HorizontalTextAlignment Start)",
                             new SkiaRichLabel(Arabic)
                             {
+                                // the browser has no system fonts: the Noto Sans Arabic subset every head registers
+                                FontFamilyFallback = "FontArabic",
                                 FontSize = 15,
                                 LineSpacing = 1.3,
                                 TextColor = BodyText,
