@@ -733,7 +733,7 @@ public class SkiaShell : SkiaLayer
                             FontSize = 16,
                             VerticalOptions = LayoutOptions.Center,
                             Margin = new Thickness(8, 0, 0, 0),
-                        }.OnTapped(me => { _ = GoBackAsync(); }),
+                        }.OnHovered(HoverNavButton).OnTapped(me => { _ = GoBackAsync(); }),
 
                         new SkiaLabel(title)
                         {
@@ -755,7 +755,7 @@ public class SkiaShell : SkiaLayer
                             HorizontalOptions = LayoutOptions.End,
                             VerticalOptions = LayoutOptions.Center,
                             Margin = new Thickness(0, 0, 8, 0),
-                        }.OnTapped(me => { _ = PopToRootAsync(); }),
+                        }.OnHovered(HoverNavButton).OnTapped(me => { _ = PopToRootAsync(); }),
 
                         new SkiaLayer
                         {
@@ -771,6 +771,21 @@ public class SkiaShell : SkiaLayer
     }
 
     #endregion
+
+    /// <summary>Tint of a nav bar button (Back, Home) under the mouse.</summary>
+    public static Color NavButtonHoverColor = Colors.White.WithAlpha(0.12f);
+
+    /// <summary>Tint of a tab under the mouse.</summary>
+    public static Color TabHoverColor = Colors.White.WithAlpha(0.06f);
+
+    // the button's own shape takes the tint, so it follows its rounded corners
+    private static void HoverNavButton(SkiaButton button, bool on)
+    {
+        if (button.MainFrame == null)
+            return;
+        button.MainFrame.Background = null;
+        button.MainFrame.BackgroundColor = on ? NavButtonHoverColor : Colors.Transparent;
+    }
 
     #region Tabs
 
@@ -818,7 +833,8 @@ public class SkiaShell : SkiaLayer
                                     VerticalOptions = LayoutOptions.End,
                                 }.Adapt(m => _tabMarkers.Add(m)),
                             },
-                        }.OnTapped(me => { _ = SelectTabAsync(i); });
+                        }.OnHovered((me, on) => me.BackgroundColor = on ? TabHoverColor : null)
+                         .OnTapped(me => { _ = SelectTabAsync(i); });
                         Grid.SetColumn(cell, i);
                         return (SkiaControl)cell;
                     }).ToList(),
