@@ -131,9 +131,9 @@ public class CachedObject : ISkiaDisposable
                 LastDrawnAt = new(drawAt.X, drawAt.Y, Bounds.Width + drawAt.X, Bounds.Height + drawAt.Y);
             }
             else
-            if (Image != null)
+            if (HasImage)
             {
-                canvas.DrawImage(Image, drawAt.X, drawAt.Y, sampling, paint);
+                DrawImage(canvas, drawAt.X, drawAt.Y, paint, sampling);
                 LastDrawnAt = new(drawAt.X, drawAt.Y, Bounds.Width + drawAt.X, Bounds.Height + drawAt.Y);
             }
         }
@@ -208,9 +208,9 @@ public class CachedObject : ISkiaDisposable
                 LastDrawnAt = new(x, y, Bounds.Width + x, Bounds.Height + y);
             }
             else
-            if (Image != null)
+            if (HasImage)
             {
-                canvas.DrawImage(Image, x, y, sampling, paint);
+                DrawImage(canvas, x, y, paint, sampling);
                 LastDrawnAt = new(x, y, Bounds.Width + x, Bounds.Height + y);
 
 
@@ -236,13 +236,89 @@ public class CachedObject : ISkiaDisposable
     }
 
     public CachedObject(SkiaCacheType type, SKSurface surface, SKRect bounds, SKRect recordingArea)
+        : this(type, surface, bounds, recordingArea, default)
+    {
+    }
+
+    /// <param name="pixels">The size of the cache's own pixels when the surface was made bigger (rounded up to a size
+    /// step, see <see cref="SkiaControl.CacheSurfaceSize"/>), at its top-left; default when the surface is that size.</param>
+    public CachedObject(SkiaCacheType type, SKSurface surface, SKRect bounds, SKRect recordingArea, SKSizeI pixels)
     {
         Type = type;
         Surface = surface;
         Bounds = bounds;
         RecordingArea = recordingArea;
-        Image = surface.Snapshot();
+        // the whole surface: a part of it would be copied into a texture of its exact size
+        var snapshot = surface.Snapshot();
+        pixels = new SKSizeI(Math.Min(pixels.Width, snapshot.Width), Math.Min(pixels.Height, snapshot.Height));
+        if (pixels.Width > 0 && pixels.Height > 0 && (snapshot.Width != pixels.Width || snapshot.Height != pixels.Height))
+        {
+            _surfaceImage = snapshot;
+            _pixels = pixels;
+        }
+        else
+            _image = snapshot;
         GpuContextHandle = surface.Context?.Handle ?? IntPtr.Zero;
+    }
+
+    // An Image cache drawn into a bigger surface: the whole snapshot, its own pixels (_pixels) at the top-left. The blit
+    // takes only those; Image is a copy of exactly them, made when first read (shader effects, app code).
+    private SKImage _surfaceImage;
+    private SKSizeI _pixels;
+    private SKImage _image;
+
+    /// <summary>Has a bitmap (an Image-type cache), without making the exact-size copy <see cref="Image"/> may make.</summary>
+    public bool HasImage => _image != null || _surfaceImage != null;
+
+    void DrawImage(SKCanvas canvas, float x, float y, SKPaint paint, in SKSamplingOptions sampling)
+    {
+        // Landing 1:1 on whole device pixels (a list row scrolling), the blit takes only its own texels from the bigger
+        // bitmap. Anywhere else (turned, scaled, between pixels) the edge pixels would sample the transparent rest of the
+        // bitmap, which SkiaSharp's source rect does not keep out: that draw uses the exact-size copy, same pixels as before.
+        if (_surfaceImage != null && LandsOnWholePixels(canvas, x, y))
+        {
+            var src = SKRect.Create(_pixels.Width, _pixels.Height);
+            canvas.DrawImage(_surfaceImage, src, SKRect.Create(x, y, _pixels.Width, _pixels.Height), sampling, paint);
+            return;
+        }
+
+        var image = Image;
+        if (image != null)
+            canvas.DrawImage(image, x, y, sampling, paint);
+    }
+
+    static bool LandsOnWholePixels(SKCanvas canvas, float x, float y)
+    {
+        var m = canvas.TotalMatrix;
+        if (m.ScaleX != 1 || m.ScaleY != 1 || m.SkewX != 0 || m.SkewY != 0 || m.Persp0 != 0 || m.Persp1 != 0 || m.Persp2 != 1)
+            return false;
+        var left = x + m.TransX;
+        var top = y + m.TransY;
+        return Math.Abs(left - MathF.Round(left)) < 0.001f && Math.Abs(top - MathF.Round(top)) < 0.001f;
+    }
+
+    /// <summary>
+    /// An unchanged surface gives the same snapshot again, and SkiaSharp hands out the same SKImage for it: when
+    /// <paramref name="next"/> got this cache's snapshot, it owns it now, so disposing this cache keeps it alive.
+    /// </summary>
+    internal void ForgetSnapshotOf(CachedObject next)
+    {
+        if (_image != null && (ReferenceEquals(_image, next._image) || ReferenceEquals(_image, next._surfaceImage)))
+            _image = null;
+        if (_surfaceImage != null && (ReferenceEquals(_surfaceImage, next._surfaceImage) || ReferenceEquals(_surfaceImage, next._image)))
+            _surfaceImage = null;
+    }
+
+    SKImage CopyOwnPixels()
+    {
+        var info = new SKImageInfo(_pixels.Width, _pixels.Height, SKColorType.Rgba8888, SKAlphaType.Premul);
+        var context = Surface?.Context;
+        using var surface = (context != null ? SKSurface.Create(context, false, info) : null) ?? SKSurface.Create(info);
+        if (surface == null)
+            return null;
+        surface.Canvas.Clear(SKColors.Transparent);
+        surface.Canvas.DrawImage(_surfaceImage, 0, 0);
+        return surface.Snapshot();
     }
 
     /// <summary>
@@ -290,7 +366,19 @@ public class CachedObject : ISkiaDisposable
 
     public SKPicture Picture { get; set; }
 
-    public SKImage Image { get; set; }
+    /// <summary>
+    /// The bitmap of an Image-type cache, exactly the cache's size. Use <see cref="HasImage"/> to only check for one.
+    /// </summary>
+    public SKImage Image
+    {
+        get
+        {
+            if (_image == null && _surfaceImage != null && !IsDisposed)
+                _image = CopyOwnPixels();
+            return _image;
+        }
+        set => _image = value;
+    }
 
     /// <summary>
     /// The picture of a picture-backed cache (Operations, OperationsFull) drawn into an image, made on the first
@@ -343,13 +431,15 @@ public class CachedObject : ISkiaDisposable
             }
 
             Picture?.Dispose();
-            Image?.Dispose(); // todo crash was here
+            _image?.Dispose(); // todo crash was here
+            _surfaceImage?.Dispose();
+            _surfaceImage = null;
             _pictureImage?.Dispose();
             _pictureImage = null;
  
             Surface = null;
             Picture = null;
-            Image = null;
+            _image = null;
         }
     }
 

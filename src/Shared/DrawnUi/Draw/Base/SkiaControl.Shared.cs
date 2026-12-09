@@ -8631,7 +8631,7 @@ namespace DrawnUi.Draw
             if (EffectPostRenderers.Count == 0)
             {
                 // a picture being recorded here replays this blit later, with the sampling chosen now
-                if (cache.Image != null || cache.HasImageBlits)
+                if (cache.HasImage || cache.HasImageBlits)
                     ctx.Context.HasImageBlits = true;
 
                 // the blit paint is opaque source-over: a picture is drawn without it (no layer, see DrawPictureWithoutLayer)
@@ -8639,7 +8639,7 @@ namespace DrawnUi.Draw
                     cache.DrawPictureWithoutLayer(ctx.Context.Canvas, context.Destination);
                 else
                     cache.Draw(ctx.Context.Canvas, context.Destination, _paintCacheBlit,
-                        cache.Image != null && WillDrawDistorted(ctx.Context)
+                        cache.HasImage && WillDrawDistorted(ctx.Context)
                             ? SkiaSamplingOptions.LinearLinear
                             : SkiaSamplingOptions.NearestNoMip);
             }
