@@ -91,9 +91,6 @@ Please star ⭐ if you like it!
 ## What's New 1.10.9.12
 
   * Pictures on screen load first: a visible image already being preloaded takes the next free network slot
-
-## What's New 1.10.9.11
-
   * Lists use same speed for fling
   * A fling keeps going when LoadMore adds rows during it
   * Long feeds keep the rows on screen in place while new pages load
