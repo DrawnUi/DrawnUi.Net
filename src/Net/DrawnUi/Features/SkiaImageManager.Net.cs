@@ -49,6 +49,11 @@ public partial class SkiaImageManager : IDisposable
 
     private static LoadPriority CurrentPriority => LoadingPriority.Value ?? LoadPriority.Normal;
 
+    // the shared load's urgency (raised when a more urgent request joins it), or a fixed one for a load of its own
+    private static readonly AsyncLocal<LoadUrgency> LoadingUrgency = new();
+
+    private static LoadUrgency CurrentUrgency => LoadingUrgency.Value ?? new LoadUrgency(CurrentPriority);
+
     /// <summary>
     /// Network image loads running now, at most <see cref="MaxParallelLoads"/>.
     /// </summary>
@@ -87,7 +92,7 @@ public partial class SkiaImageManager : IDisposable
 
         var httpClient = GetHttpClient();
 
-        await NetworkQueue.WaitAsync(CurrentPriority, cancel);
+        await NetworkQueue.WaitAsync(CurrentUrgency, cancel);
         try
         {
             using var httpStream = await httpClient.GetStreamAsync(source, cancel);
@@ -236,7 +241,7 @@ public partial class SkiaImageManager : IDisposable
                 return Task.FromResult(cached);
 
             var wanted = token?.Token ?? CancellationToken.None;
-            var shared = _inFlight.Join(cacheKey, abort => LoadAndCacheAsync(source, cacheKey, priority, abort.Token), wanted, keep);
+            var shared = _inFlight.Join(cacheKey, (abort, urgency) => LoadAndCacheAsync(source, cacheKey, urgency, abort.Token), wanted, keep, priority);
             return CancelledByCancelAll(AwaitTrackedLoadAsync(shared), token);
         }
 
@@ -246,6 +251,7 @@ public partial class SkiaImageManager : IDisposable
     private static async Task<SKBitmap> LoadWithPriorityAsync(ImageSource source, LoadPriority priority, CancellationToken cancel)
     {
         LoadingPriority.Value = priority; // async method: flows into this load only, the caller's value is kept
+        LoadingUrgency.Value = null;
         return await LoadImageOnPlatformAsync(source, cancel);
     }
 
@@ -287,9 +293,10 @@ public partial class SkiaImageManager : IDisposable
         return ReuseBitmaps ? bitmap : bitmap.Copy();
     }
 
-    private async Task<SKBitmap> LoadAndCacheAsync(ImageSource source, string cacheKey, LoadPriority priority, CancellationToken cancellationToken)
+    private async Task<SKBitmap> LoadAndCacheAsync(ImageSource source, string cacheKey, LoadUrgency urgency, CancellationToken cancellationToken)
     {
-        LoadingPriority.Value = priority;
+        LoadingUrgency.Value = urgency;
+        LoadingPriority.Value = urgency.Priority;
         var bitmap = await LoadImageOnPlatformAsync(source, cancellationToken);
         if (bitmap != null && cancellationToken.IsCancellationRequested)
         {
@@ -500,7 +507,7 @@ public partial class SkiaImageManager : IDisposable
             var client = GetHttpClient();
             if (client != null)
             {
-                await NetworkQueue.WaitAsync(CurrentPriority, cancel);
+                await NetworkQueue.WaitAsync(CurrentUrgency, cancel);
                 try
                 {
                     var bytes = await client.GetByteArrayAsync(filename, cancel);
@@ -567,7 +574,7 @@ public partial class SkiaImageManager : IDisposable
             var client = GetHttpClient();
             if (client == null)
                 return null;
-            await NetworkQueue.WaitAsync(CurrentPriority, cancel);
+            await NetworkQueue.WaitAsync(CurrentUrgency, cancel);
             try
             {
                 if (SkiaImageManager.UseDiskCache)
