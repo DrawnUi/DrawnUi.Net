@@ -155,6 +155,96 @@ public class Shapes3DTests
         Assert.Equal(2 * 8 + 10 * 2, mesh.TriangleCount);
     }
 
+    /// <summary>A polygon contour: a circle of 48 corners, turning counter-clockwise on screen or not.</summary>
+    static void Ring(SKPath path, float r, bool ccw)
+    {
+        for (var i = 0; i < 48; i++)
+        {
+            var a = i * MathF.Tau / 48 * (ccw ? -1 : 1);
+            var p = new SKPoint(50 + r * MathF.Cos(a), 50 + r * MathF.Sin(a));
+            if (i == 0)
+                path.MoveTo(p);
+            else
+                path.LineTo(p);
+        }
+        path.Close();
+    }
+
+    /// <summary>
+    /// The front face covers exactly what Skia fills: points on a grid, away from the edges, are under a front
+    /// triangle when the path contains them, and only then.
+    /// </summary>
+    static void FrontMatchesFill(SKPath path, float depth)
+    {
+        var mesh = Mesh3D.Extrude(path, depth);
+        var b = path.Bounds;
+        var center = new Vector2(b.MidX, b.MidY);
+        var front = new List<(Vector2 A, Vector2 B, Vector2 C)>();
+        for (var t = 0; t + 2 < mesh.Indices.Count; t += 3)
+        {
+            var p = new[] { mesh.Positions[(int)mesh.Indices[t]], mesh.Positions[(int)mesh.Indices[t + 1]], mesh.Positions[(int)mesh.Indices[t + 2]] };
+            if (p.All(q => MathF.Abs(q.Z - depth / 2) < 1e-5f))
+                front.Add((new Vector2(p[0].X, p[0].Y), new Vector2(p[1].X, p[1].Y), new Vector2(p[2].X, p[2].Y)));
+        }
+        static float D(Vector2 o, Vector2 x, Vector2 q) => (x - o).X * (q - o).Y - (x - o).Y * (q - o).X;
+        bool Covered(Vector2 q) => front.Any(t =>
+        {
+            float s1 = D(t.A, t.B, q), s2 = D(t.B, t.C, q), s3 = D(t.C, t.A, q);
+            return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0);
+        });
+        int bad = 0, solid = 0;
+        var e = 0.012f * MathF.Max(b.Width, b.Height);
+        for (var i = 0; i < 120; i++)
+        for (var j = 0; j < 120; j++)
+        {
+            float x = b.Left + b.Width * (i + 0.5f) / 120, y = b.Top + b.Height * (j + 0.5f) / 120;
+            var want = path.Contains(x, y);
+            // Points near an edge differ by the curves' steps: skipped.
+            if (path.Contains(x - e, y) != want || path.Contains(x + e, y) != want || path.Contains(x, y - e) != want || path.Contains(x, y + e) != want)
+                continue;
+            if (want)
+                solid++;
+            if (Covered(new Vector2(x - center.X, center.Y - y)) != want)
+                bad++;
+        }
+        Assert.True(solid > 0 && bad == 0, $"{bad} of the grid points differ, {solid} solid");
+    }
+
+    [Fact]
+    public void An_o_is_cut_through_by_either_fill_rule()
+    {
+        // Nonzero: the inner circle turns the other way. Even-odd: either way.
+        foreach (var (fill, innerCcw) in new[] { (SKPathFillType.Winding, true), (SKPathFillType.EvenOdd, false), (SKPathFillType.EvenOdd, true) })
+        {
+            using var path = new SKPath { FillType = fill };
+            Ring(path, 40, false);
+            Ring(path, 22, innerCcw);
+            FrontMatchesFill(path, 10);
+            var mesh = Mesh3D.Extrude(path, 10);
+            Assert.True(FacesOutward(mesh), fill.ToString());
+            // Walls inside the hole face its middle.
+            var inner = Enumerable.Range(0, mesh.Positions.Count)
+                .Where(i => mesh.Normals[i].Z == 0 && new Vector2(mesh.Positions[i].X, mesh.Positions[i].Y).Length() < 30).ToList();
+            Assert.True(inner.Count >= 48 * 4, "the hole has its walls");
+            Assert.All(inner, i => Assert.True(mesh.Positions[i].X * mesh.Normals[i].X + mesh.Positions[i].Y * mesh.Normals[i].Y < 0));
+        }
+        // Nonzero with both circles turning the same way: one filled disc, no inner walls.
+        using var disc = new SKPath();
+        Ring(disc, 40, false);
+        Ring(disc, 22, false);
+        FrontMatchesFill(disc, 10);
+        Assert.Equal(2 * 46 + 48 * 2, Mesh3D.Extrude(disc, 10).TriangleCount);
+    }
+
+    [Fact]
+    public void The_drawnui_wordmark_keeps_its_letters_open()
+    {
+        using var path = SKPath.ParseSvgPathData(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Assets", "Add3d", "drawnui_wordmark.svgpath")).Trim());
+        Assert.NotNull(path);
+        FrontMatchesFill(path, 4);
+        Assert.True(FacesOutward(Mesh3D.Extrude(path, 4)));
+    }
+
     [Fact]
     public void Parts_become_named_nodes_and_materials()
     {
