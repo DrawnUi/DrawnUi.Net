@@ -17,7 +17,7 @@ items:
   type: Struct
   source:
     id: ChainEffectResult
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -47,7 +47,7 @@ items:
   type: Property
   source:
     id: DrawnControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Method
   source:
     id: Create
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -104,7 +104,7 @@ items:
   type: Property
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ChainEffectResult.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui

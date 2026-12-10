@@ -8,6 +8,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheValidityType.EffectsMarginMismatch
   - DrawnUi.Draw.SkiaControl.CacheValidityType.GraphicContextMismatch
   - DrawnUi.Draw.SkiaControl.CacheValidityType.Missing
+  - DrawnUi.Draw.SkiaControl.CacheValidityType.OpacityMismatch
   - DrawnUi.Draw.SkiaControl.CacheValidityType.SamplingMismatch
   - DrawnUi.Draw.SkiaControl.CacheValidityType.SizeMismatch
   - DrawnUi.Draw.SkiaControl.CacheValidityType.Valid
@@ -20,8 +21,8 @@ items:
   type: Enum
   source:
     id: CacheValidityType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1469
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1477
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -43,8 +44,8 @@ items:
   type: Field
   source:
     id: Valid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1471
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1479
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -65,8 +66,8 @@ items:
   type: Field
   source:
     id: Missing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1472
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1480
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -87,8 +88,8 @@ items:
   type: Field
   source:
     id: SizeMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1473
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1481
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -109,8 +110,8 @@ items:
   type: Field
   source:
     id: GraphicContextMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1474
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1482
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -131,8 +132,8 @@ items:
   type: Field
   source:
     id: EffectsMarginMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1480
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1488
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -158,8 +159,8 @@ items:
   type: Field
   source:
     id: SamplingMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1486
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1494
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -170,6 +171,30 @@ items:
   example: []
   syntax:
     content: SamplingMismatch = 5
+    return:
+      type: DrawnUi.Draw.SkiaControl.CacheValidityType
+- uid: DrawnUi.Draw.SkiaControl.CacheValidityType.OpacityMismatch
+  commentId: F:DrawnUi.Draw.SkiaControl.CacheValidityType.OpacityMismatch
+  id: OpacityMismatch
+  parent: DrawnUi.Draw.SkiaControl.CacheValidityType
+  langs:
+  - csharp
+  - vb
+  name: OpacityMismatch
+  nameWithType: SkiaControl.CacheValidityType.OpacityMismatch
+  fullName: DrawnUi.Draw.SkiaControl.CacheValidityType.OpacityMismatch
+  type: Field
+  source:
+    id: OpacityMismatch
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1497
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: A picture was recorded with another folded opacity (see <xref href="DrawnUi.Draw.SkiaControl.FoldsOpacity" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: OpacityMismatch = 6
     return:
       type: DrawnUi.Draw.SkiaControl.CacheValidityType
 references:
@@ -308,3 +333,17 @@ references:
   - uid: DrawnUi.Draw.SkiaControl.CacheValidityType
     name: CacheValidityType
     href: DrawnUi.Draw.SkiaControl.CacheValidityType.html
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl
+  commentId: T:DrawnUi.Draw.SkiaControl
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.SkiaControl.html
+  name: SkiaControl
+  nameWithType: SkiaControl
+  fullName: DrawnUi.Draw.SkiaControl

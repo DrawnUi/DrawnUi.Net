@@ -23,7 +23,7 @@ items:
   type: Class
   source:
     id: FrameTimeInterpolator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -58,7 +58,7 @@ items:
   type: Property
   source:
     id: TargetFps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +85,7 @@ items:
   type: Property
   source:
     id: FpsBuffer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -112,7 +112,7 @@ items:
   type: Property
   source:
     id: LastFrameStep
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Property
   source:
     id: IsSkippingFrames
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -162,7 +162,7 @@ items:
   type: Property
   source:
     id: ShouldReduceQuality
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -187,7 +187,7 @@ items:
   type: Method
   source:
     id: GetDeltaTimeFromDelta
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -224,7 +224,7 @@ items:
   type: Method
   source:
     id: GetDeltaTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -261,7 +261,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 178
   assemblies:
   - DrawnUi.Maui
@@ -285,7 +285,7 @@ items:
   type: Property
   source:
     id: Instance
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\FrameTimeInterpolator.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui

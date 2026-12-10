@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: MauiEditor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -321,7 +321,7 @@ items:
   type: Property
   source:
     id: NeededHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -349,7 +349,7 @@ items:
   type: Method
   source:
     id: Measure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -403,7 +403,7 @@ items:
   type: Method
   source:
     id: ArrangeOverride
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -436,7 +436,7 @@ items:
   type: Field
   source:
     id: MaxLinesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -459,7 +459,7 @@ items:
   type: Property
   source:
     id: MaxLines
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -486,7 +486,7 @@ items:
   type: Field
   source:
     id: ReturnTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -509,7 +509,7 @@ items:
   type: Property
   source:
     id: ReturnType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui

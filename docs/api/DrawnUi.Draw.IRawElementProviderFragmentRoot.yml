@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IRawElementProviderFragmentRoot
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -69,7 +69,7 @@ items:
   type: Method
   source:
     id: ElementProviderFromPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -101,7 +101,7 @@ items:
   type: Method
   source:
     id: GetFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui

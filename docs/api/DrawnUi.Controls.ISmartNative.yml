@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: ISmartNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -38,7 +38,7 @@ items:
   type: Property
   source:
     id: NeededHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\MauiEditor.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

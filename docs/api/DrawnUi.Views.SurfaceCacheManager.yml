@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: SurfaceCacheManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Property
   source:
     id: MaxPooledBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Property
   source:
     id: PooledBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -107,7 +107,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -135,7 +135,7 @@ items:
   type: Method
   source:
     id: GetSurface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -167,7 +167,7 @@ items:
   type: Method
   source:
     id: ReturnSurface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 175
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: PerpetualPendulumAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PerpetualPendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\PerpetualPendulumAnimator.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +110,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PerpetualPendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\PerpetualPendulumAnimator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -140,7 +140,7 @@ items:
   type: Method
   source:
     id: CreatePendulum
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PerpetualPendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\PerpetualPendulumAnimator.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui

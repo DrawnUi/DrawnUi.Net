@@ -65,7 +65,7 @@ items:
   type: Class
   source:
     id: SnappingLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -903,6 +903,10 @@ items:
   - DrawnUi.Draw.SkiaControl.FindRenderedNode(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1359,7 +1363,7 @@ items:
   type: Event
   source:
     id: ViewportReady
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1382,7 +1386,7 @@ items:
   type: Event
   source:
     id: TransitionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1405,7 +1409,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1433,7 +1437,7 @@ items:
   type: Property
   source:
     id: ContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1460,7 +1464,7 @@ items:
   type: Method
   source:
     id: ClampOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1494,7 +1498,7 @@ items:
   type: Method
   source:
     id: ClampOffsetWithRubberBand
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1531,7 +1535,7 @@ items:
   type: Property
   source:
     id: Viewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui
@@ -1558,7 +1562,7 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -1584,7 +1588,7 @@ items:
   type: Property
   source:
     id: SnapPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1609,7 +1613,7 @@ items:
   type: Method
   source:
     id: FindNearestAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1636,7 +1640,7 @@ items:
   type: Method
   source:
     id: FindNearestAnchorInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1665,7 +1669,7 @@ items:
   type: Method
   source:
     id: SelectNextAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -1699,7 +1703,7 @@ items:
   type: Property
   source:
     id: SnapDistanceRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui
@@ -1726,7 +1730,7 @@ items:
   type: Property
   source:
     id: SnapVelocityThreshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1758,7 +1762,7 @@ items:
   type: Method
   source:
     id: ScrollToNearestAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1785,7 +1789,7 @@ items:
   type: Property
   source:
     id: CanAnimate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 175
   assemblies:
   - DrawnUi.Maui
@@ -1810,7 +1814,7 @@ items:
   type: Property
   source:
     id: ScrollLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1835,7 +1839,7 @@ items:
   type: Field
   source:
     id: VectorAnimatorSpring
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -1858,7 +1862,7 @@ items:
   type: Field
   source:
     id: AnimatorRange
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -1881,7 +1885,7 @@ items:
   type: Property
   source:
     id: CurrentSnap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1906,7 +1910,7 @@ items:
   type: Method
   source:
     id: GetAutoVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 208
   assemblies:
   - DrawnUi.Maui
@@ -1937,7 +1941,7 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -1974,7 +1978,7 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 318
   assemblies:
   - DrawnUi.Maui
@@ -1999,7 +2003,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -2026,7 +2030,7 @@ items:
   type: Method
   source:
     id: SendScrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 336
   assemblies:
   - DrawnUi.Maui
@@ -2048,7 +2052,7 @@ items:
   type: Event
   source:
     id: Scrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 341
   assemblies:
   - DrawnUi.Maui
@@ -2071,7 +2075,7 @@ items:
   type: Method
   source:
     id: CheckTransitionEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 343
   assemblies:
   - DrawnUi.Maui
@@ -2095,7 +2099,7 @@ items:
   type: Property
   source:
     id: CurrentPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -2120,7 +2124,7 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -2142,7 +2146,7 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -2170,7 +2174,7 @@ items:
   type: Field
   source:
     id: AnimatedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 376
   assemblies:
   - DrawnUi.Maui
@@ -2193,7 +2197,7 @@ items:
   type: Property
   source:
     id: Animated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 382
   assemblies:
   - DrawnUi.Maui
@@ -2218,7 +2222,7 @@ items:
   type: Method
   source:
     id: NeedApplyOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 389
   assemblies:
   - DrawnUi.Maui
@@ -2250,7 +2254,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 397
   assemblies:
   - DrawnUi.Maui
@@ -2273,7 +2277,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 406
   assemblies:
   - DrawnUi.Maui
@@ -2300,7 +2304,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui
@@ -2327,7 +2331,7 @@ items:
   type: Field
   source:
     id: IgnoreWrongDirectionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 415
   assemblies:
   - DrawnUi.Maui
@@ -2350,7 +2354,7 @@ items:
   type: Property
   source:
     id: IgnoreWrongDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 424
   assemblies:
   - DrawnUi.Maui
@@ -2377,7 +2381,7 @@ items:
   type: Field
   source:
     id: BouncesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 431
   assemblies:
   - DrawnUi.Maui
@@ -2400,7 +2404,7 @@ items:
   type: Property
   source:
     id: Bounces
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 437
   assemblies:
   - DrawnUi.Maui
@@ -2425,7 +2429,7 @@ items:
   type: Field
   source:
     id: TransitionDirectionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 444
   assemblies:
   - DrawnUi.Maui
@@ -2448,7 +2452,7 @@ items:
   type: Property
   source:
     id: TransitionDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 450
   assemblies:
   - DrawnUi.Maui
@@ -2473,7 +2477,7 @@ items:
   type: Field
   source:
     id: InTransitionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 456
   assemblies:
   - DrawnUi.Maui
@@ -2496,7 +2500,7 @@ items:
   type: Property
   source:
     id: InTransition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 470
   assemblies:
   - DrawnUi.Maui
@@ -2521,7 +2525,7 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 480
   assemblies:
   - DrawnUi.Maui
@@ -2548,7 +2552,7 @@ items:
   type: Field
   source:
     id: RubberDampingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 490
   assemblies:
   - DrawnUi.Maui
@@ -2571,7 +2575,7 @@ items:
   type: Property
   source:
     id: RubberDamping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 499
   assemblies:
   - DrawnUi.Maui
@@ -2598,7 +2602,7 @@ items:
   type: Field
   source:
     id: AutoVelocityMultiplyPtsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 505
   assemblies:
   - DrawnUi.Maui
@@ -2621,7 +2625,7 @@ items:
   type: Property
   source:
     id: AutoVelocityMultiplyPts
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 515
   assemblies:
   - DrawnUi.Maui
@@ -2651,7 +2655,7 @@ items:
   type: Field
   source:
     id: RubberEffectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 521
   assemblies:
   - DrawnUi.Maui
@@ -2674,7 +2678,7 @@ items:
   type: Property
   source:
     id: RubberEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 530
   assemblies:
   - DrawnUi.Maui
@@ -19714,6 +19718,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl

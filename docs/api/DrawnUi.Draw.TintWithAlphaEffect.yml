@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: TintWithAlphaEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -98,7 +98,7 @@ items:
   type: Field
   source:
     id: ColorTintProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -121,7 +121,7 @@ items:
   type: Property
   source:
     id: ColorTint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -146,7 +146,7 @@ items:
   type: Field
   source:
     id: AlphaProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -169,7 +169,7 @@ items:
   type: Property
   source:
     id: Alpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -194,7 +194,7 @@ items:
   type: Field
   source:
     id: EffectBlendModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -217,7 +217,7 @@ items:
   type: Property
   source:
     id: EffectBlendMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -242,7 +242,7 @@ items:
   type: Method
   source:
     id: CreateFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -271,7 +271,7 @@ items:
   type: Property
   source:
     id: NeedApply
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\TintWithAlphaEffect.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui

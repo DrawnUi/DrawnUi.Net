@@ -23,7 +23,7 @@ items:
   type: Enum
   source:
     id: SkiaCacheType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 3
   assemblies:
   - DrawnUi.Maui
@@ -46,7 +46,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Field
   source:
     id: Auto
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -94,7 +94,7 @@ items:
   type: Field
   source:
     id: Operations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -121,7 +121,7 @@ items:
   type: Field
   source:
     id: OperationsFull
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Field
   source:
     id: Image
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -179,7 +179,7 @@ items:
   type: Field
   source:
     id: ImageDoubleBuffered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -203,7 +203,7 @@ items:
   type: Field
   source:
     id: ImageComposite
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -236,7 +236,7 @@ items:
   type: Field
   source:
     id: ImageCompositeGPU
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -271,7 +271,7 @@ items:
   type: Field
   source:
     id: GPU
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaCacheType.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui

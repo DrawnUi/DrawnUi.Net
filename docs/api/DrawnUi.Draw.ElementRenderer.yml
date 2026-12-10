@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: ElementRenderer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -102,7 +102,7 @@ items:
   type: Field
   source:
     id: Element
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: PaintWithOpacity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -154,7 +154,7 @@ items:
   type: Method
   source:
     id: CreateRenderObject
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ElementRenderer.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui

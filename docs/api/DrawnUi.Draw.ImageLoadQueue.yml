@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: ImageLoadQueue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -59,7 +59,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -89,7 +89,7 @@ items:
   type: Property
   source:
     id: RunningCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -116,7 +116,7 @@ items:
   type: Property
   source:
     id: QueuedCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Method
   source:
     id: WaitAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -174,7 +174,7 @@ items:
   type: Method
   source:
     id: CancelWaiting
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -198,7 +198,7 @@ items:
   type: Method
   source:
     id: Release
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\ImageLoadQueue.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui

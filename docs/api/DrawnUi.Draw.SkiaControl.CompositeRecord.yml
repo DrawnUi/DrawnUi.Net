@@ -19,7 +19,7 @@ items:
   type: Struct
   source:
     id: CompositeRecord
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -89,7 +89,7 @@ items:
   type: Property
   source:
     id: Partial
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -118,7 +118,7 @@ items:
   type: Property
   source:
     id: Redrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -145,7 +145,7 @@ items:
   type: Property
   source:
     id: Areas
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -175,7 +175,7 @@ items:
   type: Property
   source:
     id: Changed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui

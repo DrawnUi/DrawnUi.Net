@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: CachedGradient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedGradient.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +55,7 @@ items:
   type: Property
   source:
     id: Gradient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedGradient.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedGradient.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui

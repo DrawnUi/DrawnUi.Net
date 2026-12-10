@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: SortedGestureListeners
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +55,7 @@ items:
   type: Field
   source:
     id: _dic
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Property
   source:
     id: Sorted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Field
   source:
     id: _isDirty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -126,7 +126,7 @@ items:
   type: Method
   source:
     id: GetListeners
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -150,7 +150,7 @@ items:
   type: Method
   source:
     id: Add
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -175,7 +175,7 @@ items:
   type: Method
   source:
     id: Remove
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -200,7 +200,7 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -222,7 +222,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SortedGestureListeners.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui

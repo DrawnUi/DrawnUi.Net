@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IStateEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IStateEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IStateEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -44,7 +44,7 @@ items:
   type: Method
   source:
     id: UpdateState
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IStateEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IStateEffect.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui

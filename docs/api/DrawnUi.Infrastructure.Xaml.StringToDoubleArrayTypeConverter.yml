@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: StringToDoubleArrayTypeConverter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\StringToDoubleArrayTypeConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\StringToDoubleArrayTypeConverter.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Method
   source:
     id: CanConvertFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\StringToDoubleArrayTypeConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\StringToDoubleArrayTypeConverter.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -121,7 +121,7 @@ items:
   type: Method
   source:
     id: ConvertFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\StringToDoubleArrayTypeConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\StringToDoubleArrayTypeConverter.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui

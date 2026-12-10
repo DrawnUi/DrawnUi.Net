@@ -20,7 +20,7 @@ items:
   type: Struct
   source:
     id: Spring
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Property
   source:
     id: Mass
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Property
   source:
     id: Stiffness
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Property
   source:
     id: DampingRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -128,7 +128,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -160,7 +160,7 @@ items:
   type: Property
   source:
     id: Damped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -185,7 +185,7 @@ items:
   type: Property
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\Spring.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\Spring.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: CacheSharingType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\CacheSharingType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\CacheSharingType.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -44,7 +44,7 @@ items:
   type: Field
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\CacheSharingType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\CacheSharingType.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -68,7 +68,7 @@ items:
   type: Field
   source:
     id: Shared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\CacheSharingType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\CacheSharingType.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui

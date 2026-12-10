@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: DrawnExtensions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +55,7 @@ items:
   type: Property
   source:
     id: StartupSettings
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -81,7 +81,7 @@ items:
   type: Method
   source:
     id: UseDrawnUi
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -111,8 +111,8 @@ items:
   type: Method
   source:
     id: AddFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 438
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 442
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -148,8 +148,8 @@ items:
   type: Method
   source:
     id: AddFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 448
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -185,8 +185,8 @@ items:
   type: Method
   source:
     id: AnimateRangeAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 462
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -228,8 +228,8 @@ items:
   type: Method
   source:
     id: BackgroundColorToAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 496
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 500
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -267,8 +267,8 @@ items:
   type: Method
   source:
     id: TextColorToAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 540
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 544
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -306,8 +306,8 @@ items:
   type: Method
   source:
     id: GetVelocityRatioForChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 585
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 589
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -336,8 +336,8 @@ items:
   type: Method
   source:
     id: IsSameAs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 614
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 618
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -369,8 +369,8 @@ items:
   type: Method
   source:
     id: IsSameAs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 619
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 623
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

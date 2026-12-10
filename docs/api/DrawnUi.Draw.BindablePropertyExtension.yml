@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: BindablePropertyExtension
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Property
   source:
     id: Name
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Property
   source:
     id: Type
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Method
   source:
     id: ProvideValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\BindablePropertyExtension.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui

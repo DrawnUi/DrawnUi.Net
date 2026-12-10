@@ -23,7 +23,7 @@ items:
   type: Enum
   source:
     id: ShapeType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -46,7 +46,7 @@ items:
   type: Field
   source:
     id: Rectangle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Field
   source:
     id: Circle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -92,7 +92,7 @@ items:
   type: Field
   source:
     id: Ellipse
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Field
   source:
     id: Arc
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -136,7 +136,7 @@ items:
   type: Field
   source:
     id: Squricle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -160,7 +160,7 @@ items:
   type: Field
   source:
     id: Path
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -184,7 +184,7 @@ items:
   type: Field
   source:
     id: Polygon
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -208,7 +208,7 @@ items:
   type: Field
   source:
     id: Line
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -232,7 +232,7 @@ items:
   type: Field
   source:
     id: Custom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ShapeType.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui

@@ -18,7 +18,7 @@ items:
   type: Enum
   source:
     id: PresetType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 398
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 400
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Field
   source:
     id: Scale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 401
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +85,7 @@ items:
   type: Field
   source:
     id: Rotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 402
   assemblies:
   - DrawnUi.Maui
@@ -107,7 +107,7 @@ items:
   type: Field
   source:
     id: Alpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 403
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: DeviceRotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceRotation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceRotation.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -39,7 +39,7 @@ items:
   type: Field
   source:
     id: Portrait
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceRotation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceRotation.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Field
   source:
     id: Landscape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceRotation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceRotation.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui

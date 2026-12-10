@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IDampingTimingParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IDampingTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Interfaces\IDampingTimingParameters.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Method
   source:
     id: AmplitudeAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IDampingTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Interfaces\IDampingTimingParameters.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

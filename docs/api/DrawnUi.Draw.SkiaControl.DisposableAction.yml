@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: DisposableAction
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 7333
   assemblies:
   - DrawnUi.Maui
@@ -51,7 +51,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 7337
   assemblies:
   - DrawnUi.Maui
@@ -79,7 +79,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 7341
   assemblies:
   - DrawnUi.Maui

@@ -50,7 +50,7 @@ items:
   type: Class
   source:
     id: SkiaGradient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +111,7 @@ items:
   type: Property
   source:
     id: Parent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -136,7 +136,7 @@ items:
   type: Method
   source:
     id: Clone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Method
   source:
     id: FromBrush
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Method
   source:
     id: LinearGradientAngleToPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -222,7 +222,7 @@ items:
   type: Property
   source:
     id: Version
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -252,7 +252,7 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -295,7 +295,7 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -331,7 +331,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -364,7 +364,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -399,7 +399,7 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 214
   assemblies:
   - DrawnUi.Maui
@@ -427,7 +427,7 @@ items:
   type: Operator
   source:
     id: op_Equality
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -459,7 +459,7 @@ items:
   type: Operator
   source:
     id: op_Inequality
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 252
   assemblies:
   - DrawnUi.Maui
@@ -491,7 +491,7 @@ items:
   type: Field
   source:
     id: AngleProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 359
   assemblies:
   - DrawnUi.Maui
@@ -514,7 +514,7 @@ items:
   type: Property
   source:
     id: Angle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 366
   assemblies:
   - DrawnUi.Maui
@@ -539,7 +539,7 @@ items:
   type: Field
   source:
     id: TypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 384
   assemblies:
   - DrawnUi.Maui
@@ -562,7 +562,7 @@ items:
   type: Property
   source:
     id: Type
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -587,7 +587,7 @@ items:
   type: Field
   source:
     id: BlendModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 393
   assemblies:
   - DrawnUi.Maui
@@ -610,7 +610,7 @@ items:
   type: Property
   source:
     id: BlendMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 397
   assemblies:
   - DrawnUi.Maui
@@ -635,7 +635,7 @@ items:
   type: Field
   source:
     id: TileModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 403
   assemblies:
   - DrawnUi.Maui
@@ -658,7 +658,7 @@ items:
   type: Property
   source:
     id: TileMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 406
   assemblies:
   - DrawnUi.Maui
@@ -683,7 +683,7 @@ items:
   type: Field
   source:
     id: LightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui
@@ -706,7 +706,7 @@ items:
   type: Property
   source:
     id: Light
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 415
   assemblies:
   - DrawnUi.Maui
@@ -731,7 +731,7 @@ items:
   type: Field
   source:
     id: OpacityProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 421
   assemblies:
   - DrawnUi.Maui
@@ -754,7 +754,7 @@ items:
   type: Property
   source:
     id: Opacity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 425
   assemblies:
   - DrawnUi.Maui
@@ -779,7 +779,7 @@ items:
   type: Field
   source:
     id: StartXRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 431
   assemblies:
   - DrawnUi.Maui
@@ -802,7 +802,7 @@ items:
   type: Property
   source:
     id: StartXRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 433
   assemblies:
   - DrawnUi.Maui
@@ -827,7 +827,7 @@ items:
   type: Field
   source:
     id: StartYRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 439
   assemblies:
   - DrawnUi.Maui
@@ -850,7 +850,7 @@ items:
   type: Property
   source:
     id: StartYRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 441
   assemblies:
   - DrawnUi.Maui
@@ -875,7 +875,7 @@ items:
   type: Field
   source:
     id: EndXRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 447
   assemblies:
   - DrawnUi.Maui
@@ -898,7 +898,7 @@ items:
   type: Property
   source:
     id: EndXRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 449
   assemblies:
   - DrawnUi.Maui
@@ -923,7 +923,7 @@ items:
   type: Field
   source:
     id: EndYRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 455
   assemblies:
   - DrawnUi.Maui
@@ -946,7 +946,7 @@ items:
   type: Property
   source:
     id: EndYRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 457
   assemblies:
   - DrawnUi.Maui
@@ -971,7 +971,7 @@ items:
   type: Field
   source:
     id: ColorsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 466
   assemblies:
   - DrawnUi.Maui
@@ -994,7 +994,7 @@ items:
   type: Property
   source:
     id: Colors
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 481
   assemblies:
   - DrawnUi.Maui
@@ -1019,7 +1019,7 @@ items:
   type: Field
   source:
     id: ColorPositionsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 528
   assemblies:
   - DrawnUi.Maui
@@ -1042,7 +1042,7 @@ items:
   type: Property
   source:
     id: ColorPositions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaGradient.cs
     startLine: 543
   assemblies:
   - DrawnUi.Maui

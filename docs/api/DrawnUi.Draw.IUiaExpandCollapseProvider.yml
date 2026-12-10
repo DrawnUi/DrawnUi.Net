@@ -17,7 +17,7 @@ items:
   type: Interface
   source:
     id: IUiaExpandCollapseProvider
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 132
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Method
   source:
     id: Expand
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -92,7 +92,7 @@ items:
   type: Method
   source:
     id: Collapse
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Property
   source:
     id: ExpandCollapseState
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui

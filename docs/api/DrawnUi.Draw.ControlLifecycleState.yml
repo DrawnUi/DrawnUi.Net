@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: ControlLifecycleState
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Field
   source:
     id: Instantiated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Field
   source:
     id: Initialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: Destroyed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\ControlLifecycleState.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui

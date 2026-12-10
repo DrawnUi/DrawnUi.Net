@@ -28,7 +28,7 @@ items:
   type: Class
   source:
     id: DecelerationTimingVectorParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Property
   source:
     id: InitialValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -88,7 +88,7 @@ items:
   type: Property
   source:
     id: InitialVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -113,7 +113,7 @@ items:
   type: Property
   source:
     id: DecelerationRate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -138,7 +138,7 @@ items:
   type: Property
   source:
     id: DecelerationK
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -163,7 +163,7 @@ items:
   type: Property
   source:
     id: Threshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -188,7 +188,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -222,7 +222,7 @@ items:
   type: Property
   source:
     id: Destination
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -247,7 +247,7 @@ items:
   type: Property
   source:
     id: DurationSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -275,7 +275,7 @@ items:
   type: Method
   source:
     id: ValueAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -311,7 +311,7 @@ items:
   type: Method
   source:
     id: VelocityAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -341,7 +341,7 @@ items:
   type: Method
   source:
     id: DurationToValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -368,7 +368,7 @@ items:
   type: Method
   source:
     id: VelocityTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -402,7 +402,7 @@ items:
   type: Method
   source:
     id: VelocityToZero
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -438,7 +438,7 @@ items:
   type: Method
   source:
     id: DistanceToSegment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\DecelerationTimingVectorParameters.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui

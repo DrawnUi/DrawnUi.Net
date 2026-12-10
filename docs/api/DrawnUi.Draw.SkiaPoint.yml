@@ -27,7 +27,7 @@ items:
   type: Class
   source:
     id: SkiaPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -87,7 +87,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -112,7 +112,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Field
   source:
     id: XProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Property
   source:
     id: X
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -190,7 +190,7 @@ items:
   type: Field
   source:
     id: YProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -213,7 +213,7 @@ items:
   type: Property
   source:
     id: Y
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -238,7 +238,7 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -281,7 +281,7 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -317,7 +317,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -350,7 +350,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -385,7 +385,7 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -413,7 +413,7 @@ items:
   type: Operator
   source:
     id: op_Equality
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -445,7 +445,7 @@ items:
   type: Operator
   source:
     id: op_Inequality
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\SkiaPoint.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui

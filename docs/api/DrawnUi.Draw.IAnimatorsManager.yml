@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IAnimatorsManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IAnimatorsManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IAnimatorsManager.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Method
   source:
     id: AddAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IAnimatorsManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IAnimatorsManager.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -66,7 +66,7 @@ items:
   type: Method
   source:
     id: RemoveAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IAnimatorsManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IAnimatorsManager.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui

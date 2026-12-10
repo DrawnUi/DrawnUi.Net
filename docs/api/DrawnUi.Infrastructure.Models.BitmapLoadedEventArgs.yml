@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: BitmapLoadedEventArgs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
     startLine: 3
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -83,7 +83,7 @@ items:
   type: Property
   source:
     id: Bitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui

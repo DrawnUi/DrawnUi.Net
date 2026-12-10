@@ -15,7 +15,7 @@ items:
   type: Class
   source:
     id: ButtonLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -145,6 +145,7 @@ items:
   - DrawnUi.Draw.SkiaLabel.OnWillDisposeWithChildren
   - DrawnUi.Draw.SkiaLabel.Paint(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaLabel.SetupDefaultPaint(System.Single)
+  - DrawnUi.Draw.SkiaLabel.FoldsOpacity
   - DrawnUi.Draw.SkiaLabel.DrawCharacter(SkiaSharp.SKCanvas,System.Int32,System.Int32,System.ReadOnlySpan{System.Char},System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaLabel.DrawLines(DrawnUi.Draw.DrawingContext,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPoint,System.Collections.Generic.IEnumerable{DrawnUi.Draw.TextLine})
   - DrawnUi.Draw.SkiaLabel.DrawText(SkiaSharp.SKCanvas,System.Single,System.Single,System.String,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,System.Single)
@@ -851,6 +852,9 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1312,7 +1316,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -3217,6 +3221,13 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
   - name: )
+- uid: DrawnUi.Draw.SkiaLabel.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaLabel.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaLabel
+  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaLabel.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaLabel.FoldsOpacity
 - uid: DrawnUi.Draw.SkiaLabel.DrawCharacter(SkiaSharp.SKCanvas,System.Int32,System.Int32,System.ReadOnlySpan{System.Char},System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKRect,System.Single)
   commentId: M:DrawnUi.Draw.SkiaLabel.DrawCharacter(SkiaSharp.SKCanvas,System.Int32,System.Int32,System.ReadOnlySpan{System.Char},System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKRect,System.Single)
   parent: DrawnUi.Draw.SkiaLabel
@@ -18381,6 +18392,83 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl

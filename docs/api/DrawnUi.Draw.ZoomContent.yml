@@ -47,7 +47,7 @@ items:
   type: Class
   source:
     id: ZoomContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -906,6 +906,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1364,7 +1368,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1389,7 +1393,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1414,7 +1418,7 @@ items:
   type: Field
   source:
     id: PanningModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1437,7 +1441,7 @@ items:
   type: Property
   source:
     id: PanningMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1462,7 +1466,7 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1485,7 +1489,7 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1510,7 +1514,7 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1533,7 +1537,7 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1558,7 +1562,7 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1581,7 +1585,7 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1606,7 +1610,7 @@ items:
   type: Field
   source:
     id: ZoomSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1629,7 +1633,7 @@ items:
   type: Property
   source:
     id: ZoomSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1656,7 +1660,7 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1679,7 +1683,7 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1704,7 +1708,7 @@ items:
   type: Field
   source:
     id: PanSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1727,7 +1731,7 @@ items:
   type: Property
   source:
     id: PanSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1752,7 +1756,7 @@ items:
   type: Field
   source:
     id: InvertPanProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui
@@ -1775,7 +1779,7 @@ items:
   type: Property
   source:
     id: InvertPan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1805,7 +1809,7 @@ items:
   type: Method
   source:
     id: ScalePixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -1835,7 +1839,7 @@ items:
   type: Method
   source:
     id: ScalePoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -1865,7 +1869,7 @@ items:
   type: Field
   source:
     id: ContentScaledRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1888,7 +1892,7 @@ items:
   type: Method
   source:
     id: ComputeContentScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -1927,7 +1931,7 @@ items:
   type: Method
   source:
     id: DrawViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1962,7 +1966,7 @@ items:
   type: Field
   source:
     id: _pinchCenter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 313
   assemblies:
   - DrawnUi.Maui
@@ -1985,7 +1989,7 @@ items:
   type: Field
   source:
     id: OffsetImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -2010,7 +2014,7 @@ items:
   type: Field
   source:
     id: _panStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -2033,7 +2037,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 330
   assemblies:
   - DrawnUi.Maui
@@ -2064,7 +2068,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 500
   assemblies:
   - DrawnUi.Maui
@@ -2086,7 +2090,7 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 510
   assemblies:
   - DrawnUi.Maui
@@ -2116,7 +2120,7 @@ items:
   type: Field
   source:
     id: _animatorValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 571
   assemblies:
   - DrawnUi.Maui
@@ -2139,7 +2143,7 @@ items:
   type: Field
   source:
     id: LastValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 576
   assemblies:
   - DrawnUi.Maui
@@ -2164,7 +2168,7 @@ items:
   type: Field
   source:
     id: Value
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 578
   assemblies:
   - DrawnUi.Maui
@@ -2187,7 +2191,7 @@ items:
   type: Method
   source:
     id: InitializeAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 580
   assemblies:
   - DrawnUi.Maui
@@ -19289,6 +19293,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl

@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: SKMeshMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: Triangles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -65,7 +65,7 @@ items:
   type: Field
   source:
     id: TriangleStrip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: UiaProviderOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -49,7 +49,7 @@ items:
   type: Field
   source:
     id: ServerSideProvider
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -71,7 +71,7 @@ items:
   type: Field
   source:
     id: UseComThreading
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui

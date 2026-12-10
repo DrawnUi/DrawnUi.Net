@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: DragForce
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 317
   assemblies:
   - DrawnUi.Maui
@@ -54,7 +54,7 @@ items:
   type: Method
   source:
     id: setFrictionScalar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -82,7 +82,7 @@ items:
   type: Method
   source:
     id: getFrictionScalar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -106,7 +106,7 @@ items:
   type: Method
   source:
     id: GetInitialVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 360
   assemblies:
   - DrawnUi.Maui
@@ -146,7 +146,7 @@ items:
   type: Method
   source:
     id: updateValueAndVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 366
   assemblies:
   - DrawnUi.Maui
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: getAcceleration
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 381
   assemblies:
   - DrawnUi.Maui
@@ -214,7 +214,7 @@ items:
   type: Method
   source:
     id: isAtEquilibrium
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -246,7 +246,7 @@ items:
   type: Method
   source:
     id: setValueThreshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\VelocitySkiaAnimator.cs
     startLine: 392
   assemblies:
   - DrawnUi.Maui

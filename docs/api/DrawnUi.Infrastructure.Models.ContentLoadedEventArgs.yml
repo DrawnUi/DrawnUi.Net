@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: ContentLoadedEventArgs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -81,7 +81,7 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ContentLoadedEventArgs.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui

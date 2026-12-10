@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: ModelHit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -54,7 +54,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -91,7 +91,7 @@ items:
   type: Property
   source:
     id: Node
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -118,7 +118,7 @@ items:
   type: Property
   source:
     id: Material
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -145,7 +145,7 @@ items:
   type: Property
   source:
     id: Point
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui.Add3d

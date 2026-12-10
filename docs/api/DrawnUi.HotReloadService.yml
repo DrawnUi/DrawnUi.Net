@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: HotReloadService
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\HotReload.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\HotReload.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -48,7 +48,7 @@ items:
   type: Event
   source:
     id: UpdateApplicationEvent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\HotReload.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\HotReload.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -71,7 +71,7 @@ items:
   type: Method
   source:
     id: ClearCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\HotReload.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\HotReload.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -99,7 +99,7 @@ items:
   type: Method
   source:
     id: UpdateApplication
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\HotReload.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\HotReload.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui

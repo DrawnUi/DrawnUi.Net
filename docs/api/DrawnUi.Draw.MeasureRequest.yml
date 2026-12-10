@@ -23,7 +23,7 @@ items:
   type: Struct
   source:
     id: MeasureRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Method
   source:
     id: ToString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Field
   source:
     id: Empty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -135,7 +135,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -169,7 +169,7 @@ items:
   type: Property
   source:
     id: IsSame
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -194,7 +194,7 @@ items:
   type: Property
   source:
     id: Destination
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -219,7 +219,7 @@ items:
   type: Property
   source:
     id: WidthRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -244,7 +244,7 @@ items:
   type: Property
   source:
     id: HeightRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -269,7 +269,7 @@ items:
   type: Property
   source:
     id: Scale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasureRequest.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui

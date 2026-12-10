@@ -22,7 +22,7 @@ items:
   type: Struct
   source:
     id: ScaledPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -77,7 +77,7 @@ items:
   type: Property
   source:
     id: Empty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -102,7 +102,7 @@ items:
   type: Property
   source:
     id: Scale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Units
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Property
   source:
     id: Pixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Method
   source:
     id: FromUnits
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -213,7 +213,7 @@ items:
   type: Method
   source:
     id: FromPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -245,7 +245,7 @@ items:
   type: Method
   source:
     id: FromPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\ScaledPoint.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui

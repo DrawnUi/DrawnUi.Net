@@ -35,6 +35,7 @@ items:
   - DrawnUi.Draw.CachedObject.Picture
   - DrawnUi.Draw.CachedObject.PlaybackDistorted
   - DrawnUi.Draw.CachedObject.PreserveSourceFromDispose
+  - DrawnUi.Draw.CachedObject.RecordedAlpha
   - DrawnUi.Draw.CachedObject.RecordingArea
   - DrawnUi.Draw.CachedObject.Surface
   - DrawnUi.Draw.CachedObject.SurfaceIsRecycled
@@ -51,7 +52,7 @@ items:
   type: Class
   source:
     id: CachedObject
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -87,7 +88,7 @@ items:
   type: Property
   source:
     id: DataContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -112,7 +113,7 @@ items:
   type: Property
   source:
     id: LogicalBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -148,7 +149,7 @@ items:
   type: Method
   source:
     id: TranslateInputCoords
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -175,7 +176,7 @@ items:
   type: Method
   source:
     id: CalculatePositionOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +203,7 @@ items:
   type: Method
   source:
     id: Test
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -229,7 +230,7 @@ items:
   type: Method
   source:
     id: CalculateDrawingOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -260,7 +261,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -296,7 +297,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -339,7 +340,7 @@ items:
   type: Method
   source:
     id: DrawPictureWithoutLayer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -375,7 +376,7 @@ items:
   type: Field
   source:
     id: LastDrawnAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -400,7 +401,7 @@ items:
   type: Field
   source:
     id: LastDestination
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -425,7 +426,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -467,7 +468,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -513,7 +514,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 229
   assemblies:
   - DrawnUi.Maui
@@ -547,7 +548,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -581,7 +582,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 244
   assemblies:
   - DrawnUi.Maui
@@ -608,6 +609,33 @@ items:
   nameWithType.vb: CachedObject.New(SkiaCacheType, SKSurface, SKRect, SKRect, SKSizeI)
   fullName.vb: DrawnUi.Draw.CachedObject.New(DrawnUi.Draw.SkiaCacheType, SkiaSharp.SKSurface, SkiaSharp.SKRect, SkiaSharp.SKRect, SkiaSharp.SKSizeI)
   name.vb: New(SkiaCacheType, SKSurface, SKRect, SKRect, SKSizeI)
+- uid: DrawnUi.Draw.CachedObject.RecordedAlpha
+  commentId: P:DrawnUi.Draw.CachedObject.RecordedAlpha
+  id: RecordedAlpha
+  parent: DrawnUi.Draw.CachedObject
+  langs:
+  - csharp
+  - vb
+  name: RecordedAlpha
+  nameWithType: CachedObject.RecordedAlpha
+  fullName: DrawnUi.Draw.CachedObject.RecordedAlpha
+  type: Property
+  source:
+    id: RecordedAlpha
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 271
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: Has a bitmap (an Image-type cache), without making the exact-size copy <xref href="DrawnUi.Draw.CachedObject.Image" data-throw-if-not-resolved="false"></xref> may make.
+  example: []
+  syntax:
+    content: public float RecordedAlpha { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property RecordedAlpha As Single
+  overload: DrawnUi.Draw.CachedObject.RecordedAlpha*
 - uid: DrawnUi.Draw.CachedObject.HasImage
   commentId: P:DrawnUi.Draw.CachedObject.HasImage
   id: HasImage
@@ -621,13 +649,11 @@ items:
   type: Property
   source:
     id: HasImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 270
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 273
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Has a bitmap (an Image-type cache), without making the exact-size copy <xref href="DrawnUi.Draw.CachedObject.Image" data-throw-if-not-resolved="false"></xref> may make.
-  example: []
   syntax:
     content: public bool HasImage { get; }
     parameters: []
@@ -648,8 +674,8 @@ items:
   type: Property
   source:
     id: GpuContextHandle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 327
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 330
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -678,8 +704,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 333
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 336
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -717,8 +743,8 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 342
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 345
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -744,8 +770,8 @@ items:
   type: Property
   source:
     id: SurfaceIsRecycled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 354
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 357
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -771,8 +797,8 @@ items:
   type: Property
   source:
     id: PlaybackDistorted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 359
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 362
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -798,8 +824,8 @@ items:
   type: Property
   source:
     id: HasImageBlits
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 364
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 367
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -825,8 +851,8 @@ items:
   type: Property
   source:
     id: Picture
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 366
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 369
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -850,8 +876,8 @@ items:
   type: Property
   source:
     id: Image
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 371
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 374
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -877,8 +903,8 @@ items:
   type: Method
   source:
     id: GetPictureImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 388
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 391
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -912,8 +938,8 @@ items:
   type: Property
   source:
     id: Bounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 413
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 416
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -937,8 +963,8 @@ items:
   type: Property
   source:
     id: RecordingArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 415
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 418
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -962,8 +988,8 @@ items:
   type: Property
   source:
     id: Type
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 417
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 420
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -987,8 +1013,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 419
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 422
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1013,8 +1039,8 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 445
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 448
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1038,8 +1064,8 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 447
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 450
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1063,8 +1089,8 @@ items:
   type: Property
   source:
     id: PreserveSourceFromDispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 449
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1088,8 +1114,8 @@ items:
   type: Method
   source:
     id: GetBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 451
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 454
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1112,8 +1138,8 @@ items:
   type: Property
   source:
     id: Surface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 456
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 459
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1137,8 +1163,8 @@ items:
   type: Property
   source:
     id: Children
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 458
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 461
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1162,8 +1188,8 @@ items:
   type: Property
   source:
     id: IsAlive
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 460
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 463
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1824,6 +1850,19 @@ references:
   name: Image
   nameWithType: CachedObject.Image
   fullName: DrawnUi.Draw.CachedObject.Image
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.CachedObject.RecordedAlpha*
+  commentId: Overload:DrawnUi.Draw.CachedObject.RecordedAlpha
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_RecordedAlpha
+  name: RecordedAlpha
+  nameWithType: CachedObject.RecordedAlpha
+  fullName: DrawnUi.Draw.CachedObject.RecordedAlpha
 - uid: DrawnUi.Draw.CachedObject.HasImage*
   commentId: Overload:DrawnUi.Draw.CachedObject.HasImage
   href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_HasImage

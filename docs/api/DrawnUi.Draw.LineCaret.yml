@@ -18,7 +18,7 @@ items:
   type: Struct
   source:
     id: LineCaret
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\TextLine.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\TextLine.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +55,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\TextLine.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\TextLine.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -92,7 +92,7 @@ items:
   type: Property
   source:
     id: Left
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\TextLine.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\TextLine.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -117,7 +117,7 @@ items:
   type: Property
   source:
     id: Advance
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\TextLine.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\TextLine.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Property
   source:
     id: RightToLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\TextLine.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\TextLine.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui

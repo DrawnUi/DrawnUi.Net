@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: RenderOnTimer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RenderOnTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RenderOnTimer.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -49,7 +49,7 @@ items:
   type: Property
   source:
     id: IsActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RenderOnTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RenderOnTimer.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RenderOnTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RenderOnTimer.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui

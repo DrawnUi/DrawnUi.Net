@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: RescaledBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1545
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +55,7 @@ items:
   type: Property
   source:
     id: Bitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1547
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Field
   source:
     id: _image
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1549
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Property
   source:
     id: Image
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1551
   assemblies:
   - DrawnUi.Maui
@@ -128,7 +128,7 @@ items:
   type: Property
   source:
     id: Quality
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1564
   assemblies:
   - DrawnUi.Maui
@@ -153,7 +153,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1566
   assemblies:
   - DrawnUi.Maui
@@ -178,7 +178,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
     startLine: 1568
   assemblies:
   - DrawnUi.Maui

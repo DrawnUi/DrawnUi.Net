@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: SpringTimingParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -58,7 +58,7 @@ items:
   type: Property
   source:
     id: Spring
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -83,7 +83,7 @@ items:
   type: Property
   source:
     id: Displacement
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Property
   source:
     id: InitialVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -133,7 +133,7 @@ items:
   type: Property
   source:
     id: Threshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -158,7 +158,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Property
   source:
     id: DurationSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -220,7 +220,7 @@ items:
   type: Method
   source:
     id: ValueAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -253,7 +253,7 @@ items:
   type: Method
   source:
     id: AmplitudeAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\Parameters\SpringTimingParameters.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui

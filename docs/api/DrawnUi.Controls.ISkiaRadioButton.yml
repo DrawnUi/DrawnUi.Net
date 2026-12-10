@@ -18,7 +18,7 @@ items:
   type: Interface
   source:
     id: ISkiaRadioButton
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -106,7 +106,7 @@ items:
   type: Method
   source:
     id: SetValueInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Method
   source:
     id: GetValueInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -158,7 +158,7 @@ items:
   type: Property
   source:
     id: GroupParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -183,7 +183,7 @@ items:
   type: Property
   source:
     id: GroupName
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaRadioButton.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui

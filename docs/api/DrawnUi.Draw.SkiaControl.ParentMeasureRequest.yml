@@ -17,7 +17,7 @@ items:
   type: Struct
   source:
     id: ParentMeasureRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 6447
   assemblies:
   - DrawnUi.Maui
@@ -47,7 +47,7 @@ items:
   type: Property
   source:
     id: Parent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 6449
   assemblies:
   - DrawnUi.Maui
@@ -72,7 +72,7 @@ items:
   type: Property
   source:
     id: WidthRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 6450
   assemblies:
   - DrawnUi.Maui
@@ -97,7 +97,7 @@ items:
   type: Property
   source:
     id: HeightRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
     startLine: 6451
   assemblies:
   - DrawnUi.Maui

@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: Bidi
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -59,7 +59,7 @@ items:
   type: Method
   source:
     id: HasRightToLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Method
   source:
     id: IsRightToLeftParagraph
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -123,7 +123,7 @@ items:
   type: Method
   source:
     id: GetCharType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -155,7 +155,7 @@ items:
   type: Method
   source:
     id: GetLevels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -194,7 +194,7 @@ items:
   type: Method
   source:
     id: VisualOrder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Bidi.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui

@@ -17,7 +17,7 @@ items:
   type: Struct
   source:
     id: WindowParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -47,7 +47,7 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -72,7 +72,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -97,7 +97,7 @@ items:
   type: Property
   source:
     id: IsFixedSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\WindowParameters.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui

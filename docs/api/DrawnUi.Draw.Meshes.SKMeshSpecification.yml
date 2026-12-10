@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: SKMeshSpecification
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -60,7 +60,7 @@ items:
   type: Property
   source:
     id: Stride
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -87,7 +87,7 @@ items:
   type: Property
   source:
     id: UniformSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Method
   source:
     id: Make
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -159,7 +159,7 @@ items:
   type: Method
   source:
     id: Make
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 282
   assemblies:
   - DrawnUi.Maui
@@ -210,7 +210,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMeshSpecification.cs
     startLine: 1056
   assemblies:
   - DrawnUi.Maui

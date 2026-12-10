@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: LinearDirectionType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Field
   source:
     id: Forward
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: Backward
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\PointedDirectionType.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui

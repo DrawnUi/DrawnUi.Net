@@ -38,7 +38,7 @@ items:
   type: Class
   source:
     id: SkiaCachedStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -883,6 +883,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1339,7 +1343,7 @@ items:
   type: Field
   source:
     id: UseDoubleBuffering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1392,7 +1396,7 @@ items:
   type: Field
   source:
     id: AutoDoubleBuffering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1438,7 +1442,7 @@ items:
   type: Field
   source:
     id: PlaneRefreshRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -1476,7 +1480,7 @@ items:
   type: Property
   source:
     id: UsePreparedViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1521,7 +1525,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1546,7 +1550,7 @@ items:
   type: Field
   source:
     id: ScrollOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1571,7 +1575,7 @@ items:
   type: Method
   source:
     id: OnViewportWasChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -1602,7 +1606,7 @@ items:
   type: Field
   source:
     id: _contentChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1625,7 +1629,7 @@ items:
   type: Method
   source:
     id: OnCellPreparedOffthread
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1655,7 +1659,7 @@ items:
   type: Method
   source:
     id: OnItemsSourceCollectionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -1688,7 +1692,7 @@ items:
   type: Method
   source:
     id: OnItemsWindowEngagedInPlace
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -1722,7 +1726,7 @@ items:
   type: Method
   source:
     id: OnStructureChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1746,7 +1750,7 @@ items:
   type: Method
   source:
     id: ApplyBackgroundMeasurementChange
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 220
   assemblies:
   - DrawnUi.Maui
@@ -1777,7 +1781,7 @@ items:
   type: Method
   source:
     id: OnHeadInsertCommitted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 228
   assemblies:
   - DrawnUi.Maui
@@ -1807,7 +1811,7 @@ items:
   type: Method
   source:
     id: OnTemplatesAvailable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -1831,7 +1835,7 @@ items:
   type: Method
   source:
     id: UpdateByChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1863,7 @@ items:
   type: Method
   source:
     id: DrawDirectInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 303
   assemblies:
   - DrawnUi.Maui
@@ -1891,7 +1895,7 @@ items:
   type: Method
   source:
     id: GetStackStructure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 979
   assemblies:
   - DrawnUi.Maui
@@ -1918,7 +1922,7 @@ items:
   type: Method
   source:
     id: OnContentTranslatedVertically
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1228
   assemblies:
   - DrawnUi.Maui
@@ -1960,7 +1964,7 @@ items:
   type: Property
   source:
     id: DebugString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1259
   assemblies:
   - DrawnUi.Maui
@@ -1987,7 +1991,7 @@ items:
   type: Property
   source:
     id: ForegroundPlane
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1273
   assemblies:
   - DrawnUi.Maui
@@ -2014,7 +2018,7 @@ items:
   type: Property
   source:
     id: IsCaching
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1276
   assemblies:
   - DrawnUi.Maui
@@ -2041,7 +2045,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1278
   assemblies:
   - DrawnUi.Maui
@@ -2069,7 +2073,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1287
   assemblies:
   - DrawnUi.Maui
@@ -18827,6 +18831,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl

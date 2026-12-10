@@ -85,7 +85,7 @@ items:
   type: Class
   source:
     id: SkiaMauiEntry
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -722,6 +722,10 @@ items:
   - DrawnUi.Draw.SkiaControl.FindRenderedNode(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1171,7 +1175,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1196,7 +1200,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1230,7 +1234,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1261,7 +1265,7 @@ items:
   type: Method
   source:
     id: ClaimFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1288,7 +1292,7 @@ items:
   type: Field
   source:
     id: ActionGo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1311,7 +1315,7 @@ items:
   type: Field
   source:
     id: ActionNext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -1334,7 +1338,7 @@ items:
   type: Field
   source:
     id: ActionSend
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -1357,7 +1361,7 @@ items:
   type: Field
   source:
     id: ActionSearch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1380,7 +1384,7 @@ items:
   type: Field
   source:
     id: ActionDone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1403,7 +1407,7 @@ items:
   type: Event
   source:
     id: TextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1426,7 +1430,7 @@ items:
   type: Event
   source:
     id: FocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1449,7 +1453,7 @@ items:
   type: Event
   source:
     id: TextSubmitted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1472,7 +1476,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -1500,7 +1504,7 @@ items:
   type: Method
   source:
     id: GetOrCreateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1524,7 +1528,7 @@ items:
   type: Property
   source:
     id: Control
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -1549,7 +1553,7 @@ items:
   type: Field
   source:
     id: PlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -1572,7 +1576,7 @@ items:
   type: Property
   source:
     id: IsSpellCheckEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui
@@ -1597,7 +1601,7 @@ items:
   type: Method
   source:
     id: FocusNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 132
   assemblies:
   - DrawnUi.Maui
@@ -1619,7 +1623,7 @@ items:
   type: Method
   source:
     id: UnfocusNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1641,7 +1645,7 @@ items:
   type: Method
   source:
     id: SetFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui
@@ -1669,7 +1673,7 @@ items:
   type: Method
   source:
     id: AdaptControlSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 162
   assemblies:
   - DrawnUi.Maui
@@ -1691,7 +1695,7 @@ items:
   type: Method
   source:
     id: CreatePlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1715,7 +1719,7 @@ items:
   type: Method
   source:
     id: MapProps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 193
   assemblies:
   - DrawnUi.Maui
@@ -1740,7 +1744,7 @@ items:
   type: Method
   source:
     id: UpdateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 214
   assemblies:
   - DrawnUi.Maui
@@ -1762,7 +1766,7 @@ items:
   type: Method
   source:
     id: UpdatePlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 231
   assemblies:
   - DrawnUi.Maui
@@ -1784,7 +1788,7 @@ items:
   type: Method
   source:
     id: UpdatePlaceholderVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 249
   assemblies:
   - DrawnUi.Maui
@@ -1806,7 +1810,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 257
   assemblies:
   - DrawnUi.Maui
@@ -1831,7 +1835,7 @@ items:
   type: Method
   source:
     id: SubscribeToControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1863,7 @@ items:
   type: Method
   source:
     id: SetFrameworkFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 348
   assemblies:
   - DrawnUi.Maui
@@ -1898,7 +1902,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 368
   assemblies:
   - DrawnUi.Maui
@@ -1923,7 +1927,7 @@ items:
   type: Method
   source:
     id: CheckChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 390
   assemblies:
   - DrawnUi.Maui
@@ -1947,7 +1951,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 399
   assemblies:
   - DrawnUi.Maui
@@ -1987,7 +1991,7 @@ items:
   type: Method
   source:
     id: WhenFocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 414
   assemblies:
   - DrawnUi.Maui
@@ -2015,7 +2019,7 @@ items:
   type: Method
   source:
     id: SetFocusInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 419
   assemblies:
   - DrawnUi.Maui
@@ -2043,7 +2047,7 @@ items:
   type: Field
   source:
     id: MaxLinesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 465
   assemblies:
   - DrawnUi.Maui
@@ -2066,7 +2070,7 @@ items:
   type: Property
   source:
     id: MaxLines
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 471
   assemblies:
   - DrawnUi.Maui
@@ -2093,7 +2097,7 @@ items:
   type: Property
   source:
     id: OldText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 477
   assemblies:
   - DrawnUi.Maui
@@ -2118,7 +2122,7 @@ items:
   type: Field
   source:
     id: FontFamilyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 491
   assemblies:
   - DrawnUi.Maui
@@ -2141,7 +2145,7 @@ items:
   type: Property
   source:
     id: FontFamily
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 494
   assemblies:
   - DrawnUi.Maui
@@ -2166,7 +2170,7 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 500
   assemblies:
   - DrawnUi.Maui
@@ -2189,7 +2193,7 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 505
   assemblies:
   - DrawnUi.Maui
@@ -2214,7 +2218,7 @@ items:
   type: Field
   source:
     id: PlaceholderTextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 511
   assemblies:
   - DrawnUi.Maui
@@ -2237,7 +2241,7 @@ items:
   type: Property
   source:
     id: PlaceholderTextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 515
   assemblies:
   - DrawnUi.Maui
@@ -2262,7 +2266,7 @@ items:
   type: Field
   source:
     id: FontWeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 521
   assemblies:
   - DrawnUi.Maui
@@ -2285,7 +2289,7 @@ items:
   type: Property
   source:
     id: FontWeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 528
   assemblies:
   - DrawnUi.Maui
@@ -2310,7 +2314,7 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 534
   assemblies:
   - DrawnUi.Maui
@@ -2333,7 +2337,7 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 538
   assemblies:
   - DrawnUi.Maui
@@ -2358,7 +2362,7 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 544
   assemblies:
   - DrawnUi.Maui
@@ -2381,7 +2385,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 552
   assemblies:
   - DrawnUi.Maui
@@ -2406,7 +2410,7 @@ items:
   type: Field
   source:
     id: PlaceholderTextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 558
   assemblies:
   - DrawnUi.Maui
@@ -2429,7 +2433,7 @@ items:
   type: Property
   source:
     id: PlaceholderText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 565
   assemblies:
   - DrawnUi.Maui
@@ -2454,7 +2458,7 @@ items:
   type: Field
   source:
     id: PlaceholderFontFamilyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 571
   assemblies:
   - DrawnUi.Maui
@@ -2477,7 +2481,7 @@ items:
   type: Property
   source:
     id: PlaceholderFontFamily
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 574
   assemblies:
   - DrawnUi.Maui
@@ -2502,7 +2506,7 @@ items:
   type: Field
   source:
     id: PlaceholderFontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 580
   assemblies:
   - DrawnUi.Maui
@@ -2525,7 +2529,7 @@ items:
   type: Property
   source:
     id: PlaceholderFontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 587
   assemblies:
   - DrawnUi.Maui
@@ -2550,7 +2554,7 @@ items:
   type: Field
   source:
     id: PlaceholderHorizontalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 593
   assemblies:
   - DrawnUi.Maui
@@ -2573,7 +2577,7 @@ items:
   type: Property
   source:
     id: PlaceholderHorizontalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 600
   assemblies:
   - DrawnUi.Maui
@@ -2598,7 +2602,7 @@ items:
   type: Field
   source:
     id: PlaceholderVerticalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 606
   assemblies:
   - DrawnUi.Maui
@@ -2621,7 +2625,7 @@ items:
   type: Property
   source:
     id: PlaceholderVerticalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 613
   assemblies:
   - DrawnUi.Maui
@@ -2646,7 +2650,7 @@ items:
   type: Field
   source:
     id: ReturnTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 619
   assemblies:
   - DrawnUi.Maui
@@ -2669,7 +2673,7 @@ items:
   type: Property
   source:
     id: ReturnType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 626
   assemblies:
   - DrawnUi.Maui
@@ -2694,7 +2698,7 @@ items:
   type: Field
   source:
     id: KeyboardTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 632
   assemblies:
   - DrawnUi.Maui
@@ -2717,7 +2721,7 @@ items:
   type: Property
   source:
     id: KeyboardType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 639
   assemblies:
   - DrawnUi.Maui
@@ -2754,7 +2758,7 @@ items:
   type: Field
   source:
     id: CommandOnSubmitProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 646
   assemblies:
   - DrawnUi.Maui
@@ -2777,7 +2781,7 @@ items:
   type: Property
   source:
     id: CommandOnSubmit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 652
   assemblies:
   - DrawnUi.Maui
@@ -2802,7 +2806,7 @@ items:
   type: Field
   source:
     id: CommandOnFocusChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 658
   assemblies:
   - DrawnUi.Maui
@@ -2825,7 +2829,7 @@ items:
   type: Property
   source:
     id: CommandOnFocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 664
   assemblies:
   - DrawnUi.Maui
@@ -2850,7 +2854,7 @@ items:
   type: Field
   source:
     id: CommandOnTextChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 670
   assemblies:
   - DrawnUi.Maui
@@ -2873,7 +2877,7 @@ items:
   type: Property
   source:
     id: CommandOnTextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 676
   assemblies:
   - DrawnUi.Maui
@@ -2898,7 +2902,7 @@ items:
   type: Field
   source:
     id: IsFocusedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 682
   assemblies:
   - DrawnUi.Maui
@@ -2921,7 +2925,7 @@ items:
   type: Property
   source:
     id: IsFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEntry.cs
     startLine: 698
   assemblies:
   - DrawnUi.Maui
@@ -15554,6 +15558,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl

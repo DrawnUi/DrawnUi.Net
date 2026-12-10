@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: TitleWithStringId
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\TitleWithStringId.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\TitleWithStringId.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +55,7 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\TitleWithStringId.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\TitleWithStringId.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -83,7 +83,7 @@ items:
   type: Property
   source:
     id: Title
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\TitleWithStringId.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\TitleWithStringId.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui

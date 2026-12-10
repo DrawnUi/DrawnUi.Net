@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IInsideWheelStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideWheelStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IInsideWheelStack.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -38,7 +38,7 @@ items:
   type: Method
   source:
     id: OnPositionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideWheelStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IInsideWheelStack.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui

@@ -35,7 +35,7 @@ items:
   type: Class
   source:
     id: KeyboardManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.Controls.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.Controls.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -68,7 +68,7 @@ items:
   type: Event
   source:
     id: KeyDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Event
   source:
     id: KeyUp
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Event
   source:
     id: KeyChar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Property
   source:
     id: IsKeyForOtherElement
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -171,7 +171,7 @@ items:
   type: Property
   source:
     id: IsKeyHandled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -205,7 +205,7 @@ items:
   type: Method
   source:
     id: MarkKeyHandled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -241,7 +241,7 @@ items:
   type: Property
   source:
     id: LastKeyUsed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -273,7 +273,7 @@ items:
   type: Method
   source:
     id: MapBrowserCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -308,7 +308,7 @@ items:
   type: Method
   source:
     id: KeyboardChar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -336,7 +336,7 @@ items:
   type: Method
   source:
     id: KeyboardChar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -369,7 +369,7 @@ items:
   type: Method
   source:
     id: KeyboardPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -394,7 +394,7 @@ items:
   type: Method
   source:
     id: KeyboardPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -427,7 +427,7 @@ items:
   type: Property
   source:
     id: IsDispatchingKeyDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -459,7 +459,7 @@ items:
   type: Method
   source:
     id: KeyboardReleased
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -484,7 +484,7 @@ items:
   type: Method
   source:
     id: KeyboardReleased
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui
@@ -517,7 +517,7 @@ items:
   type: Property
   source:
     id: IsShiftPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -542,7 +542,7 @@ items:
   type: Property
   source:
     id: IsAltPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -567,7 +567,7 @@ items:
   type: Property
   source:
     id: IsControlPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -592,7 +592,7 @@ items:
   type: Property
   source:
     id: IsMetaPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -619,7 +619,7 @@ items:
   type: Method
   source:
     id: Subscribe
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.Controls.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.Controls.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -660,7 +660,7 @@ items:
   type: Method
   source:
     id: Unsubscribe
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.Controls.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\KeyboardManager.Controls.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui

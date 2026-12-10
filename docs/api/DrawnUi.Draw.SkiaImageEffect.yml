@@ -31,7 +31,7 @@ items:
   type: Enum
   source:
     id: SkiaImageEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -54,7 +54,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -76,7 +76,7 @@ items:
   type: Field
   source:
     id: BlackAndWhite
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -98,7 +98,7 @@ items:
   type: Field
   source:
     id: Pastel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -120,7 +120,7 @@ items:
   type: Field
   source:
     id: Tint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -144,7 +144,7 @@ items:
   type: Field
   source:
     id: Darken
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -166,7 +166,7 @@ items:
   type: Field
   source:
     id: Lighten
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -188,7 +188,7 @@ items:
   type: Field
   source:
     id: Grayscale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -210,7 +210,7 @@ items:
   type: Field
   source:
     id: Sepia
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -232,7 +232,7 @@ items:
   type: Field
   source:
     id: InvertColors
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -254,7 +254,7 @@ items:
   type: Field
   source:
     id: Contrast
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -276,7 +276,7 @@ items:
   type: Field
   source:
     id: Saturation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -298,7 +298,7 @@ items:
   type: Field
   source:
     id: Brightness
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -320,7 +320,7 @@ items:
   type: Field
   source:
     id: Gamma
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -342,7 +342,7 @@ items:
   type: Field
   source:
     id: TSL
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -364,7 +364,7 @@ items:
   type: Field
   source:
     id: HSL
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -386,7 +386,7 @@ items:
   type: Field
   source:
     id: Custom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -408,7 +408,7 @@ items:
   type: Field
   source:
     id: Recolor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SkiaImageEffect.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IColorEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IColorEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IColorEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -45,7 +45,7 @@ items:
   type: Property
   source:
     id: Filter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IColorEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IColorEffect.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Method
   source:
     id: CreateFilter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IColorEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IColorEffect.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui

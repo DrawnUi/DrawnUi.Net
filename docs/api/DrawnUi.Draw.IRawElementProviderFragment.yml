@@ -20,7 +20,7 @@ items:
   type: Interface
   source:
     id: IRawElementProviderFragment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -73,7 +73,7 @@ items:
   type: Method
   source:
     id: Navigate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -100,7 +100,7 @@ items:
   type: Method
   source:
     id: GetRuntimeId
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -124,7 +124,7 @@ items:
   type: Property
   source:
     id: BoundingRectangle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -149,7 +149,7 @@ items:
   type: Method
   source:
     id: GetEmbeddedFragmentRoots
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -173,7 +173,7 @@ items:
   type: Method
   source:
     id: SetFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -195,7 +195,7 @@ items:
   type: Property
   source:
     id: FragmentRoot
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui

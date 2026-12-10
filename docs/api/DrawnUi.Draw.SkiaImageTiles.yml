@@ -42,7 +42,7 @@ items:
   type: Class
   source:
     id: SkiaImageTiles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -766,6 +766,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1219,7 +1223,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1247,7 +1251,7 @@ items:
   type: Field
   source:
     id: TileAspectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1270,7 +1274,7 @@ items:
   type: Property
   source:
     id: TileAspect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1297,7 +1301,7 @@ items:
   type: Field
   source:
     id: TileWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1320,7 +1324,7 @@ items:
   type: Property
   source:
     id: TileWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1345,7 +1349,7 @@ items:
   type: Field
   source:
     id: TileHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1368,7 +1372,7 @@ items:
   type: Property
   source:
     id: TileHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1393,7 +1397,7 @@ items:
   type: Field
   source:
     id: TileOffsetYProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1416,7 +1420,7 @@ items:
   type: Property
   source:
     id: TileOffsetY
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1441,7 +1445,7 @@ items:
   type: Field
   source:
     id: TileOffsetXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1464,7 +1468,7 @@ items:
   type: Property
   source:
     id: TileOffsetX
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1489,7 +1493,7 @@ items:
   type: Field
   source:
     id: TileCacheTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1516,7 @@ items:
   type: Property
   source:
     id: TileCacheType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1537,7 +1541,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1561,7 +1565,7 @@ items:
   type: Property
   source:
     id: Tile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -1588,7 +1592,7 @@ items:
   type: Property
   source:
     id: DrawTiles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1615,7 +1619,7 @@ items:
   type: Method
   source:
     id: OnSuccess
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1646,7 +1650,7 @@ items:
   type: Method
   source:
     id: CreateTile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1680,7 +1684,7 @@ items:
   type: Method
   source:
     id: SetupTiles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -1702,7 +1706,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 170
   assemblies:
   - DrawnUi.Maui
@@ -1734,7 +1738,7 @@ items:
   type: Method
   source:
     id: CalculateTileSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -1770,7 +1774,7 @@ items:
   type: Property
   source:
     id: TileWidthPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -1795,7 +1799,7 @@ items:
   type: Property
   source:
     id: TileHeightPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui
@@ -1820,7 +1824,7 @@ items:
   type: Field
   source:
     id: CalculatedForDest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 213
   assemblies:
   - DrawnUi.Maui
@@ -1843,7 +1847,7 @@ items:
   type: Field
   source:
     id: CalculatedForTile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 214
   assemblies:
   - DrawnUi.Maui
@@ -1866,7 +1870,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1891,7 +1895,7 @@ items:
   type: Method
   source:
     id: DrawSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui
@@ -1929,7 +1933,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -15756,6 +15760,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl

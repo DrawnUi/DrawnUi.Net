@@ -18,7 +18,7 @@ items:
   type: Enum
   source:
     id: DrawerDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: FromBottom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Field
   source:
     id: FromTop
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +85,7 @@ items:
   type: Field
   source:
     id: FromLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -107,7 +107,7 @@ items:
   type: Field
   source:
     id: FromRight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DrawerDirection.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui

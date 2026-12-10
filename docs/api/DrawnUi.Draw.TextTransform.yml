@@ -19,7 +19,7 @@ items:
   type: Enum
   source:
     id: TextTransform
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -42,7 +42,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Lowercase
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: Uppercase
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Field
   source:
     id: Titlecase
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -132,7 +132,7 @@ items:
   type: Field
   source:
     id: Phrasecase
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\TextTransform.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui

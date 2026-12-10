@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: DrawnUiStartupSettings
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Property
   source:
     id: Logger
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Property
   source:
     id: DesktopWindow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -107,7 +107,7 @@ items:
   type: Property
   source:
     id: MobileIsFullscreen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Property
   source:
     id: UseDesktopKeyboard
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -161,7 +161,7 @@ items:
   type: Property
   source:
     id: UseVulkan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -191,7 +191,7 @@ items:
   type: Property
   source:
     id: Startup
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawnUiStartupSettings.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui

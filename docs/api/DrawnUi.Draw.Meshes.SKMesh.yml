@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: SKMesh
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 328
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Property
   source:
     id: IsValid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 382
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Method
   source:
     id: Make
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 388
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Method
   source:
     id: Make
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 393
   assemblies:
   - DrawnUi.Maui
@@ -180,7 +180,7 @@ items:
   type: Method
   source:
     id: Make
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 401
   assemblies:
   - DrawnUi.Maui
@@ -231,7 +231,7 @@ items:
   type: Method
   source:
     id: MakeIndexed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 420
   assemblies:
   - DrawnUi.Maui
@@ -281,7 +281,7 @@ items:
   type: Method
   source:
     id: MakeIndexed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 427
   assemblies:
   - DrawnUi.Maui
@@ -333,7 +333,7 @@ items:
   type: Method
   source:
     id: MakeIndexed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 437
   assemblies:
   - DrawnUi.Maui
@@ -390,7 +390,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Meshes\SKMesh.cs
     startLine: 619
   assemblies:
   - DrawnUi.Maui

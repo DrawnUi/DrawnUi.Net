@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: SystemTheme
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: Light
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Field
   source:
     id: Dark
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui

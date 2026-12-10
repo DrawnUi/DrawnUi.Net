@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: LayoutStructure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -95,7 +95,7 @@ items:
   type: Method
   source:
     id: Clone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -124,7 +124,7 @@ items:
   type: Method
   source:
     id: GetForIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -154,7 +154,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: AppendContinuing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui
@@ -219,7 +219,7 @@ items:
   type: Method
   source:
     id: Append
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\LayoutStructure.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui

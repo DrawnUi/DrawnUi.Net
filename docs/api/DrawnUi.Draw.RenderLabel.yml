@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: RenderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Property
   source:
     id: Rect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +111,7 @@ items:
   type: Property
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -136,7 +136,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\RenderLabel.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui

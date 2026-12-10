@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: ColorEqualityComparer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 760
   assemblies:
   - DrawnUi.Maui
@@ -51,7 +51,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 764
   assemblies:
   - DrawnUi.Maui
@@ -87,7 +87,7 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 772
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: FindTagExtension
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\FindTagExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\FindTagExtension.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\FindTagExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\FindTagExtension.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -88,7 +88,7 @@ items:
   type: Method
   source:
     id: ProvideValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Xaml\FindTagExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Xaml\FindTagExtension.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui

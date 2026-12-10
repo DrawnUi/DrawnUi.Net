@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: RenderingAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -115,7 +115,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -141,7 +141,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Method
   source:
     id: OnRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -211,7 +211,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -239,7 +239,7 @@ items:
   type: Method
   source:
     id: GetSelfDrawingLocation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -266,7 +266,7 @@ items:
   type: Method
   source:
     id: DrawWithClipping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -297,7 +297,7 @@ items:
   type: Method
   source:
     id: ApplyControlClipping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\RenderingAnimator.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui

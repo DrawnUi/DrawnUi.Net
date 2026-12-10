@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: VisualTreeChain
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -81,7 +81,7 @@ items:
   type: Method
   source:
     id: AddNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -106,7 +106,7 @@ items:
   type: Property
   source:
     id: Child
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -133,7 +133,7 @@ items:
   type: Property
   source:
     id: Nodes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -160,7 +160,7 @@ items:
   type: Property
   source:
     id: NodeIndices
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -187,7 +187,7 @@ items:
   type: Property
   source:
     id: Transform
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\VisualTreeChain.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui

@@ -30,7 +30,7 @@ items:
   type: Class
   source:
     id: SkiaView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -283,7 +283,7 @@ items:
   type: Property
   source:
     id: Uid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -311,7 +311,7 @@ items:
   type: Property
   source:
     id: IsHardwareAccelerated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -339,7 +339,7 @@ items:
   type: Method
   source:
     id: SignalFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -370,7 +370,7 @@ items:
   type: Property
   source:
     id: OnDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -399,7 +399,7 @@ items:
   type: Property
   source:
     id: Superview
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -424,7 +424,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -450,7 +450,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -475,7 +475,7 @@ items:
   type: Method
   source:
     id: Disconnect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -497,7 +497,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanging
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -527,7 +527,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -553,7 +553,7 @@ items:
   type: Property
   source:
     id: Surface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -581,7 +581,7 @@ items:
   type: Property
   source:
     id: FPS
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -609,7 +609,7 @@ items:
   type: Property
   source:
     id: FrameTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 141
   assemblies:
   - DrawnUi.Maui
@@ -637,7 +637,7 @@ items:
   type: Property
   source:
     id: IsDrawing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -665,7 +665,7 @@ items:
   type: Property
   source:
     id: HasDrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui
@@ -693,7 +693,7 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\SkiaView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\SkiaView.cs
     startLine: 260
   assemblies:
   - DrawnUi.Maui

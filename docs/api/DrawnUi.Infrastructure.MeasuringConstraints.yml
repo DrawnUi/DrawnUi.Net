@@ -19,7 +19,7 @@ items:
   type: Struct
   source:
     id: MeasuringConstraints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -48,7 +48,7 @@ items:
   type: Method
   source:
     id: ToString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -76,7 +76,7 @@ items:
   type: Property
   source:
     id: Margins
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -101,7 +101,7 @@ items:
   type: Property
   source:
     id: TotalMargins
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -128,7 +128,7 @@ items:
   type: Property
   source:
     id: Request
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -153,7 +153,7 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\MeasuringConstraints.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui

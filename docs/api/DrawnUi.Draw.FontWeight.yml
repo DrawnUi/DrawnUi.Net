@@ -23,7 +23,7 @@ items:
   type: Enum
   source:
     id: FontWeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -46,7 +46,7 @@ items:
   type: Field
   source:
     id: Thin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -70,7 +70,7 @@ items:
   type: Field
   source:
     id: ExtraLight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -94,7 +94,7 @@ items:
   type: Field
   source:
     id: Light
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -118,7 +118,7 @@ items:
   type: Field
   source:
     id: Regular
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Field
   source:
     id: Medium
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -166,7 +166,7 @@ items:
   type: Field
   source:
     id: SemiBold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -190,7 +190,7 @@ items:
   type: Field
   source:
     id: Bold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -214,7 +214,7 @@ items:
   type: Field
   source:
     id: ExtraBold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -238,7 +238,7 @@ items:
   type: Field
   source:
     id: Black
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FontWeight.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui

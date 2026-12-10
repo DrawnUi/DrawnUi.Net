@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: OrientationType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\OrientationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\OrientationType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -39,7 +39,7 @@ items:
   type: Field
   source:
     id: Horizontal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\OrientationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\OrientationType.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Field
   source:
     id: Vertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\OrientationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\OrientationType.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui

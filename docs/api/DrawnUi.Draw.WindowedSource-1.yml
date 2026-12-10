@@ -41,7 +41,7 @@ items:
   type: Class
   source:
     id: WindowedSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -100,7 +100,7 @@ items:
   type: Method
   source:
     id: RemoveResident
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Method
   source:
     id: Reconfigure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -181,7 +181,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -213,7 +213,7 @@ items:
   type: Property
   source:
     id: Items
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -242,7 +242,7 @@ items:
   type: Property
   source:
     id: Count
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -271,7 +271,7 @@ items:
   type: Property
   source:
     id: WindowStart
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -298,7 +298,7 @@ items:
   type: Property
   source:
     id: WindowEnd
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -325,7 +325,7 @@ items:
   type: Property
   source:
     id: AtPresent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui
@@ -354,7 +354,7 @@ items:
   type: Property
   source:
     id: AtOldest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -383,7 +383,7 @@ items:
   type: Property
   source:
     id: OnSliceLoaded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -412,7 +412,7 @@ items:
   type: Property
   source:
     id: IsLoadingOlder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -441,7 +441,7 @@ items:
   type: Property
   source:
     id: IsLoadingNewer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -470,7 +470,7 @@ items:
   type: Property
   source:
     id: IsLoadingJump
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -499,7 +499,7 @@ items:
   type: Property
   source:
     id: LoadingChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -528,7 +528,7 @@ items:
   type: Method
   source:
     id: SetHost
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -555,7 +555,7 @@ items:
   type: Method
   source:
     id: SetDataSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -583,7 +583,7 @@ items:
   type: Method
   source:
     id: ToLocal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -613,7 +613,7 @@ items:
   type: Method
   source:
     id: ToGlobal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -643,7 +643,7 @@ items:
   type: Method
   source:
     id: InitializeAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -676,7 +676,7 @@ items:
   type: Method
   source:
     id: ScrollToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -719,7 +719,7 @@ items:
   type: Method
   source:
     id: ScrollToNewest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 193
   assemblies:
   - DrawnUi.Maui
@@ -753,7 +753,7 @@ items:
   type: Method
   source:
     id: ScrollToOldest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -787,7 +787,7 @@ items:
   type: Method
   source:
     id: RebaseToPresent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 284
   assemblies:
   - DrawnUi.Maui
@@ -822,7 +822,7 @@ items:
   type: Method
   source:
     id: RebaseToOldest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 304
   assemblies:
   - DrawnUi.Maui
@@ -850,7 +850,7 @@ items:
   type: Method
   source:
     id: InsertNewest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -884,7 +884,7 @@ items:
   type: Method
   source:
     id: LoadOlder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 342
   assemblies:
   - DrawnUi.Maui
@@ -912,7 +912,7 @@ items:
   type: Method
   source:
     id: LoadNewer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\WindowedSource.cs
     startLine: 379
   assemblies:
   - DrawnUi.Maui

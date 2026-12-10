@@ -26,7 +26,7 @@ items:
   type: Class
   source:
     id: Looper
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Property
   source:
     id: Cancel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -139,7 +139,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -169,7 +169,7 @@ items:
   type: Method
   source:
     id: StartOnMainThread
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -199,7 +199,7 @@ items:
   type: Method
   source:
     id: SetTargetFps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -227,7 +227,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -249,7 +249,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -275,7 +275,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -300,7 +300,7 @@ items:
   type: Method
   source:
     id: StartLegacyLooperAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -327,7 +327,7 @@ items:
   type: Method
   source:
     id: StartLooperAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -354,7 +354,7 @@ items:
   type: Property
   source:
     id: OnFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\Looper.cs
     startLine: 195
   assemblies:
   - DrawnUi.Maui

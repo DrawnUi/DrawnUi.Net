@@ -17,7 +17,7 @@ items:
   type: Interface
   source:
     id: IPostRendererEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -46,7 +46,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -71,7 +71,7 @@ items:
   type: Property
   source:
     id: UseBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -98,7 +98,7 @@ items:
   type: Property
   source:
     id: AquiredBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\ISkiaPostRendererEffect.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui

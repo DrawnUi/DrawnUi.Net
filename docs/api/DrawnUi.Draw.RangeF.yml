@@ -19,7 +19,7 @@ items:
   type: Struct
   source:
     id: RangeF
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RangeF.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RangeF.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -49,7 +49,7 @@ items:
   type: Property
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RangeF.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RangeF.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Property
   source:
     id: End
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RangeF.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RangeF.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -99,7 +99,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RangeF.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RangeF.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -129,7 +129,7 @@ items:
   type: Property
   source:
     id: Length
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RangeF.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RangeF.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -154,7 +154,7 @@ items:
   type: Property
   source:
     id: Delta
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\RangeF.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\RangeF.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui

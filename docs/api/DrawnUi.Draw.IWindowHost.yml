@@ -22,7 +22,7 @@ items:
   type: Interface
   source:
     id: IWindowHost
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -54,7 +54,7 @@ items:
   type: Property
   source:
     id: VisibleCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -81,7 +81,7 @@ items:
   type: Property
   source:
     id: LastVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +110,7 @@ items:
   type: Property
   source:
     id: OrderedScrollInProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Property
   source:
     id: SuppressLoadMore
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -164,7 +164,7 @@ items:
   type: Property
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -191,7 +191,7 @@ items:
   type: Method
   source:
     id: ScrollToLocal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -225,7 +225,7 @@ items:
   type: Method
   source:
     id: SnapToStart
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -249,7 +249,7 @@ items:
   type: Method
   source:
     id: StopAnimations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowHost.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui

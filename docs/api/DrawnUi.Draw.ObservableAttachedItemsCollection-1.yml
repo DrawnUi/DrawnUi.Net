@@ -15,7 +15,7 @@ items:
   type: Class
   source:
     id: ObservableAttachedItemsCollection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\ObservableAttachedItemsCollection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\ObservableAttachedItemsCollection.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -92,7 +92,7 @@ items:
   type: Method
   source:
     id: ClearItems
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\ObservableAttachedItemsCollection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\ObservableAttachedItemsCollection.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui

@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: ContextMenuSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -42,7 +42,7 @@ items:
   type: Field
   source:
     id: Mouse
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Touch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: Keyboard
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Base\ContextMenuEventArgs.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui

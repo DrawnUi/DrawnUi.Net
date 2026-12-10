@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IThemeProvider
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Property
   source:
     id: CurrentTheme
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -66,7 +66,7 @@ items:
   type: Event
   source:
     id: ThemeChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui

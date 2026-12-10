@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: FileDescriptor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Property
   source:
     id: Filename
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -77,7 +77,7 @@ items:
   type: Property
   source:
     id: Path
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -102,7 +102,7 @@ items:
   type: Property
   source:
     id: FullFilename
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Handler
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\FileDescriptor.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui

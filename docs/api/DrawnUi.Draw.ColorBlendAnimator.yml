@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: ColorBlendAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Method
   source:
     id: OnProgressChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -167,7 +167,7 @@ items:
   type: Property
   source:
     id: Color
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Property
   source:
     id: Color1
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -217,7 +217,7 @@ items:
   type: Property
   source:
     id: Color2
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -242,7 +242,7 @@ items:
   type: Property
   source:
     id: OnColorChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -267,7 +267,7 @@ items:
   type: Method
   source:
     id: GetColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -301,7 +301,7 @@ items:
   type: Method
   source:
     id: AnimateAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ColorBlendAnimator.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui

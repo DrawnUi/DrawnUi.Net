@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IHasBanner
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IHasBanner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IHasBanner.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -39,7 +39,7 @@ items:
   type: Property
   source:
     id: Banner
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IHasBanner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IHasBanner.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -66,7 +66,7 @@ items:
   type: Property
   source:
     id: BannerPreloadOrdered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IHasBanner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IHasBanner.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui

@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: ThemeBindings
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 316
   assemblies:
   - DrawnUi.Maui
@@ -50,7 +50,7 @@ items:
   type: Method
   source:
     id: SetThemeBinding
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 321
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Method
   source:
     id: GetThemeValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 343
   assemblies:
   - DrawnUi.Maui
@@ -129,7 +129,7 @@ items:
   type: Method
   source:
     id: WithThemeBinding
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Internals\Interfaces\ThemeBindingExtension.cs
     startLine: 357
   assemblies:
   - DrawnUi.Maui

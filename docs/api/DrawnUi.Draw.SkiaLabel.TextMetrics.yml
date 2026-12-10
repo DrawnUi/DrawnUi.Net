@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: TextMetrics
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -53,7 +53,7 @@ items:
   type: Property
   source:
     id: LineSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Property
   source:
     id: LineHeightPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Property
   source:
     id: ParagraphSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -128,7 +128,7 @@ items:
   type: Property
   source:
     id: SpaceBetweenParagraphs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -153,7 +153,7 @@ items:
   type: Property
   source:
     id: LineHeightWithSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -178,7 +178,7 @@ items:
   type: Property
   source:
     id: SpaceBetweenLines
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui

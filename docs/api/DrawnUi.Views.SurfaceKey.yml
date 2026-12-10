@@ -21,7 +21,7 @@ items:
   type: Struct
   source:
     id: SurfaceKey
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui
@@ -51,7 +51,7 @@ items:
   type: Field
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Field
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -97,7 +97,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 194
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Bytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -154,7 +154,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -187,7 +187,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 208
   assemblies:
   - DrawnUi.Maui
@@ -222,7 +222,7 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 213
   assemblies:
   - DrawnUi.Maui

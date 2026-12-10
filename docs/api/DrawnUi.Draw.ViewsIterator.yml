@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: ViewsIterator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Property
   source:
     id: IsTemplated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -88,7 +88,7 @@ items:
   type: Property
   source:
     id: TemplatedViewsPool
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -113,7 +113,7 @@ items:
   type: Property
   source:
     id: DataContexts
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -138,7 +138,7 @@ items:
   type: Property
   source:
     id: Views
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -163,7 +163,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -195,7 +195,7 @@ items:
   type: Method
   source:
     id: SetViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Method
   source:
     id: SetDataContexts
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -253,7 +253,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -281,7 +281,7 @@ items:
   type: Method
   source:
     id: GetEnumerator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -310,7 +310,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\ViewsIterator.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui

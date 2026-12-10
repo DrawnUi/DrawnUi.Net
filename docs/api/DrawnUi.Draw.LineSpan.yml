@@ -22,7 +22,7 @@ items:
   type: Struct
   source:
     id: LineSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -77,7 +77,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -102,7 +102,7 @@ items:
   type: Property
   source:
     id: Span
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Glyphs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Property
   source:
     id: NeedsShaping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Property
   source:
     id: ShapeRightToLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -207,7 +207,7 @@ items:
   type: Property
   source:
     id: Size
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -232,7 +232,7 @@ items:
   type: Property
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineSpan.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui

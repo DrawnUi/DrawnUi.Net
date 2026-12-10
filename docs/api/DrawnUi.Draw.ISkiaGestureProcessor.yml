@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: ISkiaGestureProcessor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureProcessor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureProcessor.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -38,7 +38,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureProcessor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGestureProcessor.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

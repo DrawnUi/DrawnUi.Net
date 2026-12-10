@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: ObjectPools
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -54,7 +54,7 @@ items:
   type: Method
   source:
     id: GetLineGlyphList
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Method
   source:
     id: ReturnLineGlyphList
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -106,7 +106,7 @@ items:
   type: Method
   source:
     id: GetTextLineList
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -130,7 +130,7 @@ items:
   type: Method
   source:
     id: ReturnTextLineList
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -158,7 +158,7 @@ items:
   type: Method
   source:
     id: GetStringBuilder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: ReturnStringBuilder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -207,7 +207,7 @@ items:
   type: Method
   source:
     id: GetPoolSizes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\SkiaLabel.ObjectPools.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui

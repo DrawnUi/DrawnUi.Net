@@ -21,7 +21,7 @@ items:
   type: Enum
   source:
     id: AutoSizeType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -51,7 +51,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -75,7 +75,7 @@ items:
   type: Field
   source:
     id: FitFillHorizontal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -104,7 +104,7 @@ items:
   type: Field
   source:
     id: FitFillVertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -133,7 +133,7 @@ items:
   type: Field
   source:
     id: FitHorizontal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -164,7 +164,7 @@ items:
   type: Field
   source:
     id: FillHorizontal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -191,7 +191,7 @@ items:
   type: Field
   source:
     id: FitVertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -218,7 +218,7 @@ items:
   type: Field
   source:
     id: FillVertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\AutoSizeType.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui

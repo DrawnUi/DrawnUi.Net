@@ -292,7 +292,7 @@ items:
   type: Class
   source:
     id: DrawnView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -578,7 +578,7 @@ items:
   type: Method
   source:
     id: GetEnumerator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -607,7 +607,7 @@ items:
   type: Method
   source:
     id: Add
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -641,7 +641,7 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -671,7 +671,7 @@ items:
   type: Method
   source:
     id: Contains
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -704,7 +704,7 @@ items:
   type: Method
   source:
     id: CopyTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -750,7 +750,7 @@ items:
   type: Method
   source:
     id: Remove
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -787,7 +787,7 @@ items:
   type: Property
   source:
     id: Count
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -817,7 +817,7 @@ items:
   type: Property
   source:
     id: IsReadOnly
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -847,7 +847,7 @@ items:
   type: Method
   source:
     id: IndexOf
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -880,7 +880,7 @@ items:
   type: Method
   source:
     id: Insert
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -923,7 +923,7 @@ items:
   type: Method
   source:
     id: RemoveAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -963,7 +963,7 @@ items:
   type: Property
   source:
     id: this[]
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -1006,7 +1006,7 @@ items:
   type: Method
   source:
     id: FixDensity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1028,7 +1028,7 @@ items:
   type: Method
   source:
     id: ReportHotreloadChildRemoved
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -1053,7 +1053,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanging
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 202
   assemblies:
   - DrawnUi.Maui
@@ -1083,7 +1083,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1109,7 +1109,7 @@ items:
   type: Method
   source:
     id: OnHotReload
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -1131,7 +1131,7 @@ items:
   type: Method
   source:
     id: DestroyThis
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 276
   assemblies:
   - DrawnUi.Maui
@@ -1153,7 +1153,7 @@ items:
   type: Method
   source:
     id: InitFramework
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Views\DrawnView.Maui.cs
     startLine: 304
   assemblies:
   - DrawnUi.Maui
@@ -1181,7 +1181,7 @@ items:
   type: Method
   source:
     id: DumpLayersTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1215,7 +1215,7 @@ items:
   type: Field
   source:
     id: Diagnostics
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1238,7 +1238,7 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1264,7 +1264,7 @@ items:
   type: Method
   source:
     id: RequestNextFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1295,7 +1295,7 @@ items:
   type: Property
   source:
     id: IsUsingHardwareAcceleration
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1320,7 +1320,7 @@ items:
   type: Property
   source:
     id: NeedRedraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -1345,7 +1345,7 @@ items:
   type: Property
   source:
     id: IsDirty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -1370,7 +1370,7 @@ items:
   type: Method
   source:
     id: IsVisibleInViewTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1397,7 +1397,7 @@ items:
   type: Method
   source:
     id: TakeScreenShot
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui
@@ -1425,7 +1425,7 @@ items:
   type: Method
   source:
     id: InvalidateByChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 135
   assemblies:
   - DrawnUi.Maui
@@ -1454,7 +1454,7 @@ items:
   type: Method
   source:
     id: UpdateByChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1483,7 +1483,7 @@ items:
   type: Method
   source:
     id: GetOnScreenVisibleArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -1523,7 +1523,7 @@ items:
   type: Event
   source:
     id: HandlerWasSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 164
   assemblies:
   - DrawnUi.Maui
@@ -1546,7 +1546,7 @@ items:
   type: Method
   source:
     id: TakeScreenShotInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -1571,7 +1571,7 @@ items:
   type: Method
   source:
     id: PostponeExecutionBeforeDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1604,7 +1604,7 @@ items:
   type: Method
   source:
     id: SkipRepeatedTouchContextMenu
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -1651,7 +1651,7 @@ items:
   type: Method
   source:
     id: AfterTouchGesture
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 254
   assemblies:
   - DrawnUi.Maui
@@ -1690,7 +1690,7 @@ items:
   type: Method
   source:
     id: TouchContextMenuArgs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 275
   assemblies:
   - DrawnUi.Maui
@@ -1719,7 +1719,7 @@ items:
   type: Method
   source:
     id: AfterTouchContextMenu
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1749,7 +1749,7 @@ items:
   type: Method
   source:
     id: PostponeExecutionAfterDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 304
   assemblies:
   - DrawnUi.Maui
@@ -1777,7 +1777,7 @@ items:
   type: Property
   source:
     id: ExecuteBeforeDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui
@@ -1802,7 +1802,7 @@ items:
   type: Property
   source:
     id: ExecuteAfterDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 310
   assemblies:
   - DrawnUi.Maui
@@ -1827,7 +1827,7 @@ items:
   type: Field
   source:
     id: CallbackScreenshot
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 311
   assemblies:
   - DrawnUi.Maui
@@ -1850,7 +1850,7 @@ items:
   type: Field
   source:
     id: RenderingSubscribers
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 317
   assemblies:
   - DrawnUi.Maui
@@ -1875,7 +1875,7 @@ items:
   type: Method
   source:
     id: SubscribeToRenderingFinished
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 323
   assemblies:
   - DrawnUi.Maui
@@ -1903,7 +1903,7 @@ items:
   type: Method
   source:
     id: UsubscribeFromRenderingFinished
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 328
   assemblies:
   - DrawnUi.Maui
@@ -1928,7 +1928,7 @@ items:
   type: Method
   source:
     id: RegisterGestureListener
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -1956,7 +1956,7 @@ items:
   type: Method
   source:
     id: UnregisterGestureListener
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 342
   assemblies:
   - DrawnUi.Maui
@@ -1984,7 +1984,7 @@ items:
   type: Method
   source:
     id: OnGestureListenerUnregistered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 356
   assemblies:
   - DrawnUi.Maui
@@ -2014,7 +2014,7 @@ items:
   type: Field
   source:
     id: LockIterateListeners
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 360
   assemblies:
   - DrawnUi.Maui
@@ -2037,7 +2037,7 @@ items:
   type: Property
   source:
     id: GestureListeners
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 365
   assemblies:
   - DrawnUi.Maui
@@ -2064,7 +2064,7 @@ items:
   type: Property
   source:
     id: DrawingRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 369
   assemblies:
   - DrawnUi.Maui
@@ -2092,7 +2092,7 @@ items:
   type: Method
   source:
     id: AddAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 374
   assemblies:
   - DrawnUi.Maui
@@ -2120,7 +2120,7 @@ items:
   type: Method
   source:
     id: RemoveAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 395
   assemblies:
   - DrawnUi.Maui
@@ -2148,7 +2148,7 @@ items:
   type: Method
   source:
     id: RegisterAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 412
   assemblies:
   - DrawnUi.Maui
@@ -2182,7 +2182,7 @@ items:
   type: Method
   source:
     id: UnregisterAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 419
   assemblies:
   - DrawnUi.Maui
@@ -2210,7 +2210,7 @@ items:
   type: Method
   source:
     id: UnregisterAllAnimatorsByType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 424
   assemblies:
   - DrawnUi.Maui
@@ -2240,7 +2240,7 @@ items:
   type: Method
   source:
     id: UnregisterAllAnimatorsByParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 445
   assemblies:
   - DrawnUi.Maui
@@ -2267,7 +2267,7 @@ items:
   type: Method
   source:
     id: SetViewTreeVisibilityByParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 472
   assemblies:
   - DrawnUi.Maui
@@ -2304,7 +2304,7 @@ items:
   type: Method
   source:
     id: SetPauseStateOfAllAnimatorsByParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 493
   assemblies:
   - DrawnUi.Maui
@@ -2336,7 +2336,7 @@ items:
   type: Method
   source:
     id: ExecutePostAnimators
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 517
   assemblies:
   - DrawnUi.Maui
@@ -2363,7 +2363,7 @@ items:
   type: Property
   source:
     id: PostAnimators
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 557
   assemblies:
   - DrawnUi.Maui
@@ -2392,7 +2392,7 @@ items:
   type: Method
   source:
     id: ReportPointerOver
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 568
   assemblies:
   - DrawnUi.Maui
@@ -2422,7 +2422,7 @@ items:
   type: Method
   source:
     id: CommitPointerOver
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 574
   assemblies:
   - DrawnUi.Maui
@@ -2449,7 +2449,7 @@ items:
   type: Method
   source:
     id: ClearPointerOver
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 596
   assemblies:
   - DrawnUi.Maui
@@ -2473,7 +2473,7 @@ items:
   type: Property
   source:
     id: HoveredControls
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 622
   assemblies:
   - DrawnUi.Maui
@@ -2505,7 +2505,7 @@ items:
   type: Property
   source:
     id: HasHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 636
   assemblies:
   - DrawnUi.Maui
@@ -2537,7 +2537,7 @@ items:
   type: Method
   source:
     id: ReportHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 658
   assemblies:
   - DrawnUi.Maui
@@ -2567,7 +2567,7 @@ items:
   type: Method
   source:
     id: CommitHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 672
   assemblies:
   - DrawnUi.Maui
@@ -2599,7 +2599,7 @@ items:
   type: Method
   source:
     id: ClearHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 696
   assemblies:
   - DrawnUi.Maui
@@ -2623,7 +2623,7 @@ items:
   type: Method
   source:
     id: PauseHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 714
   assemblies:
   - DrawnUi.Maui
@@ -2653,7 +2653,7 @@ items:
   type: Method
   source:
     id: ResumeHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 724
   assemblies:
   - DrawnUi.Maui
@@ -2680,7 +2680,7 @@ items:
   type: Method
   source:
     id: RequestHoverCheck
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 738
   assemblies:
   - DrawnUi.Maui
@@ -2709,7 +2709,7 @@ items:
   type: Method
   source:
     id: ForgetHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 752
   assemblies:
   - DrawnUi.Maui
@@ -2736,7 +2736,7 @@ items:
   type: Property
   source:
     id: HasHoveredControls
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 770
   assemblies:
   - DrawnUi.Maui
@@ -2763,7 +2763,7 @@ items:
   type: Method
   source:
     id: OnHoverCheck
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 797
   assemblies:
   - DrawnUi.Maui
@@ -2793,7 +2793,7 @@ items:
   type: Method
   source:
     id: SetAccessibilityFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 875
   assemblies:
   - DrawnUi.Maui
@@ -2827,7 +2827,7 @@ items:
   type: Property
   source:
     id: KeyboardFocusNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 877
   assemblies:
   - DrawnUi.Maui
@@ -2852,7 +2852,7 @@ items:
   type: Method
   source:
     id: HandleKeyboardNavigation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 902
   assemblies:
   - DrawnUi.Maui
@@ -2895,7 +2895,7 @@ items:
   type: Property
   source:
     id: ArrowsStartKeyboardNavigation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 979
   assemblies:
   - DrawnUi.Maui
@@ -2929,7 +2929,7 @@ items:
   type: Property
   source:
     id: HasNoKeyboardFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 990
   assemblies:
   - DrawnUi.Maui
@@ -2961,7 +2961,7 @@ items:
   type: Method
   source:
     id: ArrowStartsNavigation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 999
   assemblies:
   - DrawnUi.Maui
@@ -2988,7 +2988,7 @@ items:
   type: Field
   source:
     id: KeyboardFocusColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1018
   assemblies:
   - DrawnUi.Maui
@@ -3013,7 +3013,7 @@ items:
   type: Property
   source:
     id: WheelDeltaPerNotch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1027
   assemblies:
   - DrawnUi.Maui
@@ -3049,7 +3049,7 @@ items:
   type: Method
   source:
     id: DrawKeyboardFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1040
   assemblies:
   - DrawnUi.Maui
@@ -3079,7 +3079,7 @@ items:
   type: Property
   source:
     id: AnimatingControls
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1071
   assemblies:
   - DrawnUi.Maui
@@ -3109,7 +3109,7 @@ items:
   type: Field
   source:
     id: FrameTimeInterpolator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1073
   assemblies:
   - DrawnUi.Maui
@@ -3132,7 +3132,7 @@ items:
   type: Field
   source:
     id: LastFrameTimeNanos
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1074
   assemblies:
   - DrawnUi.Maui
@@ -3155,7 +3155,7 @@ items:
   type: Property
   source:
     id: mLastFrameTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1076
   assemblies:
   - DrawnUi.Maui
@@ -3180,7 +3180,7 @@ items:
   type: Method
   source:
     id: ExecuteAnimators
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1079
   assemblies:
   - DrawnUi.Maui
@@ -3210,7 +3210,7 @@ items:
   type: Method
   source:
     id: OnCanvasViewChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1185
   assemblies:
   - DrawnUi.Maui
@@ -3232,7 +3232,7 @@ items:
   type: Property
   source:
     id: CanvasView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1193
   assemblies:
   - DrawnUi.Maui
@@ -3257,7 +3257,7 @@ items:
   type: Property
   source:
     id: RequestedCanvasViewIsHardwareAccelerated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1208
   assemblies:
   - DrawnUi.Maui
@@ -3282,7 +3282,7 @@ items:
   type: Property
   source:
     id: CanvasViewRequestVersion
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1210
   assemblies:
   - DrawnUi.Maui
@@ -3307,7 +3307,7 @@ items:
   type: Method
   source:
     id: SetDeviceOrientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1215
   assemblies:
   - DrawnUi.Maui
@@ -3332,7 +3332,7 @@ items:
   type: Event
   source:
     id: OrientationChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1220
   assemblies:
   - DrawnUi.Maui
@@ -3355,7 +3355,7 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1222
   assemblies:
   - DrawnUi.Maui
@@ -3378,7 +3378,7 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1230
   assemblies:
   - DrawnUi.Maui
@@ -3403,7 +3403,7 @@ items:
   type: Property
   source:
     id: HasHandler
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1249
   assemblies:
   - DrawnUi.Maui
@@ -3428,7 +3428,7 @@ items:
   type: Method
   source:
     id: DisconnectedHandler
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1251
   assemblies:
   - DrawnUi.Maui
@@ -3450,7 +3450,7 @@ items:
   type: Property
   source:
     id: NeedGlobalRefreshCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1274
   assemblies:
   - DrawnUi.Maui
@@ -3475,7 +3475,7 @@ items:
   type: Method
   source:
     id: UpdateGlobal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1281
   assemblies:
   - DrawnUi.Maui
@@ -3497,7 +3497,7 @@ items:
   type: Property
   source:
     id: NeedMeasureDrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1293
   assemblies:
   - DrawnUi.Maui
@@ -3524,7 +3524,7 @@ items:
   type: Method
   source:
     id: OnCanRenderChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1299
   assemblies:
   - DrawnUi.Maui
@@ -3555,7 +3555,7 @@ items:
   type: Method
   source:
     id: ConnectedHandler
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1308
   assemblies:
   - DrawnUi.Maui
@@ -3577,7 +3577,7 @@ items:
   type: Property
   source:
     id: StopDrawingWhenUpdateIsLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1320
   assemblies:
   - DrawnUi.Maui
@@ -3604,7 +3604,7 @@ items:
   type: Property
   source:
     id: TimeDrawingStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1322
   assemblies:
   - DrawnUi.Maui
@@ -3629,7 +3629,7 @@ items:
   type: Property
   source:
     id: TimeDrawingComplete
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1323
   assemblies:
   - DrawnUi.Maui
@@ -3654,7 +3654,7 @@ items:
   type: Method
   source:
     id: InvalidateViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1326
   assemblies:
   - DrawnUi.Maui
@@ -3679,7 +3679,7 @@ items:
   type: Method
   source:
     id: Repaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1331
   assemblies:
   - DrawnUi.Maui
@@ -3704,7 +3704,7 @@ items:
   type: Method
   source:
     id: ResetUpdate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1338
   assemblies:
   - DrawnUi.Maui
@@ -3726,7 +3726,7 @@ items:
   type: Property
   source:
     id: InvalidatedCanvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1347
   assemblies:
   - DrawnUi.Maui
@@ -3753,7 +3753,7 @@ items:
   type: Property
   source:
     id: IsRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1349
   assemblies:
   - DrawnUi.Maui
@@ -3778,7 +3778,7 @@ items:
   type: Method
   source:
     id: GetDensity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1351
   assemblies:
   - DrawnUi.Maui
@@ -3802,7 +3802,7 @@ items:
   type: Method
   source:
     id: CreateSkiaView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1359
   assemblies:
   - DrawnUi.Maui
@@ -3826,7 +3826,7 @@ items:
   type: Method
   source:
     id: OnDestroyingVew
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1412
   assemblies:
   - DrawnUi.Maui
@@ -3848,7 +3848,7 @@ items:
   type: Method
   source:
     id: DestroySkiaView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1416
   assemblies:
   - DrawnUi.Maui
@@ -3870,7 +3870,7 @@ items:
   type: Property
   source:
     id: IsDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1459
   assemblies:
   - DrawnUi.Maui
@@ -3898,7 +3898,7 @@ items:
   type: Method
   source:
     id: Finalize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1461
   assemblies:
   - DrawnUi.Maui
@@ -3923,7 +3923,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1468
   assemblies:
   - DrawnUi.Maui
@@ -3949,7 +3949,7 @@ items:
   type: Event
   source:
     id: ViewDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1492
   assemblies:
   - DrawnUi.Maui
@@ -3972,7 +3972,7 @@ items:
   type: Method
   source:
     id: WillDispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1502
   assemblies:
   - DrawnUi.Maui
@@ -3994,7 +3994,7 @@ items:
   type: Method
   source:
     id: OnDispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1510
   assemblies:
   - DrawnUi.Maui
@@ -4016,7 +4016,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1565
   assemblies:
   - DrawnUi.Maui
@@ -4042,7 +4042,7 @@ items:
   type: Method
   source:
     id: InvalidateParents
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1571
   assemblies:
   - DrawnUi.Maui
@@ -4068,7 +4068,7 @@ items:
   type: Method
   source:
     id: OnSuperviewShouldRenderChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1576
   assemblies:
   - DrawnUi.Maui
@@ -4096,7 +4096,7 @@ items:
   type: Method
   source:
     id: InvalidateChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1587
   assemblies:
   - DrawnUi.Maui
@@ -4120,7 +4120,7 @@ items:
   type: Method
   source:
     id: PrintDebug
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1600
   assemblies:
   - DrawnUi.Maui
@@ -4148,7 +4148,7 @@ items:
   type: Property
   source:
     id: NeedAutoSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1610
   assemblies:
   - DrawnUi.Maui
@@ -4173,7 +4173,7 @@ items:
   type: Property
   source:
     id: NeedAutoHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1615
   assemblies:
   - DrawnUi.Maui
@@ -4198,7 +4198,7 @@ items:
   type: Property
   source:
     id: NeedAutoWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1620
   assemblies:
   - DrawnUi.Maui
@@ -4223,7 +4223,7 @@ items:
   type: Property
   source:
     id: ShouldInvalidateByChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1625
   assemblies:
   - DrawnUi.Maui
@@ -4251,7 +4251,7 @@ items:
   type: Property
   source:
     id: UpdateLocks
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1630
   assemblies:
   - DrawnUi.Maui
@@ -4279,7 +4279,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1632
   assemblies:
   - DrawnUi.Maui
@@ -4311,7 +4311,7 @@ items:
   type: Property
   source:
     id: Uid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1660
   assemblies:
   - DrawnUi.Maui
@@ -4336,7 +4336,7 @@ items:
   type: Method
   source:
     id: LinearGradientAngleToPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1662
   assemblies:
   - DrawnUi.Maui
@@ -4366,7 +4366,7 @@ items:
   type: Property
   source:
     id: IsGhost
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1731
   assemblies:
   - DrawnUi.Maui
@@ -4391,7 +4391,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1750
   assemblies:
   - DrawnUi.Maui
@@ -4416,7 +4416,7 @@ items:
   type: Property
   source:
     id: Clipping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1763
   assemblies:
   - DrawnUi.Maui
@@ -4441,7 +4441,7 @@ items:
   type: Method
   source:
     id: CreateClip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1765
   assemblies:
   - DrawnUi.Maui
@@ -4487,7 +4487,7 @@ items:
   type: Method
   source:
     id: CalculateLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1789
   assemblies:
   - DrawnUi.Maui
@@ -4529,7 +4529,7 @@ items:
   type: Method
   source:
     id: Arrange
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1905
   assemblies:
   - DrawnUi.Maui
@@ -4569,7 +4569,7 @@ items:
   type: Property
   source:
     id: MeasuredSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1910
   assemblies:
   - DrawnUi.Maui
@@ -4597,7 +4597,7 @@ items:
   type: Method
   source:
     id: Measure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1912
   assemblies:
   - DrawnUi.Maui
@@ -4629,7 +4629,7 @@ items:
   type: Property
   source:
     id: NeedMeasure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1940
   assemblies:
   - DrawnUi.Maui
@@ -4656,7 +4656,7 @@ items:
   type: Method
   source:
     id: SetMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1946
   assemblies:
   - DrawnUi.Maui
@@ -4690,7 +4690,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1985
   assemblies:
   - DrawnUi.Maui
@@ -4712,7 +4712,7 @@ items:
   type: Event
   source:
     id: Measured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1990
   assemblies:
   - DrawnUi.Maui
@@ -4735,7 +4735,7 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1997
   assemblies:
   - DrawnUi.Maui
@@ -4763,7 +4763,7 @@ items:
   type: Method
   source:
     id: CreateContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 1999
   assemblies:
   - DrawnUi.Maui
@@ -4790,7 +4790,7 @@ items:
   type: Property
   source:
     id: DrawingThreadId
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2015
   assemblies:
   - DrawnUi.Maui
@@ -4817,7 +4817,7 @@ items:
   type: Property
   source:
     id: WasRendered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2017
   assemblies:
   - DrawnUi.Maui
@@ -4842,7 +4842,7 @@ items:
   type: Event
   source:
     id: WasDrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2022
   assemblies:
   - DrawnUi.Maui
@@ -4867,7 +4867,7 @@ items:
   type: Event
   source:
     id: WillDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2027
   assemblies:
   - DrawnUi.Maui
@@ -4892,7 +4892,7 @@ items:
   type: Event
   source:
     id: WillFirstTimeDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2032
   assemblies:
   - DrawnUi.Maui
@@ -4917,7 +4917,7 @@ items:
   type: Field
   source:
     id: LastDrawnRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2034
   assemblies:
   - DrawnUi.Maui
@@ -4940,7 +4940,7 @@ items:
   type: Method
   source:
     id: OnDrawSurface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2036
   assemblies:
   - DrawnUi.Maui
@@ -4969,7 +4969,7 @@ items:
   type: Property
   source:
     id: CanRender
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2094
   assemblies:
   - DrawnUi.Maui
@@ -4996,7 +4996,7 @@ items:
   type: Method
   source:
     id: OnStartRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2109
   assemblies:
   - DrawnUi.Maui
@@ -5023,7 +5023,7 @@ items:
   type: Property
   source:
     id: IsDrawingOnCurrentThread
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2139
   assemblies:
   - DrawnUi.Maui
@@ -5053,7 +5053,7 @@ items:
   type: Property
   source:
     id: AccessibilityManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2144
   assemblies:
   - DrawnUi.Maui
@@ -5078,7 +5078,7 @@ items:
   type: Method
   source:
     id: OnGestureEvent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2146
   assemblies:
   - DrawnUi.Maui
@@ -5107,7 +5107,7 @@ items:
   type: Method
   source:
     id: OnFinalizeRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2148
   assemblies:
   - DrawnUi.Maui
@@ -5129,7 +5129,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2181
   assemblies:
   - DrawnUi.Maui
@@ -5151,7 +5151,7 @@ items:
   type: Property
   source:
     id: AvailableDestination
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2207
   assemblies:
   - DrawnUi.Maui
@@ -5176,7 +5176,7 @@ items:
   type: Method
   source:
     id: GetOrderedSubviews
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2218
   assemblies:
   - DrawnUi.Maui
@@ -5203,7 +5203,7 @@ items:
   type: Method
   source:
     id: InvalidateViewsList
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2231
   assemblies:
   - DrawnUi.Maui
@@ -5229,7 +5229,7 @@ items:
   type: Field
   source:
     id: _fps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2240
   assemblies:
   - DrawnUi.Maui
@@ -5252,7 +5252,7 @@ items:
   type: Property
   source:
     id: FrameTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2245
   assemblies:
   - DrawnUi.Maui
@@ -5279,7 +5279,7 @@ items:
   type: Property
   source:
     id: CanvasFps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2250
   assemblies:
   - DrawnUi.Maui
@@ -5306,7 +5306,7 @@ items:
   type: Property
   source:
     id: FPS
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2263
   assemblies:
   - DrawnUi.Maui
@@ -5333,7 +5333,7 @@ items:
   type: Field
   source:
     id: LockDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2267
   assemblies:
   - DrawnUi.Maui
@@ -5356,7 +5356,7 @@ items:
   type: Property
   source:
     id: FrameNumber
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2269
   assemblies:
   - DrawnUi.Maui
@@ -5381,7 +5381,7 @@ items:
   type: Property
   source:
     id: SurfaceCacheManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2271
   assemblies:
   - DrawnUi.Maui
@@ -5406,7 +5406,7 @@ items:
   type: Method
   source:
     id: GetGRContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2276
   assemblies:
   - DrawnUi.Maui
@@ -5432,7 +5432,7 @@ items:
   type: Method
   source:
     id: CreateSurface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2296
   assemblies:
   - DrawnUi.Maui
@@ -5472,7 +5472,7 @@ items:
   type: Method
   source:
     id: ReturnSurface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2330
   assemblies:
   - DrawnUi.Maui
@@ -5500,7 +5500,7 @@ items:
   type: Method
   source:
     id: DisposeObject
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2347
   assemblies:
   - DrawnUi.Maui
@@ -5534,7 +5534,7 @@ items:
   type: Property
   source:
     id: DisposeManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2370
   assemblies:
   - DrawnUi.Maui
@@ -5559,7 +5559,7 @@ items:
   type: Property
   source:
     id: SharedCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2378
   assemblies:
   - DrawnUi.Maui
@@ -5589,7 +5589,7 @@ items:
   type: Method
   source:
     id: PostponeInvalidation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2399
   assemblies:
   - DrawnUi.Maui
@@ -5616,7 +5616,7 @@ items:
   type: Field
   source:
     id: InvalidationActionsA
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2410
   assemblies:
   - DrawnUi.Maui
@@ -5639,7 +5639,7 @@ items:
   type: Field
   source:
     id: InvalidationActionsB
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2411
   assemblies:
   - DrawnUi.Maui
@@ -5662,7 +5662,7 @@ items:
   type: Method
   source:
     id: GetFrontInvalidations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2413
   assemblies:
   - DrawnUi.Maui
@@ -5686,7 +5686,7 @@ items:
   type: Method
   source:
     id: GetBackInvalidations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2421
   assemblies:
   - DrawnUi.Maui
@@ -5710,7 +5710,7 @@ items:
   type: Method
   source:
     id: SwapInvalidations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2429
   assemblies:
   - DrawnUi.Maui
@@ -5732,7 +5732,7 @@ items:
   type: Property
   source:
     id: DrawingThreads
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2440
   assemblies:
   - DrawnUi.Maui
@@ -5759,7 +5759,7 @@ items:
   type: Field
   source:
     id: DirtyChildrenTracker
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2442
   assemblies:
   - DrawnUi.Maui
@@ -5782,7 +5782,7 @@ items:
   type: Method
   source:
     id: SetChildAsDirty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2444
   assemblies:
   - DrawnUi.Maui
@@ -5807,7 +5807,7 @@ items:
   type: Method
   source:
     id: CommitInvalidations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2454
   assemblies:
   - DrawnUi.Maui
@@ -5829,7 +5829,7 @@ items:
   type: Field
   source:
     id: LockStartOffscreenQueue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2468
   assemblies:
   - DrawnUi.Maui
@@ -5852,7 +5852,7 @@ items:
   type: Field
   source:
     id: semaphoreOffscreenProcess
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2475
   assemblies:
   - DrawnUi.Maui
@@ -5875,7 +5875,7 @@ items:
   type: Method
   source:
     id: KickOffscreenCacheRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2482
   assemblies:
   - DrawnUi.Maui
@@ -5899,7 +5899,7 @@ items:
   type: Method
   source:
     id: PushToOffscreenRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2504
   assemblies:
   - DrawnUi.Maui
@@ -5928,7 +5928,7 @@ items:
   type: Method
   source:
     id: ProcessOffscreenCacheRenderingAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2510
   assemblies:
   - DrawnUi.Maui
@@ -5952,7 +5952,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2576
   assemblies:
   - DrawnUi.Maui
@@ -5977,7 +5977,7 @@ items:
   type: Field
   source:
     id: RenderingScaleProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2768
   assemblies:
   - DrawnUi.Maui
@@ -6000,7 +6000,7 @@ items:
   type: Method
   source:
     id: NeedInvalidateCanvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2773
   assemblies:
   - DrawnUi.Maui
@@ -6032,7 +6032,7 @@ items:
   type: Method
   source:
     id: OnDensityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2784
   assemblies:
   - DrawnUi.Maui
@@ -6054,7 +6054,7 @@ items:
   type: Property
   source:
     id: RenderingScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2793
   assemblies:
   - DrawnUi.Maui
@@ -6083,7 +6083,7 @@ items:
   type: Field
   source:
     id: RenderingModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2831
   assemblies:
   - DrawnUi.Maui
@@ -6106,7 +6106,7 @@ items:
   type: Property
   source:
     id: RenderingMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2841
   assemblies:
   - DrawnUi.Maui
@@ -6133,7 +6133,7 @@ items:
   type: Field
   source:
     id: CanRenderOffScreenProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2847
   assemblies:
   - DrawnUi.Maui
@@ -6156,7 +6156,7 @@ items:
   type: Property
   source:
     id: CanRenderOffScreen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2856
   assemblies:
   - DrawnUi.Maui
@@ -6183,7 +6183,7 @@ items:
   type: Property
   source:
     id: CanDraw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2866
   assemblies:
   - DrawnUi.Maui
@@ -6211,7 +6211,7 @@ items:
   type: Field
   source:
     id: TagProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2875
   assemblies:
   - DrawnUi.Maui
@@ -6234,7 +6234,7 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2880
   assemblies:
   - DrawnUi.Maui
@@ -6262,7 +6262,7 @@ items:
   type: Property
   source:
     id: IsHiddenInViewTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2923
   assemblies:
   - DrawnUi.Maui
@@ -6292,7 +6292,7 @@ items:
   type: Method
   source:
     id: OnChangingtIsHiddenInViewTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2946
   assemblies:
   - DrawnUi.Maui
@@ -6335,7 +6335,7 @@ items:
   type: Property
   source:
     id: NeedCheckParentVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2966
   assemblies:
   - DrawnUi.Maui
@@ -6360,7 +6360,7 @@ items:
   type: Method
   source:
     id: StreamFromString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2983
   assemblies:
   - DrawnUi.Maui
@@ -6390,7 +6390,7 @@ items:
   type: Property
   source:
     id: PaintSystem
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2988
   assemblies:
   - DrawnUi.Maui
@@ -6415,7 +6415,7 @@ items:
   type: Property
   source:
     id: Destination
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2989
   assemblies:
   - DrawnUi.Maui
@@ -6443,7 +6443,7 @@ items:
   type: Method
   source:
     id: PaintTintBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2991
   assemblies:
   - DrawnUi.Maui
@@ -6468,7 +6468,7 @@ items:
   type: Method
   source:
     id: RedrawCanvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3006
   assemblies:
   - DrawnUi.Maui
@@ -6500,7 +6500,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3017
   assemblies:
   - DrawnUi.Maui
@@ -6526,7 +6526,7 @@ items:
   type: Property
   source:
     id: Views
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3029
   assemblies:
   - DrawnUi.Maui
@@ -6555,7 +6555,7 @@ items:
   type: Method
   source:
     id: ClearChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3031
   assemblies:
   - DrawnUi.Maui
@@ -6577,7 +6577,7 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3043
   assemblies:
   - DrawnUi.Maui
@@ -6605,7 +6605,7 @@ items:
   type: Method
   source:
     id: AddSubView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3052
   assemblies:
   - DrawnUi.Maui
@@ -6634,7 +6634,7 @@ items:
   type: Method
   source:
     id: ReportHotreloadChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3062
   assemblies:
   - DrawnUi.Maui
@@ -6659,7 +6659,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3073
   assemblies:
   - DrawnUi.Maui
@@ -6684,7 +6684,7 @@ items:
   type: Method
   source:
     id: OnChildRemoved
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3078
   assemblies:
   - DrawnUi.Maui
@@ -6709,7 +6709,7 @@ items:
   type: Property
   source:
     id: Children
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3091
   assemblies:
   - DrawnUi.Maui
@@ -6734,7 +6734,7 @@ items:
   type: Method
   source:
     id: AddOrRemoveView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3136
   assemblies:
   - DrawnUi.Maui
@@ -6764,7 +6764,7 @@ items:
   type: Method
   source:
     id: RemoveSubView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3154
   assemblies:
   - DrawnUi.Maui
@@ -6796,7 +6796,7 @@ items:
   type: Field
   source:
     id: UpdateModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3193
   assemblies:
   - DrawnUi.Maui
@@ -6819,7 +6819,7 @@ items:
   type: Property
   source:
     id: UpdateMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3208
   assemblies:
   - DrawnUi.Maui
@@ -6844,7 +6844,7 @@ items:
   type: Field
   source:
     id: ClipEffectsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3214
   assemblies:
   - DrawnUi.Maui
@@ -6867,7 +6867,7 @@ items:
   type: Property
   source:
     id: ClipEffects
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3220
   assemblies:
   - DrawnUi.Maui
@@ -6895,7 +6895,7 @@ items:
   type: Field
   source:
     id: Value1Property
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3226
   assemblies:
   - DrawnUi.Maui
@@ -6918,7 +6918,7 @@ items:
   type: Property
   source:
     id: Value1
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3233
   assemblies:
   - DrawnUi.Maui
@@ -6943,7 +6943,7 @@ items:
   type: Field
   source:
     id: Value2Property
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3239
   assemblies:
   - DrawnUi.Maui
@@ -6966,7 +6966,7 @@ items:
   type: Property
   source:
     id: Value2
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3246
   assemblies:
   - DrawnUi.Maui
@@ -6991,7 +6991,7 @@ items:
   type: Field
   source:
     id: Value3Property
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3252
   assemblies:
   - DrawnUi.Maui
@@ -7014,7 +7014,7 @@ items:
   type: Property
   source:
     id: Value3
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3259
   assemblies:
   - DrawnUi.Maui
@@ -7039,7 +7039,7 @@ items:
   type: Field
   source:
     id: Value4Property
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3265
   assemblies:
   - DrawnUi.Maui
@@ -7062,7 +7062,7 @@ items:
   type: Property
   source:
     id: Value4
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3272
   assemblies:
   - DrawnUi.Maui
@@ -7087,7 +7087,7 @@ items:
   type: Property
   source:
     id: FocusLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3280
   assemblies:
   - DrawnUi.Maui
@@ -7112,7 +7112,7 @@ items:
   type: Event
   source:
     id: FocusedItemChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3293
   assemblies:
   - DrawnUi.Maui
@@ -7135,7 +7135,7 @@ items:
   type: Method
   source:
     id: ReportFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3313
   assemblies:
   - DrawnUi.Maui
@@ -7162,7 +7162,7 @@ items:
   type: Method
   source:
     id: ResetFocusWithDelay
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3384
   assemblies:
   - DrawnUi.Maui
@@ -7190,7 +7190,7 @@ items:
   type: Property
   source:
     id: FocusedChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3435
   assemblies:
   - DrawnUi.Maui
@@ -7217,7 +7217,7 @@ items:
   type: Method
   source:
     id: InvalidateCanvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3448
   assemblies:
   - DrawnUi.Maui
@@ -7253,7 +7253,7 @@ items:
   type: Method
   source:
     id: OnParentSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3527
   assemblies:
   - DrawnUi.Maui
@@ -7282,7 +7282,7 @@ items:
   type: Method
   source:
     id: GetIsVisibleWithParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3553
   assemblies:
   - DrawnUi.Maui
@@ -7309,7 +7309,7 @@ items:
   type: Method
   source:
     id: CheckElementVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3594
   assemblies:
   - DrawnUi.Maui
@@ -7334,7 +7334,7 @@ items:
   type: Method
   source:
     id: OnSizeChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3599
   assemblies:
   - DrawnUi.Maui
@@ -7356,7 +7356,7 @@ items:
   type: Method
   source:
     id: ClipSmart
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3604
   assemblies:
   - DrawnUi.Maui
@@ -7392,7 +7392,7 @@ items:
   type: Property
   source:
     id: KeyboardCovered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Keyboard.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Keyboard.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -7422,7 +7422,7 @@ items:
   type: Method
   source:
     id: GetBottomOnScreen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Keyboard.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Keyboard.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -7451,7 +7451,7 @@ items:
   type: Property
   source:
     id: TooltipStyle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -7478,7 +7478,7 @@ items:
   type: Property
   source:
     id: TooltipHost
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -7508,7 +7508,7 @@ items:
   type: Property
   source:
     id: ShownTooltip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -7535,7 +7535,7 @@ items:
   type: Method
   source:
     id: ReportTooltip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -7565,7 +7565,7 @@ items:
   type: Method
   source:
     id: CloseTooltipOnInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Tooltip.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -7592,7 +7592,7 @@ items:
   type: Property
   source:
     id: SelectedText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.TextSelection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.TextSelection.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -7622,7 +7622,7 @@ items:
   type: Method
   source:
     id: CopyTextSelection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.TextSelection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.TextSelection.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -7648,7 +7648,7 @@ items:
   type: Method
   source:
     id: ClearTextSelection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.TextSelection.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.TextSelection.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -7672,7 +7672,7 @@ items:
   type: Method
   source:
     id: OpenPopupWindow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -7717,7 +7717,7 @@ items:
   type: Method
   source:
     id: ClosePopupWindow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -7744,7 +7744,7 @@ items:
   type: Method
   source:
     id: ClosePopupWindows
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -7768,7 +7768,7 @@ items:
   type: Method
   source:
     id: OnWindowDeactivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -7795,7 +7795,7 @@ items:
   type: Method
   source:
     id: OnWindowMoved
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -7824,7 +7824,7 @@ items:
   type: Method
   source:
     id: OnWindowActivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -7851,7 +7851,7 @@ items:
   type: Property
   source:
     id: IsWindowActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -7881,7 +7881,7 @@ items:
   type: Event
   source:
     id: WindowActiveChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -7906,7 +7906,7 @@ items:
   type: Method
   source:
     id: SetWindowActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui
@@ -7939,7 +7939,7 @@ items:
   type: Method
   source:
     id: PreviewInputForPopups
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -7969,7 +7969,7 @@ items:
   type: Event
   source:
     id: PopupWindowClosed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -7997,7 +7997,7 @@ items:
   type: Property
   source:
     id: PopupWindowHost
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -8027,7 +8027,7 @@ items:
   type: Method
   source:
     id: IsPopupWindowOpen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -8056,7 +8056,7 @@ items:
   type: Property
   source:
     id: HasPopupWindows
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 156
   assemblies:
   - DrawnUi.Maui
@@ -8083,7 +8083,7 @@ items:
   type: Property
   source:
     id: TopPopupWindow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -8110,7 +8110,7 @@ items:
   type: Property
   source:
     id: SystemTheme
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -8140,7 +8140,7 @@ items:
   type: Event
   source:
     id: SystemThemeChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -8168,7 +8168,7 @@ items:
   type: Method
   source:
     id: SetSystemTheme
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -8195,7 +8195,7 @@ items:
   type: Method
   source:
     id: ReadWindowsSystemTheme
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -8224,7 +8224,7 @@ items:
   type: Method
   source:
     id: IsWindowsThemeMessage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.SystemTheme.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui

@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: SkCamera3D2
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui
@@ -57,7 +57,7 @@ items:
   type: Field
   source:
     id: Position
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Field
   source:
     id: Forward
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Field
   source:
     id: Up
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -126,7 +126,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -151,7 +151,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 196
   assemblies:
   - DrawnUi.Maui
@@ -173,7 +173,7 @@ items:
   type: Method
   source:
     id: RotateXDegrees
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 205
   assemblies:
   - DrawnUi.Maui
@@ -201,7 +201,7 @@ items:
   type: Method
   source:
     id: RotateYDegrees
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -229,7 +229,7 @@ items:
   type: Method
   source:
     id: RotateZDegrees
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 215
   assemblies:
   - DrawnUi.Maui
@@ -257,7 +257,7 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -279,7 +279,7 @@ items:
   type: Method
   source:
     id: GetViewMatrix44
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\3D\SkCamera3D.cs
     startLine: 266
   assemblies:
   - DrawnUi.Maui

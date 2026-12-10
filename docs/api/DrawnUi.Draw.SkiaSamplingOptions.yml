@@ -28,7 +28,7 @@ items:
   type: Class
   source:
     id: SkiaSamplingOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -59,7 +59,7 @@ items:
   type: Field
   source:
     id: NearestNoMip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +84,7 @@ items:
   type: Field
   source:
     id: LinearLinear
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Field
   source:
     id: LinearNearest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Field
   source:
     id: LinearNoMip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -159,7 +159,7 @@ items:
   type: Field
   source:
     id: MitchellCubic
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -184,7 +184,7 @@ items:
   type: Field
   source:
     id: CatmullRomCubic
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -209,7 +209,7 @@ items:
   type: Method
   source:
     id: IsMoveOnly
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -244,7 +244,7 @@ items:
   type: Property
   source:
     id: QualityNone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -269,7 +269,7 @@ items:
   type: Property
   source:
     id: QualityLow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -294,7 +294,7 @@ items:
   type: Property
   source:
     id: QualityMedium
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -319,7 +319,7 @@ items:
   type: Property
   source:
     id: QualityHigh
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -344,7 +344,7 @@ items:
   type: Property
   source:
     id: QualityUltra
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -369,7 +369,7 @@ items:
   type: Method
   source:
     id: GetSamplingOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -396,7 +396,7 @@ items:
   type: Method
   source:
     id: GetSamplingOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\FilterQuality.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui

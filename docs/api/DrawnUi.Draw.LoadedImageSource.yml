@@ -30,7 +30,7 @@ items:
   type: Class
   source:
     id: LoadedImageSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -65,7 +65,7 @@ items:
   type: Method
   source:
     id: Clone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -89,7 +89,7 @@ items:
   type: Method
   source:
     id: DrawImageOnCpuSurface
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -123,7 +123,7 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -148,7 +148,7 @@ items:
   type: Property
   source:
     id: ProtectFromDispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -175,7 +175,7 @@ items:
   type: Property
   source:
     id: ProtectBitmapFromDispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +202,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -228,7 +228,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -256,7 +256,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -284,7 +284,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -312,7 +312,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -337,7 +337,7 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -362,7 +362,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -387,7 +387,7 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 161
   assemblies:
   - DrawnUi.Maui
@@ -412,7 +412,7 @@ items:
   type: Property
   source:
     id: Bitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 163
   assemblies:
   - DrawnUi.Maui
@@ -437,7 +437,7 @@ items:
   type: Property
   source:
     id: Image
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 193
   assemblies:
   - DrawnUi.Maui
@@ -462,7 +462,7 @@ items:
   type: Method
   source:
     id: GetBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\LoadedImageSource.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui

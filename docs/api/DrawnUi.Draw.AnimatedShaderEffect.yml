@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: AnimatedShaderEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Property
   source:
     id: Center
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -204,7 +204,7 @@ items:
   type: Method
   source:
     id: OnCompleted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -226,7 +226,7 @@ items:
   type: Event
   source:
     id: Completed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -249,7 +249,7 @@ items:
   type: Property
   source:
     id: DurationMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -276,7 +276,7 @@ items:
   type: Property
   source:
     id: Progress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -306,7 +306,7 @@ items:
   type: Field
   source:
     id: Animator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -329,7 +329,7 @@ items:
   type: Method
   source:
     id: Play
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -356,7 +356,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -380,7 +380,7 @@ items:
   type: Method
   source:
     id: CreateUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -413,7 +413,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui

@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: DisposableManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -58,7 +58,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -89,7 +89,7 @@ items:
   type: Method
   source:
     id: EnqueueDisposable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -123,7 +123,7 @@ items:
   type: Property
   source:
     id: Count
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -148,7 +148,7 @@ items:
   type: Method
   source:
     id: DisposeDisposables
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -208,7 +208,7 @@ items:
   type: Property
   source:
     id: PendingDisposalCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -235,7 +235,7 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DisposableManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DisposableManager.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui

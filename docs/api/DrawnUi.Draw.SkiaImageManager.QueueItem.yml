@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: QueueItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 332
   assemblies:
   - DrawnUi.Maui
@@ -56,7 +56,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 336
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 344
   assemblies:
   - DrawnUi.Maui
@@ -115,7 +115,7 @@ items:
   type: Property
   source:
     id: Cancel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 345
   assemblies:
   - DrawnUi.Maui
@@ -140,7 +140,7 @@ items:
   type: Property
   source:
     id: Task
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 346
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Property
   source:
     id: Priority
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 363
   assemblies:
   - DrawnUi.Maui

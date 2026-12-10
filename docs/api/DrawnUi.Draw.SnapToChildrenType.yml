@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: SnapToChildrenType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Field
   source:
     id: Disabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Field
   source:
     id: Side
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +84,7 @@ items:
   type: Field
   source:
     id: Center
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\SnapToChildrenType.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui

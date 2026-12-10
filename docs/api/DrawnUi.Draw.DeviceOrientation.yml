@@ -21,7 +21,7 @@ items:
   type: Enum
   source:
     id: DeviceOrientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -44,7 +44,7 @@ items:
   type: Field
   source:
     id: Unknown
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -66,7 +66,7 @@ items:
   type: Field
   source:
     id: Portrait
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -88,7 +88,7 @@ items:
   type: Field
   source:
     id: PortraitUpsideDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +110,7 @@ items:
   type: Field
   source:
     id: LandscapeLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -132,7 +132,7 @@ items:
   type: Field
   source:
     id: LandscapeRight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -154,7 +154,7 @@ items:
   type: Field
   source:
     id: FaceUp
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -176,7 +176,7 @@ items:
   type: Field
   source:
     id: FaceDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\DeviceOrientation.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui

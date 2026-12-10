@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: ActionOnTickAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\ExecuteOnTick.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\ExecuteOnTick.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\ExecuteOnTick.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\ExecuteOnTick.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -113,7 +113,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\ExecuteOnTick.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animations\ExecuteOnTick.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui

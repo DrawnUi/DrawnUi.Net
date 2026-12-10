@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: GlowPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -39,7 +39,7 @@ items:
   type: Field
   source:
     id: Top
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Field
   source:
     id: Bottom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\EdgeGlowAnimator.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui

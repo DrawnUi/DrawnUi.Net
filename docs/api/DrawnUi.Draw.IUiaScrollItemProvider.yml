@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IUiaScrollItemProvider
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -68,7 +68,7 @@ items:
   type: Method
   source:
     id: ScrollIntoView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Platforms\Windows\WindowsUiaInterfaces.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui

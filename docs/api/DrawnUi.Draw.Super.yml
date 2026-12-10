@@ -23,6 +23,7 @@ items:
   - DrawnUi.Draw.Super.EnableRendering
   - DrawnUi.Draw.Super.EnqueueBackgroundTask(System.Func{System.Threading.Tasks.Task})
   - DrawnUi.Draw.Super.FontSubPixelRendering
+  - DrawnUi.Draw.Super.FullscreenChanged
   - DrawnUi.Draw.Super.GetCurrentTimeMs
   - DrawnUi.Draw.Super.GetCurrentTimeNanos
   - DrawnUi.Draw.Super.GpuCacheEnabled
@@ -33,6 +34,7 @@ items:
   - DrawnUi.Draw.Super.InitialWindowSize
   - DrawnUi.Draw.Super.Initialized
   - DrawnUi.Draw.Super.InsetsChanged
+  - DrawnUi.Draw.Super.IsFullscreen
   - DrawnUi.Draw.Super.IsPrerenderingEnabled
   - DrawnUi.Draw.Super.IsRtl
   - DrawnUi.Draw.Super.KeyboardChanged
@@ -69,6 +71,7 @@ items:
   - DrawnUi.Draw.Super.SendTapsOnMainThread
   - DrawnUi.Draw.Super.Services
   - DrawnUi.Draw.Super.SetClipboardText
+  - DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
   - DrawnUi.Draw.Super.SetLocale(System.String)
   - DrawnUi.Draw.Super.SetupFrameLooper
   - DrawnUi.Draw.Super.SkiaGeneration
@@ -92,7 +95,7 @@ items:
   type: Class
   source:
     id: Super
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.Keyboard.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.Keyboard.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -125,7 +128,7 @@ items:
   type: Event
   source:
     id: HotReload
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -150,7 +153,7 @@ items:
   type: Property
   source:
     id: ColorAccent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -175,7 +178,7 @@ items:
   type: Property
   source:
     id: ColorPrimary
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -200,7 +203,7 @@ items:
   type: Property
   source:
     id: App
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -225,7 +228,7 @@ items:
   type: Method
   source:
     id: DisplayException
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -256,7 +259,7 @@ items:
   type: Method
   source:
     id: Log
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 141
   assemblies:
   - DrawnUi.Maui
@@ -290,7 +293,7 @@ items:
   type: Method
   source:
     id: Log
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -324,7 +327,7 @@ items:
   type: Property
   source:
     id: Services
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 164
   assemblies:
   - DrawnUi.Maui
@@ -349,7 +352,7 @@ items:
   type: Property
   source:
     id: AppContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -374,7 +377,7 @@ items:
   type: Method
   source:
     id: ResizeWindow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Super.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Super.Maui.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -414,7 +417,7 @@ items:
   type: Field
   source:
     id: UseFrozenVisualLayers
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -437,7 +440,7 @@ items:
   type: Field
   source:
     id: CreateHttpClient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -466,7 +469,7 @@ items:
   type: Field
   source:
     id: SendTapsOnMainThread
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -491,7 +494,7 @@ items:
   type: Field
   source:
     id: Multithreaded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -519,7 +522,7 @@ items:
   type: Field
   source:
     id: PreloadRegisteredFonts
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -542,7 +545,7 @@ items:
   type: Property
   source:
     id: TooltipsFromAccessibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -574,7 +577,7 @@ items:
   type: Property
   source:
     id: TooltipStyle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -601,7 +604,7 @@ items:
   type: Property
   source:
     id: SetClipboardText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -633,7 +636,7 @@ items:
   type: Property
   source:
     id: OffscreenRenderingAtCanvasLevel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -663,7 +666,7 @@ items:
   type: Method
   source:
     id: SetupFrameLooper
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -685,7 +688,7 @@ items:
   type: Property
   source:
     id: GpuResourceCacheBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -719,7 +722,7 @@ items:
   type: Property
   source:
     id: SurfacePoolBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -749,7 +752,7 @@ items:
   type: Method
   source:
     id: ResolveSurfacePoolBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -781,7 +784,7 @@ items:
   type: Method
   source:
     id: ResolveGpuResourceCacheBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -813,7 +816,7 @@ items:
   type: Property
   source:
     id: MaxFps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -847,7 +850,7 @@ items:
   type: Method
   source:
     id: SnapFps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui
@@ -894,7 +897,7 @@ items:
   type: Field
   source:
     id: VsyncFrameTimeNanos
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui
@@ -928,7 +931,7 @@ items:
   type: Method
   source:
     id: AdjustTruncatedRate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -969,7 +972,7 @@ items:
   type: Field
   source:
     id: CanUseHardwareAcceleration
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -994,7 +997,7 @@ items:
   type: Field
   source:
     id: IsPrerenderingEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui
@@ -1024,7 +1027,7 @@ items:
   type: Method
   source:
     id: Log
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 251
   assemblies:
   - DrawnUi.Maui
@@ -1058,7 +1061,7 @@ items:
   type: Method
   source:
     id: SetLocale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -1086,7 +1089,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 281
   assemblies:
   - DrawnUi.Maui
@@ -1111,7 +1114,7 @@ items:
   type: Method
   source:
     id: InitShared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1133,7 +1136,7 @@ items:
   type: Property
   source:
     id: EnableRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 301
   assemblies:
   - DrawnUi.Maui
@@ -1158,7 +1161,7 @@ items:
   type: Property
   source:
     id: IsRtl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 316
   assemblies:
   - DrawnUi.Maui
@@ -1185,7 +1188,7 @@ items:
   type: Property
   source:
     id: FontSubPixelRendering
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -1212,7 +1215,7 @@ items:
   type: Field
   source:
     id: InsetsChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 352
   assemblies:
   - DrawnUi.Maui
@@ -1237,7 +1240,7 @@ items:
   type: Property
   source:
     id: Screen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 358
   assemblies:
   - DrawnUi.Maui
@@ -1262,7 +1265,7 @@ items:
   type: Field
   source:
     id: CapMicroSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -1287,7 +1290,7 @@ items:
   type: Method
   source:
     id: GetCurrentTimeMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 373
   assemblies:
   - DrawnUi.Maui
@@ -1311,7 +1314,7 @@ items:
   type: Method
   source:
     id: GetCurrentTimeNanos
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 380
   assemblies:
   - DrawnUi.Maui
@@ -1335,7 +1338,7 @@ items:
   type: Property
   source:
     id: NavBarHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 390
   assemblies:
   - DrawnUi.Maui
@@ -1362,7 +1365,7 @@ items:
   type: Property
   source:
     id: StatusBarHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 395
   assemblies:
   - DrawnUi.Maui
@@ -1389,7 +1392,7 @@ items:
   type: Property
   source:
     id: NavigationBarHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 400
   assemblies:
   - DrawnUi.Maui
@@ -1416,7 +1419,7 @@ items:
   type: Property
   source:
     id: BottomTabsHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 405
   assemblies:
   - DrawnUi.Maui
@@ -1443,7 +1446,7 @@ items:
   type: Property
   source:
     id: MaxFrameLengthMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
     startLine: 409
   assemblies:
   - DrawnUi.Maui
@@ -1455,6 +1458,100 @@ items:
       type: System.Double
     content.vb: Public Shared Property MaxFrameLengthMs As Double
   overload: DrawnUi.Draw.Super.MaxFrameLengthMs*
+- uid: DrawnUi.Draw.Super.IsFullscreen
+  commentId: P:DrawnUi.Draw.Super.IsFullscreen
+  id: IsFullscreen
+  parent: DrawnUi.Draw.Super
+  langs:
+  - csharp
+  - vb
+  name: IsFullscreen
+  nameWithType: Super.IsFullscreen
+  fullName: DrawnUi.Draw.Super.IsFullscreen
+  type: Property
+  source:
+    id: IsFullscreen
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 414
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: The app fills the screen (<xref href="DrawnUi.Draw.Super.SetFullscreen(System.Boolean)" data-throw-if-not-resolved="false"></xref>, F11, the browser's own fullscreen), as the host reported last.
+  example: []
+  syntax:
+    content: public static bool IsFullscreen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Property IsFullscreen As Boolean
+  overload: DrawnUi.Draw.Super.IsFullscreen*
+- uid: DrawnUi.Draw.Super.FullscreenChanged
+  commentId: E:DrawnUi.Draw.Super.FullscreenChanged
+  id: FullscreenChanged
+  parent: DrawnUi.Draw.Super
+  langs:
+  - csharp
+  - vb
+  name: FullscreenChanged
+  nameWithType: Super.FullscreenChanged
+  fullName: DrawnUi.Draw.Super.FullscreenChanged
+  type: Event
+  source:
+    id: FullscreenChanged
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 421
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Raised on the UI thread when the app fills the screen (true) or goes back to its window (false): after
+
+    <xref href="DrawnUi.Draw.Super.SetFullscreen(System.Boolean)" data-throw-if-not-resolved="false"></xref>, and when the user or the system changes it (the browser's Esc, a window restored).
+
+    Once per change. Hosts: Windows (WPF, OpenTK, MAUI), Mac Catalyst, the browser (Blazor, DrawnUi.Web).
+  example: []
+  syntax:
+    content: public static event EventHandler<bool> FullscreenChanged
+    return:
+      type: System.EventHandler{System.Boolean}
+    content.vb: Public Shared Event FullscreenChanged As EventHandler(Of Boolean)
+- uid: DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
+  commentId: M:DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
+  id: SetFullscreen(System.Boolean)
+  parent: DrawnUi.Draw.Super
+  langs:
+  - csharp
+  - vb
+  name: SetFullscreen(bool)
+  nameWithType: Super.SetFullscreen(bool)
+  fullName: DrawnUi.Draw.Super.SetFullscreen(bool)
+  type: Method
+  source:
+    id: SetFullscreen
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 429
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    The app fills the screen (true) or goes back to its window (false). Desktop: a borderless window over its
+
+    monitor, then back to the window's size and place. Browser: the page goes fullscreen; ask from a tap or a key
+
+    handler (browsers allow it only right after the user's input), the user leaves with Esc. A refused request
+
+    reports the state the app stayed in. Phones: nothing (see <code>DrawnUiStartupSettings.MobileIsFullscreen</code>).
+  example: []
+  syntax:
+    content: public static void SetFullscreen(bool on)
+    parameters:
+    - id: on
+      type: System.Boolean
+    content.vb: Public Shared Sub SetFullscreen([on] As Boolean)
+  overload: DrawnUi.Draw.Super.SetFullscreen*
+  nameWithType.vb: Super.SetFullscreen(Boolean)
+  fullName.vb: DrawnUi.Draw.Super.SetFullscreen(Boolean)
+  name.vb: SetFullscreen(Boolean)
 - uid: DrawnUi.Draw.Super.ThermalState
   commentId: P:DrawnUi.Draw.Super.ThermalState
   id: ThermalState
@@ -1468,8 +1565,8 @@ items:
   type: Property
   source:
     id: ThermalState
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 411
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 450
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1493,8 +1590,8 @@ items:
   type: Event
   source:
     id: ThermalStateChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 413
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1516,8 +1613,8 @@ items:
   type: Event
   source:
     id: ChildrenChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 431
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 470
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1546,8 +1643,8 @@ items:
   type: Event
   source:
     id: OnNativeAppCreated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 441
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 480
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1571,8 +1668,8 @@ items:
   type: Event
   source:
     id: OnNativeAppPaused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 443
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 482
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1594,8 +1691,8 @@ items:
   type: Event
   source:
     id: OnNativeAppResumed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 445
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 484
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1617,8 +1714,8 @@ items:
   type: Event
   source:
     id: OnNativeAppDestroyed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 447
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 486
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1640,8 +1737,8 @@ items:
   type: Field
   source:
     id: InitialWindowSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 449
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 488
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1663,8 +1760,8 @@ items:
   type: Method
   source:
     id: OnCreated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 455
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 494
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1685,8 +1782,8 @@ items:
   type: Method
   source:
     id: OnWentBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 462
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 501
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1707,8 +1804,8 @@ items:
   type: Method
   source:
     id: OnWentForeground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 468
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1729,8 +1826,8 @@ items:
   type: Field
   source:
     id: OnMauiAppCreated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 478
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 517
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1754,8 +1851,8 @@ items:
   type: Event
   source:
     id: NeedGlobalRefresh
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 484
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 523
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1779,8 +1876,8 @@ items:
   type: Method
   source:
     id: NeedGlobalUpdate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 490
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1803,8 +1900,8 @@ items:
   type: Property
   source:
     id: InBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 501
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 540
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1828,8 +1925,8 @@ items:
   type: Property
   source:
     id: StopRenderingInBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 541
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 580
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1853,8 +1950,8 @@ items:
   type: Method
   source:
     id: RunOnMainThreadAndWait
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 564
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 603
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1880,8 +1977,8 @@ items:
   type: Method
   source:
     id: RunOnMainThreadAndWaitAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 588
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 627
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1912,8 +2009,8 @@ items:
   type: Property
   source:
     id: CacheEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 626
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 665
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1937,8 +2034,8 @@ items:
   type: Property
   source:
     id: GpuCacheEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 628
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 667
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1962,8 +2059,8 @@ items:
   type: Property
   source:
     id: UserAgent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 630
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 669
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1987,8 +2084,8 @@ items:
   type: Field
   source:
     id: SkiaGeneration
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 632
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 671
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2010,8 +2107,8 @@ items:
   type: Method
   source:
     id: EnqueueBackgroundTask
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 639
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 678
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2038,8 +2135,8 @@ items:
   type: Method
   source:
     id: ProcessBackgroundQueue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 644
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 683
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2062,8 +2159,8 @@ items:
   type: Event
   source:
     id: RotationChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 664
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 703
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2085,8 +2182,8 @@ items:
   type: Property
   source:
     id: DeviceRotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 669
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 708
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2112,8 +2209,8 @@ items:
   type: Event
   source:
     id: OrientationChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 682
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 721
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2135,8 +2232,8 @@ items:
   type: Property
   source:
     id: DeviceOrientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 684
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 723
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2160,8 +2257,8 @@ items:
   type: Property
   source:
     id: DeviceRotationSnap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.cs
-    startLine: 698
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.cs
+    startLine: 737
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2185,7 +2282,7 @@ items:
   type: Property
   source:
     id: KeyboardTop
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.Keyboard.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.Keyboard.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -2215,7 +2312,7 @@ items:
   type: Event
   source:
     id: KeyboardChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Super.Keyboard.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Super.Keyboard.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -3323,6 +3420,111 @@ references:
   name: MaxFrameLengthMs
   nameWithType: Super.MaxFrameLengthMs
   fullName: DrawnUi.Draw.Super.MaxFrameLengthMs
+- uid: DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
+  commentId: M:DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
+  isExternal: true
+  href: DrawnUi.Draw.Super.html#DrawnUi_Draw_Super_SetFullscreen_System_Boolean_
+  name: SetFullscreen(bool)
+  nameWithType: Super.SetFullscreen(bool)
+  fullName: DrawnUi.Draw.Super.SetFullscreen(bool)
+  nameWithType.vb: Super.SetFullscreen(Boolean)
+  fullName.vb: DrawnUi.Draw.Super.SetFullscreen(Boolean)
+  name.vb: SetFullscreen(Boolean)
+  spec.csharp:
+  - uid: DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
+    name: SetFullscreen
+    href: DrawnUi.Draw.Super.html#DrawnUi_Draw_Super_SetFullscreen_System_Boolean_
+  - name: (
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.Super.SetFullscreen(System.Boolean)
+    name: SetFullscreen
+    href: DrawnUi.Draw.Super.html#DrawnUi_Draw_Super_SetFullscreen_System_Boolean_
+  - name: (
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: DrawnUi.Draw.Super.IsFullscreen*
+  commentId: Overload:DrawnUi.Draw.Super.IsFullscreen
+  href: DrawnUi.Draw.Super.html#DrawnUi_Draw_Super_IsFullscreen
+  name: IsFullscreen
+  nameWithType: Super.IsFullscreen
+  fullName: DrawnUi.Draw.Super.IsFullscreen
+- uid: System.EventHandler{System.Boolean}
+  commentId: T:System.EventHandler{System.Boolean}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<bool>
+  nameWithType: EventHandler<bool>
+  fullName: System.EventHandler<bool>
+  nameWithType.vb: EventHandler(Of Boolean)
+  fullName.vb: System.EventHandler(Of Boolean)
+  name.vb: EventHandler(Of Boolean)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.EventHandler`1
+  commentId: T:System.EventHandler`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<TEventArgs>
+  nameWithType: EventHandler<TEventArgs>
+  fullName: System.EventHandler<TEventArgs>
+  nameWithType.vb: EventHandler(Of TEventArgs)
+  fullName.vb: System.EventHandler(Of TEventArgs)
+  name.vb: EventHandler(Of TEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - name: TEventArgs
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TEventArgs
+  - name: )
+- uid: DrawnUi.Draw.Super.SetFullscreen*
+  commentId: Overload:DrawnUi.Draw.Super.SetFullscreen
+  href: DrawnUi.Draw.Super.html#DrawnUi_Draw_Super_SetFullscreen_System_Boolean_
+  name: SetFullscreen
+  nameWithType: Super.SetFullscreen
+  fullName: DrawnUi.Draw.Super.SetFullscreen
 - uid: DrawnUi.Draw.Super.ThermalState*
   commentId: Overload:DrawnUi.Draw.Super.ThermalState
   href: DrawnUi.Draw.Super.html#DrawnUi_Draw_Super_ThermalState
@@ -3368,34 +3570,6 @@ references:
   - uid: DrawnUi.Draw.ThermalState
     name: ThermalState
     href: DrawnUi.Draw.ThermalState.html
-  - name: )
-- uid: System.EventHandler`1
-  commentId: T:System.EventHandler`1
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
-  name: EventHandler<TEventArgs>
-  nameWithType: EventHandler<TEventArgs>
-  fullName: System.EventHandler<TEventArgs>
-  nameWithType.vb: EventHandler(Of TEventArgs)
-  fullName.vb: System.EventHandler(Of TEventArgs)
-  name.vb: EventHandler(Of TEventArgs)
-  spec.csharp:
-  - uid: System.EventHandler`1
-    name: EventHandler
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
-  - name: <
-  - name: TEventArgs
-  - name: '>'
-  spec.vb:
-  - uid: System.EventHandler`1
-    name: EventHandler
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
-  - name: (
-  - name: Of
-  - name: " "
-  - name: TEventArgs
   - name: )
 - uid: System.EventHandler{DrawnUi.Draw.SkiaControl}
   commentId: T:System.EventHandler{DrawnUi.Draw.SkiaControl}

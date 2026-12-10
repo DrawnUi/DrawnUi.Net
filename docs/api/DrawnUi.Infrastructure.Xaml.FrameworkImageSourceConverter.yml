@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: FrameworkImageSourceConverter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Method
   source:
     id: FromStream
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -125,7 +125,7 @@ items:
   type: Method
   source:
     id: StreamFromResourceUrl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -157,7 +157,7 @@ items:
   type: Method
   source:
     id: FromResource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -193,7 +193,7 @@ items:
   type: Method
   source:
     id: FromAssembly
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -232,7 +232,7 @@ items:
   type: Method
   source:
     id: FromInvariantString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -262,7 +262,7 @@ items:
   type: Method
   source:
     id: ConvertFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -307,7 +307,7 @@ items:
   type: Method
   source:
     id: ConvertTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -358,7 +358,7 @@ items:
   type: Method
   source:
     id: ConvertToString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Images\FrameworkImageSourceConverter.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui

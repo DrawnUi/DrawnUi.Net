@@ -20,7 +20,7 @@ items:
   type: Struct
   source:
     id: ApplySpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -50,7 +50,7 @@ items:
   type: Property
   source:
     id: DebugString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -75,7 +75,7 @@ items:
   type: Method
   source:
     id: Create
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Property
   source:
     id: Span
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Property
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -159,7 +159,7 @@ items:
   type: Property
   source:
     id: End
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -184,7 +184,7 @@ items:
   type: Property
   source:
     id: Empty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\ApplySpan.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui

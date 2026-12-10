@@ -23,7 +23,7 @@ items:
   type: Class
   source:
     id: RestartingTimer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -63,7 +63,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -124,7 +124,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -158,7 +158,7 @@ items:
   type: Method
   source:
     id: Kick
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -185,7 +185,7 @@ items:
   type: Method
   source:
     id: Restart
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -209,7 +209,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -233,7 +233,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 147
   assemblies:
   - DrawnUi.Maui
@@ -257,7 +257,7 @@ items:
   type: Field
   source:
     id: disposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -280,7 +280,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\RestartingTimer.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui

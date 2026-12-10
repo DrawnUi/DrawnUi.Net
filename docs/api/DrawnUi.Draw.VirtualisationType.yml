@@ -18,7 +18,7 @@ items:
   type: Enum
   source:
     id: VirtualisationType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: Disabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -65,7 +65,7 @@ items:
   type: Field
   source:
     id: Enabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -89,7 +89,7 @@ items:
   type: Field
   source:
     id: Smart
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -113,7 +113,7 @@ items:
   type: Field
   source:
     id: Managed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\VirtualizationType.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui

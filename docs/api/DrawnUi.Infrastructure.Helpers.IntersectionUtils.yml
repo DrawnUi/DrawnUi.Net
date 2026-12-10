@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: IntersectionUtils
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -50,7 +50,7 @@ items:
   type: Method
   source:
     id: IntersectWith
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -80,7 +80,7 @@ items:
   type: Method
   source:
     id: Clamped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Method
   source:
     id: GetIntersection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -138,7 +138,7 @@ items:
   type: Method
   source:
     id: GetIntersection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Helpers\IntersectionUtils.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui

@@ -17,7 +17,7 @@ items:
   type: Interface
   source:
     id: IPopupWindowHost
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 198
   assemblies:
   - DrawnUi.Maui
@@ -47,7 +47,7 @@ items:
   type: Method
   source:
     id: ScreenBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -73,7 +73,7 @@ items:
   type: Method
   source:
     id: ShowPopup
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -104,7 +104,7 @@ items:
   type: Method
   source:
     id: HidePopup
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui

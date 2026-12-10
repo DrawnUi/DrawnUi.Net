@@ -18,7 +18,7 @@ items:
   type: Struct
   source:
     id: PointOnScreen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -57,7 +57,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -96,7 +96,7 @@ items:
   type: Property
   source:
     id: X
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -121,7 +121,7 @@ items:
   type: Property
   source:
     id: Y
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -146,7 +146,7 @@ items:
   type: Property
   source:
     id: Occluded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\SharedAdd3d\Add3dTypes.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui.Add3d

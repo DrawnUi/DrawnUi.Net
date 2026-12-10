@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IBindingContextDebuggable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IBindingContextDebuggable.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IBindingContextDebuggable.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -38,7 +38,7 @@ items:
   type: Property
   source:
     id: IsDebuggable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IBindingContextDebuggable.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IBindingContextDebuggable.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

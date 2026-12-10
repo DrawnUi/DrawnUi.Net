@@ -26,7 +26,7 @@ items:
   type: Struct
   source:
     id: LineGlyph
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -56,7 +56,7 @@ items:
   type: Method
   source:
     id: FromGlyph
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -115,7 +115,7 @@ items:
   type: Property
   source:
     id: StartIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Property
   source:
     id: Length
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -169,7 +169,7 @@ items:
   type: Method
   source:
     id: IsNumber
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -193,7 +193,7 @@ items:
   type: Method
   source:
     id: GetGlyphText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -217,7 +217,7 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -242,7 +242,7 @@ items:
   type: Property
   source:
     id: Symbol
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -267,7 +267,7 @@ items:
   type: Property
   source:
     id: Position
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -292,7 +292,7 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -319,7 +319,7 @@ items:
   type: Method
   source:
     id: Move
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -351,7 +351,7 @@ items:
   type: Property
   source:
     id: IsAvailable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Text\LineGlyph.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui

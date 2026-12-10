@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: ProgressAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -106,7 +106,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Method
   source:
     id: OnProgressChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -162,7 +162,7 @@ items:
   type: Method
   source:
     id: TransformReportedValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ProgressAnimator.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui

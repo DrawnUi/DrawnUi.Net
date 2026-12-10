@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: RecyclingTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\RecyclingTemplate.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\RecyclingTemplate.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -39,7 +39,7 @@ items:
   type: Field
   source:
     id: Enabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\RecyclingTemplate.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\RecyclingTemplate.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Field
   source:
     id: Disabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\RecyclingTemplate.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\RecyclingTemplate.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui

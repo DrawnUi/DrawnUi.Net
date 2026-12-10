@@ -28,7 +28,7 @@ items:
   type: Class
   source:
     id: ScrollFlingAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -112,7 +112,7 @@ items:
   type: Property
   source:
     id: SelfFinished
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Property
   source:
     id: ValueThreshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -162,7 +162,7 @@ items:
   type: Property
   source:
     id: PixelsScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +202,7 @@ items:
   type: Property
   source:
     id: FinishStepPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -229,7 +229,7 @@ items:
   type: Property
   source:
     id: FinishDurationSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -256,7 +256,7 @@ items:
   type: Method
   source:
     id: RunAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -292,7 +292,7 @@ items:
   type: Method
   source:
     id: InitializeWithVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui
@@ -332,7 +332,7 @@ items:
   type: Method
   source:
     id: InitializeWithDestination
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -375,7 +375,7 @@ items:
   type: Property
   source:
     id: Parameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -400,7 +400,7 @@ items:
   type: Property
   source:
     id: CurrentVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -425,7 +425,7 @@ items:
   type: Method
   source:
     id: Shift
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -460,7 +460,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -490,7 +490,7 @@ items:
   type: Method
   source:
     id: UpdateValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 114
   assemblies:
   - DrawnUi.Maui
@@ -530,7 +530,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Animators\ScrollFlingAnimator.cs
     startLine: 200
   assemblies:
   - DrawnUi.Maui

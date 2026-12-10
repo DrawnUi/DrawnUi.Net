@@ -18,7 +18,7 @@ items:
   type: Enum
   source:
     id: GesturesMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -43,7 +43,7 @@ items:
   type: Field
   source:
     id: Disabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -67,7 +67,7 @@ items:
   type: Field
   source:
     id: Enabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Field
   source:
     id: SoftLock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -115,7 +115,7 @@ items:
   type: Field
   source:
     id: Lock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Enums\GesturesMode.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui

@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: MauiKeyMapper
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\MauiKeys.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\MauiKeys.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -47,7 +47,7 @@ items:
   type: Method
   source:
     id: MapToJava
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\MauiKeys.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\MauiKeys.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -77,7 +77,7 @@ items:
   type: Method
   source:
     id: MapToCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Keyboard\MauiKeys.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Keyboard\MauiKeys.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui

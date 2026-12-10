@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IRefreshIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IRefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IRefreshIndicator.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +85,7 @@ items:
   type: Method
   source:
     id: SetDragRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IRefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Interfaces\IRefreshIndicator.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui

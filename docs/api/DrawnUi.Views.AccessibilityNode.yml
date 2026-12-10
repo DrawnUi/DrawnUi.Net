@@ -26,7 +26,7 @@ items:
   type: Class
   source:
     id: AccessibilityNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -61,7 +61,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -101,7 +101,7 @@ items:
   type: Property
   source:
     id: Label
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -126,7 +126,7 @@ items:
   type: Property
   source:
     id: Hint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -151,7 +151,7 @@ items:
   type: Property
   source:
     id: Role
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -176,7 +176,7 @@ items:
   type: Property
   source:
     id: Rect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -201,7 +201,7 @@ items:
   type: Property
   source:
     id: CanInteract
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -226,7 +226,7 @@ items:
   type: Property
   source:
     id: IsPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -251,7 +251,7 @@ items:
   type: Property
   source:
     id: Live
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -276,7 +276,7 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -303,7 +303,7 @@ items:
   type: Property
   source:
     id: Value
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -330,7 +330,7 @@ items:
   type: Property
   source:
     id: IsExpanded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -357,7 +357,7 @@ items:
   type: Property
   source:
     id: NamedByChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui

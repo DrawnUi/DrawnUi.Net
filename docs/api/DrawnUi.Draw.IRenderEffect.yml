@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: IRenderEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IRenderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IRenderEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -44,7 +44,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Effects\IRenderEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Effects\IRenderEffect.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
