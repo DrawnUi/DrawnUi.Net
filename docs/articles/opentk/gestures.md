@@ -46,6 +46,8 @@ To toggle programmatically:
 window.ToggleFullscreen();
 ```
 
+The same call on every desktop and web host is `Super.SetFullscreen(...)`, see [Fullscreen](../advanced/fullscreen.md).
+
 ---
 
 ## Window Centering

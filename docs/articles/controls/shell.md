@@ -247,7 +247,17 @@ SkiaShell.ToastTextColor = Colors.White;
 
 ### Your own bars
 
-On WPF, OpenTK, Blazor and Web the shell draws a nav bar on pushed pages and a tab bar under tabs (the MAUI shell has no built-in bars: its pages draw their own header). Both are built in and highlight under the mouse (`SkiaShell.NavButtonHoverColor`, `SkiaShell.TabHoverColor`). To draw your own instead:
+On WPF, OpenTK, Blazor and Web the shell draws a nav bar on pushed pages and a tab bar under tabs (the MAUI shell has no built-in bars: its pages draw their own header). Both are built in and highlight under the mouse (`SkiaShell.NavButtonHoverColor`, `SkiaShell.TabHoverColor`). The built-in nav bar's captions come from `BackText` (default `‹  Back`, screen readers get it without the arrow) and `HomeText` (default `Home`). They are read when a page is pushed, so set them in the app's language:
+
+```csharp
+var shell = new SkiaShell
+{
+    BackText = "‹  Retour",
+    HomeText = "Accueil",
+};
+```
+
+To draw your own bars instead:
 
 - `NavBarTemplate` builds the bar for each pushed page. It gets a `ShellNavBarInfo`: `Route`, `Title` (from `Titles`, else the route name), `CanGoBack` and `IsRoot` (the only page on its stack, so Back and Home lead to the same root). The bar sits at the top, `NavBarHeight` tall; its buttons call `GoBackAsync()` / `PopToRootAsync()`.
 - `TabBarTemplate` builds the tab bar once. It gets a `ShellTabBarInfo`: `Tabs` and `SelectedTab`. The bar sits at the bottom, `TabBarHeight` tall; it calls `SelectTabAsync(index)` and follows the `TabSelected` event to show the selection.

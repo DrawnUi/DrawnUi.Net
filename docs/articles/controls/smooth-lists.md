@@ -188,6 +188,17 @@ public class FeedPage : ContentPage
 }
 ```
 
+A fling toward the end asks for the next page as it starts, not when it arrives: the scroll works out where the fling will stop and how far it travels while a page loads, so the page is there before the list gets to the end. It times each page itself, from the `LoadMoreCommand` call to the content changing. When you know how long your pages take, set it with `LoadMoreLatencyMs` (0, the default, uses the measured time):
+
+```csharp
+new SkiaScroll
+{
+    LoadMoreOffset = 1500,
+    LoadMoreLatencyMs = 800, // a page takes about 0.8 s to arrive
+    LoadMoreCommand = new Command(() => _ = LoadMoreAsync()),
+}
+```
+
 `LoadMoreCommand` runs on the drawing thread, and a collection bound only to DrawnUI controls can change from any thread: the list applies the change in its next frame. If the handler touches MAUI views, or the same collection is bound to a MAUI control, go to the main thread first (`MainThread.BeginInvokeOnMainThread`).
 
 ## In the browser
