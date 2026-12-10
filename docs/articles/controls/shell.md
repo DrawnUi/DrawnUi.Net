@@ -10,7 +10,7 @@ SkiaShell is a powerful navigation framework for DrawnUi applications that provi
 
 SkiaShell acts as a replacement for the standard MAUI Shell, allowing for fully drawn UI with SkiaSharp while maintaining compatibility with MAUI's routing capabilities. It provides complete navigation stack management, modal presentations, popups, and toast notifications. On MAUI the shell is a page: it derives from `DrawnUiBasePage` and hosts a DrawnUI `Canvas`.
 
-On WPF and OpenTK, `SkiaShell` is a drawn control (a `SkiaLayer`) that goes inside any canvas. It has the same verbs (routes, `GoToAsync`, popups, modals, toasts and tabs) with its own API, see the `HelloWpf` and `HelloOpenTk` samples. The rest of this page shows the MAUI shell.
+On WPF, OpenTK, Blazor and Web (DrawnUi.Wasm), `SkiaShell` is a drawn control (a `SkiaLayer`) that goes inside any canvas. It has the same verbs (routes, `GoToAsync`, popups, modals, toasts and tabs) with its own API, see the `HelloWpf` and `HelloOpenTk` samples. The rest of this page shows the MAUI shell.
 
 ### Key Features
 
@@ -245,9 +245,9 @@ SkiaShell.ToastBackgroundColor = Color.FromArgb("#E6323232");
 SkiaShell.ToastTextColor = Colors.White;
 ```
 
-### Your own bars (WPF and OpenTK)
+### Your own bars
 
-On WPF and OpenTK the shell draws a nav bar on pushed pages and a tab bar under tabs. Both are built in and highlight under the mouse (`SkiaShell.NavButtonHoverColor`, `SkiaShell.TabHoverColor`). To draw your own instead:
+On WPF, OpenTK, Blazor and Web the shell draws a nav bar on pushed pages and a tab bar under tabs (the MAUI shell has no built-in bars: its pages draw their own header). Both are built in and highlight under the mouse (`SkiaShell.NavButtonHoverColor`, `SkiaShell.TabHoverColor`). To draw your own instead:
 
 - `NavBarTemplate` builds the bar for each pushed page. It gets a `ShellNavBarInfo`: `Route`, `Title` (from `Titles`, else the route name), `CanGoBack` and `IsRoot` (the only page on its stack, so Back and Home lead to the same root). The bar sits at the top, `NavBarHeight` tall; its buttons call `GoBackAsync()` / `PopToRootAsync()`.
 - `TabBarTemplate` builds the tab bar once. It gets a `ShellTabBarInfo`: `Tabs` and `SelectedTab`. The bar sits at the bottom, `TabBarHeight` tall; it calls `SelectTabAsync(index)` and follows the `TabSelected` event to show the selection.
