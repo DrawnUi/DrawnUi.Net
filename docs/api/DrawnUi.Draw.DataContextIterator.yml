@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: DataContextIterator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -56,7 +56,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Property
   source:
     id: Current
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -116,7 +116,7 @@ items:
   type: Method
   source:
     id: MoveNext
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -149,7 +149,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\DataContextIterator.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui

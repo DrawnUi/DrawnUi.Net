@@ -55,7 +55,7 @@ items:
   type: Class
   source:
     id: SkiaMauiElement
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -146,6 +146,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1116,7 +1117,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1141,7 +1142,7 @@ items:
   type: Method
   source:
     id: MeasureAbsolute
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1179,7 +1180,7 @@ items:
   type: Method
   source:
     id: MeasureAndArrangeMauiElement
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1216,7 +1217,7 @@ items:
   type: Field
   source:
     id: ContentSizeUnits
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui
@@ -1239,7 +1240,7 @@ items:
   type: Property
   source:
     id: CachedBitmap
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui
@@ -1264,7 +1265,7 @@ items:
   type: Property
   source:
     id: CacheSurfaceInfo
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1289,7 +1290,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -1317,7 +1318,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 199
   assemblies:
   - DrawnUi.Maui
@@ -1342,7 +1343,7 @@ items:
   type: Field
   source:
     id: TimerShowMauiView
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 208
   assemblies:
   - DrawnUi.Maui
@@ -1365,7 +1366,7 @@ items:
   type: Method
   source:
     id: PostponeShowingNativeView
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -1393,7 +1394,7 @@ items:
   type: Method
   source:
     id: GetVisualChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 250
   assemblies:
   - DrawnUi.Maui
@@ -1421,7 +1422,7 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 266
   assemblies:
   - DrawnUi.Maui
@@ -1453,7 +1454,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 275
   assemblies:
   - DrawnUi.Maui
@@ -1481,7 +1482,7 @@ items:
   type: Method
   source:
     id: CheckChildAdded
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 282
   assemblies:
   - DrawnUi.Maui
@@ -1503,7 +1504,7 @@ items:
   type: Method
   source:
     id: SuperViewChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1527,7 +1528,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 301
   assemblies:
   - DrawnUi.Maui
@@ -1554,7 +1555,7 @@ items:
   type: Method
   source:
     id: OnFirstDrawn
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 358
   assemblies:
   - DrawnUi.Maui
@@ -1578,7 +1579,7 @@ items:
   type: Method
   source:
     id: CreateMauiElement
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 366
   assemblies:
   - DrawnUi.Maui
@@ -1603,7 +1604,7 @@ items:
   type: Property
   source:
     id: NeedsLayoutNative
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 395
   assemblies:
   - DrawnUi.Maui
@@ -1628,7 +1629,7 @@ items:
   type: Method
   source:
     id: ApplyTransform
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 397
   assemblies:
   - DrawnUi.Maui
@@ -1653,7 +1654,7 @@ items:
   type: Method
   source:
     id: Refresh
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 425
   assemblies:
   - DrawnUi.Maui
@@ -1675,7 +1676,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 433
   assemblies:
   - DrawnUi.Maui
@@ -1700,7 +1701,7 @@ items:
   type: Method
   source:
     id: SubscribeToRenderingChain
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 447
   assemblies:
   - DrawnUi.Maui
@@ -1728,7 +1729,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 462
   assemblies:
   - DrawnUi.Maui
@@ -1755,7 +1756,7 @@ items:
   type: Property
   source:
     id: IsNativeVisible
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 525
   assemblies:
   - DrawnUi.Maui
@@ -1780,7 +1781,7 @@ items:
   type: Property
   source:
     id: WasRendered
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 537
   assemblies:
   - DrawnUi.Maui
@@ -1805,7 +1806,7 @@ items:
   type: Method
   source:
     id: LayoutMauiElement
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 539
   assemblies:
   - DrawnUi.Maui
@@ -1833,7 +1834,7 @@ items:
   type: Method
   source:
     id: SetVisualTransform
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 617
   assemblies:
   - DrawnUi.Maui
@@ -1862,7 +1863,7 @@ items:
   type: Property
   source:
     id: Element
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 631
   assemblies:
   - DrawnUi.Maui
@@ -1889,7 +1890,7 @@ items:
   type: Property
   source:
     id: ElementSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 636
   assemblies:
   - DrawnUi.Maui
@@ -1916,7 +1917,7 @@ items:
   type: Field
   source:
     id: FreezeTimeMsProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 640
   assemblies:
   - DrawnUi.Maui
@@ -1939,7 +1940,7 @@ items:
   type: Property
   source:
     id: FreezeTimeMs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 646
   assemblies:
   - DrawnUi.Maui
@@ -1964,7 +1965,7 @@ items:
   type: Field
   source:
     id: AnimateSnapshotProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 652
   assemblies:
   - DrawnUi.Maui
@@ -1987,7 +1988,7 @@ items:
   type: Property
   source:
     id: AnimateSnapshot
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 662
   assemblies:
   - DrawnUi.Maui
@@ -2017,7 +2018,7 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 668
   assemblies:
   - DrawnUi.Maui
@@ -2040,7 +2041,7 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 690
   assemblies:
   - DrawnUi.Maui
@@ -2072,7 +2073,7 @@ items:
   type: Property
   source:
     id: VisualTransformNative
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 696
   assemblies:
   - DrawnUi.Maui
@@ -2097,7 +2098,7 @@ items:
   type: Method
   source:
     id: NativeInvalidate
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 702
   assemblies:
   - DrawnUi.Maui
@@ -2119,7 +2120,7 @@ items:
   type: Method
   source:
     id: LayoutNativeView
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 707
   assemblies:
   - DrawnUi.Maui
@@ -2144,7 +2145,7 @@ items:
   type: Method
   source:
     id: SetNativeVisibility
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 712
   assemblies:
   - DrawnUi.Maui
@@ -2172,7 +2173,7 @@ items:
   type: Property
   source:
     id: ShowSnapshot
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Element\SkiaMauiElement.cs
     startLine: 717
   assemblies:
   - DrawnUi.Maui
@@ -3221,6 +3222,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

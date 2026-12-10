@@ -39,7 +39,7 @@ items:
   type: Class
   source:
     id: Pendulum
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Field
   source:
     id: wireVector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -97,7 +97,7 @@ items:
   type: Field
   source:
     id: accelerationVector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -120,7 +120,7 @@ items:
   type: Field
   source:
     id: velocityVector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Field
   source:
     id: angularAcceleration
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -166,7 +166,7 @@ items:
   type: Property
   source:
     id: AngularVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -191,7 +191,7 @@ items:
   type: Property
   source:
     id: RodLength
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -216,7 +216,7 @@ items:
   type: Property
   source:
     id: AirResistance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -241,7 +241,7 @@ items:
   type: Property
   source:
     id: Gravity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -266,7 +266,7 @@ items:
   type: Field
   source:
     id: angle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -289,7 +289,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -314,7 +314,7 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -342,7 +342,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -364,7 +364,7 @@ items:
   type: Method
   source:
     id: SetAmplitude
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -392,7 +392,7 @@ items:
   type: Method
   source:
     id: getInitialAngle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -416,7 +416,7 @@ items:
   type: Method
   source:
     id: setInitialAngle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -444,7 +444,7 @@ items:
   type: Method
   source:
     id: getInitialVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui
@@ -468,7 +468,7 @@ items:
   type: Method
   source:
     id: setInitialVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -496,7 +496,7 @@ items:
   type: Method
   source:
     id: getAngle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -520,7 +520,7 @@ items:
   type: Method
   source:
     id: getAirResistence
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -544,7 +544,7 @@ items:
   type: Method
   source:
     id: setAirResistance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -572,7 +572,7 @@ items:
   type: Method
   source:
     id: getWireVector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -596,7 +596,7 @@ items:
   type: Method
   source:
     id: getAccelerationVector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 156
   assemblies:
   - DrawnUi.Maui
@@ -620,7 +620,7 @@ items:
   type: Method
   source:
     id: getVelocityVector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -644,7 +644,7 @@ items:
   type: Method
   source:
     id: getAngularAcceleration
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -668,7 +668,7 @@ items:
   type: Method
   source:
     id: getAngularVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui

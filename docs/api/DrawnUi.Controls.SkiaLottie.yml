@@ -66,7 +66,7 @@ items:
   type: Class
   source:
     id: SkiaLottie
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -180,6 +180,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1150,7 +1151,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1175,7 +1176,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1200,7 +1201,7 @@ items:
   type: Field
   source:
     id: CachedAnimations
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1225,7 +1226,7 @@ items:
   type: Field
   source:
     id: StopAtCurrentFrameProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1248,7 +1249,7 @@ items:
   type: Property
   source:
     id: StopAtCurrentFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1278,7 +1279,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1302,7 +1303,7 @@ items:
   type: Method
   source:
     id: OnFinished
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -1326,7 +1327,7 @@ items:
   type: Method
   source:
     id: SeekToDefaultFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1348,7 +1349,7 @@ items:
   type: Method
   source:
     id: OnAnimatorSeeking
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1378,7 +1379,7 @@ items:
   type: Method
   source:
     id: ApplyDefaultFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -1402,7 +1403,7 @@ items:
   type: Property
   source:
     id: Animation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 163
   assemblies:
   - DrawnUi.Maui
@@ -1427,7 +1428,7 @@ items:
   type: Field
   source:
     id: ApplyIsOnWhenNotPlayingProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 177
   assemblies:
   - DrawnUi.Maui
@@ -1450,7 +1451,7 @@ items:
   type: Property
   source:
     id: ApplyIsOnWhenNotPlaying
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -1482,7 +1483,7 @@ items:
   type: Field
   source:
     id: IsOnProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 194
   assemblies:
   - DrawnUi.Maui
@@ -1505,7 +1506,7 @@ items:
   type: Property
   source:
     id: IsOn
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 205
   assemblies:
   - DrawnUi.Maui
@@ -1539,7 +1540,7 @@ items:
   type: Field
   source:
     id: DefaultFrameWhenOnProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui
@@ -1562,7 +1563,7 @@ items:
   type: Property
   source:
     id: DefaultFrameWhenOn
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -1589,7 +1590,7 @@ items:
   type: Field
   source:
     id: ColorTintProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -1612,7 +1613,7 @@ items:
   type: Property
   source:
     id: ColorTint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 238
   assemblies:
   - DrawnUi.Maui
@@ -1644,7 +1645,7 @@ items:
   type: Field
   source:
     id: ColorsProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1668,7 @@ items:
   type: Property
   source:
     id: Colors
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 262
   assemblies:
   - DrawnUi.Maui
@@ -1692,7 +1693,7 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 307
   assemblies:
   - DrawnUi.Maui
@@ -1715,7 +1716,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 319
   assemblies:
   - DrawnUi.Maui
@@ -1747,7 +1748,7 @@ items:
   type: Method
   source:
     id: RenderFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -1774,7 +1775,7 @@ items:
   type: Method
   source:
     id: LoadLocalJson
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 364
   assemblies:
   - DrawnUi.Maui
@@ -1804,7 +1805,7 @@ items:
   type: Method
   source:
     id: LoadSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 398
   assemblies:
   - DrawnUi.Maui
@@ -1838,7 +1839,7 @@ items:
   type: Method
   source:
     id: CreateAnimation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 450
   assemblies:
   - DrawnUi.Maui
@@ -1868,7 +1869,7 @@ items:
   type: Method
   source:
     id: StreamFromResourceUrl
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 477
   assemblies:
   - DrawnUi.Maui
@@ -1900,7 +1901,7 @@ items:
   type: Method
   source:
     id: OnJsonLoaded
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 508
   assemblies:
   - DrawnUi.Maui
@@ -1937,7 +1938,7 @@ items:
   type: Method
   source:
     id: LoadAnimationFromJson
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 518
   assemblies:
   - DrawnUi.Maui
@@ -1971,7 +1972,7 @@ items:
   type: Method
   source:
     id: SetAnimation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 537
   assemblies:
   - DrawnUi.Maui
@@ -2001,7 +2002,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 581
   assemblies:
   - DrawnUi.Maui
@@ -2026,7 +2027,7 @@ items:
   type: Method
   source:
     id: OnAnimatorUpdated
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 597
   assemblies:
   - DrawnUi.Maui
@@ -2058,7 +2059,7 @@ items:
   type: Method
   source:
     id: ApplySpeed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 608
   assemblies:
   - DrawnUi.Maui
@@ -2082,7 +2083,7 @@ items:
   type: Method
   source:
     id: OnAnimatorInitializing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 616
   assemblies:
   - DrawnUi.Maui
@@ -2106,7 +2107,7 @@ items:
   type: Method
   source:
     id: CheckCanStartAnimator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 629
   assemblies:
   - DrawnUi.Maui
@@ -2132,7 +2133,7 @@ items:
   type: Method
   source:
     id: OnAnimatorStarting
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 634
   assemblies:
   - DrawnUi.Maui
@@ -2156,7 +2157,7 @@ items:
   type: Method
   source:
     id: GoToStart
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 640
   assemblies:
   - DrawnUi.Maui
@@ -2178,7 +2179,7 @@ items:
   type: Method
   source:
     id: GoToEnd
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 649
   assemblies:
   - DrawnUi.Maui
@@ -2200,7 +2201,7 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 664
   assemblies:
   - DrawnUi.Maui
@@ -2228,7 +2229,7 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 669
   assemblies:
   - DrawnUi.Maui
@@ -2253,7 +2254,7 @@ items:
   type: Method
   source:
     id: ReloadSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 677
   assemblies:
   - DrawnUi.Maui
@@ -2275,7 +2276,7 @@ items:
   type: Field
   source:
     id: ProcessJson
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 783
   assemblies:
   - DrawnUi.Maui
@@ -2298,7 +2299,7 @@ items:
   type: Method
   source:
     id: ApplyTint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 785
   assemblies:
   - DrawnUi.Maui
@@ -2330,7 +2331,7 @@ items:
   type: Method
   source:
     id: FindColorProperties
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 840
   assemblies:
   - DrawnUi.Maui
@@ -2360,7 +2361,7 @@ items:
   type: Method
   source:
     id: ColorToRGBHexString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 875
   assemblies:
   - DrawnUi.Maui
@@ -2387,7 +2388,7 @@ items:
   type: Method
   source:
     id: ColorToHexString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 883
   assemblies:
   - DrawnUi.Maui
@@ -2414,7 +2415,7 @@ items:
   type: Method
   source:
     id: ColorToArrayString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 893
   assemblies:
   - DrawnUi.Maui
@@ -2441,7 +2442,7 @@ items:
   type: Method
   source:
     id: StringToXamarinColorFromHex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 903
   assemblies:
   - DrawnUi.Maui
@@ -2471,7 +2472,7 @@ items:
   type: Method
   source:
     id: StringToXamarinColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 932
   assemblies:
   - DrawnUi.Maui
@@ -2501,7 +2502,7 @@ items:
   type: Method
   source:
     id: ColorToString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 950
   assemblies:
   - DrawnUi.Maui
@@ -2528,7 +2529,7 @@ items:
   type: Method
   source:
     id: CalculateSaturation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\PlayFrames\SkiaLottie.cs
     startLine: 966
   assemblies:
   - DrawnUi.Maui
@@ -4049,6 +4050,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

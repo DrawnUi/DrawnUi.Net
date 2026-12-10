@@ -30,7 +30,7 @@ items:
   type: Class
   source:
     id: RadioButtons
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -68,7 +68,7 @@ items:
   type: Property
   source:
     id: All
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -95,7 +95,7 @@ items:
   type: Event
   source:
     id: Changed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -120,7 +120,7 @@ items:
   type: Method
   source:
     id: GetSelected
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -151,7 +151,7 @@ items:
   type: Method
   source:
     id: GetSelected
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -185,7 +185,7 @@ items:
   type: Method
   source:
     id: GetSelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -216,7 +216,7 @@ items:
   type: Method
   source:
     id: GetSelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -250,7 +250,7 @@ items:
   type: Method
   source:
     id: Select
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -284,7 +284,7 @@ items:
   type: Property
   source:
     id: GroupsByName
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -323,7 +323,7 @@ items:
   type: Property
   source:
     id: GroupsByParent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -362,7 +362,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -389,7 +389,7 @@ items:
   type: Method
   source:
     id: AddToGroup
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -423,7 +423,7 @@ items:
   type: Method
   source:
     id: AddToGroup
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 181
   assemblies:
   - DrawnUi.Maui
@@ -454,7 +454,7 @@ items:
   type: Method
   source:
     id: RemoveFromGroup
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 193
   assemblies:
   - DrawnUi.Maui
@@ -488,7 +488,7 @@ items:
   type: Method
   source:
     id: RemoveFromGroup
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -519,7 +519,7 @@ items:
   type: Method
   source:
     id: RemoveFromGroups
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 214
   assemblies:
   - DrawnUi.Maui
@@ -547,7 +547,7 @@ items:
   type: Method
   source:
     id: ReportValueChange
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\RadioButtons.cs
     startLine: 290
   assemblies:
   - DrawnUi.Maui

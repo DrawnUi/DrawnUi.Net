@@ -36,7 +36,7 @@ items:
   type: Class
   source:
     id: SkiaScrollBar
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -382,6 +382,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1336,7 +1337,7 @@ items:
   type: Property
   source:
     id: Dock
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1366,7 +1367,7 @@ items:
   type: Property
   source:
     id: ThumbColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1393,7 +1394,7 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1420,7 +1421,7 @@ items:
   type: Property
   source:
     id: Thickness
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1447,7 +1448,7 @@ items:
   type: Property
   source:
     id: EdgeMargin
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1474,7 +1475,7 @@ items:
   type: Property
   source:
     id: MinThumbSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1502,7 @@ items:
   type: Property
   source:
     id: AutoHide
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1528,7 +1529,7 @@ items:
   type: Property
   source:
     id: HideDelaySecs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1555,7 +1556,7 @@ items:
   type: Property
   source:
     id: HideDurationSecs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -1582,7 +1583,7 @@ items:
   type: Property
   source:
     id: IsDraggable
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1614,7 +1615,7 @@ items:
   type: Property
   source:
     id: GrabPadding
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1644,7 +1645,7 @@ items:
   type: Field
   source:
     id: _thumb
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1668,7 @@ items:
   type: Field
   source:
     id: _track
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -1690,7 +1691,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -1715,7 +1716,7 @@ items:
   type: Method
   source:
     id: InitializeDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui
@@ -1750,7 +1751,7 @@ items:
   type: Method
   source:
     id: ApplyOrientation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -1774,7 +1775,7 @@ items:
   type: Method
   source:
     id: SetScrollProgress
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 244
   assemblies:
   - DrawnUi.Maui
@@ -1819,7 +1820,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -1844,7 +1845,7 @@ items:
   type: Method
   source:
     id: SetKeepVisible
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -1881,7 +1882,7 @@ items:
   type: Method
   source:
     id: BeginDrag
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 386
   assemblies:
   - DrawnUi.Maui
@@ -1920,7 +1921,7 @@ items:
   type: Method
   source:
     id: GetDragProgress
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 418
   assemblies:
   - DrawnUi.Maui
@@ -1957,7 +1958,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 428
   assemblies:
   - DrawnUi.Maui
@@ -8438,6 +8439,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

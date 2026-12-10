@@ -42,7 +42,7 @@ items:
   type: Class
   source:
     id: SkiaImageTiles
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -257,6 +257,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1218,7 +1219,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1246,7 +1247,7 @@ items:
   type: Field
   source:
     id: TileAspectProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1269,7 +1270,7 @@ items:
   type: Property
   source:
     id: TileAspect
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1296,7 +1297,7 @@ items:
   type: Field
   source:
     id: TileWidthProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1319,7 +1320,7 @@ items:
   type: Property
   source:
     id: TileWidth
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1344,7 +1345,7 @@ items:
   type: Field
   source:
     id: TileHeightProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1367,7 +1368,7 @@ items:
   type: Property
   source:
     id: TileHeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1392,7 +1393,7 @@ items:
   type: Field
   source:
     id: TileOffsetYProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1415,7 +1416,7 @@ items:
   type: Property
   source:
     id: TileOffsetY
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1440,7 +1441,7 @@ items:
   type: Field
   source:
     id: TileOffsetXProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1463,7 +1464,7 @@ items:
   type: Property
   source:
     id: TileOffsetX
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1488,7 +1489,7 @@ items:
   type: Field
   source:
     id: TileCacheTypeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1511,7 +1512,7 @@ items:
   type: Property
   source:
     id: TileCacheType
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1536,7 +1537,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1560,7 +1561,7 @@ items:
   type: Property
   source:
     id: Tile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -1587,7 +1588,7 @@ items:
   type: Property
   source:
     id: DrawTiles
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1614,7 +1615,7 @@ items:
   type: Method
   source:
     id: OnSuccess
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1645,7 +1646,7 @@ items:
   type: Method
   source:
     id: CreateTile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1679,7 +1680,7 @@ items:
   type: Method
   source:
     id: SetupTiles
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -1701,7 +1702,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 170
   assemblies:
   - DrawnUi.Maui
@@ -1733,7 +1734,7 @@ items:
   type: Method
   source:
     id: CalculateTileSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -1769,7 +1770,7 @@ items:
   type: Property
   source:
     id: TileWidthPixels
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -1794,7 +1795,7 @@ items:
   type: Property
   source:
     id: TileHeightPixels
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui
@@ -1819,7 +1820,7 @@ items:
   type: Field
   source:
     id: CalculatedForDest
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 213
   assemblies:
   - DrawnUi.Maui
@@ -1842,7 +1843,7 @@ items:
   type: Field
   source:
     id: CalculatedForTile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 214
   assemblies:
   - DrawnUi.Maui
@@ -1865,7 +1866,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1890,7 +1891,7 @@ items:
   type: Method
   source:
     id: DrawSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui
@@ -1928,7 +1929,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -4835,6 +4836,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

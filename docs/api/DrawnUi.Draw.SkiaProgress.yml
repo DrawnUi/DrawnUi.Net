@@ -30,7 +30,7 @@ items:
   type: Class
   source:
     id: SkiaProgress
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -395,6 +395,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1347,7 +1348,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1372,7 +1373,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1399,7 +1400,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityValue
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1426,7 +1427,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1460,7 +1461,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -1482,7 +1483,7 @@ items:
   type: Property
   source:
     id: ResolvedTrackColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1513,7 @@ items:
   type: Property
   source:
     id: ResolvedProgressColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1542,7 +1543,7 @@ items:
   type: Property
   source:
     id: ResolvedTrackHeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1572,7 +1573,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -1594,7 +1595,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 205
   assemblies:
   - DrawnUi.Maui
@@ -1616,7 +1617,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -1643,7 +1644,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -1665,7 +1666,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -1699,7 +1700,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 396
   assemblies:
   - DrawnUi.Maui
@@ -1724,7 +1725,7 @@ items:
   type: Field
   source:
     id: MaterialProgressGap
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 408
   assemblies:
   - DrawnUi.Maui
@@ -1749,7 +1750,7 @@ items:
   type: Method
   source:
     id: UpdateVisualState
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 417
   assemblies:
   - DrawnUi.Maui
@@ -8532,6 +8533,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

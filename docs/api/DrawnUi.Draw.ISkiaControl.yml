@@ -32,7 +32,7 @@ items:
   type: Interface
   source:
     id: ISkiaControl
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -102,7 +102,7 @@ items:
   type: Property
   source:
     id: VisualLayer
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Parent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Property
   source:
     id: Margin
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Property
   source:
     id: Padding
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +202,7 @@ items:
   type: Method
   source:
     id: SetParent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -227,7 +227,7 @@ items:
   type: Property
   source:
     id: IsGhost
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -254,7 +254,7 @@ items:
   type: Property
   source:
     id: Clipping
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -279,7 +279,7 @@ items:
   type: Property
   source:
     id: ZIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -304,7 +304,7 @@ items:
   type: Method
   source:
     id: OptionalOnBeforeDrawing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -326,7 +326,7 @@ items:
   type: Method
   source:
     id: OnBeforeMeasure
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -348,7 +348,7 @@ items:
   type: Method
   source:
     id: Arrange
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -382,7 +382,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -407,7 +407,7 @@ items:
   type: Property
   source:
     id: RenderedAtDestination
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -432,7 +432,7 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -460,7 +460,7 @@ items:
   type: Method
   source:
     id: Measure
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -502,7 +502,7 @@ items:
   type: Property
   source:
     id: HorizontalOptions
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -527,7 +527,7 @@ items:
   type: Property
   source:
     id: VerticalOptions
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -552,7 +552,7 @@ items:
   type: Property
   source:
     id: CanDraw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\ISkiaControl.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui

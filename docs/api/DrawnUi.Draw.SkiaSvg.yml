@@ -82,7 +82,7 @@ items:
   type: Class
   source:
     id: SkiaSvg
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -169,6 +169,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1147,7 +1148,7 @@ items:
   type: Field
   source:
     id: TintColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1170,7 +1171,7 @@ items:
   type: Property
   source:
     id: TintColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1195,7 +1196,7 @@ items:
   type: Field
   source:
     id: ShadowColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1218,7 +1219,7 @@ items:
   type: Property
   source:
     id: ShadowColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -1243,7 +1244,7 @@ items:
   type: Field
   source:
     id: ShadowXProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -1266,7 +1267,7 @@ items:
   type: Property
   source:
     id: ShadowX
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1291,7 +1292,7 @@ items:
   type: Field
   source:
     id: ShadowYProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1314,7 +1315,7 @@ items:
   type: Property
   source:
     id: ShadowY
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -1339,7 +1340,7 @@ items:
   type: Field
   source:
     id: ShadowBlurProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 69
   assemblies:
   - DrawnUi.Maui
@@ -1362,7 +1363,7 @@ items:
   type: Property
   source:
     id: ShadowBlur
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -1387,7 +1388,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -1412,7 +1413,7 @@ items:
   type: Method
   source:
     id: NeedUpdateIcon
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1444,7 +1445,7 @@ items:
   type: Field
   source:
     id: AspectProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1467,7 +1468,7 @@ items:
   type: Property
   source:
     id: Aspect
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1492,7 +1493,7 @@ items:
   type: Field
   source:
     id: FontAwesomePrimaryColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -1515,7 +1516,7 @@ items:
   type: Property
   source:
     id: FontAwesomePrimaryColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1540,7 +1541,7 @@ items:
   type: Field
   source:
     id: FontAwesomeSecondaryColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -1563,7 +1564,7 @@ items:
   type: Property
   source:
     id: FontAwesomeSecondaryColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1588,7 +1589,7 @@ items:
   type: Field
   source:
     id: GradientBlendModeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1611,7 +1612,7 @@ items:
   type: Property
   source:
     id: GradientBlendMode
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -1636,7 +1637,7 @@ items:
   type: Field
   source:
     id: SvgHorizontalOptionsProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -1659,7 +1660,7 @@ items:
   type: Property
   source:
     id: SvgHorizontalOptions
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1684,7 +1685,7 @@ items:
   type: Field
   source:
     id: SvgVerticalOptionsProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -1707,7 +1708,7 @@ items:
   type: Property
   source:
     id: SvgVerticalOptions
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 177
   assemblies:
   - DrawnUi.Maui
@@ -1732,7 +1733,7 @@ items:
   type: Field
   source:
     id: SvgStringProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1755,7 +1756,7 @@ items:
   type: Property
   source:
     id: SvgString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1780,7 +1781,7 @@ items:
   type: Field
   source:
     id: ZoomXProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -1803,7 +1804,7 @@ items:
   type: Property
   source:
     id: ZoomX
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -1828,7 +1829,7 @@ items:
   type: Field
   source:
     id: ZoomYProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -1851,7 +1852,7 @@ items:
   type: Property
   source:
     id: ZoomY
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 217
   assemblies:
   - DrawnUi.Maui
@@ -1876,7 +1877,7 @@ items:
   type: Field
   source:
     id: InflateAmountProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui
@@ -1899,7 +1900,7 @@ items:
   type: Property
   source:
     id: InflateAmount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 230
   assemblies:
   - DrawnUi.Maui
@@ -1924,7 +1925,7 @@ items:
   type: Field
   source:
     id: VerticalAlignmentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -1947,7 +1948,7 @@ items:
   type: Property
   source:
     id: VerticalAlignment
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1972,7 +1973,7 @@ items:
   type: Field
   source:
     id: HorizontalAlignmentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 249
   assemblies:
   - DrawnUi.Maui
@@ -1995,7 +1996,7 @@ items:
   type: Property
   source:
     id: HorizontalAlignment
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 256
   assemblies:
   - DrawnUi.Maui
@@ -2020,7 +2021,7 @@ items:
   type: Field
   source:
     id: HorizontalOffsetProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 262
   assemblies:
   - DrawnUi.Maui
@@ -2043,7 +2044,7 @@ items:
   type: Property
   source:
     id: HorizontalOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 269
   assemblies:
   - DrawnUi.Maui
@@ -2068,7 +2069,7 @@ items:
   type: Field
   source:
     id: VerticalOffsetProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 275
   assemblies:
   - DrawnUi.Maui
@@ -2091,7 +2092,7 @@ items:
   type: Property
   source:
     id: VerticalOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 282
   assemblies:
   - DrawnUi.Maui
@@ -2116,7 +2117,7 @@ items:
   type: Field
   source:
     id: HasContentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 290
   assemblies:
   - DrawnUi.Maui
@@ -2139,7 +2140,7 @@ items:
   type: Property
   source:
     id: HasContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 297
   assemblies:
   - DrawnUi.Maui
@@ -2164,7 +2165,7 @@ items:
   type: Field
   source:
     id: IconFilePathProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 303
   assemblies:
   - DrawnUi.Maui
@@ -2187,7 +2188,7 @@ items:
   type: Property
   source:
     id: IconFilePath
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 315
   assemblies:
   - DrawnUi.Maui
@@ -2221,7 +2222,7 @@ items:
   type: Property
   source:
     id: LoadedString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -2246,7 +2247,7 @@ items:
   type: Property
   source:
     id: RenderingPaint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -2271,7 +2272,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 340
   assemblies:
   - DrawnUi.Maui
@@ -2296,7 +2297,7 @@ items:
   type: Property
   source:
     id: Svg
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 355
   assemblies:
   - DrawnUi.Maui
@@ -2321,7 +2322,7 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 357
   assemblies:
   - DrawnUi.Maui
@@ -2343,7 +2344,7 @@ items:
   type: Method
   source:
     id: UpdateIcon
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 454
   assemblies:
   - DrawnUi.Maui
@@ -2365,7 +2366,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 469
   assemblies:
   - DrawnUi.Maui
@@ -2397,7 +2398,7 @@ items:
   type: Method
   source:
     id: UpdateImageFromString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 480
   assemblies:
   - DrawnUi.Maui
@@ -2425,7 +2426,7 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 527
   assemblies:
   - DrawnUi.Maui
@@ -2448,7 +2449,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 533
   assemblies:
   - DrawnUi.Maui
@@ -2473,7 +2474,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 552
   assemblies:
   - DrawnUi.Maui
@@ -2498,7 +2499,7 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 628
   assemblies:
   - DrawnUi.Maui
@@ -2526,7 +2527,7 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 639
   assemblies:
   - DrawnUi.Maui
@@ -2556,7 +2557,7 @@ items:
   type: Method
   source:
     id: InitializeAsync
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 654
   assemblies:
   - DrawnUi.Maui
@@ -2583,7 +2584,7 @@ items:
   type: Method
   source:
     id: LoadSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 713
   assemblies:
   - DrawnUi.Maui
@@ -2613,7 +2614,7 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 743
   assemblies:
   - DrawnUi.Maui
@@ -2636,7 +2637,7 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 744
   assemblies:
   - DrawnUi.Maui
@@ -2659,7 +2660,7 @@ items:
   type: Method
   source:
     id: CalculateDisplayRect
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 746
   assemblies:
   - DrawnUi.Maui
@@ -2697,7 +2698,7 @@ items:
   type: Method
   source:
     id: DrawPicture
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 782
   assemblies:
   - DrawnUi.Maui
@@ -2734,7 +2735,7 @@ items:
   type: Field
   source:
     id: ZoomProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 840
   assemblies:
   - DrawnUi.Maui
@@ -2757,7 +2758,7 @@ items:
   type: Property
   source:
     id: Zoom
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 844
   assemblies:
   - DrawnUi.Maui
@@ -2782,7 +2783,7 @@ items:
   type: Method
   source:
     id: LoadSvgFromBytes
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 850
   assemblies:
   - DrawnUi.Maui
@@ -2812,7 +2813,7 @@ items:
   type: Method
   source:
     id: CreateSvg
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 875
   assemblies:
   - DrawnUi.Maui
@@ -2842,7 +2843,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 1025
   assemblies:
   - DrawnUi.Maui
@@ -3869,6 +3870,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

@@ -39,7 +39,7 @@ items:
   type: Class
   source:
     id: AnimatorBase
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -78,7 +78,7 @@ items:
   type: Property
   source:
     id: IsPostAnimator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Property
   source:
     id: IsHiddenInViewTree
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -132,7 +132,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -160,7 +160,7 @@ items:
   type: Method
   source:
     id: Radians
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -190,7 +190,7 @@ items:
   type: Field
   source:
     id: runDelayMs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -213,7 +213,7 @@ items:
   type: Method
   source:
     id: Register
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -237,7 +237,7 @@ items:
   type: Method
   source:
     id: Unregister
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -259,7 +259,7 @@ items:
   type: Method
   source:
     id: Cancel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -281,7 +281,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -312,7 +312,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -348,7 +348,7 @@ items:
   type: Method
   source:
     id: Pause
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -374,7 +374,7 @@ items:
   type: Method
   source:
     id: Resume
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -400,7 +400,7 @@ items:
   type: Property
   source:
     id: IsPaused
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -429,7 +429,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -454,7 +454,7 @@ items:
   type: Property
   source:
     id: OnStop
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -479,7 +479,7 @@ items:
   type: Property
   source:
     id: OnStart
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -504,7 +504,7 @@ items:
   type: Property
   source:
     id: Parent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui
@@ -532,7 +532,7 @@ items:
   type: Property
   source:
     id: IsDeactivated
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -561,7 +561,7 @@ items:
   type: Property
   source:
     id: LastFrameTimeNanos
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 193
   assemblies:
   - DrawnUi.Maui
@@ -586,7 +586,7 @@ items:
   type: Property
   source:
     id: StartFrameTimeNanos
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 195
   assemblies:
   - DrawnUi.Maui
@@ -611,7 +611,7 @@ items:
   type: Property
   source:
     id: Uid
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -639,7 +639,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -665,7 +665,7 @@ items:
   type: Method
   source:
     id: OnRunningStateChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -693,7 +693,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 224
   assemblies:
   - DrawnUi.Maui
@@ -721,7 +721,7 @@ items:
   type: Property
   source:
     id: WasStarted
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\AnimatorBase.cs
     startLine: 246
   assemblies:
   - DrawnUi.Maui

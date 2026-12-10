@@ -66,7 +66,7 @@ items:
   type: Class
   source:
     id: SkiaDrawer
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -445,6 +445,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1402,7 +1403,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1427,7 +1428,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1452,7 +1453,7 @@ items:
   type: Property
   source:
     id: CommandClose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1479,7 +1480,7 @@ items:
   type: Property
   source:
     id: CommandOpen
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1506,7 +1507,7 @@ items:
   type: Property
   source:
     id: CommandToggle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1533,7 +1534,7 @@ items:
   type: Method
   source:
     id: OnAppeared
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1560,7 +1561,7 @@ items:
   type: Method
   source:
     id: OnDisappearing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1586,7 +1587,7 @@ items:
   type: Method
   source:
     id: OnDisappeared
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -1612,7 +1613,7 @@ items:
   type: Method
   source:
     id: OnAppearing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1639,7 +1640,7 @@ items:
   type: Method
   source:
     id: OnScrollingStateChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1668,7 @@ items:
   type: Method
   source:
     id: ApplyAutoCache
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1689,7 +1690,7 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1717,7 +1718,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -1745,7 +1746,7 @@ items:
   type: Method
   source:
     id: SendStateTransitionComplete
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -1767,7 +1768,7 @@ items:
   type: Event
   source:
     id: StateTransitionComplete
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1790,7 +1791,7 @@ items:
   type: Event
   source:
     id: IsOpenChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -1813,7 +1814,7 @@ items:
   type: Event
   source:
     id: Stopped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 175
   assemblies:
   - DrawnUi.Maui
@@ -1836,7 +1837,7 @@ items:
   type: Field
   source:
     id: AmplitudeSizeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1860,7 @@ items:
   type: Property
   source:
     id: AmplitudeSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -1886,7 +1887,7 @@ items:
   type: Field
   source:
     id: HeaderSizeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -1909,7 +1910,7 @@ items:
   type: Property
   source:
     id: HeaderSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1936,7 +1937,7 @@ items:
   type: Field
   source:
     id: DirectionProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 218
   assemblies:
   - DrawnUi.Maui
@@ -1959,7 +1960,7 @@ items:
   type: Property
   source:
     id: Direction
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 224
   assemblies:
   - DrawnUi.Maui
@@ -1984,7 +1985,7 @@ items:
   type: Field
   source:
     id: IsOpenProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 230
   assemblies:
   - DrawnUi.Maui
@@ -2007,7 +2008,7 @@ items:
   type: Property
   source:
     id: IsOpen
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 245
   assemblies:
   - DrawnUi.Maui
@@ -2032,7 +2033,7 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 251
   assemblies:
   - DrawnUi.Maui
@@ -2055,7 +2056,7 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 265
   assemblies:
   - DrawnUi.Maui
@@ -2080,7 +2081,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -2107,7 +2108,7 @@ items:
   type: Method
   source:
     id: Close
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 297
   assemblies:
   - DrawnUi.Maui
@@ -2129,7 +2130,7 @@ items:
   type: Method
   source:
     id: Open
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui
@@ -2151,7 +2152,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -2176,7 +2177,7 @@ items:
   type: Method
   source:
     id: GetOffsetToHide
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -2203,7 +2204,7 @@ items:
   type: Property
   source:
     id: AutoVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 414
   assemblies:
   - DrawnUi.Maui
@@ -2235,7 +2236,7 @@ items:
   type: Method
   source:
     id: GetAutoVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 416
   assemblies:
   - DrawnUi.Maui
@@ -2267,7 +2268,7 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 434
   assemblies:
   - DrawnUi.Maui
@@ -2294,7 +2295,7 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 474
   assemblies:
   - DrawnUi.Maui
@@ -2321,7 +2322,7 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui
@@ -2351,7 +2352,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 538
   assemblies:
   - DrawnUi.Maui
@@ -2385,7 +2386,7 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 559
   assemblies:
   - DrawnUi.Maui
@@ -2409,7 +2410,7 @@ items:
   type: Method
   source:
     id: SetIsOpen
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 567
   assemblies:
   - DrawnUi.Maui
@@ -2431,7 +2432,7 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 584
   assemblies:
   - DrawnUi.Maui
@@ -2469,7 +2470,7 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 597
   assemblies:
   - DrawnUi.Maui
@@ -2493,7 +2494,7 @@ items:
   type: Method
   source:
     id: GetClosestSidePoint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 613
   assemblies:
   - DrawnUi.Maui
@@ -2530,7 +2531,7 @@ items:
   type: Property
   source:
     id: IsUserFocused
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 659
   assemblies:
   - DrawnUi.Maui
@@ -2555,7 +2556,7 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 660
   assemblies:
   - DrawnUi.Maui
@@ -2580,7 +2581,7 @@ items:
   type: Field
   source:
     id: _panningOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 661
   assemblies:
   - DrawnUi.Maui
@@ -2603,7 +2604,7 @@ items:
   type: Property
   source:
     id: VelocityAccumulator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 663
   assemblies:
   - DrawnUi.Maui
@@ -2628,7 +2629,7 @@ items:
   type: Field
   source:
     id: ChildWasTapped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 665
   assemblies:
   - DrawnUi.Maui
@@ -2651,7 +2652,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 676
   assemblies:
   - DrawnUi.Maui
@@ -2679,7 +2680,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 678
   assemblies:
   - DrawnUi.Maui
@@ -2710,7 +2711,7 @@ items:
   type: Property
   source:
     id: AutoClose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 1055
   assemblies:
   - DrawnUi.Maui
@@ -2735,7 +2736,7 @@ items:
   type: Method
   source:
     id: ClampOffsetWithRubberBand
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 1063
   assemblies:
   - DrawnUi.Maui
@@ -9670,6 +9671,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

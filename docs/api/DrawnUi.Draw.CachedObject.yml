@@ -8,6 +8,7 @@ items:
   - DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKImage,SkiaSharp.SKRect,SkiaSharp.SKRect)
   - DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKPicture,SkiaSharp.SKRect,SkiaSharp.SKRect)
   - DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKSurface,SkiaSharp.SKRect,SkiaSharp.SKRect)
+  - DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKSurface,SkiaSharp.SKRect,SkiaSharp.SKRect,SkiaSharp.SKSizeI)
   - DrawnUi.Draw.CachedObject.Bounds
   - DrawnUi.Draw.CachedObject.CalculateDrawingOffset(SkiaSharp.SKRect)
   - DrawnUi.Draw.CachedObject.CalculatePositionOffset(SkiaSharp.SKPoint)
@@ -22,6 +23,7 @@ items:
   - DrawnUi.Draw.CachedObject.GetBitmap
   - DrawnUi.Draw.CachedObject.GetPictureImage(SkiaSharp.GRContext)
   - DrawnUi.Draw.CachedObject.GpuContextHandle
+  - DrawnUi.Draw.CachedObject.HasImage
   - DrawnUi.Draw.CachedObject.HasImageBlits
   - DrawnUi.Draw.CachedObject.Id
   - DrawnUi.Draw.CachedObject.Image
@@ -49,7 +51,7 @@ items:
   type: Class
   source:
     id: CachedObject
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -85,7 +87,7 @@ items:
   type: Property
   source:
     id: DataContext
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -110,7 +112,7 @@ items:
   type: Property
   source:
     id: LogicalBounds
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -146,7 +148,7 @@ items:
   type: Method
   source:
     id: TranslateInputCoords
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -173,7 +175,7 @@ items:
   type: Method
   source:
     id: CalculatePositionOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -200,7 +202,7 @@ items:
   type: Method
   source:
     id: Test
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -227,7 +229,7 @@ items:
   type: Method
   source:
     id: CalculateDrawingOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -258,7 +260,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -294,7 +296,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -337,7 +339,7 @@ items:
   type: Method
   source:
     id: DrawPictureWithoutLayer
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -373,7 +375,7 @@ items:
   type: Field
   source:
     id: LastDrawnAt
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -398,7 +400,7 @@ items:
   type: Field
   source:
     id: LastDestination
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -423,7 +425,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -465,7 +467,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -511,7 +513,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 229
   assemblies:
   - DrawnUi.Maui
@@ -545,7 +547,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -566,6 +568,73 @@ items:
   nameWithType.vb: CachedObject.New(SkiaCacheType, SKSurface, SKRect, SKRect)
   fullName.vb: DrawnUi.Draw.CachedObject.New(DrawnUi.Draw.SkiaCacheType, SkiaSharp.SKSurface, SkiaSharp.SKRect, SkiaSharp.SKRect)
   name.vb: New(SkiaCacheType, SKSurface, SKRect, SKRect)
+- uid: DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKSurface,SkiaSharp.SKRect,SkiaSharp.SKRect,SkiaSharp.SKSizeI)
+  commentId: M:DrawnUi.Draw.CachedObject.#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKSurface,SkiaSharp.SKRect,SkiaSharp.SKRect,SkiaSharp.SKSizeI)
+  id: '#ctor(DrawnUi.Draw.SkiaCacheType,SkiaSharp.SKSurface,SkiaSharp.SKRect,SkiaSharp.SKRect,SkiaSharp.SKSizeI)'
+  parent: DrawnUi.Draw.CachedObject
+  langs:
+  - csharp
+  - vb
+  name: CachedObject(SkiaCacheType, SKSurface, SKRect, SKRect, SKSizeI)
+  nameWithType: CachedObject.CachedObject(SkiaCacheType, SKSurface, SKRect, SKRect, SKSizeI)
+  fullName: DrawnUi.Draw.CachedObject.CachedObject(DrawnUi.Draw.SkiaCacheType, SkiaSharp.SKSurface, SkiaSharp.SKRect, SkiaSharp.SKRect, SkiaSharp.SKSizeI)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 244
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  example: []
+  syntax:
+    content: public CachedObject(SkiaCacheType type, SKSurface surface, SKRect bounds, SKRect recordingArea, SKSizeI pixels)
+    parameters:
+    - id: type
+      type: DrawnUi.Draw.SkiaCacheType
+    - id: surface
+      type: SkiaSharp.SKSurface
+    - id: bounds
+      type: SkiaSharp.SKRect
+    - id: recordingArea
+      type: SkiaSharp.SKRect
+    - id: pixels
+      type: SkiaSharp.SKSizeI
+      description: >-
+        The size of the cache's own pixels when the surface was made bigger (rounded up to a size
+            step, see <xref href="DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)" data-throw-if-not-resolved="false"></xref>), at its top-left; default when the surface is that size.
+    content.vb: Public Sub New(type As SkiaCacheType, surface As SKSurface, bounds As SKRect, recordingArea As SKRect, pixels As SKSizeI)
+  overload: DrawnUi.Draw.CachedObject.#ctor*
+  nameWithType.vb: CachedObject.New(SkiaCacheType, SKSurface, SKRect, SKRect, SKSizeI)
+  fullName.vb: DrawnUi.Draw.CachedObject.New(DrawnUi.Draw.SkiaCacheType, SkiaSharp.SKSurface, SkiaSharp.SKRect, SkiaSharp.SKRect, SkiaSharp.SKSizeI)
+  name.vb: New(SkiaCacheType, SKSurface, SKRect, SKRect, SKSizeI)
+- uid: DrawnUi.Draw.CachedObject.HasImage
+  commentId: P:DrawnUi.Draw.CachedObject.HasImage
+  id: HasImage
+  parent: DrawnUi.Draw.CachedObject
+  langs:
+  - csharp
+  - vb
+  name: HasImage
+  nameWithType: CachedObject.HasImage
+  fullName: DrawnUi.Draw.CachedObject.HasImage
+  type: Property
+  source:
+    id: HasImage
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 270
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: Has a bitmap (an Image-type cache), without making the exact-size copy <xref href="DrawnUi.Draw.CachedObject.Image" data-throw-if-not-resolved="false"></xref> may make.
+  example: []
+  syntax:
+    content: public bool HasImage { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasImage As Boolean
+  overload: DrawnUi.Draw.CachedObject.HasImage*
 - uid: DrawnUi.Draw.CachedObject.GpuContextHandle
   commentId: P:DrawnUi.Draw.CachedObject.GpuContextHandle
   id: GpuContextHandle
@@ -579,8 +648,8 @@ items:
   type: Property
   source:
     id: GpuContextHandle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 251
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -609,8 +678,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 257
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 333
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -648,8 +717,8 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 266
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -675,8 +744,8 @@ items:
   type: Property
   source:
     id: SurfaceIsRecycled
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 278
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 354
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -702,8 +771,8 @@ items:
   type: Property
   source:
     id: PlaybackDistorted
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 283
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 359
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -729,8 +798,8 @@ items:
   type: Property
   source:
     id: HasImageBlits
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 288
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 364
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -756,8 +825,8 @@ items:
   type: Property
   source:
     id: Picture
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 290
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 366
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -781,11 +850,13 @@ items:
   type: Property
   source:
     id: Image
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 292
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: The bitmap of an Image-type cache, exactly the cache's size. Use <xref href="DrawnUi.Draw.CachedObject.HasImage" data-throw-if-not-resolved="false"></xref> to only check for one.
+  example: []
   syntax:
     content: public SKImage Image { get; set; }
     parameters: []
@@ -806,8 +877,8 @@ items:
   type: Method
   source:
     id: GetPictureImage
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 300
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 388
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -841,8 +912,8 @@ items:
   type: Property
   source:
     id: Bounds
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 325
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 413
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -866,8 +937,8 @@ items:
   type: Property
   source:
     id: RecordingArea
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 327
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 415
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -891,8 +962,8 @@ items:
   type: Property
   source:
     id: Type
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 329
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -916,8 +987,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 331
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 419
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -942,8 +1013,8 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 355
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 445
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -967,8 +1038,8 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 357
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 447
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -992,8 +1063,8 @@ items:
   type: Property
   source:
     id: PreserveSourceFromDispose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 359
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1017,8 +1088,8 @@ items:
   type: Method
   source:
     id: GetBitmap
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 361
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 451
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1041,8 +1112,8 @@ items:
   type: Property
   source:
     id: Surface
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 366
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 456
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1066,8 +1137,8 @@ items:
   type: Property
   source:
     id: Children
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 368
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 458
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1091,8 +1162,8 @@ items:
   type: Property
   source:
     id: IsAlive
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
-    startLine: 370
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\CachedObject.cs
+    startLine: 460
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1701,6 +1772,75 @@ references:
   name: SKSurface
   nameWithType: SKSurface
   fullName: SkiaSharp.SKSurface
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: SkiaSharp.SKSizeI
+  commentId: T:SkiaSharp.SKSizeI
+  parent: SkiaSharp
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/skiasharp.sksizei
+  name: SKSizeI
+  nameWithType: SKSizeI
+  fullName: SkiaSharp.SKSizeI
+- uid: DrawnUi.Draw.SkiaControl
+  commentId: T:DrawnUi.Draw.SkiaControl
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.SkiaControl.html
+  name: SkiaControl
+  nameWithType: SkiaControl
+  fullName: DrawnUi.Draw.SkiaControl
+- uid: DrawnUi.Draw.CachedObject.Image
+  commentId: P:DrawnUi.Draw.CachedObject.Image
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_Image
+  name: Image
+  nameWithType: CachedObject.Image
+  fullName: DrawnUi.Draw.CachedObject.Image
+- uid: DrawnUi.Draw.CachedObject.HasImage*
+  commentId: Overload:DrawnUi.Draw.CachedObject.HasImage
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_HasImage
+  name: HasImage
+  nameWithType: CachedObject.HasImage
+  fullName: DrawnUi.Draw.CachedObject.HasImage
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
 - uid: DrawnUi.Draw.CachedObject.GpuContextHandle*
   commentId: Overload:DrawnUi.Draw.CachedObject.GpuContextHandle
   href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_GpuContextHandle
@@ -1746,17 +1886,6 @@ references:
   name: SurfaceIsRecycled
   nameWithType: CachedObject.SurfaceIsRecycled
   fullName: DrawnUi.Draw.CachedObject.SurfaceIsRecycled
-- uid: System.Boolean
-  commentId: T:System.Boolean
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.boolean
-  name: bool
-  nameWithType: bool
-  fullName: bool
-  nameWithType.vb: Boolean
-  fullName.vb: Boolean
-  name.vb: Boolean
 - uid: DrawnUi.Draw.CachedObject.PlaybackDistorted*
   commentId: Overload:DrawnUi.Draw.CachedObject.PlaybackDistorted
   href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_PlaybackDistorted
@@ -1775,6 +1904,12 @@ references:
   name: Picture
   nameWithType: CachedObject.Picture
   fullName: DrawnUi.Draw.CachedObject.Picture
+- uid: DrawnUi.Draw.CachedObject.HasImage
+  commentId: P:DrawnUi.Draw.CachedObject.HasImage
+  href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_HasImage
+  name: HasImage
+  nameWithType: CachedObject.HasImage
+  fullName: DrawnUi.Draw.CachedObject.HasImage
 - uid: DrawnUi.Draw.CachedObject.Image*
   commentId: Overload:DrawnUi.Draw.CachedObject.Image
   href: DrawnUi.Draw.CachedObject.html#DrawnUi_Draw_CachedObject_Image

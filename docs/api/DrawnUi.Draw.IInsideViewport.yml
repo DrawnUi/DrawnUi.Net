@@ -19,7 +19,7 @@ items:
   type: Interface
   source:
     id: IInsideViewport
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -48,7 +48,7 @@ items:
   type: Method
   source:
     id: OnViewportWasChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -79,7 +79,7 @@ items:
   type: Method
   source:
     id: OnLoaded
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -103,7 +103,7 @@ items:
   type: Method
   source:
     id: ShouldTriggerLoadMore
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -137,7 +137,7 @@ items:
   type: Method
   source:
     id: ShouldTriggerLoadMore
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -174,7 +174,7 @@ items:
   type: Method
   source:
     id: LimitScrollBounds
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui

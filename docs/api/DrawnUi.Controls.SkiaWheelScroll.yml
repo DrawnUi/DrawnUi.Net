@@ -69,7 +69,7 @@ items:
   type: Class
   source:
     id: SkiaWheelScroll
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -477,6 +477,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1429,7 +1430,7 @@ items:
   type: Method
   source:
     id: AvoidRemeasuring
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1458,7 +1459,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1486,7 +1487,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1517,7 +1518,7 @@ items:
   type: Property
   source:
     id: DebugWheel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1542,7 +1543,7 @@ items:
   type: Field
   source:
     id: Helper3dChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1565,7 +1566,7 @@ items:
   type: Property
   source:
     id: CellsPool
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1590,7 +1591,7 @@ items:
   type: Field
   source:
     id: DataSource
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1613,7 +1614,7 @@ items:
   type: Field
   source:
     id: ItemsWrapper
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1636,7 +1637,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1661,7 +1662,7 @@ items:
   type: Method
   source:
     id: OnSelectedIndexChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1691,7 +1692,7 @@ items:
   type: Property
   source:
     id: HorizontalChildAlignement
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -1716,7 +1717,7 @@ items:
   type: Property
   source:
     id: Use3d
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1741,7 +1742,7 @@ items:
   type: Field
   source:
     id: HapticEnabledProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1764,7 +1765,7 @@ items:
   type: Property
   source:
     id: HapticEnabled
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1789,7 +1790,7 @@ items:
   type: Field
   source:
     id: FadeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1812,7 +1813,7 @@ items:
   type: Property
   source:
     id: Fade
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1837,7 +1838,7 @@ items:
   type: Field
   source:
     id: IsLoopedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1860,7 +1861,7 @@ items:
   type: Property
   source:
     id: IsLooped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1885,7 +1886,7 @@ items:
   type: Field
   source:
     id: LinesColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1908,7 +1909,7 @@ items:
   type: Property
   source:
     id: LinesColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -1933,7 +1934,7 @@ items:
   type: Field
   source:
     id: FadeStrengthProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -1956,7 +1957,7 @@ items:
   type: Property
   source:
     id: FadeStrength
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -1983,7 +1984,7 @@ items:
   type: Field
   source:
     id: FadeMinProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -2006,7 +2007,7 @@ items:
   type: Property
   source:
     id: FadeMin
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -2033,7 +2034,7 @@ items:
   type: Property
   source:
     id: WheelScrollingOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -2058,7 +2059,7 @@ items:
   type: Property
   source:
     id: ItemHeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -2083,7 +2084,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -2106,7 +2107,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -2133,7 +2134,7 @@ items:
   type: Field
   source:
     id: VisibleItemCountProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -2156,7 +2157,7 @@ items:
   type: Property
   source:
     id: VisibleItemCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -2181,7 +2182,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -2215,7 +2216,7 @@ items:
   type: Method
   source:
     id: MeasureContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 271
   assemblies:
   - DrawnUi.Maui
@@ -2256,7 +2257,7 @@ items:
   type: Method
   source:
     id: SetContentSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 278
   assemblies:
   - DrawnUi.Maui
@@ -2280,7 +2281,7 @@ items:
   type: Method
   source:
     id: OnLayoutPositionChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -2305,7 +2306,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 304
   assemblies:
   - DrawnUi.Maui
@@ -2330,7 +2331,7 @@ items:
   type: Method
   source:
     id: DrawVirtual
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 317
   assemblies:
   - DrawnUi.Maui
@@ -2361,7 +2362,7 @@ items:
   type: Method
   source:
     id: ApplyVisibleItemCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 380
   assemblies:
   - DrawnUi.Maui
@@ -2383,7 +2384,7 @@ items:
   type: Method
   source:
     id: PaintSelectionIndicator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 623
   assemblies:
   - DrawnUi.Maui
@@ -2411,7 +2412,7 @@ items:
   type: Method
   source:
     id: StartToFlingFrom
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 657
   assemblies:
   - DrawnUi.Maui
@@ -2448,7 +2449,7 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 698
   assemblies:
   - DrawnUi.Maui
@@ -2501,7 +2502,7 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 727
   assemblies:
   - DrawnUi.Maui
@@ -2527,7 +2528,7 @@ items:
   type: Method
   source:
     id: Snap
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 737
   assemblies:
   - DrawnUi.Maui
@@ -2557,7 +2558,7 @@ items:
   type: Method
   source:
     id: OnScrollCompleted
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 763
   assemblies:
   - DrawnUi.Maui
@@ -2582,7 +2583,7 @@ items:
   type: Method
   source:
     id: ActualizeSelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 775
   assemblies:
   - DrawnUi.Maui
@@ -2606,7 +2607,7 @@ items:
   type: Method
   source:
     id: ClampOffset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 870
   assemblies:
   - DrawnUi.Maui
@@ -2644,7 +2645,7 @@ items:
   type: Method
   source:
     id: ScrollToIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 921
   assemblies:
   - DrawnUi.Maui
@@ -2676,7 +2677,7 @@ items:
   type: Property
   source:
     id: CellsCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 969
   assemblies:
   - DrawnUi.Maui
@@ -2701,7 +2702,7 @@ items:
   type: Property
   source:
     id: VisibleCellsCountHalf
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 970
   assemblies:
   - DrawnUi.Maui
@@ -2726,7 +2727,7 @@ items:
   type: Property
   source:
     id: WheelHalfHeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 971
   assemblies:
   - DrawnUi.Maui
@@ -2751,7 +2752,7 @@ items:
   type: Property
   source:
     id: WheelVerticalCenter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 972
   assemblies:
   - DrawnUi.Maui
@@ -2776,7 +2777,7 @@ items:
   type: Property
   source:
     id: UseSpacing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 974
   assemblies:
   - DrawnUi.Maui
@@ -2801,7 +2802,7 @@ items:
   type: Method
   source:
     id: IsIndexValid
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 988
   assemblies:
   - DrawnUi.Maui
@@ -2831,7 +2832,7 @@ items:
   type: Property
   source:
     id: ItemsSourceCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1001
   assemblies:
   - DrawnUi.Maui
@@ -2856,7 +2857,7 @@ items:
   type: Method
   source:
     id: GetCellPositionForIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1050
   assemblies:
   - DrawnUi.Maui
@@ -2886,7 +2887,7 @@ items:
   type: Method
   source:
     id: GetIndexAtCellPosition
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1065
   assemblies:
   - DrawnUi.Maui
@@ -8768,6 +8769,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

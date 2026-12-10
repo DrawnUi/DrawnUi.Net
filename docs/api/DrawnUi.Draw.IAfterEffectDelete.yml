@@ -23,7 +23,7 @@ items:
   type: Interface
   source:
     id: IAfterEffectDelete
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -48,7 +48,7 @@ items:
   type: Property
   source:
     id: TypeId
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -75,7 +75,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +111,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -190,7 +190,7 @@ items:
   type: Property
   source:
     id: WasStopped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -215,7 +215,7 @@ items:
   type: Property
   source:
     id: Repeat
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -240,7 +240,7 @@ items:
   type: Event
   source:
     id: OnUpdated
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -263,7 +263,7 @@ items:
   type: Event
   source:
     id: OnFinished
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animations\Interfaces\IAfterEffect.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui

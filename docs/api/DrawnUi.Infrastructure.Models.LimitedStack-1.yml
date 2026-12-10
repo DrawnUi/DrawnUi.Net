@@ -26,7 +26,7 @@ items:
   type: Class
   source:
     id: LimitedStack
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Property
   source:
     id: Count
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Method
   source:
     id: ToArray
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -117,7 +117,7 @@ items:
   type: Method
   source:
     id: ToList
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -168,7 +168,7 @@ items:
   type: Method
   source:
     id: OnAutoRemovingItem
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -195,7 +195,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Method
   source:
     id: Push
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -250,7 +250,7 @@ items:
   type: Property
   source:
     id: IsLocked
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -277,7 +277,7 @@ items:
   type: Method
   source:
     id: Lock
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -301,7 +301,7 @@ items:
   type: Method
   source:
     id: Unlock
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -325,7 +325,7 @@ items:
   type: Method
   source:
     id: Pop
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -351,7 +351,7 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\LimitedStack.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui

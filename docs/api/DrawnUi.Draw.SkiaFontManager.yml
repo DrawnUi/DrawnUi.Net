@@ -40,7 +40,7 @@ items:
   type: Class
   source:
     id: SkiaFontManager
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -73,7 +73,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -98,7 +98,7 @@ items:
   type: Property
   source:
     id: DefaultTypeface
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -123,7 +123,7 @@ items:
   type: Method
   source:
     id: Initialize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui
@@ -145,7 +145,7 @@ items:
   type: Field
   source:
     id: ThrowIfFailedToCreateFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -168,7 +168,7 @@ items:
   type: Property
   source:
     id: Manager
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -193,7 +193,7 @@ items:
   type: Method
   source:
     id: DetectUnicodeBlock
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -230,7 +230,7 @@ items:
   type: Method
   source:
     id: MatchCharacter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -267,7 +267,7 @@ items:
   type: Method
   source:
     id: ClearCharacterCache
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 229
   assemblies:
   - DrawnUi.Maui
@@ -294,7 +294,7 @@ items:
   type: Method
   source:
     id: GetCharacterCacheSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -320,7 +320,7 @@ items:
   type: Method
   source:
     id: FindBestTypefaceForString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -350,7 +350,7 @@ items:
   type: Method
   source:
     id: CanRender
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 274
   assemblies:
   - DrawnUi.Maui
@@ -382,7 +382,7 @@ items:
   type: Method
   source:
     id: StringToUnicodeValues
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 279
   assemblies:
   - DrawnUi.Maui
@@ -412,7 +412,7 @@ items:
   type: Method
   source:
     id: GetFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 298
   assemblies:
   - DrawnUi.Maui
@@ -442,7 +442,7 @@ items:
   type: Method
   source:
     id: RegisterWeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 308
   assemblies:
   - DrawnUi.Maui
@@ -472,7 +472,7 @@ items:
   type: Method
   source:
     id: GetRegisteredAlias
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 321
   assemblies:
   - DrawnUi.Maui
@@ -504,7 +504,7 @@ items:
   type: Method
   source:
     id: GetFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 339
   assemblies:
   - DrawnUi.Maui
@@ -536,7 +536,7 @@ items:
   type: Method
   source:
     id: GetWeightEnum
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 363
   assemblies:
   - DrawnUi.Maui
@@ -570,7 +570,7 @@ items:
   type: Method
   source:
     id: GetAlias
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 373
   assemblies:
   - DrawnUi.Maui
@@ -602,7 +602,7 @@ items:
   type: Method
   source:
     id: GetAlias
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 381
   assemblies:
   - DrawnUi.Maui
@@ -634,7 +634,7 @@ items:
   type: Method
   source:
     id: GetEmbeddedResourceStream
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 396
   assemblies:
   - DrawnUi.Maui
@@ -673,7 +673,7 @@ items:
   type: Method
   source:
     id: GetEmbeddedResourceStream
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 401
   assemblies:
   - DrawnUi.Maui
@@ -705,7 +705,7 @@ items:
   type: Method
   source:
     id: GetEmbeddedResourceNames
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 433
   assemblies:
   - DrawnUi.Maui
@@ -732,7 +732,7 @@ items:
   type: Property
   source:
     id: Instance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 440
   assemblies:
   - DrawnUi.Maui
@@ -757,7 +757,7 @@ items:
   type: Property
   source:
     id: Fonts
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 453
   assemblies:
   - DrawnUi.Maui
@@ -782,7 +782,7 @@ items:
   type: Property
   source:
     id: FontRegistrar
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 456
   assemblies:
   - DrawnUi.Maui
@@ -807,7 +807,7 @@ items:
   type: Method
   source:
     id: GetEmbeededFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Features\Fonts\SkiaFontManager.cs
     startLine: 469
   assemblies:
   - DrawnUi.Maui

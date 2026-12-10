@@ -114,7 +114,7 @@ items:
   type: Class
   source:
     id: SkiaButton
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -455,6 +455,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1401,7 +1402,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1426,7 +1427,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1454,7 +1455,7 @@ items:
   type: Property
   source:
     id: ButtonPadding
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1479,7 +1480,7 @@ items:
   type: Method
   source:
     id: OnPaddingSet
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1511,7 +1512,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1545,7 +1546,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -1567,7 +1568,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1589,7 +1590,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -1611,7 +1612,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -1638,7 +1639,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui
@@ -1660,7 +1661,7 @@ items:
   type: Method
   source:
     id: IsInsideTapRegion
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 359
   assemblies:
   - DrawnUi.Maui
@@ -1687,7 +1688,7 @@ items:
   type: Method
   source:
     id: CreateElevation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 370
   assemblies:
   - DrawnUi.Maui
@@ -1711,7 +1712,7 @@ items:
   type: Method
   source:
     id: OnButtonPropertyChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 378
   assemblies:
   - DrawnUi.Maui
@@ -1741,7 +1742,7 @@ items:
   type: Method
   source:
     id: CreateClip
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 497
   assemblies:
   - DrawnUi.Maui
@@ -1779,7 +1780,7 @@ items:
   type: Field
   source:
     id: MainWrapper
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 511
   assemblies:
   - DrawnUi.Maui
@@ -1802,7 +1803,7 @@ items:
   type: Field
   source:
     id: MainLabel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 512
   assemblies:
   - DrawnUi.Maui
@@ -1825,7 +1826,7 @@ items:
   type: Field
   source:
     id: MainFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 513
   assemblies:
   - DrawnUi.Maui
@@ -1848,7 +1849,7 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 515
   assemblies:
   - DrawnUi.Maui
@@ -1873,7 +1874,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 522
   assemblies:
   - DrawnUi.Maui
@@ -1907,7 +1908,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 535
   assemblies:
   - DrawnUi.Maui
@@ -1929,7 +1930,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 557
   assemblies:
   - DrawnUi.Maui
@@ -1957,7 +1958,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 559
   assemblies:
   - DrawnUi.Maui
@@ -1984,7 +1985,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityLabel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 562
   assemblies:
   - DrawnUi.Maui
@@ -2011,7 +2012,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 564
   assemblies:
   - DrawnUi.Maui
@@ -2038,7 +2039,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 567
   assemblies:
   - DrawnUi.Maui
@@ -2065,7 +2066,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 569
   assemblies:
   - DrawnUi.Maui
@@ -2087,7 +2088,7 @@ items:
   type: Method
   source:
     id: OnDown
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 740
   assemblies:
   - DrawnUi.Maui
@@ -2116,7 +2117,7 @@ items:
   type: Method
   source:
     id: OnUp
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 772
   assemblies:
   - DrawnUi.Maui
@@ -2143,7 +2144,7 @@ items:
   type: Method
   source:
     id: OnTapped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 777
   assemblies:
   - DrawnUi.Maui
@@ -2172,7 +2173,7 @@ items:
   type: Field
   source:
     id: PanThreshold
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 811
   assemblies:
   - DrawnUi.Maui
@@ -2195,7 +2196,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 814
   assemblies:
   - DrawnUi.Maui
@@ -2223,7 +2224,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 816
   assemblies:
   - DrawnUi.Maui
@@ -2254,7 +2255,7 @@ items:
   type: Field
   source:
     id: DelayCallbackMs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 899
   assemblies:
   - DrawnUi.Maui
@@ -2279,7 +2280,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 901
   assemblies:
   - DrawnUi.Maui
@@ -2304,7 +2305,7 @@ items:
   type: Event
   source:
     id: Up
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 912
   assemblies:
   - DrawnUi.Maui
@@ -2327,7 +2328,7 @@ items:
   type: Event
   source:
     id: Down
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 913
   assemblies:
   - DrawnUi.Maui
@@ -2350,7 +2351,7 @@ items:
   type: Field
   source:
     id: Clicked
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 919
   assemblies:
   - DrawnUi.Maui
@@ -2375,7 +2376,7 @@ items:
   type: Field
   source:
     id: Released
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 924
   assemblies:
   - DrawnUi.Maui
@@ -2400,7 +2401,7 @@ items:
   type: Field
   source:
     id: Pressed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 929
   assemblies:
   - DrawnUi.Maui
@@ -2425,7 +2426,7 @@ items:
   type: Property
   source:
     id: TotalTapped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 933
   assemblies:
   - DrawnUi.Maui
@@ -2450,7 +2451,7 @@ items:
   type: Property
   source:
     id: TotalDown
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 948
   assemblies:
   - DrawnUi.Maui
@@ -2475,7 +2476,7 @@ items:
   type: Field
   source:
     id: ButtonStyleProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1000
   assemblies:
   - DrawnUi.Maui
@@ -2498,7 +2499,7 @@ items:
   type: Property
   source:
     id: ButtonStyle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1010
   assemblies:
   - DrawnUi.Maui
@@ -2525,7 +2526,7 @@ items:
   type: Field
   source:
     id: TextCaseProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1016
   assemblies:
   - DrawnUi.Maui
@@ -2548,7 +2549,7 @@ items:
   type: Property
   source:
     id: TextCase
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1026
   assemblies:
   - DrawnUi.Maui
@@ -2575,7 +2576,7 @@ items:
   type: Field
   source:
     id: ElevationEnabledProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1032
   assemblies:
   - DrawnUi.Maui
@@ -2598,7 +2599,7 @@ items:
   type: Property
   source:
     id: ElevationEnabled
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1042
   assemblies:
   - DrawnUi.Maui
@@ -2625,7 +2626,7 @@ items:
   type: Field
   source:
     id: IconPositionProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1048
   assemblies:
   - DrawnUi.Maui
@@ -2648,7 +2649,7 @@ items:
   type: Property
   source:
     id: IconPosition
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1058
   assemblies:
   - DrawnUi.Maui
@@ -2675,7 +2676,7 @@ items:
   type: Field
   source:
     id: LockPanningProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1072
   assemblies:
   - DrawnUi.Maui
@@ -2698,7 +2699,7 @@ items:
   type: Property
   source:
     id: LockPanning
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1077
   assemblies:
   - DrawnUi.Maui
@@ -2723,7 +2724,7 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1083
   assemblies:
   - DrawnUi.Maui
@@ -2746,7 +2747,7 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1090
   assemblies:
   - DrawnUi.Maui
@@ -2771,7 +2772,7 @@ items:
   type: Field
   source:
     id: FontFamilyProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1096
   assemblies:
   - DrawnUi.Maui
@@ -2794,7 +2795,7 @@ items:
   type: Property
   source:
     id: FontFamily
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1103
   assemblies:
   - DrawnUi.Maui
@@ -2819,7 +2820,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1109
   assemblies:
   - DrawnUi.Maui
@@ -2842,7 +2843,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1120
   assemblies:
   - DrawnUi.Maui
@@ -2874,7 +2875,7 @@ items:
   type: Field
   source:
     id: IsDisabledProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1126
   assemblies:
   - DrawnUi.Maui
@@ -2897,7 +2898,7 @@ items:
   type: Property
   source:
     id: IsDisabled
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1137
   assemblies:
   - DrawnUi.Maui
@@ -2936,7 +2937,7 @@ items:
   type: Field
   source:
     id: IsPressedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1144
   assemblies:
   - DrawnUi.Maui
@@ -2959,7 +2960,7 @@ items:
   type: Property
   source:
     id: IsPressed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1154
   assemblies:
   - DrawnUi.Maui
@@ -2986,7 +2987,7 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1160
   assemblies:
   - DrawnUi.Maui
@@ -3009,7 +3010,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1169
   assemblies:
   - DrawnUi.Maui
@@ -3036,7 +3037,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1175
   assemblies:
   - DrawnUi.Maui
@@ -3059,7 +3060,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1181
   assemblies:
   - DrawnUi.Maui
@@ -3084,7 +3085,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectAngleProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1187
   assemblies:
   - DrawnUi.Maui
@@ -3107,7 +3108,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectAngle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1193
   assemblies:
   - DrawnUi.Maui
@@ -3132,7 +3133,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectWidthProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1199
   assemblies:
   - DrawnUi.Maui
@@ -3155,7 +3156,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectWidth
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1205
   assemblies:
   - DrawnUi.Maui
@@ -3180,7 +3181,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectSpeedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1211
   assemblies:
   - DrawnUi.Maui
@@ -3203,7 +3204,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectSpeed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1217
   assemblies:
   - DrawnUi.Maui
@@ -3228,7 +3229,7 @@ items:
   type: Field
   source:
     id: ApplyEffectProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1224
   assemblies:
   - DrawnUi.Maui
@@ -3251,7 +3252,7 @@ items:
   type: Property
   source:
     id: ApplyEffect
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1228
   assemblies:
   - DrawnUi.Maui
@@ -3276,7 +3277,7 @@ items:
   type: Field
   source:
     id: CommandTappedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1235
   assemblies:
   - DrawnUi.Maui
@@ -3299,7 +3300,7 @@ items:
   type: Property
   source:
     id: CommandTapped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1240
   assemblies:
   - DrawnUi.Maui
@@ -3324,7 +3325,7 @@ items:
   type: Field
   source:
     id: CommandTappedParameterProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1246
   assemblies:
   - DrawnUi.Maui
@@ -3347,7 +3348,7 @@ items:
   type: Property
   source:
     id: CommandTappedParameter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1251
   assemblies:
   - DrawnUi.Maui
@@ -3372,7 +3373,7 @@ items:
   type: Field
   source:
     id: CommandLongPressingProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1257
   assemblies:
   - DrawnUi.Maui
@@ -3395,7 +3396,7 @@ items:
   type: Property
   source:
     id: CommandLongPressing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1262
   assemblies:
   - DrawnUi.Maui
@@ -3420,7 +3421,7 @@ items:
   type: Field
   source:
     id: CommandLongPressingParameterProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1268
   assemblies:
   - DrawnUi.Maui
@@ -3443,7 +3444,7 @@ items:
   type: Property
   source:
     id: CommandLongPressingParameter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1273
   assemblies:
   - DrawnUi.Maui
@@ -3468,7 +3469,7 @@ items:
   type: Field
   source:
     id: StrokeColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1279
   assemblies:
   - DrawnUi.Maui
@@ -3491,7 +3492,7 @@ items:
   type: Property
   source:
     id: StrokeColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1286
   assemblies:
   - DrawnUi.Maui
@@ -3516,7 +3517,7 @@ items:
   type: Field
   source:
     id: StrokeWidthProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1292
   assemblies:
   - DrawnUi.Maui
@@ -3539,7 +3540,7 @@ items:
   type: Property
   source:
     id: StrokeWidth
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1298
   assemblies:
   - DrawnUi.Maui
@@ -3564,7 +3565,7 @@ items:
   type: Field
   source:
     id: _lastDownPts
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1304
   assemblies:
   - DrawnUi.Maui
@@ -3587,7 +3588,7 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1306
   assemblies:
   - DrawnUi.Maui
@@ -3610,7 +3611,7 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1313
   assemblies:
   - DrawnUi.Maui
@@ -3635,7 +3636,7 @@ items:
   type: Field
   source:
     id: TextStrokeColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1319
   assemblies:
   - DrawnUi.Maui
@@ -3658,7 +3659,7 @@ items:
   type: Property
   source:
     id: TextStrokeColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1326
   assemblies:
   - DrawnUi.Maui
@@ -3683,7 +3684,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1342
   assemblies:
   - DrawnUi.Maui
@@ -3715,7 +3716,7 @@ items:
   type: Method
   source:
     id: SetupBackgroundPaint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1367
   assemblies:
   - DrawnUi.Maui
@@ -3750,7 +3751,7 @@ items:
   type: Field
   source:
     id: CornerRadiusProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -3773,7 +3774,7 @@ items:
   type: Property
   source:
     id: CornerRadius
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -3810,7 +3811,7 @@ items:
   type: Field
   source:
     id: BevelProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -3833,7 +3834,7 @@ items:
   type: Property
   source:
     id: Bevel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -3858,7 +3859,7 @@ items:
   type: Field
   source:
     id: BevelTypeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -3881,7 +3882,7 @@ items:
   type: Property
   source:
     id: BevelType
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -3906,7 +3907,7 @@ items:
   type: Field
   source:
     id: InitialBackgroundColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -3929,7 +3930,7 @@ items:
   type: Field
   source:
     id: InitialBackground
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Button\SkiaButton.Maui.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -10348,6 +10349,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

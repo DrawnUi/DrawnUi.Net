@@ -47,7 +47,7 @@ items:
   type: Class
   source:
     id: ZoomContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -408,6 +408,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1363,7 +1364,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1388,7 +1389,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1413,7 +1414,7 @@ items:
   type: Field
   source:
     id: PanningModeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1436,7 +1437,7 @@ items:
   type: Property
   source:
     id: PanningMode
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1461,7 +1462,7 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1484,7 +1485,7 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1509,7 +1510,7 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1532,7 +1533,7 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1557,7 +1558,7 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1580,7 +1581,7 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1605,7 +1606,7 @@ items:
   type: Field
   source:
     id: ZoomSpeedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1628,7 +1629,7 @@ items:
   type: Property
   source:
     id: ZoomSpeed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1655,7 +1656,7 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1678,7 +1679,7 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1703,7 +1704,7 @@ items:
   type: Field
   source:
     id: PanSpeedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1726,7 +1727,7 @@ items:
   type: Property
   source:
     id: PanSpeed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1751,7 +1752,7 @@ items:
   type: Field
   source:
     id: InvertPanProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui
@@ -1774,7 +1775,7 @@ items:
   type: Property
   source:
     id: InvertPan
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1804,7 +1805,7 @@ items:
   type: Method
   source:
     id: ScalePixels
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -1834,7 +1835,7 @@ items:
   type: Method
   source:
     id: ScalePoints
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -1864,7 +1865,7 @@ items:
   type: Field
   source:
     id: ContentScaledRect
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1887,7 +1888,7 @@ items:
   type: Method
   source:
     id: ComputeContentScale
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -1926,7 +1927,7 @@ items:
   type: Method
   source:
     id: DrawViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1961,7 +1962,7 @@ items:
   type: Field
   source:
     id: _pinchCenter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 313
   assemblies:
   - DrawnUi.Maui
@@ -1984,7 +1985,7 @@ items:
   type: Field
   source:
     id: OffsetImage
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -2009,7 +2010,7 @@ items:
   type: Field
   source:
     id: _panStarted
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -2032,7 +2033,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 330
   assemblies:
   - DrawnUi.Maui
@@ -2063,7 +2064,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 500
   assemblies:
   - DrawnUi.Maui
@@ -2085,7 +2086,7 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 510
   assemblies:
   - DrawnUi.Maui
@@ -2115,7 +2116,7 @@ items:
   type: Field
   source:
     id: _animatorValue
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 571
   assemblies:
   - DrawnUi.Maui
@@ -2138,7 +2139,7 @@ items:
   type: Field
   source:
     id: LastValue
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 576
   assemblies:
   - DrawnUi.Maui
@@ -2163,7 +2164,7 @@ items:
   type: Field
   source:
     id: Value
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 578
   assemblies:
   - DrawnUi.Maui
@@ -2186,7 +2187,7 @@ items:
   type: Method
   source:
     id: InitializeAnimator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 580
   assemblies:
   - DrawnUi.Maui
@@ -8750,6 +8751,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

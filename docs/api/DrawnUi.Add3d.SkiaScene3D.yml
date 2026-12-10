@@ -48,7 +48,7 @@ items:
   type: Class
   source:
     id: SkiaScene3D
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -142,6 +142,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1114,7 +1115,7 @@ items:
   type: Property
   source:
     id: Tilt
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1141,7 +1142,7 @@ items:
   type: Property
   source:
     id: Look
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1168,7 +1169,7 @@ items:
   type: Property
   source:
     id: Antialias
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1198,7 +1199,7 @@ items:
   type: Property
   source:
     id: OutlineWidth
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1225,7 +1226,7 @@ items:
   type: Property
   source:
     id: OutlineColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1252,7 +1253,7 @@ items:
   type: Property
   source:
     id: IsPlaying
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1279,7 +1280,7 @@ items:
   type: Property
   source:
     id: ObjectNames
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1306,7 +1307,7 @@ items:
   type: Property
   source:
     id: Errors
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1333,7 +1334,7 @@ items:
   type: Method
   source:
     id: CurrentAnimation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1365,7 +1366,7 @@ items:
   type: Property
   source:
     id: IsAnimating
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1392,7 +1393,7 @@ items:
   type: Event
   source:
     id: AnimationEnded
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1417,7 +1418,7 @@ items:
   type: Event
   source:
     id: Tapped3D
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1442,7 +1443,7 @@ items:
   type: Method
   source:
     id: Model
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1479,7 +1480,7 @@ items:
   type: Method
   source:
     id: Model
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1513,7 +1514,7 @@ items:
   type: Method
   source:
     id: Add
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1558,7 +1559,7 @@ items:
   type: Method
   source:
     id: Remove
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1590,7 +1591,7 @@ items:
   type: Method
   source:
     id: ClearObjects
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 250
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1614,7 +1615,7 @@ items:
   type: Method
   source:
     id: SetPosition
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 258
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1650,7 +1651,7 @@ items:
   type: Method
   source:
     id: SetFacing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 269
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1684,7 +1685,7 @@ items:
   type: Method
   source:
     id: SetSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 279
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1718,7 +1719,7 @@ items:
   type: Method
   source:
     id: SetVisible
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1752,7 +1753,7 @@ items:
   type: Method
   source:
     id: Play
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 299
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1786,7 +1787,7 @@ items:
   type: Method
   source:
     id: PlayOnce
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1820,7 +1821,7 @@ items:
   type: Method
   source:
     id: Hold
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1854,7 +1855,7 @@ items:
   type: Method
   source:
     id: SetSpeed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 308
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1888,7 +1889,7 @@ items:
   type: Method
   source:
     id: SetMaterialColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 317
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1924,7 +1925,7 @@ items:
   type: Method
   source:
     id: SetMaterialImage
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 334
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1963,7 +1964,7 @@ items:
   type: Method
   source:
     id: SetPlaying
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 347
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1993,7 +1994,7 @@ items:
   type: Method
   source:
     id: HitTest
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 489
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2027,7 +2028,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 520
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2058,7 +2059,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 536
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2092,7 +2093,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 587
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2116,7 +2117,7 @@ items:
   type: Method
   source:
     id: SuperViewChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 598
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2140,7 +2141,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\SharedAdd3d\SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 606
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3214,6 +3215,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

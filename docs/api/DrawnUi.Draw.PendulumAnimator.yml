@@ -26,7 +26,7 @@ items:
   type: Class
   source:
     id: PendulumAnimator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +111,7 @@ items:
   type: Method
   source:
     id: CreatePendulum
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -135,7 +135,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Property
   source:
     id: IsOneDirectional
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Property
   source:
     id: AirResistance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -217,7 +217,7 @@ items:
   type: Property
   source:
     id: InitialVelocity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -244,7 +244,7 @@ items:
   type: Property
   source:
     id: InitialAngle
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -269,7 +269,7 @@ items:
   type: Method
   source:
     id: SetAmplitude
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -299,7 +299,7 @@ items:
   type: Property
   source:
     id: Amplitude
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -324,7 +324,7 @@ items:
   type: Property
   source:
     id: Gravity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -349,7 +349,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -384,7 +384,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -408,7 +408,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Animators\PendulumAnimator.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui

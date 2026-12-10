@@ -71,7 +71,7 @@ items:
   type: Class
   source:
     id: ViewsAdapter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Field
   source:
     id: LogEnabled
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -131,7 +131,7 @@ items:
   type: Method
   source:
     id: FillPoolInBackgroundAsync
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Method
   source:
     id: CancelBackgroundPoolFilling
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -189,7 +189,7 @@ items:
   type: Method
   source:
     id: FillPool
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -226,7 +226,7 @@ items:
   type: Method
   source:
     id: CaptureContextsSnapshot
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 181
   assemblies:
   - DrawnUi.Maui
@@ -264,7 +264,7 @@ items:
   type: Method
   source:
     id: LatestCapturedSnapshotFor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -296,7 +296,7 @@ items:
   type: Method
   source:
     id: GetContextAt
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -331,7 +331,7 @@ items:
   type: Method
   source:
     id: InitializeTemplates
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 255
   assemblies:
   - DrawnUi.Maui
@@ -375,7 +375,7 @@ items:
   type: Method
   source:
     id: InitializeSoft
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 382
   assemblies:
   - DrawnUi.Maui
@@ -409,7 +409,7 @@ items:
   type: Method
   source:
     id: ApplyInsertShift
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 523
   assemblies:
   - DrawnUi.Maui
@@ -462,7 +462,7 @@ items:
   type: Method
   source:
     id: ApplyRemoveShift
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 538
   assemblies:
   - DrawnUi.Maui
@@ -511,7 +511,7 @@ items:
   type: Method
   source:
     id: IsViewRealizedForIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 633
   assemblies:
   - DrawnUi.Maui
@@ -552,7 +552,7 @@ items:
   type: Method
   source:
     id: PeekRealizedViewForIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 645
   assemblies:
   - DrawnUi.Maui
@@ -591,7 +591,7 @@ items:
   type: Method
   source:
     id: IsViewPrepared
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 707
   assemblies:
   - DrawnUi.Maui
@@ -621,7 +621,7 @@ items:
   type: Method
   source:
     id: GetViewForPreparation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 742
   assemblies:
   - DrawnUi.Maui
@@ -668,8 +668,8 @@ items:
   type: Method
   source:
     id: _HandleSmartCollectionChange
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 848
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 863
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -706,8 +706,8 @@ items:
   type: Method
   source:
     id: ReleaseViewInUse
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1196
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -731,8 +731,8 @@ items:
   type: Method
   source:
     id: ReleaseViewInUseForIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1204
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1219
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -761,8 +761,8 @@ items:
   type: Method
   source:
     id: ReleaseMeasuringView
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1240
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -795,8 +795,8 @@ items:
   type: Method
   source:
     id: GetCellInUseOrNull
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1260
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1275
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -832,8 +832,8 @@ items:
   type: Method
   source:
     id: GetCellsInUse
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1274
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1289
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -863,8 +863,8 @@ items:
   type: Method
   source:
     id: ReleaseCellByIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1283
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1298
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -893,8 +893,8 @@ items:
   type: Method
   source:
     id: GetViewForIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1306
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1321
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -941,8 +941,8 @@ items:
   type: Method
   source:
     id: GetOrCreateViewForIndexInternal
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1407
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1422
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -977,8 +977,8 @@ items:
   type: Method
   source:
     id: ReleaseViewToPool
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1466
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1481
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1011,8 +1011,8 @@ items:
   type: Field
   source:
     id: IsDisposed
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1529
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1544
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1034,8 +1034,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1532
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1547
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1062,8 +1062,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1537
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1552
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1088,8 +1088,8 @@ items:
   type: Method
   source:
     id: UpdateVisibleViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1554
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1569
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1110,8 +1110,8 @@ items:
   type: Method
   source:
     id: DisposeVisibleViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1568
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1583
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1132,8 +1132,8 @@ items:
   type: Method
   source:
     id: DisposeViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1584
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1599
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1154,8 +1154,8 @@ items:
   type: Method
   source:
     id: AttachView
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1593
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1608
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1186,8 +1186,8 @@ items:
   type: Method
   source:
     id: SetPoolMaxSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1679
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1694
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1221,8 +1221,8 @@ items:
   type: Property
   source:
     id: PoolCreatedCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1688
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1703
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1248,8 +1248,8 @@ items:
   type: Property
   source:
     id: PoolMaxSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1690
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1705
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1273,8 +1273,8 @@ items:
   type: Property
   source:
     id: PoolSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1703
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1718
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1298,8 +1298,8 @@ items:
   type: Method
   source:
     id: MarkAllViewsAsHidden
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1722
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1737
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1320,8 +1320,8 @@ items:
   type: Method
   source:
     id: MarkViewAsHidden
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1734
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1749
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1348,8 +1348,8 @@ items:
   type: Property
   source:
     id: AddedMore
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1762
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1777
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1373,8 +1373,8 @@ items:
   type: Method
   source:
     id: AddMoreToPool
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1769
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1784
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1407,8 +1407,8 @@ items:
   type: Method
   source:
     id: FillPool
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1793
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1808
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1443,8 +1443,8 @@ items:
   type: Method
   source:
     id: FillPool
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1813
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1828
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1477,8 +1477,8 @@ items:
   type: Method
   source:
     id: InvalidateAllPooledCells
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1832
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1847
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1504,8 +1504,8 @@ items:
   type: Property
   source:
     id: TotalCellsCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1851
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1866
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1529,8 +1529,8 @@ items:
   type: Method
   source:
     id: GetDebugInfo
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1859
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1874
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1553,8 +1553,8 @@ items:
   type: Method
   source:
     id: GetChildrenCount
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1870
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1885
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1577,8 +1577,8 @@ items:
   type: Field
   source:
     id: _lockTemplates
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1909
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1924
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1600,8 +1600,8 @@ items:
   type: Field
   source:
     id: TemplesInvalidating
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1914
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1929
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1623,8 +1623,8 @@ items:
   type: Property
   source:
     id: TemplatesInvalidated
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1918
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1933
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1648,8 +1648,8 @@ items:
   type: Field
   source:
     id: TemplatesBusy
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1931
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1946
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1671,8 +1671,8 @@ items:
   type: Method
   source:
     id: UpdateViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1937
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1952
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1699,8 +1699,8 @@ items:
   type: Property
   source:
     id: TemplatesAvailable
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1949
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1964
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1726,8 +1726,8 @@ items:
   type: Method
   source:
     id: GetViewsIterator
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 1959
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 1974
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1750,8 +1750,8 @@ items:
   type: Method
   source:
     id: DisposeWrapper
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2006
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 2021
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1772,8 +1772,8 @@ items:
   type: Method
   source:
     id: PrintDebugVisible
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2018
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 2033
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1794,8 +1794,8 @@ items:
   type: Method
   source:
     id: GetTemplateInstance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2032
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 2047
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1818,8 +1818,8 @@ items:
   type: Method
   source:
     id: ReleaseTemplateInstance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
-    startLine: 2066
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    startLine: 2081
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

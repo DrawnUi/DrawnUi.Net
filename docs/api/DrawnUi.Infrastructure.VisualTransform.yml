@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: VisualTransform
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -59,7 +59,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +84,7 @@ items:
   type: Property
   source:
     id: Frame
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Property
   source:
     id: IsVisible
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Property
   source:
     id: Opacity
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -159,7 +159,7 @@ items:
   type: Property
   source:
     id: Rotation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -184,7 +184,7 @@ items:
   type: Property
   source:
     id: Translation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -211,7 +211,7 @@ items:
   type: Property
   source:
     id: Scale
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -238,7 +238,7 @@ items:
   type: Property
   source:
     id: Logs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -263,7 +263,7 @@ items:
   type: Property
   source:
     id: RenderedNodes
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -288,7 +288,7 @@ items:
   type: Method
   source:
     id: ToNative
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Internals\Models\VisualTransform.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui

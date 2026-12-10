@@ -34,7 +34,7 @@ items:
   type: Class
   source:
     id: SkiaTabsSelector
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -370,6 +370,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1324,7 +1325,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1369,7 +1370,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndexInternal
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1391,7 +1392,7 @@ items:
   type: Field
   source:
     id: TabTypeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1414,7 +1415,7 @@ items:
   type: Property
   source:
     id: TabType
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1441,7 +1442,7 @@ items:
   type: Field
   source:
     id: CommandTabReselectedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1464,7 +1465,7 @@ items:
   type: Property
   source:
     id: CommandTabReselected
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1489,7 +1490,7 @@ items:
   type: Field
   source:
     id: CommandTabSelectedProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1513,7 @@ items:
   type: Property
   source:
     id: CommandTabSelected
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1537,7 +1538,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1560,7 +1561,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -1585,7 +1586,7 @@ items:
   type: Method
   source:
     id: Rebuild
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1607,7 +1608,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 156
   assemblies:
   - DrawnUi.Maui
@@ -1632,7 +1633,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 163
   assemblies:
   - DrawnUi.Maui
@@ -1659,7 +1660,7 @@ items:
   type: Method
   source:
     id: OnChildRemoved
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 170
   assemblies:
   - DrawnUi.Maui
@@ -1686,7 +1687,7 @@ items:
   type: Field
   source:
     id: SelectableTabs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1709,7 +1710,7 @@ items:
   type: Property
   source:
     id: LastSelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui
@@ -1734,7 +1735,7 @@ items:
   type: Property
   source:
     id: CommandTappedTab
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1759,7 +1760,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -1791,7 +1792,7 @@ items:
   type: Method
   source:
     id: OnTabSelectionChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 270
   assemblies:
   - DrawnUi.Maui
@@ -1823,7 +1824,7 @@ items:
   type: Method
   source:
     id: OnTabReselected
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 275
   assemblies:
   - DrawnUi.Maui
@@ -8291,6 +8292,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

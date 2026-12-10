@@ -47,7 +47,7 @@ items:
   type: Class
   source:
     id: SkiaRadioButton
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -420,6 +420,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1369,7 +1370,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1394,7 +1395,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1421,7 +1422,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityLabel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1448,7 +1449,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1473,7 +1474,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1502,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -1535,7 +1536,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1557,7 +1558,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1584,7 +1585,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1611,7 +1612,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 198
   assemblies:
   - DrawnUi.Maui
@@ -1638,7 +1639,7 @@ items:
   type: Method
   source:
     id: BuildMaterialFamilyContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1668,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 271
   assemblies:
   - DrawnUi.Maui
@@ -1694,7 +1695,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 321
   assemblies:
   - DrawnUi.Maui
@@ -1719,7 +1720,7 @@ items:
   type: Property
   source:
     id: GroupParent
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 328
   assemblies:
   - DrawnUi.Maui
@@ -1747,7 +1748,7 @@ items:
   type: Method
   source:
     id: ApplyOff
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 336
   assemblies:
   - DrawnUi.Maui
@@ -1769,7 +1770,7 @@ items:
   type: Method
   source:
     id: ApplyOn
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 345
   assemblies:
   - DrawnUi.Maui
@@ -1791,7 +1792,7 @@ items:
   type: Field
   source:
     id: ViewOff
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 354
   assemblies:
   - DrawnUi.Maui
@@ -1814,7 +1815,7 @@ items:
   type: Field
   source:
     id: ViewOn
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 355
   assemblies:
   - DrawnUi.Maui
@@ -1837,7 +1838,7 @@ items:
   type: Field
   source:
     id: ViewText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 356
   assemblies:
   - DrawnUi.Maui
@@ -1860,7 +1861,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 358
   assemblies:
   - DrawnUi.Maui
@@ -1882,7 +1883,7 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 365
   assemblies:
   - DrawnUi.Maui
@@ -1907,7 +1908,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 374
   assemblies:
   - DrawnUi.Maui
@@ -1932,7 +1933,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 391
   assemblies:
   - DrawnUi.Maui
@@ -1963,7 +1964,7 @@ items:
   type: Method
   source:
     id: NotifyWasToggled
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui
@@ -1987,7 +1988,7 @@ items:
   type: Method
   source:
     id: OnGroupChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 423
   assemblies:
   - DrawnUi.Maui
@@ -2009,7 +2010,7 @@ items:
   type: Method
   source:
     id: UpdateGroup
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 428
   assemblies:
   - DrawnUi.Maui
@@ -2031,7 +2032,7 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 447
   assemblies:
   - DrawnUi.Maui
@@ -2060,7 +2061,7 @@ items:
   type: Method
   source:
     id: SetValueInternal
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 459
   assemblies:
   - DrawnUi.Maui
@@ -2091,7 +2092,7 @@ items:
   type: Method
   source:
     id: GetValueInternal
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 466
   assemblies:
   - DrawnUi.Maui
@@ -2118,7 +2119,7 @@ items:
   type: Field
   source:
     id: GroupNameProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 471
   assemblies:
   - DrawnUi.Maui
@@ -2141,7 +2142,7 @@ items:
   type: Property
   source:
     id: GroupName
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 485
   assemblies:
   - DrawnUi.Maui
@@ -2169,7 +2170,7 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 491
   assemblies:
   - DrawnUi.Maui
@@ -2192,7 +2193,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
     startLine: 500
   assemblies:
   - DrawnUi.Maui
@@ -8985,6 +8986,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

@@ -245,6 +245,65 @@ SkiaShell.ToastBackgroundColor = Color.FromArgb("#E6323232");
 SkiaShell.ToastTextColor = Colors.White;
 ```
 
+### Your own bars (WPF and OpenTK)
+
+On WPF and OpenTK the shell draws a nav bar on pushed pages and a tab bar under tabs. Both are built in and highlight under the mouse (`SkiaShell.NavButtonHoverColor`, `SkiaShell.TabHoverColor`). To draw your own instead:
+
+- `NavBarTemplate` builds the bar for each pushed page. It gets a `ShellNavBarInfo`: `Route`, `Title` (from `Titles`, else the route name), `CanGoBack` and `IsRoot` (the only page on its stack, so Back and Home lead to the same root). The bar sits at the top, `NavBarHeight` tall; its buttons call `GoBackAsync()` / `PopToRootAsync()`.
+- `TabBarTemplate` builds the tab bar once. It gets a `ShellTabBarInfo`: `Tabs` and `SelectedTab`. The bar sits at the bottom, `TabBarHeight` tall; it calls `SelectTabAsync(index)` and follows the `TabSelected` event to show the selection.
+- `ShowNavBar = false` or `ShowTabBar = false` removes a bar: page content starts at the top, or fills to the bottom. The page then draws its own header, or the app switches tabs with `SelectTabAsync`.
+
+```csharp
+var tabLabels = new List<SkiaLabel>();
+SkiaShell shell = null;
+shell = new SkiaShell
+{
+    Tabs = new List<ShellTab> { new("home", "Home"), new("settings", "Settings") },
+    Routes =
+    {
+        ["home"] = _ => new HomePage(),
+        ["settings"] = _ => new SettingsPage(),
+        ["details"] = _ => new DetailsPage(),
+    },
+    Titles = { ["details"] = "Details" },
+
+    NavBarTemplate = info => new SkiaRow
+    {
+        HorizontalOptions = LayoutOptions.Fill,
+        VerticalOptions = LayoutOptions.Fill,
+        Padding = new Thickness(8, 0),
+        Spacing = 8,
+        BackgroundColor = Color.Parse("#1E2A38"),
+        Children = new List<SkiaControl>
+        {
+            new SkiaButton("Back").CenterY().WithVisibility(info.CanGoBack)
+                .OnTapped(me => _ = shell.GoBackAsync()),
+            new SkiaLabel(info.Title).CenterY().WithFontSize(18).WithTextColor(Colors.White),
+        }
+    },
+
+    TabBarTemplate = info => new SkiaGrid
+    {
+        BackgroundColor = Color.Parse("#1E2A38"),
+        Children = info.Tabs.Select((tab, i) => (SkiaControl)new SkiaLabel(tab.Title)
+        {
+            TextColor = i == info.SelectedTab ? Colors.White : Colors.Gray,
+        }
+        .Center()
+        .SetGrid(i, 0)
+        .Adapt(me => tabLabels.Add(me))
+        .OnTapped(me => _ = shell.SelectTabAsync(i))).ToList(),
+    }
+    .WithColumnDefinitions(string.Join(",", info.Tabs.Select(_ => "*"))),
+};
+
+shell.TabSelected += (_, index) =>
+{
+    for (var i = 0; i < tabLabels.Count; i++)
+        tabLabels[i].TextColor = i == index ? Colors.White : Colors.Gray;
+};
+```
+
 ### Animation Control
 
 Every navigation call can skip its animation. Durations are set on the `SkiaViewSwitcher` (`PagesAnimationSpeed`, `TabsAnimationSpeed`, in ms) and by `SkiaShell.PopupsAnimationSpeed`:

@@ -200,7 +200,7 @@ items:
   type: Class
   source:
     id: SkiaLabel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -323,6 +323,7 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -1297,7 +1298,7 @@ items:
   type: Field
   source:
     id: FormattedTextProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Text\SkiaLabel.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Text\SkiaLabel.Maui.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1320,7 +1321,7 @@ items:
   type: Property
   source:
     id: FormattedText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Maui\DrawnUi\Draw\Text\SkiaLabel.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Maui\DrawnUi\Draw\Text\SkiaLabel.Maui.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1345,7 +1346,7 @@ items:
   type: Property
   source:
     id: FontRegistrar
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1370,7 +1371,7 @@ items:
   type: Method
   source:
     id: ReplaceSpans
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1401,7 +1402,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1426,7 +1427,7 @@ items:
   type: Property
   source:
     id: Font
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1455,7 +1456,7 @@ items:
   type: Field
   source:
     id: DebugColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -1478,7 +1479,7 @@ items:
   type: Field
   source:
     id: DebugSpans
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1502,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1526,7 +1527,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -1554,7 +1555,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1579,7 +1580,7 @@ items:
   type: Method
   source:
     id: CalculateMargins
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1604,7 +1605,7 @@ items:
   type: Method
   source:
     id: OnLayoutReady
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -1629,7 +1630,7 @@ items:
   type: Method
   source:
     id: OnScaleChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1653,7 +1654,7 @@ items:
   type: Property
   source:
     id: CanDraw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1682,7 +1683,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1707,7 +1708,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -1739,7 +1740,7 @@ items:
   type: Method
   source:
     id: ToString
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1767,7 +1768,7 @@ items:
   type: Property
   source:
     id: Spans
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 262
   assemblies:
   - DrawnUi.Maui
@@ -1830,7 +1831,7 @@ items:
   type: Field
   source:
     id: _spans
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui
@@ -1853,7 +1854,7 @@ items:
   type: Event
   source:
     id: SpansCollectionChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 311
   assemblies:
   - DrawnUi.Maui
@@ -1876,7 +1877,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 332
   assemblies:
   - DrawnUi.Maui
@@ -1904,7 +1905,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 341
   assemblies:
   - DrawnUi.Maui
@@ -1938,7 +1939,7 @@ items:
   type: Method
   source:
     id: SetupDefaultPaint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -1966,7 +1967,7 @@ items:
   type: Method
   source:
     id: DrawCharacter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 443
   assemblies:
   - DrawnUi.Maui
@@ -2036,7 +2037,7 @@ items:
   type: Method
   source:
     id: DrawLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 456
   assemblies:
   - DrawnUi.Maui
@@ -2072,7 +2073,7 @@ items:
   type: Method
   source:
     id: DrawText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 914
   assemblies:
   - DrawnUi.Maui
@@ -2129,7 +2130,7 @@ items:
   type: Method
   source:
     id: DrawText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 936
   assemblies:
   - DrawnUi.Maui
@@ -2177,7 +2178,7 @@ items:
   type: Method
   source:
     id: SpanPostDraw
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 948
   assemblies:
   - DrawnUi.Maui
@@ -2211,7 +2212,7 @@ items:
   type: Method
   source:
     id: DrawSpanDecorations
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 972
   assemblies:
   - DrawnUi.Maui
@@ -2247,7 +2248,7 @@ items:
   type: Method
   source:
     id: SetupBackgroundPaint
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1085
   assemblies:
   - DrawnUi.Maui
@@ -2282,7 +2283,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1135
   assemblies:
   - DrawnUi.Maui
@@ -2323,7 +2324,7 @@ items:
   type: Method
   source:
     id: LastNonSpaceIndexOptimized
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1460
   assemblies:
   - DrawnUi.Maui
@@ -2355,7 +2356,7 @@ items:
   type: Method
   source:
     id: MeasureLineGlyphsProbe
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1481
   assemblies:
   - DrawnUi.Maui
@@ -2393,7 +2394,7 @@ items:
   type: Method
   source:
     id: ApplyBidiToLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1545
   assemblies:
   - DrawnUi.Maui
@@ -2432,7 +2433,7 @@ items:
   type: Method
   source:
     id: AddItalicOverhangAtLineEnds
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1746
   assemblies:
   - DrawnUi.Maui
@@ -2473,7 +2474,7 @@ items:
   type: Method
   source:
     id: MeasureLineGlyphs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1773
   assemblies:
   - DrawnUi.Maui
@@ -2511,7 +2512,7 @@ items:
   type: Method
   source:
     id: DecomposeText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 1901
   assemblies:
   - DrawnUi.Maui
@@ -2559,7 +2560,7 @@ items:
   type: Method
   source:
     id: CanBreakInsideWord
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2422
   assemblies:
   - DrawnUi.Maui
@@ -2600,7 +2601,7 @@ items:
   type: Method
   source:
     id: HasCjk
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2439
   assemblies:
   - DrawnUi.Maui
@@ -2632,7 +2633,7 @@ items:
   type: Method
   source:
     id: SplitLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2502
   assemblies:
   - DrawnUi.Maui
@@ -2680,7 +2681,7 @@ items:
   type: Method
   source:
     id: MergeSpansForLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2686
   assemblies:
   - DrawnUi.Maui
@@ -2709,7 +2710,7 @@ items:
   type: Method
   source:
     id: CutLineToFit
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2759
   assemblies:
   - DrawnUi.Maui
@@ -2756,7 +2757,7 @@ items:
   type: Method
   source:
     id: MeasureTextWidthWithAdvance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2814
   assemblies:
   - DrawnUi.Maui
@@ -2790,7 +2791,7 @@ items:
   type: Method
   source:
     id: MeasureTextWidthWithAdvance
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2821
   assemblies:
   - DrawnUi.Maui
@@ -2824,7 +2825,7 @@ items:
   type: Method
   source:
     id: MeasureText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2836
   assemblies:
   - DrawnUi.Maui
@@ -2864,7 +2865,7 @@ items:
   type: Method
   source:
     id: LastNonSpaceIndex
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2872
   assemblies:
   - DrawnUi.Maui
@@ -2894,7 +2895,7 @@ items:
   type: Method
   source:
     id: AreAllGlyphsAvailable
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2887
   assemblies:
   - DrawnUi.Maui
@@ -2926,7 +2927,7 @@ items:
   type: Method
   source:
     id: BuildGlyphsFromShaping
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 2920
   assemblies:
   - DrawnUi.Maui
@@ -2971,7 +2972,7 @@ items:
   type: Method
   source:
     id: GetResultSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3001
   assemblies:
   - DrawnUi.Maui
@@ -2998,7 +2999,7 @@ items:
   type: Method
   source:
     id: GetShapedText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3027
   assemblies:
   - DrawnUi.Maui
@@ -3043,7 +3044,7 @@ items:
   type: Method
   source:
     id: GetShapedText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3058
   assemblies:
   - DrawnUi.Maui
@@ -3083,7 +3084,7 @@ items:
   type: Method
   source:
     id: GetGlyphs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3077
   assemblies:
   - DrawnUi.Maui
@@ -3115,7 +3116,7 @@ items:
   type: Method
   source:
     id: IsGlyphAlwaysAvailable
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3139
   assemblies:
   - DrawnUi.Maui
@@ -3145,7 +3146,7 @@ items:
   type: Method
   source:
     id: TextNeedsShaping
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3152
   assemblies:
   - DrawnUi.Maui
@@ -3182,7 +3183,7 @@ items:
   type: Method
   source:
     id: UnicodeNeedsShaping
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3174
   assemblies:
   - DrawnUi.Maui
@@ -3212,7 +3213,7 @@ items:
   type: Method
   source:
     id: NeedsRTL
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3265
   assemblies:
   - DrawnUi.Maui
@@ -3242,7 +3243,7 @@ items:
   type: Property
   source:
     id: SpaceBetweenParagraphs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3349
   assemblies:
   - DrawnUi.Maui
@@ -3272,7 +3273,7 @@ items:
   type: Method
   source:
     id: GetLinesHeightPixels
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3359
   assemblies:
   - DrawnUi.Maui
@@ -3309,7 +3310,7 @@ items:
   type: Method
   source:
     id: GetSpaceBetweenLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3377
   assemblies:
   - DrawnUi.Maui
@@ -3339,7 +3340,7 @@ items:
   type: Method
   source:
     id: ResetTextCalculations
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3392
   assemblies:
   - DrawnUi.Maui
@@ -3361,7 +3362,7 @@ items:
   type: Method
   source:
     id: OnFontUpdated
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3547
   assemblies:
   - DrawnUi.Maui
@@ -3385,7 +3386,7 @@ items:
   type: Field
   source:
     id: GliphsInvalidated
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 3553
   assemblies:
   - DrawnUi.Maui
@@ -3408,16 +3409,16 @@ items:
   type: Field
   source:
     id: LockSetup
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3563
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3565
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   syntax:
-    content: protected static object LockSetup
+    content: protected readonly object LockSetup
     return:
       type: System.Object
-    content.vb: Protected Shared LockSetup As Object
+    content.vb: Protected ReadOnly LockSetup As Object
 - uid: DrawnUi.Draw.SkiaLabel._fontFamily
   commentId: F:DrawnUi.Draw.SkiaLabel._fontFamily
   id: _fontFamily
@@ -3431,8 +3432,8 @@ items:
   type: Field
   source:
     id: _fontFamily
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3565
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3570
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3454,8 +3455,8 @@ items:
   type: Field
   source:
     id: _fontFamilyFallback
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3566
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3571
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3477,8 +3478,8 @@ items:
   type: Field
   source:
     id: TypeFaceFallback
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3571
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3576
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3502,8 +3503,8 @@ items:
   type: Field
   source:
     id: TypeFaceFallbacks
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3576
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3581
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3527,8 +3528,8 @@ items:
   type: Field
   source:
     id: FontFamilyFallbackProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3578
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3583
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3550,8 +3551,8 @@ items:
   type: Property
   source:
     id: FontFamilyFallback
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3587
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3592
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3584,8 +3585,8 @@ items:
   type: Method
   source:
     id: UpdateFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3722
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3727
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3606,8 +3607,8 @@ items:
   type: Method
   source:
     id: ReplaceFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3766
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3775
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3628,8 +3629,8 @@ items:
   type: Method
   source:
     id: NeedUpdateFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3792
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3801
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3660,8 +3661,8 @@ items:
   type: Field
   source:
     id: FontDefault
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3833
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3842
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3683,8 +3684,8 @@ items:
   type: Field
   source:
     id: PaintDefault
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3834
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3843
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3706,8 +3707,8 @@ items:
   type: Field
   source:
     id: PaintStroke
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3843
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3852
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3729,8 +3730,8 @@ items:
   type: Field
   source:
     id: FontStroke
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3844
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3853
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3752,8 +3753,8 @@ items:
   type: Field
   source:
     id: PaintShadow
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3849
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3858
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3775,8 +3776,8 @@ items:
   type: Field
   source:
     id: FontShadow
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3850
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3859
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3798,8 +3799,8 @@ items:
   type: Field
   source:
     id: PaintDeco
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3855
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3864
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3821,8 +3822,8 @@ items:
   type: Method
   source:
     id: SetupShaper
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3857
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3866
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3846,8 +3847,8 @@ items:
   type: Field
   source:
     id: Shaper
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3867
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3876
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3869,8 +3870,8 @@ items:
   type: Field
   source:
     id: charMonoWidthPixels
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3893
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3902
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3892,8 +3893,8 @@ items:
   type: Field
   source:
     id: RenderLimit
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3894
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3903
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3915,8 +3916,8 @@ items:
   type: Field
   source:
     id: fontUnderline
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3895
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3904
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3938,8 +3939,8 @@ items:
   type: Field
   source:
     id: Trail
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3903
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3912
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3961,8 +3962,8 @@ items:
   type: Field
   source:
     id: FontAttributesProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3908
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3917
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3984,8 +3985,8 @@ items:
   type: Property
   source:
     id: FontAttributes
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3914
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3923
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4021,8 +4022,8 @@ items:
   type: Field
   source:
     id: DrawWhenEmptyProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3921
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3930
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4044,8 +4045,8 @@ items:
   type: Property
   source:
     id: DrawWhenEmpty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3926
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3935
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4069,8 +4070,8 @@ items:
   type: Property
   source:
     id: NeedsGlyphPositions
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3936
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3945
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4099,8 +4100,8 @@ items:
   type: Field
   source:
     id: KeepSpacesOnLineBreaksProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3938
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3947
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4122,8 +4123,8 @@ items:
   type: Property
   source:
     id: KeepSpacesOnLineBreaks
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3949
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3958
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4152,8 +4153,8 @@ items:
   type: Field
   source:
     id: FontWeightProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3956
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3965
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4175,8 +4176,8 @@ items:
   type: Property
   source:
     id: FontWeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3990
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3999
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4244,8 +4245,8 @@ items:
   type: Field
   source:
     id: AutoFontProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 3996
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4005
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4267,8 +4268,8 @@ items:
   type: Property
   source:
     id: AutoFont
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4005
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4014
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4294,8 +4295,8 @@ items:
   type: Field
   source:
     id: TypeFaceProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4011
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4020
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4317,8 +4318,8 @@ items:
   type: Property
   source:
     id: TypeFace
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4018
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4027
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4342,8 +4343,8 @@ items:
   type: Field
   source:
     id: HorizontalTextAlignmentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4024
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4033
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4365,8 +4366,8 @@ items:
   type: Property
   source:
     id: HorizontalTextAlignment
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4047
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4056
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4413,8 +4414,8 @@ items:
   type: Property
   source:
     id: ViewportConstraintWidth
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4059
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4068
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4447,8 +4448,8 @@ items:
   type: Field
   source:
     id: VerticalTextAlignmentProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4061
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4070
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4470,8 +4471,8 @@ items:
   type: Property
   source:
     id: VerticalTextAlignment
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4081
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4090
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4512,8 +4513,8 @@ items:
   type: Field
   source:
     id: LineHeightProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4088
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4097
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4535,8 +4536,8 @@ items:
   type: Property
   source:
     id: LineHeight
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4099
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4108
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4565,8 +4566,8 @@ items:
   type: Field
   source:
     id: SensorRotationProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4105
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4114
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4588,8 +4589,8 @@ items:
   type: Property
   source:
     id: SensorRotation
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4112
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4121
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4613,8 +4614,8 @@ items:
   type: Field
   source:
     id: FontFamilyProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4118
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4636,8 +4637,8 @@ items:
   type: Property
   source:
     id: FontFamily
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4146
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4155
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4687,8 +4688,8 @@ items:
   type: Field
   source:
     id: MaxLinesProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4152
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4161
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4710,8 +4711,8 @@ items:
   type: Property
   source:
     id: MaxLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4174
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4183
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4760,8 +4761,8 @@ items:
   type: Field
   source:
     id: AutoSizeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4193
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4202
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4783,8 +4784,8 @@ items:
   type: Property
   source:
     id: AutoSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4218
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4834,8 +4835,8 @@ items:
   type: Field
   source:
     id: AutoSizeTextProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4224
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4857,8 +4858,8 @@ items:
   type: Property
   source:
     id: AutoSizeText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4234
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4884,8 +4885,8 @@ items:
   type: Field
   source:
     id: LineSpacingProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4240
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4249
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4907,8 +4908,8 @@ items:
   type: Property
   source:
     id: LineSpacing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4247
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4256
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4934,8 +4935,8 @@ items:
   type: Field
   source:
     id: ParagraphSpacingProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4253
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4262
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4957,8 +4958,8 @@ items:
   type: Property
   source:
     id: ParagraphSpacing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4261
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4270
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4984,8 +4985,8 @@ items:
   type: Field
   source:
     id: CharacterSpacingProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4267
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4276
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5007,8 +5008,8 @@ items:
   type: Property
   source:
     id: CharacterSpacing
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4275
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4284
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5036,8 +5037,8 @@ items:
   type: Field
   source:
     id: LineBreakModeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4281
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4290
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5059,8 +5060,8 @@ items:
   type: Property
   source:
     id: LineBreakMode
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4306
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4315
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5110,8 +5111,8 @@ items:
   type: Field
   source:
     id: FormatProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4313
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4322
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5133,8 +5134,8 @@ items:
   type: Property
   source:
     id: Format
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4318
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5158,8 +5159,8 @@ items:
   type: Method
   source:
     id: TextWasChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4324
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4333
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5190,8 +5191,8 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4347
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4356
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5237,8 +5238,8 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4353
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4362
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5260,8 +5261,8 @@ items:
   type: Field
   source:
     id: TextTransformProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4359
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4368
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5283,8 +5284,8 @@ items:
   type: Property
   source:
     id: TextTransform
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4365
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4374
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5308,8 +5309,8 @@ items:
   type: Method
   source:
     id: OnTextChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4371
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4380
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5330,8 +5331,8 @@ items:
   type: Method
   source:
     id: InvalidateText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4378
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4387
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5352,8 +5353,8 @@ items:
   type: Property
   source:
     id: NeedSetText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4389
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4398
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5377,8 +5378,8 @@ items:
   type: Method
   source:
     id: SetTextInternal
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4398
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4407
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5401,8 +5402,8 @@ items:
   type: Property
   source:
     id: TextInternal
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4445
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4454
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5426,8 +5427,8 @@ items:
   type: Method
   source:
     id: OnTextInternalChanged
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4458
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4467
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5448,8 +5449,8 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4467
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4476
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5476,8 +5477,8 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4469
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4478
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5503,8 +5504,8 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityLabel
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4472
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4481
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5530,8 +5531,8 @@ items:
   type: Field
   source:
     id: FallbackCharacterProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4475
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4484
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5553,8 +5554,8 @@ items:
   type: Property
   source:
     id: FallbackCharacter
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4484
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4493
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5580,8 +5581,8 @@ items:
   type: Field
   source:
     id: MonoForDigitsProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4490
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4499
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5603,8 +5604,8 @@ items:
   type: Property
   source:
     id: MonoForDigits
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4497
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4506
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5630,8 +5631,8 @@ items:
   type: Field
   source:
     id: LineHeightUniformProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4503
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4512
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5653,8 +5654,8 @@ items:
   type: Property
   source:
     id: LineHeightUniform
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4511
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4520
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5683,8 +5684,8 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4517
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4526
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5706,8 +5707,8 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4535
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4544
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5749,8 +5750,8 @@ items:
   type: Field
   source:
     id: StrokeColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4541
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4550
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5772,8 +5773,8 @@ items:
   type: Property
   source:
     id: StrokeColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4562
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4571
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5815,8 +5816,8 @@ items:
   type: Field
   source:
     id: StrokeWidthProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4568
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4577
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5838,8 +5839,8 @@ items:
   type: Property
   source:
     id: StrokeWidth
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4575
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4584
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5863,8 +5864,8 @@ items:
   type: Method
   source:
     id: ComputeEffectsMargin
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4605
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4614
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5907,8 +5908,8 @@ items:
   type: Field
   source:
     id: DropShadowColorProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4633
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4642
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5930,8 +5931,8 @@ items:
   type: Property
   source:
     id: DropShadowColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4640
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4649
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5955,8 +5956,8 @@ items:
   type: Field
   source:
     id: DropShadowSizeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4646
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4655
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5978,8 +5979,8 @@ items:
   type: Property
   source:
     id: DropShadowSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4653
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4662
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6003,8 +6004,8 @@ items:
   type: Field
   source:
     id: DropShadowOffsetYProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4659
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4668
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6026,8 +6027,8 @@ items:
   type: Property
   source:
     id: DropShadowOffsetY
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4667
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4676
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6051,8 +6052,8 @@ items:
   type: Field
   source:
     id: DropShadowOffsetXProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4673
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4682
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6074,8 +6075,8 @@ items:
   type: Property
   source:
     id: DropShadowOffsetX
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4683
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4692
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6101,8 +6102,8 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4691
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4700
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6124,8 +6125,8 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4715
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4724
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6183,8 +6184,8 @@ items:
   type: Property
   source:
     id: TextFillGradient
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4744
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4753
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6215,8 +6216,8 @@ items:
   type: Field
   source:
     id: GradientByLinesProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4757
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4766
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6238,8 +6239,8 @@ items:
   type: Property
   source:
     id: GradientByLines
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4764
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4773
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6263,8 +6264,8 @@ items:
   type: Field
   source:
     id: StrokeGradientProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4771
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4780
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6286,8 +6287,8 @@ items:
   type: Property
   source:
     id: StrokeGradient
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4778
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4787
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6311,8 +6312,8 @@ items:
   type: Method
   source:
     id: OnSpanTapped
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4816
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4825
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6342,8 +6343,8 @@ items:
   type: Method
   source:
     id: SetFrameworkFocus
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4826
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4835
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6380,8 +6381,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4837
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4846
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6411,8 +6412,8 @@ items:
   type: Field
   source:
     id: AccessibilityTextSelectableProperty
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4884
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4893
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6434,8 +6435,8 @@ items:
   type: Property
   source:
     id: AccessibilityTextSelectable
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4911
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4920
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6470,8 +6471,8 @@ items:
   type: Field
   source:
     id: TextSelectionColor
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4920
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4929
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6495,8 +6496,8 @@ items:
   type: Field
   source:
     id: CopyButtonText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4925
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4934
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6520,8 +6521,8 @@ items:
   type: Property
   source:
     id: SelectionStart
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4948
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4957
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6550,8 +6551,8 @@ items:
   type: Property
   source:
     id: SelectionLength
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4953
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4962
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6577,8 +6578,8 @@ items:
   type: Property
   source:
     id: SelectedText
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4958
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4967
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6604,8 +6605,8 @@ items:
   type: Method
   source:
     id: Select
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4974
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4983
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6636,8 +6637,8 @@ items:
   type: Method
   source:
     id: SelectAll
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4989
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4998
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6660,8 +6661,8 @@ items:
   type: Method
   source:
     id: ClearSelection
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 4998
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5007
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6684,8 +6685,8 @@ items:
   type: Method
   source:
     id: CopySelection
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 5024
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5033
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6710,8 +6711,8 @@ items:
   type: Method
   source:
     id: ProcessTextSelection
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 5234
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6741,8 +6742,8 @@ items:
   type: Method
   source:
     id: DrawTextSelection
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 5332
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5341
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6768,8 +6769,8 @@ items:
   type: Method
   source:
     id: GetLineGlyphs
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 5428
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5437
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6800,7 +6801,7 @@ items:
   type: Property
   source:
     id: FontMetrics
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -7853,6 +7854,37 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

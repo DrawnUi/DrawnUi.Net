@@ -28,7 +28,7 @@ items:
   type: Class
   source:
     id: SkSl
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -59,7 +59,7 @@ items:
   type: Method
   source:
     id: OpenPackageFileAsync
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -94,7 +94,7 @@ items:
   type: Method
   source:
     id: LoadFromResourcesAsync
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -124,7 +124,7 @@ items:
   type: Method
   source:
     id: TryLoadFromResources
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -163,7 +163,7 @@ items:
   type: Method
   source:
     id: LoadFromResources
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -193,7 +193,7 @@ items:
   type: Method
   source:
     id: Precompile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Method
   source:
     id: Precompile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -251,7 +251,7 @@ items:
   type: Method
   source:
     id: PrecompileAsync
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -283,7 +283,7 @@ items:
   type: Method
   source:
     id: PrecompileAsync
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -313,7 +313,7 @@ items:
   type: Field
   source:
     id: LoadedCache
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -338,7 +338,7 @@ items:
   type: Field
   source:
     id: CompiledCache
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 156
   assemblies:
   - DrawnUi.Maui
@@ -367,7 +367,7 @@ items:
   type: Method
   source:
     id: Compile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 163
   assemblies:
   - DrawnUi.Maui
@@ -401,7 +401,7 @@ items:
   type: Method
   source:
     id: Compile
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 175
   assemblies:
   - DrawnUi.Maui
@@ -445,7 +445,7 @@ items:
   type: Method
   source:
     id: ThrowCompilationError
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 224
   assemblies:
   - DrawnUi.Maui
@@ -477,7 +477,7 @@ items:
   type: Method
   source:
     id: CreateShader
-    path: C:\Users\taubl\AppData\Local\Temp\claude\ec99de052d8ae4d4\5700f893-9559-46b0-9268-0067d45a51f9\scratchpad\dui-meta\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docspub\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
