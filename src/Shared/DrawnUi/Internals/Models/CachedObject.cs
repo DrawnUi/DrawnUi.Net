@@ -268,6 +268,9 @@ public class CachedObject : ISkiaDisposable
     private SKImage _image;
 
     /// <summary>Has a bitmap (an Image-type cache), without making the exact-size copy <see cref="Image"/> may make.</summary>
+    /// <summary>The folded opacity a picture was recorded with (see <see cref="SkiaControl.FoldsOpacity"/>); 1 for an image, whose blit takes it.</summary>
+    public float RecordedAlpha { get; set; } = 1f;
+
     public bool HasImage => _image != null || _surfaceImage != null;
 
     void DrawImage(SKCanvas canvas, float x, float y, SKPaint paint, in SKSamplingOptions sampling)

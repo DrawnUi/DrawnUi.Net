@@ -768,6 +768,13 @@ public partial class SkiaControl
             // a picture replays the images blitted into it with the sampling chosen when it was recorded: smooth only
             // if it was going to be drawn distorted. Recorded again when that changed (a card with a cached child starts
             // to turn), else the turned child stayed pixel-sampled and jagged.
+            // a picture holds the opacity folded into it (FoldsOpacity): recorded again when that changed (a fade)
+            if (cache.Picture != null && Math.Abs(cache.RecordedAlpha - DrawingAlpha) > 0.001f)
+            {
+                CacheValidity = CacheValidityType.OpacityMismatch;
+                return false;
+            }
+
             if (cache.Picture != null && cache.HasImageBlits && cache.PlaybackDistorted != WillDrawDistorted(context))
             {
                 CacheValidity = CacheValidityType.SamplingMismatch;
@@ -956,7 +963,8 @@ public partial class SkiaControl
                     {
                         DataContext = this.ContextIndex,
                         PlaybackDistorted = playbackDistorted,
-                        HasImageBlits = recordingContext.Context.HasImageBlits
+                        HasImageBlits = recordingContext.Context.HasImageBlits,
+                        RecordedAlpha = recordingContext.Alpha
                     };
                 }
                 finally
@@ -1484,7 +1492,10 @@ public partial class SkiaControl
         /// A picture holding image blits was recorded for a straight (or a distorted) playback and is now drawn the
         /// other way: the images in it need the other sampling.
         /// </summary>
-        SamplingMismatch
+        SamplingMismatch,
+
+        /// <summary>A picture was recorded with another folded opacity (see <see cref="SkiaControl.FoldsOpacity"/>).</summary>
+        OpacityMismatch
     }
 
     public Action GetOffscreenRenderingAction()
