@@ -148,6 +148,15 @@ A desktop build is a plain Rust program with its own window. The mouse hovers, r
 
 The same source builds an Android app (a GameActivity packed with Gradle) and an iOS app. Touch gets fling scrolling, pull to refresh, carousels, drawers and recycled lists of 100 000 items; the editor brings up the on-screen keyboard; TalkBack and VoiceOver read every control. The starter template builds for Android, and [Net Connect](https://github.com/taublast/DrawnVpnClient) ships on Android and iOS from one Rust source.
 
+Drawn UI holds its own against native widgets. On a mid-range Android phone at 90 Hz, a shop app with 3000 products and photos, built with DrawnUI for Rust 1.8.3 and as Jetpack Compose UI from Rust, measured over the same scripted flings (medians of 3 runs and 20 cold starts per app):
+
+- **27% faster start**: first content on screen 321 ms after the app window appears, against 439 ms.
+- **7% more frames drawn** while scrolling: 1426 against 1336.
+- **Slowest 1% of frames twice as fast**: 11.0 ms against 21.9 ms; slowest frame 32.7 ms against 43.7 ms.
+- **Photos on screen in every frame** when scrolling back.
+
+Memory used: 158 MB against 120 MB after the flings.
+
 ### Web: Rust GUI in the browser
 
 In the browser your code and Skia live in one WebAssembly module and call each other directly, with no JavaScript in between. The [repository README](https://github.com/DrawnUi/DrawnUi.Rust#benchmarks) has the benchmarks. Try it: [hellorust.drawnui.net](https://hellorust.drawnui.net) is the demo app, built for the web from the same code as the desktop.
