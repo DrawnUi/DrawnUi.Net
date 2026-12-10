@@ -32,6 +32,7 @@ public static class MauiProgram
                 fonts.AddFont("Orbitron-Regular.ttf", "FontGame"); // Pong score and messages, as in the .NET Pong samples
                 fonts.AddFont("NotoSansMathSymbols-Subset.ttf", "FontSymbols");
                 fonts.AddFont("NotoSansSymbols2-Subset.ttf", "FontSymbols2");
+                fonts.AddFont("NotoSansArabic-Subset.ttf", "FontArabic"); // Text page right-to-left card
 #if WINDOWS
                 // As HelloWpf: the web heads' Noto emoji subset flattened to COLRv0 (dev/fonts/colrv0_emoji.py),
                 // since SkiaSharp on Windows draws the COLRv1 original as nothing (measured 2026-10-02).

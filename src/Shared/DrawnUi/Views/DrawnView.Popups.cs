@@ -489,23 +489,30 @@ namespace DrawnUi.Views
                     continue;
                 }
 
-                // its own window: a picture of it, drawn again only when it changed (a hover, a highlight) or moved
-                if (!moved && !root.NeedUpdate && popup.ShownAt == rect)
+                // its own window: the box at its place plus room for what its content draws outside it (a shadow); the
+                // clear pixels of that room let the mouse through to the app window
+                var room = root.AggregatedEffectsMarginPixels;
+                var window = new SKRect(
+                    (float)Math.Floor(rect.Left - room.Left), (float)Math.Floor(rect.Top - room.Top),
+                    (float)Math.Ceiling(rect.Right + room.Right), (float)Math.Ceiling(rect.Bottom + room.Bottom));
+
+                // a picture of it, drawn again only when it changed (a hover, a highlight) or moved
+                if (!moved && !root.NeedUpdate && popup.ShownAt == window)
                     continue;
 
-                var width = (int)Math.Ceiling(rect.Width);
-                var height = (int)Math.Ceiling(rect.Height);
+                var width = (int)Math.Ceiling(window.Width);
+                var height = (int)Math.Ceiling(window.Height);
                 using var surface = SKSurface.Create(new SKImageInfo(width, height));
                 if (surface == null)
                     continue;
 
                 surface.Canvas.Clear(SKColors.Transparent);
-                surface.Canvas.Translate(-rect.Left, -rect.Top); // laid out in canvas pixels, drawn from the picture's corner
+                surface.Canvas.Translate(-window.Left, -window.Top); // laid out in canvas pixels, drawn from the picture's corner
                 var offscreen = ctx.CreateForRecordingImage(surface, new SKSize(width, height));
                 root.Render(offscreen.WithDestination(canvasBounds));
                 surface.Canvas.Flush();
-                host.ShowPopup(popup.Id, surface.Snapshot(), rect);
-                popup.ShownAt = rect;
+                host.ShowPopup(popup.Id, surface.Snapshot(), window);
+                popup.ShownAt = window;
             }
         }
 

@@ -21,13 +21,15 @@ await Super.UseDrawnUi(builder)
     .WithOptions(o => o.UseDesktopKeyboard = true)
     .ConfigureFonts(fonts =>
     {
-        // the library's subsets: FontEmoji, FontSymbols + FontSymbols2
-        fonts.AddEmojis();
+        // the library's FontSymbols + FontSymbols2; FontEmoji is the app's own subset (HelloReact's), which has every
+        // emoji the Text page shows, skin tones included
         fonts.AddSymbols();
+        fonts.AddFont("fonts/NotoColorEmoji-Hello.ttf", "FontEmoji");
         fonts.AddFont("fonts/OpenSans-Regular.ttf", "FontText");
         fonts.AddFont("fonts/OpenSans-Semibold.ttf", "FontText", FontWeight.SemiBold);
         fonts.AddFont("fonts/OpenSans-Semibold.ttf", "FontTextBold");
         fonts.AddFont("fonts/Orbitron-Regular.ttf", "FontGame");
+        fonts.AddFont("fonts/NotoSansArabic-Subset.ttf", "FontArabic"); // Text page right-to-left card
     })
     // Without this every control that leaves FontFamily empty draws in Skia's built-in face; SkiaButton pushes its own
     // FontFamily onto its label, so buttons get the style too.

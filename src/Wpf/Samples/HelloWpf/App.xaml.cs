@@ -33,6 +33,7 @@ public partial class App : Application
                 .AddFont("fonts/Orbitron-Regular.ttf", "FontGame") // Pong score and messages, as in the .NET Pong samples
                 .AddFont("fonts/NotoSansMathSymbols-Subset.ttf", "FontSymbols")
                 .AddFont("fonts/NotoSansSymbols2-Subset.ttf", "FontSymbols2")
+                .AddFont("fonts/NotoSansArabic-Subset.ttf", "FontArabic") // Text page right-to-left card
                 // The web heads' Noto emoji subset flattened to COLRv0 (dev/fonts/colrv0_emoji.py): SkiaSharp
                 // on Windows draws text through DirectWrite, which renders COLRv0 but draws the COLRv1
                 // original as nothing (measured 2026-10-02, SkiaSharp 4.148).

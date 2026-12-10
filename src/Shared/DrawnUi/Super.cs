@@ -79,8 +79,8 @@ public partial class Super
 
     /// <summary>
     /// GPU memory Skia may keep for uploaded images and other GPU resources of a canvas (its resource cache budget),
-    /// set when the canvas creates its GPU context. -1 (default) = 12 screens of 4-byte pixels, the rule Android's own
-    /// UI renderer uses (HWUI: screen area x 48); 0 = Skia's own default (256 MB); above 0 = that many bytes.
+    /// set when the canvas creates its GPU context. -1 (default) = 3 screens of 4-byte pixels (screen area x 12;
+    /// Android's own UI renderer uses 12 screens, 3 measured the same frames with a third less GPU memory); 0 = Skia's own default (256 MB); above 0 = that many bytes.
     /// Applied on Android for now.
     /// </summary>
     public static long GpuResourceCacheBytes { get; set; } = -1;
@@ -106,7 +106,7 @@ public partial class Super
         var setting = GpuResourceCacheBytes;
         if (setting >= 0)
             return setting;
-        return screenPixels > 0 ? screenPixels * 4 * 12 : 0;
+        return screenPixels > 0 ? screenPixels * 4 * 3 : 0;
     }
 
     private static int _maxFps;

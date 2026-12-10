@@ -93,6 +93,27 @@ namespace DrawnUi.Views
                 OnWindowMoved();
         }
 
+        // a press on the title bar or a window edge, also without a move: menus and the tooltip close, as desktop menus do
+        private void NonClientPointer(Microsoft.UI.Xaml.Window window, bool attach)
+        {
+            try
+            {
+                var source = Microsoft.UI.Input.InputNonClientPointerSource.GetForWindowId(window.AppWindow.Id);
+                source.EnteringMoveSize -= OnNonClientEnteringMoveSize;
+                if (attach)
+                    source.EnteringMoveSize += OnNonClientEnteringMoveSize;
+            }
+            catch (Exception e)
+            {
+                Super.Log(e);
+            }
+        }
+
+        private void OnNonClientEnteringMoveSize(Microsoft.UI.Input.InputNonClientPointerSource sender, Microsoft.UI.Input.EnteringMoveSizeEventArgs e)
+        {
+            OnWindowMoved();
+        }
+
         private void OnPlatformWindowActivated(object sender, Microsoft.UI.Xaml.WindowActivatedEventArgs e)
         {
             if (e.WindowActivationState == Microsoft.UI.Xaml.WindowActivationState.Deactivated)
@@ -118,10 +139,12 @@ namespace DrawnUi.Views
                 {
                     _activationWindow.Activated -= OnPlatformWindowActivated;
                     _activationWindow.AppWindow.Changed -= OnPlatformWindowChanged;
+                    NonClientPointer(_activationWindow, false);
                 }
                 _activationWindow = platformWindow;
                 platformWindow.Activated += OnPlatformWindowActivated;
                 platformWindow.AppWindow.Changed += OnPlatformWindowChanged;
+                NonClientPointer(platformWindow, true);
             }
 
             (double X, double Y) CanvasOrigin()
@@ -885,6 +908,7 @@ namespace DrawnUi.Views
                 {
                     _activationWindow.Activated -= OnPlatformWindowActivated;
                     _activationWindow.AppWindow.Changed -= OnPlatformWindowChanged;
+                    NonClientPointer(_activationWindow, false);
                     _activationWindow = null;
                 }
                 if (Handler?.PlatformView is FrameworkElement element)

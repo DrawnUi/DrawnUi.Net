@@ -25,6 +25,16 @@ public enum NavigationSource
 /// <summary>A shell tab: its root route and the label shown in the tab bar.</summary>
 public record ShellTab(string Route, string Title);
 
+/// <summary>What an app-built nav bar shows for a pushed page (<see cref="SkiaShell.NavBarTemplate"/>).</summary>
+/// <param name="Route">The page's route name.</param>
+/// <param name="Title">Its title from <see cref="SkiaShell.Titles"/>, else the route name.</param>
+/// <param name="CanGoBack">There is a page or root to go back to.</param>
+/// <param name="IsRoot">The only page pushed on its stack: Back and Home lead to the same root.</param>
+public record ShellNavBarInfo(string Route, string Title, bool CanGoBack, bool IsRoot);
+
+/// <summary>What an app-built tab bar shows (<see cref="SkiaShell.TabBarTemplate"/>).</summary>
+public record ShellTabBarInfo(IReadOnlyList<ShellTab> Tabs, int SelectedTab);
+
 /// <summary>Raised before a navigation happens; set <see cref="Cancel"/> to stop it.</summary>
 public class ShellNavigatingArgs : EventArgs
 {
@@ -143,6 +153,15 @@ public class SkiaShell : SkiaLayer
     /// <summary>Nav bar background.</summary>
     public Color NavBarColor { get; set; } = Color.Parse("#212529");
 
+    /// <summary>Shows a nav bar on pushed pages (default). False: no bar, the page's content starts at the top and the
+    /// page draws its own header, calling <see cref="GoBackAsync"/> / <see cref="PopToRootAsync"/>.</summary>
+    public bool ShowNavBar { get; set; } = true;
+
+    /// <summary>The app's own nav bar, built for each pushed page in place of the built-in one (null = built-in). It is
+    /// placed at the top, <see cref="NavBarHeight"/> tall; its buttons call <see cref="GoBackAsync"/> /
+    /// <see cref="PopToRootAsync"/>.</summary>
+    public Func<ShellNavBarInfo, SkiaControl> NavBarTemplate { get; set; }
+
     /// <summary>Background painted behind every pushed page, so it covers what is below.</summary>
     public Color PageBackgroundColor { get; set; } = Color.Parse("#212529");
 
@@ -157,6 +176,18 @@ public class SkiaShell : SkiaLayer
 
     /// <summary>Tab bar background.</summary>
     public Color TabBarColor { get; set; } = Color.Parse("#212529");
+
+    /// <summary>Shows a tab bar when <see cref="Tabs"/> are set (default). False: no bar and no inset below the
+    /// content; the app switches tabs with <see cref="SelectTabAsync"/>. Set before the shell is shown.</summary>
+    public bool ShowTabBar { get; set; } = true;
+
+    /// <summary>The app's own tab bar in place of the built-in one (null = built-in), built once and placed at the
+    /// bottom, <see cref="TabBarHeight"/> tall. It calls <see cref="SelectTabAsync"/> and follows
+    /// <see cref="TabSelected"/> to show the selection. Set before the shell is shown.</summary>
+    public Func<ShellTabBarInfo, SkiaControl> TabBarTemplate { get; set; }
+
+    /// <summary>Raised with the new index after the selected tab changed.</summary>
+    public event EventHandler<int> TabSelected;
 
     /// <summary>Slide + fade between tabs.</summary>
     public bool AnimateTabs { get; set; }
@@ -241,7 +272,7 @@ public class SkiaShell : SkiaLayer
         }
     }
 
-    private double BottomInset => Tabs is { Count: > 0 } ? TabBarHeight : 0;
+    private double BottomInset => Tabs is { Count: > 0 } && ShowTabBar ? TabBarHeight : 0;
 
     /// <summary>One container per tab (one without tabs) holds that tab's root and its pushed pages.</summary>
     private void EnsureContainers()
@@ -277,7 +308,8 @@ public class SkiaShell : SkiaLayer
             for (var i = 0; i < Tabs.Count; i++)
                 SetRoot(i, BuildRoute(Tabs[i].Route, new ShellArguments()));
 
-            BuildTabBar();
+            if (ShowTabBar)
+                BuildTabBar();
         }
     }
 
@@ -344,7 +376,7 @@ public class SkiaShell : SkiaLayer
             if (view == null)
                 return;
 
-            var host = BuildPageHost(name, view);
+            var host = BuildPageHost(name, view, stack.Count == 1);
             host.ZIndex = entry.Host.ZIndex;
 
             var oldHost = entry.Host;
@@ -571,8 +603,8 @@ public class SkiaShell : SkiaLayer
         try
         {
             var view = BuildRoute(name, args);
-            var host = BuildPageHost(name, view);
             var stack = Stack;
+            var host = BuildPageHost(name, view, stack.Count == 0);
             stack.Add(new PageEntry { Route = route, Arguments = args, Host = host, View = view });
 
             host.ZIndex = stack.Count;
@@ -693,9 +725,34 @@ public class SkiaShell : SkiaLayer
             await PopPageAsync(animateLast);
     }
 
-    private SkiaControl BuildPageHost(string name, SkiaControl content)
+    private SkiaControl BuildPageHost(string name, SkiaControl content, bool isRoot)
     {
         var title = Titles.TryGetValue(name, out var known) ? known : name;
+        var bar = !ShowNavBar
+            ? null
+            : NavBarTemplate != null
+                ? new SkiaLayer
+                {
+                    HorizontalOptions = LayoutOptions.Fill,
+                    HeightRequest = NavBarHeight,
+                    VerticalOptions = LayoutOptions.Start,
+                    Children = new List<SkiaControl> { NavBarTemplate(new ShellNavBarInfo(name, title, true, isRoot)) },
+                }
+                : BuildNavBar(title);
+
+        var children = new List<SkiaControl>
+        {
+            // Content sits below the bar, which is drawn over it — same order as the React head.
+            new SkiaLayer
+            {
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Fill,
+                Margin = new Thickness(0, bar == null ? 0 : NavBarHeight, 0, 0),
+                Children = content == null ? new List<SkiaControl>() : new List<SkiaControl> { content },
+            },
+        };
+        if (bar != null)
+            children.Add(bar);
 
         return new SkiaLayer
         {
@@ -703,68 +760,63 @@ public class SkiaShell : SkiaLayer
             VerticalOptions = LayoutOptions.Fill,
             BackgroundColor = PageBackgroundColor,
             BlockGesturesBelow = true,
+            Children = children,
+        };
+    }
+
+    // the built-in bar: Back, the page title, Home
+    private SkiaControl BuildNavBar(string title)
+    {
+        return new SkiaLayer
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            HeightRequest = NavBarHeight,
+            VerticalOptions = LayoutOptions.Start,
+            BackgroundColor = NavBarColor,
             Children = new List<SkiaControl>
             {
-                // Content sits below the bar, which is drawn over it — same order as the React head.
-                new SkiaLayer
+                new SkiaButton("‹  Back")
                 {
+                    AccessibilityLabel = "Back",
+                    // Not BackgroundColor: SkiaControl already defaults it to Transparent, so
+                    // assigning Transparent raises no change, SkiaButton's backgroundColorChanged
+                    // stays false and it paints its default accent anyway. A non-null Background
+                    // brush is the path the control actually honours (InitialBackground).
+                    Background = new SolidColorBrush(Colors.Transparent),
+                    TextColor = Color.Parse("#6EA8FE"),
+                    FontSize = 16,
+                    VerticalOptions = LayoutOptions.Center,
+                    Margin = new Thickness(8, 0, 0, 0),
+                }.OnHovered(HoverNavButton).OnTapped(me => { _ = GoBackAsync(); }),
+
+                new SkiaLabel(title)
+                {
+                    FontSize = 18,
+                    FontFamily = "FontTextBold",
+                    TextColor = Colors.White,
                     HorizontalOptions = LayoutOptions.Fill,
-                    VerticalOptions = LayoutOptions.Fill,
-                    Margin = new Thickness(0, NavBarHeight, 0, 0),
-                    Children = content == null ? new List<SkiaControl>() : new List<SkiaControl> { content },
+                    HorizontalTextAlignment = DrawTextAlignment.Center,
+                    VerticalOptions = LayoutOptions.Center,
+                    MaxLines = 1,
+                    Margin = new Thickness(96, 0, 96, 0),
                 },
+
+                new SkiaButton("Home")
+                {
+                    Background = new SolidColorBrush(Colors.Transparent),
+                    TextColor = Color.Parse("#6EA8FE"),
+                    FontSize = 16,
+                    HorizontalOptions = LayoutOptions.End,
+                    VerticalOptions = LayoutOptions.Center,
+                    Margin = new Thickness(0, 0, 8, 0),
+                }.OnHovered(HoverNavButton).OnTapped(me => { _ = PopToRootAsync(); }),
+
                 new SkiaLayer
                 {
                     HorizontalOptions = LayoutOptions.Fill,
-                    HeightRequest = NavBarHeight,
-                    VerticalOptions = LayoutOptions.Start,
-                    BackgroundColor = NavBarColor,
-                    Children = new List<SkiaControl>
-                    {
-                        new SkiaButton("‹  Back")
-                        {
-                            AccessibilityLabel = "Back",
-                            // Not BackgroundColor: SkiaControl already defaults it to Transparent, so
-                            // assigning Transparent raises no change, SkiaButton's backgroundColorChanged
-                            // stays false and it paints its default accent anyway. A non-null Background
-                            // brush is the path the control actually honours (InitialBackground).
-                            Background = new SolidColorBrush(Colors.Transparent),
-                            TextColor = Color.Parse("#6EA8FE"),
-                            FontSize = 16,
-                            VerticalOptions = LayoutOptions.Center,
-                            Margin = new Thickness(8, 0, 0, 0),
-                        }.OnTapped(me => { _ = GoBackAsync(); }),
-
-                        new SkiaLabel(title)
-                        {
-                            FontSize = 18,
-                            FontFamily = "FontTextBold",
-                            TextColor = Colors.White,
-                            HorizontalOptions = LayoutOptions.Fill,
-                            HorizontalTextAlignment = DrawTextAlignment.Center,
-                            VerticalOptions = LayoutOptions.Center,
-                            MaxLines = 1,
-                            Margin = new Thickness(96, 0, 96, 0),
-                        },
-
-                        new SkiaButton("Home")
-                        {
-                            Background = new SolidColorBrush(Colors.Transparent),
-                            TextColor = Color.Parse("#6EA8FE"),
-                            FontSize = 16,
-                            HorizontalOptions = LayoutOptions.End,
-                            VerticalOptions = LayoutOptions.Center,
-                            Margin = new Thickness(0, 0, 8, 0),
-                        }.OnTapped(me => { _ = PopToRootAsync(); }),
-
-                        new SkiaLayer
-                        {
-                            HorizontalOptions = LayoutOptions.Fill,
-                            HeightRequest = 1,
-                            VerticalOptions = LayoutOptions.End,
-                            BackgroundColor = Color.Parse("#343A40"),
-                        },
-                    },
+                    HeightRequest = 1,
+                    VerticalOptions = LayoutOptions.End,
+                    BackgroundColor = Color.Parse("#343A40"),
                 },
             },
         };
@@ -772,10 +824,40 @@ public class SkiaShell : SkiaLayer
 
     #endregion
 
+    /// <summary>Tint of a nav bar button (Back, Home) under the mouse.</summary>
+    public static Color NavButtonHoverColor = Colors.White.WithAlpha(0.12f);
+
+    /// <summary>Tint of a tab under the mouse.</summary>
+    public static Color TabHoverColor = Colors.White.WithAlpha(0.06f);
+
+    // the button's own shape takes the tint, so it follows its rounded corners
+    private static void HoverNavButton(SkiaButton button, bool on)
+    {
+        if (button.MainFrame == null)
+            return;
+        button.MainFrame.Background = null;
+        button.MainFrame.BackgroundColor = on ? NavButtonHoverColor : Colors.Transparent;
+    }
+
     #region Tabs
 
     private void BuildTabBar()
     {
+        if (TabBarTemplate != null)
+        {
+            _tabBar = new SkiaLayer
+            {
+                HorizontalOptions = LayoutOptions.Fill,
+                HeightRequest = TabBarHeight,
+                VerticalOptions = LayoutOptions.End,
+                ZIndex = ZIndexModals - 1,
+                BlockGesturesBelow = true,
+                Children = new List<SkiaControl> { TabBarTemplate(new ShellTabBarInfo(Tabs, _selectedTab)) },
+            };
+            AddSubView(_tabBar);
+            return;
+        }
+
         _tabBar = new SkiaLayer
         {
             HorizontalOptions = LayoutOptions.Fill,
@@ -818,7 +900,8 @@ public class SkiaShell : SkiaLayer
                                     VerticalOptions = LayoutOptions.End,
                                 }.Adapt(m => _tabMarkers.Add(m)),
                             },
-                        }.OnTapped(me => { _ = SelectTabAsync(i); });
+                        }.OnHovered((me, on) => me.BackgroundColor = on ? TabHoverColor : null)
+                         .OnTapped(me => { _ = SelectTabAsync(i); });
                         Grid.SetColumn(cell, i);
                         return (SkiaControl)cell;
                     }).ToList(),
@@ -859,6 +942,7 @@ public class SkiaShell : SkiaLayer
         _selectedTab = to;
         SendAppearing(GetTopmostView());
         PaintTabs();
+        TabSelected?.Invoke(this, to);
 
         var next = _tabContainers[to];
         var previous = _tabContainers[from];

@@ -486,6 +486,17 @@ public partial class SkiaControl
         }
     }
 
+    /// <summary>
+    /// The side of the surface an Image or GPU cache of <paramref name="pixels"/> is drawn into: rounded up to a step,
+    /// so caches of nearby sizes (list rows of different heights) take the textures and pooled surfaces others left,
+    /// instead of a new one each. The cache still draws only its own pixels.
+    /// </summary>
+    public static int CacheSurfaceSize(int pixels)
+    {
+        var step = pixels <= 256 ? 32 : pixels <= 1024 ? 64 : 128;
+        return (pixels + step - 1) / step * step;
+    }
+
     public SKSurface CreateSurface(int width, int height, bool isGpu)
     {
         SKSurface surface = null;
@@ -989,7 +1000,9 @@ public partial class SkiaControl
                 }
                 else
                 {
-                    surface = CreateSurface(width, height, IsCacheGPU);
+                    surface = IsCacheComposite
+                        ? CreateSurface(width, height, IsCacheGPU)
+                        : CreateSurface(CacheSurfaceSize(width), CacheSurfaceSize(height), IsCacheGPU);
 
                     // a new size needs the layout again; a new effects margin alone does not
                     if (IsCacheComposite && RenderObjectPrevious != null && CacheValidity != CacheValidityType.EffectsMarginMismatch)
@@ -1046,7 +1059,7 @@ public partial class SkiaControl
                 if (surface.Context == null)
                     recordingContext.Context.Canvas.Flush();
 
-                renderObject = new(usingCacheType, surface, recordArea, recordingArea)
+                renderObject = new(usingCacheType, surface, recordArea, recordingArea, new SKSizeI(width, height))
                 {
                     SurfaceIsRecycled = recordingContext.Context.IsRecycled, DataContext = this.ContextIndex
                 };
@@ -1054,9 +1067,9 @@ public partial class SkiaControl
                 // An unchanged surface gives the same snapshot again, and SkiaSharp hands out the same SKImage for it:
                 // the new cache owns it now, or disposing the cache it came from would dispose the image drawn from here
                 // (an ImageComposite with nothing redrawn since, e.g. while a shader effect drew it, went blank).
-                if (reuseSurfaceFrom != null && ReferenceEquals(reuseSurfaceFrom.Image, renderObject.Image))
+                if (reuseSurfaceFrom != null)
                 {
-                    reuseSurfaceFrom.Image = null;
+                    reuseSurfaceFrom.ForgetSnapshotOf(renderObject);
                 }
 
                 if (Super.UseFrozenVisualLayers && VisualLayer != null)

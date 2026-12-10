@@ -102,8 +102,17 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.4
+## What's New 1.11.0.5
 
+  * Smoother recycled lists: drawing keeps full speed while rows are prepared ahead, also as the list grows (long list on a mid-range phone: 9% more frames drawn, slowest frame twice as fast)
+  * Smoother scrolling of lists with rows of different heights: saved row images reuse GPU memory
+  * Text labels drawn on different threads now work in parallel
+  * Android: GPU cache sized to 3 screens by default, about a third less GPU memory with the same smoothness (Super.GpuResourceCacheBytes)
+  * Shell: Back, Home and tabs show a tint under the mouse (SkiaShell.NavButtonHoverColor, TabHoverColor)
+  * Shell: build your own nav bar and tab bar, or switch them off (NavBarTemplate, TabBarTemplate, ShowNavBar, ShowTabBar, TabSelected)
+  * A new Background brush set while the app runs redraws the control at once
+  * Pictures on screen load first: a visible image already being preloaded takes the next free network slot
+  * DrawnUi.Maui works with .NET MAUI 11.0.0 and newer
   * Lists use same speed for fling
   * A fling keeps going when LoadMore adds rows during it
   * Long feeds keep the rows on screen in place while new pages load
@@ -111,7 +120,7 @@ Please star ⭐ if you like it!
   * Downloaded images can be kept in a disk cache: SkiaImageManager.UseDiskCache, DiskCacheMaxBytes, DiskCacheFolder, ClearDiskCache(); on by default on Android, where web images now load through SkiaImageManager
   * Picture loading follows the scroll: an image nobody shows any more frees its slot at once, and fast flings, wheel and touchpad scrolls wait to start new loads until the list slows down
   * Idle windows use almost no CPU on Windows: WPF, MAUI Windows and minimized OpenTK windows
-  * Smoother list scrolling on phones:
+  * Smoother list scrolling on phones ([setup guide](https://drawnui.net/articles/controls/smooth-lists.html)):
     * Lists create fewer temporary objects while scrolling, so memory cleanup pauses come less often.
     * Recycled lists with GPU-cached rows prepare each row's drawing ahead, off the render thread.
     * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame.

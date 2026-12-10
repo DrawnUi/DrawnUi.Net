@@ -4,7 +4,7 @@
 normal `FrameworkElement`; everything inside it is drawn with SkiaSharp, on the GPU through ANGLE
 or in software, and takes part in WPF XAML, `{Binding}`, styles and triggers.
 
-Windows only, .NET 9 and .NET 10 (`net9.0-windows`, `net10.0-windows`).
+Windows only, .NET 10 and .NET 11 (`net10.0-windows`, `net11.0-windows`). For .NET 9, use DrawnUi.Wpf 1.10.9.x.
 
 ## Install
 
