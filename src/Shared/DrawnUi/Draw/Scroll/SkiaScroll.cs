@@ -2432,6 +2432,18 @@ namespace DrawnUi.Draw
             return false;
         }
 
+        /// <summary>
+        /// Where the end check looks: during a fling, the point where the fling will stop (the content edge when it is
+        /// cut there) if that lies further toward the end than the current offset, so LoadMore starts as the fling
+        /// begins instead of when it arrives. Same rule as DrawnUI for Rust and React.
+        /// </summary>
+        static float LoadMoreReach(float offset, ScrollFlingAnimator fling)
+        {
+            if (fling == null || !fling.IsRunning || fling.Parameters == null)
+                return offset;
+            return Math.Min(offset, fling.Parameters.ValueAt((float)fling.Speed));
+        }
+
         private void MarkLoadMoreDirection(LoadMoreDirection direction)
         {
             _lastLoadMoreDirection = direction;
@@ -2906,9 +2918,9 @@ namespace DrawnUi.Draw
                     bool shouldTriggerLoadMore = false;
                     var threshold = LoadMoreOffset;
                     shouldTriggerLoadMore = (Orientation == ScrollOrientation.Vertical &&
-                                             InternalViewportOffset.Units.Y <= _scrollMinY + threshold)
+                                             LoadMoreReach(InternalViewportOffset.Units.Y, _animatorFlingY) <= _scrollMinY + threshold)
                                             || (Orientation == ScrollOrientation.Horizontal &&
-                                                InternalViewportOffset.Units.X <= _scrollMinX + threshold);
+                                                LoadMoreReach(InternalViewportOffset.Units.X, _animatorFlingX) <= _scrollMinX + threshold);
 
 
                     if (shouldTriggerLoadMore)
