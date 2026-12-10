@@ -234,8 +234,82 @@ public partial class SkiaScene3D
     Matrix4x4 _fieldTurn;
 
     /// <summary>The shadows of the drawn objects, all standing on the layer's one ground; null without objects.</summary>
+    ShadowQuality3D? _shadowQuality;
+    readonly Blobs3D _blobs = new();
+
+    /// <summary>
+    /// The kind of shadows it draws with <see cref="Shadows"/> on, in place of the app's (<see cref="Add3dSettings.Shadows"/>:
+    /// blob shadows on phones, shadow maps elsewhere by default); null (the default) = the app's.
+    /// </summary>
+    public ShadowQuality3D? ShadowQuality { get => _shadowQuality; set { _shadowQuality = value; Update(); } }
+
+    /// <summary>The kind of shadows it draws: its own or the app's, Off without <see cref="Shadows"/>.</summary>
+    internal ShadowQuality3D Quality => _surface?.Shadows.On == true ? _shadowQuality ?? Add3dSettings.Shadows : ShadowQuality3D.Off;
+
+    /// <summary>The object gets a blob shadow: every object under Blob, under Maps those set so (<see cref="SetBlobShadow"/>), none under Off.</summary>
+    bool Blobbed(Object3D o) => Quality switch
+    {
+        ShadowQuality3D.Blob => true,
+        ShadowQuality3D.Maps => o.Blob,
+        _ => false,
+    };
+
+    /// <summary>Which visible objects get a blob shadow, in order (tests).</summary>
+    internal bool[] BlobbedObjects() => _objects.Where(o => o.Visible).Select(Blobbed).ToArray();
+
+    /// <summary>
+    /// The blob shadows of the visible blob objects, on the ground the lowest object stands on: a disc as wide as an
+    /// object's footprint, smaller and lighter as the object rises above it. Discs outside the view are left out. Same as
+    /// DrawnUI for Rust's blobs_of.
+    /// </summary>
+    Blobs3D BlobsOf(in Matrix4x4 viewProj)
+    {
+        var s = Surface;
+        if (s.Shadows.Ground <= 0)
+            return null;
+        float z = float.MaxValue;
+        var any = false;
+        foreach (var o in _objects)
+        {
+            if (!o.Visible)
+                continue;
+            any |= Blobbed(o);
+            z = MathF.Min(z, Shadows3D.Moved(Placement(o) * FieldSpace(o), o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax).Lo.Z);
+        }
+        if (!any)
+            return null;
+        var groundToWorld = GroundToWorld();
+        var frustum = new Frustum3D(viewProj);
+        _blobs.Strip.Clear();
+        _blobs.Z = z;
+        _blobs.GroundToWorld = groundToWorld;
+        foreach (var o in _objects)
+        {
+            if (!o.Visible || !Blobbed(o))
+                continue;
+            var (lo, hi) = Shadows3D.Moved(Placement(o) * FieldSpace(o), o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            // The footprint's width across (field y also holds the height an object leans toward the viewer).
+            // ponytail: x extent only; a long model turned sideways gets a round disc of its depth.
+            var r = (hi.X - lo.X) * 0.5f;
+            if (r <= 0)
+                continue;
+            // Height over the ground, in disc radii: at two the shadow is gone.
+            var up = Math.Clamp((lo.Z - z) / (2 * r), 0, 1);
+            var radius = r * 1.6f * (1 - 0.4f * up);
+            // Under its foot: the field point it stands on.
+            var at = Vector3.Transform(new Vector3(o.X, o.Y, z), groundToWorld);
+            if (frustum.Outside(at, radius * 1.5f))
+                continue;
+            _blobs.Push(o.X, o.Y, radius, s.Shadows.Ground * 1.6f * (1 - up));
+        }
+        return _blobs;
+    }
+
     Shadows3D ShadowsOf(int count, int w, int h)
     {
+        // Blob objects draw nothing into the maps: without any other caster there are none.
+        if (Quality != ShadowQuality3D.Maps || _objects.All(o => !o.Visible || Blobbed(o)))
+            return null;
         Vector3 lo = new(float.MaxValue), hi = new(float.MinValue);
         Object3D first = null;
         foreach (var o in _objects)
@@ -256,11 +330,13 @@ public partial class SkiaScene3D
         return Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(first)), lo, hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h);
     }
 
-    RenderStyle DaylightStyle(float outline, int count, int w, int h)
+    RenderStyle DaylightStyle(float outline, int count, int w, int h, in Matrix4x4 viewProj)
     {
         var s = Surface;
         s.BeforeRender(_frameNanos, Superview);
-        return s.Style(this, _look, outline, _outlineColor, _antialias, s.Shadows.On ? ShadowsOf(count, w, h) : null);
+        var style = s.Style(this, _look, outline, _outlineColor, _antialias, ShadowsOf(count, w, h));
+        style.Blobs = BlobsOf(viewProj);
+        return style;
     }
 
     Particles3D _particles;

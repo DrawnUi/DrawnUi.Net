@@ -200,6 +200,8 @@ internal sealed unsafe class MetalRenderer3D
         public int Mesh, Primitive;
         /// <summary>The floor's corners: their offset in the frame's buffer.</summary>
         public uint Corners;
+        /// <summary>How many corners it draws (0 = the floor's 4).</summary>
+        public uint Count;
     }
 
     IntPtr _device;
@@ -220,6 +222,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
     readonly Dictionary<Slots, Program> _programs = new();
     Program _ground;
+    /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
+    Program _blob;
     readonly List<FrameBuffer> _frames = new();
     readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
     // A frame's draws, uniforms and textures before they go to its buffer (kept: no allocation per frame).
@@ -474,6 +478,7 @@ internal sealed unsafe class MetalRenderer3D
         // The plain program and the shadow floor's, built on their own threads while the rest is made.
         Start(Slots.Empty);
         _ground = Build(Programs3D.GroundVs, Programs3D.GroundFs, false, 1);
+        _blob = Build(Programs3D.BlobVs, Programs3D.BlobFs, false, 1);
         _white = UploadTexture(new Image3D { Width = 1, Height = 1, Rgba = new byte[] { 255, 255, 255, 255 } }, null);
         // A 1 x 1 depth map at the far plane, read where no shadow map is: everything lit.
         _blankDepth = DepthMap(1);
@@ -1327,7 +1332,7 @@ internal sealed unsafe class MetalRenderer3D
         for (var v = 0; v < views; v++)
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
-                if (list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key)
+                if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
                     Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
@@ -1358,6 +1363,26 @@ internal sealed unsafe class MetalRenderer3D
             {
                 Program = g, Map = -1, Kind = 2, Blend = true, Cull = MTLCullMode.None, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
                 TexStart = start, TexCount = _textureCount - start, Corners = corners,
+            });
+        }
+        // Blob shadows, as the floor: over what is drawn, under nothing that stands on them.
+        if (style.Blobs is { Corners: > 0 } blobs && Ready(_blob).Error == null)
+        {
+            var g = _blob;
+            var vsAt = Push((int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fsAt = Push((int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            var vs = _staging.AsSpan((int)vsAt, (int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fs = _staging.AsSpan((int)fsAt, (int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            Put(vs, fs, g.ViewProj, viewProj);
+            var toWorld = blobs.GroundToWorld;
+            Put(g, vs, fs, "u_ground_to_world", MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref toWorld, 1)));
+            var z = blobs.Z;
+            Put(g, vs, fs, "u_blob_z", MemoryMarshal.CreateReadOnlySpan(ref z, 1));
+            var corners = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(blobs.Strip)));
+            _draws.Add(new DrawCall
+            {
+                Program = g, Map = -1, Kind = 2, Blend = true, Cull = MTLCullMode.None, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
+                TexStart = _textureCount, TexCount = 0, Corners = corners, Count = (uint)blobs.Corners,
             });
         }
 
@@ -1841,7 +1866,7 @@ internal sealed unsafe class MetalRenderer3D
             if (d.Model == null)
             {
                 encoder.SetVertexBuffer(uniforms, d.Corners, 0);
-                encoder.DrawPrimitives(MTLPrimitiveType.TriangleStrip, 0, 4);
+                encoder.DrawPrimitives(MTLPrimitiveType.TriangleStrip, 0, d.Count == 0 ? 4 : d.Count);
                 continue;
             }
             var streams = d.Model.Offsets[d.Mesh][d.Primitive];

@@ -49,7 +49,7 @@ internal sealed unsafe partial class Renderer3D
     const uint TEXTURE_2D = 0x0DE1, RGBA = 0x1908, RGBA8 = 0x8058, DEPTH_COMPONENT = 0x1902;
     const uint FRAMEBUFFER = 0x8D40, RENDERBUFFER = 0x8D41, COLOR_ATTACHMENT0 = 0x8CE0, DEPTH_ATTACHMENT = 0x8D00, DEPTH_COMPONENT24 = 0x81A6;
     const uint DEPTH_TEST = 0x0B71, CULL_FACE = 0x0B44, BLEND = 0x0BE2, SCISSOR_TEST = 0x0C11, STENCIL_TEST = 0x0B90, POLYGON_OFFSET_FILL = 0x8037;
-    const uint TRIANGLES = 0x0004, TRIANGLE_FAN = 0x0006, LESS = 0x0201, LEQUAL = 0x0203, BACK = 0x0405, FRONT = 0x0404, CCW = 0x0901;
+    const uint TRIANGLES = 0x0004, TRIANGLE_FAN = 0x0006, TRIANGLE_STRIP = 0x0005, LESS = 0x0201, LEQUAL = 0x0203, BACK = 0x0405, FRONT = 0x0404, CCW = 0x0901;
     const uint ONE = 1, ONE_MINUS_SRC_ALPHA = 0x0303, TEXTURE0 = 0x84C0, UNPACK_ALIGNMENT = 0x0CF5;
     const uint COLOR_BUFFER_BIT = 0x4000, DEPTH_BUFFER_BIT = 0x0100;
     const uint TEXTURE_MIN_FILTER = 0x2801, TEXTURE_MAG_FILTER = 0x2800, TEXTURE_WRAP_S = 0x2802, TEXTURE_WRAP_T = 0x2803, CLAMP_TO_EDGE = 0x812F;
@@ -134,6 +134,10 @@ internal sealed unsafe partial class Renderer3D
     uint _groundProgram, _groundVao, _groundVbo;
     Uniforms _groundU;
     int _groundToWorld, _groundDarkness;
+    /// <summary>Blob shadows' program (Blobs3D), made the first time a frame has blobs; it draws as the floor does.</summary>
+    uint _blobProgram, _blobVao, _blobVbo;
+    Uniforms _blobU;
+    int _blobToWorld, _blobZ;
     /// <summary>1 x 1 textures of a color (sRGB), for iMaterialImage on surfaces without a texture.</summary>
     readonly Dictionary<uint, uint> _colorTextures = new();
     int _run;
@@ -574,27 +578,28 @@ internal sealed unsafe partial class Renderer3D
         _noShadow = DepthTexture(1);
     }
 
-    void GroundProgram()
+    void GroundProgram() => (_groundProgram, _groundU, _groundToWorld, _groundDarkness, _groundVao, _groundVbo) = FloorProgram(GroundVs, GroundFs, "u_ground");
+
+    void BlobProgram() => (_blobProgram, _blobU, _blobToWorld, _blobZ, _blobVao, _blobVbo) = FloorProgram(BlobVs, BlobFs, "u_blob_z");
+
+    /// <summary>A program drawing points of the ground (a_pos, 3 floats): the shadow floor's, the blobs' (<paramref name="value"/> names its float uniform).</summary>
+    (uint Program, Uniforms U, int ToWorld, int Value, uint Vao, uint Vbo) FloorProgram(string vsText, string fsText, string value)
     {
-        _groundProgram = Link(GroundVs, GroundFs, out var vs, out var fs);
+        var program = Link(vsText, fsText, out var vs, out var fs);
         int ok;
-        Gl.glGetProgramiv(_groundProgram, LINK_STATUS, &ok);
+        Gl.glGetProgramiv(program, LINK_STATUS, &ok);
         if (ok == 0)
             Super.Log($"[SkiaModel3D] shader: {Failed(vs) ?? Failed(fs) ?? "the ground program did not link"}");
-        _groundU = Locations(_groundProgram);
-        _groundToWorld = Location(_groundProgram, "u_ground_to_world");
-        _groundDarkness = Location(_groundProgram, "u_ground");
-        uint id;
-        Gl.glGenVertexArrays(1, &id);
-        _groundVao = id;
-        Gl.glGenBuffers(1, &id);
-        _groundVbo = id;
-        Gl.glBindVertexArray(_groundVao);
-        Gl.glBindBuffer(ARRAY_BUFFER, _groundVbo);
+        uint vao, vbo;
+        Gl.glGenVertexArrays(1, &vao);
+        Gl.glGenBuffers(1, &vbo);
+        Gl.glBindVertexArray(vao);
+        Gl.glBindBuffer(ARRAY_BUFFER, vbo);
         Gl.glEnableVertexAttribArray(0);
         Gl.glVertexAttribPointer(0, 3, FLOAT, 0, 12, 0);
         Gl.glBindVertexArray(0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
+        return (program, Locations(program), Location(program, "u_ground_to_world"), Location(program, value), vao, vbo);
     }
 
     /// <summary>A square depth texture that texture() compares (sampler2DShadow, linear: a 2 x 2 comparison per read); unbound again after.</summary>
@@ -949,6 +954,7 @@ internal sealed unsafe partial class Renderer3D
         {
             var item = items[o];
             h.Add(RuntimeHelpers.GetHashCode(item.Scene));
+            h.Add(item.Blob);
             foreach (var m in item.Pose)
                 Matrix(m);
             foreach (var hidden in item.Hidden)
@@ -1046,6 +1052,8 @@ internal sealed unsafe partial class Renderer3D
                 }
         if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _groundProgram == 0)
             GroundProgram();
+        if (style.Blobs is { Corners: > 0 } && _blobProgram == 0)
+            BlobProgram();
         for (var o = 0; o < count; o++)
             Model(items[o].Scene);
         // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
@@ -1202,6 +1210,27 @@ internal sealed unsafe partial class Renderer3D
             Gl.glDepthMask(0);
             Gl.glDisable(CULL_FACE);
             Gl.glDrawArrays(TRIANGLE_FAN, 0, 4);
+            Gl.glDepthMask(1);
+            Gl.glDisable(BLEND);
+        }
+        // Blob shadows, as the floor: over what is drawn, under nothing that stands on them.
+        if (style.Blobs is { Corners: > 0 } blobs && _blobProgram != 0)
+        {
+            Gl.glUseProgram(_blobProgram);
+            var vp = viewProj;
+            Gl.glUniformMatrix4fv(_blobU.ViewProj, 1, 0, (float*)&vp);
+            var toWorld = blobs.GroundToWorld;
+            Gl.glUniformMatrix4fv(_blobToWorld, 1, 0, (float*)&toWorld);
+            Gl.glUniform1f(_blobZ, blobs.Z);
+            Gl.glBindVertexArray(_blobVao);
+            Gl.glBindBuffer(ARRAY_BUFFER, _blobVbo);
+            fixed (float* strip = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(blobs.Strip))
+                Gl.glBufferData(ARRAY_BUFFER, blobs.Strip.Count * 4, strip, DYNAMIC_DRAW);
+            Gl.glEnable(BLEND);
+            Gl.glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA);
+            Gl.glDepthMask(0);
+            Gl.glDisable(CULL_FACE);
+            Gl.glDrawArrays(TRIANGLE_STRIP, 0, blobs.Corners);
             Gl.glDepthMask(1);
             Gl.glDisable(BLEND);
         }
@@ -1587,7 +1616,7 @@ internal sealed unsafe partial class Renderer3D
                 _batched = !NoInstancing && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
                 for (var o = 0; o < count; o++)
                     // Snow and rain are never picked (a tap goes through them) and cast no shadow.
-                    if (Kind == 0 || items[o].Key != Particles3D.Key)
+                    if ((Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
                         DrawItem(o, items[o], blendPass);
             }
             Gl.glDisable(BLEND);
@@ -1631,7 +1660,7 @@ internal sealed unsafe partial class Renderer3D
             for (var o = 0; o < count; o++)
             {
                 ref readonly var item = ref items[o];
-                if (Kind != 0 && item.Key == Particles3D.Key)
+                if (Kind != 0 && item.Key == Particles3D.Key || Kind == 3 && item.Blob)
                     continue;
                 var scene = item.Scene;
                 var gpu = r.Model(scene);

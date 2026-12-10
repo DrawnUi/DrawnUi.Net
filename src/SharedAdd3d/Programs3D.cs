@@ -47,6 +47,38 @@ void main() {
 }
 """;
 
+    /// <summary>Blob shadows (Blobs3D): each corner places itself on the ground and gives its disc's darkness.</summary>
+    internal const string BlobVs = """
+#version 300 es
+layout(location=0) in vec3 a_pos;
+uniform mat4 u_view_proj;
+uniform mat4 u_ground_to_world;
+uniform float u_blob_z;
+out vec2 v_d;
+out float v_dark;
+void main() {
+    float c = floor(a_pos.z);
+    v_d = vec2(mod(c, 2.0) * 2.0 - 1.0, step(1.5, c) * 2.0 - 1.0);
+    v_dark = fract(a_pos.z) / 0.999;
+    gl_Position = u_view_proj * (u_ground_to_world * vec4(a_pos.xy, u_blob_z, 1.0));
+}
+""";
+
+    internal const string BlobFs = """
+#version 300 es
+precision mediump float;
+in vec2 v_d;
+in float v_dark;
+layout(location=0) out vec4 o_color;
+// With motion blur: nothing (alpha 0 under its blending), as the shadow floor.
+layout(location=1) out vec4 o_velocity;
+void main() {
+    o_velocity = vec4(0.0);
+    float k = 1.0 - smoothstep(0.4, 1.0, length(v_d));
+    o_color = vec4(0.0, 0.0, 0.0, k * v_dark);
+}
+""";
+
     internal const string SkslPrelude = """
 #define half float
 #define half2 vec2

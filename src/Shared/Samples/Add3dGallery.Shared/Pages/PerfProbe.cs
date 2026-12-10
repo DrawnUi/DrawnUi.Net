@@ -203,6 +203,9 @@ public static class PerfProbe
         }
         _canvas.WillDraw -= OnWillDraw;
         _canvas.WasDrawn -= OnWasDrawn;
+        // nothing drew in the run (said so above): no numbers
+        if (_count == 0)
+            return;
         var draw = Draw.AsSpan(0, _count).ToArray();
         var alloc2 = Alloc.AsSpan(0, _count).ToArray();
         var over = draw.Count(x => x > 12);

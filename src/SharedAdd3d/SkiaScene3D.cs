@@ -44,6 +44,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         public bool[] Hidden;
         /// <summary>iMouse of its slots: only the touched object's slots see the pointer.</summary>
         public Vector4 Mouse;
+        /// <summary>A blob shadow under it in place of its shadow in the maps (<see cref="SetBlobShadow"/>).</summary>
+        public bool Blob;
     }
 
     readonly List<ModelEntry> _models = new();
@@ -299,6 +301,20 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     }
 
     /// <summary>Shows or hides an object (a hidden one asks for no frames).</summary>
+    /// <summary>
+    /// A blob shadow for one object under <see cref="ShadowQuality3D.Maps"/> (with <c>Shadows</c> on): a soft dark disc on
+    /// the ground under it, smaller and lighter as it rises, in place of its shadow from the lights. Under Blob every
+    /// object has one, under Off none.
+    /// </summary>
+    public bool SetBlobShadow(string name, bool on)
+    {
+        if (!_byName.TryGetValue(name, out var o))
+            return false;
+        o.Blob = on;
+        Update();
+        return true;
+    }
+
     public bool SetVisible(string name, bool visible)
     {
         if (!_byName.TryGetValue(name, out var o))
@@ -593,14 +609,14 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k };
+            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
         }
         scale = MathF.Max(scale, 0.1f);
-        var style = DaylightStyle(_outlineWidth * scale, count, w, h);
+        var viewProj = Camera(w / scale, h / scale);
+        var style = DaylightStyle(_outlineWidth * scale, count, w, h, viewProj);
         // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
         var pick = _picks.Next(w, h);
         style.Pick = pick;
-        var viewProj = Camera(w / scale, h / scale);
         style.Before = blur ? _beforeCamera : null;
         if (_particles != null)
             count = AddParticles(count, w / scale, h / scale, viewProj);

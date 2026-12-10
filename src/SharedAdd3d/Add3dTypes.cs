@@ -140,9 +140,52 @@ public enum Antialias3D
     X4,
 }
 
+/// <summary>
+/// The kind of shadows a <see cref="SkiaScene3D"/> with <c>Shadows</c> on draws: the app's level for every layer that does
+/// not set its own <c>ShadowQuality</c>. A setting for players too, as in a game's graphics menu:
+/// <see cref="Add3dSettings.Shadows"/> changes it while the app runs and every layer redraws at once.
+/// </summary>
+public enum ShadowQuality3D
+{
+    /// <summary>No shadows.</summary>
+    Off,
+    /// <summary>A soft dark disc on the ground under each object: about as fast as no shadows (a mid phone: 500 objects at 59 fps, 25 with shadow maps).</summary>
+    Blob,
+    /// <summary>Each object casts its real shape from the lights (shadow maps).</summary>
+    Maps,
+}
+
 /// <summary>Settings shared by every 3D control of the app.</summary>
 public static class Add3dSettings
 {
+#if ANDROID || IOS
+    static ShadowQuality3D _shadows = ShadowQuality3D.Blob;
+#else
+    static ShadowQuality3D _shadows = ShadowQuality3D.Maps;
+#endif
+
+    /// <summary>
+    /// The kind of shadows of every <see cref="SkiaScene3D"/> that does not set its own <c>ShadowQuality</c>: Blob on
+    /// phones (Android, iOS), Maps on desktop and in the browser until the app sets another. Setting it redraws every layer.
+    /// </summary>
+    public static ShadowQuality3D Shadows
+    {
+        get => _shadows;
+        set
+        {
+            if (_shadows == value)
+                return;
+            _shadows = value;
+            lock (Smoothed)
+            {
+                Smoothed.RemoveAll(w => !w.TryGetTarget(out _));
+                foreach (var w in Smoothed)
+                    if (w.TryGetTarget(out var control))
+                        control.Update();
+            }
+        }
+    }
+
     static Antialias3D _antialias = Antialias3D.X4;
     static readonly List<WeakReference<SkiaControl>> Smoothed = new();
 
@@ -383,6 +426,13 @@ internal readonly struct Frustum3D
         return D(_left, at) >= r && D(_right, at) >= r && D(_bottom, at) >= r && D(_top, at) >= r && D(_near, at) >= r && D(_far, at) >= r;
     }
 
+    /// <summary>A point farther than <paramref name="margin"/> outside one of the planes.</summary>
+    public bool Outside(Vector3 at, float margin)
+    {
+        static float D(Vector4 plane, Vector3 at) => plane.X * at.X + plane.Y * at.Y + plane.Z * at.Z + plane.W;
+        return D(_left, at) < -margin || D(_right, at) < -margin || D(_bottom, at) < -margin || D(_top, at) < -margin || D(_near, at) < -margin || D(_far, at) < -margin;
+    }
+
     /// <summary>Never culled: snow and rain, and objects whose slots move vertices (their bounds at rest do not hold).</summary>
     public static bool Kept(in RenderItem item, Slots slots)
     {
@@ -522,6 +572,42 @@ internal struct RenderItem
     public Vector4 Mouse;
     /// <summary>Who drew it, for a pick's answer (Picked.Item): a layer's object by its place among the layer's objects.</summary>
     public int Key;
+    /// <summary>A blob shadow under it (<see cref="Blobs3D"/>) in place of drawing into the shadow maps.</summary>
+    public bool Blob;
+}
+
+/// <summary>
+/// Blob shadows: one triangle strip of every disc on the ground, in field space (x, y, then the disc's corner and darkness
+/// packed as corner + darkness * 0.999), the ground's height in field space and field space to the world (as the shadow
+/// floor's). Same as DrawnUI for Rust's <c>render::Blobs</c>.
+/// </summary>
+internal sealed class Blobs3D
+{
+    public readonly List<float> Strip = new();
+    public float Z;
+    public Matrix4x4 GroundToWorld;
+
+    /// <summary>Corners in <see cref="Strip"/>.</summary>
+    public int Corners => Strip.Count / 3;
+
+    /// <summary>Adds a disc of <paramref name="radius"/> around field point (x, y), <paramref name="darkness"/> at its middle; discs join through two repeated vertices.</summary>
+    public void Push(float x, float y, float radius, float darkness)
+    {
+        var dark = Math.Clamp(darkness, 0, 1) * 0.999f;
+        var s = Strip;
+        if (s.Count >= 3)
+        {
+            float lx = s[^3], ly = s[^2], lz = s[^1];
+            s.Add(lx); s.Add(ly); s.Add(lz);
+            s.Add(x - radius); s.Add(y - radius); s.Add(dark);
+        }
+        for (var c = 0; c < 4; c++)
+        {
+            s.Add(x + (c % 2 == 1 ? radius : -radius));
+            s.Add(y + (c >= 2 ? radius : -radius));
+            s.Add(c + dark);
+        }
+    }
 }
 
 /// <summary>
@@ -736,6 +822,8 @@ internal struct RenderStyle
     public ShaderInputs Shaders;
     /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>
     public Shadows3D Shadows;
+    /// <summary>Soft dark discs on the ground under objects that cast no map shadow (<see cref="ShadowQuality3D.Blob"/>); null = none.</summary>
+    public Blobs3D Blobs;
     /// <summary>
     /// A point to pick on the GPU after the frame: what a movement slot moved is where the GPU drew it, not where the
     /// CPU ray finds it. Answered in <see cref="Renderer3D.Picks"/>.
