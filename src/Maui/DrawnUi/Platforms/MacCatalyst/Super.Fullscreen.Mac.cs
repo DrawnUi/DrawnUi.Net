@@ -35,7 +35,8 @@ namespace DrawnUi.Draw
 
         /// <summary>
         /// <see cref="SetFullscreen"/> on Mac Catalyst: the window's own full screen (its own Space, as the green
-        /// button), and back. The green button, the menu and Esc are reported too.
+        /// button), and back. The green button, the View menu and Ctrl+Cmd+F are reported too (Esc does not leave a
+        /// full-screen Space on macOS).
         /// </summary>
         internal static void AttachFullscreen()
         {
