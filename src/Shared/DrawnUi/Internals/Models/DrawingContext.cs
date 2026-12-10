@@ -16,23 +16,50 @@ public struct DrawingContext
 
     public DrawingContext WithContext(SkiaDrawingContext ctx)
     {
-        return new DrawingContext(ctx, Destination, this.Scale, this.Parameters);
+        var copy = this;
+        copy.Context = ctx;
+        return copy;
     }
 
     public DrawingContext WithDestination(SKRect destination)
     {
-        return new DrawingContext(this.Context, destination, this.Scale, this.Parameters);
+        var copy = this;
+        copy.Destination = destination;
+        return copy;
     }
 
     public DrawingContext WithScale(float scale)
     {
-        return new DrawingContext(Context, Destination, scale, Parameters);
+        var copy = this;
+        copy.Scale = scale;
+        return copy;
     }
 
     public DrawingContext WithParameters(object arguments)
     {
-        return new DrawingContext(Context, Destination, Scale, arguments);
+        var copy = this;
+        copy.Parameters = arguments;
+        return copy;
     }
+
+    /// <summary>
+    /// The same context with <see cref="Alpha"/> multiplied by <paramref name="opacity"/>.
+    /// </summary>
+    public DrawingContext WithAlpha(float opacity)
+    {
+        var copy = this;
+        copy._transparency = 1f - Alpha * Math.Clamp(opacity, 0f, 1f);
+        return copy;
+    }
+
+    // stored as 1 - alpha, so a context made without it (default) draws at full opacity
+    private float _transparency;
+
+    /// <summary>
+    /// Opacity folded into the draws instead of a layer (see <see cref="SkiaControl.FoldsOpacity"/>): a control that
+    /// takes it multiplies it into its paints, an image cache into its blit. 1 everywhere else.
+    /// </summary>
+    public float Alpha => 1f - _transparency;
 
     /// <summary>
     /// Will add arguments to parameters, without removing those already existing if they have different keys. To replace all use `WithParameters`.
@@ -113,7 +140,10 @@ public struct DrawingContext
             Surface = surface,
             FrameTimeNanos = Context.FrameTimeNanos,
         };
-        return this.WithContext(ctx);
+        // drawn 1:1 into the bitmap; an image cache takes a folded opacity at its blit
+        var recording = this.WithContext(ctx);
+        recording._transparency = 0;
+        return recording;
     }
 
     public DrawingContext CreateForRecordingOperations(SKPictureRecorder recorder, SKRect cacheRecordingArea)

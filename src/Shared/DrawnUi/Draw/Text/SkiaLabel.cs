@@ -343,6 +343,7 @@ namespace DrawnUi.Draw
         {
             lock (LockSetup)
             {
+                _textAlpha = ctx.Alpha;
                 base.Paint(ctx);
 
                 var scale = ctx.Scale;
@@ -404,9 +405,51 @@ namespace DrawnUi.Draw
             FontDefault.GuardFontSubpixel(ref _fontDefaultSubpixel, Super.FontSubPixelRendering);
         }
 
+        // the folded opacity this label draws its text with (FoldsOpacity), 1 when it has its own layer
+        float _textAlpha = 1f;
+
+        /// <summary>
+        /// Text alone: no background, stroke, drop shadow, selection, span backgrounds, paragraph colors, decorations
+        /// or drawn spans, so the opacity goes into the text paints instead of a layer.
+        /// </summary>
+        public override bool FoldsOpacity
+        {
+            get
+            {
+                if (!DrawsAsOwner(typeof(SkiaLabel), nameof(Paint), nameof(DrawLines), nameof(DrawCharacter),
+                        nameof(SpanPostDraw), nameof(PaintTintBackground)))
+                    return false;
+
+                if (BackgroundColor != null && BackgroundColor.Alpha > 0 || Background != null
+                    || StrokeColor.Alpha != 0 && StrokeWidth > 0 || DropShadowColor.Alpha != 0
+                    || _selectionLength > 0 || DebugColor != Colors.Transparent || DebugSpans)
+                    return false;
+
+                foreach (var span in Spans)
+                {
+                    if (span is IDrawnTextSpan || span.HasDecorations
+                        || span.BackgroundColor != Colors.Transparent || span.ParagraphColor != Colors.Transparent)
+                        return false;
+                }
+
+                return true;
+            }
+        }
+
+        // a text paint with the folded opacity, for one draw; the caller puts the color back
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        SKColor FoldTextAlpha(SKPaint paint)
+        {
+            var color = paint.Color;
+            if (_textAlpha < 1f)
+                paint.Color = color.WithAlpha((byte)Math.Round(color.Alpha * _textAlpha));
+            return color;
+        }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         void DrawTextInternal(SKCanvas canvas, string text, float x, float y, SKPaint paint, SKFont font, float scale)
         {
+            var color = FoldTextAlpha(paint);
             if (Super.FontSubPixelRendering)
             {
                 canvas.DrawText(text, x, y, font, paint);
@@ -415,6 +458,8 @@ namespace DrawnUi.Draw
             {
                 canvas.DrawText(text, (int)Math.Round(x), (int)Math.Round(y), font, paint);
             }
+            if (_textAlpha < 1f)
+                paint.Color = color;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1071,7 +1116,12 @@ namespace DrawnUi.Draw
                 using (SKTextBlob blob = skTextBlobBuilder.Build())
                 {
                     if (blob != null)
+                    {
+                        var color = FoldTextAlpha(paint);
                         canvas.DrawText(blob, 0, 0, paint);
+                        if (_textAlpha < 1f)
+                            paint.Color = color;
+                    }
                 }
             }
         }

@@ -7624,10 +7624,18 @@ namespace DrawnUi.Draw
                 RenderedAtDestination = context.Destination;
             }
 
+            // opacity folded into the draws instead of a layer where they cannot overlap (FoldsOpacity)
+            _opacityFolded = Opacity < 1 && CanFoldOpacity();
+            if (_opacityFolded)
+                context = context.WithAlpha((float)Opacity);
+            DrawingAlpha = context.Alpha;
+
             if (RenderedAtDestination != SKRect.Empty)
             {
                 Draw(context);
             }
+
+            _opacityFolded = false;
 
             OnAfterDrawing(context);
 
@@ -7640,6 +7648,77 @@ namespace DrawnUi.Draw
         }
 
         protected long RenderCount;
+
+        // this draw takes its opacity in its paints or its cache blit, without a layer
+        bool _opacityFolded;
+
+        /// <summary>
+        /// The opacity this control draws its own content with when it is folded into the draws (see
+        /// <see cref="FoldsOpacity"/>), its ancestors' folded opacity included; 1 otherwise.
+        /// </summary>
+        protected float DrawingAlpha { get; private set; } = 1f;
+
+        /// <summary>
+        /// The control, without children, draws only content that cannot overlap itself (text alone, a fill alone), so
+        /// its opacity can go into its paints instead of a layer: an offscreen pass per draw on the GPU, the largest cost
+        /// of a list whose rows show translucent text. Such a control multiplies <see cref="DrawingContext.Alpha"/> into
+        /// its paints. Same rule as DrawnUI for Rust (Flutter's opacity peephole).
+        /// </summary>
+        public virtual bool FoldsOpacity => false;
+
+        static readonly ConcurrentDictionary<(Type, Type), bool> _drawsAsOwner = new();
+
+        /// <summary>
+        /// True when this control's type overrides none of the named drawing methods of <paramref name="owner"/>: a
+        /// subclass that draws more of its own keeps the opacity layer (cached per type).
+        /// </summary>
+        protected bool DrawsAsOwner(Type owner, params string[] methods)
+        {
+            return _drawsAsOwner.GetOrAdd((GetType(), owner), static (key, names) =>
+            {
+                try
+                {
+                    var (type, own) = key;
+                    if (type == own)
+                        return true;
+                    foreach (var m in type.GetMethods(System.Reflection.BindingFlags.Instance
+                                 | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                    {
+                        if (m.DeclaringType != own && m.DeclaringType.IsSubclassOf(own) && Array.IndexOf(names, m.Name) >= 0)
+                            return false;
+                    }
+                    return true;
+                }
+                catch
+                {
+                    return false;
+                }
+            }, methods);
+        }
+
+        /// <summary>
+        /// Opacity without a layer: an image cache (recorded at full opacity, its blit takes the alpha), or a control
+        /// without children that <see cref="FoldsOpacity"/> (its picture cache records with the alpha). Anything else
+        /// keeps the layer: children that may overlap, effects, a shadow, a custom layer paint, a background bake.
+        /// </summary>
+        protected virtual bool CanFoldOpacity()
+        {
+            if (CustomizeLayerPaint != null || PlatformShadow != null || EffectPostRenderers.Count > 0
+                || VisualEffects is { Count: > 0 } || UsesCacheDoubleBuffering || PaintsLiveInOffscreenBake)
+                return false;
+
+            switch (UsingCacheType)
+            {
+                case SkiaCacheType.Image:
+                case SkiaCacheType.GPU:
+                    return true;
+                case SkiaCacheType.None:
+                case SkiaCacheType.Operations:
+                    return Views.Count == 0 && FoldsOpacity;
+                default:
+                    return false;
+            }
+        }
 
         public event EventHandler Rendered;
 
@@ -8003,7 +8082,7 @@ namespace DrawnUi.Draw
                 }
             }
 
-            bool applyOpacity = useOpacity && Opacity < 1;
+            bool applyOpacity = useOpacity && Opacity < 1 && !_opacityFolded;
             bool needTransform = HasTransform;
 
             if (applyOpacity || isClipping || needTransform || CustomizeLayerPaint != null)
@@ -8612,11 +8691,14 @@ namespace DrawnUi.Draw
         // set, applied once by the layer around this blit; sharing it applied them a second time inside.
         SKPaint _paintCacheBlit;
         bool _paintCacheBlitIsDither;
+        SKColor _paintCacheBlitColor;
 
         void PaintRenderObject(DrawingContext ctx, DrawingContext context, CachedObject cache)
         {
             _paintCacheBlit ??= new SKPaint { IsAntialias = true };
             _paintCacheBlit.GuardIsDither(ref _paintCacheBlitIsDither, IsDistorted);
+            // a folded opacity: an image cache takes it here (a picture holds it, recorded with it)
+            _paintCacheBlit.GuardColor(ref _paintCacheBlitColor, SKColors.White.WithAlpha((byte)Math.Round(255 * ctx.Alpha)));
 
             if (EffectPostRenderers.Count == 0)
             {

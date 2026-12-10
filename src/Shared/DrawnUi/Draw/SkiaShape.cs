@@ -923,8 +923,17 @@ namespace DrawnUi.Draw
 
             void PaintBackgroundPass()
             {
-                if (SetupBackgroundPaint(RenderingPaint, rectBackground))
-                    PaintBackgroundShape();
+                if (!SetupBackgroundPaint(RenderingPaint, rectBackground))
+                    return;
+
+                // a folded opacity (FoldsOpacity): a fill-only shape takes it in its paint
+                var alpha = ctx.Alpha;
+                var fill = RenderingPaint.Color;
+                if (alpha < 1f)
+                    RenderingPaint.Color = fill.WithAlpha((byte)Math.Round(fill.Alpha * alpha));
+                PaintBackgroundShape();
+                if (alpha < 1f)
+                    RenderingPaint.Color = fill;
             }
 
             void PaintBackgroundShape()
@@ -1076,6 +1085,13 @@ namespace DrawnUi.Draw
             coerceValue: CoerceShadows);
 
         private static int instanceCount = 0;
+
+        /// <summary>A fill alone: no stroke, shadows or bevel (and no children), so the opacity goes into the fill paint.</summary>
+        public override bool FoldsOpacity =>
+            DrawsAsOwner(typeof(SkiaShape), nameof(Paint), nameof(PaintBackground))
+            && !(StrokeColor != TransparentColor && StrokeWidth != 0)
+            && PlatformShadow == null && (Shadows == null || Shadows.Count == 0)
+            && (BevelType == BevelType.None || Bevel == null);
 
         public new IList<SkiaShadow> Shadows
         {
