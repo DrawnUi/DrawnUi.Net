@@ -188,7 +188,7 @@ public class FeedPage : ContentPage
 }
 ```
 
-A fling toward the end asks for the next page as it starts, not when it arrives: the scroll works out where the fling will stop and how far it travels while a page loads, so the page is there before the list gets to the end. It times each page itself, from the `LoadMoreCommand` call to the content changing. When you know how long your pages take, set it with `LoadMoreLatencyMs` (DrawnUI 1.11.0.6 or later, 1.10.9.14 on .NET 9 and 10; 0, the default, uses the measured time):
+From DrawnUI 1.11.0.6 (1.10.9.14 on .NET 9 and 10), a fling toward the end asks for the next page as it starts, not when it arrives: the scroll works out where the fling will stop and how far it travels while a page loads, so the page is there before the list gets to the end. It times each page itself, from the `LoadMoreCommand` call to the content changing. When you know how long your pages take, set it with `LoadMoreLatencyMs` (0, the default, uses the measured time):
 
 ```csharp
 new SkiaScroll
