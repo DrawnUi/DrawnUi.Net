@@ -317,7 +317,15 @@ namespace DrawnUi.Draw
 
         public virtual Geometry Clip { get; set; }
 
-        public virtual Brush Background { get; set; }
+        public static readonly BindableProperty BackgroundProperty = BindableProperty.Create(nameof(Background),
+            typeof(Brush), typeof(SkiaControl));
+
+        // a bindable property as on MAUI, so a change redraws the control and its cache
+        public virtual Brush Background
+        {
+            get { return (Brush)GetValue(BackgroundProperty); }
+            set { SetValue(BackgroundProperty, value); }
+        }
 
         public virtual Style Style { get; set; }
 
