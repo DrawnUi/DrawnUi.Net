@@ -29,14 +29,14 @@ public sealed class EnvironmentImage
     {
         var image = new EnvironmentImage();
         var id = Interlocked.Increment(ref _next);
-        // ponytail: single-threaded Wasm runs this on the UI thread in one go (about 300 ms once); read it in frame steps as Rust does if that shows.
+        // ponytail: single-threaded Wasm runs this on the UI thread in one go; read it in frame steps as Rust does if that shows.
         Task.Run(() =>
         {
             var clock = Stopwatch.StartNew();
             EnvData data = null;
             try
             {
-                data = EnvReader.Read(bytes, Math.Max(16, maxWidth), id);
+                data = EnvReader.Read(bytes, Math.Max(16, maxWidth), id, !EnvReader.OnGpu);
                 Super.Log($"[SkiaModel3D] environment {data.Levels[0].W}x{data.Levels[0].H} ready in {clock.ElapsedMilliseconds} ms");
             }
             catch (Exception e)
@@ -85,6 +85,9 @@ public sealed class EnvironmentImage
 internal sealed class EnvData
 {
     public long Id;
+    /// <summary>False: <see cref="Levels"/> are the panorama halved and nothing else, <see cref="Rough"/> is empty; the GL renderer
+    /// draws the blurred levels and the bands from them (env_prefilter_fs), as three.js' PMREMGenerator does.</summary>
+    public bool Filtered = true;
     public (int W, int H, ushort[] Px)[] Levels;
     public int RoughMip;
     public (int W, int H, ushort[] Px) Rough;
@@ -104,9 +107,27 @@ internal static class EnvReader
     /// <summary>The roughness three.js mirrors from a level 64 pixels wide, and the bands from it to 1.</summary>
     public const float Rough64 = 0.25f / 1.16f;
     public const int RoughBands = 7;
-    const int BandW = 64, BandH = 32;
+    internal const int BandW = 64, BandH = 32, BandSamples = 128;
 
-    public static EnvData Read(byte[] bytes, int maxWidth, long id)
+    /// <summary>The heads that draw with GL or WebGL2 only: the blurred levels and bands are drawn on the GPU (a few ms) instead of
+    /// filtered here (about 0.2 s on a desktop, more than a minute in the browser's interpreter). Metal and Vulkan take them from here.</summary>
+#if OPENTK || BROWSER || WPF
+    internal const bool OnGpu = true;
+#else
+    internal const bool OnGpu = false;
+#endif
+
+    /// <summary>Samples per pixel of a blurred level <paramref name="w"/> wide: fewer where the lobe is narrow and the level large.</summary>
+    internal static int LevelSamples(int w) => w > 256 ? 32 : w > 128 ? 64 : 128;
+
+    /// <summary>The roughness three.js mirrors from a level <paramref name="w"/> wide.</summary>
+    internal static float LevelRough(int w) => MathF.Sqrt(4f / w) / 1.16f;
+
+    /// <summary>The roughness of rough band <paramref name="b"/>, from <see cref="Rough64"/> to 1.</summary>
+    internal static float BandRough(int b) => Rough64 + (1 - Rough64) * b / (RoughBands - 1);
+
+    /// <summary>The panorama read, halved down to 1 x 1, its light; blurred here too with <paramref name="filter"/>, else left to the GPU.</summary>
+    public static EnvData Read(byte[] bytes, int maxWidth, long id, bool filter = true)
     {
         var (at, w, h) = Header(bytes);
         var rgb = new float[w * h * 3];
@@ -119,8 +140,25 @@ internal static class EnvReader
             src.Add(Halve(src[^1].Rgb, src[^1].W, src[^1].H));
         var shLevel = src.First(l => l.W <= 64);
         var sh = DiffuseSh(shLevel.Rgb, shLevel.W, shLevel.H);
-        // The levels down to 64 wide take three.js' roughness for their size; then the bands.
         var roughMip = Math.Max(0, src.FindIndex(l => l.W <= 64));
+        if (!filter)
+            return new EnvData { Id = id, Filtered = false, Levels = src.Select(l => (l.W, l.H, Half(l.Rgb))).ToArray(), RoughMip = roughMip, Sh = sh };
+        return Filtered(id, src, roughMip, sh);
+    }
+
+    /// <summary>A panorama left to the GPU (<see cref="EnvData.Filtered"/> false) blurred here instead: where the GPU cannot draw half floats,
+    /// and the reference the GPU's levels are checked against.</summary>
+    internal static EnvData Filtered(EnvData raw)
+    {
+        if (raw.Filtered)
+            return raw;
+        var src = raw.Levels.Select(l => (Float(l.Px), l.W, l.H)).ToList();
+        return Filtered(raw.Id, src, raw.RoughMip, raw.Sh);
+    }
+
+    static EnvData Filtered(long id, List<(float[] Rgb, int W, int H)> src, int roughMip, float[] sh)
+    {
+        // The levels down to 64 wide take three.js' roughness for their size; then the bands.
         var levels = new (int, int, ushort[])[src.Count];
         levels[0] = (src[0].W, src[0].H, Half(src[0].Rgb));
         for (var k = 1; k < src.Count; k++)
@@ -131,16 +169,11 @@ internal static class EnvReader
                 levels[k] = (lw, lh, Half(src[k].Rgb));
                 continue;
             }
-            // Fewer samples where the lobe is narrow and the level large.
-            var samples = lw > 256 ? 32 : lw > 128 ? 64 : 128;
-            levels[k] = (lw, lh, Half(Filter(src, lw, lh, MathF.Sqrt(4f / lw) / 1.16f, samples)));
+            levels[k] = (lw, lh, Half(Filter(src, lw, lh, LevelRough(lw), LevelSamples(lw))));
         }
         var bands = new float[BandW * BandH * RoughBands * 3];
         for (var b = 0; b < RoughBands; b++)
-        {
-            var rough = Rough64 + (1 - Rough64) * b / (RoughBands - 1);
-            Filter(src, BandW, BandH, rough, 128).CopyTo(bands, b * BandW * BandH * 3);
-        }
+            Filter(src, BandW, BandH, BandRough(b), BandSamples).CopyTo(bands, b * BandW * BandH * 3);
         return new EnvData { Id = id, Levels = levels, RoughMip = roughMip, Rough = (BandW, BandH * RoughBands, Half(bands)), Sh = sh };
     }
 
@@ -357,6 +390,19 @@ internal static class EnvReader
             for (var c = 0; c < 3; c++)
                 sh[k * 4 + c] *= lobe[k];
         return sh;
+    }
+
+    /// <summary>RGBA half floats as linear RGB.</summary>
+    internal static float[] Float(ushort[] px)
+    {
+        var o = new float[px.Length / 4 * 3];
+        for (int i = 0, j = 0; j < px.Length; i += 3, j += 4)
+        {
+            o[i] = (float)BitConverter.UInt16BitsToHalf(px[j]);
+            o[i + 1] = (float)BitConverter.UInt16BitsToHalf(px[j + 1]);
+            o[i + 2] = (float)BitConverter.UInt16BitsToHalf(px[j + 2]);
+        }
+        return o;
     }
 
     /// <summary>Linear RGB as RGBA half floats.</summary>

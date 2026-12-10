@@ -29,6 +29,10 @@
         <ProjectReference Include="..\..\DrawnUi\DrawnUi.OpenTk.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="DrawnUi.OpenTk.Add3d.Tests" />
+    </ItemGroup>
+
     <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
 
     <ItemGroup>

@@ -48,7 +48,8 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The GL cannot draw into half floats (WebGL2 without EXT_color_buffer_float): bloom stays off, said once.</summary>
     static bool _noHalfFloat;
 
-    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur, _envBack;
+    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur, _envBack, _envPrefilter;
+    int _preSrc, _preRough, _preSamples, _preTexel, _preLast, _preSize, _preY0;
     int _envBackEnv, _envBackLook, _envBackInverse, _envBackHdr, _envBackTone, _envBackExposure;
 
     /// <summary>The panoramas on this context by their id: their levels as mipmaps, and their rough bands.</summary>
@@ -62,23 +63,114 @@ internal sealed unsafe partial class Renderer3D
             return default;
         if (_envs.TryGetValue(data.Id, out var have))
             return have;
-        static uint Upload((int W, int H, ushort[] Px)[] levels)
+        if (!data.Filtered)
+            return _envs[data.Id] = Prefilter(data) ?? Uploaded(EnvReader.Filtered(data));
+        return _envs[data.Id] = Uploaded(data);
+    }
+
+    static (uint Levels, uint Rough) Uploaded(EnvData data) => (EnvTexture(data.Levels, _ => true), EnvTexture([data.Rough], _ => true));
+
+    /// <summary>A panorama texture with these levels (half floats, around in x, clamped in y): the levels <paramref name="filled"/> takes from
+    /// their pixels, the others left for a draw.</summary>
+    static uint EnvTexture((int W, int H, ushort[] Px)[] levels, Func<int, bool> filled)
+    {
+        uint texture;
+        Gl.glGenTextures(1, &texture);
+        Gl.glBindTexture(TEXTURE_2D, texture);
+        for (var k = 0; k < levels.Length; k++)
+            fixed (ushort* px = filled(k) ? levels[k].Px : null)
+                Gl.glTexImage2D(TEXTURE_2D, k, (int)RGBA16F, levels[k].W, levels[k].H, 0, RGBA, HALF_FLOAT, px);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)(levels.Length > 1 ? LINEAR_MIPMAP_LINEAR : LINEAR));
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, 0x2901); // REPEAT: the seam
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_T, (int)CLAMP_TO_EDGE);
+        Gl.glTexParameteri(TEXTURE_2D, 0x813D, levels.Length - 1); // MAX_LEVEL
+        Gl.glBindTexture(TEXTURE_2D, 0);
+        return texture;
+    }
+
+    /// <summary>
+    /// The blurred levels and rough bands of a panorama read without them, drawn here (env_prefilter_fs: the CPU filter's sums, one pixel per
+    /// fragment), as three.js' PMREMGenerator makes them; null where the GL cannot draw into half floats (the CPU then filters).
+    /// Leaves the frame, viewport and program to the caller, which sets its own.
+    /// </summary>
+    internal (uint Levels, uint Rough)? Prefilter(EnvData raw)
+    {
+        if (_noHalfFloat)
+            return null;
+        if (_envPrefilter == 0)
         {
-            uint texture;
-            Gl.glGenTextures(1, &texture);
-            Gl.glBindTexture(TEXTURE_2D, texture);
-            for (var k = 0; k < levels.Length; k++)
-                fixed (ushort* px = levels[k].Px)
-                    Gl.glTexImage2D(TEXTURE_2D, k, (int)RGBA16F, levels[k].W, levels[k].H, 0, RGBA, HALF_FLOAT, px);
-            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)(levels.Length > 1 ? LINEAR_MIPMAP_LINEAR : LINEAR));
-            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
-            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, 0x2901); // REPEAT: the seam
-            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_T, (int)CLAMP_TO_EDGE);
-            Gl.glTexParameteri(TEXTURE_2D, 0x813D, levels.Length - 1); // MAX_LEVEL
-            Gl.glBindTexture(TEXTURE_2D, 0);
-            return texture;
+            _envPrefilter = Link(PostVs, EnvPrefilterFs, out var v, out var f);
+            int ok;
+            Gl.glGetProgramiv(_envPrefilter, LINK_STATUS, &ok);
+            if (ok == 0)
+            {
+                Super.Log($"[SkiaModel3D] environment prefilter shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
+                return null;
+            }
+            (_preSrc, _preRough, _preSamples, _preTexel) = (Location(_envPrefilter, "u_src"), Location(_envPrefilter, "u_rough"), Location(_envPrefilter, "u_samples"), Location(_envPrefilter, "u_texel"));
+            (_preLast, _preSize, _preY0) = (Location(_envPrefilter, "u_last"), Location(_envPrefilter, "u_size"), Location(_envPrefilter, "u_y0"));
+            if (_postVao == 0)
+            {
+                uint vao;
+                Gl.glGenVertexArrays(1, &vao);
+                _postVao = vao;
+            }
         }
-        return _envs[data.Id] = (Upload(data.Levels), Upload([data.Rough]));
+        var levels = raw.Levels;
+        var src = EnvTexture(levels, _ => true);
+        var mirror = EnvTexture(levels, k => k == 0 || k > raw.RoughMip);
+        var rough = EnvTexture([(EnvReader.BandW, EnvReader.BandH * EnvReader.RoughBands, null)], _ => false);
+        uint frame;
+        Gl.glGenFramebuffers(1, &frame);
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+        Gl.glDisable(DEPTH_TEST);
+        Gl.glDisable(SCISSOR_TEST);
+        Gl.glDisable(STENCIL_TEST);
+        Gl.glDisable(BLEND);
+        Gl.glDisable(CULL_FACE);
+        Gl.glColorMask(1, 1, 1, 1);
+        Gl.glUseProgram(_envPrefilter);
+        Gl.glBindVertexArray(_postVao);
+        Gl.glActiveTexture(TEXTURE0);
+        Gl.glBindSampler(0, 0);
+        Gl.glBindTexture(TEXTURE_2D, src);
+        Gl.glUniform1i(_preSrc, 0);
+        Gl.glUniform1f(_preTexel, 4 * MathF.PI / (levels[0].W * levels[0].H));
+        Gl.glUniform1f(_preLast, levels.Length - 1);
+        var complete = true;
+        void Draw(uint texture, int level, int x, int y, int w, int h, float rough, int samples)
+        {
+            Gl.glFramebufferTexture2D(FRAMEBUFFER, COLOR_ATTACHMENT0, TEXTURE_2D, texture, level);
+            if (Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
+            {
+                complete = false;
+                return;
+            }
+            Gl.glViewport(x, y, w, h);
+            Gl.glUniform1f(_preRough, rough);
+            Gl.glUniform1i(_preSamples, samples);
+            Gl.glUniform2f(_preSize, w, h);
+            Gl.glUniform1f(_preY0, y);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+        }
+        for (var k = 1; k <= raw.RoughMip && complete; k++)
+            Draw(mirror, k, 0, 0, levels[k].W, levels[k].H, EnvReader.LevelRough(levels[k].W), EnvReader.LevelSamples(levels[k].W));
+        for (var b = 0; b < EnvReader.RoughBands && complete; b++)
+            Draw(rough, 0, 0, b * EnvReader.BandH, EnvReader.BandW, EnvReader.BandH, EnvReader.BandRough(b), EnvReader.BandSamples);
+        Gl.glBindVertexArray(0);
+        Gl.glBindTexture(TEXTURE_2D, 0);
+        Gl.glBindFramebuffer(FRAMEBUFFER, 0);
+        Gl.glDeleteFramebuffers(1, &frame);
+        Gl.glDeleteTextures(1, &src);
+        Gl.glEnable(DEPTH_TEST);
+        if (complete)
+            return (mirror, rough);
+        Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; the environment is filtered on the CPU");
+        _noHalfFloat = true;
+        Gl.glDeleteTextures(1, &mirror);
+        Gl.glDeleteTextures(1, &rough);
+        return null;
     }
 
     /// <summary>The panorama behind the scene: a full-screen pass at far depth, writing no depth and no move.</summary>

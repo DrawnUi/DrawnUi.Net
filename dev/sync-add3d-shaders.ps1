@@ -36,7 +36,7 @@ function Compose([string] $name) {
 $sha = (git -C $Rust rev-parse --short $Commit).Trim()
 # C# name = the file's name in PascalCase: main_vs -> MainVs, post_last_fs -> PostLastFs.
 $programs = 'main_vs', 'main_fs', 'post_vs', 'post_down_fs', 'post_up_fs', 'post_last_fs', 'post_tiles_fs',
-    'post_near_fs', 'post_blur_fs', 'env_background_vs', 'env_background_fs'
+    'post_near_fs', 'post_blur_fs', 'env_background_vs', 'env_background_fs', 'env_prefilter_fs'
 $parts = @('shadow')
 
 $cs = New-Object System.Text.StringBuilder

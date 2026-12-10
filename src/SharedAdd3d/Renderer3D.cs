@@ -1056,6 +1056,8 @@ internal sealed unsafe partial class Renderer3D
             BlobProgram();
         for (var o = 0; o < count; o++)
             Model(items[o].Scene);
+        // A panorama read without its blurred levels gets them drawn now, before the frame is bound (it draws with its own).
+        EnvTextures(style.Env);
         // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
         // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it make the
         // control's texture; with motion blur a velocity image is drawn with the scene.
