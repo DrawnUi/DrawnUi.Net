@@ -153,7 +153,7 @@ Drawn UI holds its own against native widgets. On a mid-range Android phone at 9
 - **27% faster start**: first content on screen 321 ms after the app window appears, against 439 ms.
 - **7% more frames drawn** while scrolling: 1426 against 1336.
 - **Slowest 1% of frames twice as fast**: 11.0 ms against 21.9 ms; slowest frame in all 3 runs 32.7 ms against 43.7 ms.
-- **Photos on screen in every frame** when scrolling back.
+- **Photos in place in 99.9–100% of frames** when scrolling back.
 
 Memory used: 158 MB against 120 MB after the flings.
 
