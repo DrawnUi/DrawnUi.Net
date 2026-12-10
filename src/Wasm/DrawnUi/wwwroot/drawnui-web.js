@@ -557,6 +557,35 @@ export function watchWindowFocus(onChanged) {
     window.addEventListener('blur', () => onChanged(false));
 }
 
+// Super.SetFullscreen / FullscreenChanged: the page fullscreen, every change reported (Esc and browser UI included)
+function pageIsFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+export function watchFullscreen(onChanged) {
+    const report = () => onChanged(pageIsFullscreen());
+    document.addEventListener('fullscreenchange', report);
+    document.addEventListener('webkitfullscreenchange', report);
+    report();
+}
+
+/** Browsers allow it only shortly after the user's input: a refusal is logged and the page's state returned. */
+export async function setPageFullscreen(enabled) {
+    const page = document.documentElement;
+    try {
+        if (enabled && !pageIsFullscreen()) {
+            const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+            if (enter) await enter.call(page);
+        } else if (!enabled && pageIsFullscreen()) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) await exit.call(document);
+        }
+    } catch (e) {
+        console.warn('DrawnUI.Web: fullscreen', e);
+    }
+    return pageIsFullscreen();
+}
+
 export function a11yDetach() {
     const a = _a11y;
     if (!a) return;
@@ -1048,11 +1077,13 @@ if (_first) {
     showError = _first.showError; setModuleExports = _first.setModuleExports;
     textInputAttach = _first.textInputAttach; textInputFocus = _first.textInputFocus;
     keyboardWatch = _first.keyboardWatch; getCanvasBottom = _first.getCanvasBottom;
+    watchFullscreen = _first.watchFullscreen; setPageFullscreen = _first.setPageFullscreen;
 } else {
     globalThis.__drawnuiWeb = {
         initGL, initRaster, deinit, requestAnimationFrame, setEnableRenderLoop, putImageData, initCanvas,
         getCanvasWidth, getCanvasHeight, getDevicePixelRatio, getBaseUrl, requestAnimationFrameLegacy,
         applyGestureStyle, a11yAttach, watchSystemTheme, watchWindowFocus, a11yDetach, a11yUpdate, a11yFocus,
         a11yLive, showLoader, hideLoader, showError, setModuleExports, textInputAttach, textInputFocus, keyboardWatch, getCanvasBottom,
+        watchFullscreen, setPageFullscreen,
     };
 }

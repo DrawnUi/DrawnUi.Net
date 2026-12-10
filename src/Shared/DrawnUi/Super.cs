@@ -409,6 +409,45 @@ public partial class Super
 
     public static double MaxFrameLengthMs { get; set; }
 
+    /// <summary>
+    /// The app fills the screen (<see cref="SetFullscreen"/>, F11, the browser's own fullscreen), as the host reported last.
+    /// </summary>
+    public static bool IsFullscreen { get; private set; }
+
+    /// <summary>
+    /// Raised on the UI thread when the app fills the screen (true) or goes back to its window (false): after
+    /// <see cref="SetFullscreen"/>, and when the user or the system changes it (the browser's Esc, a window restored).
+    /// Once per change. Hosts: Windows (WPF, OpenTK, MAUI), Mac Catalyst, the browser (Blazor, DrawnUi.Web).
+    /// </summary>
+    public static event EventHandler<bool> FullscreenChanged;
+
+    /// <summary>
+    /// The app fills the screen (true) or goes back to its window (false). Desktop: a borderless window over its
+    /// monitor, then back to the window's size and place. Browser: the page goes fullscreen; ask from a tap or a key
+    /// handler (browsers allow it only right after the user's input), the user leaves with Esc. A refused request
+    /// reports the state the app stayed in. Phones: nothing (see <c>DrawnUiStartupSettings.MobileIsFullscreen</c>).
+    /// </summary>
+    public static void SetFullscreen(bool on) => FullscreenHost?.Invoke(on);
+
+    /// <summary>
+    /// Set by the platform host that owns the app's window: applies <see cref="SetFullscreen"/>. Apps do not set it.
+    /// </summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static Action<bool> FullscreenHost { get; set; }
+
+    /// <summary>
+    /// Called by the platform host, on the UI thread, with the fullscreen state the window or page is in now:
+    /// updates <see cref="IsFullscreen"/> and raises <see cref="FullscreenChanged"/> when it changed.
+    /// </summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static void ReportFullscreen(bool on)
+    {
+        if (IsFullscreen == on)
+            return;
+        IsFullscreen = on;
+        FullscreenChanged?.Invoke(null, on);
+    }
+
     public static ThermalState ThermalState { get; private set; } = ThermalState.Unknown;
 
     public static event EventHandler<ThermalState> ThermalStateChanged;

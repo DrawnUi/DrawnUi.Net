@@ -145,6 +145,8 @@ public static partial class DrawnExtensions
 
                     Super.Screen.Density = DeviceDisplay.Current.MainDisplayInfo.Density;
 
+                    Super.AttachFullscreen(window);
+
                     appWindow.DisplayDensityChanged += (sender, args) =>
                     {
                         Super.Screen.Density = args.DisplayDensity; //works fine when changing display
@@ -297,6 +299,8 @@ public static partial class DrawnExtensions
                     Super.Init();
 
 #if MACCATALYST
+
+                    Super.AttachFullscreen();
 
                     Foundation.NSNotificationCenter.DefaultCenter.AddObserver("NSWindowDidBecomeMainNotification", null, null,
                               (h) =>

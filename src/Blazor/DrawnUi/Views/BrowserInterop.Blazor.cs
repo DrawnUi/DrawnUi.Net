@@ -79,6 +79,26 @@ public static partial class BrowserApi
         }
     }
 
+    /// <summary>
+    /// <see cref="Super.SetFullscreen"/> in the browser: the page goes fullscreen or leaves it; returns the state the
+    /// page is in after the request (a refused request leaves it as it was).
+    /// </summary>
+    public static async ValueTask<bool> SetPageFullscreenAsync(bool enabled)
+    {
+        var module = await GetResizeModuleAsync();
+        if (module == null)
+            return false;
+
+        try
+        {
+            return await module.InvokeAsync<bool>("setPageFullscreen", enabled);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private static bool HasElementReferenceContext(ElementReference hostElement)
         => !string.IsNullOrWhiteSpace(hostElement.Context?.ToString());
 

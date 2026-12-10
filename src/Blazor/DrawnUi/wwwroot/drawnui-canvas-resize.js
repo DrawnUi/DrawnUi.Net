@@ -214,6 +214,32 @@ function isMobileBrowserCore() {
 
 function notifyFullscreen(element, dotNetRef, simulatedFullscreen) {
     dotNetRef.invokeMethodAsync('OnFullscreenChanged', isElementFullscreen(element, simulatedFullscreen));
+    dotNetRef.invokeMethodAsync('OnPageFullscreenChanged', isPageFullscreen());
+}
+
+/** Something on the page is fullscreen (Super.IsFullscreen). */
+export function isPageFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+/**
+ * Super.SetFullscreen: the page goes fullscreen, or leaves whatever is fullscreen. Browsers allow it only shortly
+ * after the user's input; a refusal is logged and the state the page stayed in is returned.
+ */
+export async function setPageFullscreen(enabled) {
+    const page = document.documentElement;
+    try {
+        if (enabled && !isPageFullscreen()) {
+            const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+            if (enter) await enter.call(page);
+        } else if (!enabled && isPageFullscreen()) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) await exit.call(document);
+        }
+    } catch (e) {
+        console.warn('DrawnUI fullscreen', e);
+    }
+    return isPageFullscreen();
 }
 
 function notifySize(element, dotNetRef, width, height) {
