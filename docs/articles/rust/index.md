@@ -16,11 +16,21 @@ The `drawnui` crate is MIT licensed and stable since version 1.0, on [crates.io]
 
 - Source: [github.com/DrawnUi/DrawnUi.Rust](https://github.com/DrawnUi/DrawnUi.Rust)
 - Crate: [`drawnui`](https://crates.io/crates/drawnui) · API docs: [docs.rs/drawnui](https://docs.rs/drawnui)
-- Live demo: [hellorust.drawnui.net](https://hellorust.drawnui.net)
-- Game made with it: [run.drawnui.net](https://run.drawnui.net) (Dungeon Run, a 3D runner drawn with SkMesh)
-- Emulator made with it: [cpc.drawnui.net](https://cpc.drawnui.net) (DrawnCPC, Amstrad CPC 6128 emulator, [source](https://github.com/taublast/DrawnCPC))
 - Agent skill: [drawnui-rust/SKILL.md](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md)
 - Porting a .NET DrawnUI app to Rust: [drawnui-port-net-to-rust/SKILL.md](https://hellorust.drawnui.net/skills/drawnui-port-net-to-rust/SKILL.md)
+
+## Try in browser
+
+Everything below is DrawnUI for Rust compiled to WebAssembly: open one and use it, nothing to install.
+
+<div class="try-cards">
+<a href="https://hellorust.drawnui.net"><img src="../../images/rust-try-hello.jpg" alt="DrawnUI Hello app in a browser" width="640" height="400" loading="lazy"><span><b>Hello app</b><br><small>One page per feature, same app on desktop and phones</small></span></a>
+<a href="https://run.drawnui.net"><img src="../../images/rust-try-dungeon.jpg" alt="Dungeon Run game" width="640" height="400" loading="lazy"><span><b>Dungeon Run</b><br><small>3D runner drawn with SkMesh</small></span></a>
+<a href="https://cpc.drawnui.net"><img src="../../images/rust-try-cpc.jpg" alt="DrawnCPC emulator, Find Software screen" width="640" height="400" loading="lazy"><span><b>DrawnCPC</b><br><small>Amstrad CPC 6128 emulator: 20,000+ games, demos and music</small></span></a>
+<a href="https://add3d.drawnui.net"><img src="../../images/rust-try-add3d.jpg" alt="3D gallery: globe with pins" width="640" height="400" loading="lazy"><span><b>3D gallery</b><br><small>Real 3D models inside app screens</small></span></a>
+</div>
+
+Source: [Hello app and Dungeon Run](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples), [DrawnCPC](https://github.com/taublast/DrawnCPC). More in [Samples](#samples) below.
 
 ## Why DrawnUI for Rust
 
