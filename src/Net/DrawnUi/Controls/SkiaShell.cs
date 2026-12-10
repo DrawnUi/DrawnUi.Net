@@ -162,6 +162,13 @@ public class SkiaShell : SkiaLayer
     /// <see cref="PopToRootAsync"/>.</summary>
     public Func<ShellNavBarInfo, SkiaControl> NavBarTemplate { get; set; }
 
+    /// <summary>The built-in nav bar's Back button text; screen readers get it without the leading arrow. Read when a
+    /// page is pushed: set it in the app's language.</summary>
+    public string BackText { get; set; } = "‹  Back";
+
+    /// <summary>The built-in nav bar's Home button text. Read when a page is pushed.</summary>
+    public string HomeText { get; set; } = "Home";
+
     /// <summary>Background painted behind every pushed page, so it covers what is below.</summary>
     public Color PageBackgroundColor { get; set; } = Color.Parse("#212529");
 
@@ -775,9 +782,9 @@ public class SkiaShell : SkiaLayer
             BackgroundColor = NavBarColor,
             Children = new List<SkiaControl>
             {
-                new SkiaButton("‹  Back")
+                new SkiaButton(BackText)
                 {
-                    AccessibilityLabel = "Back",
+                    AccessibilityLabel = BackText.TrimStart('‹', ' '),
                     // Not BackgroundColor: SkiaControl already defaults it to Transparent, so
                     // assigning Transparent raises no change, SkiaButton's backgroundColorChanged
                     // stays false and it paints its default accent anyway. A non-null Background
@@ -801,7 +808,7 @@ public class SkiaShell : SkiaLayer
                     Margin = new Thickness(96, 0, 96, 0),
                 },
 
-                new SkiaButton("Home")
+                new SkiaButton(HomeText)
                 {
                     Background = new SolidColorBrush(Colors.Transparent),
                     TextColor = Color.Parse("#6EA8FE"),

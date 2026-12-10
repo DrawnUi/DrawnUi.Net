@@ -42,9 +42,6 @@
         <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
     </ItemGroup>
 
-    <ItemGroup>
-        <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
-    </ItemGroup>
 
     <!-- DrawnGame (game loop, keyboard state) for the MAUI head; brings DrawnUi.Maui with it. -->
     <ItemGroup>

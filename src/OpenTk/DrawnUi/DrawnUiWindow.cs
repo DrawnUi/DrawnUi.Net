@@ -70,6 +70,12 @@ public class DrawnUiWindow : GameWindow
 
         // Copy of a selected SkiaLabel text goes to the system clipboard (GLFW, window thread).
         Super.SetClipboardText ??= text => MainThread.BeginInvokeOnMainThread(() => ClipboardString = text);
+        // Super.SetFullscreen: the window over its monitor and back (F11 / Escape do the same)
+        Super.FullscreenHost = on => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            WindowState = on ? WindowState.Fullscreen : WindowState.Normal;
+            Super.ReportFullscreen(WindowState == WindowState.Fullscreen);
+        });
 
         _windowThreadId = Environment.CurrentManagedThreadId;
         Current = this;
@@ -281,6 +287,7 @@ public class DrawnUiWindow : GameWindow
     protected override void OnResize(ResizeEventArgs e)
     {
         base.OnResize(e);
+        Super.ReportFullscreen(WindowState == WindowState.Fullscreen); // F11, Escape, the system
         GL.Viewport(0, 0, e.Width, e.Height);
         RecreateSurface(e.Width, e.Height);
         UpdateAtSpiWindow();
@@ -444,7 +451,7 @@ public class DrawnUiWindow : GameWindow
         {
             case Keys.F11: ToggleFullscreen(); return;
             case Keys.Escape when WindowState == WindowState.Fullscreen:
-                WindowState = WindowState.Normal; return;
+                ToggleFullscreen(); return;
             case Keys.Menu:
             case Keys.F10 when shift:
                 _gestures.OnContextMenuKey(ClientSize); return;
@@ -490,12 +497,14 @@ public class DrawnUiWindow : GameWindow
         WindowState = WindowState == WindowState.Fullscreen
             ? WindowState.Normal
             : WindowState.Fullscreen;
+        Super.ReportFullscreen(WindowState == WindowState.Fullscreen);
     }
 
     protected override void OnUnload()
     {
         if (UpdateMode != UpdateModeType.Constant)
             Super.OnFrame -= OnSuperFrame;
+        Super.FullscreenHost = null;
 
         if (OperatingSystem.IsWindows() && _oldWndProc != 0)
         {

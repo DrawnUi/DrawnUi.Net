@@ -461,6 +461,13 @@
         Update();
     }
 
+    /// <summary>Something on the page went fullscreen or left it: <see cref="Super.IsFullscreen"/>.</summary>
+    [JSInvokable]
+    public void OnPageFullscreenChanged(bool isFullscreen)
+    {
+        Super.ReportFullscreen(isFullscreen);
+    }
+
     [JSInvokable]
     public async Task OnFullscreenChanged(bool isFullscreen)
     {
