@@ -102,8 +102,14 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.5
+## What's New 1.11.0.6
 
+  * Lists load the next page earlier during a fast scroll, so new items are ready when the scroll stops.
+  * New LoadMoreLatencyMs: tell the list how long a page takes to arrive, and it asks for it in time. Without it, the list measures that time itself.
+  * Faster drawing of see-through text, shapes and cached rows: more frames and smoother scrolling in lists with translucent content.
+  * Fullscreen from the app: Super.SetFullscreen, IsFullscreen and FullscreenChanged on Windows, Mac and in the browser.
+  * SkiaShell BackText and HomeText: the nav bar's Back and Home buttons in your app's language.
+  * .NET 11 packages use MAUI 11.0.10.
   * Smoother recycled lists: drawing keeps full speed while rows are prepared ahead, also as the list grows (long list on a mid-range phone: 9% more frames drawn, slowest frame twice as fast)
   * Smoother scrolling of lists with rows of different heights: saved row images reuse GPU memory
   * Text labels drawn on different threads now work in parallel
