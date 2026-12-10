@@ -88,7 +88,7 @@ public class ImageLoadCancelTests
         }
     }
 
-    sealed class SlowServer : IDisposable
+    internal sealed class SlowServer : IDisposable
     {
         readonly HttpListener _server = new();
         readonly ConcurrentDictionary<string, int> _hits = new();
