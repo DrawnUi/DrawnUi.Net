@@ -61,6 +61,31 @@ public class ShellCustomBarsTests
         Assert.False(shell.CanGoBack);
     }
 
+    static IEnumerable<SkiaControl> All(SkiaControl control) =>
+        new[] { control }.Concat(control.Views.SelectMany(All));
+
+    [Fact]
+    public async Task BuiltInNavBar_ShowsTheAppsBackAndHomeText()
+    {
+        using var host = new HeadlessCanvasHost(400, 600, scale: 1f, background: Colors.Black);
+        var shell = new SkiaShell
+        {
+            BackText = "‹  Retour",
+            HomeText = "Accueil",
+            RootContent = Page(Colors.DarkBlue),
+            Routes = { ["details"] = _ => Page(Colors.DarkGreen) },
+        };
+        host.Canvas.Content = shell;
+        host.AdvanceFrames(6);
+
+        await Settle(host, shell.GoToAsync("details", animated: false));
+        var buttons = All(shell).OfType<SkiaButton>().ToList();
+        var back = Assert.Single(buttons, b => b.Text == "‹  Retour");
+        Assert.Equal("Retour", back.AccessibilityLabel);
+        Assert.Single(buttons, b => b.Text == "Accueil");
+        Assert.DoesNotContain(buttons, b => b.Text is "‹  Back" or "Home");
+    }
+
     [Fact]
     public async Task NavBarOff_ContentStartsAtTheTop()
     {
