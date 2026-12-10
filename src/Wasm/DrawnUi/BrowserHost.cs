@@ -125,6 +125,8 @@ public static partial class BrowserHost
             _watchingWindowFocus = true;
             JsWatchWindowFocus(active => _canvas?.SetWindowActive(active));
             JsWatchSystemTheme(dark => _canvas?.SetSystemTheme(dark ? global::DrawnUi.Views.SystemTheme.Dark : global::DrawnUi.Views.SystemTheme.Light));
+            JsWatchFullscreen(Super.ReportFullscreen);
+            Super.FullscreenHost = on => _ = SetPageFullscreen(on);
         }
     }
 
@@ -132,6 +134,25 @@ public static partial class BrowserHost
 
     [JSImport("watchSystemTheme", "drawnui-web")]
     private static partial void JsWatchSystemTheme([JSMarshalAs<JSType.Function<JSType.Boolean>>] Action<bool> onChanged);
+
+    [JSImport("watchFullscreen", "drawnui-web")]
+    private static partial void JsWatchFullscreen([JSMarshalAs<JSType.Function<JSType.Boolean>>] Action<bool> onChanged);
+
+    [JSImport("setPageFullscreen", "drawnui-web")]
+    private static partial Task<bool> JsSetPageFullscreen(bool enabled);
+
+    // Super.SetFullscreen: the page goes fullscreen; a refused request reports the state it stayed in
+    private static async Task SetPageFullscreen(bool on)
+    {
+        try
+        {
+            Super.ReportFullscreen(await JsSetPageFullscreen(on));
+        }
+        catch (Exception e)
+        {
+            Super.Log(e);
+        }
+    }
 
     [JSImport("watchWindowFocus", "drawnui-web")]
     private static partial void JsWatchWindowFocus([JSMarshalAs<JSType.Function<JSType.Boolean>>] Action<bool> onChanged);
