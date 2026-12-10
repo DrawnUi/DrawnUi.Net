@@ -2437,11 +2437,41 @@ namespace DrawnUi.Draw
         /// cut there) if that lies further toward the end than the current offset, so LoadMore starts as the fling
         /// begins instead of when it arrives. Same rule as DrawnUI for Rust and React.
         /// </summary>
-        static float LoadMoreReach(float offset, ScrollFlingAnimator fling)
+        float LoadMoreReach(float offset, ScrollFlingAnimator fling)
         {
             if (fling == null || !fling.IsRunning || fling.Parameters == null)
                 return offset;
-            return Math.Min(offset, fling.Parameters.ValueAt((float)fling.Speed));
+            var curve = fling.Parameters;
+            var reach = curve.ValueAt((float)fling.Speed);
+
+            // A fling toward the end also looks ahead by the distance it travels while a page loads, so a slow
+            // page is asked for early enough to arrive before the fling stops.
+            var pageMs = LoadMoreLatencyMs > 0 ? LoadMoreLatencyMs : _loadMorePageMs;
+            if (pageMs > 0 && curve.InitialVelocity < 0)
+                reach -= Math.Abs(curve.ValueAt(pageMs / 1000f) - curve.InitialValue);
+
+            return Math.Min(offset, reach);
+        }
+
+        // when the last LoadMore was asked (Stopwatch ticks, 0 = none pending) and how long its page took to land
+        long _loadMoreAskedTicks;
+        float _loadMorePageMs;
+
+        public static readonly BindableProperty LoadMoreLatencyMsProperty = BindableProperty.Create(nameof(LoadMoreLatencyMs),
+            typeof(float),
+            typeof(SkiaScroll),
+            0.0f);
+
+        /// <summary>
+        /// How long a LoadMore page takes to arrive, in milliseconds. During a fling toward the end, LoadMore is asked for
+        /// early enough that the page lands before the fling stops. 0 (default) = the time the previous page of this
+        /// scroll took (from the LoadMore call to its content changing); until one was measured, a fling asks when its
+        /// stop lies inside the LoadMore zone.
+        /// </summary>
+        public float LoadMoreLatencyMs
+        {
+            get { return (float)GetValue(LoadMoreLatencyMsProperty); }
+            set { SetValue(LoadMoreLatencyMsProperty, value); }
         }
 
         private void MarkLoadMoreDirection(LoadMoreDirection direction)
@@ -2899,7 +2929,7 @@ namespace DrawnUi.Draw
             if (LoadMoreCommand != null)
             {
                 if (_loadMoreBottomTriggeredAt != 0
-                    && Math.Abs(InternalViewportOffset.Units.Y - _loadMoreBottomTriggeredAt) > LoadMoreOffset + 100
+                    && Math.Abs(LoadMoreReach(InternalViewportOffset.Units.Y, _animatorFlingY) - _loadMoreBottomTriggeredAt) > LoadMoreOffset + 100
                     && (DateTime.Now - _loadMoreBottomTriggeredTime).TotalSeconds > 2
                     )
                 //we have scrolled out of the triggered loadMore by 100pts
@@ -2939,6 +2969,7 @@ namespace DrawnUi.Draw
                             // which would re-execute the command every frame
                             var triggeredAtY = InternalViewportOffset.Units.Y;
                             _loadMoreBottomTriggeredAt = triggeredAtY == 0 ? float.Epsilon : triggeredAtY;
+                            _loadMoreAskedTicks = Stopwatch.GetTimestamp();
                             MarkLoadMoreDirection(LoadMoreDirection.Bottom);
                             Debug.WriteLine("[SkiaScroll] LoadMoreCommand triggered via ShouldTriggerLoadMore");
                             LoadMoreCommand?.Execute(this);
