@@ -96,7 +96,7 @@ internal sealed partial class Scene3D
 
             var scene = new Scene3D
             {
-                Images = Array("images").Select(ReadImage).ToArray(),
+                Images = ReadImages(Array("images")),
                 Materials = Array("materials").Select(ReadMaterial).ToArray(),
                 Meshes = Array("meshes").Select(ReadMesh).ToArray(),
                 Skins = Array("skins").Select(ReadSkin).ToArray(),
@@ -119,6 +119,18 @@ internal sealed partial class Scene3D
             scene.Animations = Array("animations").Select(ReadAnimation).ToArray();
             scene.Finish();
             return scene;
+        }
+
+        /// <summary>The images, decoded side by side (most of a big file's read time); in order in the browser, which has one thread.</summary>
+        Image3D[] ReadImages(JsonElement[] images)
+        {
+            var read = new Image3D[images.Length];
+            if (OperatingSystem.IsBrowser() || images.Length < 2)
+                for (var i = 0; i < images.Length; i++)
+                    read[i] = ReadImage(images[i]);
+            else
+                Parallel.For(0, images.Length, i => read[i] = ReadImage(images[i]));
+            return read;
         }
 
         Image3D ReadImage(JsonElement image)

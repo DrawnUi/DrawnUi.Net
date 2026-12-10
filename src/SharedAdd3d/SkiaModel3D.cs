@@ -166,6 +166,15 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         LoadStateChanged?.Invoke(this, state);
     }
 
+    /// <summary>Tests: the thread that read the last file from <see cref="Source"/>.</summary>
+    internal static int ReadThread;
+
+    static Scene3D Read(byte[] bytes, out string problem)
+    {
+        ReadThread = System.Environment.CurrentManagedThreadId;
+        return Scene3D.Shared(bytes, out problem);
+    }
+
     async Task Load(string source, int version)
     {
         SetLoadState(LoadState3D.Loading);
@@ -193,7 +202,14 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         }
         Scene3D scene = null;
         if (bytes != null)
-            scene = Scene3D.Shared(bytes, out problem);
+        {
+            // Read on a pool thread, never the UI thread (a city's textures take most of a second on a phone);
+            // the browser has one thread and reads in place.
+            if (OperatingSystem.IsBrowser())
+                scene = Read(bytes, out problem);
+            else
+                (scene, problem) = await Task.Run(() => (Read(bytes, out var why), why));
+        }
         // The scene goes in before the next frame draws, on the drawing thread.
         SafeAction(() =>
         {

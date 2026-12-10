@@ -573,6 +573,47 @@ public class ViewerApiTests
         Assert.Empty(model.Animations);
     }
 
+    /// <summary>A UI thread's context: what it is handed runs only when the test thread pumps it.</summary>
+    sealed class UiContext : SynchronizationContext
+    {
+        readonly System.Collections.Concurrent.ConcurrentQueue<(SendOrPostCallback, object)> _queue = new();
+        public override void Post(SendOrPostCallback d, object state) => _queue.Enqueue((d, state));
+        public void Pump()
+        {
+            while (_queue.TryDequeue(out var work))
+                work.Item1(work.Item2);
+        }
+    }
+
+    [Fact]
+    public void Source_reads_the_file_off_the_ui_thread()
+    {
+        var before = SynchronizationContext.Current;
+        var ui = new UiContext();
+        SynchronizationContext.SetSynchronizationContext(ui);
+        try
+        {
+            using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);
+            var model = new SkiaModel3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill };
+            host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = { model } };
+            Frames(host, 2);
+            SkiaModel3D.ReadThread = 0;
+            model.Source = "Assets/Add3d/dragon.glb";
+            Until(host, () =>
+            {
+                ui.Pump();
+                return model.LoadState != LoadState3D.Loading;
+            });
+            Assert.Equal(LoadState3D.Ready, model.LoadState);
+            Assert.NotEqual(0, SkiaModel3D.ReadThread);
+            Assert.NotEqual(Environment.CurrentManagedThreadId, SkiaModel3D.ReadThread);
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(before);
+        }
+    }
+
     [Fact]
     public void TiltToPointer_leans_toward_the_finger_and_glides_home()
     {
