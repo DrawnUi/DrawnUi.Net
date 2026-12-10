@@ -39,9 +39,6 @@
         <MauiFont Include="Resources\Fonts\*" />
     </ItemGroup>
 
-    <ItemGroup>
-        <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
-    </ItemGroup>
 
     <!-- DrawnGame for the gallery pages and the 3D add-on; both bring DrawnUi.Maui with them. -->
     <ItemGroup>
