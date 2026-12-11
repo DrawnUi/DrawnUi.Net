@@ -853,22 +853,40 @@ internal sealed class Shadows3D
     /// The shadows of objects within <paramref name="lo"/>..<paramref name="hi"/> (field space) lit by
     /// <paramref name="lights"/> (field space; empty = the look's own key light, <paramref name="ownLight"/> toward
     /// it): a shadow map for the first directional light and the first spot. <paramref name="soft"/> 0 (hard) to 1;
-    /// <paramref name="ground"/> the floor's darkness, 0 = none.
+    /// <paramref name="ground"/> the floor's darkness, 0 = none. <paramref name="reach"/> &gt; 0: how far from the camera
+    /// (<paramref name="viewProj"/>) the sun's shadows go (<c>ShadowReach</c>); 0 = the sun's map covers the whole model.
     /// </summary>
-    public static Shadows3D Of(IReadOnlyList<Light> lights, Vector3 ownLight, Vector3 lo, Vector3 hi, float soft, float ground, in Matrix4x4 groundToWorld, int width, int height)
+    public static Shadows3D Of(IReadOnlyList<Light> lights, Vector3 ownLight, Vector3 lo, Vector3 hi, float soft, float ground, in Matrix4x4 groundToWorld, int width, int height, float reach = 0, in Matrix4x4 viewProj = default)
     {
         var center = (lo + hi) * 0.5f;
         var radius = MathF.Max((hi - lo).Length() * 0.5f, 1e-4f);
-        var map = Math.Clamp((int)System.Numerics.BitOperations.RoundUpToPowerOf2((uint)Math.Max(1, Math.Max(width, height) * 3 / 2)), 512, 2048);
+        // With a reach the sun's map covers what the camera sees up to it, when that is less than the model.
+        (Vector3 At, float R)? near = null;
+        if (reach > 0 && Matrix4x4.Invert(groundToWorld, out var field) && ReachSphere(viewProj, reach, field) is { } s && s.R < radius)
+            near = s;
+        // A reach's map covers far less than the model: 1024 is already sharper, and a quarter of the fill.
+        var map = Math.Clamp((int)System.Numerics.BitOperations.RoundUpToPowerOf2((uint)Math.Max(1, Math.Max(width, height) * 3 / 2)), 512, near != null ? 1024 : 2048);
         float Bias(float extent) => extent / map * 1.5f;
         static Vector3 Up(Vector3 d) => MathF.Abs(d.Z) < 0.95f ? Vector3.UnitZ : Vector3.UnitY;
         static Vector3 Unit(Vector3 v, Vector3 or) => v.LengthSquared() > 1e-12f ? Vector3.Normalize(v) : or;
         Caster Sun(Vector3 toLight, int light)
         {
             var l = Unit(toLight, Vector3.UnitZ);
-            var view = Matrix4x4.CreateLookAt(center + l * radius * 3, center, Up(l));
+            var (at, r) = near ?? (center, radius);
+            if (near != null)
+            {
+                // On whole texels of the map across the light: the shadows' edges hold still while the camera moves.
+                var turn = Matrix4x4.CreateLookAt(Vector3.Zero, -l, Up(l));
+                Matrix4x4.Invert(turn, out var back);
+                var texel = 2 * r / map;
+                var c = Vector3.Transform(at, turn);
+                at = Vector3.Transform(new Vector3(MathF.Round(c.X / texel) * texel, MathF.Round(c.Y / texel) * texel, c.Z), back);
+            }
+            // Back far enough toward the light to keep every caster of the model in the map.
+            var distance = MathF.Max(r * 3, Vector3.Dot(center - at, l) + radius + r * 0.5f);
+            var view = Matrix4x4.CreateLookAt(at + l * distance, at, Up(l));
             // Deep enough to reach the floor where long shadows fall.
-            return new Caster { Light = light, ViewProj = view * Math3D.OrthographicGl(-radius, radius, -radius, radius, radius * 0.5f, radius * 14), Bias = Bias(2 * radius) };
+            return new Caster { Light = light, ViewProj = view * Math3D.OrthographicGl(-r, r, -r, r, r * 0.5f, distance + r * 11), Bias = Bias(2 * r) };
         }
         Caster Spot(Vector3 position, Vector3 direction, float range, float outer, int light)
         {
@@ -917,6 +935,37 @@ internal sealed class Shadows3D
     }
 
     /// <summary>
+    /// The sphere (field space, <paramref name="field"/> from the camera's world) around what
+    /// <paramref name="viewProj"/> sees up to <paramref name="reach"/> from its camera; null for a camera without a place.
+    /// </summary>
+    static (Vector3 At, float R)? ReachSphere(in Matrix4x4 viewProj, float reach, in Matrix4x4 field)
+    {
+        var e = Math3D.Eye(viewProj);
+        if (e.W == 0 || reach <= 0 || !Matrix4x4.Invert(viewProj, out var inverse))
+            return null;
+        var eye = new Vector3(e.X, e.Y, e.Z);
+        Vector3 At(float x, float y, float z)
+        {
+            var p = Vector4.Transform(new Vector4(x, y, z, 1), inverse);
+            return new Vector3(p.X, p.Y, p.Z) / p.W;
+        }
+        var ahead = At(0, 0, 1) - eye;
+        ahead = ahead.LengthSquared() > 0 ? Vector3.Normalize(ahead) : Vector3.Zero;
+        float Depth(Vector3 p) => Vector3.Dot(p - eye, ahead);
+        var end = MathF.Min(reach, Depth(At(0, 0, 1)));
+        var center = Vector3.Transform(eye + ahead * end * 0.5f, field);
+        var radius = 0f;
+        foreach (var (x, y) in new[] { (-1f, -1f), (1f, -1f), (1f, 1f), (-1f, 1f) })
+        {
+            Vector3 n = At(x, y, -1), f = At(x, y, 1);
+            var t = Math.Clamp((end - Depth(n)) / MathF.Max(Depth(f) - Depth(n), 1e-6f), 0, 1);
+            radius = MathF.Max(radius, Vector3.Distance(Vector3.Transform(n, field), center));
+            radius = MathF.Max(radius, Vector3.Distance(Vector3.Transform(Vector3.Lerp(n, f, t), field), center));
+        }
+        return (center, radius);
+    }
+
+    /// <summary>
     /// The box around lo..hi moved by <paramref name="m"/>: the middle moved, the half sizes through the matrix's
     /// absolute values (the exact box of the moved corners for a matrix without projection), in floats: per object
     /// per frame, and the interpreter's vector calls are slow.
@@ -935,12 +984,13 @@ internal sealed class Shadows3D
     }
 }
 
-/// <summary>A control's shadows as set: on, the floor's darkness (0 = no floor), 0 = hard edges .. 1 = very soft.</summary>
+/// <summary>A control's shadows as set: on, the floor's darkness (0 = no floor), 0 = hard edges .. 1 = very soft, how far from the camera the sun's shadows go (0 = the whole model).</summary>
 internal struct ShadowSettings
 {
     public bool On;
     public float Ground;
     public float Soft;
+    public float Reach;
 
     public static ShadowSettings Default => new() { Ground = 0.35f, Soft = 0.5f };
 }

@@ -166,4 +166,25 @@ public class DaylightTests
         Assert.False(m.ViewProj(Camera(0.5f), out _));
         Assert.False(Mirror.Of(new MirrorFloor(0, 0.5f), Vector3.Zero, Vector3.One, Matrix4x4.Identity).ViewProj(Camera(4), out _));
     }
+
+    [Fact]
+    public void A_shadow_reach_puts_the_sun_map_around_what_the_camera_sees()
+    {
+        // As DrawnUI for Rust's test: a world 200 wide, a camera at its middle looking along x.
+        Vector3 lo = new(-100, -100, 0), hi = new(100, 100, 10), own = new(0.3f, 0.2f, 1);
+        var camera = Matrix4x4.CreateLookAt(new Vector3(0, 0, 2), new Vector3(10, 0, 2), Vector3.UnitZ) * Math3D.PerspectiveGl(Math3D.Radians(60), 1.5f, 0.1f, 1000);
+        Shadows3D Of(float reach, int width = 800, int height = 600) => Shadows3D.Of(Array.Empty<Light>(), own, lo, hi, 0.5f, 0, Matrix4x4.Identity, width, height, reach, camera);
+        static bool Inside(Matrix4x4 vp, Vector3 p)
+        {
+            var c = Vector4.Transform(new Vector4(p, 1), vp);
+            return MathF.Abs(c.X / c.W) <= 1 && MathF.Abs(c.Y / c.W) <= 1 && MathF.Abs(c.Z / c.W) <= 1;
+        }
+        Matrix4x4 whole = Of(0).Casters[0].ViewProj, near = Of(30).Casters[0].ViewProj;
+        Assert.True(Inside(whole, new Vector3(90, 90, 0)) && Inside(whole, new Vector3(20, 0, 0)));
+        Assert.True(Inside(near, new Vector3(20, 0, 0)) && Inside(near, new Vector3(1, 0, 0)), "what the camera sees near it");
+        Assert.True(!Inside(near, new Vector3(90, 90, 0)) && !Inside(near, new Vector3(-60, 0, 0)), "far parts and behind the camera are left out");
+        Assert.True(Inside(near, new Vector3(20, 0, 10)), "the tallest caster toward the sun stays in the map's depth");
+        Assert.Equal(whole, Of(5000).Casters[0].ViewProj);
+        Assert.Equal((2048, 1024), (Of(0, 1600, 900).Map, Of(30, 1600, 900).Map));
+    }
 }

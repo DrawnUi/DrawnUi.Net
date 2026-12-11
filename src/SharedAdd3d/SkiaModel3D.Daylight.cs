@@ -194,6 +194,14 @@ public partial class SkiaModel3D
     /// <summary>The shadows' edges, 0 hard to 1 very soft (0.5 by default).</summary>
     public float ShadowSoftness { get => _surface?.Shadows.Soft ?? 0.5f; set { Surface.Shadows.Soft = Math.Clamp(value, 0, 1); Update(); } }
 
+    /// <summary>
+    /// How far from the camera the sun's shadows go, in the model's units (0, the default = the whole model). For a big
+    /// world seen from inside (a town, a landscape): the sun's shadow map covers only what the camera sees up to this
+    /// distance, so those shadows are sharper and the shadow pass skips the parts of the model past it. Farther surfaces
+    /// show no sun shadow. Same as DrawnUI for Rust's <c>shadow_reach</c>.
+    /// </summary>
+    public float ShadowReach { get => _surface?.Shadows.Reach ?? 0; set { Surface.Shadows.Reach = MathF.Max(value, 0); Update(); } }
+
     /// <summary>Film-like highlights and contrast for bright scenes (<see cref="Add3d.ToneMapping.AcesFilmic"/>); None by default.</summary>
     public ToneMapping ToneMapping { get => _surface?.Tone ?? ToneMapping.None; set { Surface.Tone = value; Update(); } }
 
@@ -266,7 +274,8 @@ public partial class SkiaModel3D
         {
             var (lo, hi) = Shadows3D.Moved(field, _scene.BoundsMin, _scene.BoundsMax);
             Matrix4x4.Invert(field, out var toWorld);
-            shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, field), lo, hi, s.Shadows.Soft, s.Shadows.Ground, toWorld, w, h);
+            shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, field), lo, hi, s.Shadows.Soft, s.Shadows.Ground, toWorld, w, h,
+                s.Shadows.Reach, s.Shadows.Reach > 0 ? ViewCamera(w, h) : default);
         }
         var style = s.Style(this, look, outline, outlineColor, antialias, shadows);
         // The radius as a part of the model's size.
