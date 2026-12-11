@@ -559,6 +559,55 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     public void StopLayer(string name) => WithAnimation(name, 4);
 
     /// <summary>
+    /// Limits the layer playing this animation to these nodes (bones) and everything under them: a wing flap on the
+    /// wings while the main animation walks. No nodes lifts the limit. Set before or while it plays. False when the
+    /// scene has no such animation or a node is missing.
+    /// </summary>
+    public bool SetLayerMask(string name, params string[] nodes)
+    {
+        var scene = _scene;
+        var animation = scene?.AnimationNamed(name) ?? -1;
+        if (animation < 0)
+            return false;
+        bool[] mask = null;
+        if (nodes is { Length: > 0 })
+        {
+            var own = new bool[scene.Nodes.Length];
+            foreach (var node in nodes)
+            {
+                var i = scene.NodeNamed(node);
+                if (i < 0)
+                    return false;
+                own[i] = true;
+            }
+            mask = new bool[own.Length];
+            scene.Hidden(own, mask);
+        }
+        _player.Mix(animation).Mask = mask;
+        Changed();
+        return true;
+    }
+
+    /// <summary>How much of the layer playing this animation shows over what plays below, 0 to 1 (1 = all).</summary>
+    public bool SetLayerWeight(string name, float weight) => WithMix(name, m => m.Weight = weight);
+
+    /// <summary>
+    /// Adds the layer playing this animation to what plays below: its change from its own first frame (a breath or a
+    /// lean over any walk), as three.js' additive clips.
+    /// </summary>
+    public bool SetLayerAdditive(string name, bool additive) => WithMix(name, m => m.Additive = additive);
+
+    bool WithMix(string name, Action<LayerMix> set)
+    {
+        var i = _scene?.AnimationNamed(name) ?? -1;
+        if (i < 0)
+            return false;
+        set(_player.Mix(i));
+        Changed();
+        return true;
+    }
+
+    /// <summary>
     /// Glides the view (turn, tilt, zoom) back to the one the app set last through <see cref="Yaw"/>, <see cref="Pitch"/>
     /// and <see cref="Zoom"/>, in 300 ms; drags and pinches never change that home view.
     /// </summary>
