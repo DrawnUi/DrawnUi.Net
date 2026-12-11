@@ -7,7 +7,7 @@ namespace Add3dGallery;
 /// <c>?perf</c> = the top of the page at rest, <c>?perf=scroll</c> = the page scrolled down at a steady 600 pt/s,
 /// <c>?perf=list</c> = the 3D product list scrolled, <c>?perf=mobs</c> = 100 mobs on the field, scrolled to it
 /// (<c>?perf=mobsdrawn</c>: the same in the Drawn look, <c>?perf=mobs0</c>: the same place with no mobs),
-/// <c>?perf=city</c> / <c>?perf=sunset</c> = that screen of the Scenes tab, measured once its model is read,
+/// <c>?perf=city</c> / <c>?perf=sunset</c> (or slots, lights, studio, street, glow, motion, crowd) = that screen of the Scenes tab, measured once its model is read,
 /// <c>?perf=globe</c> = the turning globe with its pins at the top (<c>?perf=globechip</c>: with a pin's name chip open; <c>globechipraw</c>: the chip drawn live, not cached).
 /// Per frame: the CPU time of drawing (canvas WillDraw to WasDrawn: layout, drawing, the 3D GL calls; Skia's GPU flush
 /// comes after it), the managed bytes allocated on the UI thread from one frame to the next, and the frame interval.
@@ -95,7 +95,7 @@ public static class PerfProbe
             Tour(0);
             return;
         }
-        if (_mode is "city" or "sunset" or "cityplussunset")
+        if (_mode is "city" or "sunset" or "cityplussunset" or "slots" or "lights" or "studio" or "street" or "glow" or "motion" or "crowd")
         {
             IDrawnBase parent = _page.Parent;
             while (parent is SkiaControl control && parent is not GalleryRoot)

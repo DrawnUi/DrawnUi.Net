@@ -22,7 +22,7 @@ public partial class ShadersPage
     }
 
     SkiaLayout CityScreen() => Screen("Daylight city",
-        new SkiaModel3D
+        Sized(new SkiaModel3D
         {
             Source = CityUrl,
             Lights =
@@ -39,7 +39,7 @@ public partial class ShadersPage
             HorizontalOptions = LayoutOptions.Fill,
             HeightRequest = 620,
             FillGradient = Sky([Color.FromRgb(58, 110, 190), Color.FromRgb(120, 162, 215), Haze, Haze], [0, 0.22f, 0.42f, 1]),
-        }.View3D("A city from above in daylight, the camera drifting around downtown").Assign(out _city),
+        }.View3D("A city from above in daylight, the camera drifting around downtown").Assign(out _city), 0.6f, 420, 620),
         Switches(
             WeatherButton("Clear", 0), WeatherButton("Snow", 1), WeatherButton("Rain", 2),
             Toggle("Ambient occlusion", false, on => _city.AmbientOcclusion = on ? new AmbientOcclusion(0.02f, 1.5f) : null, 190)),
@@ -84,7 +84,7 @@ public partial class ShadersPage
     }
 
     SkiaLayout SunsetScreen() => Screen("Sunset",
-        new SkiaModel3D
+        Sized(new SkiaModel3D
         {
             Source = CityUrl,
             Lights =
@@ -101,7 +101,7 @@ public partial class ShadersPage
             HorizontalOptions = LayoutOptions.Fill,
             HeightRequest = 620,
             FillGradient = Sky([Color.FromRgb(40, 44, 92), Color.FromRgb(150, 96, 120), Glow, Glow], [0, 0.3f, 0.5f, 1]),
-        }.View3D("A street at sunset, the low sun shining between the towers").Assign(out _sunset),
+        }.View3D("A street at sunset, the low sun shining between the towers").Assign(out _sunset), 0.6f, 420, 620),
         Switches(Toggle("Light shafts", true, on => _sunset.LightShafts = on ? SunsetShafts : null)),
         "The sun's light through the gaps between the towers, drawn from the scene's depth at a quarter of the size.");
 }

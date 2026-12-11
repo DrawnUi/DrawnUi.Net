@@ -49,9 +49,16 @@ public partial class ShadersPage : SkiaLayer
                 }
             }.WithRowDefinitions("Auto,*"),
         };
-        // The order of the Rust example's tabs; the screens not ported yet are left out.
+        // The order of the Rust example's tabs.
+        Add(tabs, screens, "Slots", SlotsScreen(), SlotsFrame);
+        Add(tabs, screens, "Lights", LightsScreen(), LightsFrame);
+        Add(tabs, screens, "Studio", StudioScreen(), _ => { });
+        Add(tabs, screens, "Street", StreetScreen(), StreetCamera);
         Add(tabs, screens, "City", CityScreen(), CityCamera);
         Add(tabs, screens, "Sunset", SunsetScreen(), SunsetCamera);
+        Add(tabs, screens, "Glow", GlowScreen(), GlowCamera);
+        Add(tabs, screens, "Motion", MotionScreen(), MotionFrame);
+        Add(tabs, screens, "Crowd", CrowdScreen(), CrowdFrame);
         Show(0);
     }
 
@@ -97,8 +104,41 @@ public partial class ShadersPage : SkiaLayer
         .Concat((control is IWithContent { Content: SkiaControl content } ? new[] { content } : (IEnumerable<SkiaControl>)control.Views).SelectMany(Models3D));
 
     float _width;
+    readonly List<(SkiaControl View, float Ratio, float Min, float Max)> _sized = new();
 
-    /// <summary>The views of the city: landscape on a desktop, taller than wide on a phone so the towers still fill it (as the Rust example).</summary>
+    /// <summary>A view whose height follows the page's width, clamped (as the Rust example): landscape on a desktop, taller on a phone.</summary>
+    T Sized<T>(T view, float ratio, float min, float max) where T : SkiaControl
+    {
+        _sized.Add((view, ratio, min, max));
+        return view;
+    }
+
+    readonly List<(SkiaLayout Box, float Width, float Height)> _fitted = new();
+    readonly List<(SkiaLayout Row, float Width)> _tiles = new();
+
+    /// <summary>A demo field drawn at <paramref name="width"/> x <paramref name="height"/> points, scaled down as a whole on a narrower screen.</summary>
+    SkiaLayout Fitted(float width, float height, SkiaControl content)
+    {
+        var box = new SkiaLayout
+        {
+            WidthRequest = width, HeightRequest = height, HorizontalOptions = LayoutOptions.Center,
+            Children = { new RescalingLayout { LogicalWidth = width, LogicalHeight = height, Children = { content } } },
+        };
+        _fitted.Add((box, width, height));
+        return box;
+    }
+
+    /// <summary>A centered row of demo tiles <paramref name="width"/> points wide in all; a centered column when the screen is narrower.</summary>
+    SkiaLayout Tiles(float width, params SkiaControl[] tiles)
+    {
+        var row = new SkiaLayout { Type = LayoutType.Row, Spacing = 18, HorizontalOptions = LayoutOptions.Center, Children = tiles.ToList() };
+        _tiles.Add((row, width));
+        return row;
+    }
+
+    /// <summary>How much a field <paramref name="width"/> points wide is scaled to fit the page.</summary>
+    static float Fit(float page, float width) => MathF.Min(1, (page - 40) / width);
+
     protected override void OnMeasured()
     {
         base.OnMeasured();
@@ -106,9 +146,16 @@ public partial class ShadersPage : SkiaLayer
         if (width <= 0 || float.IsInfinity(width) || width == _width)
             return;
         _width = width;
-        var height = Math.Clamp((width - 40) * 0.6f, 420, 620);
-        foreach (var model in _screens.SelectMany(s => Models3D(s.Screen)))
-            model.HeightRequest = height;
+        foreach (var (view, ratio, min, max) in _sized)
+            view.HeightRequest = Math.Clamp((width - 40) * ratio, min, max);
+        foreach (var (box, w, h) in _fitted)
+        {
+            var k = Fit(width, w);
+            box.WidthRequest = MathF.Round(w * k);
+            box.HeightRequest = MathF.Round(h * k);
+        }
+        foreach (var (row, w) in _tiles)
+            row.Type = Fit(width, w) < 1 ? LayoutType.Column : LayoutType.Row;
     }
 
     /// <summary>The page shows or hides as a whole: its shown screen's camera with it.</summary>
