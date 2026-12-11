@@ -371,8 +371,12 @@ internal sealed unsafe partial class Renderer3D
     Program3D Get(Slots slots)
     {
         var p = Start(slots ?? Slots.Empty);
-        if (p.Ready)
-            return p;
+        // the lookups below capture p: kept in their own method, so the call on every draw allocates nothing
+        return p.Ready ? p : Finish(p);
+    }
+
+    static Program3D Finish(Program3D p)
+    {
         p.Ready = true;
         int ok;
         Gl.glGetProgramiv(p.Id, LINK_STATUS, &ok);
@@ -940,31 +944,32 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>What the depth maps show: the lights' matrices, and per object its scene, the places of its nodes and what is hidden.</summary>
     internal static long ShadowKey(Caster[] casters, RenderItem[] items, int count)
     {
-        var h = new HashCode();
-        void Matrix(in Matrix4x4 m)
+        // FNV-1a over the raw bits: no generic calls, nothing allocated (the WebAssembly interpreter boxes
+        // HashCode.Add's values), one multiply per 4 bytes.
+        var h = 14695981039346656037UL;
+        static void Mix(ref ulong h, int v) => h = (h ^ (uint)v) * 1099511628211UL;
+        static void Bits(ref ulong h, ReadOnlySpan<int> bits)
         {
-            h.Add(m.M11); h.Add(m.M12); h.Add(m.M13); h.Add(m.M14);
-            h.Add(m.M21); h.Add(m.M22); h.Add(m.M23); h.Add(m.M24);
-            h.Add(m.M31); h.Add(m.M32); h.Add(m.M33); h.Add(m.M34);
-            h.Add(m.M41); h.Add(m.M42); h.Add(m.M43); h.Add(m.M44);
+            foreach (var v in bits)
+                Mix(ref h, v);
         }
         foreach (var c in casters)
-            Matrix(c.ViewProj);
+            Bits(ref h, MemoryMarshal.Cast<Matrix4x4, int>(new ReadOnlySpan<Matrix4x4>(in c.ViewProj)));
         for (var o = 0; o < count; o++)
         {
-            var item = items[o];
-            h.Add(RuntimeHelpers.GetHashCode(item.Scene));
-            h.Add(item.Blob);
-            foreach (var m in item.Pose)
-                Matrix(m);
-            foreach (var hidden in item.Hidden)
-                h.Add(hidden);
+            ref readonly var item = ref items[o];
+            Mix(ref h, RuntimeHelpers.GetHashCode(item.Scene));
+            Mix(ref h, item.Blob ? 1 : 0);
+            if (item.Pose != null)
+                Bits(ref h, MemoryMarshal.Cast<Matrix4x4, int>(item.Pose.AsSpan()));
+            if (item.Hidden != null)
+                foreach (var hidden in item.Hidden)
+                    Mix(ref h, hidden ? 1 : 0);
             if (item.Materials != null)
                 foreach (var m in item.Materials)
-                    h.Add(m.Hidden);
+                    Mix(ref h, m.Hidden ? 1 : 0);
         }
-        // ponytail: a 32-bit hash; a collision keeps last frame's shadows one frame longer.
-        return h.ToHashCode();
+        return (long)h;
     }
 
     /// <summary>

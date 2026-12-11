@@ -362,6 +362,8 @@ public partial class GalleryPage : DrawnGame
                                 new SkiaScene3D
                                     {
                                         Tilt = 30,
+                                        // Shadows on the ground: map shadows on desktop, round blob shadows on phones (Add3dSettings.Shadows).
+                                        Shadows = true,
                                         HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill,
                                     }
                                     .Model("slime", Theme.Mob)
@@ -496,7 +498,8 @@ public partial class GalleryPage : DrawnGame
     {
         var scroll = list ? _listScroll : _scroll;
         var range = MathF.Max(1, (float)(scroll.ContentSize.Units.Height - scroll.Viewport.Units.Height));
-        var at = travel < 0 ? range : travel % (2 * range);
+        // travel < 0: the mobs' field in view, as near the page's end as it shows on a tall window too
+        var at = travel < 0 ? MathF.Max(0, range - 500) : travel % (2 * range);
         scroll.ScrollTo(0, -(at < range ? at : 2 * range - at), 0, true);
     }
 
