@@ -109,6 +109,16 @@ public class Model3DSceneTests
     }
 
     [Fact]
+    public void A_skin_over_the_cap_is_told_once()
+    {
+        var scene = Scene3D.Assemble(System.Array.Empty<Node3D>(), System.Array.Empty<Primitive3D[]>(), System.Array.Empty<Material3D>());
+        scene.Skins = new[] { new Skin3D { Joints = new int[300] }, new Skin3D { Joints = new int[88] } };
+        Assert.True(scene.OverJoints(0, 256));
+        Assert.False(scene.OverJoints(0, 256));
+        Assert.False(scene.OverJoints(1, 256));
+    }
+
+    [Fact]
     public void The_same_bytes_are_read_once()
     {
         var a = Scene3D.Shared(Add3dAssets.Dragon, out _);

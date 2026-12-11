@@ -140,6 +140,20 @@ internal sealed partial class Scene3D
     public Animation3D[] Animations = Array.Empty<Animation3D>();
     /// <summary>Node indices with every parent before its children.</summary>
     public int[] Order;
+    /// <summary>What the logs call it: its url, else the glTF scene's name.</summary>
+    public string Name = "a glTF model";
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Skin3D, object> TooManyJoints = new();
+
+    /// <summary>Says once per skin that it has more joints than the renderer moves: the joints past <paramref name="cap"/> stay at rest.</summary>
+    internal bool OverJoints(int skin, int cap)
+    {
+        var s = Skins[skin];
+        if (s.Joints.Length <= cap || !TooManyJoints.TryAdd(s, null))
+            return false;
+        DrawnUi.Draw.Super.Log($"[SkiaModel3D] {Name} has a skin of {s.Joints.Length} joints, this GPU moves {cap}: the joints past them stay at rest");
+        return true;
+    }
     /// <summary>The scene's box at rest.</summary>
     public Vector3 BoundsMin, BoundsMax;
     /// <summary>The box around the model at rest and through all its animations: what a viewer's camera fits.</summary>

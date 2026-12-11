@@ -96,6 +96,7 @@ internal sealed partial class Scene3D
 
             var scene = new Scene3D
             {
+                Name = Array("scenes").Select(s => Str(s, "name")).FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? "a glTF model",
                 Images = ReadImages(Array("images")),
                 Materials = Array("materials").Select(ReadMaterial).ToArray(),
                 Meshes = Array("meshes").Select(ReadMesh).ToArray(),

@@ -2483,6 +2483,7 @@ internal sealed unsafe class VulkanRenderer3D
                     {
                         // Only the skin's joints, made in place: glTF's joint indices stay below the skin's count,
                         // so the rest of the bound range is never read.
+                        scene.OverJoints(node.Skin, MaxJoints);
                         var n = Math.Min(scene.Skins[node.Skin].Joints.Length, MaxJoints);
                         var at = Reserve(n * 64);
                         scene.JointMatrices(node.Skin, item.Pose, MemoryMarshal.Cast<byte, Matrix4x4>(_staging.AsSpan(at, n * 64)));

@@ -1823,6 +1823,7 @@ internal sealed unsafe partial class Renderer3D
                         if (!r._jointAt.TryGetValue(JointKey(o, node.Skin), out var row))
                         {
                             row = r._jointFloats / 16;
+                            scene.OverJoints(node.Skin, MaxJoints);
                             var n = scene.JointMatrices(node.Skin, item.Pose, r._joints);
                             if (r._jointData.Length < r._jointFloats + n * 16)
                                 Array.Resize(ref r._jointData, Math.Max(r._jointData.Length * 2, r._jointFloats + n * 16));
@@ -1954,7 +1955,10 @@ internal sealed unsafe partial class Renderer3D
                         nodeSet = program;
                         var model = skinned ? Matrix4x4.Identity : item.Pose[i];
                         if (skinned && jointCount < 0)
+                        {
+                            scene.OverJoints(node.Skin, GlJoints());
                             jointCount = scene.JointMatrices(node.Skin, item.Pose, r._joints);
+                        }
                         if (skinned)
                             fixed (Matrix4x4* j = r._joints)
                                 Gl.glUniformMatrix4fv(u.Joints, Math.Min(jointCount, GlJoints()), 0, (float*)j);

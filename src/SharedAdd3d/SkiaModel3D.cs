@@ -209,6 +209,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
                 scene = Read(bytes, out problem);
             else
                 (scene, problem) = await Task.Run(() => (Read(bytes, out var why), why));
+            if (scene != null)
+                scene.Name = source;
         }
         // The scene goes in before the next frame draws, on the drawing thread.
         SafeAction(() =>
