@@ -2027,11 +2027,9 @@ public partial class SkiaControl
     /// <param name="drawingRect">normally equal to DrawingRect</param>
     public virtual void DrawDirectInternal(DrawingContext context, SKRect drawingRect)
     {
-        // NO CACHE, DIRECT PAINT
-        var destination = context.Destination;
-
+        // NO CACHE, DIRECT PAINT: post-renderers get the control's own area, as when it is cached
         var clone = AddPaintArguments(context).WithDestination(drawingRect);
-        DrawWithClipAndTransforms(clone, drawingRect, true, true, (control: this, destination),
+        DrawWithClipAndTransforms(clone, drawingRect, true, true, (control: this, destination: drawingRect),
             static (ctx, s) => s.control.PaintDirect(ctx, s.destination));
     }
 
