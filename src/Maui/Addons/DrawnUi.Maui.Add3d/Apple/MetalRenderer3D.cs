@@ -24,8 +24,11 @@ namespace DrawnUi.Add3d;
 internal sealed unsafe class MetalRenderer3D
 {
     const int MaxJoints = 64;
-    /// <summary>Where a uniform block may start in the frame's buffer (Metal's constant buffer offsets on Mac need 256).</summary>
-    const int Align = 256;
+    /// <summary>
+    /// Where a uniform block may start in the frame's buffer: 16 (the blocks' own float4 alignment) on Apple GPUs, whose
+    /// constant buffer offsets need 4 (Metal Feature Set Tables), else 256.
+    /// </summary>
+    int _align = 256;
     /// <summary>The vertex streams: positions, normals, texture coordinates, joints, weights, outline normals, tangents.</summary>
     const int Streams = 7;
     static readonly int[] Sizes = { 3, 3, 2, 4, 4, 3, 4 };
@@ -243,7 +246,6 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
     Program _blob;
     readonly List<FrameBuffer> _frames = new();
-    readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
     // A frame's draws, uniforms and textures before they go to its buffer (kept: no allocation per frame).
     readonly List<DrawCall> _draws = new();
     byte[] _staging = new byte[64 * 1024];
@@ -438,6 +440,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         _device = device.Handle;
         _mtl = device;
+        _align = device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
         _colorTextures.Clear();
@@ -1146,18 +1149,25 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Appends <paramref name="count"/> bytes at the next offset a uniform block may start at; their offset.</summary>
     uint Push(int count)
     {
-        var at = (_used + Align - 1) & ~(Align - 1);
-        if (at + count > _staging.Length)
-            Array.Resize(ref _staging, Math.Max(_staging.Length * 2, at + count));
-        _staging.AsSpan(_used, at + count - _used).Clear();
-        _used = at + count;
+        var at = Reserve(count);
+        _staging.AsSpan(at, count).Clear();
         return (uint)at;
     }
 
     uint Push(ReadOnlySpan<byte> data)
     {
-        var at = Push(data.Length);
-        data.CopyTo(_staging.AsSpan((int)at));
+        var at = Reserve(data.Length);
+        data.CopyTo(_staging.AsSpan(at));
+        return (uint)at;
+    }
+
+    /// <summary>As <see cref="Push(int)"/>, the bytes left as they are: for the caller to write them all.</summary>
+    int Reserve(int count)
+    {
+        var at = (_used + _align - 1) & ~(_align - 1);
+        if (at + count > _staging.Length)
+            Array.Resize(ref _staging, Math.Max(_staging.Length * 2, at + count));
+        _used = at + count;
         return at;
     }
 
@@ -1716,10 +1726,12 @@ internal sealed unsafe class MetalRenderer3D
                     joints = 0;
                     if (skinned)
                     {
-                        var n = scene.JointMatrices(node.Skin, item.Pose, _joints);
-                        for (var j = n; j < MaxJoints; j++)
-                            _joints[j] = Matrix4x4.Identity;
-                        joints = Push(MemoryMarshal.AsBytes(_joints.AsSpan()));
+                        // Only the skin's joints, made in place: glTF's joint indices stay below the skin's count,
+                        // so the rest of the bound range is never read.
+                        var n = Math.Min(scene.Skins[node.Skin].Joints.Length, MaxJoints);
+                        var at = Reserve(n * 64);
+                        scene.JointMatrices(node.Skin, item.Pose, MemoryMarshal.Cast<byte, Matrix4x4>(_staging.AsSpan(at, n * 64)));
+                        joints = (uint)at;
                     }
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
@@ -1834,7 +1846,8 @@ internal sealed unsafe class MetalRenderer3D
     /// </summary>
     void Record(IMTLCommandQueue queue, MtlTarget t, int casting, bool drawMaps, int w, int h, Picking picking)
     {
-        var frame = NextFrame(_used);
+        // Room past the last bytes for a joints block's whole declared array (it may end shorter).
+        var frame = NextFrame(_used + MaxJoints * 64);
         fixed (byte* src = _staging)
             Buffer.MemoryCopy(src, (void*)frame.Buffer.Contents, (long)frame.Buffer.Length, _used);
         frame.Busy = true;
