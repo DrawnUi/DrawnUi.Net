@@ -191,6 +191,13 @@ public partial class SkiaScene3D
     /// <summary>The shadows' edges, 0 hard to 1 very soft (0.5 by default).</summary>
     public float ShadowSoftness { get => _surface?.Shadows.Soft ?? 0.5f; set { Surface.Shadows.Soft = Math.Clamp(value, 0, 1); Update(); } }
 
+    /// <summary>
+    /// How far from the camera the sun's shadows go, in points (0, the default = every object). For a big field seen from
+    /// close: the sun's shadow map covers only what the camera sees up to this distance, so those shadows are sharper and
+    /// objects past it cast none. Same as DrawnUI for Rust's <c>shadow_reach</c>.
+    /// </summary>
+    public float ShadowReach { get => _surface?.Shadows.Reach ?? 0; set { Surface.Shadows.Reach = MathF.Max(value, 0); Update(); } }
+
     /// <summary>Film-like highlights and contrast for bright scenes; None by default.</summary>
     public ToneMapping ToneMapping { get => _surface?.Tone ?? ToneMapping.None; set { Surface.Tone = value; Update(); } }
 
@@ -211,6 +218,12 @@ public partial class SkiaScene3D
 
     /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
+
+    /// <summary>
+    /// A polished floor under the objects that mirrors them, on the ground the lowest one stands on; null = none (the
+    /// default). Drawn on GL, Vulkan and Metal.
+    /// </summary>
+    public MirrorFloor? MirrorFloor { get => _surface?.MirrorFloor; set { Surface.MirrorFloor = value; Update(); } }
 
     /// <summary>
     /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
@@ -311,11 +324,9 @@ public partial class SkiaScene3D
         return _blobs;
     }
 
-    Shadows3D ShadowsOf(int count, int w, int h)
+    /// <summary>The box around the visible objects on the ground (x across, y down the field, z height); null without any.</summary>
+    (Vector3 Lo, Vector3 Hi, Object3D First)? GroundBounds()
     {
-        // Blob objects draw nothing into the maps: without any other caster there are none.
-        if (Quality != ShadowQuality3D.Maps || _objects.All(o => !o.Visible || Blobbed(o)))
-            return null;
         Vector3 lo = new(float.MaxValue), hi = new(float.MinValue);
         Object3D first = null;
         foreach (var o in _objects)
@@ -327,21 +338,30 @@ public partial class SkiaScene3D
             lo = Vector3.Min(lo, a);
             hi = Vector3.Max(hi, b);
         }
-        if (first == null)
+        return first == null ? null : (lo, hi, first);
+    }
+
+    Shadows3D ShadowsOf(int count, int w, int h, in Matrix4x4 viewProj)
+    {
+        // Blob objects draw nothing into the maps: without any other caster there are none.
+        if (Quality != ShadowQuality3D.Maps || _objects.All(o => !o.Visible || Blobbed(o)) || GroundBounds() is not { } box)
             return null;
         // A ground point (x, y) is where an object standing there has its foot: the world point (x, -y, y); height
         // goes along an object's tilted up.
         var groundToWorld = GroundToWorld();
         var s = Surface;
-        return Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(first)), lo, hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h);
+        return Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(box.First)), box.Lo, box.Hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h,
+            s.Shadows.Reach, viewProj);
     }
 
     RenderStyle DaylightStyle(float outline, int count, int w, int h, in Matrix4x4 viewProj)
     {
         var s = Surface;
         s.BeforeRender(_frameNanos, Superview);
-        var style = s.Style(this, _look, outline, _outlineColor, _antialias, ShadowsOf(count, w, h));
+        var style = s.Style(this, _look, outline, _outlineColor, _antialias, ShadowsOf(count, w, h, viewProj));
         style.Blobs = BlobsOf(viewProj);
+        if (s.MirrorFloor is { } mirror && GroundBounds() is { } box)
+            style.Mirror = Mirror.Of(mirror, box.Lo, box.Hi, GroundToWorld());
         // The radius as a part of the scene's size on screen, in its units (points).
         if (style.AmbientOcclusion is { } ao)
             style.AoRadius = ao.Radius * MathF.Sqrt(w * w + h * h) / (float)Math.Max(RenderingScale, 0.01);

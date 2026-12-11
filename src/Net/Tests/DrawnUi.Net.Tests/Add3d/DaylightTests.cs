@@ -168,6 +168,26 @@ public class DaylightTests
     }
 
     [Fact]
+    public void A_layers_mirror_floor_is_its_ground_under_every_object()
+    {
+        // SkiaScene3D's ground at a 15 degree tilt: (x, y) on the ground is the world (x, -y, y), height along the tilted up.
+        var t = Math3D.Radians(15);
+        var groundToWorld = new Matrix4x4(1, 0, 0, 0, 0, -1, 1, 0, 0, MathF.Cos(t), MathF.Sin(t), 0, 0, 0, 0, 1);
+        Vector3 lo = new(10, 10, 0), hi = new(600, 400, 30);
+        var m = Mirror.Of(new MirrorFloor(), lo, hi, groundToWorld);
+        foreach (var (x, y) in new[] { (10f, 10f), (600f, 400f), (300f, 50f) })
+        {
+            var foot = Vector3.Transform(new Vector3(x, y, 0), groundToWorld);
+            Assert.True(MathF.Abs(Vector4.Dot(m.Plane, new Vector4(foot, 1))) < 1e-3f, $"the foot at ({x}, {y}) is off the floor");
+            // An object's top shows under the floor, in its own foot's place.
+            var top = Vector3.Transform(new Vector3(x, y, 20), groundToWorld);
+            var seen = Vector3.Transform(top, m.Matrix);
+            Assert.True((seen - Vector3.Transform(new Vector3(x, y, -20), groundToWorld)).Length() < 1e-3f, $"mirrored: {seen}");
+            Assert.True(Vector4.Dot(m.Plane, new Vector4(top, 1)) > 0 && Vector4.Dot(m.Plane, new Vector4(seen, 1)) < 0);
+        }
+    }
+
+    [Fact]
     public void A_shadow_reach_puts_the_sun_map_around_what_the_camera_sees()
     {
         // As DrawnUI for Rust's test: a world 200 wide, a camera at its middle looking along x.

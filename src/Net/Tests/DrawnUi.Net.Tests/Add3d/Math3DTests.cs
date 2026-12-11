@@ -110,6 +110,59 @@ public class Math3DTests
         Assert.True(drawnCount > 200 && culled > 200, $"drawn {drawnCount}, culled {culled}");
     }
 
+    /// <summary>
+    /// The same for a skinned mesh placed by two joints that move apart: every vertex a weighted mean of its joints' moves
+    /// of it (as the vertex shader skins), the surface kept wherever one lands inside the pass, and characters off screen
+    /// culled (port of Rust's skinned culling test).
+    /// </summary>
+    [Fact]
+    public void Culling_keeps_every_skinned_surface_its_pass_draws()
+    {
+        var scene = new Model3D().Part("body", Mesh3D.Cylinder(0.3f, 1), DrawnUi.Draw.Colors.White).ToScene();
+        var node = Array.FindIndex(scene.Nodes, n => n.Mesh >= 0);
+        var primitive = scene.Meshes[scene.Nodes[node].Mesh][0];
+        int[] joints = { scene.Nodes.Length, scene.Nodes.Length + 1 };
+        scene.Nodes = scene.Nodes.Concat(new[] { new Node3D { Name = "hips" }, new Node3D { Name = "hand" } }).ToArray();
+        scene.Skins = new[] { new Skin3D { Joints = joints, InverseBind = new[] { Matrix4x4.Identity, Matrix4x4.CreateTranslation(0, -0.8f, 0) } } };
+        scene.Nodes[node].Skin = 0;
+        primitive.Joints = primitive.Positions.Select(_ => new Vector4(0, 1, 0, 0)).ToArray();
+        primitive.Weights = primitive.Positions.Select(v => { var w = Math.Clamp(v.Y + 0.5f, 0, 1); return new Vector4(1 - w, w, 0, 0); }).ToArray();
+        var random = new Random(11);
+        float R(float a, float b) => a + (b - a) * random.NextSingle();
+        Quaternion Turn() => Quaternion.CreateFromYawPitchRoll(R(-3, 3), R(-3, 3), R(-3, 3));
+        Vector3 Place(float s) => new(R(-s, s), R(-s, s), R(-s, s));
+        int drawnCount = 0, culled = 0;
+        for (var n = 0; n < 4000; n++)
+        {
+            Frustum3D.NewFrame();
+            var field = Matrix4x4.CreateFromQuaternion(Turn()) * Matrix4x4.CreateTranslation(Place(6));
+            var poses = Enumerable.Repeat(Matrix4x4.Identity, scene.Nodes.Length).ToArray();
+            // The node's own place is ignored for a skinned mesh: only its joints count.
+            poses[node] = Matrix4x4.CreateTranslation(Place(30));
+            var hips = Matrix4x4.CreateScale(R(0.5f, 2)) * Matrix4x4.CreateFromQuaternion(Turn()) * Matrix4x4.CreateTranslation(Place(6));
+            poses[joints[0]] = hips;
+            poses[joints[1]] = Matrix4x4.CreateFromQuaternion(Turn()) * Matrix4x4.CreateTranslation(Place(3)) * hips;
+            var shadow = R(0, 1) < 0.5f;
+            var view = Matrix4x4.CreateLookAt(Place(12) + new Vector3(0, 0, 15), Vector3.Zero, Vector3.UnitY);
+            var vp = view * (shadow ? Math3D.OrthographicGl(-4, 4, -4, 4, 1, 40) : Math3D.PerspectiveGl(0.8f, 1.5f, 0.5f, 60));
+            var item = new RenderItem { Scene = scene, Pose = poses, Hidden = new bool[poses.Length], Field = field };
+            var moves = new[] { scene.Skins[0].InverseBind[0] * poses[joints[0]], scene.Skins[0].InverseBind[1] * poses[joints[1]] };
+            var drawn = primitive.Positions.Zip(primitive.Weights).Any(pw =>
+            {
+                var world = Vector4.Transform(new Vector4(pw.First, 1), moves[0]) * pw.Second.X + Vector4.Transform(new Vector4(pw.First, 1), moves[1]) * pw.Second.Y;
+                var c = Vector4.Transform(world, (shadow ? field : Matrix4x4.Identity) * vp);
+                return c.W > 0 && MathF.Abs(c.X) <= c.W && MathF.Abs(c.Y) <= c.W && MathF.Abs(c.Z) <= c.W;
+            });
+            var keep = new Frustum3D(vp).MayShow(item, node, primitive, shadow);
+            Assert.True(!drawn || keep, $"culled a skinned surface its {(shadow ? "shadow" : "scene")} pass draws");
+            if (drawn)
+                drawnCount++;
+            else if (!keep)
+                culled++;
+        }
+        Assert.True(drawnCount > 200 && culled > 200, $"drawn {drawnCount}, culled {culled}");
+    }
+
     /// <summary>A slot's children, iMaterialImage and the environment never share a GL texture unit (children from 1, environment rough bands on 8).</summary>
     [Fact]
     public void Slot_children_stay_under_the_environment_units()

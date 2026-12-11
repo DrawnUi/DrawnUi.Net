@@ -1043,6 +1043,7 @@ internal sealed unsafe partial class Renderer3D
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         Picks.Clear();
+        Frustum3D.NewFrame();
         if (gr == null || w <= 0 || h <= 0)
             return null;
         if (gr.Backend != GRBackend.OpenGL)

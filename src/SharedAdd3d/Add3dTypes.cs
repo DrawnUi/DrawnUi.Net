@@ -176,17 +176,24 @@ public readonly record struct MirrorFloor(float Strength = 0.35f, float Fade = 0
 /// </summary>
 internal readonly record struct Mirror(Matrix4x4 Matrix, Vector4 Plane, Vector2 Fade)
 {
-    /// <summary>The floor at the bottom of the model's bounds in ground space (<paramref name="lo"/>, <paramref name="hi"/>, z up).</summary>
+    /// <summary>
+    /// The floor at the bottom of the objects' bounds in ground space (<paramref name="lo"/>, <paramref name="hi"/>, z up).
+    /// The objects show flipped along their own up (a layer's objects lean toward the viewer: their up is not the floor's
+    /// normal), the plane is the ground's, the fade a part of the objects' height. Same as DrawnUI for Rust's mirror_of.
+    /// </summary>
     public static Mirror Of(MirrorFloor m, Vector3 lo, Vector3 hi, in Matrix4x4 groundToWorld)
     {
         var reflect = Matrix4x4.CreateScale(1, 1, -1) * Matrix4x4.CreateTranslation(0, 0, 2 * lo.Z);
         var c = (lo + hi) * 0.5f;
         var foot = Vector3.Transform(new Vector3(c.X, c.Y, lo.Z), groundToWorld);
         var up = Vector3.Transform(new Vector3(c.X, c.Y, hi.Z), groundToWorld) - foot;
-        var n = up.LengthSquared() > 0 ? Vector3.Normalize(up) : Vector3.UnitZ;
+        var n = Vector3.Cross(new Vector3(groundToWorld.M11, groundToWorld.M12, groundToWorld.M13), new Vector3(groundToWorld.M21, groundToWorld.M22, groundToWorld.M23));
+        n = n.LengthSquared() > 1e-12f ? Vector3.Normalize(n) : up.LengthSquared() > 0 ? Vector3.Normalize(up) : Vector3.UnitZ;
+        if (Vector3.Dot(n, up) < 0)
+            n = -n;
         Matrix4x4.Invert(groundToWorld, out var worldToGround);
         return new Mirror(worldToGround * reflect * groundToWorld, new Vector4(n, -Vector3.Dot(n, foot)),
-            new Vector2(Math.Clamp(m.Strength, 0, 1), 1 / (MathF.Max(m.Fade, 0.01f) * MathF.Max(up.Length(), 1e-4f))));
+            new Vector2(Math.Clamp(m.Strength, 0, 1), 1 / (MathF.Max(m.Fade, 0.01f) * MathF.Max(Vector3.Dot(up, n), 1e-4f))));
     }
 
     /// <summary>The camera mirrored across the floor; false while the camera is below the floor or nothing is mirrored.</summary>
@@ -529,20 +536,81 @@ internal readonly struct Frustum3D
 
     /// <summary>
     /// Whether primitive <paramref name="p"/> of <paramref name="item"/>'s node <paramref name="node"/> may show in this
-    /// frustum. A skinned mesh is placed by its joints: always kept. A shadow map's pass places objects in the lights'
-    /// space (the item's field, as the vertex shader does): its planes are tested there.
+    /// frustum. A skinned mesh is placed by its joints: its sphere around where its joints take it (<see cref="SkinSphere"/>).
+    /// A shadow map's pass places objects in the lights' space (the item's field, as the vertex shader does): its planes
+    /// are tested there.
     /// </summary>
     public bool MayShow(in RenderItem item, int node, Primitive3D p, bool shadow)
     {
         var scene = item.Scene;
+        Matrix4x4 pose;
+        Vector3 center;
+        float radius;
         if (scene.Nodes[node].Skin >= 0 && scene.Nodes[node].Skin < scene.Skins.Length)
-            return true;
-        var pose = shadow ? item.Pose[node] * item.Field : item.Pose[node];
-        var (center, radius) = p.Sphere;
+        {
+            // Placed by its joints, in the world: the shadow pass's field space around it.
+            var s = SkinSphere(item, node);
+            if (s.W < 0)
+                return true;
+            (center, radius, pose) = (new Vector3(s.X, s.Y, s.Z), s.W, shadow ? item.Field : Matrix4x4.Identity);
+        }
+        else
+        {
+            pose = shadow ? item.Pose[node] * item.Field : item.Pose[node];
+            (center, radius) = p.Sphere;
+        }
         var at = Vector3.Transform(center, pose);
         var r = -radius * MathF.Max(new Vector3(pose.M11, pose.M12, pose.M13).Length(), MathF.Max(new Vector3(pose.M21, pose.M22, pose.M23).Length(), new Vector3(pose.M31, pose.M32, pose.M33).Length()));
         static float D(Vector4 plane, Vector3 at) => plane.X * at.X + plane.Y * at.Y + plane.Z * at.Z + plane.W;
         return D(_left, at) >= r && D(_right, at) >= r && D(_bottom, at) >= r && D(_top, at) >= r && D(_near, at) >= r && D(_far, at) >= r;
+    }
+
+    [ThreadStatic] static Dictionary<(Matrix4x4[] Pose, int Node), Vector4> _skinSpheres;
+
+    /// <summary>Forgets the skinned spheres of the frame before: poses are new each frame.</summary>
+    public static void NewFrame() => _skinSpheres?.Clear();
+
+    /// <summary>
+    /// The world sphere (xyz, radius w) around skinned node <paramref name="node"/>'s mesh in <paramref name="item"/>'s
+    /// pose, made once a frame; w &lt; 0 = unknown (keep it). A skinned vertex is a weighted mean of its joints' moves of
+    /// it, so it lies in the box around the mesh's sphere at rest moved by each joint of the skin. Same as DrawnUI for
+    /// Rust's skinned_sphere.
+    /// </summary>
+    // ponytail: every joint of the skin for every primitive of the mesh; per-primitive joint sets if bounds prove too loose.
+    static Vector4 SkinSphere(in RenderItem item, int node)
+    {
+        _skinSpheres ??= new();
+        if (_skinSpheres.TryGetValue((item.Pose, node), out var known))
+            return known;
+        var scene = item.Scene;
+        var n = scene.Nodes[node];
+        var skin = scene.Skins[n.Skin];
+        var sphere = new Vector4(0, 0, 0, -1);
+        // Past every renderer's joints some stay at rest: where, no sphere says.
+        if (n.Mesh >= 0 && skin.Joints.Length > 0 && skin.Joints.Length <= Programs3D.MaxJoints && skin.InverseBind.Length >= skin.Joints.Length)
+        {
+            Vector3 lo = new(float.MaxValue), hi = new(float.MinValue);
+            foreach (var p in scene.Meshes[n.Mesh])
+            {
+                var (c0, r0) = p.Sphere;
+                lo = Vector3.Min(lo, c0 - new Vector3(r0));
+                hi = Vector3.Max(hi, c0 + new Vector3(r0));
+            }
+            var (c, r) = ((lo + hi) * 0.5f, (hi - lo).Length() * 0.5f);
+            (lo, hi) = (new(float.MaxValue), new(float.MinValue));
+            for (var j = 0; j < skin.Joints.Length; j++)
+            {
+                var m = skin.InverseBind[j] * item.Pose[skin.Joints[j]];
+                var at = Vector3.Transform(c, m);
+                var rj = r * MathF.Max(new Vector3(m.M11, m.M12, m.M13).Length(), MathF.Max(new Vector3(m.M21, m.M22, m.M23).Length(), new Vector3(m.M31, m.M32, m.M33).Length()));
+                lo = Vector3.Min(lo, at - new Vector3(rj));
+                hi = Vector3.Max(hi, at + new Vector3(rj));
+            }
+            if (lo.X <= hi.X)
+                sphere = new Vector4((lo + hi) * 0.5f, (hi - lo).Length() * 0.5f);
+        }
+        _skinSpheres[(item.Pose, node)] = sphere;
+        return sphere;
     }
 
     /// <summary>A point farther than <paramref name="margin"/> outside one of the planes.</summary>
