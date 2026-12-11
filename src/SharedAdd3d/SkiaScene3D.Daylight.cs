@@ -206,6 +206,9 @@ public partial class SkiaScene3D
     /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
 
+    /// <summary>Shade in creases, corners and under objects; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
+    public AmbientOcclusion? AmbientOcclusion { get => _surface?.AmbientOcclusion; set { Surface.AmbientOcclusion = value; Update(); } }
+
     /// <summary>
     /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
     /// none (the default). Until the panorama is read the layer draws with the sky. Drawn on GL, Vulkan and Metal.
@@ -336,6 +339,9 @@ public partial class SkiaScene3D
         s.BeforeRender(_frameNanos, Superview);
         var style = s.Style(this, _look, outline, _outlineColor, _antialias, ShadowsOf(count, w, h));
         style.Blobs = BlobsOf(viewProj);
+        // The radius as a part of the scene's size on screen, in its units (points).
+        if (style.AmbientOcclusion is { } ao)
+            style.AoRadius = ao.Radius * MathF.Sqrt(w * w + h * h) / (float)Math.Max(RenderingScale, 0.01);
         return style;
     }
 

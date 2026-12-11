@@ -65,12 +65,16 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>A pick whose pixels the GPU is still writing: nothing waits for it.</summary>
         public Picking Pending;
         /// <summary>
-        /// Bloom or motion blur: the scene is drawn in half floats into <see cref="Framebuffer"/> (resolved into
-        /// <see cref="Scene"/>, with motion blur the velocity image too), the passes after it read it and the last one
-        /// draws into Color through <see cref="Output"/>.
+        /// Bloom, motion blur or ambient occlusion: the scene is drawn in half floats into <see cref="Framebuffer"/>
+        /// (resolved into <see cref="Scene"/>, and <see cref="Second"/>: the velocity, the depth or both), the passes after
+        /// it read it and the last one draws into Color through <see cref="Output"/>.
         /// </summary>
-        public bool Hdr, Motion;
-        public ulong Output, Scene, Velocity;
+        public bool Hdr, Motion, Ao;
+        public ulong Output, Scene, Second;
+        /// <summary>The scene's pass (<see cref="ScenePass"/>): 0 the control's image, 1 half floats, 2 with a second target of two half floats, 3 of four.</summary>
+        public int Kind;
+        /// <summary>Ambient occlusion (half size): the light reaching each pixel, then blurred (rows into AoBlurred, columns back).</summary>
+        public VkLevel AoRaw, AoBlurred;
         public VkLevel[] Down, Up;
         /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
         public VkLevel Blurred, Blocks, Tiles, Near;
@@ -222,14 +226,16 @@ internal sealed unsafe class VulkanRenderer3D
     uint _msaaCounts;
     /// <summary>The multisampled render passes, 2 then 4 samples, each made the first time something asks for that count.</summary>
     readonly ulong[] _renderPassMsaa = new ulong[2];
-    /// <summary>The scene's passes in half floats: 1, 2, 4 samples, then the same with the velocity image; made when first asked for.</summary>
-    readonly ulong[] _scenePasses = new ulong[6];
+    /// <summary>The scene's passes in half floats: 1, 2, 4 samples, then the same with a second target of two half floats, then of four; made when first asked for.</summary>
+    readonly ulong[] _scenePasses = new ulong[9];
     /// <summary>The device draws and blends half floats: bloom and motion blur can be on. Their passes into a level and into the control's image.</summary>
     bool _hdr;
     uint _hdrMsaa;
     ulong _postLevelPass, _postOutputPass, _envSampler;
     /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
     Program[] _post;
+    /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
+    Program[] _ao;
     /// <summary>Bloom built ahead (<see cref="ShaderSet.Bloom"/>): its passes and the scene's half-float pipelines.</summary>
     Task _bloom;
     Program _envBack;
@@ -460,11 +466,12 @@ internal sealed unsafe class VulkanRenderer3D
             // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it
             // make the control's image; with motion blur a velocity image is drawn with the scene.
             var s = style;
-            var hdr = (s.Bloom != null || s.MotionBlur != null) && _hdr;
-            if (!_hdr && (s.Bloom != null || s.MotionBlur != null) && !_saidNoHdr)
+            // Ambient occlusion: the depth as a second target, shaded and blurred at half size.
+            var hdr = s.WantsPost && _hdr;
+            if (!_hdr && s.WantsPost && !_saidNoHdr)
             {
                 _saidNoHdr = true;
-                Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom and motion blur are off");
+                Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom, motion blur and ambient occlusion are off");
             }
             if (hdr && PostPrograms() == null)
             {
@@ -478,7 +485,9 @@ internal sealed unsafe class VulkanRenderer3D
                 s.Samples = Math.Min(s.Samples, Add3dSettings.HdrSamples);
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, down);
+            var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, down);
             Render(t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -515,6 +524,7 @@ internal sealed unsafe class VulkanRenderer3D
         _envs.Clear();
         _programs.Clear();
         _post = null;
+        _ao = null;
         _bloom = null;
         _envBack = null;
         lock (_released)
@@ -692,7 +702,8 @@ internal sealed unsafe class VulkanRenderer3D
     uint SampleCount(int wanted, bool hdr = false, bool down = false) => (uint)Math3D.SampleChoice(hdr ? _hdrMsaa : _msaaCounts, wanted, down);
 
     /// <summary>The scene's pass at a sample count: <paramref name="target"/> 0 into the control's image, 1 in half
-    /// floats, 2 in half floats with the velocity image; made the first time it is asked for.</summary>
+    /// floats, 2 in half floats with a second target of two half floats (velocity or depth), 3 of four (both); made the
+    /// first time it is asked for.</summary>
     ulong ScenePass(uint samples, int target)
     {
         if (target == 0)
@@ -780,16 +791,17 @@ internal sealed unsafe class VulkanRenderer3D
         colors[0] = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
         resolves[0] = new AttachmentReference { attachment = 2, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
         var depth = new AttachmentReference { attachment = 1, layout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL };
-        // Motion blur: the velocity image as the second color (multisampled: resolved as the color is).
-        var velocity = target == 2;
+        // The second color (velocity, depth; multisampled: resolved as the color is): two half floats, four for both.
+        var velocity = target >= 2;
         if (velocity)
         {
+            var second = target == 3 ? FORMAT_R16G16B16A16_SFLOAT : FORMAT_R16G16_SFLOAT;
             colors[1] = new AttachmentReference { attachment = count, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
-            attachments[count++] = attachments[0] with { format = FORMAT_R16G16_SFLOAT };
+            attachments[count++] = attachments[0] with { format = second };
             if (msaa)
             {
                 resolves[1] = new AttachmentReference { attachment = count, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
-                attachments[count++] = attachments[2] with { format = FORMAT_R16G16_SFLOAT };
+                attachments[count++] = attachments[2] with { format = second };
             }
         }
         var subpass = new SubpassDescription
@@ -1216,7 +1228,7 @@ internal sealed unsafe class VulkanRenderer3D
         };
         var colorBlend = new PipelineColorBlendStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target == 2 && kind is 0 or 2 ? 2u : 1u, pAttachments = attachments,
+            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target >= 2 && kind is 0 or 2 ? 2u : 1u, pAttachments = attachments,
         };
         var dynamic = stackalloc uint[] { DYNAMIC_STATE_VIEWPORT, DYNAMIC_STATE_SCISSOR };
         var dynamicState = new PipelineDynamicStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO, dynamicStateCount = 2, pDynamicStates = dynamic };
@@ -1360,6 +1372,18 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>The passes after the scene, started on their threads the first time (the last one draws into the control's image).</summary>
     Program[] StartPost() => _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
         .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
+
+    /// <summary>Ambient occlusion's passes (shade, blur), built the first time; null when one did not build.</summary>
+    Program[] AoPrograms()
+    {
+        if (PostPrograms() == null)
+            return null;
+        _ao ??= new[] { Build(Programs3D.PostVs, Programs3D.PostAoFs, false, 2), Build(Programs3D.PostVs, Programs3D.PostAoBlurFs, false, 2) };
+        foreach (var p in _ao)
+            if (Ready(p).Error != null)
+                return null;
+        return _ao;
+    }
 
     /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
     Program[] PostPrograms()
@@ -1519,7 +1543,7 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Frames
 
-    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool down)
+    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool down)
     {
         var samples = (int)SampleCount(samplesWanted, hdr, down);
         var t = target.Native as VkTarget;
@@ -1533,7 +1557,7 @@ internal sealed unsafe class VulkanRenderer3D
         // A new window draws with a new Skia context on the same device: the image made for the old context is
         // made again for this one (its own Vulkan images are made again with it).
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null
-            && target.Context == gr && t.Hdr == hdr && t.Motion == motion)
+            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao)
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (old?.Pending is { } lost)
@@ -1567,9 +1591,11 @@ internal sealed unsafe class VulkanRenderer3D
                 IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT, IMAGE_ASPECT_COLOR_BIT, (uint)samples);
         t.Hdr = hdr;
         t.Motion = motion;
+        t.Ao = ao;
+        t.Kind = !hdr ? 0 : motion && ao ? 3 : motion || ao ? 2 : 1;
         var views = stackalloc ulong[5];
         if (hdr)
-            PostFrames(t, w, h, (uint)samples, motion);
+            PostFrames(t, w, h, (uint)samples, motion, ao);
         else
         {
             if (msaa)
@@ -1624,7 +1650,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// the target's) with the velocity image for motion blur, the chain's levels, each half the one before, down to 4
     /// pixels or <see cref="Renderer3D.BloomLevels"/> of them, motion blur's levels, and the last pass's frame into Color.
     /// </summary>
-    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion)
+    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao)
     {
         const uint usage = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT, transient = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
         ulong Make(int iw, int ih, uint format, uint use, uint s = 1)
@@ -1655,14 +1681,16 @@ internal sealed unsafe class VulkanRenderer3D
             views[n++] = t.Scene;
             views[n++] = t.DepthView;
         }
-        if (motion)
+        // The second target: the velocity, the depth (two half floats) or both (four).
+        if (t.Kind >= 2)
         {
-            t.Velocity = Make(w, h, FORMAT_R16G16_SFLOAT, usage);
+            var format = t.Kind == 3 ? FORMAT_R16G16B16A16_SFLOAT : FORMAT_R16G16_SFLOAT;
+            t.Second = Make(w, h, format, usage);
             if (msaa)
-                views[n++] = Make(w, h, FORMAT_R16G16_SFLOAT, transient, samples);
-            views[n++] = t.Velocity;
+                views[n++] = Make(w, h, format, transient, samples);
+            views[n++] = t.Second;
         }
-        t.Framebuffer = Frame(ScenePass(samples, motion ? 2 : 1), views, n, w, h);
+        t.Framebuffer = Frame(ScenePass(samples, t.Kind), views, n, w, h);
         var color = t.ColorView;
         t.Output = Frame(_postOutputPass, &color, 1, w, h);
         var down = new List<VkLevel>();
@@ -1684,6 +1712,11 @@ internal sealed unsafe class VulkanRenderer3D
             t.Blocks = Level((w + block - 1) / block, (h + block - 1) / block);
             t.Tiles = Level(tw, th);
             t.Near = Level(tw, th);
+        }
+        if (ao)
+        {
+            t.AoRaw = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+            t.AoBlurred = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
         }
     }
 
@@ -2225,7 +2258,7 @@ internal sealed unsafe class VulkanRenderer3D
 
         _postDraws.Clear();
         if (post != null)
-            PostPasses(t, post, style, w, h);
+            PostPasses(t, post, style, viewProj, w, h);
         Record(t, casting, drawMaps, w, h, pick != null);
         if (pick is { } taken)
         {
@@ -2236,7 +2269,7 @@ internal sealed unsafe class VulkanRenderer3D
 
     /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
     void Post(Program p, bool level, ulong frame, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
-        string n0, ulong v0, string n1 = null, ulong v1 = 0, string n2 = null, ulong v2 = 0, string n3 = null, ulong v3 = 0)
+        string n0, ulong v0, string n1 = null, ulong v1 = 0, string n2 = null, ulong v2 = 0, string n3 = null, ulong v3 = 0, string n4 = null, ulong v4 = 0)
     {
         var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
         var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
@@ -2246,7 +2279,7 @@ internal sealed unsafe class VulkanRenderer3D
         var start = _textureCount;
         foreach (var x in p.T.Textures)
         {
-            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : 0;
+            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : 0;
             AddTexture(view != 0 ? view : _white.View, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, _childSampler);
         }
         _postDraws.Add(new PostDraw { Program = p, Level = level, Frame = frame, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
@@ -2262,7 +2295,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// After the scene (as GL's PostPasses): motion blur along the velocity image, the glow's chain down and back up,
     /// then the scene plus its glow, tone mapped, into the control's image.
     /// </summary>
-    void PostPasses(VkTarget t, Program[] programs, in RenderStyle style, int w, int h)
+    void PostPasses(VkTarget t, Program[] programs, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         var (down, up, last, tiles, near, gather) = (programs[0], programs[1], programs[2], programs[3], programs[4], programs[5]);
         var blurred = style.MotionBlur != null && t.Motion;
@@ -2279,7 +2312,7 @@ internal sealed unsafe class VulkanRenderer3D
                 Put(p, vs, fs, "u_tile", block);
                 Put(p, vs, fs, "u_step", 2);
                 Put(p, vs, fs, "u_max", tile);
-            }, "u_velocity", t.Velocity);
+            }, "u_velocity", t.Second);
             var blocks = t.Blocks;
             Post(tiles, true, t.Tiles.Frame, t.Tiles.W, t.Tiles.H, (p, vs, fs) =>
             {
@@ -2295,7 +2328,34 @@ internal sealed unsafe class VulkanRenderer3D
                 Put(p, vs, fs, "u_shutter", shutter);
                 Put(p, vs, fs, "u_samples", Math.Clamp(mb.Samples, 2, 32));
                 Put(p, vs, fs, "u_size", w, h);
-            }, "u_scene", t.Scene, "u_velocity", t.Velocity, "u_near", t.Near.View);
+            }, "u_scene", t.Scene, "u_velocity", t.Second, "u_near", t.Near.View);
+        }
+        // Ambient occlusion from the depth in the second target (.ba after the velocity), then blurred with the depth
+        // kept apart: along the rows into AoBlurred, then along its columns back into AoRaw.
+        var ao = style.AmbientOcclusion != null && t.Ao && _ao != null;
+        if (ao)
+        {
+            var reach = MathF.Max(style.AoRadius, 1e-6f);
+            var intensity = MathF.Max(style.AmbientOcclusion.Value.Intensity, 0);
+            var ba = t.Motion ? 1 : 0;
+            Matrix4x4.Invert(viewProj, out var inverse);
+            Post(_ao[0], true, t.AoRaw.Frame, t.AoRaw.W, t.AoRaw.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_inverse", MemoryMarshal.CreateReadOnlySpan(ref inverse.M11, 16));
+                Put(p, vs, fs, "u_radius", reach);
+                Put(p, vs, fs, "u_intensity", intensity);
+                Put(p, vs, fs, "u_ba", ba);
+            }, "u_depth", t.Second);
+            Post(_ao[1], true, t.AoBlurred.Frame, t.AoBlurred.W, t.AoBlurred.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_apart", reach * 0.5f);
+                Put(p, vs, fs, "u_dir", 1, 0);
+            }, "u_ao", t.AoRaw.View);
+            Post(_ao[1], true, t.AoRaw.Frame, t.AoRaw.W, t.AoRaw.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_apart", reach * 0.5f);
+                Put(p, vs, fs, "u_dir", 0, 1);
+            }, "u_ao", t.AoBlurred.View);
         }
         // The glow reads the scene as drawn.
         var bloom = style.Bloom ?? default;
@@ -2341,7 +2401,9 @@ internal sealed unsafe class VulkanRenderer3D
             Put(p, vs, fs, "u_exposure", exposure);
             Put(p, vs, fs, "u_blur", blurred ? 1 : 0);
             Put(p, vs, fs, "u_aa", aa);
-        }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].View : t.Scene, "u_blurred", blurred ? t.Blurred.View : t.Scene, "u_near", blurred ? t.Near.View : t.Scene);
+            Put(p, vs, fs, "u_ao_on", !ao ? 0 : Renderer3D.AoShowFlag ? 2 : 1);
+        }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].View : t.Scene, "u_blurred", blurred ? t.Blurred.View : t.Scene, "u_near", blurred ? t.Near.View : t.Scene,
+            "u_ao", ao ? t.AoRaw.View : t.Scene);
     }
 
     /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
@@ -2576,12 +2638,13 @@ internal sealed unsafe class VulkanRenderer3D
                 Put(vs, fs, dr, program.Instanced, instanced ? 1 : 0);
                 Put(vs, fs, dr, program.MaterialIndex, materialIndex);
                 Put(vs, fs, dr, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
-                if (style.Velocity && view.Map < 0 && view.Pick == 0)
+                if (style.SecondOut != 0 && view.Map < 0 && view.Pick == 0)
                 {
                     // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the camera's
-                    // move only; a new object: where it is now, no blur). Blended surfaces leave the move under them.
-                    Put(vs, fs, dr, program.Before, BeforeOf(style, view, item, i, model, skinned));
-                    Put(vs, fs, dr, program.Velocity, view.Blend ? 0 : 1);
+                    // move only; a new object: where it is now, no blur). Blended surfaces leave the move and depth under them.
+                    if (style.Velocity)
+                        Put(vs, fs, dr, program.Before, BeforeOf(style, view, item, i, model, skinned));
+                    Put(vs, fs, dr, program.Velocity, view.Blend ? 0 : style.SecondOut);
                 }
 
                 // The textures the program declares, from what this surface has.
@@ -2695,8 +2758,8 @@ internal sealed unsafe class VulkanRenderer3D
                 vkCmdEndRenderPass(cb);
             }
         var msaa = t.Samples > 1;
-        var target = t.Motion ? 2 : t.Hdr ? 1 : 0;
-        Begin(cb, ScenePass((uint)t.Samples, target), t.Framebuffer, (uint)w, (uint)h, (msaa ? 3u : 2u) + (t.Motion ? msaa ? 2u : 1u : 0u), clears);
+        var target = t.Kind;
+        Begin(cb, ScenePass((uint)t.Samples, target), t.Framebuffer, (uint)w, (uint)h, (msaa ? 3u : 2u) + (target >= 2 ? msaa ? 2u : 1u : 0u), clears);
         DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target);
         vkCmdEndRenderPass(cb);
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.

@@ -59,12 +59,16 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>A pick whose pixels the GPU is still writing: nothing waits for it.</summary>
         public Picking Pending;
         /// <summary>
-        /// Bloom or motion blur: the scene is drawn in half floats by <see cref="Pass"/> (resolved into <see cref="Scene"/>,
-        /// with motion blur the velocity image too), the passes after it read it and the last one draws into Color
-        /// through <see cref="Output"/>.
+        /// Bloom, motion blur or ambient occlusion: the scene is drawn in half floats by <see cref="Pass"/> (resolved into
+        /// <see cref="Scene"/>, and <see cref="Second"/>: the velocity, the depth or both), the passes after it read it and
+        /// the last one draws into Color through <see cref="Output"/>.
         /// </summary>
-        public bool Hdr, Motion;
-        public IMTLTexture Scene, MsaaScene, Velocity, MsaaVelocity;
+        public bool Hdr, Motion, Ao;
+        public IMTLTexture Scene, MsaaScene, Second, MsaaSecond;
+        /// <summary>The scene's pipelines' target: 0 the control's image, 1 half floats, 2 with a second target of two half floats, 3 of four.</summary>
+        public int Kind;
+        /// <summary>Ambient occlusion (half size): the light reaching each pixel, then blurred (rows into AoBlurred, columns back).</summary>
+        public MtlLevel AoRaw, AoBlurred;
         public MTLRenderPassDescriptor Output;
         public MtlLevel[] Down, Up;
         /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
@@ -78,10 +82,10 @@ internal sealed unsafe class MetalRenderer3D
             MsaaColor?.Dispose();
             Scene?.Dispose();
             MsaaScene?.Dispose();
-            Velocity?.Dispose();
-            MsaaVelocity?.Dispose();
+            Second?.Dispose();
+            MsaaSecond?.Dispose();
             Output?.Dispose();
-            foreach (var l in (Down ?? []).Concat(Up ?? []).Append(Blurred).Append(Blocks).Append(Tiles).Append(Near))
+            foreach (var l in (Down ?? []).Concat(Up ?? []).Append(Blurred).Append(Blocks).Append(Tiles).Append(Near).Append(AoRaw).Append(AoBlurred))
             {
                 l.Pass?.Dispose();
                 l.Texture?.Dispose();
@@ -270,6 +274,10 @@ internal sealed unsafe class MetalRenderer3D
     IMTLSamplerState _envSampler;
     /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
     Program[] _post;
+    /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
+    Program[] _ao;
+    /// <summary>DRAWNUI_3D_DEBUG=aoshow: the ambient occlusion alone, gray (as DrawnUI for Rust's flag).</summary>
+    static readonly bool AoShow = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("aoshow") == true;
     Program _envBack;
     /// <summary>The passes after the scene did not build on this device: bloom and motion blur stay off.</summary>
     bool _noPost;
@@ -411,7 +419,8 @@ internal sealed unsafe class MetalRenderer3D
             // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it
             // make the control's image; with motion blur a velocity image is drawn with the scene.
             var s = style;
-            var hdr = (s.Bloom != null || s.MotionBlur != null) && !_noPost;
+            // Ambient occlusion: the depth as a second target, shaded and blurred at half size.
+            var hdr = s.WantsPost && !_noPost;
             if (hdr && PostPrograms() == null)
             {
                 // ponytail: a pass that did not build turns bloom off on this device; its error is in the log.
@@ -425,7 +434,9 @@ internal sealed unsafe class MetalRenderer3D
                 s.Samples = Math.Min(s.Samples, Add3dSettings.HdrSamples);
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, down);
+            var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, down);
             Render(queue, t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -453,6 +464,7 @@ internal sealed unsafe class MetalRenderer3D
         _frames.Clear();
         _envs.Clear();
         _post = null;
+        _ao = null;
         _bloom = null;
         _envBack = null;
         _noPost = false;
@@ -717,8 +729,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>
     /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick, 4 a pass after
     /// the scene into a half-float level, 5 the last one into the control's image) at a sample count, blended or not,
-    /// into the scene's <paramref name="target"/> (0 the control's image, 1 half floats, 2 half floats and the velocity
-    /// image): made the first time it is asked for. Culling is the encoder's.
+    /// into the scene's <paramref name="target"/> (0 the control's image, 1 half floats, 2 half floats and a second
+    /// target of two half floats (velocity or depth), 3 of four (both)): made the first time it is asked for. Culling is the encoder's.
     /// </summary>
     IMTLRenderPipelineState Pipeline(Program program, int kind, int samples, bool blend, int target = 0)
     {
@@ -754,11 +766,11 @@ internal sealed unsafe class MetalRenderer3D
         }
         if (blend)
             Blend(color);
-        // Motion blur's frame: the velocity image blends as the color (a blended surface writes none: 0 with alpha 0).
-        if (target == 2 && kind is 0 or 2)
+        // The second target (velocity, depth) blends as the color (a blended surface writes none: 0 with alpha 0).
+        if (target >= 2 && kind is 0 or 2)
         {
             var velocity = info.ColorAttachments[1];
-            velocity.PixelFormat = MTLPixelFormat.RG16Float;
+            velocity.PixelFormat = target == 3 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RG16Float;
             if (blend)
                 Blend(velocity);
         }
@@ -831,6 +843,18 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The passes after the scene, started on their threads the first time (the last one draws into the control's image).</summary>
     Program[] StartPost() => _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
         .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
+
+    /// <summary>Ambient occlusion's passes (shade, blur), built the first time; null when one did not build.</summary>
+    Program[] AoPrograms()
+    {
+        if (PostPrograms() == null)
+            return null;
+        _ao ??= new[] { Build(Programs3D.PostVs, Programs3D.PostAoFs, false, 2), Build(Programs3D.PostVs, Programs3D.PostAoBlurFs, false, 2) };
+        foreach (var p in _ao)
+            if (Ready(p).Error != null)
+                return null;
+        return _ao;
+    }
 
     /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
     Program[] PostPrograms()
@@ -953,12 +977,12 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The device's sample counts (bit n = n samples), asked once.</summary>
     uint _sampleCounts;
 
-    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool down)
+    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool down)
     {
         var samples = SampleCount(samplesWanted, down);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr
-            && t.Hdr == hdr && t.Motion == motion)
+            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao)
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (t?.Pending is { } lost)
@@ -984,7 +1008,8 @@ internal sealed unsafe class MetalRenderer3D
             depthInfo.SampleCount = (nuint)samples;
             depthInfo.StorageMode = memoryless ? MTLStorageMode.Memoryless : MTLStorageMode.Private;
         }
-        t = new MtlTarget { Device = _device, Samples = samples, Color = _mtl.CreateTexture(colorInfo), Depth = _mtl.CreateTexture(depthInfo), Hdr = hdr, Motion = motion };
+        t = new MtlTarget { Device = _device, Samples = samples, Color = _mtl.CreateTexture(colorInfo), Depth = _mtl.CreateTexture(depthInfo), Hdr = hdr, Motion = motion, Ao = ao,
+            Kind = !hdr ? 0 : motion && ao ? 3 : motion || ao ? 2 : 1 };
         if (msaa && !hdr)
         {
             var msaaInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
@@ -1029,11 +1054,13 @@ internal sealed unsafe class MetalRenderer3D
             t.Scene = Texture(MTLPixelFormat.RGBA16Float, w, h);
             t.MsaaScene = msaa ? Texture(MTLPixelFormat.RGBA16Float, w, h, samples) : null;
             Attach(t.Pass.ColorAttachments[0], t.Scene, t.MsaaScene);
-            if (motion)
+            // The second target: the velocity, the depth (two half floats) or both (four).
+            if (t.Kind >= 2)
             {
-                t.Velocity = Texture(MTLPixelFormat.RG16Float, w, h);
-                t.MsaaVelocity = msaa ? Texture(MTLPixelFormat.RG16Float, w, h, samples) : null;
-                Attach(t.Pass.ColorAttachments[1], t.Velocity, t.MsaaVelocity);
+                var format = t.Kind == 3 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RG16Float;
+                t.Second = Texture(format, w, h);
+                t.MsaaSecond = msaa ? Texture(format, w, h, samples) : null;
+                Attach(t.Pass.ColorAttachments[1], t.Second, t.MsaaSecond);
             }
             t.Output = new MTLRenderPassDescriptor();
             var output = t.Output.ColorAttachments[0];
@@ -1068,6 +1095,11 @@ internal sealed unsafe class MetalRenderer3D
                 t.Blocks = Level((w + block - 1) / block, (h + block - 1) / block);
                 t.Tiles = Level(tw, th);
                 t.Near = Level(tw, th);
+            }
+            if (ao)
+            {
+                t.AoRaw = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+                t.AoBlurred = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
             }
         }
         else
@@ -1469,7 +1501,7 @@ internal sealed unsafe class MetalRenderer3D
 
         _postDraws.Clear();
         if (t.Hdr)
-            PostPasses(t, _post, style, w, h);
+            PostPasses(t, _post, style, viewProj, w, h);
         Record(queue, t, casting, drawMaps, w, h, picking);
         if (picking != null)
             t.Pending = picking;
@@ -1477,7 +1509,8 @@ internal sealed unsafe class MetalRenderer3D
 
     /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
     void Post(Program p, bool level, MTLRenderPassDescriptor pass, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
-        string n0, IMTLTexture v0, string n1 = null, IMTLTexture v1 = null, string n2 = null, IMTLTexture v2 = null, string n3 = null, IMTLTexture v3 = null)
+        string n0, IMTLTexture v0, string n1 = null, IMTLTexture v1 = null, string n2 = null, IMTLTexture v2 = null, string n3 = null, IMTLTexture v3 = null,
+        string n4 = null, IMTLTexture v4 = null)
     {
         var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
         var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
@@ -1487,7 +1520,7 @@ internal sealed unsafe class MetalRenderer3D
         var start = _textureCount;
         foreach (var x in p.T.Textures)
         {
-            var texture = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : null;
+            var texture = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : null;
             AddTexture(texture ?? _white, _childSampler);
         }
         _postDraws.Add(new PostDraw { Program = p, Level = level, Pass = pass, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
@@ -1503,7 +1536,7 @@ internal sealed unsafe class MetalRenderer3D
     /// After the scene (as GL's PostPasses): motion blur along the velocity image, the glow's chain down and back up,
     /// then the scene plus its glow, tone mapped, into the control's image.
     /// </summary>
-    void PostPasses(MtlTarget t, Program[] programs, in RenderStyle style, int w, int h)
+    void PostPasses(MtlTarget t, Program[] programs, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         var (down, up, last, tiles, near, gather) = (programs[0], programs[1], programs[2], programs[3], programs[4], programs[5]);
         var blurred = style.MotionBlur != null && t.Motion;
@@ -1520,7 +1553,7 @@ internal sealed unsafe class MetalRenderer3D
                 Put(p, vs, fs, "u_tile", block);
                 Put(p, vs, fs, "u_step", 2);
                 Put(p, vs, fs, "u_max", tile);
-            }, "u_velocity", t.Velocity);
+            }, "u_velocity", t.Second);
             var blocks = t.Blocks;
             Post(tiles, true, t.Tiles.Pass, t.Tiles.W, t.Tiles.H, (p, vs, fs) =>
             {
@@ -1536,7 +1569,34 @@ internal sealed unsafe class MetalRenderer3D
                 Put(p, vs, fs, "u_shutter", shutter);
                 Put(p, vs, fs, "u_samples", Math.Clamp(mb.Samples, 2, 32));
                 Put(p, vs, fs, "u_size", w, h);
-            }, "u_scene", t.Scene, "u_velocity", t.Velocity, "u_near", t.Near.Texture);
+            }, "u_scene", t.Scene, "u_velocity", t.Second, "u_near", t.Near.Texture);
+        }
+        // Ambient occlusion from the depth in the second target (.ba after the velocity), then blurred with the depth
+        // kept apart: along the rows into AoBlurred, then along its columns back into AoRaw.
+        var ao = style.AmbientOcclusion != null && t.Ao && _ao != null;
+        if (ao)
+        {
+            var reach = MathF.Max(style.AoRadius, 1e-6f);
+            var intensity = MathF.Max(style.AmbientOcclusion.Value.Intensity, 0);
+            var ba = t.Motion ? 1 : 0;
+            Matrix4x4.Invert(viewProj, out var inverse);
+            Post(_ao[0], true, t.AoRaw.Pass, t.AoRaw.W, t.AoRaw.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_inverse", MemoryMarshal.CreateReadOnlySpan(ref inverse.M11, 16));
+                Put(p, vs, fs, "u_radius", reach);
+                Put(p, vs, fs, "u_intensity", intensity);
+                Put(p, vs, fs, "u_ba", ba);
+            }, "u_depth", t.Second);
+            Post(_ao[1], true, t.AoBlurred.Pass, t.AoBlurred.W, t.AoBlurred.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_apart", reach * 0.5f);
+                Put(p, vs, fs, "u_dir", 1, 0);
+            }, "u_ao", t.AoRaw.Texture);
+            Post(_ao[1], true, t.AoRaw.Pass, t.AoRaw.W, t.AoRaw.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_apart", reach * 0.5f);
+                Put(p, vs, fs, "u_dir", 0, 1);
+            }, "u_ao", t.AoBlurred.Texture);
         }
         // The glow reads the scene as drawn.
         var bloom = style.Bloom ?? default;
@@ -1582,7 +1642,9 @@ internal sealed unsafe class MetalRenderer3D
             Put(p, vs, fs, "u_exposure", exposure);
             Put(p, vs, fs, "u_blur", blurred ? 1 : 0);
             Put(p, vs, fs, "u_aa", aa);
-        }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].Texture : t.Scene, "u_blurred", blurred ? t.Blurred.Texture : t.Scene, "u_near", blurred ? t.Near.Texture : t.Scene);
+            Put(p, vs, fs, "u_ao_on", !ao ? 0 : AoShow ? 2 : 1);
+        }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].Texture : t.Scene, "u_blurred", blurred ? t.Blurred.Texture : t.Scene, "u_near", blurred ? t.Near.Texture : t.Scene,
+            "u_ao", ao ? t.AoRaw.Texture : t.Scene);
     }
 
     /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
@@ -1814,12 +1876,13 @@ internal sealed unsafe class MetalRenderer3D
                 Put(vs, fs, dr, program.Instanced, instanced ? 1 : 0);
                 Put(vs, fs, dr, program.MaterialIndex, materialIndex);
                 Put(vs, fs, dr, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
-                if (style.Velocity && view.Map < 0 && view.Pick == 0)
+                if (style.SecondOut != 0 && view.Map < 0 && view.Pick == 0)
                 {
                     // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the camera's
-                    // move only; a new object: where it is now, no blur). Blended surfaces leave the move under them.
-                    Put(vs, fs, dr, program.Before, BeforeOf(style, view, item, i, model, skinned));
-                    Put(vs, fs, dr, program.Velocity, view.Blend ? 0 : 1);
+                    // move only; a new object: where it is now, no blur). Blended surfaces leave the move and depth under them.
+                    if (style.Velocity)
+                        Put(vs, fs, dr, program.Before, BeforeOf(style, view, item, i, model, skinned));
+                    Put(vs, fs, dr, program.Velocity, view.Blend ? 0 : style.SecondOut);
                 }
 
                 // The textures the program declares, from what this surface has.
@@ -1923,7 +1986,7 @@ internal sealed unsafe class MetalRenderer3D
             }
         using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
         encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
-        DrawAll(encoder, frame.Buffer, -1, 0, t.Samples, t.Motion ? 2 : t.Hdr ? 1 : 0);
+        DrawAll(encoder, frame.Buffer, -1, 0, t.Samples, t.Kind);
         encoder.EndEncoding();
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
         foreach (var d in _postDraws)

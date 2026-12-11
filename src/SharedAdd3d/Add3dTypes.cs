@@ -79,6 +79,16 @@ public readonly record struct Bloom(float Strength = 1, float Radius = 0.4f, flo
 public readonly record struct MotionBlur(float Shutter = 0.5f, int Samples = 8);
 
 /// <summary>
+/// Ambient occlusion (three.js <c>SAOPass</c> / <c>GTAOPass</c>): creases, corners and the ground under and between objects
+/// get less of the light from all around, so the image gains contact and depth. Drawn from the scene's depth at half size,
+/// after the scene, darkening it before the glow. Same as DrawnUI for Rust's <c>AmbientOcclusion</c>.
+/// </summary>
+/// <param name="Radius">How far a surface shades the surfaces around it, as a part of the scene's size (a model's size; a
+/// scene's size on screen): 0.05 by default.</param>
+/// <param name="Intensity">How dark the shade gets (1 by default, 0 = none, up to about 3).</param>
+public readonly record struct AmbientOcclusion(float Radius = 0.05f, float Intensity = 1);
+
+/// <summary>
 /// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
 /// y up as in glTF): where it is, the point it looks at, its vertical field of view in degrees, how near and far it sees.
 /// Same as DrawnUI for Rust's <c>Camera3D</c>.
@@ -830,6 +840,9 @@ internal struct RenderStyle
     public Bloom? Bloom;
     /// <summary>Motion blur; null = none.</summary>
     public MotionBlur? MotionBlur;
+    /// <summary>Ambient occlusion; null = none. <see cref="AoRadius"/>: its radius in world units.</summary>
+    public AmbientOcclusion? AmbientOcclusion;
+    public float AoRadius;
     /// <summary>The camera of the frame before (null = no frame before: no blur this frame).</summary>
     public Matrix4x4? Before;
     /// <summary>Light and reflections from a panorama, with <see cref="Env"/> its data once read (null = the lights' sky).</summary>
@@ -839,6 +852,22 @@ internal struct RenderStyle
     public bool Hdr;
     /// <summary>Set by the renderer while it draws a velocity image (motion blur) with the scene.</summary>
     public bool Velocity;
+    /// <summary>
+    /// Set by the renderer: what opaque surfaces write into the scene's second target (<c>u_velocity</c>), 1 the velocity,
+    /// <see cref="DepthOut"/> the depth (ambient occlusion), 3 both, 0 nothing.
+    /// </summary>
+    public int SecondOut;
+
+    /// <summary>
+    /// <c>u_velocity</c> for the depth: 1 - z (0 = nothing drawn) as two half floats, the value cut to 8 bits and the rest
+    /// relative to it: about 19 bits, kept whole when a multisampled edge averages two neighbours.
+    /// </summary>
+    public const int DepthOut = 2;
+
+    public static int Second(bool motion, bool ao) => (motion ? 1 : 0) | (ao ? DepthOut : 0);
+
+    /// <summary>Drawn in a half-float frame with passes after it (bloom, motion blur, ambient occlusion).</summary>
+    public readonly bool WantsPost => Bloom != null || MotionBlur != null || AmbientOcclusion != null;
     /// <summary>The SkSL slots of the surfaces and their inputs; null = plain surfaces.</summary>
     public ShaderInputs Shaders;
     /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>
@@ -884,10 +913,10 @@ internal sealed class RenderTarget
     public uint Frame, Color, Depth;
     /// <summary>GL, smooth edges on: the multisampled frame drawn into, resolved into Frame's texture; 0 when off.</summary>
     public uint MsaaFrame, MsaaColor;
-    /// <summary>GL, smooth edges and motion blur on: the multisampled velocity, resolved into the post frame's; 0 when off.</summary>
+    /// <summary>GL, smooth edges and a second target on: the multisampled velocity / depth, resolved into the post frame's; 0 when off.</summary>
     public uint MsaaVelocity;
-    /// <summary>GL: made with a velocity target (motion blur).</summary>
-    public bool Motion;
+    /// <summary>GL: the format of the second target it was made with (velocity, depth), 0 = none.</summary>
+    public uint Second;
     /// <summary>Samples per pixel the frame was made with (1 = none), and the count asked for it.</summary>
     public int Samples = 1, SamplesAsked = 1;
     /// <summary>GL: made for bloom (a half-float scene, then the passes after it, in <see cref="Post"/>).</summary>
