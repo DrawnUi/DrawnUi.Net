@@ -7,6 +7,7 @@ namespace Add3dGallery;
 /// <c>?perf</c> = the top of the page at rest, <c>?perf=scroll</c> = the page scrolled down at a steady 600 pt/s,
 /// <c>?perf=list</c> = the 3D product list scrolled, <c>?perf=mobs</c> = 100 mobs on the field, scrolled to it
 /// (<c>?perf=mobsdrawn</c>: the same in the Drawn look, <c>?perf=mobs0</c>: the same place with no mobs),
+/// <c>?perf=city</c> / <c>?perf=sunset</c> = that screen of the Scenes tab, measured once its model is read,
 /// <c>?perf=globe</c> = the turning globe with its pins at the top (<c>?perf=globechip</c>: with a pin's name chip open; <c>globechipraw</c>: the chip drawn live, not cached).
 /// Per frame: the CPU time of drawing (canvas WillDraw to WasDrawn: layout, drawing, the 3D GL calls; Skia's GPU flush
 /// comes after it), the managed bytes allocated on the UI thread from one frame to the next, and the frame interval.
@@ -94,6 +95,37 @@ public static class PerfProbe
             Tour(0);
             return;
         }
+        if (_mode is "city" or "sunset" or "cityplussunset")
+        {
+            IDrawnBase parent = _page.Parent;
+            while (parent is SkiaControl control && parent is not GalleryRoot)
+                parent = control.Parent;
+            // cityplussunset: the City shown and read first, then the Sunset measured (a visitor's tab switch)
+            var first = _mode == "cityplussunset" ? "city" : _mode;
+            var scenes = ((GalleryRoot)parent).ProbeScenes(first);
+            // the city is 15 MB from the web: measured once it is read and drawn
+            void Wait()
+            {
+                if (!scenes.ProbeReady)
+                {
+                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), Wait);
+                    return;
+                }
+                if (first != "sunset" && _mode == "cityplussunset")
+                {
+                    first = "sunset";
+                    Tasks.StartDelayed(TimeSpan.FromSeconds(2), () =>
+                    {
+                        scenes.ProbeShow("sunset");
+                        Wait();
+                    });
+                    return;
+                }
+                Measure(canvas);
+            }
+            Wait();
+            return;
+        }
         if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "mobs0" or "campfire")
             _page.ProbeScroll(false, -1);
         else if (_mode is "globe" or "globechip" or "globechipraw")
@@ -101,6 +133,11 @@ public static class PerfProbe
             GalleryPage.ProbeChipsUncached = _mode == "globechipraw";
             _page.ProbeShowGlobe(_mode != "globe");
         }
+        Measure(canvas);
+    }
+
+    static void Measure(DrawnView canvas)
+    {
         _start = Stopwatch.GetTimestamp();
         canvas.WillDraw += OnWillDraw;
         canvas.WasDrawn += OnWasDrawn;

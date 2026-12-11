@@ -6,8 +6,8 @@ namespace Add3dGallery;
 /// </summary>
 public class GalleryRoot : SkiaLayer
 {
-    readonly Button3D[] _tabs = new Button3D[2];
-    readonly SkiaControl[] _pages = new SkiaControl[2];
+    readonly Button3D[] _tabs = new Button3D[3];
+    readonly SkiaControl[] _pages = new SkiaControl[3];
 
     /// <summary>The gallery screen, measured by <see cref="PerfProbe"/>.</summary>
     public GalleryPage Gallery => (GalleryPage)_pages[0];
@@ -94,6 +94,9 @@ public class GalleryRoot : SkiaLayer
                                         new Button3D("Gallery", Theme.Accent, 120) { AccessibilityRole = Aria.RoleTab }
                                             .Assign(out _tabs[0])
                                             .OnTapped(_ => Show(0)),
+                                        new Button3D("Scenes", Theme.Quiet, 120) { AccessibilityRole = Aria.RoleTab }
+                                            .Assign(out _tabs[2])
+                                            .OnTapped(_ => Show(2)),
                                         new Button3D("Boss fight", Theme.Quiet, 120) { AccessibilityRole = Aria.RoleTab }
                                             .Assign(out _tabs[1])
                                             .OnTapped(_ => Show(1)),
@@ -108,6 +111,7 @@ public class GalleryRoot : SkiaLayer
                             {
                                 new GalleryPage().Assign(out _pages[0]),
                                 new BossPage { IsVisible = false }.Assign(out _pages[1]),
+                                new ShadersPage { IsVisible = false }.Assign(out _pages[2]),
                             }
                         }.SetGrid(0, 1),
                     }
@@ -150,8 +154,17 @@ public class GalleryRoot : SkiaLayer
         _header.Padding = oneLine ? new Thickness(24, 0) : new Thickness(16, 12);
     }
 
-    /// <summary>For <see cref="PerfProbe"/> (tour): shows screen <paramref name="index"/> (0 = gallery, 1 = boss fight).</summary>
+    /// <summary>For <see cref="PerfProbe"/> (tour): shows screen <paramref name="index"/> (0 = gallery, 1 = boss fight, 2 = scenes).</summary>
     internal void ProbeShow(int index) => Show(index);
+
+    /// <summary>For <see cref="PerfProbe"/>: the Scenes tab on its screen <paramref name="name"/>.</summary>
+    internal ShadersPage ProbeScenes(string name)
+    {
+        Show(2);
+        var scenes = (ShadersPage)_pages[2];
+        scenes.ProbeShow(name);
+        return scenes;
+    }
 
     /// <summary>Shows one screen; the hidden one asks for no frames.</summary>
     void Show(int index)
