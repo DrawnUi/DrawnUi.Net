@@ -23,7 +23,7 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal sealed unsafe class MetalRenderer3D
 {
-    const int MaxJoints = 64;
+    const int MaxJoints = Programs3D.MaxJoints;
     /// <summary>
     /// Where a uniform block may start in the frame's buffer: 16 (the blocks' own float4 alignment) on Apple GPUs, whose
     /// constant buffer offsets need 4 (Metal Feature Set Tables), else 256.
@@ -269,7 +269,8 @@ internal sealed unsafe class MetalRenderer3D
     readonly Dictionary<long, (IMTLTexture Levels, IMTLTexture Rough)> _envs = new();
     /// <summary>The frame's panorama (null: none).</summary>
     (IMTLTexture Levels, IMTLTexture Rough) _env;
-    static readonly float[] Identity = IdentityJoints();
+    /// <summary>An unskinned draw's joints, never read: one matrix (the frame's buffer has room past it).</summary>
+    static readonly float[] Identity = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
 
     /// <summary>One renderer per Metal device (every DrawnUI Metal view shares one).</summary>
     static readonly Dictionary<IntPtr, MetalRenderer3D> Renderers = new();
@@ -280,13 +281,6 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Draws and program requests never run at the same time on one device.</summary>
     readonly object _gate = new();
 
-    static float[] IdentityJoints()
-    {
-        var m = new float[MaxJoints * 16];
-        for (var j = 0; j < MaxJoints; j++)
-            m[j * 16] = m[j * 16 + 5] = m[j * 16 + 10] = m[j * 16 + 15] = 1;
-        return m;
-    }
 
     /// <summary>Frees a control's textures. Metal keeps them alive while a command buffer still uses them.</summary>
     public static void Release(RenderTarget target)
@@ -629,7 +623,7 @@ internal sealed unsafe class MetalRenderer3D
         {
             try
             {
-                var t = Glsl3D.TranslateMsl(vs, fs, CacheDir.Value);
+                var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
                 program.T = t;
                 program.Vs = Function(t.VsMsl, t.VsEntry);
                 program.Fs = Function(t.FsMsl, t.FsEntry);
@@ -1749,7 +1743,7 @@ internal sealed unsafe class MetalRenderer3D
                 var mrMap = MapOf(material?.MetalRoughMap ?? -1);
                 var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
                 var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
-                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) : 0;
+                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) : 0;
                 Put(vs, fs, program.Model, model);
                 Put(vs, fs, program.Color, color);
                 Put(vs, fs, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);

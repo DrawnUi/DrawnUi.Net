@@ -10,8 +10,14 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal static partial class Programs3D
 {
-    /// <summary>Joint matrices a skinned mesh may use (WebGL2 guarantees 256 vertex uniform vectors).</summary>
-    internal const int MaxJoints = 64;
+    /// <summary>
+    /// Joint matrices a skin may use: 256 on Vulkan and Metal (Vulkan's guaranteed 16 KB uniform range); GL sizes its
+    /// array from the device (<see cref="Renderer3D"/>), the instanced joint rows hold them all.
+    /// </summary>
+    internal const int MaxJoints = 256;
+
+    /// <summary>The vertex text with its joints array <paramref name="joints"/> long (main_vs.glsl's DUI_MAX_JOINTS).</summary>
+    internal static string WithJoints(string vs, int joints) => vs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_MAX_JOINTS {joints}\n");
 
     internal const string GroundVs = """
 #version 300 es

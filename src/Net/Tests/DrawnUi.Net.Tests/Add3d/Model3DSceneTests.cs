@@ -101,6 +101,14 @@ public class Model3DSceneTests
     }
 
     [Fact]
+    public void An_unlit_material_keeps_its_color_as_it_is()
+    {
+        var scene = Scene3D.Load("""{"asset":{"version":"2.0"},"extensionsUsed":["KHR_materials_unlit"],"materials":[{"extensions":{"KHR_materials_unlit":{}}},{}]}"""u8.ToArray());
+        Assert.True(scene.Materials[0].Unlit);
+        Assert.False(scene.Materials[1].Unlit);
+    }
+
+    [Fact]
     public void The_same_bytes_are_read_once()
     {
         var a = Scene3D.Shared(Add3dAssets.Dragon, out _);

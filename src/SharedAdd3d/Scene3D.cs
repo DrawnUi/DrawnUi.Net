@@ -66,6 +66,9 @@ internal sealed class Material3D
     public float NormalScale = 1, OcclusionStrength = 1;
     /// <summary>Light the surface gives off, linear.</summary>
     public Vector3 Emissive;
+    /// <summary>glTF KHR_materials_unlit: the base color as it is (light already in it, as a photoscan's), no light,
+    /// shadow or glow; tone and fog still apply.</summary>
+    public bool Unlit;
 }
 
 internal sealed class Image3D

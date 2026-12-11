@@ -21,7 +21,7 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal sealed unsafe class VulkanRenderer3D
 {
-    const int MaxJoints = 64, JointBytes = MaxJoints * 64, SubmissionCount = 32;
+    const int MaxJoints = Programs3D.MaxJoints, JointBytes = MaxJoints * 64, SubmissionCount = 32;
     /// <summary>The range each stage's uniform block is bound with (Vulkan guarantees 16 KB).</summary>
     const int BlockRange = 16 * 1024;
     /// <summary>
@@ -254,7 +254,8 @@ internal sealed unsafe class VulkanRenderer3D
     int _textureCount;
     int _run;
     bool _failed;
-    static readonly float[] Identity = IdentityJoints();
+    /// <summary>An unskinned draw's joints, never read: one matrix (the frame's buffer has room past it).</summary>
+    static readonly float[] Identity = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
 
     /// <summary>
     /// One renderer per Vulkan device. A device belongs to one canvas at a time, and a closed window's device is kept for
@@ -267,13 +268,6 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>The renderer each Skia context draws through, for the calls that only know the context (programs asked ahead).</summary>
     static readonly ConditionalWeakTable<GRContext, VulkanRenderer3D> ByContext = new();
 
-    static float[] IdentityJoints()
-    {
-        var m = new float[MaxJoints * 16];
-        for (var j = 0; j < MaxJoints; j++)
-            m[j * 16] = m[j * 16 + 5] = m[j * 16 + 10] = m[j * 16 + 15] = 1;
-        return m;
-    }
 
     /// <summary>Frees a control's images at the next draw of its canvas (on that canvas's render thread).</summary>
     public static void Release(RenderTarget target)
@@ -1030,7 +1024,7 @@ internal sealed unsafe class VulkanRenderer3D
         {
             try
             {
-                var t = Glsl3D.Translate(vs, fs, CacheDir.Value);
+                var t = Glsl3D.Translate(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
                 if (t.Blocks[Glsl3D.VsBlock].Size > BlockRange || t.Blocks[Glsl3D.FsBlock].Size > BlockRange)
                     throw new InvalidOperationException($"the uniforms take more than {BlockRange / 1024} KB");
                 program.T = t;
@@ -2510,7 +2504,7 @@ internal sealed unsafe class VulkanRenderer3D
                 var mrMap = MapOf(material?.MetalRoughMap ?? -1);
                 var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
                 var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
-                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) : 0;
+                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) : 0;
                 Put(vs, fs, program.Model, model);
                 Put(vs, fs, program.Color, color);
                 Put(vs, fs, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
@@ -2611,7 +2605,7 @@ internal sealed unsafe class VulkanRenderer3D
     {
         var slot = NextSlot();
         // Room for the last block's whole bound range.
-        EnsureUniforms(slot, (ulong)(_used + BlockRange));
+        EnsureUniforms(slot, (ulong)(_used + Math.Max(BlockRange, JointBytes)));
         fixed (byte* src = _staging)
             Buffer.MemoryCopy(src, slot.Mapped, (long)slot.Size, _used);
         var cb = slot.Commands;

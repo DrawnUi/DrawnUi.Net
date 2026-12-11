@@ -182,6 +182,7 @@ internal sealed partial class Scene3D
             }
             if (m.TryGetProperty("emissiveTexture", out var et))
                 material.EmissiveMap = Source(et);
+            material.Unlit = m.TryGetProperty("extensions", out var exts) && exts.ValueKind == JsonValueKind.Object && exts.TryGetProperty("KHR_materials_unlit", out _);
             if (Floats(m, "emissiveFactor") is { Length: 3 } e)
             {
                 var k = m.TryGetProperty("extensions", out var ext) && ext.TryGetProperty("KHR_materials_emissive_strength", out var es)

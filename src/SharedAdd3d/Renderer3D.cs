@@ -161,6 +161,23 @@ internal sealed unsafe partial class Renderer3D
 
     readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
 
+    static int _glJoints;
+
+    /// <summary>
+    /// Joint matrices the GL joints array holds: as many as the device's vertex uniforms keep past the other uniforms
+    /// (128 vectors for them), 64 at least, 256 at most (224 at 1024 vectors, 256 at 4096), as DrawnUI for Rust.
+    /// </summary>
+    static int GlJoints()
+    {
+        if (_glJoints == 0)
+        {
+            int components;
+            Gl.glGetIntegerv(0x8B4A, &components); // MAX_VERTEX_UNIFORM_COMPONENTS
+            _glJoints = Math.Clamp((Math.Max(components, 0) / 4 - 128) / 4, 64, MaxJoints);
+        }
+        return _glJoints;
+    }
+
     // Instancing (DrawnUI for Rust's): equal surfaces of several objects (same model, primitive, program and material
     // values but their place and color) drawn in one call per pass.
     /// <summary>Floats per object in the instance buffer: its matrix's 3 rows, its color, its field space's place (and one unused), its matrix the frame before.</summary>
@@ -413,7 +430,7 @@ internal sealed unsafe partial class Renderer3D
         var (vs, fs, decls) = SlotTexts(slots);
         // GL draws equal surfaces of many objects in one call.
         const string Instancing = "#version 300 es\n#define DUI_INSTANCING\n";
-        vs = vs.Replace("#version 300 es\n", Instancing);
+        vs = WithJoints(vs.Replace("#version 300 es\n", Instancing), GlJoints());
         fs = fs.Replace("#version 300 es\n", Instancing);
         program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
         program.Id = Link(vs, fs, out program.Vs, out program.Fs);
@@ -1940,7 +1957,7 @@ internal sealed unsafe partial class Renderer3D
                             jointCount = scene.JointMatrices(node.Skin, item.Pose, r._joints);
                         if (skinned)
                             fixed (Matrix4x4* j = r._joints)
-                                Gl.glUniformMatrix4fv(u.Joints, jointCount, 0, (float*)j);
+                                Gl.glUniformMatrix4fv(u.Joints, Math.Min(jointCount, GlJoints()), 0, (float*)j);
                         Gl.glUniformMatrix4fv(u.Model, 1, 0, (float*)&model);
                         if (_velocity)
                         {
@@ -2006,7 +2023,7 @@ internal sealed unsafe partial class Renderer3D
                             Gl.glBindTexture(TEXTURE_2D, gpu.Textures[imageIndex]);
                             return 1 << (int)unit;
                         }
-                        maps = Map(0, material.NormalMap) | Map(1, material.MetalRoughMap) | Map(2, material.EmissiveMap) | Map(3, material.OcclusionMap);
+                        maps = Map(0, material.NormalMap) | Map(1, material.MetalRoughMap) | Map(2, material.EmissiveMap) | Map(3, material.OcclusionMap) | (material.Unlit ? 16 : 0);
                         if (maps != 0)
                             Gl.glActiveTexture(TEXTURE0);
                     }
