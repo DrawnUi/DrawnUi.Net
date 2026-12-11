@@ -1140,10 +1140,7 @@ internal sealed unsafe class VulkanRenderer3D
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
         p.Mouse = p.Find("iMouse");
-        // Instanced programs keep the field's turn in u_field_one (u_field is per copy there), in the draw block.
-        p.Field = p.Find("u_field_one");
-        if (!p.Field.InVs && !p.Field.InFs && !p.Field.InDraw)
-            p.Field = p.Find("u_field");
+        p.Field = p.Find(p.T.FieldName);
         p.Instanced = p.Find("u_instanced");
         p.ReadsMaterialImage = p.T.Textures.Any(x => x.Name == "iMaterialImage");
         p.MaterialIndex = p.Find("iMaterialIndex");
@@ -2630,7 +2627,7 @@ internal sealed unsafe class VulkanRenderer3D
                     continue;
                 var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
                 // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && (program.Instanced.InVs || program.Instanced.InFs || program.Instanced.InDraw);
+                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 List<float> rows = null;
                 if (instanced)
                 {

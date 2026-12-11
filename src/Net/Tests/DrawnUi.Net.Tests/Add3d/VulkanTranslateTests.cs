@@ -57,6 +57,35 @@ public class VulkanTranslateTests
     }
 
     [Fact]
+    public void The_field_and_instancing_are_found_in_the_draw_block()
+    {
+        // As the translator lays them out: what each surface sets in the draw block only, nothing of it in the stages.
+        static Glsl3D.Block Block(params string[] names)
+        {
+            var b = new Glsl3D.Block();
+            foreach (var n in names)
+                b.Members[n] = new Glsl3D.Member(0, false, 4, 4, 1, 64);
+            return b;
+        }
+        var instanced = new Glsl3D.Program { Blocks = new[] { Block("u_view_proj"), Block("u_look"), Block(), Block("u_model", "u_field_one", "u_instanced") } };
+        Assert.Equal("u_field_one", instanced.FieldName);
+        Assert.True(instanced.Instances);
+        var plain = new Glsl3D.Program { Blocks = new[] { Block("u_view_proj"), Block(), Block(), Block("u_model", "u_field") } };
+        Assert.Equal("u_field", plain.FieldName);
+        Assert.False(plain.Instances);
+
+        if (!Library.Value)
+            return;
+        // the real translator: the plain program is instanced, its field and flag in the draw block
+        var (vs, fs, _) = Programs3D.SlotTexts(Slots.Empty);
+        var program = Glsl3D.Translate(vs, fs, null);
+        Assert.True(program.Blocks[Glsl3D.Draw].TryGet("u_field_one", out _));
+        Assert.True(program.Blocks[Glsl3D.Draw].TryGet("u_instanced", out _));
+        Assert.Equal("u_field_one", program.FieldName);
+        Assert.True(program.Instances);
+    }
+
+    [Fact]
     public void A_broken_slot_answers_the_compiler()
     {
         if (!Library.Value)

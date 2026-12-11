@@ -505,8 +505,18 @@ public partial class GalleryPage : DrawnGame
     {
         var scroll = list ? _listScroll : _scroll;
         var range = MathF.Max(1, (float)(scroll.ContentSize.Units.Height - scroll.Viewport.Units.Height));
-        // travel < 0: the mobs' field in view, as near the page's end as it shows on a tall window too
-        var at = travel < 0 ? MathF.Max(0, range - 500) : travel % (2 * range);
+        // travel < 0: the mobs' field in view, its card at the top
+        if (travel < 0 && _scroll.Content is SkiaLayout page)
+        {
+            IDrawnBase card = _field;
+            while (card is SkiaControl c && !ReferenceEquals(c.Parent, page))
+                card = c.Parent;
+            foreach (var cell in page.GetStackStructure().GetChildren())
+                if (ReferenceEquals(cell.View, card))
+                    _scroll.ScrollTo(0, -MathF.Min(range, cell.Destination.Top / page.RenderingScale), 0, true);
+            return;
+        }
+        var at = travel % (2 * range);
         scroll.ScrollTo(0, -(at < range ? at : 2 * range - at), 0, true);
     }
 

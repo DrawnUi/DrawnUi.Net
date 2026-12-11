@@ -57,6 +57,25 @@ internal static unsafe class Glsl3D
         public string VsMsl, FsMsl, VsEntry, FsEntry;
         public Block[] Blocks;
         public Texture[] Textures;
+
+        /// <summary>A block of the program declares the uniform: a stage's or the draw block (where the translator puts
+        /// what each surface sets, <c>u_field_one</c> and <c>u_instanced</c> among them).</summary>
+        public bool Declares(string name)
+        {
+            foreach (var b in Blocks)
+                if (b != null && b.TryGet(name, out _))
+                    return true;
+            return false;
+        }
+
+        /// <summary>Where the field's turn goes: <c>u_field_one</c> in instanced programs (<c>u_field</c> is per copy
+        /// there), else <c>u_field</c>.</summary>
+        public string FieldName => Declares("u_field_one") ? "u_field_one" : "u_field";
+
+        /// <summary>Equal surfaces of several objects can go in one instanced draw (asked per surface: looked up once).</summary>
+        public bool Instances => _instances ??= Declares("u_instanced");
+
+        bool? _instances;
     }
 
     [DllImport(Library)]
