@@ -47,8 +47,11 @@ public class VulkanTranslateTests
             var program = Glsl3D.Translate(vs, fs, null);
             Assert.NotEmpty(program.Vs);
             Assert.NotEmpty(program.Fs);
-            Assert.True(program.Blocks[Glsl3D.VsBlock].TryGet("u_model", out _));
-            Assert.True(program.Blocks[Glsl3D.FsBlock].TryGet("u_color", out _));
+            // what each surface sets: the draw block, once, read by both stages
+            Assert.True(program.Blocks[Glsl3D.Draw].TryGet("u_model", out _));
+            Assert.True(program.Blocks[Glsl3D.Draw].TryGet("u_color", out _));
+            Assert.False(program.Blocks[Glsl3D.FsBlock].TryGet("u_color", out _));
+            Assert.True(program.Blocks[Glsl3D.VsBlock].TryGet("u_view_proj", out _));
             Assert.Contains(program.Textures, t => t.Name == "u_texture");
         }
     }

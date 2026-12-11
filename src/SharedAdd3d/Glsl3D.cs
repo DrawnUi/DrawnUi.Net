@@ -18,12 +18,16 @@ internal static unsafe class Glsl3D
     public const string Library = "drawnui_add3d_glsl";
 #endif
 
-    /// <summary>Metal: the buffer index of the vertex block, the fragment block and the joints in both stages (the
-    /// vertex streams take buffers 0 to 6); a texture at binding b is texture and sampler b / 2.</summary>
-    public static readonly int[] MslBuffers = { 8, 9, 10 };
+    /// <summary>Metal: the buffer index of the vertex block, the fragment block, the joints and the draw block in both
+    /// stages (the vertex streams take buffers 0 to 6); a texture at binding b is texture and sampler b / 2.</summary>
+    public static readonly int[] MslBuffers = { 8, 9, 10, 11 };
 
-    /// <summary>The vertex block, the fragment block and the joints: set 0, dynamic uniform buffers at these bindings.</summary>
-    public const int VsBlock = 0, FsBlock = 1, Joints = 2;
+    /// <summary>
+    /// The vertex block, the fragment block, the joints and the draw block: set 0, dynamic uniform buffers at these
+    /// bindings. A program drawn once per object (it reads <c>u_model</c>) keeps what each surface sets in the draw
+    /// block; a translator older than the draw block leaves it empty and those values in the stage blocks.
+    /// </summary>
+    public const int VsBlock = 0, FsBlock = 1, Joints = 2, Draw = 3;
 
     /// <summary>
     /// Where a uniform sits in its block: <c>Rows</c> x <c>Columns</c> values per element (columns 16 bytes apart),
@@ -145,16 +149,18 @@ internal static unsafe class Glsl3D
             return text;
         }
 
+        // "DUI4" / "DUM4": four blocks; "DUIV" / "DUIM": three, from a translator older than the draw block.
         var magic = U(bytes);
         Program program;
-        if (magic == 0x5649_5544) // "DUIV"
+        if (magic is 0x3449_5544 or 0x5649_5544)
             program = new Program { Vs = Words(bytes), Fs = Words(bytes) };
-        else if (magic == 0x4d49_5544) // "DUIM"
+        else if (magic is 0x344d_5544 or 0x4d49_5544)
             program = new Program { VsMsl = Text(bytes), FsMsl = Text(bytes), VsEntry = Text(bytes), FsEntry = Text(bytes) };
         else
             return null;
-        program.Blocks = new Block[3];
-        for (var k = 0; k < 3 && ok; k++)
+        var count = magic is 0x3449_5544 or 0x344d_5544 ? 4 : 3;
+        program.Blocks = new[] { new Block(), new Block(), new Block(), new Block() };
+        for (var k = 0; k < count && ok; k++)
         {
             var block = program.Blocks[k] = new Block { Size = U(bytes) };
             var members = U(bytes);

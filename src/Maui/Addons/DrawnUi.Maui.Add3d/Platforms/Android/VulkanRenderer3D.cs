@@ -130,8 +130,8 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>Where a uniform is in each stage's block (a uniform both stages read is written in both).</summary>
     struct At
     {
-        public bool InVs, InFs;
-        public Glsl3D.Member Vs, Fs;
+        public bool InVs, InFs, InDraw;
+        public Glsl3D.Member Vs, Fs, Draw;
     }
 
     /// <summary>A program on the device: its two shaders, its blocks and textures, the layout of its textures (set 1) and its pipelines.</summary>
@@ -150,8 +150,14 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
         /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
-        public byte[] TemplateVs, TemplateFs;
+        public byte[] TemplateVs, TemplateFs, TemplateDraw;
         public int TemplateRun = -1;
+        /// <summary>Where the pass's stage blocks went, once a surface used them (<see cref="TemplateRun"/>'s).</summary>
+        public uint TemplateVsAt, TemplateFsAt;
+        public int TemplatePushed = -1;
+        /// <summary>Its surfaces write a stage block (a translator older than the draw block, a name the stages declare
+        /// differently): each surface then copies the stage blocks.</summary>
+        public bool SurfaceInStages;
 
         public At Find(string name)
         {
@@ -165,6 +171,11 @@ internal sealed unsafe class VulkanRenderer3D
             {
                 at.InFs = true;
                 at.Fs = m;
+            }
+            if (T.Blocks[Glsl3D.Draw].TryGet(name, out m))
+            {
+                at.InDraw = true;
+                at.Draw = m;
             }
             return at;
         }
@@ -182,7 +193,7 @@ internal sealed unsafe class VulkanRenderer3D
         public int Pick;
         public bool Blend;
         public uint Cull;
-        public uint VsOffset, FsOffset, JointsOffset;
+        public uint VsOffset, FsOffset, JointsOffset, DrawOffset;
         public int TexStart, TexCount;
         public GpuModel Model;
         public int Mesh, Primitive;
@@ -556,10 +567,10 @@ internal sealed unsafe class VulkanRenderer3D
         // A pick reads the point and the normal as they are: into a float pixel, where the device can draw one.
         _pickPass = (Features(FORMAT_R32G32B32A32_SFLOAT) & FORMAT_FEATURE_COLOR_ATTACHMENT_BIT) != 0 ? MakePickPass() : 0;
 
-        var uniforms = stackalloc DescriptorSetLayoutBinding[3];
-        for (uint b = 0; b < 3; b++)
+        var uniforms = stackalloc DescriptorSetLayoutBinding[4];
+        for (uint b = 0; b < 4; b++)
             uniforms[b] = new DescriptorSetLayoutBinding { binding = b, descriptorType = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = 1, stageFlags = SHADER_STAGE_VERTEX_BIT | SHADER_STAGE_FRAGMENT_BIT };
-        var lInfo = new DescriptorSetLayoutCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, bindingCount = 3, pBindings = uniforms };
+        var lInfo = new DescriptorSetLayoutCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, bindingCount = 4, pBindings = uniforms };
         fixed (ulong* p = &_uniformsLayout)
             Check(vkCreateDescriptorSetLayout(_device, &lInfo, IntPtr.Zero, p), "set layout");
 
@@ -576,7 +587,7 @@ internal sealed unsafe class VulkanRenderer3D
         fixed (ulong* p = &_pool)
             Check(vkCreateCommandPool(_device, &poolInfo, IntPtr.Zero, p), "command pool");
 
-        var size = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = SubmissionCount * 3 };
+        var size = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = SubmissionCount * 4 };
         var dpInfo = new DescriptorPoolCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO, maxSets = SubmissionCount, poolSizeCount = 1, pPoolSizes = &size };
         fixed (ulong* p = &_descriptorPool)
             Check(vkCreateDescriptorPool(_device, &dpInfo, IntPtr.Zero, p), "descriptor pool");
@@ -1025,7 +1036,7 @@ internal sealed unsafe class VulkanRenderer3D
             try
             {
                 var t = Glsl3D.Translate(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
-                if (t.Blocks[Glsl3D.VsBlock].Size > BlockRange || t.Blocks[Glsl3D.FsBlock].Size > BlockRange)
+                if (t.Blocks[Glsl3D.VsBlock].Size > BlockRange || t.Blocks[Glsl3D.FsBlock].Size > BlockRange || t.Blocks[Glsl3D.Draw].Size > BlockRange)
                     throw new InvalidOperationException($"the uniforms take more than {BlockRange / 1024} KB");
                 program.T = t;
                 program.Vs = Module(device, t.Vs);
@@ -1122,6 +1133,11 @@ internal sealed unsafe class VulkanRenderer3D
         p.MaterialImageResolution = p.Find("iMaterialImageResolution");
         p.Before = p.Find("u_before");
         p.Velocity = p.Find("u_velocity");
+        p.SurfaceInStages = new[]
+        {
+            p.Model, p.Color, p.Rough, p.Cut, p.Maps, p.NormalScale, p.Metal, p.Emissive, p.Occlusion, p.Textured, p.Mouse, p.Field, p.Instanced,
+            p.MaterialIndex, p.MaterialImageResolution, p.Before, p.Velocity, p.PickId,
+        }.Any(a => a.InVs || a.InFs);
     }
 
     static int PipelineKey(int kind, uint samples, bool blend, uint cull, int target) => kind | (int)samples << 3 | (blend ? 1 << 6 : 0) | (int)cull << 7 | target << 9;
@@ -1853,18 +1869,19 @@ internal sealed unsafe class VulkanRenderer3D
             Check(vkAllocateDescriptorSets(_device, &alloc, &set), "uniforms set");
             slot.Set = set;
         }
-        var infos = stackalloc DescriptorBufferInfo[3];
+        var infos = stackalloc DescriptorBufferInfo[4];
         infos[Glsl3D.VsBlock] = new DescriptorBufferInfo { buffer = slot.Buffer, range = BlockRange };
         infos[Glsl3D.FsBlock] = new DescriptorBufferInfo { buffer = slot.Buffer, range = BlockRange };
         infos[Glsl3D.Joints] = new DescriptorBufferInfo { buffer = slot.Buffer, range = JointBytes };
-        var writes = stackalloc WriteDescriptorSet[3];
-        for (uint i = 0; i < 3; i++)
+        infos[Glsl3D.Draw] = new DescriptorBufferInfo { buffer = slot.Buffer, range = BlockRange };
+        var writes = stackalloc WriteDescriptorSet[4];
+        for (uint i = 0; i < 4; i++)
             writes[i] = new WriteDescriptorSet
             {
                 sType = STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, dstSet = slot.Set, dstBinding = i, descriptorCount = 1,
                 descriptorType = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, pBufferInfo = &infos[i],
             };
-        vkUpdateDescriptorSets(_device, 3, writes, 0, IntPtr.Zero);
+        vkUpdateDescriptorSets(_device, 4, writes, 0, IntPtr.Zero);
     }
 
     /// <summary>A texture set of <paramref name="layout"/> for the slot, from its pools (a new pool when they are full).</summary>
@@ -1919,13 +1936,27 @@ internal sealed unsafe class VulkanRenderer3D
         return at;
     }
 
-    static void Put(Span<byte> vs, Span<byte> fs, in At at, ReadOnlySpan<float> values)
+    /// <summary>For programs without a draw block (the floor, blobs, the environment, post passes).</summary>
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, ReadOnlySpan<float> values) => Put(vs, fs, default, at, values);
+
+    /// <summary>Writes a uniform into each block that declares it: the stages' and the surface's draw block.</summary>
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, ReadOnlySpan<float> values)
     {
         if (at.InVs)
             Glsl3D.Write(vs, at.Vs, values);
         if (at.InFs)
             Glsl3D.Write(fs, at.Fs, values);
+        if (at.InDraw)
+            Glsl3D.Write(draw, at.Draw, values);
     }
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, float value) => Put(vs, fs, draw, at, MemoryMarshal.CreateReadOnlySpan(ref value, 1));
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, Vector3 value) => Put(vs, fs, draw, at, MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, Vector4 value) => Put(vs, fs, draw, at, MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, Matrix4x4 value) => Put(vs, fs, draw, at, MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
 
     static void Put(Span<byte> vs, Span<byte> fs, in At at, float value) => Put(vs, fs, at, MemoryMarshal.CreateReadOnlySpan(ref value, 1));
 
@@ -2356,14 +2387,18 @@ internal sealed unsafe class VulkanRenderer3D
             p.TemplateVs = new byte[vsSize];
         if (p.TemplateFs?.Length != fsSize)
             p.TemplateFs = new byte[fsSize];
+        var drawSize = (int)p.T.Blocks[Glsl3D.Draw].Size;
+        if (p.TemplateDraw?.Length != drawSize)
+            p.TemplateDraw = new byte[drawSize];
         Span<byte> vs = p.TemplateVs, fs = p.TemplateFs;
         vs.Clear();
         fs.Clear();
+        p.TemplateDraw.AsSpan().Clear();
         Put(vs, fs, p.Pick, view.Pick);
         Put(vs, fs, p.OutlinePass, view.Outline ? 1 : 0);
         Put(vs, fs, p.Outline, view.Outline ? style.Outline : 0);
         Put(vs, fs, p.ViewProj, view.ViewProj);
-        void Set(string name, ReadOnlySpan<float> values) => Put(p, p.TemplateVs, p.TemplateFs, name, values);
+        void Set(string name, ReadOnlySpan<float> values) => Put(p.TemplateVs, p.TemplateFs, p.TemplateDraw, p.Find(name), values);
         var light = Shadows3D.OwnLight;
         Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
         // The camera's eye in every view, shadow maps included (as on GL).
@@ -2491,10 +2526,30 @@ internal sealed unsafe class VulkanRenderer3D
                     }
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
-                var vsAt = Push(program.TemplateVs);
-                var fsAt = Push(program.TemplateFs);
+                // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
+                // write a stage block: its own copy of them).
+                uint vsAt, fsAt;
+                if (program.SurfaceInStages)
+                {
+                    vsAt = Push(program.TemplateVs);
+                    fsAt = Push(program.TemplateFs);
+                }
+                else
+                {
+                    if (program.TemplatePushed != program.TemplateRun)
+                    {
+                        program.TemplatePushed = program.TemplateRun;
+                        program.TemplateVsAt = Push(program.TemplateVs);
+                        program.TemplateFsAt = Push(program.TemplateFs);
+                    }
+                    vsAt = program.TemplateVsAt;
+                    fsAt = program.TemplateFsAt;
+                }
+                var drawSize = program.TemplateDraw.Length;
+                var drawAt = drawSize > 0 ? Push(program.TemplateDraw) : 0;
                 var vs = _staging.AsSpan((int)vsAt, program.TemplateVs.Length);
                 var fs = _staging.AsSpan((int)fsAt, program.TemplateFs.Length);
+                var dr = _staging.AsSpan((int)drawAt, drawSize);
 
                 // An image put on the material from code, else the file's own.
                 var image = changed.Image?.Pixels ?? (material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture] : null);
@@ -2506,27 +2561,27 @@ internal sealed unsafe class VulkanRenderer3D
                 var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
                 var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
                 var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) : 0;
-                Put(vs, fs, program.Model, model);
-                Put(vs, fs, program.Color, color);
-                Put(vs, fs, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
-                Put(vs, fs, program.Cut, cut);
-                Put(vs, fs, program.Maps, maps);
-                Put(vs, fs, program.NormalScale, material?.NormalScale ?? 1);
-                Put(vs, fs, program.Metal, material?.Metallic ?? 0);
-                Put(vs, fs, program.Emissive, material?.Emissive ?? Vector3.Zero);
-                Put(vs, fs, program.Occlusion, material?.OcclusionStrength ?? 1);
-                Put(vs, fs, program.Textured, texture != null ? 1 : 0);
-                Put(vs, fs, program.Mouse, item.Mouse);
-                Put(vs, fs, program.Field, item.Field);
-                Put(vs, fs, program.Instanced, instanced ? 1 : 0);
-                Put(vs, fs, program.MaterialIndex, materialIndex);
-                Put(vs, fs, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
+                Put(vs, fs, dr, program.Model, model);
+                Put(vs, fs, dr, program.Color, color);
+                Put(vs, fs, dr, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
+                Put(vs, fs, dr, program.Cut, cut);
+                Put(vs, fs, dr, program.Maps, maps);
+                Put(vs, fs, dr, program.NormalScale, material?.NormalScale ?? 1);
+                Put(vs, fs, dr, program.Metal, material?.Metallic ?? 0);
+                Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
+                Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
+                Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
+                Put(vs, fs, dr, program.Mouse, item.Mouse);
+                Put(vs, fs, dr, program.Field, item.Field);
+                Put(vs, fs, dr, program.Instanced, instanced ? 1 : 0);
+                Put(vs, fs, dr, program.MaterialIndex, materialIndex);
+                Put(vs, fs, dr, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
                 if (style.Velocity && view.Map < 0 && view.Pick == 0)
                 {
                     // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the camera's
                     // move only; a new object: where it is now, no blur). Blended surfaces leave the move under them.
-                    Put(vs, fs, program.Before, BeforeOf(style, view, item, i, model, skinned));
-                    Put(vs, fs, program.Velocity, view.Blend ? 0 : 1);
+                    Put(vs, fs, dr, program.Before, BeforeOf(style, view, item, i, model, skinned));
+                    Put(vs, fs, dr, program.Velocity, view.Blend ? 0 : 1);
                 }
 
                 // The textures the program declares, from what this surface has.
@@ -2560,13 +2615,13 @@ internal sealed unsafe class VulkanRenderer3D
                 if (view.Pick == 1)
                 {
                     _pickSurfaces.Add((item.Key, i, k));
-                    Put(vs, fs, program.PickId, (float)_pickSurfaces.Count);
+                    Put(vs, fs, dr, program.PickId, (float)_pickSurfaces.Count);
                 }
                 var picking = view.Pick is 1 or 2;
                 var cull = view.Outline ? CULL_MODE_FRONT_BIT : (material?.DoubleSided ?? false) ? CULL_MODE_NONE : CULL_MODE_BACK_BIT;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
                     Instances = _oneRow, Copies = 1,
                 });
@@ -2645,7 +2700,7 @@ internal sealed unsafe class VulkanRenderer3D
         DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target);
         vkCmdEndRenderPass(cb);
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
-        var dynamicOffsets = stackalloc uint[3];
+        var dynamicOffsets = stackalloc uint[4];
         var uniforms = slot.Set;
         foreach (var d in _postDraws)
         {
@@ -2657,7 +2712,8 @@ internal sealed unsafe class VulkanRenderer3D
                 dynamicOffsets[Glsl3D.VsBlock] = d.VsOffset;
                 dynamicOffsets[Glsl3D.FsBlock] = d.FsOffset;
                 dynamicOffsets[Glsl3D.Joints] = 0;
-                vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 0, 1, &uniforms, 3, dynamicOffsets);
+                dynamicOffsets[Glsl3D.Draw] = 0;
+                vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 0, 1, &uniforms, 4, dynamicOffsets);
                 if (d.TexCount > 0)
                 {
                     var set = WriteSet(slot, d.Program, d.TexStart, writes);
@@ -2751,7 +2807,7 @@ internal sealed unsafe class VulkanRenderer3D
         ulong bound = 0;
         var buffers = stackalloc ulong[Streams + 1];
         var offsets = stackalloc ulong[Streams + 1];
-        var dynamicOffsets = stackalloc uint[3];
+        var dynamicOffsets = stackalloc uint[4];
         var uniforms = slot.Set;
         for (var k = 0; k < _draws.Count; k++)
         {
@@ -2770,7 +2826,8 @@ internal sealed unsafe class VulkanRenderer3D
             dynamicOffsets[Glsl3D.VsBlock] = d.VsOffset;
             dynamicOffsets[Glsl3D.FsBlock] = d.FsOffset;
             dynamicOffsets[Glsl3D.Joints] = d.JointsOffset;
-            vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 0, 1, &uniforms, 3, dynamicOffsets);
+            dynamicOffsets[Glsl3D.Draw] = d.DrawOffset;
+            vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 0, 1, &uniforms, 4, dynamicOffsets);
             if (sets[k] != 0)
             {
                 var set = sets[k];
