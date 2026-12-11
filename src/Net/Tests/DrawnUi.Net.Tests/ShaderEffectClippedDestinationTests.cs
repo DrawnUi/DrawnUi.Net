@@ -68,4 +68,38 @@ half4 main(float2 fragCoord)
         var justBelowMiddle = bitmap.GetPixel(50, 105);
         Assert.True(justBelowMiddle.Blue > 200 && justBelowMiddle.Red < 60, $"just below the middle {justBelowMiddle}");
     }
+
+    private const string Fill = """
+uniform float2 iResolution;
+uniform float2 iOffset;
+
+half4 main(float2 fragCoord)
+{
+    return half4(0.0, 1.0, 0.0, 1.0);
+}
+""";
+
+    /// <summary>
+    /// A control smaller than its slot (placed by Margin in an absolute layer): its effect covers the control, not the
+    /// whole slot, with or without a cache.
+    /// </summary>
+    [Theory]
+    [InlineData(SkiaCacheType.None)]
+    [InlineData(SkiaCacheType.Image)]
+    public void EffectOnAPlacedChild_CoversTheChildOnly(SkiaCacheType cache)
+    {
+        using var host = new HeadlessCanvasHost(200, 200, 1f, Colors.Black);
+        var effect = new SkiaShaderEffect { ShaderCode = Fill, UseBackground = PostRendererEffectUseBackgroud.Never, AutoCreateInputTexture = false };
+        var child = new SkiaLayout { UseCache = cache, WidthRequest = 50, HeightRequest = 50, Margin = new Thickness(100, 100, 0, 0) };
+        child.VisualEffects.Add(effect);
+        host.Canvas.Content = new SkiaLayer { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill, Children = { child } };
+        host.AdvanceFrames(20);
+
+        using var image = host.Snapshot();
+        using var bitmap = SKBitmap.FromImage(image);
+        var inside = bitmap.GetPixel(125, 125);
+        Assert.True(inside.Green > 200, $"inside {inside}");
+        var outside = bitmap.GetPixel(20, 20);
+        Assert.True(outside.Green < 60, $"outside {outside}");
+    }
 }
