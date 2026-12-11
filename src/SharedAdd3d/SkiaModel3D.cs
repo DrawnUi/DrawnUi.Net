@@ -42,7 +42,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     bool _tiltOn;
     /// <summary>The view at the last <see cref="ViewChanged"/>.</summary>
     float _shownYaw = float.NaN, _shownPitch, _shownZoom;
-    readonly RenderItem[] _items = new RenderItem[2];
+    readonly RenderItem[] _items = new RenderItem[1 + Particles3D.MaxKinds];
     readonly Before3D _before = new();
     bool _hiddenDirty = true;
     ActionOnTickAnimator _loop;
@@ -1301,11 +1301,14 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var count = 1;
         if (_particles != null)
         {
-            // Snow or rain: a second object over the scene, falling through the box around it.
-            var b = _builtParticles = _particles.Build(_scene.BoundsMin, _scene.BoundsMax, _builtParticles);
-            b.Face(viewProj);
-            b.Apply(Surface.Shaders);
-            _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.Materials, Field = field, Key = Particles3D.Key };
+            // Snow, rain, fire...: one more object per kind over the scene, falling through the box around it.
+            for (var i = 0; i < _particles.Sets; i++)
+            {
+                var b = _builtParticles[i] = _particles.Set(i).Build(_scene.BoundsMin, _scene.BoundsMax, _builtParticles[i], i);
+                b.Face(viewProj);
+                b.Apply(Surface.Shaders);
+                _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.MaterialsAt(i), Field = field, Key = Particles3D.Key };
+            }
         }
         var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
         // A move blurred this frame: one more once it stops, so the still image is sharp.

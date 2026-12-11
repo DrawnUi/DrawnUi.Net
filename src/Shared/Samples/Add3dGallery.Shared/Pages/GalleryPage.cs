@@ -565,8 +565,9 @@ public partial class GalleryPage : DrawnGame
             1 => Particles3D.Snow(1500).Wind(-12, 0),
             2 => Particles3D.Rain(2500).Wind(-60, 0),
             3 => Particles3D.Confetti(700).Wind(-8, 0),
-            // on the middle of the ground band, the mobs walking through it
-            4 => Particles3D.Fire(700).Area(new System.Numerics.Vector3(478, 0, 218), new System.Numerics.Vector3(522, 300, 242)).Wind(-24, 0),
+            // on the middle of the ground band, the mobs walking through it, its smoke rising over it
+            4 => Particles3D.Fire(700).Area(new System.Numerics.Vector3(478, 0, 218), new System.Numerics.Vector3(522, 300, 242)).Wind(-24, 0)
+                .And(Particles3D.Smoke(120).Area(new System.Numerics.Vector3(470, 240, 212), new System.Numerics.Vector3(530, 560, 248)).Wind(-30, 0)),
             _ => null,
         };
         UpdateMobButtons();

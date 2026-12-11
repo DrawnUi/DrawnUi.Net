@@ -30,8 +30,11 @@ public static class PerfProbe
         _page = page;
         var at = query.IndexOf("perf=", StringComparison.OrdinalIgnoreCase);
         _mode = at < 0 ? "rest" : query[(at + 5)..].Split('&')[0].ToLowerInvariant();
-        if (_mode is "mobs" or "mobsdrawn")
+        if (_mode is "mobs" or "mobsdrawn" or "campfire")
             page.SetMobs(100);
+        // the mobs walking through the campfire: two particle kinds, flames and smoke
+        if (_mode == "campfire")
+            page.SetWeather(4);
         // the same place with an empty field: what the page around the mobs costs
         if (_mode == "mobs0")
             page.SetMobs(0);
@@ -88,7 +91,7 @@ public static class PerfProbe
             Tour(0);
             return;
         }
-        if (_mode is "mobs" or "mobsdrawn" or "mobs0")
+        if (_mode is "mobs" or "mobsdrawn" or "mobs0" or "campfire")
             _page.ProbeScroll(false, -1);
         else if (_mode is "globe" or "globechip" or "globechipraw")
         {

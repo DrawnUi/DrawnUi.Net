@@ -155,7 +155,8 @@ public partial class SkiaModel3D
     public string ShaderError => _surface?.Error;
 
     Particles3D _particles;
-    Particles3D.Built _builtParticles;
+    /// <summary>Each set of <see cref="Particles"/> made ready, by its place (<see cref="Particles3D.And"/>).</summary>
+    readonly Particles3D.Built[] _builtParticles = new Particles3D.Built[Particles3D.MaxKinds];
 
     /// <summary>Snow or rain over the model, in the model's own units (<see cref="Particles3D"/>); null (the default) = none.</summary>
     public Particles3D Particles
@@ -167,7 +168,9 @@ public partial class SkiaModel3D
                 return;
             _particles = value;
             if (value == null)
-                _builtParticles = null;
+                Array.Clear(_builtParticles);
+            if (value is { OverMax: true })
+                Super.Log($"add3d: particles of more than {Particles3D.MaxKinds} kinds on one control, {Particles3D.MaxKinds} are drawn");
             _ = Surface;
             Changed();
         }

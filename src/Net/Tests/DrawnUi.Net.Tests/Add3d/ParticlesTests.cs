@@ -85,4 +85,39 @@ public class ParticlesTests
         Assert.Null(smoke[Slot.Glow]);
         Assert.Null(smoke[Slot.Color]);
     }
+
+    [Fact]
+    public void JoinedKindsKeepTheirSettingsAndReadTheirOwnInputs()
+    {
+        var p = Particles3D.Fire(30).Wind(1, 0).And(Particles3D.Smoke(20).And(Particles3D.Rain(10)));
+        Assert.Equal(3, p.Sets);
+        Assert.Equal(new[] { ParticleKind.Fire, ParticleKind.Smoke, ParticleKind.Rain }, Enumerable.Range(0, 3).Select(i => p.Set(i).Kind));
+        Assert.Equal(new[] { 30, 20, 10 }, Enumerable.Range(0, 3).Select(i => p.Set(i).Count));
+        Assert.Equal(p, Particles3D.Fire(30).Wind(1, 0).And(Particles3D.Smoke(20)).And(Particles3D.Rain(10)));
+        Assert.NotEqual(p, Particles3D.Fire(30).Wind(1, 0).And(Particles3D.Smoke(20)));
+        var applied = new ShaderInputs();
+        for (var i = 0; i < p.Sets; i++)
+        {
+            var b = p.Set(i).Build(Lo, Hi, null, i);
+            b.Face(Matrix4x4.Identity);
+            b.Apply(applied);
+        }
+        var names = applied.Uniforms.Select(u => u.Name).ToList();
+        Assert.Equal(21, names.Distinct().Count());
+        Assert.Contains("iParticleLow", names);
+        Assert.Contains("iParticle2Motion", names);
+        Assert.Contains("iParticle3Look", names);
+        string Move(int i) => p.MaterialsAt(i)[0].Shaders[Slot.Movement];
+        Assert.Contains("iParticleLow", Move(0));
+        Assert.DoesNotContain("iParticle2", Move(0));
+        Assert.Contains("iParticle2Low", Move(1));
+        Assert.DoesNotContain("iParticleLow", Move(1));
+        Assert.NotNull(p.MaterialsAt(0)[0].Shaders[Slot.Glow]);
+        Assert.Same(p.MaterialsAt(1), p.MaterialsAt(1));
+        Assert.Equal(3, p.Materials.Length);
+        Assert.Same(p.Materials, p.Materials);
+        var many = Enumerable.Range(0, 10).Aggregate(Particles3D.Snow(1), (a, _) => a.And(Particles3D.Rain(1)));
+        Assert.Equal(Particles3D.MaxKinds, many.Sets);
+        Assert.True(many.OverMax);
+    }
 }

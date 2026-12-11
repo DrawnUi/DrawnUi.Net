@@ -101,6 +101,40 @@ public sealed record Particles3D
     /// <summary>0 to 1.</summary>
     public Particles3D Opacity(float opacity) => this with { _opacity = Math.Clamp(opacity, 0, 1) };
 
+    /// <summary>Kinds one control draws at once (<see cref="And"/>); more are left out, with a log.</summary>
+    public const int MaxKinds = 8;
+
+    /// <summary>Other kinds drawn with these (<see cref="And"/>), each with its own settings.</summary>
+    Particles3D[] _more = Array.Empty<Particles3D>();
+
+    /// <summary>
+    /// Draws <paramref name="other"/> together with these: fire and smoke, rain and snow, each with its own settings (set
+    /// them on each before joining). Up to <see cref="MaxKinds"/> sets. Same as DrawnUI for Rust's <c>and</c>.
+    /// <code>
+    /// Particles = Particles3D.Fire(300).Area(lo, hi).And(Particles3D.Smoke(90).Area(lo2, top))
+    /// </code>
+    /// </summary>
+    public Particles3D And(Particles3D other)
+    {
+        if (other == null)
+            return this;
+        return this with { _more = [.. _more, other with { _more = Array.Empty<Particles3D>() }, .. other._more] };
+    }
+
+    /// <summary>These and the sets joined with <see cref="And"/>, at most <see cref="MaxKinds"/>.</summary>
+    internal int Sets => Math.Min(1 + _more.Length, MaxKinds);
+
+    /// <summary>Joined past <see cref="MaxKinds"/>: some are left out.</summary>
+    internal bool OverMax => 1 + _more.Length > MaxKinds;
+
+    internal Particles3D Set(int index) => index == 0 ? this : _more[index - 1];
+
+    public bool Equals(Particles3D other) =>
+        other is not null && Kind == other.Kind && Count == other.Count && _area == other._area && _speed == other._speed && _size == other._size
+        && _wind == other._wind && Equals(_color, other._color) && _opacity == other._opacity && _more.AsSpan().SequenceEqual(other._more);
+
+    public override int GetHashCode() => HashCode.Combine(Kind, Count, _wind, _opacity, _more.Length);
+
     /// <summary>The key of the particles among a control's render items: never picked, never shadowing.</summary>
     internal const int Key = int.MaxValue;
 
@@ -291,11 +325,56 @@ public sealed record Particles3D
         new() { Shaders = new Slots { Alone = true }.Set(Slot.Movement, Move).Set(Slot.Alpha, Fade).Set(Slot.Glow, Glow) },
     };
 
-    /// <summary>The material of these particles (<see cref="Falling"/>, <see cref="Paper"/>, <see cref="Flames"/>).</summary>
-    internal MaterialOverride[] Materials => Kind switch { ParticleKind.Confetti => Paper, ParticleKind.Fire => Flames, _ => Falling };
+    /// <summary>The material of one set (<see cref="Falling"/>, <see cref="Paper"/>, <see cref="Flames"/>).</summary>
+    MaterialOverride[] OwnMaterials => Kind switch { ParticleKind.Confetti => Paper, ParticleKind.Fire => Flames, _ => Falling };
+
+    /// <summary>
+    /// The material of set <paramref name="index"/>: a set after the first reads its own inputs (iParticle2Low...), so every
+    /// set's values go to the renderer at once and each set's program reads its own.
+    /// </summary>
+    internal MaterialOverride[] MaterialsAt(int index)
+    {
+        var own = Set(index).OwnMaterials;
+        if (index == 0)
+            return own;
+        lock (Renamed)
+        {
+            if (!Renamed.TryGetValue((own, index), out var m))
+            {
+                var prefix = $"iParticle{index + 1}";
+                var slots = new Slots { Alone = true };
+                var texts = own[0].Shaders.Texts;
+                for (var i = 0; i < texts.Length; i++)
+                    if (texts[i] is { } text)
+                        slots = slots.Set((Slot)i, text.Replace("iParticle", prefix));
+                Renamed[(own, index)] = m = new[] { new MaterialOverride { Shaders = slots } };
+            }
+            return m;
+        }
+    }
+
+    static readonly Dictionary<(MaterialOverride[], int), MaterialOverride[]> Renamed = new();
+
+    /// <summary>Every set's material, for warming the programs and their errors (the same array while these stay).</summary>
+    internal MaterialOverride[] Materials
+    {
+        get
+        {
+            if (Sets == 1)
+                return OwnMaterials;
+            lock (AllMaterials)
+            {
+                if (!AllMaterials.TryGetValue(this, out var all))
+                    AllMaterials.Add(this, all = Enumerable.Range(0, Sets).SelectMany(MaterialsAt).ToArray());
+                return all;
+            }
+        }
+    }
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Particles3D, MaterialOverride[]> AllMaterials = new();
 
     /// <summary>Ready to draw over a scene whose box is lo..hi; <paramref name="old"/> is kept when its mesh still fits.</summary>
-    internal Built Build(Vector3 lo, Vector3 hi, Built old)
+    internal Built Build(Vector3 lo, Vector3 hi, Built old, int index = 0)
     {
         var (a, b) = AreaIn(lo, hi);
         var span = Vector3.Max(b - a, new Vector3(1e-3f));
@@ -309,7 +388,7 @@ public sealed record Particles3D
             ParticleKind.Fire => (_size ?? MathF.Max(span.X, span.Z) * 0.7f, _speed ?? span.Y / 2.2f),
             _ => (_size ?? MathF.Max(span.X, span.Z) * 0.8f, _speed ?? span.Y / 4),
         };
-        var built = old != null && old.Count == Count && old.Color == _color && old.Kind == Kind ? old : new Built(Count, _color, Kind);
+        var built = old != null && old.Count == Count && old.Color == _color && old.Kind == Kind && old.Index == index ? old : new Built(Count, _color, Kind, index);
         built.Set("iParticleLow", a.X, a.Y, a.Z);
         built.Set("iParticleBox", span.X, span.Y, span.Z);
         var (vary, sway) = Kind switch
@@ -349,14 +428,17 @@ public sealed record Particles3D
         /// <summary>Half the width and height, the fall in mesh units (rain; null = snow), see <see cref="Face"/>.</summary>
         public Vector2 Half;
         public Vector3? Fall;
+        /// <summary>The set's place (<see cref="And"/>): its inputs are named iParticle&lt;Index + 1&gt;... after the first.</summary>
+        public readonly int Index;
         readonly int _node;
-        readonly List<(string Name, float[] Values)> _uniforms = new();
+        readonly List<(string Name, string Named, float[] Values)> _uniforms = new();
 
-        public Built(int count, Color color, ParticleKind kind)
+        public Built(int count, Color color, ParticleKind kind, int index = 0)
         {
             Count = count;
             Color = color;
             Kind = kind;
+            Index = index;
             Scene = new Model3D().Part("particles", Mesh3D.Particles(count), color).ToScene();
             Pose = new Matrix4x4[Scene.Nodes.Length];
             Array.Fill(Pose, Matrix4x4.Identity);
@@ -371,7 +453,7 @@ public sealed record Particles3D
             var i = _uniforms.FindIndex(u => u.Name == name);
             if (i < 0)
             {
-                _uniforms.Add((name, new float[n]));
+                _uniforms.Add((name, Index == 0 ? name : name.Replace("iParticle", $"iParticle{Index + 1}"), new float[n]));
                 i = _uniforms.Count - 1;
             }
             var v = _uniforms[i].Values;
@@ -416,8 +498,8 @@ public sealed record Particles3D
         /// <summary>Into the control's slot inputs (their names start with iParticle: never the app's).</summary>
         public void Apply(ShaderInputs inputs)
         {
-            foreach (var (name, values) in _uniforms)
-                inputs.SetUniform(name, values);
+            foreach (var (_, named, values) in _uniforms)
+                inputs.SetUniform(named, values);
         }
     }
 }

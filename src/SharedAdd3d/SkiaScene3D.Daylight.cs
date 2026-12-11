@@ -340,7 +340,8 @@ public partial class SkiaScene3D
     }
 
     Particles3D _particles;
-    Particles3D.Built _builtParticles;
+    /// <summary>Each set of <see cref="Particles"/> made ready, by its place (<see cref="Particles3D.And"/>).</summary>
+    readonly Particles3D.Built[] _builtParticles = new Particles3D.Built[Particles3D.MaxKinds];
 
     /// <summary>
     /// Snow or rain over the field (<see cref="Particles3D"/>), in points: x across, y the height over the ground, z down
@@ -355,7 +356,9 @@ public partial class SkiaScene3D
                 return;
             _particles = value;
             if (value == null)
-                _builtParticles = null;
+                Array.Clear(_builtParticles);
+            if (value is { OverMax: true })
+                Super.Log($"add3d: particles of more than {Particles3D.MaxKinds} kinds on one control, {Particles3D.MaxKinds} are drawn");
             _ = Surface;
             Changed();
         }
@@ -376,16 +379,19 @@ public partial class SkiaScene3D
     {
         var ground = GroundToWorld();
         var height = h * 0.5f / 1.25f;
-        var b = _builtParticles = _particles.Build(Vector3.Zero, new Vector3(w, height, h + height * 1.25f * MathF.Cos(Math3D.Radians(_tilt))), _builtParticles);
         // x, height, down the field to the ground's x, y, height, then to the world
         var swap = new Matrix4x4(1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1);
-        Array.Fill(b.Pose, swap * ground);
-        b.Face(viewProj);
-        b.Apply(Surface.Shaders);
         Matrix4x4.Invert(ground, out var field);
-        if (count == _items.Length)
-            Array.Resize(ref _items, count * 2);
-        _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.Materials, Field = field, Key = Particles3D.Key };
+        for (var i = 0; i < _particles.Sets; i++)
+        {
+            var b = _builtParticles[i] = _particles.Set(i).Build(Vector3.Zero, new Vector3(w, height, h + height * 1.25f * MathF.Cos(Math3D.Radians(_tilt))), _builtParticles[i], i);
+            Array.Fill(b.Pose, swap * ground);
+            b.Face(viewProj);
+            b.Apply(Surface.Shaders);
+            if (count == _items.Length)
+                Array.Resize(ref _items, count * 2);
+            _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.MaterialsAt(i), Field = field, Key = Particles3D.Key };
+        }
         return count;
     }
 
