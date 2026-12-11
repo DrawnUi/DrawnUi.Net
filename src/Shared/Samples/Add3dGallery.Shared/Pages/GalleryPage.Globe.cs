@@ -34,6 +34,38 @@ public partial class GalleryPage
     readonly Button3D[] _cityButtons = new Button3D[Cities.Length];
     int _openCity = -1;
     bool _spinning = true;
+    /// <summary>The sun rising behind the Earth, its light streaming past the rim (light shafts).</summary>
+    bool _sunrise;
+
+    /// <summary>The light shafts of the globe's sunrise.</summary>
+    static readonly LightShafts Sunrise = new(Strength: 0.6f, Length: 0.8f, SunSize: 0.06f);
+
+    /// <summary>
+    /// The sunrise's lights for a view (yaw, pitch in degrees): the sun stays just behind the Earth's upper right rim as
+    /// the globe turns, a dim sky lights the side facing the viewer. The lights' space: x right, y toward the model's
+    /// front, z up.
+    /// </summary>
+    static Light[] SunriseLights(float yaw, float pitch)
+    {
+        var (y, p) = (yaw * MathF.PI / 180, pitch * MathF.PI / 180);
+        var eye = new Vector3(MathF.Sin(y) * MathF.Cos(p), MathF.Cos(y) * MathF.Cos(p), MathF.Sin(p));
+        var right = new Vector3(MathF.Cos(y), -MathF.Sin(y), 0);
+        var up = Vector3.Cross(-eye, right);
+        var sun = Vector3.Normalize(-eye + right * 0.19f + up * 0.16f);
+        return
+        [
+            Light.Sky(Color.FromRgb(70, 80, 110), Color.FromRgb(10, 12, 24)),
+            // the rays travel from the sun toward the viewer
+            Light.Directional(-sun, Color.FromRgb(255, 222, 186), 2.6f),
+        ];
+    }
+
+    void SetSunrise(bool on)
+    {
+        _sunrise = on;
+        _globe.Lights = on ? SunriseLights(_globe.Yaw, _globe.Pitch) : [];
+        _globe.LightShafts = on ? Sunrise : null;
+    }
     /// <summary>A glide to a city: 0 to 1 while it runs, and the turn it goes from and to.</summary>
     float _globeGlide = 1, _globeFromYaw, _globeFromPitch, _globeToYaw, _globeToPitch;
 
@@ -87,7 +119,12 @@ public partial class GalleryPage
                         }
                         .MaterialImage("earth", Texture3D.Decode(Theme.Earth))
                         .View3D("Globe with office pins").Assign(out _globe)
-                        .Adapt(me => me.ViewChanged += (_, _) => PlacePins()),
+                        .Adapt(me => me.ViewChanged += (_, _) =>
+                        {
+                            if (_sunrise)
+                                me.Lights = SunriseLights(me.Yaw, me.Pitch);
+                            PlacePins();
+                        }),
                     // The pins, then their name chips over every pin.
                     new SkiaLayer
                     {
@@ -141,6 +178,25 @@ public partial class GalleryPage
                                 {
                                     if (prop == nameof(SkiaToggle.IsToggled))
                                         SetSpin(me.IsToggled);
+                                }),
+                        }
+                    },
+                    // the sun rising behind the Earth: off from the start
+                    new SkiaRow
+                    {
+                        Spacing = 10,
+                        Children =
+                        {
+                            new SkiaLabel("Sunrise") { FontSize = 14, FontFamily = Theme.Title, TextColor = Theme.Ink, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation }, // the switch says it
+                            new Switch3D
+                                {
+                                    VerticalOptions = LayoutOptions.Center,
+                                    AccessibilityLabel = "Sunrise", AccessibilityHint = "The sun rises behind the Earth",
+                                }
+                                .ObserveSelf((me, prop) =>
+                                {
+                                    if (prop == nameof(SkiaToggle.IsToggled))
+                                        SetSunrise(me.IsToggled);
                                 }),
                         }
                     },

@@ -21,6 +21,7 @@ internal sealed class Surface3D
     public Bloom? Bloom;
     public MotionBlur? MotionBlur;
     public AmbientOcclusion? AmbientOcclusion;
+    public LightShafts? LightShafts;
     public Environment3D? Environment;
     /// <summary>The lights the app set on the control (<c>Lights</c>).</summary>
     public IReadOnlyList<Light> Own = Array.Empty<Light>();
@@ -137,6 +138,7 @@ internal sealed class Surface3D
         Bloom = Bloom,
         MotionBlur = MotionBlur,
         AmbientOcclusion = AmbientOcclusion,
+        LightShafts = LightShafts,
         Shaders = Shaders,
         Shadows = shadows,
     };

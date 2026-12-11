@@ -114,4 +114,35 @@ public class DaylightTests
         Assert.Same(plain.WithCut(true), plain.WithCut(true));
         Assert.Same(plain, plain.WithCut(true).WithCut(false));
     }
+
+    [Fact]
+    public void The_sun_is_seen_where_its_rays_come_from()
+    {
+        var viewProj = Matrix4x4.CreateLookAt(new Vector3(0, 0, 10), Vector3.Zero, Vector3.UnitY)
+            * Matrix4x4.CreatePerspectiveFieldOfView(50 * MathF.PI / 180, 1, 0.1f, 100);
+        Light[] Sun(Vector3 direction) => [Light.Sky(Colors.White, Colors.Black), Light.Directional(direction, Colors.White)];
+        var shafts = new LightShafts();
+        // rays toward +z and a little down: the sun ahead of the camera, a little up
+        var s = Shafts.Of(shafts, Sun(new Vector3(0, -0.2f, 1)), Matrix4x4.Identity, viewProj);
+        Assert.True(s.Seen, "the sun ahead is seen");
+        Assert.True(MathF.Abs(s.Sun.X - 0.5f) < 1e-3f && s.Sun.Y > 0.55f && s.Sun.Y < 0.9f, $"above the middle: {s.Sun}");
+        Assert.True(MathF.Abs(s.Color.X - 0.6f) < 1e-3f && MathF.Abs(s.Color.Y - 0.6f) < 1e-3f && MathF.Abs(s.Color.Z - 0.6f) < 1e-3f, $"white at strength 0.6: {s.Color}");
+        // the lights' space turned: the matrix to the world brings the direction back
+        var t = Shafts.Of(shafts, Sun(new Vector3(0, 1, -0.2f)), Shaders3D.SwapYZ, viewProj);
+        Assert.True(t.Seen && MathF.Abs(t.Sun.Y - s.Sun.Y) < 1e-4f, $"the same sun in z-up lights: {t.Sun}");
+        Assert.False(Shafts.Of(shafts, Sun(new Vector3(0, -0.2f, -1)), Matrix4x4.Identity, viewProj).Seen, "behind the camera");
+        Assert.False(Shafts.Of(shafts, [Light.Sky(Colors.White, Colors.Black)], Matrix4x4.Identity, viewProj).Seen, "no sun");
+        Assert.Equal((480, 270), Shafts.Size(1920, 1080));
+    }
+
+    [Fact]
+    public void New_effects_take_their_defaults()
+    {
+        Assert.Equal(new Bloom(1, 0.4f, 1), new Bloom());
+        Assert.Equal(new MotionBlur(0.5f, 8), new MotionBlur());
+        Assert.Equal(new AmbientOcclusion(0.05f, 1), new AmbientOcclusion());
+        Assert.Equal(new LightShafts(0.6f, 0.8f, 0.06f), new LightShafts());
+        Assert.Equal(0.9f, new LightShafts(0.9f).Strength);
+        Assert.Equal(0.8f, new LightShafts(0.9f).Length);
+    }
 }

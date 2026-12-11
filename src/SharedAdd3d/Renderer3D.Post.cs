@@ -49,6 +49,9 @@ internal sealed unsafe partial class Renderer3D
         /// <summary>Ambient occlusion's images (half size): the light reaching each pixel, then blurred (rows into AoBlurred, columns back).</summary>
         public Level AoRaw, AoBlurred;
         public bool Ao;
+        /// <summary>Light shafts' images (a quarter of the size): the sun's light along each ray, then smoothed along it.</summary>
+        public Level ShaftsRaw, ShaftsSmooth;
+        public bool Shafts;
     }
 
     /// <summary>The second target's format: two half floats for the velocity or the depth, four for both, 0 = none.</summary>
@@ -57,7 +60,7 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The GL cannot draw into half floats (WebGL2 without EXT_color_buffer_float): bloom stays off, said once.</summary>
     static bool _noHalfFloat;
 
-    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur, _postAo, _postAoBlur, _envBack, _envPrefilter;
+    uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur, _postAo, _postAoBlur, _postShafts, _envBack, _envPrefilter;
     int _preSrc, _preRough, _preSamples, _preTexel, _preLast, _preSize, _preY0;
     int _envBackEnv, _envBackLook, _envBackInverse, _envBackHdr, _envBackTone, _envBackExposure;
 
@@ -223,6 +226,9 @@ internal sealed unsafe partial class Renderer3D
     int _upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain;
     int _lastScene, _lastBloom, _lastStrength, _lastTone, _lastExposure, _lastBlur, _lastBlurred, _lastNear, _lastAa, _lastAoOn, _lastAo;
     int _aoDepth, _aoInverse, _aoRadius, _aoIntensity, _aoBa, _aoBlurSrc, _aoBlurApart, _aoBlurDir;
+    int _shaftsDepth, _shaftsBa, _shaftsSun, _shaftsDisc, _shaftsAspect, _shaftsLength, _shaftsPass, _shaftsSrc, _lastShaftsOn, _lastShafts, _lastShaftsColor;
+    /// <summary>DRAWNUI_3D_DEBUG=shaftsshow: the light shafts alone, gray (as DrawnUI for Rust's flag).</summary>
+    internal static readonly bool ShaftsShowFlag = System.Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("shaftsshow") == true;
     /// <summary>DRAWNUI_3D_DEBUG=aoshow: the ambient occlusion alone, gray (as DrawnUI for Rust's flag).</summary>
     internal static readonly bool AoShowFlag = System.Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("aoshow") == true;
 
@@ -272,6 +278,11 @@ internal sealed unsafe partial class Renderer3D
             FreeLevel(p.AoRaw);
             FreeLevel(p.AoBlurred);
         }
+        if (p.Shafts)
+        {
+            FreeLevel(p.ShaftsRaw);
+            FreeLevel(p.ShaftsSmooth);
+        }
         if (p.Second != 0)
         {
             uint v = p.Second;
@@ -287,9 +298,9 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>The bloom frames of this size (made or re-made here), null without bloom or where the GL cannot draw half floats.</summary>
-    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, int w, int h)
+    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, bool shafts, int w, int h)
     {
-        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h || old.Motion != motion || old.Ao != ao))
+        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h || old.Motion != motion || old.Ao != ao || old.Shafts != shafts))
         {
             FreePost(t);
             if (!on || _noHalfFloat)
@@ -314,8 +325,8 @@ internal sealed unsafe partial class Renderer3D
             down.Add(HalfFloatLevel(sw, sh));
         }
         var up = down.Take(Math.Max(0, down.Count - 1)).Select(l => HalfFloatLevel(l.W, l.H)).ToArray();
-        var post = new Post3D { W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up, Motion = motion, Ao = ao };
-        var format = SecondFormat(motion, ao);
+        var post = new Post3D { W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up, Motion = motion, Ao = ao, Shafts = shafts };
+        var format = SecondFormat(motion, ao || shafts);
         if (format != 0)
         {
             // The velocity / depth texture goes on the scene frame as its second target; its own frame is not needed.
@@ -332,6 +343,12 @@ internal sealed unsafe partial class Renderer3D
         {
             post.AoRaw = HalfFloatLevel(Math.Max(1, w / 2), Math.Max(1, h / 2));
             post.AoBlurred = HalfFloatLevel(Math.Max(1, w / 2), Math.Max(1, h / 2));
+        }
+        if (shafts)
+        {
+            var (qw, qh) = Add3d.Shafts.Size(w, h);
+            post.ShaftsRaw = HalfFloatLevel(qw, qh);
+            post.ShaftsSmooth = HalfFloatLevel(qw, qh);
         }
         if (motion)
         {
@@ -373,6 +390,10 @@ internal sealed unsafe partial class Renderer3D
         _postBlur = Make(PostBlurFs);
         _postAo = Make(PostAoFs);
         _postAoBlur = Make(PostAoBlurFs);
+        _postShafts = Make(PostShaftsFs);
+        (_shaftsDepth, _shaftsBa, _shaftsSun, _shaftsDisc, _shaftsAspect, _shaftsLength, _shaftsPass, _shaftsSrc) = (Location(_postShafts, "u_depth"),
+            Location(_postShafts, "u_ba"), Location(_postShafts, "u_sun"), Location(_postShafts, "u_disc"), Location(_postShafts, "u_aspect"),
+            Location(_postShafts, "u_length"), Location(_postShafts, "u_pass"), Location(_postShafts, "u_src"));
         (_aoDepth, _aoInverse, _aoRadius, _aoIntensity, _aoBa) = (Location(_postAo, "u_depth"), Location(_postAo, "u_inverse"),
             Location(_postAo, "u_radius"), Location(_postAo, "u_intensity"), Location(_postAo, "u_ba"));
         (_aoBlurSrc, _aoBlurApart, _aoBlurDir) = (Location(_postAoBlur, "u_ao"), Location(_postAoBlur, "u_apart"), Location(_postAoBlur, "u_dir"));
@@ -389,6 +410,7 @@ internal sealed unsafe partial class Renderer3D
         (_lastBlur, _lastBlurred, _lastNear, _lastAa) = (Location(_postLast, "u_blur"), Location(_postLast, "u_blurred"),
             Location(_postLast, "u_near"), Location(_postLast, "u_aa"));
         (_lastAoOn, _lastAo) = (Location(_postLast, "u_ao_on"), Location(_postLast, "u_ao"));
+        (_lastShaftsOn, _lastShafts, _lastShaftsColor) = (Location(_postLast, "u_shafts_on"), Location(_postLast, "u_shafts"), Location(_postLast, "u_shafts_color"));
         uint vao;
         if (_postVao == 0)
         {
@@ -401,9 +423,9 @@ internal sealed unsafe partial class Renderer3D
     /// After the scene is drawn into <paramref name="p"/>'s frame (resolved): motion blur along the velocity image, the glow's chain down and back up, then the
     /// scene plus its glow, tone mapped, into <paramref name="output"/>. <paramref name="aa"/>: smooth the edges in the last
     /// pass (the scene drawn without multisampling). <paramref name="ao"/>: ambient occlusion, <paramref name="aoRadius"/> its
-    /// radius in world units, <paramref name="inverse"/> clip space to world.
+    /// radius in world units, <paramref name="inverse"/> clip space to world. <paramref name="shafts"/>: light shafts this frame.
     /// </summary>
-    void PostPasses(Post3D p, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, ToneMapping tone, float exposure, uint output, bool aa)
+    void PostPasses(Post3D p, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, Shafts? shafts, ToneMapping tone, float exposure, uint output, bool aa)
     {
         PostPrograms();
         var bloom = glowAsked ?? default;
@@ -414,7 +436,7 @@ internal sealed unsafe partial class Renderer3D
         Gl.glDisable(CULL_FACE);
         Gl.glDisable(BLEND);
         Gl.glBindVertexArray(_postVao);
-        for (var unit = 0u; unit < 5; unit++)
+        for (var unit = 0u; unit < 6; unit++)
             Gl.glBindSampler(unit, 0);
         void DrawInto(in Level l)
         {
@@ -497,6 +519,28 @@ internal sealed unsafe partial class Renderer3D
             Gl.glUniform2f(_aoBlurDir, 0, 1);
             Gl.glDrawArrays(TRIANGLES, 0, 3);
         }
+        // Light shafts: the sun's light along each ray toward it at a quarter of the size, then smoothed along the ray.
+        var rays = shafts is { Seen: true } && p.Shafts && p.Second != 0 ? shafts : null;
+        if (rays is { } s)
+        {
+            Gl.glUseProgram(_postShafts);
+            Gl.glUniform1i(_shaftsDepth, 0);
+            Gl.glUniform1i(_shaftsSrc, 1);
+            Gl.glUniform1i(_shaftsBa, p.Motion ? 1 : 0);
+            Gl.glUniform2f(_shaftsSun, s.Sun.X, s.Sun.Y);
+            Gl.glUniform1f(_shaftsDisc, s.Disc);
+            Gl.glUniform1f(_shaftsAspect, p.W / (float)Math.Max(p.H, 1));
+            Gl.glUniform1f(_shaftsLength, s.Length);
+            DrawInto(p.ShaftsRaw);
+            Bind(0, p.Second);
+            Gl.glUniform1i(_shaftsPass, 0);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+            DrawInto(p.ShaftsSmooth);
+            Bind(1, p.ShaftsRaw.Texture);
+            Gl.glUniform1i(_shaftsPass, 1);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+            Bind(1, 0);
+        }
         // The glow reads the scene as drawn.
         if (n >= 2)
         {
@@ -548,8 +592,13 @@ internal sealed unsafe partial class Renderer3D
         Bind(4, occluded ? p.AoRaw.Texture : 0);
         Gl.glUniform1i(_lastAo, 4);
         Gl.glUniform1i(_lastAoOn, !occluded ? 0 : AoShowFlag ? 2 : 1);
+        Bind(5, rays != null ? p.ShaftsSmooth.Texture : 0);
+        Gl.glUniform1i(_lastShafts, 5);
+        Gl.glUniform1i(_lastShaftsOn, rays == null ? 0 : ShaftsShowFlag ? 2 : 1);
+        var color = rays?.Color ?? Vector3.Zero;
+        Gl.glUniform3fv(_lastShaftsColor, 1, (float*)&color);
         Gl.glDrawArrays(TRIANGLES, 0, 3);
-        for (var unit = 0u; unit < 5; unit++)
+        for (var unit = 0u; unit < 6; unit++)
             Bind(unit, 0);
         Gl.glBindVertexArray(0);
         Gl.glUseProgram(0);

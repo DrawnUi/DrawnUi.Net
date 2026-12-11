@@ -209,6 +209,9 @@ public partial class SkiaScene3D
     /// <summary>Shade in creases, corners and under objects; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public AmbientOcclusion? AmbientOcclusion { get => _surface?.AmbientOcclusion; set { Surface.AmbientOcclusion = value; Update(); } }
 
+    /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
+    public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
+
     /// <summary>
     /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
     /// none (the default). Until the panorama is read the layer draws with the sky. Drawn on GL, Vulkan and Metal.
@@ -342,6 +345,9 @@ public partial class SkiaScene3D
         // The radius as a part of the scene's size on screen, in its units (points).
         if (style.AmbientOcclusion is { } ao)
             style.AoRadius = ao.Radius * MathF.Sqrt(w * w + h * h) / (float)Math.Max(RenderingScale, 0.01);
+        // The lights' (field) space back to world, for directions: what every object's field space turns.
+        if (style.LightShafts != null)
+            Matrix4x4.Invert(Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ, out style.LightsToWorld);
         return style;
     }
 

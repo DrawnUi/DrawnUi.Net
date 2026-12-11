@@ -1141,18 +1141,19 @@ internal sealed unsafe partial class Renderer3D
         var hdr = style.WantsPost && !_noHalfFloat;
         var motion = hdr && style.MotionBlur != null;
         var ao = hdr && style.AmbientOcclusion != null;
+        var shafts = hdr && style.LightShafts != null;
         // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
         var down = hdr && Add3dSettings.HdrSamples < style.Samples;
         if (hdr)
             style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
-        var second = SecondFormat(motion, ao);
+        var second = SecondFormat(motion, ao || shafts);
         EnsureTarget(gr, target, w, h, style.Samples, hdr, second, down);
-        var post = EnsurePost(target, hdr, motion, ao, w, h);
+        var post = EnsurePost(target, hdr, motion, ao, shafts, w, h);
         if (hdr && post == null)
-            EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = ao = false, second = 0);
+            EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = ao = shafts = false, second = 0);
         style.Hdr = hdr;
         style.Velocity = motion;
-        style.SecondOut = RenderStyle.Second(motion, ao);
+        style.SecondOut = RenderStyle.Second(motion, ao || shafts);
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
         var slotted = baseProgram != plain;
@@ -1409,7 +1410,8 @@ internal sealed unsafe partial class Renderer3D
         if (post != null)
         {
             Matrix4x4.Invert(viewProj, out var inverse);
-            PostPasses(post, style.Bloom, style.MotionBlur, style.AmbientOcclusion, style.AoRadius, inverse, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
+            Shafts? rays = style.LightShafts is { } ls ? Add3d.Shafts.Of(ls, style.Shaders.Lights, style.LightsToWorld, viewProj) : null;
+            PostPasses(post, style.Bloom, style.MotionBlur, style.AmbientOcclusion, style.AoRadius, inverse, rays, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
         }
         Gl.glBindFramebuffer(FRAMEBUFFER, 0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);

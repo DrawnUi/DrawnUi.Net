@@ -66,7 +66,11 @@ public readonly record struct Fog(FogKind Kind, Color Color, float Near, float F
 /// <param name="Radius">How far the glow spreads, 0 (tight around the bright parts) to 1 (wide haze).</param>
 /// <param name="Threshold">Linear brightness a part needs to glow: 1 = brighter than white only (emissive materials
 /// with a strength over 1, fire, lamps); 0 = everything glows a little.</param>
-public readonly record struct Bloom(float Strength = 1, float Radius = 0.4f, float Threshold = 1);
+public readonly record struct Bloom(float Strength = 1, float Radius = 0.4f, float Threshold = 1)
+{
+    /// <summary>The default glow (<c>new Bloom()</c> of a struct would otherwise be all zeros).</summary>
+    public Bloom() : this(1f, 0.4f, 1f) { }
+}
 
 /// <summary>
 /// Motion blur: what moves on screen between two frames (the camera, a turning model, a running mob) is smeared along
@@ -76,7 +80,11 @@ public readonly record struct Bloom(float Strength = 1, float Radius = 0.4f, flo
 /// <param name="Shutter">How long the shutter stays open, as a part of the time between frames: 0.5 (the default)
 /// blurs over half of each move, 1 over all of it.</param>
 /// <param name="Samples">Reads along each pixel's path (4 to 16, 8 by default): more is smoother on fast moves.</param>
-public readonly record struct MotionBlur(float Shutter = 0.5f, int Samples = 8);
+public readonly record struct MotionBlur(float Shutter = 0.5f, int Samples = 8)
+{
+    /// <summary>The default blur (<c>new MotionBlur()</c> of a struct would otherwise be all zeros).</summary>
+    public MotionBlur() : this(0.5f, 8) { }
+}
 
 /// <summary>
 /// Ambient occlusion (three.js <c>SAOPass</c> / <c>GTAOPass</c>): creases, corners and the ground under and between objects
@@ -86,7 +94,67 @@ public readonly record struct MotionBlur(float Shutter = 0.5f, int Samples = 8);
 /// <param name="Radius">How far a surface shades the surfaces around it, as a part of the scene's size (a model's size; a
 /// scene's size on screen): 0.05 by default.</param>
 /// <param name="Intensity">How dark the shade gets (1 by default, 0 = none, up to about 3).</param>
-public readonly record struct AmbientOcclusion(float Radius = 0.05f, float Intensity = 1);
+public readonly record struct AmbientOcclusion(float Radius = 0.05f, float Intensity = 1)
+{
+    /// <summary>The default shade (<c>new AmbientOcclusion()</c> of a struct would otherwise be all zeros).</summary>
+    public AmbientOcclusion() : this(0.05f, 1f) { }
+}
+
+/// <summary>
+/// Light shafts (three.js god rays): the sun's light streaming through the gaps between objects and across the air in front
+/// of them. The sun is the first <see cref="LightKind.Directional"/> light, seen where nothing is drawn; while it is behind
+/// the camera there are none. Drawn from the scene's depth at a quarter of the size, after the scene, added before the glow.
+/// Same as DrawnUI for Rust's <c>LightShafts</c>.
+/// </summary>
+/// <param name="Strength">How bright the shafts are, times the sun's own light (0.6 by default).</param>
+/// <param name="Length">How far the shafts reach from the sun, as a part of the way to each pixel (0.8 by default; 1 = all the way).</param>
+/// <param name="SunSize">The sun's size as a part of the control's height (0.06 by default).</param>
+public readonly record struct LightShafts(float Strength = 0.6f, float Length = 0.8f, float SunSize = 0.06f)
+{
+    /// <summary>The default shafts (<c>new LightShafts()</c> of a struct would otherwise be all zeros).</summary>
+    public LightShafts() : this(0.6f, 0.8f, 0.06f) { }
+}
+
+/// <summary>
+/// Light shafts as a frame draws them: the sun on screen (uv, 0 at the bottom left as GL draws), its light (linear, times the
+/// strength and how near the screen it is), the shafts' length and the sun's radius as a part of the height. Not
+/// <see cref="Seen"/> without a sun, or while it is behind the camera or far off screen: the targets stay, the pass is left out.
+/// </summary>
+internal readonly record struct Shafts(bool Seen, Vector2 Sun, Vector3 Color, float Length, float Disc)
+{
+    /// <summary>
+    /// The first directional light of <paramref name="lights"/> (the lights' space; <paramref name="toWorld"/> turns its
+    /// direction into what <paramref name="viewProj"/> takes) is the sun, seen where its rays come from.
+    /// </summary>
+    public static Shafts Of(LightShafts s, IReadOnlyList<Light> lights, in Matrix4x4 toWorld, in Matrix4x4 viewProj)
+    {
+        foreach (var l in lights)
+        {
+            if (l.Kind != LightKind.Directional)
+                continue;
+            // The rays shine toward the light's direction: the sun is the other way, at the end of the view.
+            var toward = -Vector3.TransformNormal(l.Direction, toWorld);
+            if (toward.LengthSquared() > 0)
+                toward = Vector3.Normalize(toward);
+            var clip = Vector4.Transform(new Vector4(toward, 0), viewProj);
+            if (clip.W <= 1e-4f || s.Strength <= 0)
+                return default;
+            var ndc = new Vector2(clip.X, clip.Y) / clip.W;
+            // Full while the sun is within half a screen of the edge, none from two screens out.
+            var off = MathF.Max(MathF.Max(MathF.Abs(ndc.X), MathF.Abs(ndc.Y)) - 1.5f, 0);
+            var near = 1 - MathF.Min(off / 2.5f, 1);
+            if (near <= 0)
+                return default;
+            float F(float v) => MathF.Pow(v, 2.2f) * MathF.Max(l.Intensity, 0) * s.Strength * near;
+            var c = l.Color;
+            return new Shafts(true, ndc * 0.5f + new Vector2(0.5f), new Vector3(F(c.Red), F(c.Green), F(c.Blue)), Math.Clamp(s.Length, 0, 1), MathF.Max(s.SunSize, 1e-3f));
+        }
+        return default;
+    }
+
+    /// <summary>The shafts' images: a quarter of the control's size each way (soft light, the cost of a sixteenth of its pixels).</summary>
+    public static (int W, int H) Size(int w, int h) => (Math.Max(1, w / 4), Math.Max(1, h / 4));
+}
 
 /// <summary>
 /// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
@@ -843,6 +911,9 @@ internal struct RenderStyle
     /// <summary>Ambient occlusion; null = none. <see cref="AoRadius"/>: its radius in world units.</summary>
     public AmbientOcclusion? AmbientOcclusion;
     public float AoRadius;
+    /// <summary>Light shafts; null = none. <see cref="LightsToWorld"/>: the lights' space back to world, for directions.</summary>
+    public LightShafts? LightShafts;
+    public Matrix4x4 LightsToWorld;
     /// <summary>The camera of the frame before (null = no frame before: no blur this frame).</summary>
     public Matrix4x4? Before;
     /// <summary>Light and reflections from a panorama, with <see cref="Env"/> its data once read (null = the lights' sky).</summary>
@@ -854,7 +925,7 @@ internal struct RenderStyle
     public bool Velocity;
     /// <summary>
     /// Set by the renderer: what opaque surfaces write into the scene's second target (<c>u_velocity</c>), 1 the velocity,
-    /// <see cref="DepthOut"/> the depth (ambient occlusion), 3 both, 0 nothing.
+    /// <see cref="DepthOut"/> the depth (ambient occlusion, light shafts), 3 both, 0 nothing.
     /// </summary>
     public int SecondOut;
 
@@ -866,8 +937,11 @@ internal struct RenderStyle
 
     public static int Second(bool motion, bool ao) => (motion ? 1 : 0) | (ao ? DepthOut : 0);
 
-    /// <summary>Drawn in a half-float frame with passes after it (bloom, motion blur, ambient occlusion).</summary>
-    public readonly bool WantsPost => Bloom != null || MotionBlur != null || AmbientOcclusion != null;
+    /// <summary>Drawn in a half-float frame with passes after it (bloom, motion blur, ambient occlusion, light shafts).</summary>
+    public readonly bool WantsPost => Bloom != null || MotionBlur != null || AmbientOcclusion != null || LightShafts != null;
+
+    /// <summary>The scene's depth is drawn into the second target: ambient occlusion and light shafts read it.</summary>
+    public readonly bool WantsDepth => AmbientOcclusion != null || LightShafts != null;
     /// <summary>The SkSL slots of the surfaces and their inputs; null = plain surfaces.</summary>
     public ShaderInputs Shaders;
     /// <summary>Shadows cast by the lights, with the floor that shows them; null = none.</summary>

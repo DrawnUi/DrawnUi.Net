@@ -69,12 +69,14 @@ internal sealed unsafe class VulkanRenderer3D
         /// (resolved into <see cref="Scene"/>, and <see cref="Second"/>: the velocity, the depth or both), the passes after
         /// it read it and the last one draws into Color through <see cref="Output"/>.
         /// </summary>
-        public bool Hdr, Motion, Ao;
+        public bool Hdr, Motion, Ao, Shafts;
         public ulong Output, Scene, Second;
         /// <summary>The scene's pass (<see cref="ScenePass"/>): 0 the control's image, 1 half floats, 2 with a second target of two half floats, 3 of four.</summary>
         public int Kind;
         /// <summary>Ambient occlusion (half size): the light reaching each pixel, then blurred (rows into AoBlurred, columns back).</summary>
         public VkLevel AoRaw, AoBlurred;
+        /// <summary>Light shafts (a quarter of the size): the sun's light along each ray, then smoothed along it.</summary>
+        public VkLevel ShaftsRaw, ShaftsSmooth;
         public VkLevel[] Down, Up;
         /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
         public VkLevel Blurred, Blocks, Tiles, Near;
@@ -236,6 +238,7 @@ internal sealed unsafe class VulkanRenderer3D
     Program[] _post;
     /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
     Program[] _ao;
+    Program _shafts;
     /// <summary>Bloom built ahead (<see cref="ShaderSet.Bloom"/>): its passes and the scene's half-float pipelines.</summary>
     Task _bloom;
     Program _envBack;
@@ -486,8 +489,9 @@ internal sealed unsafe class VulkanRenderer3D
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
             var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
-            s.SecondOut = RenderStyle.Second(s.Velocity, ao);
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, down);
+            var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, down);
             Render(t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -525,6 +529,7 @@ internal sealed unsafe class VulkanRenderer3D
         _programs.Clear();
         _post = null;
         _ao = null;
+        _shafts = null;
         _bloom = null;
         _envBack = null;
         lock (_released)
@@ -1385,6 +1390,15 @@ internal sealed unsafe class VulkanRenderer3D
         return _ao;
     }
 
+    /// <summary>Light shafts' pass, built the first time; null when it did not build.</summary>
+    Program ShaftsProgram()
+    {
+        if (PostPrograms() == null)
+            return null;
+        _shafts ??= Build(Programs3D.PostVs, Programs3D.PostShaftsFs, false, 2);
+        return Ready(_shafts).Error != null ? null : _shafts;
+    }
+
     /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
     Program[] PostPrograms()
     {
@@ -1543,7 +1557,7 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Frames
 
-    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool down)
+    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool down)
     {
         var samples = (int)SampleCount(samplesWanted, hdr, down);
         var t = target.Native as VkTarget;
@@ -1557,7 +1571,7 @@ internal sealed unsafe class VulkanRenderer3D
         // A new window draws with a new Skia context on the same device: the image made for the old context is
         // made again for this one (its own Vulkan images are made again with it).
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null
-            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao)
+            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts)
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (old?.Pending is { } lost)
@@ -1592,10 +1606,13 @@ internal sealed unsafe class VulkanRenderer3D
         t.Hdr = hdr;
         t.Motion = motion;
         t.Ao = ao;
-        t.Kind = !hdr ? 0 : motion && ao ? 3 : motion || ao ? 2 : 1;
+        t.Shafts = shafts;
+        // The depth for ambient occlusion and light shafts.
+        var depth = ao || shafts;
+        t.Kind = !hdr ? 0 : motion && depth ? 3 : motion || depth ? 2 : 1;
         var views = stackalloc ulong[5];
         if (hdr)
-            PostFrames(t, w, h, (uint)samples, motion, ao);
+            PostFrames(t, w, h, (uint)samples, motion, ao, shafts);
         else
         {
             if (msaa)
@@ -1650,7 +1667,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// the target's) with the velocity image for motion blur, the chain's levels, each half the one before, down to 4
     /// pixels or <see cref="Renderer3D.BloomLevels"/> of them, motion blur's levels, and the last pass's frame into Color.
     /// </summary>
-    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao)
+    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao, bool shafts)
     {
         const uint usage = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT, transient = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
         ulong Make(int iw, int ih, uint format, uint use, uint s = 1)
@@ -1717,6 +1734,12 @@ internal sealed unsafe class VulkanRenderer3D
         {
             t.AoRaw = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
             t.AoBlurred = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+        }
+        if (shafts)
+        {
+            var (qw, qh) = Shafts.Size(w, h);
+            t.ShaftsRaw = Level(qw, qh);
+            t.ShaftsSmooth = Level(qw, qh);
         }
     }
 
@@ -2269,7 +2292,8 @@ internal sealed unsafe class VulkanRenderer3D
 
     /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
     void Post(Program p, bool level, ulong frame, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
-        string n0, ulong v0, string n1 = null, ulong v1 = 0, string n2 = null, ulong v2 = 0, string n3 = null, ulong v3 = 0, string n4 = null, ulong v4 = 0)
+        string n0, ulong v0, string n1 = null, ulong v1 = 0, string n2 = null, ulong v2 = 0, string n3 = null, ulong v3 = 0, string n4 = null, ulong v4 = 0,
+        string n5 = null, ulong v5 = 0)
     {
         var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
         var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
@@ -2279,7 +2303,7 @@ internal sealed unsafe class VulkanRenderer3D
         var start = _textureCount;
         foreach (var x in p.T.Textures)
         {
-            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : 0;
+            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 : 0;
             AddTexture(view != 0 ? view : _white.View, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, _childSampler);
         }
         _postDraws.Add(new PostDraw { Program = p, Level = level, Frame = frame, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
@@ -2357,6 +2381,22 @@ internal sealed unsafe class VulkanRenderer3D
                 Put(p, vs, fs, "u_dir", 0, 1);
             }, "u_ao", t.AoBlurred.View);
         }
+        // Light shafts: the sun's light along each ray toward it at a quarter of the size, then smoothed along the ray.
+        var rays = style.LightShafts is { } ls && t.Shafts && _shafts != null ? Shafts.Of(ls, style.Shaders.Lights, style.LightsToWorld, viewProj) : default;
+        if (rays.Seen)
+        {
+            var (ba, aspect) = (t.Motion ? 1 : 0, w / (float)Math.Max(h, 1));
+            foreach (var (into, from, index) in new[] { (t.ShaftsRaw, t.Second, 0), (t.ShaftsSmooth, t.ShaftsRaw.View, 1) })
+                Post(_shafts, true, into.Frame, into.W, into.H, (p, vs, fs) =>
+                {
+                    Put(p, vs, fs, "u_ba", ba);
+                    Put(p, vs, fs, "u_sun", rays.Sun.X, rays.Sun.Y);
+                    Put(p, vs, fs, "u_disc", rays.Disc);
+                    Put(p, vs, fs, "u_aspect", aspect);
+                    Put(p, vs, fs, "u_length", rays.Length);
+                    Put(p, vs, fs, "u_pass", index);
+                }, "u_depth", t.Second, "u_src", from);
+        }
         // The glow reads the scene as drawn.
         var bloom = style.Bloom ?? default;
         var n = style.Bloom != null ? t.Down.Length : 0;
@@ -2402,8 +2442,11 @@ internal sealed unsafe class VulkanRenderer3D
             Put(p, vs, fs, "u_blur", blurred ? 1 : 0);
             Put(p, vs, fs, "u_aa", aa);
             Put(p, vs, fs, "u_ao_on", !ao ? 0 : Renderer3D.AoShowFlag ? 2 : 1);
+            Put(p, vs, fs, "u_shafts_on", !rays.Seen ? 0 : Renderer3D.ShaftsShowFlag ? 2 : 1);
+            var color = rays.Color;
+            Put(p, vs, fs, "u_shafts_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
         }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].View : t.Scene, "u_blurred", blurred ? t.Blurred.View : t.Scene, "u_near", blurred ? t.Near.View : t.Scene,
-            "u_ao", ao ? t.AoRaw.View : t.Scene);
+            "u_ao", ao ? t.AoRaw.View : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.View : t.Scene);
     }
 
     /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>

@@ -63,12 +63,14 @@ internal sealed unsafe class MetalRenderer3D
         /// <see cref="Scene"/>, and <see cref="Second"/>: the velocity, the depth or both), the passes after it read it and
         /// the last one draws into Color through <see cref="Output"/>.
         /// </summary>
-        public bool Hdr, Motion, Ao;
+        public bool Hdr, Motion, Ao, Shafts;
         public IMTLTexture Scene, MsaaScene, Second, MsaaSecond;
         /// <summary>The scene's pipelines' target: 0 the control's image, 1 half floats, 2 with a second target of two half floats, 3 of four.</summary>
         public int Kind;
         /// <summary>Ambient occlusion (half size): the light reaching each pixel, then blurred (rows into AoBlurred, columns back).</summary>
         public MtlLevel AoRaw, AoBlurred;
+        /// <summary>Light shafts (a quarter of the size): the sun's light along each ray, then smoothed along it.</summary>
+        public MtlLevel ShaftsRaw, ShaftsSmooth;
         public MTLRenderPassDescriptor Output;
         public MtlLevel[] Down, Up;
         /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
@@ -85,7 +87,7 @@ internal sealed unsafe class MetalRenderer3D
             Second?.Dispose();
             MsaaSecond?.Dispose();
             Output?.Dispose();
-            foreach (var l in (Down ?? []).Concat(Up ?? []).Append(Blurred).Append(Blocks).Append(Tiles).Append(Near).Append(AoRaw).Append(AoBlurred))
+            foreach (var l in (Down ?? []).Concat(Up ?? []).Append(Blurred).Append(Blocks).Append(Tiles).Append(Near).Append(AoRaw).Append(AoBlurred).Append(ShaftsRaw).Append(ShaftsSmooth))
             {
                 l.Pass?.Dispose();
                 l.Texture?.Dispose();
@@ -276,6 +278,9 @@ internal sealed unsafe class MetalRenderer3D
     Program[] _post;
     /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
     Program[] _ao;
+    Program _shafts;
+    /// <summary>DRAWNUI_3D_DEBUG=shaftsshow: the light shafts alone, gray (as DrawnUI for Rust's flag).</summary>
+    static readonly bool ShaftsShow = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("shaftsshow") == true;
     /// <summary>DRAWNUI_3D_DEBUG=aoshow: the ambient occlusion alone, gray (as DrawnUI for Rust's flag).</summary>
     static readonly bool AoShow = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("aoshow") == true;
     Program _envBack;
@@ -435,8 +440,9 @@ internal sealed unsafe class MetalRenderer3D
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
             var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
-            s.SecondOut = RenderStyle.Second(s.Velocity, ao);
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, down);
+            var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, down);
             Render(queue, t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -465,6 +471,7 @@ internal sealed unsafe class MetalRenderer3D
         _envs.Clear();
         _post = null;
         _ao = null;
+        _shafts = null;
         _bloom = null;
         _envBack = null;
         _noPost = false;
@@ -845,6 +852,15 @@ internal sealed unsafe class MetalRenderer3D
         .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
 
     /// <summary>Ambient occlusion's passes (shade, blur), built the first time; null when one did not build.</summary>
+    /// <summary>Light shafts' pass, built the first time; null when it did not build.</summary>
+    Program ShaftsProgram()
+    {
+        if (PostPrograms() == null)
+            return null;
+        _shafts ??= Build(Programs3D.PostVs, Programs3D.PostShaftsFs, false, 2);
+        return Ready(_shafts).Error != null ? null : _shafts;
+    }
+
     Program[] AoPrograms()
     {
         if (PostPrograms() == null)
@@ -977,12 +993,12 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The device's sample counts (bit n = n samples), asked once.</summary>
     uint _sampleCounts;
 
-    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool down)
+    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool down)
     {
         var samples = SampleCount(samplesWanted, down);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr
-            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao)
+            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts)
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (t?.Pending is { } lost)
@@ -1009,7 +1025,7 @@ internal sealed unsafe class MetalRenderer3D
             depthInfo.StorageMode = memoryless ? MTLStorageMode.Memoryless : MTLStorageMode.Private;
         }
         t = new MtlTarget { Device = _device, Samples = samples, Color = _mtl.CreateTexture(colorInfo), Depth = _mtl.CreateTexture(depthInfo), Hdr = hdr, Motion = motion, Ao = ao,
-            Kind = !hdr ? 0 : motion && ao ? 3 : motion || ao ? 2 : 1 };
+            Shafts = shafts, Kind = !hdr ? 0 : motion && (ao || shafts) ? 3 : motion || ao || shafts ? 2 : 1 };
         if (msaa && !hdr)
         {
             var msaaInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
@@ -1100,6 +1116,12 @@ internal sealed unsafe class MetalRenderer3D
             {
                 t.AoRaw = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
                 t.AoBlurred = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+            }
+            if (shafts)
+            {
+                var (qw, qh) = Add3d.Shafts.Size(w, h);
+                t.ShaftsRaw = Level(qw, qh);
+                t.ShaftsSmooth = Level(qw, qh);
             }
         }
         else
@@ -1510,7 +1532,7 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
     void Post(Program p, bool level, MTLRenderPassDescriptor pass, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
         string n0, IMTLTexture v0, string n1 = null, IMTLTexture v1 = null, string n2 = null, IMTLTexture v2 = null, string n3 = null, IMTLTexture v3 = null,
-        string n4 = null, IMTLTexture v4 = null)
+        string n4 = null, IMTLTexture v4 = null, string n5 = null, IMTLTexture v5 = null)
     {
         var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
         var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
@@ -1520,7 +1542,7 @@ internal sealed unsafe class MetalRenderer3D
         var start = _textureCount;
         foreach (var x in p.T.Textures)
         {
-            var texture = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : null;
+            var texture = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 : null;
             AddTexture(texture ?? _white, _childSampler);
         }
         _postDraws.Add(new PostDraw { Program = p, Level = level, Pass = pass, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
@@ -1598,6 +1620,22 @@ internal sealed unsafe class MetalRenderer3D
                 Put(p, vs, fs, "u_dir", 0, 1);
             }, "u_ao", t.AoBlurred.Texture);
         }
+        // Light shafts: the sun's light along each ray toward it at a quarter of the size, then smoothed along the ray.
+        var rays = style.LightShafts is { } ls && t.Shafts && _shafts != null ? Add3d.Shafts.Of(ls, style.Shaders.Lights, style.LightsToWorld, viewProj) : default;
+        if (rays.Seen)
+        {
+            var (ba, aspect) = (t.Motion ? 1 : 0, w / (float)Math.Max(h, 1));
+            foreach (var (into, from, index) in new[] { (t.ShaftsRaw, t.Second, 0), (t.ShaftsSmooth, t.ShaftsRaw.Texture, 1) })
+                Post(_shafts, true, into.Pass, into.W, into.H, (p, vs, fs) =>
+                {
+                    Put(p, vs, fs, "u_ba", ba);
+                    Put(p, vs, fs, "u_sun", rays.Sun.X, rays.Sun.Y);
+                    Put(p, vs, fs, "u_disc", rays.Disc);
+                    Put(p, vs, fs, "u_aspect", aspect);
+                    Put(p, vs, fs, "u_length", rays.Length);
+                    Put(p, vs, fs, "u_pass", index);
+                }, "u_depth", t.Second, "u_src", from);
+        }
         // The glow reads the scene as drawn.
         var bloom = style.Bloom ?? default;
         var n = style.Bloom != null ? t.Down.Length : 0;
@@ -1643,8 +1681,11 @@ internal sealed unsafe class MetalRenderer3D
             Put(p, vs, fs, "u_blur", blurred ? 1 : 0);
             Put(p, vs, fs, "u_aa", aa);
             Put(p, vs, fs, "u_ao_on", !ao ? 0 : AoShow ? 2 : 1);
+            Put(p, vs, fs, "u_shafts_on", !rays.Seen ? 0 : ShaftsShow ? 2 : 1);
+            var color = rays.Color;
+            Put(p, vs, fs, "u_shafts_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
         }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].Texture : t.Scene, "u_blurred", blurred ? t.Blurred.Texture : t.Scene, "u_near", blurred ? t.Near.Texture : t.Scene,
-            "u_ao", ao ? t.AoRaw.Texture : t.Scene);
+            "u_ao", ao ? t.AoRaw.Texture : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.Texture : t.Scene);
     }
 
     /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
