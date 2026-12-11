@@ -35,6 +35,9 @@ public partial class GalleryPage : DrawnGame
     int _weather;
     Switch3D _drawnSwitch;
     bool _drawnMobs;
+    /// <summary>Ambient occlusion on the mobs' field: the shade where mobs stand close and on the ground around them.</summary>
+    Button3D _aoButton;
+    bool _ao;
 
     public GalleryPage()
     {
@@ -420,6 +423,10 @@ public partial class GalleryPage : DrawnGame
                             .Assign(out _weatherButtons[i])
                             .OnTapped(_ => SetWeather(i))).ToList(),
                     },
+                    // Ambient occlusion on or off: a toggle button, filled while on (same in DrawnUI for Rust).
+                    new Button3D("Ambient occlusion", Theme.Quiet, -1)
+                        .Assign(out _aoButton)
+                        .OnTapped(_ => SetAmbientOcclusion(!_ao)),
                 }
             },
         }
@@ -554,6 +561,16 @@ public partial class GalleryPage : DrawnGame
             _weatherButtons[i].Fill = i == _weather ? Theme.Accent : Theme.Quiet;
             _weatherButtons[i].AccessibilityIsPressed = i == _weather;
         }
+        _aoButton.Fill = _ao ? Theme.Accent : Theme.Quiet;
+        _aoButton.AccessibilityIsPressed = _ao;
+    }
+
+    /// <summary>Ambient occlusion on the mobs' field (as DrawnUI for Rust's Crowd: radius 0.02, intensity 1.2).</summary>
+    internal void SetAmbientOcclusion(bool on)
+    {
+        _ao = on;
+        _field.AmbientOcclusion = on ? new AmbientOcclusion(0.02f, 1.2f) : null;
+        UpdateMobButtons();
     }
 
     /// <summary>Clear, snow, rain, confetti or a campfire over the mobs' field.</summary>

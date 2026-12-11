@@ -30,7 +30,7 @@ public static class PerfProbe
         _page = page;
         var at = query.IndexOf("perf=", StringComparison.OrdinalIgnoreCase);
         _mode = at < 0 ? "rest" : query[(at + 5)..].Split('&')[0].ToLowerInvariant();
-        if (_mode is "mobs" or "mobsdrawn" or "campfire")
+        if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "campfire")
             page.SetMobs(100);
         // the mobs walking through the campfire: two particle kinds, flames and smoke
         if (_mode == "campfire")
@@ -40,6 +40,9 @@ public static class PerfProbe
             page.SetMobs(0);
         if (_mode == "mobsdrawn")
             page.SetDrawnMobs(true);
+        // ambient occlusion on, as the field's Ambient occlusion button turns it on
+        if (_mode == "mobsao")
+            page.SetAmbientOcclusion(true);
         Tasks.StartDelayed(TimeSpan.FromMilliseconds(1500), Attach);
     }
 
@@ -91,7 +94,7 @@ public static class PerfProbe
             Tour(0);
             return;
         }
-        if (_mode is "mobs" or "mobsdrawn" or "mobs0" or "campfire")
+        if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "mobs0" or "campfire")
             _page.ProbeScroll(false, -1);
         else if (_mode is "globe" or "globechip" or "globechipraw")
         {
@@ -172,7 +175,7 @@ public static class PerfProbe
             _page.ProbeScroll(_mode == "list", (float)(since - WarmupSeconds) * 600);
         // The page's end, held on every frame: sections below may still be measured after the first jump (a software
         // GL driver draws only a few frames during the warm-up).
-        else if (_mode is "mobs" or "mobsdrawn" or "mobs0")
+        else if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "mobs0")
             _page.ProbeScroll(false, -1);
     }
 
