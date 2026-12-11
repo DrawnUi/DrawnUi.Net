@@ -24,9 +24,11 @@ internal sealed unsafe class VulkanRenderer3D
     const int MaxJoints = 64, JointBytes = MaxJoints * 64, SubmissionCount = 32;
     /// <summary>The range each stage's uniform block is bound with (Vulkan guarantees 16 KB).</summary>
     const int BlockRange = 16 * 1024;
-    /// <summary>Where a uniform block may start in the buffer: the largest offset alignment Vulkan allows.</summary>
-    // ponytail: 256 for every device; read minUniformBufferOffsetAlignment if the padding ever shows in measurements.
-    const int Align = 256;
+    /// <summary>
+    /// Where a uniform block may start in the buffer: the device's minUniformBufferOffsetAlignment (16 on Mali), 256
+    /// (the largest Vulkan allows) until it is read. A crowd's blocks padded to 256 doubled the bytes sent per frame.
+    /// </summary>
+    int _align = 256;
     /// <summary>The vertex streams: positions, normals, texture coordinates, joints, weights, outline normals, tangents.</summary>
     const int Streams = 7;
     static readonly uint[] Strides = { 12, 12, 8, 16, 16, 12, 16 };
@@ -244,7 +246,6 @@ internal sealed unsafe class VulkanRenderer3D
     Program _ground;
     /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
     Program _blob;
-    readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
     // A frame's draws, uniforms and texture descriptors before they go to its slot (kept: no allocation per frame).
     readonly List<DrawCall> _draws = new();
     byte[] _staging = new byte[64 * 1024];
@@ -513,6 +514,12 @@ internal sealed unsafe class VulkanRenderer3D
         _envBack = null;
         lock (_released)
             _released.Clear();
+
+        // VkPhysicalDeviceProperties: limits at 296, minUniformBufferOffsetAlignment at 320 in them.
+        var device = stackalloc byte[1024];
+        vkGetPhysicalDeviceProperties(_physical, device);
+        var align = *(ulong*)(device + 296 + 320);
+        _align = align is >= 1 and <= 256 && (align & (align - 1)) == 0 ? (int)align : 256;
 
         var props = stackalloc byte[520];
         vkGetPhysicalDeviceMemoryProperties(_physical, props);
@@ -1896,18 +1903,25 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>Appends <paramref name="count"/> bytes at the next offset a uniform block may start at; their offset.</summary>
     uint Push(int count)
     {
-        var at = (_used + Align - 1) & ~(Align - 1);
-        if (at + count > _staging.Length)
-            Array.Resize(ref _staging, Math.Max(_staging.Length * 2, at + count));
-        _staging.AsSpan(_used, at + count - _used).Clear();
-        _used = at + count;
+        var at = Reserve(count);
+        _staging.AsSpan(at, count).Clear();
         return (uint)at;
     }
 
     uint Push(ReadOnlySpan<byte> data)
     {
-        var at = Push(data.Length);
-        data.CopyTo(_staging.AsSpan((int)at));
+        var at = Reserve(data.Length);
+        data.CopyTo(_staging.AsSpan(at));
+        return (uint)at;
+    }
+
+    /// <summary>As <see cref="Push(int)"/>, the bytes left as they are: for the caller to write them all.</summary>
+    int Reserve(int count)
+    {
+        var at = (_used + _align - 1) & ~(_align - 1);
+        if (at + count > _staging.Length)
+            Array.Resize(ref _staging, Math.Max(_staging.Length * 2, at + count));
+        _used = at + count;
         return at;
     }
 
@@ -2473,10 +2487,12 @@ internal sealed unsafe class VulkanRenderer3D
                     joints = 0;
                     if (skinned)
                     {
-                        var n = scene.JointMatrices(node.Skin, item.Pose, _joints);
-                        for (var j = n; j < MaxJoints; j++)
-                            _joints[j] = Matrix4x4.Identity;
-                        joints = Push(MemoryMarshal.AsBytes(_joints.AsSpan()));
+                        // Only the skin's joints, made in place: glTF's joint indices stay below the skin's count,
+                        // so the rest of the bound range is never read.
+                        var n = Math.Min(scene.Skins[node.Skin].Joints.Length, MaxJoints);
+                        var at = Reserve(n * 64);
+                        scene.JointMatrices(node.Skin, item.Pose, MemoryMarshal.Cast<byte, Matrix4x4>(_staging.AsSpan(at, n * 64)));
+                        joints = (uint)at;
                     }
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);

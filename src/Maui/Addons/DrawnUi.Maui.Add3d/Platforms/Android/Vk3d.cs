@@ -418,6 +418,7 @@ internal static unsafe class Vk3d
     }
 
     [DllImport(Lib)] public static extern void vkGetPhysicalDeviceMemoryProperties(IntPtr physicalDevice, byte* properties);
+    [DllImport(Lib)] public static extern void vkGetPhysicalDeviceProperties(IntPtr physicalDevice, byte* properties);
     [DllImport(Lib)] public static extern void vkGetPhysicalDeviceFormatProperties(IntPtr physicalDevice, uint format, FormatProperties* properties);
     [DllImport(Lib)] public static extern int vkDeviceWaitIdle(IntPtr device);
     [DllImport(Lib)] public static extern int vkGetPhysicalDeviceImageFormatProperties(IntPtr physicalDevice, uint format, uint type, uint tiling, uint usage, uint flags, ImageFormatProperties* properties);
