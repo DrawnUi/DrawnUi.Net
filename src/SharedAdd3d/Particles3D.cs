@@ -450,7 +450,9 @@ public sealed record Particles3D
         public void Set(string name, float x, float y, float z = float.NaN, float w = float.NaN)
         {
             var n = float.IsNaN(z) ? 2 : float.IsNaN(w) ? 3 : 4;
-            var i = _uniforms.FindIndex(u => u.Name == name);
+            var i = _uniforms.Count - 1;
+            while (i >= 0 && _uniforms[i].Name != name)
+                i--;
             if (i < 0)
             {
                 _uniforms.Add((name, Index == 0 ? name : name.Replace("iParticle", $"iParticle{Index + 1}"), new float[n]));

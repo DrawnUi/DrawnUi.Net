@@ -120,4 +120,34 @@ public class ParticlesTests
         Assert.Equal(Particles3D.MaxKinds, many.Sets);
         Assert.True(many.OverMax);
     }
+
+    [Fact]
+    public void FramesAllocateNothing()
+    {
+        // what a control does per frame with two particle sets, and the uniform lookups every program makes
+        var p = Particles3D.Fire(700).And(Particles3D.Smoke(120));
+        var inputs = new ShaderInputs();
+        var built = new Particles3D.Built[Particles3D.MaxKinds];
+        var control = Slots.Empty.Set(Slot.Color, "half4 main(float2 p) { return half4(1); }");
+        var block = new Glsl3D.Block();
+        block.Members["u_on_b"] = default;
+        void Frame()
+        {
+            for (var i = 0; i < p.Sets; i++)
+            {
+                var b = built[i] = p.Set(i).Build(Vector3.Zero, new Vector3(100), built[i], i);
+                b.Face(Matrix4x4.Identity);
+                b.Apply(inputs);
+                _ = control.With(p.MaterialsAt(i)[0].Shaders);
+            }
+            _ = p.Materials;
+            _ = block.TryGet("u_missing", out _);
+        }
+        for (var k = 0; k < 10; k++)
+            Frame();
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var k = 0; k < 100; k++)
+            Frame();
+        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+    }
 }

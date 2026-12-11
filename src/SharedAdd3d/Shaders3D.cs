@@ -42,18 +42,23 @@ internal sealed class Slots : IEquatable<Slots>
     {
         if (over == null || over.IsEmpty)
             return this;
-        // Asked per surface per frame: the last answer is kept (slots never change once made).
-        var last = _with;
-        if (last.Over == over)
-            return last.Result;
+        // Asked per surface per frame: every answer is kept (slots never change once made), so objects with
+        // different materials in one frame (a scene, particle sets) never make new slots.
+        _with ??= new List<(Slots Over, Slots Result)>(2);
+        foreach (var (o, r) in _with)
+            if (o == over)
+                return r;
         var s = new Slots { Lit = Lit, Cut = Cut, Skinned = Skinned, Shadows = Shadows };
         for (var i = 0; i < 5; i++)
             s.Texts[i] = over.Alone ? over.Texts[i] : over.Texts[i] ?? Texts[i];
-        _with = (over, s);
+        // slots made anew every frame by an app would grow it: past 32 answers it starts over
+        if (_with.Count >= 32)
+            _with.Clear();
+        _with.Add((over, s));
         return s;
     }
 
-    (Slots Over, Slots Result) _with;
+    List<(Slots Over, Slots Result)> _with;
     int _hash;
 
     public Slots Set(Slot slot, string sksl)

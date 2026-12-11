@@ -40,8 +40,11 @@ internal static unsafe class Glsl3D
         public uint Size;
         public readonly Dictionary<string, Member> Members = new();
 
-        /// <summary>The member a GL uniform became (a GL <c>bool</c> is <c>&lt;name&gt;_b</c>).</summary>
-        public bool TryGet(string name, out Member m) => Members.TryGetValue(name, out m) || Members.TryGetValue(name + "_b", out m);
+        /// <summary>
+        /// The member a GL uniform became (a GL <c>bool</c> is <c>&lt;name&gt;_b</c>, kept under both names). Asked per uniform
+        /// per program every frame: no allocation.
+        /// </summary>
+        public bool TryGet(string name, out Member m) => Members.TryGetValue(name, out m);
     }
 
     /// <summary>A texture of set 1: the image at <c>Binding</c>, its sampler at the next binding.</summary>
@@ -169,7 +172,11 @@ internal static unsafe class Glsl3D
                 var name = Text(bytes);
                 var m = new Member(U(bytes), U(bytes) != 0, U(bytes), U(bytes), U(bytes), U(bytes));
                 if (ok)
+                {
                     block.Members[name] = m;
+                    if (name.EndsWith("_b", StringComparison.Ordinal))
+                        block.Members.TryAdd(name[..^2], m);
+                }
             }
         }
         var textures = U(bytes);
