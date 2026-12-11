@@ -167,6 +167,27 @@ public partial class GalleryPage
                                     .Assign(out _sourceButtons[i])
                                     .OnTapped(_ => LoadViewer(s.Source))).ToList(),
                             },
+                            // A polished floor under the sofa: off from the start.
+                            new SkiaRow
+                            {
+                                Spacing = 10,
+                                Children =
+                                {
+                                    new SkiaLabel("Mirror floor") { FontSize = 14, FontFamily = Theme.Title, TextColor = Theme.Ink, VerticalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RolePresentation }, // the switch says it
+                                    new Switch3D
+                                        {
+                                            VerticalOptions = LayoutOptions.Center,
+                                            AccessibilityLabel = "Mirror floor", AccessibilityHint = "The sofa stands on a polished floor",
+                                        }
+                                        .ObserveSelf((me, prop) =>
+                                        {
+                                            if (prop != nameof(SkiaToggle.IsToggled))
+                                                return;
+                                            _mirror = me.IsToggled;
+                                            Dress(_viewer);
+                                        }),
+                                }
+                            },
                             new Button3D("Reset view", Theme.Quiet, 140) { AccessibilityHint = "Turns the sofa back to the front" }
                                 .OnTapped(_ => _viewer?.ResetView()),
                         }
@@ -380,7 +401,11 @@ public partial class GalleryPage
         sofa.SetMaterialImage("upholstery", _fabricImages[_fabric]);
         sofa.SetMaterialColor("upholstery", Colors.White);
         sofa.SetMaterialRoughness("upholstery", Fabrics[_fabric].Roughness);
+        sofa.MirrorFloor = _mirror ? new MirrorFloor() : null;
     }
+
+    /// <summary>The sofa standing on a polished floor that mirrors it.</summary>
+    bool _mirror;
 
     void ToggleNote(int index)
     {

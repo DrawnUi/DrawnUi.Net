@@ -157,6 +157,47 @@ internal readonly record struct Shafts(bool Seen, Vector2 Sun, Vector3 Color, fl
 }
 
 /// <summary>
+/// A polished floor under the model that mirrors it: the model drawn a second time upside down below the floor (the
+/// bottom of its bounds), fading out with the height above the floor. Seen from above the floor only. Same as DrawnUI
+/// for Rust's <c>MirrorFloor</c>.
+/// </summary>
+/// <param name="Strength">How much of the model the floor mirrors where it touches it (0.35 by default; 1 = a perfect mirror).</param>
+/// <param name="Fade">The height where the reflection is gone, as a part of the model's height (0.5 by default).</param>
+public readonly record struct MirrorFloor(float Strength = 0.35f, float Fade = 0.5f)
+{
+    /// <summary>The default floor (<c>new MirrorFloor()</c> of a struct would otherwise be all zeros).</summary>
+    public MirrorFloor() : this(0.35f, 0.5f) { }
+}
+
+/// <summary>
+/// A mirror floor as a frame draws it: <see cref="Matrix"/> mirrors the world across the floor, <see cref="Plane"/> is the
+/// floor in the world (normal, offset; above it = positive), <see cref="Fade"/> the strength and 1 / the height where the
+/// reflection is gone.
+/// </summary>
+internal readonly record struct Mirror(Matrix4x4 Matrix, Vector4 Plane, Vector2 Fade)
+{
+    /// <summary>The floor at the bottom of the model's bounds in ground space (<paramref name="lo"/>, <paramref name="hi"/>, z up).</summary>
+    public static Mirror Of(MirrorFloor m, Vector3 lo, Vector3 hi, in Matrix4x4 groundToWorld)
+    {
+        var reflect = Matrix4x4.CreateScale(1, 1, -1) * Matrix4x4.CreateTranslation(0, 0, 2 * lo.Z);
+        var c = (lo + hi) * 0.5f;
+        var foot = Vector3.Transform(new Vector3(c.X, c.Y, lo.Z), groundToWorld);
+        var up = Vector3.Transform(new Vector3(c.X, c.Y, hi.Z), groundToWorld) - foot;
+        var n = up.LengthSquared() > 0 ? Vector3.Normalize(up) : Vector3.UnitZ;
+        Matrix4x4.Invert(groundToWorld, out var worldToGround);
+        return new Mirror(worldToGround * reflect * groundToWorld, new Vector4(n, -Vector3.Dot(n, foot)),
+            new Vector2(Math.Clamp(m.Strength, 0, 1), 1 / (MathF.Max(m.Fade, 0.01f) * MathF.Max(up.Length(), 1e-4f))));
+    }
+
+    /// <summary>The camera mirrored across the floor; false while the camera is below the floor or nothing is mirrored.</summary>
+    public bool ViewProj(in Matrix4x4 viewProj, out Matrix4x4 mirrored)
+    {
+        mirrored = Matrix * viewProj;
+        return Fade.X > 0 && Vector4.Dot(Plane, Math3D.Eye(viewProj)) > 0;
+    }
+}
+
+/// <summary>
 /// A camera the app places (<see cref="SkiaModel3D.Camera"/>), in the scene's own units (as <see cref="ModelHit.Point"/>,
 /// y up as in glTF): where it is, the point it looks at, its vertical field of view in degrees, how near and far it sees.
 /// Same as DrawnUI for Rust's <c>Camera3D</c>.
@@ -526,6 +567,21 @@ internal readonly struct Frustum3D
 
 internal static class Math3D
 {
+    /// <summary>
+    /// Where the light's highlight is seen from, for the shader: the eye as a point (w = 1) for a perspective camera,
+    /// else the direction toward the viewer (w = 0, orthographic: SkiaScene3D). The same rule as DrawnUI for Rust.
+    /// </summary>
+    public static Vector4 Eye(in Matrix4x4 viewProj)
+    {
+        if (!Matrix4x4.Invert(viewProj, out var inverse))
+            return new Vector4(0, 0, 1, 0);
+        var e = Vector4.Transform(new Vector4(0, 0, 1, 0), inverse);
+        if (MathF.Abs(e.W) > 1e-6f)
+            return new Vector4(e.X / e.W, e.Y / e.W, e.Z / e.W, 1);
+        var toward = new Vector3(-e.X, -e.Y, -e.Z);
+        return new Vector4(toward.LengthSquared() > 0 ? Vector3.Normalize(toward) : Vector3.UnitZ, 0);
+    }
+
     /// <summary>
     /// Equal as <see cref="float.Equals(float)"/> compares, field by field. Keys of per-surface dictionaries compare
     /// with these instead of the generated record equality: the WebAssembly interpreter allocated on every lookup
@@ -914,6 +970,8 @@ internal struct RenderStyle
     /// <summary>Light shafts; null = none. <see cref="LightsToWorld"/>: the lights' space back to world, for directions.</summary>
     public LightShafts? LightShafts;
     public Matrix4x4 LightsToWorld;
+    /// <summary>The mirror floor; null = none.</summary>
+    public Mirror? Mirror;
     /// <summary>The camera of the frame before (null = no frame before: no blur this frame).</summary>
     public Matrix4x4? Before;
     /// <summary>Light and reflections from a panorama, with <see cref="Env"/> its data once read (null = the lights' sky).</summary>

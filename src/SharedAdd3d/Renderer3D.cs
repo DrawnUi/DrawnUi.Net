@@ -25,16 +25,7 @@ internal sealed unsafe partial class Renderer3D
     /// Where the light's highlight is seen from, for the shader: the eye as a point (w = 1) for a perspective camera,
     /// else the direction toward the viewer (w = 0, orthographic: SkiaScene3D). The same rule as DrawnUI for Rust.
     /// </summary>
-    internal static Vector4 Eye(in Matrix4x4 viewProj)
-    {
-        if (!Matrix4x4.Invert(viewProj, out var inverse))
-            return new Vector4(0, 0, 1, 0);
-        var e = Vector4.Transform(new Vector4(0, 0, 1, 0), inverse);
-        if (MathF.Abs(e.W) > 1e-6f)
-            return new Vector4(e.X / e.W, e.Y / e.W, e.Z / e.W, 1);
-        var toward = new Vector3(-e.X, -e.Y, -e.Z);
-        return new Vector4(toward.LengthSquared() > 0 ? Vector3.Normalize(toward) : Vector3.UnitZ, 0);
-    }
+    internal static Vector4 Eye(in Matrix4x4 viewProj) => Math3D.Eye(viewProj);
 
     [ThreadStatic] static PickReport _picks;
 
@@ -50,7 +41,7 @@ internal sealed unsafe partial class Renderer3D
     const uint FRAMEBUFFER = 0x8D40, RENDERBUFFER = 0x8D41, COLOR_ATTACHMENT0 = 0x8CE0, DEPTH_ATTACHMENT = 0x8D00, DEPTH_COMPONENT24 = 0x81A6;
     const uint DEPTH_TEST = 0x0B71, CULL_FACE = 0x0B44, BLEND = 0x0BE2, SCISSOR_TEST = 0x0C11, STENCIL_TEST = 0x0B90, POLYGON_OFFSET_FILL = 0x8037;
     const uint TRIANGLES = 0x0004, TRIANGLE_FAN = 0x0006, TRIANGLE_STRIP = 0x0005, LESS = 0x0201, LEQUAL = 0x0203, BACK = 0x0405, FRONT = 0x0404, CCW = 0x0901;
-    const uint ONE = 1, ONE_MINUS_SRC_ALPHA = 0x0303, TEXTURE0 = 0x84C0, UNPACK_ALIGNMENT = 0x0CF5;
+    const uint ONE = 1, ONE_MINUS_SRC_ALPHA = 0x0303, ONE_MINUS_DST_ALPHA = 0x0305, CW = 0x0900, TEXTURE0 = 0x84C0, UNPACK_ALIGNMENT = 0x0CF5;
     const uint COLOR_BUFFER_BIT = 0x4000, DEPTH_BUFFER_BIT = 0x0100;
     const uint TEXTURE_MIN_FILTER = 0x2801, TEXTURE_MAG_FILTER = 0x2800, TEXTURE_WRAP_S = 0x2802, TEXTURE_WRAP_T = 0x2803, CLAMP_TO_EDGE = 0x812F;
     const uint LINEAR = 0x2601, LINEAR_MIPMAP_LINEAR = 0x2703, TEXTURE_COMPARE_MODE = 0x884C, COMPARE_REF_TO_TEXTURE = 0x884E, TEXTURE_COMPARE_FUNC = 0x884D;
@@ -83,7 +74,7 @@ internal sealed unsafe partial class Renderer3D
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
         public int Env, EnvRough, EnvOn, EnvSh, EnvLook;
-        public int Instanced, JointRows;
+        public int Instanced, JointRows, Mirror, MirrorFade;
     }
 
     /// <summary>One program: the plain one (no slots) or one set of SkSL slots, and where its SkSL's inputs are (-1: not declared).</summary>
@@ -495,6 +486,8 @@ internal sealed unsafe partial class Renderer3D
             Exposure = Loc("u_exposure"),
             Hdr = Loc("u_hdr"),
             Velocity = Loc("u_velocity"),
+            Mirror = Loc("u_mirror"),
+            MirrorFade = Loc("u_mirror_fade"),
             Before = Loc("u_before"),
             Fog = Loc("u_fog"),
             FogColor = Loc("u_fog_color"),
@@ -1269,9 +1262,26 @@ internal sealed unsafe partial class Renderer3D
             }
             Gl.glActiveTexture(TEXTURE0);
         }
-        // The environment behind everything: no depth, the scene draws over it.
+        // The mirror floor first: the scene mirrored across the floor (its winding turned), faded, over nothing.
+        var mirrored = false;
+        if (style.Mirror is { } floor && floor.ViewProj(viewProj, out var mirrorVp))
+        {
+            Gl.glFrontFace(CW);
+            new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, baseProgram, slots) { Mirror = floor }.Run(items, count);
+            Gl.glFrontFace(CCW);
+            mirrored = true;
+        }
+        // The environment behind everything: no depth, the scene draws over it (under the reflection, where one is drawn).
         if (style.Env != null && style.Environment is { Background: true } e)
+        {
+            if (mirrored)
+            {
+                Gl.glEnable(BLEND);
+                Gl.glBlendFunc(ONE_MINUS_DST_ALPHA, ONE);
+            }
             EnvBackground(style.Env.Look(e), viewProj, style);
+            Gl.glDisable(BLEND);
+        }
         camera.Run(items, count);
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
@@ -1598,8 +1608,12 @@ internal sealed unsafe partial class Renderer3D
         int _second => Kind == 0 ? _style.SecondOut : 0;
         /// <summary>A pick's surfaces (Kind 1): item, node and primitive by their id, counted from 1.</summary>
         public List<(int Item, int Node, int Primitive)> Surfaces;
+        /// <summary>The mirror floor's pass: the view mirrored across the floor; null = any other pass.</summary>
+        public Mirror? Mirror;
         Program3D _current;
         bool _outlinePass;
+        /// <summary>The camera of the frame before (mirrored in the mirror's pass); this frame's without one.</summary>
+        Matrix4x4 CameraBefore => _style.Before is { } b ? (Mirror is { } m ? m.Matrix * b : b) : _viewProj;
         /// <summary>This pass draws some surfaces instanced (<see cref="Renderer3D._batch"/>).</summary>
         bool _batched;
 
@@ -1655,6 +1669,10 @@ internal sealed unsafe partial class Renderer3D
             // Without a second target no surface writes into it (with it: per node, DrawItem).
             if (_second == 0)
                 Gl.glUniform1i(u.Velocity, 0);
+            var mirror = Mirror is { } mf ? mf.Plane : Vector4.Zero;
+            Gl.glUniform4fv(u.Mirror, 1, (float*)&mirror);
+            var fade = Mirror?.Fade ?? Vector2.Zero;
+            Gl.glUniform2f(u.MirrorFade, fade.X, fade.Y);
             var fog = _style.Fog;
             var c = fog.Color;
             var color = c == null ? Vector3.Zero : new Vector3(MathF.Pow(c.Red, 2.2f), MathF.Pow(c.Green, 2.2f), MathF.Pow(c.Blue, 2.2f));
@@ -1803,7 +1821,7 @@ internal sealed unsafe partial class Renderer3D
             if (r._instances.Length < copies * InstanceFloats)
                 r._instances = new float[Math.Max(copies, r._instances.Length / InstanceFloats * 2) * InstanceFloats];
             var at = 0;
-            var camera = _style.Before ?? _viewProj;
+            var camera = CameraBefore;
             for (var g = 0; g < groups; g++)
             {
                 var group = r._groups[g];
@@ -1978,7 +1996,7 @@ internal sealed unsafe partial class Renderer3D
                         {
                             // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the
                             // camera's move only; a new object: where it is now, no blur).
-                            var camera = _style.Before ?? _viewProj;
+                            var camera = CameraBefore;
                             var before = skinned ? camera
                                 : item.Before != null && i < item.Before.Length ? item.Before[i] * camera
                                 : model * _viewProj;

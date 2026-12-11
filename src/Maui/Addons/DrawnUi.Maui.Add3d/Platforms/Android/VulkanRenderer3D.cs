@@ -1170,7 +1170,9 @@ internal sealed unsafe class VulkanRenderer3D
         lock (program.Pipelines)
             if (program.Pipelines.TryGetValue(key, out var made))
                 return made;
-        var post = kind >= 4;
+        var post = kind is 4 or 5;
+        // 6: the environment under a mirror floor's reflection, drawn where it left the frame uncovered, at any depth.
+        var under = kind == 6;
         var renderPass = kind switch { 1 => _shadowPass, 3 => _pickPass, 4 => _postLevelPass, 5 => _postOutputPass, _ => ScenePass(samples, target) };
         if (renderPass == 0)
             return 0;
@@ -1178,7 +1180,7 @@ internal sealed unsafe class VulkanRenderer3D
         var stages = stackalloc PipelineShaderStageCreateInfo[2];
         stages[0] = new PipelineShaderStageCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, stage = SHADER_STAGE_VERTEX_BIT, module = program.Vs, pName = main };
         stages[1] = new PipelineShaderStageCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, stage = SHADER_STAGE_FRAGMENT_BIT, module = program.Fs, pName = main };
-        var ground = kind == 2;
+        var ground = kind is 2 or 6;
         // A pass after the scene: a triangle made from the vertex index, over the whole frame, no depth.
         var streams = post ? 0u : ground ? 1u : Streams;
         var bindings = stackalloc VertexInputBindingDescription[Streams + 1];
@@ -1221,19 +1223,19 @@ internal sealed unsafe class VulkanRenderer3D
         var multisample = new PipelineMultisampleStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO, rasterizationSamples = shadow || post ? 1 : samples };
         var depth = new PipelineDepthStencilStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO, depthTestEnable = post ? 0u : 1u, depthWriteEnable = blend || post ? 0u : 1u, depthCompareOp = COMPARE_OP_LESS,
+            sType = STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO, depthTestEnable = post || under ? 0u : 1u, depthWriteEnable = blend || post ? 0u : 1u, depthCompareOp = COMPARE_OP_LESS,
             maxDepthBounds = 1,
         };
         // Motion blur's frame: the velocity image blends as the color (a blended surface writes none: 0 with alpha 0).
         var attachments = stackalloc PipelineColorBlendAttachmentState[2];
         attachments[0] = attachments[1] = new PipelineColorBlendAttachmentState
         {
-            blendEnable = blend ? 1u : 0u, srcColorBlendFactor = BLEND_FACTOR_ONE, dstColorBlendFactor = BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, colorBlendOp = BLEND_OP_ADD,
-            srcAlphaBlendFactor = BLEND_FACTOR_ONE, dstAlphaBlendFactor = BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, alphaBlendOp = BLEND_OP_ADD, colorWriteMask = COLOR_COMPONENT_ALL,
+            blendEnable = blend ? 1u : 0u, srcColorBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstColorBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, colorBlendOp = BLEND_OP_ADD,
+            srcAlphaBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstAlphaBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, alphaBlendOp = BLEND_OP_ADD, colorWriteMask = COLOR_COMPONENT_ALL,
         };
         var colorBlend = new PipelineColorBlendStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target >= 2 && kind is 0 or 2 ? 2u : 1u, pAttachments = attachments,
+            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target >= 2 && kind is 0 or 2 or 6 ? 2u : 1u, pAttachments = attachments,
         };
         var dynamic = stackalloc uint[] { DYNAMIC_STATE_VIEWPORT, DYNAMIC_STATE_SCISSOR };
         var dynamicState = new PipelineDynamicStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO, dynamicStateCount = 2, pDynamicStates = dynamic };
@@ -2044,6 +2046,8 @@ internal sealed unsafe class VulkanRenderer3D
         public int Pick;
         public bool Outline, Blend;
         public int Map;
+        /// <summary>The mirror floor's views: the camera mirrored across the floor; null = any other view.</summary>
+        public Mirror? Mirror;
     }
 
     void Render(VkTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
@@ -2161,10 +2165,20 @@ internal sealed unsafe class VulkanRenderer3D
         _pickSurfaces = pick != null ? new List<(int, int, int)>() : null;
 
         var views = 0;
-        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 7];
+        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 10];
         if (drawMaps)
             for (var k = 0; k < casting; k++)
                 list[views++] = new View { ViewProj = casters[k].ViewProj, Pick = 3, Map = k };
+        // The mirror floor first: the scene mirrored across the floor, faded, over nothing (as on GL).
+        var mirrorViews = 0;
+        if (style.Mirror is { } mirror && mirror.ViewProj(viewProj, out var mirrorVp))
+        {
+            if (style.Outline > 0)
+                list[views++] = new View { ViewProj = mirrorVp, Outline = true, Map = -1, Mirror = mirror };
+            list[views++] = new View { ViewProj = mirrorVp, Map = -1, Mirror = mirror };
+            list[views++] = new View { ViewProj = mirrorVp, Blend = true, Map = -1, Mirror = mirror };
+            mirrorViews = views;
+        }
         if (style.Outline > 0)
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
@@ -2181,7 +2195,9 @@ internal sealed unsafe class VulkanRenderer3D
             }
         }
 
-        // The environment behind everything: first in the frame, no depth written (drawn as the shadow floor is).
+        // The environment behind everything: first in the frame, no depth written (drawn as the shadow floor is); with a
+        // mirror floor, after its reflection and under it (kind 6).
+        var envAt = -1;
         if (envBack != null)
         {
             var b = envBack;
@@ -2201,6 +2217,7 @@ internal sealed unsafe class VulkanRenderer3D
             var start = _textureCount;
             foreach (var _ in b.T.Textures)
                 AddTexture(_env.Levels.View, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, _envSampler);
+            envAt = _draws.Count;
             _draws.Add(new DrawCall
             {
                 Program = b, Map = -1, Kind = 2, Blend = true, Cull = CULL_MODE_NONE, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
@@ -2210,6 +2227,13 @@ internal sealed unsafe class VulkanRenderer3D
 
         for (var v = 0; v < views; v++)
         {
+            if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
+            {
+                var env = _draws[envAt];
+                _draws.RemoveAt(envAt);
+                env.Kind = 6;
+                _draws.Add(env);
+            }
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
@@ -2507,8 +2531,15 @@ internal sealed unsafe class VulkanRenderer3D
         var light = Shadows3D.OwnLight;
         Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
         // The camera's eye in every view, shadow maps included (as on GL).
-        var eye = _eye;
+        var eye = view.Mirror != null ? Renderer3D.Eye(view.ViewProj) : _eye;
         Set("u_eye", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref eye, 1)));
+        if (view.Mirror is { } mirror)
+        {
+            var plane = mirror.Plane;
+            Set("u_mirror", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref plane, 1)));
+            var fade = mirror.Fade;
+            Set("u_mirror_fade", MemoryMarshal.Cast<Vector2, float>(MemoryMarshal.CreateReadOnlySpan(ref fade, 1)));
+        }
         Set("u_look", stackalloc float[] { (int)style.Look });
         Set("u_tone", stackalloc float[] { style.Tone == ToneMapping.AcesFilmic ? 1 : 0 });
         Set("u_exposure", stackalloc float[] { style.Exposure });
@@ -2724,7 +2755,8 @@ internal sealed unsafe class VulkanRenderer3D
                     Put(vs, fs, dr, program.PickId, (float)_pickSurfaces.Count);
                 }
                 var picking = view.Pick is 1 or 2;
-                var cull = view.Outline ? CULL_MODE_FRONT_BIT : (material?.DoubleSided ?? false) ? CULL_MODE_NONE : CULL_MODE_BACK_BIT;
+                // The mirror's views turn the triangles' winding: the other side is culled.
+                var cull = !view.Outline && (material?.DoubleSided ?? false) ? CULL_MODE_NONE : view.Outline != (view.Mirror != null) ? CULL_MODE_FRONT_BIT : CULL_MODE_BACK_BIT;
                 _draws.Add(new DrawCall
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
@@ -2743,7 +2775,7 @@ internal sealed unsafe class VulkanRenderer3D
     {
         if (!(style.Velocity && view.Map < 0 && view.Pick == 0))
             return Matrix4x4.Identity;
-        var camera = style.Before ?? view.ViewProj;
+        var camera = style.Before is { } b ? (view.Mirror is { } m ? m.Matrix * b : b) : view.ViewProj;
         return skinned ? camera : item.Before != null && node < item.Before.Length ? item.Before[node] * camera : model * view.ViewProj;
     }
 

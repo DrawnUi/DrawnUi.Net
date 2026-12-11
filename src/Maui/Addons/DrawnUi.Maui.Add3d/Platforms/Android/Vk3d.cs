@@ -121,7 +121,7 @@ internal static unsafe class Vk3d
     public const uint CULL_MODE_NONE = 0, CULL_MODE_FRONT_BIT = 1, CULL_MODE_BACK_BIT = 2;
     public const uint FRONT_FACE_CLOCKWISE = 1;
     public const uint COMPARE_OP_LESS = 1;
-    public const uint BLEND_FACTOR_ONE = 1, BLEND_FACTOR_ONE_MINUS_SRC_ALPHA = 7;
+    public const uint BLEND_FACTOR_ONE = 1, BLEND_FACTOR_ONE_MINUS_SRC_ALPHA = 7, BLEND_FACTOR_ONE_MINUS_DST_ALPHA = 9;
     public const uint BLEND_OP_ADD = 0;
     public const uint COLOR_COMPONENT_ALL = 0xF;
     public const uint DYNAMIC_STATE_VIEWPORT = 0, DYNAMIC_STATE_SCISSOR = 1;

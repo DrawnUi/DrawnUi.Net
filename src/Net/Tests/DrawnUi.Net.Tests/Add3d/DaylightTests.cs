@@ -144,5 +144,26 @@ public class DaylightTests
         Assert.Equal(new LightShafts(0.6f, 0.8f, 0.06f), new LightShafts());
         Assert.Equal(0.9f, new LightShafts(0.9f).Strength);
         Assert.Equal(0.8f, new LightShafts(0.9f).Length);
+        Assert.Equal(new MirrorFloor(0.35f, 0.5f), new MirrorFloor());
+    }
+
+    [Fact]
+    public void The_floor_mirrors_the_model_under_it()
+    {
+        // A model from z 1 to 3 in ground space (z up), ground space turned to y up in the world (as DrawnUI for Rust's test).
+        var toWorld = Matrix4x4.CreateRotationX(-MathF.PI / 2);
+        var m = Mirror.Of(new MirrorFloor(), new Vector3(-1, -1, 1), new Vector3(1, 1, 3), toWorld);
+        var top = Vector3.Transform(new Vector3(0.5f, 0, 3), toWorld);
+        var seen = Vector3.Transform(top, m.Matrix);
+        Assert.True((seen - Vector3.Transform(new Vector3(0.5f, 0, -1), toWorld)).Length() < 1e-5f, $"mirrored under the floor: {seen}");
+        float Height(Vector3 p) => Vector4.Dot(m.Plane, new Vector4(p, 1));
+        Assert.True(MathF.Abs(Height(top) - 2) < 1e-5f && Height(seen) < 0, $"heights {Height(top)} {Height(seen)}");
+        // Gone at half the model's height (2): 1 / 1.
+        Assert.True(MathF.Abs(m.Fade.X - 0.35f) < 1e-6f && MathF.Abs(m.Fade.Y - 1) < 1e-5f, $"{m.Fade}");
+        // A camera above the floor sees the reflection, one below it does not.
+        Matrix4x4 Camera(float y) => Matrix4x4.CreateLookAt(new Vector3(0, y, 8), new Vector3(0, 2, 0), Vector3.UnitY) * Matrix4x4.CreatePerspectiveFieldOfView(0.8f, 1, 0.1f, 100);
+        Assert.True(m.ViewProj(Camera(4), out _));
+        Assert.False(m.ViewProj(Camera(0.5f), out _));
+        Assert.False(Mirror.Of(new MirrorFloor(0, 0.5f), Vector3.Zero, Vector3.One, Matrix4x4.Identity).ViewProj(Camera(4), out _));
     }
 }

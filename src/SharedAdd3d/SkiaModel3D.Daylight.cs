@@ -215,6 +215,9 @@ public partial class SkiaModel3D
     /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
 
+    /// <summary>A polished floor under the model that mirrors it; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
+    public MirrorFloor? MirrorFloor { get => _surface?.MirrorFloor; set { Surface.MirrorFloor = value; Update(); } }
+
     /// <summary>
     /// Light and reflections from an HDR panorama (<see cref="EnvironmentImage.FromHdr"/>), in place of the lights' sky; null =
     /// none (the default). Until the panorama is read the model draws with the sky. Drawn on GL, Vulkan and Metal.
@@ -271,6 +274,12 @@ public partial class SkiaModel3D
             style.AoRadius = ao.Radius * Vector3.Distance(_scene.BoundsMin, _scene.BoundsMax);
         if (style.LightShafts != null)
             Matrix4x4.Invert(field, out style.LightsToWorld);
+        if (s.MirrorFloor is { } mirror)
+        {
+            var (lo, hi) = Shadows3D.Moved(field, _scene.BoundsMin, _scene.BoundsMax);
+            Matrix4x4.Invert(field, out var toWorld);
+            style.Mirror = Mirror.Of(mirror, lo, hi, toWorld);
+        }
         return style;
     }
 }

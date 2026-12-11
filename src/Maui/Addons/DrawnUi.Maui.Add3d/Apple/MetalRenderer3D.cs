@@ -244,7 +244,7 @@ internal sealed unsafe class MetalRenderer3D
 
     IntPtr _device;
     IMTLDevice _mtl;
-    IMTLDepthStencilState _depthWrite, _depthRead;
+    IMTLDepthStencilState _depthWrite, _depthRead, _depthNone;
     IMTLSamplerState _sampler, _childSampler, _shadowSampler;
     MTLVertexDescriptor _layout, _groundLayout;
     IMTLTexture _white, _blankDepth;
@@ -502,6 +502,7 @@ internal sealed unsafe class MetalRenderer3D
         _sampleCounts = 1u | (device.SupportsTextureSampleCount(2) ? 2u : 0) | (device.SupportsTextureSampleCount(4) ? 4u : 0);
         _depthWrite = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = true });
         _depthRead = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = false });
+        _depthNone = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Always, DepthWriteEnabled = false });
         // Materials' textures: repeat, mipmaps. Text and fine lines on a surface at an angle (a tilted card) stay sharp,
         // as on GL and Vulkan.
         _sampler = device.CreateSamplerState(new MTLSamplerDescriptor
@@ -747,20 +748,22 @@ internal sealed unsafe class MetalRenderer3D
                 return made;
         var shadow = kind == 1;
         // A pass after the scene: a triangle made from the vertex index, over the whole frame, no depth.
-        var post = kind >= 4;
+        var post = kind is 4 or 5;
+        // 6: the environment under a mirror floor's reflection, drawn where it left the frame uncovered (no depth test: DrawAll).
+        var under = kind == 6;
         var info = new MTLRenderPipelineDescriptor
         {
             VertexFunction = program.Vs,
             // A shadow map keeps the fragment stage for what cut slots and masks cut away; it writes no color.
             FragmentFunction = program.Fs,
-            VertexDescriptor = post ? null : kind == 2 ? _groundLayout : _layout,
+            VertexDescriptor = post ? null : kind is 2 or 6 ? _groundLayout : _layout,
             DepthAttachmentPixelFormat = post ? MTLPixelFormat.Invalid : MTLPixelFormat.Depth32Float,
             RasterSampleCount = (nuint)(shadow || post || kind == 3 ? 1 : samples),
         };
         var color = info.ColorAttachments[0];
         // A pick reads the point and the normal as they are: a float pixel.
         color.PixelFormat = shadow ? MTLPixelFormat.Invalid : kind == 3 ? MTLPixelFormat.RGBA32Float
-            : kind == 4 || kind is 0 or 2 && target > 0 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RGBA8Unorm;
+            : kind == 4 || kind is 0 or 2 or 6 && target > 0 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RGBA8Unorm;
         void Blend(MTLRenderPipelineColorAttachmentDescriptor c)
         {
             c.BlendingEnabled = true;
@@ -770,11 +773,16 @@ internal sealed unsafe class MetalRenderer3D
             c.SourceAlphaBlendFactor = MTLBlendFactor.One;
             c.DestinationAlphaBlendFactor = MTLBlendFactor.OneMinusSourceAlpha;
             c.AlphaBlendOperation = MTLBlendOperation.Add;
+            if (under)
+            {
+                c.SourceRgbBlendFactor = c.SourceAlphaBlendFactor = MTLBlendFactor.OneMinusDestinationAlpha;
+                c.DestinationRgbBlendFactor = c.DestinationAlphaBlendFactor = MTLBlendFactor.One;
+            }
         }
         if (blend)
             Blend(color);
         // The second target (velocity, depth) blends as the color (a blended surface writes none: 0 with alpha 0).
-        if (target >= 2 && kind is 0 or 2)
+        if (target >= 2 && kind is 0 or 2 or 6)
         {
             var velocity = info.ColorAttachments[1];
             velocity.PixelFormat = target == 3 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RG16Float;
@@ -1286,6 +1294,8 @@ internal sealed unsafe class MetalRenderer3D
         public int Pick;
         public bool Outline, Blend;
         public int Map;
+        /// <summary>The mirror floor's views: the camera mirrored across the floor; null = any other view.</summary>
+        public Mirror? Mirror;
     }
 
     void Render(IMTLCommandQueue queue, MtlTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
@@ -1403,10 +1413,20 @@ internal sealed unsafe class MetalRenderer3D
         _pickSurfaces = picking?.Surfaces;
 
         var views = 0;
-        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 7];
+        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 10];
         if (drawMaps)
             for (var k = 0; k < casting; k++)
                 list[views++] = new View { ViewProj = casters[k].ViewProj, Pick = 3, Map = k };
+        // The mirror floor first: the scene mirrored across the floor, faded, over nothing (as on GL).
+        var mirrorViews = 0;
+        if (style.Mirror is { } mirror && mirror.ViewProj(viewProj, out var mirrorVp))
+        {
+            if (style.Outline > 0)
+                list[views++] = new View { ViewProj = mirrorVp, Outline = true, Map = -1, Mirror = mirror };
+            list[views++] = new View { ViewProj = mirrorVp, Map = -1, Mirror = mirror };
+            list[views++] = new View { ViewProj = mirrorVp, Blend = true, Map = -1, Mirror = mirror };
+            mirrorViews = views;
+        }
         if (style.Outline > 0)
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
@@ -1424,7 +1444,9 @@ internal sealed unsafe class MetalRenderer3D
             }
         }
 
-        // The environment behind everything: first in the frame, no depth written (drawn as the shadow floor is).
+        // The environment behind everything: first in the frame, no depth written (drawn as the shadow floor is); with a
+        // mirror floor, after its reflection and under it (kind 6).
+        var envAt = -1;
         if (envBack != null)
         {
             var b = envBack;
@@ -1444,6 +1466,7 @@ internal sealed unsafe class MetalRenderer3D
             var start = _textureCount;
             foreach (var _ in b.T.Textures)
                 AddTexture(_env.Levels, _envSampler);
+            envAt = _draws.Count;
             _draws.Add(new DrawCall
             {
                 Program = b, Map = -1, Kind = 2, Blend = true, Cull = MTLCullMode.None, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
@@ -1453,6 +1476,13 @@ internal sealed unsafe class MetalRenderer3D
 
         for (var v = 0; v < views; v++)
         {
+            if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
+            {
+                var env = _draws[envAt];
+                _draws.RemoveAt(envAt);
+                env.Kind = 6;
+                _draws.Add(env);
+            }
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
@@ -1746,8 +1776,15 @@ internal sealed unsafe class MetalRenderer3D
         var light = Shadows3D.OwnLight;
         Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
         // The camera's eye in every view, shadow maps included (as on GL).
-        var eye = _eye;
+        var eye = view.Mirror != null ? Renderer3D.Eye(view.ViewProj) : _eye;
         Set("u_eye", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref eye, 1)));
+        if (view.Mirror is { } mirror)
+        {
+            var plane = mirror.Plane;
+            Set("u_mirror", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref plane, 1)));
+            var fade = mirror.Fade;
+            Set("u_mirror_fade", MemoryMarshal.Cast<Vector2, float>(MemoryMarshal.CreateReadOnlySpan(ref fade, 1)));
+        }
         Set("u_look", stackalloc float[] { (int)style.Look });
         Set("u_tone", stackalloc float[] { style.Tone == ToneMapping.AcesFilmic ? 1 : 0 });
         Set("u_exposure", stackalloc float[] { style.Exposure });
@@ -1958,7 +1995,8 @@ internal sealed unsafe class MetalRenderer3D
                     Put(vs, fs, dr, program.PickId, (float)_pickSurfaces.Count);
                 }
                 var picking = view.Pick is 1 or 2;
-                var cull = view.Outline ? MTLCullMode.Front : (material?.DoubleSided ?? false) ? MTLCullMode.None : MTLCullMode.Back;
+                // The mirror's views turn the triangles' winding: the other side is culled.
+                var cull = !view.Outline && (material?.DoubleSided ?? false) ? MTLCullMode.None : view.Outline != (view.Mirror != null) ? MTLCullMode.Front : MTLCullMode.Back;
                 _draws.Add(new DrawCall
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
@@ -1977,7 +2015,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         if (!(style.Velocity && view.Map < 0 && view.Pick == 0))
             return Matrix4x4.Identity;
-        var camera = style.Before ?? view.ViewProj;
+        var camera = style.Before is { } b ? (view.Mirror is { } m ? m.Matrix * b : b) : view.ViewProj;
         return skinned ? camera : item.Before != null && node < item.Before.Length ? item.Before[node] * camera : model * view.ViewProj;
     }
 
@@ -2076,7 +2114,7 @@ internal sealed unsafe class MetalRenderer3D
         encoder.SetFrontFacingWinding(MTLWinding.Clockwise);
         IMTLRenderPipelineState bound = null;
         MTLCullMode? cull = null;
-        var depthWrite = (bool?)null;
+        IMTLDepthStencilState depth = null;
         for (var k = 0; k < _draws.Count; k++)
         {
             var d = _draws[k];
@@ -2091,11 +2129,11 @@ internal sealed unsafe class MetalRenderer3D
                 encoder.SetRenderPipelineState(pipeline);
                 bound = pipeline;
             }
-            var write = !d.Blend;
-            if (depthWrite != write)
+            var state = d.Kind == 6 ? _depthNone : d.Blend ? _depthRead : _depthWrite;
+            if (depth != state)
             {
-                encoder.SetDepthStencilState(write ? _depthWrite : _depthRead);
-                depthWrite = write;
+                encoder.SetDepthStencilState(state);
+                depth = state;
             }
             if (cull != d.Cull)
             {

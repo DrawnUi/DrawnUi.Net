@@ -22,6 +22,7 @@ internal sealed class Surface3D
     public MotionBlur? MotionBlur;
     public AmbientOcclusion? AmbientOcclusion;
     public LightShafts? LightShafts;
+    public MirrorFloor? MirrorFloor;
     public Environment3D? Environment;
     /// <summary>The lights the app set on the control (<c>Lights</c>).</summary>
     public IReadOnlyList<Light> Own = Array.Empty<Light>();
