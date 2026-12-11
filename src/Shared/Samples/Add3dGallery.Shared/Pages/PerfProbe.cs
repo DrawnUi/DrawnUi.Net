@@ -95,13 +95,15 @@ public static class PerfProbe
             Tour(0);
             return;
         }
-        if (_mode is "city" or "sunset" or "cityplussunset" or "slots" or "lights" or "studio" or "street" or "glow" or "motion" or "crowd")
+        if (_mode.StartsWith("city-") || _mode is "city" or "sunset" or "cityplussunset" or "slots" or "lights" or "studio" or "street" or "glow" or "motion" or "crowd")
         {
             IDrawnBase parent = _page.Parent;
             while (parent is SkiaControl control && parent is not GalleryRoot)
                 parent = control.Parent;
             // cityplussunset: the City shown and read first, then the Sunset measured (a visitor's tab switch)
-            var first = _mode == "cityplussunset" ? "city" : _mode;
+            // city-<stage>: the City with one stage off (noshadow, nofog, noaa, notone, half), to find where its frame goes
+            var tweak = _mode.StartsWith("city-") ? _mode[5..] : null;
+            var first = _mode == "cityplussunset" || tweak != null ? "city" : _mode;
             var scenes = ((GalleryRoot)parent).ProbeScenes(first);
             // the city is 15 MB from the web: measured once it is read and drawn
             void Wait()
@@ -121,6 +123,8 @@ public static class PerfProbe
                     });
                     return;
                 }
+                if (tweak != null)
+                    scenes.ProbeCity(tweak);
                 Measure(canvas);
             }
             Wait();

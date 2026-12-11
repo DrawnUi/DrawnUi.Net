@@ -42,6 +42,14 @@ internal sealed unsafe class VulkanRenderer3D
     const uint VERTEX_INPUT_RATE_INSTANCE = 1;
     /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
     static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
+    /// <summary>DRAWNUI_3D_DEBUG=taps4: 4 compared shadow taps over the 16-tap footprint (measurement only, as DrawnUI for Rust's flag).</summary>
+    /// <summary>
+    /// The frame's opaque surfaces write their depth first, then each pixel is lit once: a tiled phone GPU otherwise
+    /// lights every surface behind the nearest one (City on a Mali-G57: 12 fps without, 36 with).
+    /// DRAWNUI_3D_DEBUG=noprepass turns it off (measurement).
+    /// </summary>
+    static readonly bool Prepass = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noprepass") != true;
+    static readonly bool Taps4 = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("taps4") == true;
     /// <summary>SkSL inputs the draw sets itself: an app uniform of the same name is not written over them.</summary>
     static readonly string[] Standard = { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
 
@@ -188,6 +196,8 @@ internal sealed unsafe class VulkanRenderer3D
     }
 
     /// <summary>One surface drawn: its program, its pipeline, its uniform offsets, its textures and what it draws.</summary>
+    readonly List<DrawCall> _depthDraws = new();
+
     struct DrawCall
     {
         public Program Program;
@@ -209,6 +219,10 @@ internal sealed unsafe class VulkanRenderer3D
         public uint Count;
         /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the slot's buffer and count.</summary>
         public uint Instances, Copies;
+        /// <summary>A cut surface (its fragments can be discarded): no depth pre-pass.</summary>
+        public bool Cut;
+        /// <summary>A depth pre-pass draw: 1 + the index of the draw it repeats (its textures); 0 = none.</summary>
+        public int Twin;
     }
 
     /// <summary>What surfaces drawn in one instanced call share (GL's BatchKey; the view follows from the group's list).</summary>
@@ -412,6 +426,9 @@ internal sealed unsafe class VulkanRenderer3D
                     foreach (var b in new[] { false, true })
                         foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
                             r.Pipeline(plain, 0, s, b, cull, 1);
+                    if (Prepass)
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
+                            r.Pipeline(plain, 7, s, false, cull, 1);
                     r.Pipeline(ground, 2, s, true, CULL_MODE_NONE, 1);
                 }
                 r.SavePipelines(device, cache);
@@ -1052,6 +1069,8 @@ internal sealed unsafe class VulkanRenderer3D
         {
             try
             {
+                if (Taps4)
+                    fs = fs.Replace("#version 300 es", "#version 300 es\n#define DUI_SHADOW_TAPS4");
                 var t = Glsl3D.Translate(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
                 if (t.Blocks[Glsl3D.VsBlock].Size > BlockRange || t.Blocks[Glsl3D.FsBlock].Size > BlockRange || t.Blocks[Glsl3D.Draw].Size > BlockRange)
                     throw new InvalidOperationException($"the uniforms take more than {BlockRange / 1024} KB");
@@ -1074,6 +1093,9 @@ internal sealed unsafe class VulkanRenderer3D
                     foreach (var b in new[] { false, true })
                         foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
                             Pipeline(program, 0, s, b, cull);
+                    if (Prepass)
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
+                            Pipeline(program, 7, s, false, cull);
                 }
                 if (prebuild == 0)
                     foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
@@ -1220,7 +1242,7 @@ internal sealed unsafe class VulkanRenderer3D
         var multisample = new PipelineMultisampleStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO, rasterizationSamples = shadow || post ? 1 : samples };
         var depth = new PipelineDepthStencilStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO, depthTestEnable = post || under ? 0u : 1u, depthWriteEnable = blend || post ? 0u : 1u, depthCompareOp = COMPARE_OP_LESS,
+            sType = STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO, depthTestEnable = post || under ? 0u : 1u, depthWriteEnable = blend || post ? 0u : 1u, depthCompareOp = Prepass && kind == 0 ? COMPARE_OP_LESS_OR_EQUAL : COMPARE_OP_LESS,
             maxDepthBounds = 1,
         };
         // Motion blur's frame: the velocity image blends as the color (a blended surface writes none: 0 with alpha 0).
@@ -1228,17 +1250,17 @@ internal sealed unsafe class VulkanRenderer3D
         attachments[0] = attachments[1] = new PipelineColorBlendAttachmentState
         {
             blendEnable = blend ? 1u : 0u, srcColorBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstColorBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, colorBlendOp = BLEND_OP_ADD,
-            srcAlphaBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstAlphaBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, alphaBlendOp = BLEND_OP_ADD, colorWriteMask = COLOR_COMPONENT_ALL,
+            srcAlphaBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstAlphaBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, alphaBlendOp = BLEND_OP_ADD, colorWriteMask = kind == 7 ? 0u : COLOR_COMPONENT_ALL,
         };
         var colorBlend = new PipelineColorBlendStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target >= 2 && kind is 0 or 2 or 6 ? 2u : 1u, pAttachments = attachments,
+            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target >= 2 && kind is 0 or 2 or 6 or 7 ? 2u : 1u, pAttachments = attachments,
         };
         var dynamic = stackalloc uint[] { DYNAMIC_STATE_VIEWPORT, DYNAMIC_STATE_SCISSOR };
         var dynamicState = new PipelineDynamicStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO, dynamicStateCount = 2, pDynamicStates = dynamic };
         var info = new GraphicsPipelineCreateInfo
         {
-            sType = STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, stageCount = 2, pStages = stages, pVertexInputState = &vertexInput,
+            sType = STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, stageCount = kind == 7 ? 1u : 2u, pStages = stages, pVertexInputState = &vertexInput,
             pInputAssemblyState = &assembly, pViewportState = &viewport, pRasterizationState = &raster, pMultisampleState = &multisample,
             pDepthStencilState = &depth, pColorBlendState = &colorBlend, pDynamicState = &dynamicState, layout = program.Layout,
             renderPass = renderPass, basePipelineIndex = -1,
@@ -2178,6 +2200,7 @@ internal sealed unsafe class VulkanRenderer3D
         }
         if (style.Outline > 0)
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
+        var opaqueView = views;
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
         // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
@@ -2222,6 +2245,7 @@ internal sealed unsafe class VulkanRenderer3D
             });
         }
 
+        var firstOpaque = -1;
         for (var v = 0; v < views; v++)
         {
             if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
@@ -2233,8 +2257,12 @@ internal sealed unsafe class VulkanRenderer3D
             }
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
+            {
+                if (v == opaqueView && o == 0)
+                    firstOpaque = _draws.Count;
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
                     Surfaces(t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+            }
             // The view's instanced draws read their objects' rows.
             foreach (var (d, rows) in _groups.Values)
             {
@@ -2246,6 +2274,18 @@ internal sealed unsafe class VulkanRenderer3D
                 _rowLists.Push(rows);
             }
             _groups.Clear();
+            // The depth pre-pass: the view's opaque surfaces again, before them, depth only (the same uniforms and rows).
+            if (Prepass && v == opaqueView && firstOpaque >= 0)
+            {
+                var end = _draws.Count;
+                _depthDraws.Clear();
+                for (var k = firstOpaque; k < end; k++)
+                    if (_draws[k] is { Kind: 0, Cut: false } d)
+                        _depthDraws.Add(d with { Kind = 7, Twin = k + 1 });
+                for (var j = 0; j < _depthDraws.Count; j++)
+                    _depthDraws[j] = _depthDraws[j] with { Twin = _depthDraws[j].Twin + _depthDraws.Count };
+                _draws.InsertRange(firstOpaque, _depthDraws);
+            }
         }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
@@ -2756,7 +2796,7 @@ internal sealed unsafe class VulkanRenderer3D
                 var cull = !view.Outline && (material?.DoubleSided ?? false) ? CULL_MODE_NONE : view.Outline != (view.Mirror != null) ? CULL_MODE_FRONT_BIT : CULL_MODE_BACK_BIT;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
                     Instances = _oneRow, Copies = 1,
                 });
@@ -2808,15 +2848,18 @@ internal sealed unsafe class VulkanRenderer3D
         for (var k = 0; k < count; k++)
         {
             var d = _draws[k];
-            if (d.TexCount == 0)
+            if (d.TexCount == 0 || d.Twin > 0)
                 continue;
-            if (k > 0 && _draws[k - 1].Program == d.Program && SameTextures(_draws[k - 1], d))
+            if (k > 0 && _draws[k - 1].Twin == 0 && _draws[k - 1].Program == d.Program && SameTextures(_draws[k - 1], d))
             {
                 sets[k] = sets[k - 1];
                 continue;
             }
             sets[k] = WriteSet(slot, d.Program, d.TexStart, writes);
         }
+        for (var k = 0; k < count; k++)
+            if (_draws[k].Twin > 0)
+                sets[k] = sets[_draws[k].Twin - 1];
 
         var clears = stackalloc ClearValue[5];
         clears[0] = clears[2] = clears[3] = clears[4] = default;

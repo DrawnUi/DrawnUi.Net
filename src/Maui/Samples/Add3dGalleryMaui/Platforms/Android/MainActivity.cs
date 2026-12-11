@@ -14,6 +14,9 @@ public class MainActivity : MauiAppCompatActivity
     {
         // a PerfProbe run asked with: adb shell am start -n com.appomobi.add3dgallery/<activity> --es perf globechip
         MainPage.PerfRequest = Intent?.GetStringExtra("perf") ?? MainPage.PerfRequest;
+        // measuring switches of the 3D renderer (DRAWNUI_3D_DEBUG), as the desktop heads read them
+        if (Intent?.GetStringExtra("debug") is { } debug)
+            System.Environment.SetEnvironmentVariable("DRAWNUI_3D_DEBUG", debug);
         base.OnCreate(savedInstanceState);
     }
 }

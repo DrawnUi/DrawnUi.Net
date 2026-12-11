@@ -104,4 +104,18 @@ public partial class ShadersPage
         }.View3D("A street at sunset, the low sun shining between the towers").Assign(out _sunset), 0.6f, 420, 620),
         Switches(Toggle("Light shafts", true, on => _sunset.LightShafts = on ? SunsetShafts : null)),
         "The sun's light through the gaps between the towers, drawn from the scene's depth at a quarter of the size.");
+
+    /// <summary>For <see cref="PerfProbe"/>: the City with one stage off, to find where its frame time goes.</summary>
+    internal void ProbeCity(string stage)
+    {
+        switch (stage)
+        {
+            case "noshadow": _city.Shadows = false; break;
+            case "nofog": _city.Fog = default; break;
+            case "noaa": _city.Antialias = false; break;
+            case "notone": _city.ToneMapping = ToneMapping.None; break;
+            case "half": _city.HeightRequest /= 2; break;
+        }
+        Console.WriteLine($"[perf] city stage off: {stage}");
+    }
 }
