@@ -1071,7 +1071,9 @@ internal sealed unsafe class VulkanRenderer3D
             {
                 if (Taps4)
                     fs = fs.Replace("#version 300 es", "#version 300 es\n#define DUI_SHADOW_TAPS4");
-                var t = Glsl3D.Translate(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
+                // The depth pre-pass and the lit pass compute the same position: invariant, or a driver may
+                // compile the two pipelines differently and the lit pass misses its own depth (speckles).
+                var t = Glsl3D.Translate(Programs3D.WithJoints(vs, MaxJoints).Replace("#version 300 es", "#version 300 es\ninvariant gl_Position;"), fs, CacheDir.Value);
                 if (t.Blocks[Glsl3D.VsBlock].Size > BlockRange || t.Blocks[Glsl3D.FsBlock].Size > BlockRange || t.Blocks[Glsl3D.Draw].Size > BlockRange)
                     throw new InvalidOperationException($"the uniforms take more than {BlockRange / 1024} KB");
                 program.T = t;
