@@ -46,6 +46,26 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         public Vector4 Mouse;
         /// <summary>A blob shadow under it in place of its shadow in the maps (<see cref="SetBlobShadow"/>).</summary>
         public bool Blob;
+        /// <summary>Its box in field space this frame (<see cref="BoxOf"/>), made in frame <see cref="BoxFrame"/>.</summary>
+        public Vector3 BoxLo, BoxHi;
+        public int BoxFrame;
+    }
+
+    /// <summary>Counts renders: an object's box is made once per render however many shadows ask for it.</summary>
+    int _boxFrame;
+
+    /// <summary>The object's model box placed in field space, made once per render (the shadows read it per object).</summary>
+    (Vector3 Lo, Vector3 Hi) BoxOf(Object3D o)
+    {
+        if (o.BoxFrame != _boxFrame)
+        {
+            var placement = Placement(o);
+            var field = FieldSpace(o);
+            Math3D.Multiply(in placement, in field, out var m);
+            (o.BoxLo, o.BoxHi) = Shadows3D.Moved(m, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            o.BoxFrame = _boxFrame;
+        }
+        return (o.BoxLo, o.BoxHi);
     }
 
     readonly List<ModelEntry> _models = new();
@@ -598,6 +618,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         _stale = false;
         _gpuReady = true;
+        _boxFrame++;
         var count = 0;
         // Motion blur: where each object was the frame before, if it was drawn then.
         var blur = _surface?.MotionBlur != null;

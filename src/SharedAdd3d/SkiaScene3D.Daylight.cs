@@ -274,7 +274,7 @@ public partial class SkiaScene3D
             if (!o.Visible)
                 continue;
             any |= Blobbed(o);
-            z = MathF.Min(z, Shadows3D.Moved(Placement(o) * FieldSpace(o), o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax).Lo.Z);
+            z = MathF.Min(z, BoxOf(o).Lo.Z);
         }
         if (!any)
             return null;
@@ -287,7 +287,7 @@ public partial class SkiaScene3D
         {
             if (!o.Visible || !Blobbed(o))
                 continue;
-            var (lo, hi) = Shadows3D.Moved(Placement(o) * FieldSpace(o), o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            var (lo, hi) = BoxOf(o);
             // The footprint's width across (field y also holds the height an object leans toward the viewer).
             // ponytail: x extent only; a long model turned sideways gets a round disc of its depth.
             var r = (hi.X - lo.X) * 0.5f;
@@ -317,7 +317,7 @@ public partial class SkiaScene3D
             if (!o.Visible)
                 continue;
             first ??= o;
-            var (a, b) = Shadows3D.Moved(Placement(o) * FieldSpace(o), o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            var (a, b) = BoxOf(o);
             lo = Vector3.Min(lo, a);
             hi = Vector3.Max(hi, b);
         }

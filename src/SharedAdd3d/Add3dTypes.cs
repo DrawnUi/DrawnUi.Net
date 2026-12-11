@@ -449,6 +449,23 @@ internal readonly struct Frustum3D
 internal static class Math3D
 {
     /// <summary>
+    /// Equal as <see cref="float.Equals(float)"/> compares, field by field. Keys of per-surface dictionaries compare
+    /// with these instead of the generated record equality: the WebAssembly interpreter allocated on every lookup
+    /// through the generic comparers of their vector and matrix fields (about 7 KB per object per pass).
+    /// </summary>
+    public static bool Same(in Vector4 a, in Vector4 b) => a.X.Equals(b.X) && a.Y.Equals(b.Y) && a.Z.Equals(b.Z) && a.W.Equals(b.W);
+
+    /// <inheritdoc cref="Same(in Vector4, in Vector4)"/>
+    public static bool Same(in Matrix4x4 a, in Matrix4x4 b) =>
+        a.M11.Equals(b.M11) && a.M12.Equals(b.M12) && a.M13.Equals(b.M13) && a.M14.Equals(b.M14)
+        && a.M21.Equals(b.M21) && a.M22.Equals(b.M22) && a.M23.Equals(b.M23) && a.M24.Equals(b.M24)
+        && a.M31.Equals(b.M31) && a.M32.Equals(b.M32) && a.M33.Equals(b.M33) && a.M34.Equals(b.M34)
+        && a.M41.Equals(b.M41) && a.M42.Equals(b.M42) && a.M43.Equals(b.M43) && a.M44.Equals(b.M44);
+
+    /// <summary>Mixes <paramref name="v"/> into hash <paramref name="h"/> (FNV-1a step).</summary>
+    public static int Mix(int h, int v) => (h ^ v) * 16777619;
+
+    /// <summary>
     /// <paramref name="a"/> times <paramref name="b"/>, as <c>a * b</c>, written out in floats: the WebAssembly interpreter
     /// runs <see cref="Matrix4x4"/>'s operator about six times slower (its vector code has no hardware there), and the
     /// JIT and AOT make this as fast. Used for every node and joint of every object, every frame.
@@ -765,18 +782,22 @@ internal sealed class Shadows3D
         };
     }
 
-    /// <summary>The box around lo..hi moved by <paramref name="m"/>.</summary>
+    /// <summary>
+    /// The box around lo..hi moved by <paramref name="m"/>: the middle moved, the half sizes through the matrix's
+    /// absolute values (the exact box of the moved corners for a matrix without projection), in floats: per object
+    /// per frame, and the interpreter's vector calls are slow.
+    /// </summary>
     public static (Vector3 Lo, Vector3 Hi) Moved(in Matrix4x4 m, Vector3 lo, Vector3 hi)
     {
-        var a = new Vector3(float.MaxValue);
-        var b = new Vector3(float.MinValue);
-        for (var i = 0; i < 8; i++)
-        {
-            var p = Vector3.Transform(new Vector3((i & 1) == 0 ? lo.X : hi.X, (i & 2) == 0 ? lo.Y : hi.Y, (i & 4) == 0 ? lo.Z : hi.Z), m);
-            a = Vector3.Min(a, p);
-            b = Vector3.Max(b, p);
-        }
-        return (a, b);
+        float cx = (lo.X + hi.X) * 0.5f, cy = (lo.Y + hi.Y) * 0.5f, cz = (lo.Z + hi.Z) * 0.5f;
+        float ex = (hi.X - lo.X) * 0.5f, ey = (hi.Y - lo.Y) * 0.5f, ez = (hi.Z - lo.Z) * 0.5f;
+        var x = cx * m.M11 + cy * m.M21 + cz * m.M31 + m.M41;
+        var y = cx * m.M12 + cy * m.M22 + cz * m.M32 + m.M42;
+        var z = cx * m.M13 + cy * m.M23 + cz * m.M33 + m.M43;
+        var sx = ex * MathF.Abs(m.M11) + ey * MathF.Abs(m.M21) + ez * MathF.Abs(m.M31);
+        var sy = ex * MathF.Abs(m.M12) + ey * MathF.Abs(m.M22) + ez * MathF.Abs(m.M32);
+        var sz = ex * MathF.Abs(m.M13) + ey * MathF.Abs(m.M23) + ez * MathF.Abs(m.M33);
+        return (new Vector3(x - sx, y - sy, z - sz), new Vector3(x + sx, y + sy, z + sz));
     }
 }
 

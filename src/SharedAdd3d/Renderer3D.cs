@@ -177,14 +177,68 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The skinned objects' joint matrices of the frame: where each (item, skin) starts (in joints), the floats, how many the texture holds.</summary>
     float[] _jointData = new float[JointRow * 4];
     int _jointFloats, _jointSent;
-    readonly Dictionary<(int Item, int Skin), int> _jointAt = new();
+    /// <summary>Keyed by <see cref="JointKey"/>.</summary>
+    readonly Dictionary<long, int> _jointAt = new();
     /// <summary>The pass's instanced surfaces: per leading one its copies (start, count), the others count 0 (their leader draws them).</summary>
-    readonly Dictionary<(int Item, int Node, int Primitive), (int Start, int Count)> _batch = new();
-    readonly Dictionary<BatchKey, int> _groupOf = new();
-    readonly List<List<(int Item, int Node, int Primitive)>> _groups = new();
+    /// <summary>Keyed by <see cref="SurfaceKey"/>.</summary>
+    readonly Dictionary<long, (int Start, int Count)> _batch = new();
+
+    /// <summary>An item's surface as one number (a value-tuple key allocates per lookup on the WebAssembly interpreter).</summary>
+    static long SurfaceKey(int item, int node, int primitive) => ((long)item << 40) | ((long)(uint)node << 20) | (uint)primitive;
+
+    /// <summary>An item's skin as one number.</summary>
+    static long JointKey(int item, int skin) => ((long)item << 32) | (uint)skin;
+    /// <summary>
+    /// The groups of one pass by their key: the first group with a key's hash, the keys and the next group with the same
+    /// hash. Looked up through BatchKey's own Equals: a dictionary keyed by the struct allocated on every lookup on the
+    /// WebAssembly interpreter (its generic comparer).
+    /// </summary>
+    readonly Dictionary<int, int> _groupOf = new();
+    BatchKey[] _groupKeys = new BatchKey[16];
+    int[] _groupNext = new int[16];
+
+    /// <summary>The group of <paramref name="key"/> among the first <paramref name="groups"/>, or a new one (true).</summary>
+    int GroupOf(in BatchKey key, ref int groups, out bool added)
+    {
+        var hash = BatchKey.Hash(key);
+        var head = _groupOf.TryGetValue(hash, out var g) ? g : -1;
+        for (g = head; g >= 0; g = _groupNext[g])
+            if (BatchKey.Same(_groupKeys[g], key))
+            {
+                added = false;
+                return g;
+            }
+        g = groups++;
+        if (g == _groupKeys.Length)
+        {
+            Array.Resize(ref _groupKeys, g * 2);
+            Array.Resize(ref _groupNext, g * 2);
+        }
+        _groupKeys[g] = key;
+        _groupNext[g] = head;
+        _groupOf[hash] = g;
+        added = true;
+        return g;
+    }
+    /// <summary>Per group its surfaces and their colors (kept from the grouping: the instance rows need no second program lookup).</summary>
+    readonly List<List<(int Item, int Node, int Primitive, Vector4 Color)>> _groups = new();
 
     /// <summary>What surfaces drawn in one instanced call share: all but their place and color (the color too when a slot reads it as iMaterialImage).</summary>
-    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, Program3D Program, float Cut, float Rough, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn);
+    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, Program3D Program, float Cut, float Rough, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
+    {
+        // Written out (Math3D.Same): the generated equality allocates on the WebAssembly interpreter.
+        public bool Equals(BatchKey o) => Same(this, o);
+
+        public static bool Same(in BatchKey a, in BatchKey o) => ReferenceEquals(a.Scene, o.Scene) && a.Mesh == o.Mesh && a.Primitive == o.Primitive
+            && ReferenceEquals(a.Program, o.Program) && a.Cut.Equals(o.Cut) && a.Rough.Equals(o.Rough) && Equals(a.Image, o.Image) && a.Skin == o.Skin
+            && Math3D.Same(a.Color, o.Color) && Math3D.Same(a.Mouse, o.Mouse) && Math3D.Same(a.Turn, o.Turn);
+
+        /// <summary>The surface and its program only: keys that differ in color or place share a hash and are told apart by <see cref="Same"/>.</summary>
+        public override int GetHashCode() => Hash(this);
+
+        /// <summary>As <see cref="GetHashCode"/>, called directly: the interpreter boxed the key for the override's call.</summary>
+        public static int Hash(in BatchKey k) => Math3D.Mix(Math3D.Mix(Math3D.Mix(RuntimeHelpers.GetHashCode(k.Scene), k.Mesh), k.Primitive), RuntimeHelpers.GetHashCode(k.Program));
+    }
     readonly Matrix4x4[] _shadowVp = new Matrix4x4[Shadows3D.MaxCasters];
     readonly int[] _shadowLight = new int[Shadows3D.MaxCasters];
     readonly float[] _shadowBias = new float[Shadows3D.MaxCasters];
@@ -1647,12 +1701,21 @@ internal sealed unsafe partial class Renderer3D
             keyed = keyed.Variant(skinVariant, _slots.Shadows);
             if (keyed != _slots)
             {
-                program = r.Get(keyed);
-                if (program.Error != null)
-                    program = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows));
+                // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
+                if (!ReferenceEquals(keyed, _lastSlots))
+                {
+                    _lastSlots = keyed;
+                    _lastProgram = r.Get(keyed);
+                    if (_lastProgram.Error != null)
+                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows));
+                }
+                program = _lastProgram;
             }
             return program;
         }
+
+        Slots _lastSlots;
+        Program3D _lastProgram;
 
         /// <summary>
         /// Groups the opaque surfaces of this pass that can draw in one call (same skips as <see cref="DrawItem"/>),
@@ -1688,17 +1751,18 @@ internal sealed unsafe partial class Renderer3D
                         if (!kept && !_frustum.MayShow(item, i, p, Kind == 3))
                             continue;
                         var f = item.Field;
+                        var color = SurfaceColor(material, changed);
                         var key = new BatchKey(scene, node.Mesh, k, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
-                            program.U.MaterialImage >= 0 ? SurfaceColor(material, changed) : default, skinned ? node.Skin : -1, item.Mouse,
+                            program.U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
                             new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
-                        if (!r._groupOf.TryGetValue(key, out var g))
+                        var g = r.GroupOf(key, ref groups, out var added);
+                        if (added)
                         {
-                            r._groupOf[key] = g = groups++;
                             if (g == r._groups.Count)
-                                r._groups.Add(new List<(int, int, int)>());
+                                r._groups.Add(new List<(int, int, int, Vector4)>());
                             r._groups[g].Clear();
                         }
-                        r._groups[g].Add((o, i, k));
+                        r._groups[g].Add((o, i, k, color));
                     }
                 }
             }
@@ -1710,7 +1774,6 @@ internal sealed unsafe partial class Renderer3D
                 return false;
             if (r._instances.Length < copies * InstanceFloats)
                 r._instances = new float[Math.Max(copies, r._instances.Length / InstanceFloats * 2) * InstanceFloats];
-            var data = r._instances.AsSpan();
             var at = 0;
             var camera = _style.Before ?? _viewProj;
             for (var g = 0; g < groups; g++)
@@ -1721,7 +1784,7 @@ internal sealed unsafe partial class Renderer3D
                 var start = at / InstanceFloats;
                 for (var c = 0; c < group.Count; c++)
                 {
-                    var (o, i, k) = group[c];
+                    var (o, i, k, color) = group[c];
                     ref readonly var item = ref items[o];
                     var scene = item.Scene;
                     var node = scene.Nodes[i];
@@ -1729,13 +1792,18 @@ internal sealed unsafe partial class Renderer3D
                     var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
                     // As the draw loop: a skinned mesh is placed by its joints, its blur is the camera's.
                     var model = skinned ? Matrix4x4.Identity : item.Pose[i];
-                    var before = !_velocity ? Matrix4x4.Identity
-                        : skinned ? camera
-                        : item.Before != null && i < item.Before.Length ? item.Before[i] * camera
-                        : model * _viewProj;
+                    Matrix4x4 before;
+                    if (!_velocity)
+                        before = Matrix4x4.Identity;
+                    else if (skinned)
+                        before = camera;
+                    else if (item.Before != null && i < item.Before.Length)
+                        Math3D.Multiply(in item.Before[i], in camera, out before);
+                    else
+                        Math3D.Multiply(in model, in _viewProj, out before);
                     if (skinned && p.Joints.Length > 0)
                     {
-                        if (!r._jointAt.TryGetValue((o, node.Skin), out var row))
+                        if (!r._jointAt.TryGetValue(JointKey(o, node.Skin), out var row))
                         {
                             row = r._jointFloats / 16;
                             var n = scene.JointMatrices(node.Skin, item.Pose, r._joints);
@@ -1743,23 +1811,25 @@ internal sealed unsafe partial class Renderer3D
                                 Array.Resize(ref r._jointData, Math.Max(r._jointData.Length * 2, r._jointFloats + n * 16));
                             MemoryMarshal.Cast<Matrix4x4, float>(r._joints.AsSpan(0, n)).CopyTo(r._jointData.AsSpan(r._jointFloats));
                             r._jointFloats += n * 16;
-                            r._jointAt[(o, node.Skin)] = row;
+                            r._jointAt[JointKey(o, node.Skin)] = row;
                         }
                         // The first value of an identity matrix carries where its joints start.
                         model.M11 = row;
                     }
-                    r._batch[(o, i, k)] = (start, c == 0 ? group.Count : 0);
-                    ProgramOf(item, p, skinned, out var material, out var changed, out _);
-                    var color = SurfaceColor(material, changed);
-                    var f = item.Field;
-                    // GL reads the matrices by columns: the rows of GL's matrix are System.Numerics' columns.
-                    Span<float> copy = stackalloc float[20]
-                    {
-                        model.M11, model.M21, model.M31, model.M41, model.M12, model.M22, model.M32, model.M42,
-                        model.M13, model.M23, model.M33, model.M43, color.X, color.Y, color.Z, color.W, f.M41, f.M42, f.M43, f.M44,
-                    };
-                    copy.CopyTo(data.Slice(at));
-                    MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref before, 1)).CopyTo(data.Slice(at + 20));
+                    r._batch[SurfaceKey(o, i, k)] = (start, c == 0 ? group.Count : 0);
+                    ref readonly var f = ref item.Field;
+                    // GL reads the matrices by columns: the rows of GL's matrix are System.Numerics' columns. Written
+                    // value by value: spans and copies cost more than the values on the WebAssembly interpreter.
+                    var d = r._instances;
+                    d[at] = model.M11; d[at + 1] = model.M21; d[at + 2] = model.M31; d[at + 3] = model.M41;
+                    d[at + 4] = model.M12; d[at + 5] = model.M22; d[at + 6] = model.M32; d[at + 7] = model.M42;
+                    d[at + 8] = model.M13; d[at + 9] = model.M23; d[at + 10] = model.M33; d[at + 11] = model.M43;
+                    d[at + 12] = color.X; d[at + 13] = color.Y; d[at + 14] = color.Z; d[at + 15] = color.W;
+                    d[at + 16] = f.M41; d[at + 17] = f.M42; d[at + 18] = f.M43; d[at + 19] = f.M44;
+                    d[at + 20] = before.M11; d[at + 21] = before.M12; d[at + 22] = before.M13; d[at + 23] = before.M14;
+                    d[at + 24] = before.M21; d[at + 25] = before.M22; d[at + 26] = before.M23; d[at + 27] = before.M24;
+                    d[at + 28] = before.M31; d[at + 29] = before.M32; d[at + 30] = before.M33; d[at + 31] = before.M34;
+                    d[at + 32] = before.M41; d[at + 33] = before.M42; d[at + 34] = before.M43; d[at + 35] = before.M44;
                     at += InstanceFloats;
                 }
             }
@@ -1851,7 +1921,7 @@ internal sealed unsafe partial class Renderer3D
                         continue;
                     // Drawn by its group's leader.
                     (int Start, int Count) lead = default;
-                    var instanced = _batched && r._batch.TryGetValue((o, i, k), out lead);
+                    var instanced = _batched && r._batch.TryGetValue(SurfaceKey(o, i, k), out lead);
                     if (instanced && lead.Count == 0)
                         continue;
                     if (_current != program)
