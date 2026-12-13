@@ -4,10 +4,16 @@ description: Scaffold a DrawnUi.Web app — pure WebAssembly (no Blazor) DrawnUI
 version: 1.1.0
 tags: [drawnui, web, webassembly, wasm, shared-project, scaffolding]
 ---
+<!-- Copy of skills/drawnui-web-app in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUi.Web App Scaffolding
 
+Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+
 Create or extend a **pure-WebAssembly DrawnUI app** (`DrawnUi.Web` package — NO Blazor, NO Razor, only `[JSImport]`/`[JSExport]`). Built on the `DRAWNUI_NET` base (SharedNet + Net shims), same base as OpenTK.
+
+**Start every new web app from the DrawnUI starter project (`tpls/Wasm/EmptyCode` or `tpls/Blazor/EmptyCode` in the DrawnUi repo, copied and renamed) and load `drawnui-web-tweaks` before writing code: its rules (gestures mode, page sizing, text input, keys, audio, deploy cache-busting, version gate, storage bridge, release test on a real iPhone) are part of the scaffold, not later fixes.**
 
 Load the **`drawnui`** skill for control/layout/caching rules and **`drawnui-fluent`** for code-behind composition. This skill covers ONLY the project plumbing.
 
@@ -92,8 +98,8 @@ One `<canvas id>` + the loader module. Set `touch-action:none` on the canvas as 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My DrawnUI Web App</title>
   <style>
-    body { margin:0; padding:0; overflow:hidden; }
-    #drawnui-canvas { width:100vw; height:100vh; display:block; touch-action:none; }
+    html, body { margin:0; padding:0; height:100%; overflow:hidden; }
+    #drawnui-canvas { width:100%; height:100%; display:block; touch-action:none; }
   </style>
 </head>
 <body>

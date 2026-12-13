@@ -6,8 +6,12 @@ triggers:
 version: 1.10.1
 tags: [drawnui, blazor, webassembly, dotnet]
 ---
+<!-- Copy of skills/drawnui in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI
+
+Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 ## Maintenance Rule
 
@@ -39,6 +43,7 @@ For Blazor-specific work load the **`drawnui-blazor`** skill. For pure-WebAssemb
 - **Keyboard groups that go round and focus from code**: `KeyboardWrap = true` (`.WithKeyboardWrap()`) on an arrow-key group makes the arrows go round (desktop menus); `DrawnView.SetAccessibilityFocus(control)` moves the keyboard and screen-reader focus from app code at the next frame end (the ring shows only if the keyboard is in use). Same as DrawnUI for Rust `keyboard_wrap` / `Cx::set_accessibility_focus` and React `KeyboardWrap` / `SetAccessibilityFocus`. `SetAccessibilityFocus` called when a popup window closes wins over the library's return of the keyboard to the popup's opener.
 - **Keys the canvas already used**: on every head the canvas navigation handles a key first, then `KeyboardManager.KeyDown` fires with `KeyboardManager.IsKeyHandled` = true when navigation used it (Tab moved focus, Enter / Space activated the focused control, arrows moved in a group or stepped a slider, Escape closed a popup window or left). `KeyboardManager.IsDispatchingKeyDown` = a popup closing now was closed by a key (a menu bar goes back one level on Escape). App handlers that act on Enter / Space (custom menus) skip handled keys instead of deduping presses by frame or time. Web heads: Tab is the browser's, the flag covers Enter, Space and arrows.
 - **Tap feedback is for the primary pointer**: `AnimationTapped` (Ripple, Shimmer), the button press effect and span ripples play for a finger, a pen or the left mouse button only; a right or middle click still raises its events (`Tapped`, `ContextMenu`) without the animation. `SkiaControl.IsPrimaryPointer(args)` tells the two apart in your own gesture code.
+- **`SkiaButton` caption font ignores `SkiaLabel` styles** (2026-12-13): the button hands its own `FontFamily` (empty by default) to its caption, so a style on `SkiaLabel` leaves captions in the default font (monospace fallback in browsers, sitting low in the button). Add a `SkiaButton.FontFamilyProperty` style or set `FontFamily` per button.
 - **`SkiaButton` captions are markdown** (`ButtonLabel : SkiaRichLabel`, all C# heads; verified 2026-09-16): `Text="+ item"` / `"- item"` render as a list bullet "• item", `*x*` italicises, etc. Escape the marker (`@"\+ item"`, `@"\- item"`) or supply a plain `SkiaLabel` child with `Tag="BtnText"`. React's `SkiaButton` is plain text — parity trap when porting.
 - **`SkiaDrawer` (modals) hit-tests `Content`, not `Children`** (2026-09-16): a drawer whose body was handed over as `Children = { body }` DRAWS but never receives a tap — `ProcessGestures` checks `Content != null` and returns null for everything outside it. Always `Content = body`. Same for any `ContentLayout` descendant.
 - **Glass / backdrop shader inside a SkiaShell modal copies the screen UNDER the modal** (verified on MAUI Windows 2026-10-22, a full-screen paywall): a `SkiaBackdrop` (or any `SkiaShaderEffect` falling back to `AutoCreateInputTexture`) snapshots the canvas surface, but the modal's content is drawn on its own layer, so the glass showed the camera page's UI instead of the modal's own picture, even after a redraw at rest. When the thing behind the glass is your own picture, put the effect on the CACHED layer that draws it instead: with `UseBackground = Always` an effect reads `Parent.CachedImage` (its own control's cache), and give the shader the panel rect as a uniform (pixels, `panel.DrawingRect` minus the layer's `DrawingRect`) so it refracts only that area; the content goes in a plain shape on top. The picture's own look is baked once into the cache; the glass effect runs over that cache whenever the canvas redraws (a still screen barely redraws; not measured on a device).
