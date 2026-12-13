@@ -21,6 +21,13 @@ try {
         Get-ChildItem api -Filter *.yml -File | Where-Object { $_.LastWriteTime -lt $before } | Remove-Item -Force
     }
 
+    # docs/skills holds copies of the DrawnUi/skills hub (edited there). With the hub next to this repo,
+    # refuse to publish copies that differ from it.
+    $hub = Join-Path $PSScriptRoot "..\..\DrawnUi.Skills\dev\sync-skills.mjs"
+    if (Test-Path $hub) {
+        node $hub
+        if ($LASTEXITCODE -ne 0) { Write-Error "docs/skills differ from the DrawnUi/skills hub"; exit $LASTEXITCODE }
+    }
     docfx build ./docfx.json
     if ($LASTEXITCODE -ne 0) { Write-Error "docfx build failed ($LASTEXITCODE)"; exit $LASTEXITCODE }
 
