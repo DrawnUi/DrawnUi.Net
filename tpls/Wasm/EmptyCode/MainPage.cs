@@ -30,6 +30,9 @@ public static class MainPage
                 //YOUR MAIN CONTENT
                 CreateMainContent(),
 
+                // Shown when a newer version is published (AppHost reload B)
+                CreateUpdatePrompt(),
+
 #if DEBUG
                 new SkiaLabelFps()
                 {
@@ -45,6 +48,82 @@ public static class MainPage
 #endif
             }
         };
+    }
+
+    /// <summary>
+    /// Reload B prompt: a bar at the top when a newer version is published. Reload applies it, Later hides it
+    /// for this session.
+    /// </summary>
+    private static SkiaControl CreateUpdatePrompt()
+    {
+        SkiaShape prompt = null;
+        string version = null;
+
+        void Show(string v)
+        {
+            if (prompt == null || prompt.IsDisposed)
+                return;
+            version = v;
+            prompt.IsVisible = true;
+        }
+
+        return new SkiaShape()
+            {
+                IsVisible = false,
+                UseCache = SkiaCacheType.Image,
+                ZIndex = 120,
+                CornerRadius = 12,
+                BackgroundColor = Color.Parse("#1A2130"),
+                StrokeColor = Color.Parse("#4C8DFF"),
+                StrokeWidth = 1,
+                Padding = new Thickness(16, 8),
+                Margin = new Thickness(12),
+                HorizontalOptions = LayoutOptions.Center,
+                VerticalOptions = LayoutOptions.Start,
+                Children =
+                {
+                    new SkiaRow()
+                    {
+                        Spacing = 8,
+                        Children =
+                        {
+                            new SkiaLabel("New version available")
+                            {
+                                FontFamily = "FontText",
+                                FontSize = 14,
+                                TextColor = Colors.White,
+                                Margin = new Thickness(0, 0, 8, 0),
+                                VerticalOptions = LayoutOptions.Center,
+                            },
+                            new SkiaButton("Reload")
+                                {
+                                    BackgroundColor = Color.Parse("#4C8DFF"),
+                                    TextColor = Colors.White,
+                                    CornerRadius = 8,
+                                    WidthRequest = 88,
+                                    HeightRequest = 36,
+                                }
+                                .OnTapped(me => AppHost.ApplyUpdate(version)),
+                            new SkiaButton("Later")
+                                {
+                                    BackgroundColor = Color.Parse("#2A3346"),
+                                    TextColor = Color.Parse("#A9B4C6"),
+                                    CornerRadius = 8,
+                                    WidthRequest = 88,
+                                    HeightRequest = 36,
+                                }
+                                .OnTapped(me => prompt.IsVisible = false),
+                        }
+                    }
+                }
+            }
+            .Assign(out prompt)
+            .Initialize(me =>
+            {
+                AppHost.UpdateAvailable += Show;
+                if (AppHost.PendingUpdate != null)
+                    Show(AppHost.PendingUpdate);
+            });
     }
 
     // <fiddle:content>

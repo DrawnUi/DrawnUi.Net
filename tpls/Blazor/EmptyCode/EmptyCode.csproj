@@ -19,5 +19,12 @@
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
     </ItemGroup>
+    <!-- Version: read by AppHost (reload A) and published as wwwroot/version.json (reload B). Raise it every release. -->
+    <PropertyGroup>
+        <Version>1.0.0</Version>
+    </PropertyGroup>
+    <Target Name="WriteVersionJson" AfterTargets="Publish">
+        <WriteLinesToFile File="$(PublishDir)wwwroot/version.json" Lines="{ &quot;version&quot;: &quot;$(Version)&quot; }" Overwrite="true" />
+    </Target>
 
 </Project>
