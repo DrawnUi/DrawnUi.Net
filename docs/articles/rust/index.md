@@ -159,7 +159,7 @@ Memory used: 158 MB against 120 MB after the flings.
 
 ### Web: Rust GUI in the browser
 
-In the browser your code and Skia live in one WebAssembly module and call each other directly, with no JavaScript in between. The [repository README](https://github.com/DrawnUi/DrawnUi.Rust#benchmarks) has the benchmarks. Try it: [hellorust.drawnui.net](https://hellorust.drawnui.net) is the demo app, built for the web from the same code as the desktop.
+In the browser your code and Skia live in one WebAssembly module and call each other directly, with no JavaScript in between. The [repository README](https://github.com/DrawnUi/DrawnUi.Rust#web-build-size) lists the web build size. Try it: [hellorust.drawnui.net](https://hellorust.drawnui.net) is the demo app, built for the web from the same code as the desktop.
 
 ## Samples
 
