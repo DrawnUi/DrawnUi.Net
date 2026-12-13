@@ -4,7 +4,7 @@ description: DrawnUI in Blazor WebAssembly apps — startup (UseDrawnUiAsync), C
 version: 2.0.0
 tags: [drawnui, blazor, webassembly, dotnet]
 ---
-<!-- Copy of skills/drawnui-blazor in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-blazor in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI Blazor

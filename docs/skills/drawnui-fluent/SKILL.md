@@ -4,7 +4,7 @@ description: "Use when writing DrawnUI C# code-behind with fluent extensions. Co
 version: 1.3.1
 tags: [drawnui, csharp, fluent, code-behind, maui, blazor]
 ---
-<!-- Copy of skills/drawnui-fluent in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-fluent in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI Fluent Extensions — C# Code-Behind
