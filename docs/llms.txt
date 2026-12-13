@@ -4,6 +4,8 @@
 
 ## Skills (for AI Agents)
 
+All DrawnUI skills for every engine (Rust, .NET, React) live in one repo: https://github.com/DrawnUi/DrawnUi.Skills. Install them all with `npx skills add DrawnUi/DrawnUi.Skills`.
+
 Save under `~/.claude/skills/<name>/SKILL.md` (or your agent's skill folder) to teach your agent DrawnUI. Some skills are multi-file bundles — if a SKILL.md links to `references/*.md`, fetch those alongside it into the same folder, keeping the relative paths.
 
 - [DrawnUI for Rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md): cross-platform Rust GUI apps with the `drawnui` crate: setup, builders, desktop, Android, iOS and browser builds
