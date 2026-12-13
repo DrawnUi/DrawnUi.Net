@@ -4,8 +4,12 @@ description: Real 3D inside a DrawnUI screen with the 3D add-on — SkiaModel3D 
 version: 1.0.0
 tags: [drawnui, 3d, gltf, dotnet, react, rust]
 ---
+<!-- Copy of skills/drawnui-3d in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI 3D
+
+Works with: DrawnUI for Rust 1.8.4 with `drawnui-add3d` 1.0.1, DrawnUI for .NET 1.11.0.6 (`DrawnUi.*.Add3d`), DrawnUi.React 1.4.2 with `drawnui-react-add3d` 1.0.2.
 
 The 3D add-on draws real 3D (depth buffer, textures, a light, skeletal animation) through the GPU
 context Skia already uses, into a texture the control then shows like an image. Everything around it

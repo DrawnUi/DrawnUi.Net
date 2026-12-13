@@ -2,8 +2,12 @@
 name: drawnui-pdf
 description: Render a DrawnUI layout (XAML or C#) into a PDF, a JPEG/PNG or any Skia canvas without a screen — a report template bound to a view model, measured and drawn by hand, split into real paper pages between table rows. Covers the Pdf helper API, points vs pixels, waiting for async images, the warm-up passes, multi-page export, image export, a desktop preview window with hot reload, and headless server-side rendering with DrawnUi.Net. Trigger on "pdf", "report", "print", "SKDocument", "export to image", "render offscreen", "Pdf.SplitStackToPages".
 ---
+<!-- Copy of skills/drawnui-pdf in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI to PDF
+
+Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 A DrawnUI control does not know where it is drawn. On screen the `Canvas` measures it, arranges it and hands it a Skia canvas. Hand it a PDF page canvas instead and the same XAML prints. Text, shapes and custom `Paint` code stay vectors in the PDF, images stay images.
 
