@@ -96,7 +96,7 @@ Files with fixed names, cached without cache-control, are not checked again for 
 - Check a setting survives a reload before shipping, in Safari private mode too (storage calls must fail quietly there, never throw).
 - .NET: the starters' `AppHost.Get` / `Set` over the `drawnApp` bridge inline in `index.html`. Every web head needs the bridge; without it every setting silently returns its default. Log that failure once.
 - React: `localStorage` / IndexedDB directly, wrapped in try/catch.
-- Rust: no engine API; `localStorage` through `emscripten_run_script` / `emscripten_run_script_string`, each call inside a JavaScript `try` (`cross-platform-app-rust`, Saving data).
+- Rust: no engine API; `localStorage` through `emscripten_run_script` / `emscripten_run_script_string`, each call inside a JavaScript `try` (`drawnui-cross-platform-app-rust`, Saving data).
 
 ## 10. Caching around effects
 
