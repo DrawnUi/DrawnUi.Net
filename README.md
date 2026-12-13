@@ -81,6 +81,14 @@ Please star ⭐ if you like it!
 
 ---
 
+## Quick start
+
+1. You need an AI coding agent (Claude Code, Codex, Cursor) and Node.js.
+2. Add the skills: `npx skills add DrawnUi/DrawnUi.Skills`
+3. In an empty folder, ask your agent: "build me a habit tracker for desktop, phone and web"
+
+It checks your machine, builds the app in Rust (or C# or React, if you ask for it) and runs it on desktop, in the browser and on your phone.
+
 ## Resources
 
 👉 [Docs and Samples](https://drawnui.net)   
