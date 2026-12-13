@@ -41,6 +41,7 @@ Agents that understand [llms.txt](https://drawnui.net/llms.txt) can discover and
 | [drawnui-game](https://drawnui.net/skills/drawnui-game/SKILL.md) | Games on `DrawnUi.Gaming.DrawnGame`: game loop, sprites, pooling, collision, WASM startup |
 | [drawnui-blazor](https://drawnui.net/skills/drawnui-blazor/SKILL.md) | Blazor WASM heads: startup, rendering modes, single-threaded divergences, font subsetting, GitHub Pages |
 | [drawnui-web-app](https://drawnui.net/skills/drawnui-web-app/SKILL.md) | Pure-WebAssembly `DrawnUi.Web` apps (no Blazor), shared-source projects, WASM bug hunting |
+| [drawnui-web-tweaks](https://drawnui.net/skills/drawnui-web-tweaks/SKILL.md) | Web apps that work on iPhone Safari, Android Chrome and in-app browsers from the first version, for .NET, React and Rust |
 | [drawnui-opentk](https://drawnui.net/skills/drawnui-opentk/SKILL.md) | OpenTK desktop apps: `DrawnUiWindow`, `CanvasHost` GL overlays, window chrome, Linux fixes |
 | [drawnui-net-harness](https://drawnui.net/skills/drawnui-net-harness/SKILL.md) | Headless testing and repros — render frames and simulate gestures with no device or GPU |
 | [drawnui-pdf](https://drawnui.net/skills/drawnui-pdf/SKILL.md) | Rendering a layout to PDF or image: report templates, real paper pages split between table rows, async images, preview window, headless export |
