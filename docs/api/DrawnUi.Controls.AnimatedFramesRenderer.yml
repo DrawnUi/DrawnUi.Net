@@ -57,7 +57,7 @@ items:
   type: Class
   source:
     id: AnimatedFramesRenderer
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1121,7 +1121,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1146,7 +1146,7 @@ items:
   type: Field
   source:
     id: WasPlayingBeforeVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1169,7 +1169,7 @@ items:
   type: Field
   source:
     id: WasStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1192,7 +1192,7 @@ items:
   type: Property
   source:
     id: Animator
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1217,7 +1217,7 @@ items:
   type: Property
   source:
     id: PlayWhenAvailable
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1242,7 +1242,7 @@ items:
   type: Property
   source:
     id: CanPlay
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1267,7 +1267,7 @@ items:
   type: Property
   source:
     id: IsPlaying
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1292,7 +1292,7 @@ items:
   type: Property
   source:
     id: IsStandalone
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1317,7 +1317,7 @@ items:
   type: Method
   source:
     id: PlayWhenAvailableIfNeeded
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1339,7 +1339,7 @@ items:
   type: Method
   source:
     id: OnVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1371,7 +1371,7 @@ items:
   type: Method
   source:
     id: GetSourceType
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -1401,7 +1401,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -1435,7 +1435,7 @@ items:
   type: Method
   source:
     id: RenderFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -1460,7 +1460,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1485,7 +1485,7 @@ items:
   type: Method
   source:
     id: PlayIfNeeded
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 132
   assemblies:
   - DrawnUi.Maui
@@ -1507,7 +1507,7 @@ items:
   type: Method
   source:
     id: GetAnimatorParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 161
   assemblies:
   - DrawnUi.Maui
@@ -1531,7 +1531,7 @@ items:
   type: Method
   source:
     id: InitializeAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -1553,7 +1553,7 @@ items:
   type: Method
   source:
     id: OnAnimatorInitializing
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -1575,7 +1575,7 @@ items:
   type: Method
   source:
     id: OnAnimatorUpdated
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1606,7 +1606,7 @@ items:
   type: Method
   source:
     id: CheckCanStartAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1630,7 +1630,7 @@ items:
   type: Method
   source:
     id: OnAnimatorStarting
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -1652,7 +1652,7 @@ items:
   type: Method
   source:
     id: OnAnimatorSeeking
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 225
   assemblies:
   - DrawnUi.Maui
@@ -1680,7 +1680,7 @@ items:
   type: Method
   source:
     id: Seek
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 232
   assemblies:
   - DrawnUi.Maui
@@ -1710,7 +1710,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -1738,7 +1738,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -1760,7 +1760,7 @@ items:
   type: Method
   source:
     id: GetFrameAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 284
   assemblies:
   - DrawnUi.Maui
@@ -1793,7 +1793,7 @@ items:
   type: Method
   source:
     id: OnFinished
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui
@@ -1815,7 +1815,7 @@ items:
   type: Method
   source:
     id: OnStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -1837,7 +1837,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 299
   assemblies:
   - DrawnUi.Maui
@@ -1862,7 +1862,7 @@ items:
   type: Method
   source:
     id: ApplySpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 311
   assemblies:
   - DrawnUi.Maui
@@ -1884,7 +1884,7 @@ items:
   type: Method
   source:
     id: GetPlaybackDurationMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -1921,7 +1921,7 @@ items:
   type: Method
   source:
     id: ApplyDefaultFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -1943,7 +1943,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 336
   assemblies:
   - DrawnUi.Maui
@@ -1971,7 +1971,7 @@ items:
   type: Event
   source:
     id: Finished
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 349
   assemblies:
   - DrawnUi.Maui
@@ -1996,7 +1996,7 @@ items:
   type: Event
   source:
     id: Started
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -2019,7 +2019,7 @@ items:
   type: Field
   source:
     id: DefaultFrameProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 357
   assemblies:
   - DrawnUi.Maui
@@ -2042,7 +2042,7 @@ items:
   type: Property
   source:
     id: DefaultFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -2069,7 +2069,7 @@ items:
   type: Field
   source:
     id: SpeedRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 377
   assemblies:
   - DrawnUi.Maui
@@ -2092,7 +2092,7 @@ items:
   type: Property
   source:
     id: SpeedRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 391
   assemblies:
   - DrawnUi.Maui
@@ -2119,7 +2119,7 @@ items:
   type: Field
   source:
     id: RepeatProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 397
   assemblies:
   - DrawnUi.Maui
@@ -2142,7 +2142,7 @@ items:
   type: Property
   source:
     id: Repeat
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 417
   assemblies:
   - DrawnUi.Maui
@@ -2169,7 +2169,7 @@ items:
   type: Field
   source:
     id: AutoPlayProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 423
   assemblies:
   - DrawnUi.Maui
@@ -2192,7 +2192,7 @@ items:
   type: Property
   source:
     id: AutoPlay
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 428
   assemblies:
   - DrawnUi.Maui

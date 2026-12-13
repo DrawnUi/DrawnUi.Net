@@ -23,7 +23,7 @@ items:
   type: Class
   source:
     id: ScrollPickerLabelLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -1321,7 +1321,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1346,7 +1346,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1371,7 +1371,7 @@ items:
   type: Field
   source:
     id: ColorTextSelectedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1394,7 +1394,7 @@ items:
   type: Property
   source:
     id: ColorTextSelected
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1419,7 +1419,7 @@ items:
   type: Field
   source:
     id: ColorTextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1442,7 +1442,7 @@ items:
   type: Property
   source:
     id: ColorText
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1467,7 +1467,7 @@ items:
   type: Method
   source:
     id: UpdateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -1489,7 +1489,7 @@ items:
   type: Property
   source:
     id: IsSelected
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1514,7 +1514,7 @@ items:
   type: Method
   source:
     id: UpdateContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\ScrollPickerLabelLayout.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui

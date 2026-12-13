@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: SkiaHoverMask
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Shapes\SkiaHoverMask.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Shapes\SkiaHoverMask.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1383,7 +1383,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Shapes\SkiaHoverMask.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Shapes\SkiaHoverMask.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1408,7 +1408,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Shapes\SkiaHoverMask.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Shapes\SkiaHoverMask.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui

@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: LottieRefreshIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1323,7 +1323,7 @@ items:
   type: Field
   source:
     id: Loader
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1346,7 +1346,7 @@ items:
   type: Method
   source:
     id: SetAnimationState
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1376,7 +1376,7 @@ items:
   type: Method
   source:
     id: SetDragRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -1414,7 +1414,7 @@ items:
   type: Method
   source:
     id: OnIsRunningChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1444,7 +1444,7 @@ items:
   type: Method
   source:
     id: OnParentVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -1476,7 +1476,7 @@ items:
   type: Method
   source:
     id: OnVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui

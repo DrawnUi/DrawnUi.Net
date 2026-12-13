@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: SliderThumb
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1314,7 +1314,7 @@ items:
   type: Field
   source:
     id: XCenterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1337,7 +1337,7 @@ items:
   type: Property
   source:
     id: XCenter
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1362,7 +1362,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SliderThumb.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui

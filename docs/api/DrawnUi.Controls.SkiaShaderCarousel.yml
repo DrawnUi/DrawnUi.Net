@@ -39,7 +39,7 @@ items:
   type: Class
   source:
     id: SkiaShaderCarousel
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1459,7 +1459,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1484,7 +1484,7 @@ items:
   type: Field
   source:
     id: TransitionShaderProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1507,7 +1507,7 @@ items:
   type: Property
   source:
     id: TransitionShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1541,7 +1541,7 @@ items:
   type: Field
   source:
     id: TransitionShaderCodeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -1564,7 +1564,7 @@ items:
   type: Property
   source:
     id: TransitionShaderCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -1596,7 +1596,7 @@ items:
   type: Field
   source:
     id: TransitionTemplateProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -1619,7 +1619,7 @@ items:
   type: Property
   source:
     id: TransitionTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1651,7 +1651,7 @@ items:
   type: Field
   source:
     id: InterruptedTransitionMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1674,7 +1674,7 @@ items:
   type: Property
   source:
     id: InterruptedTransitionMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1706,7 +1706,7 @@ items:
   type: Property
   source:
     id: TransitionEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -1736,7 +1736,7 @@ items:
   type: Method
   source:
     id: CreateTransitionEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -1767,7 +1767,7 @@ items:
   type: Property
   source:
     id: TransitionFromIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1794,7 +1794,7 @@ items:
   type: Property
   source:
     id: TransitionToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -1824,7 +1824,7 @@ items:
   type: Event
   source:
     id: FromToChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1852,7 +1852,7 @@ items:
   type: Method
   source:
     id: OnFromToChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -1874,7 +1874,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1901,7 +1901,7 @@ items:
   type: Method
   source:
     id: SetupFromTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1932,7 +1932,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1973,7 +1973,7 @@ items:
   type: Method
   source:
     id: OnChildrenInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 219
   assemblies:
   - DrawnUi.Maui
@@ -1997,7 +1997,7 @@ items:
   type: Method
   source:
     id: OnScrollProgressChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 231
   assemblies:
   - DrawnUi.Maui
@@ -2021,7 +2021,7 @@ items:
   type: Method
   source:
     id: AnimateVisibleChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 318
   assemblies:
   - DrawnUi.Maui
@@ -2051,7 +2051,7 @@ items:
   type: Method
   source:
     id: IsSlideHitTestable
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 326
   assemblies:
   - DrawnUi.Maui
@@ -2087,7 +2087,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -2118,7 +2118,7 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 378
   assemblies:
   - DrawnUi.Maui
@@ -2168,7 +2168,7 @@ items:
   type: Method
   source:
     id: CheckTransitionEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 498
   assemblies:
   - DrawnUi.Maui

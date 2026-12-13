@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: InfiniteLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1326,7 +1326,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1358,7 +1358,7 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1381,7 +1381,7 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1408,7 +1408,7 @@ items:
   type: Field
   source:
     id: ScrollTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1431,7 +1431,7 @@ items:
   type: Property
   source:
     id: ScrollType
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1458,7 +1458,7 @@ items:
   type: Method
   source:
     id: GetContentAvailableRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\InfiniteLayout.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui

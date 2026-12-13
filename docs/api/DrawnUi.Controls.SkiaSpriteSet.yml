@@ -23,7 +23,7 @@ items:
   type: Class
   source:
     id: SkiaSpriteSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1335,7 +1335,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1360,7 +1360,7 @@ items:
   type: Method
   source:
     id: MeasureSelf
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1401,7 +1401,7 @@ items:
   type: Field
   source:
     id: StateProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -1424,7 +1424,7 @@ items:
   type: Property
   source:
     id: State
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -1451,7 +1451,7 @@ items:
   type: Method
   source:
     id: InvalidateInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui
@@ -1476,7 +1476,7 @@ items:
   type: Method
   source:
     id: Define
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -1525,7 +1525,7 @@ items:
   type: Property
   source:
     id: CurrentSprite
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1552,7 +1552,7 @@ items:
   type: Property
   source:
     id: HitBoxAuto
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -1591,7 +1591,7 @@ items:
   type: Method
   source:
     id: OnChangeState
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui

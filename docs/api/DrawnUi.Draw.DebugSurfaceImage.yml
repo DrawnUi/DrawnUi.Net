@@ -25,7 +25,7 @@ items:
   type: Class
   source:
     id: DebugSurfaceImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1393,7 +1393,7 @@ items:
   type: Property
   source:
     id: Display
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1418,7 +1418,7 @@ items:
   type: Property
   source:
     id: Caption
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1443,7 +1443,7 @@ items:
   type: Method
   source:
     id: CreatePreview
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1467,7 +1467,7 @@ items:
   type: Method
   source:
     id: CreateLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1491,7 +1491,7 @@ items:
   type: Field
   source:
     id: AttachToProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1514,7 +1514,7 @@ items:
   type: Property
   source:
     id: AttachTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1539,7 +1539,7 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1562,7 +1562,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1587,7 +1587,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1628,7 +1628,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1662,7 +1662,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Dev\DebugImage.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui

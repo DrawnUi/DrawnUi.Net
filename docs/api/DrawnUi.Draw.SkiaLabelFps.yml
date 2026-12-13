@@ -32,7 +32,7 @@ items:
   type: Class
   source:
     id: SkiaLabelFps
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1270,7 +1270,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1295,7 +1295,7 @@ items:
   type: Property
   source:
     id: IsDeactivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1324,7 +1324,7 @@ items:
   type: Property
   source:
     id: IsPaused
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1353,7 +1353,7 @@ items:
   type: Property
   source:
     id: IsHiddenInViewTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1382,7 +1382,7 @@ items:
   type: Method
   source:
     id: Pause
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -1408,7 +1408,7 @@ items:
   type: Method
   source:
     id: Resume
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1434,7 +1434,7 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1463,7 +1463,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1488,7 +1488,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -1520,7 +1520,7 @@ items:
   type: Field
   source:
     id: ForceRefreshProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -1543,7 +1543,7 @@ items:
   type: Property
   source:
     id: ForceRefresh
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui
@@ -1568,7 +1568,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1595,7 +1595,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -1631,7 +1631,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1659,7 +1659,7 @@ items:
   type: Property
   source:
     id: WasStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -1687,7 +1687,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -1715,7 +1715,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -1740,7 +1740,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 132
   assemblies:
   - DrawnUi.Maui

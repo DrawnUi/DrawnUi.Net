@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: SkiaDynamicDrawnCell
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1327,7 +1327,7 @@ items:
   type: Method
   source:
     id: UpdateVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1349,7 +1349,7 @@ items:
   type: Method
   source:
     id: OnVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1380,7 +1380,7 @@ items:
   type: Field
   source:
     id: LastMeasuredSizePixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1403,7 +1403,7 @@ items:
   type: Method
   source:
     id: FreeContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1427,7 +1427,7 @@ items:
   type: Property
   source:
     id: DestroyCacheOnContextChange
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -1463,7 +1463,7 @@ items:
   type: Method
   source:
     id: AttachContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1493,7 +1493,7 @@ items:
   type: Method
   source:
     id: ContextPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDynamicDrawnCell.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui

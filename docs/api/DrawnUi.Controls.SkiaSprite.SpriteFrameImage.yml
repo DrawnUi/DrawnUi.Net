@@ -33,7 +33,7 @@ items:
   type: Class
   source:
     id: SpriteFrameImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1215,7 +1215,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1240,7 +1240,7 @@ items:
   type: Property
   source:
     id: FrameX
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1265,7 +1265,7 @@ items:
   type: Property
   source:
     id: FrameY
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1290,7 +1290,7 @@ items:
   type: Property
   source:
     id: FrameWidthPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1315,7 +1315,7 @@ items:
   type: Property
   source:
     id: FrameHeightPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1340,7 +1340,7 @@ items:
   type: Property
   source:
     id: ContentOffsetXPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1365,7 +1365,7 @@ items:
   type: Property
   source:
     id: ContentOffsetYPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1390,7 +1390,7 @@ items:
   type: Property
   source:
     id: ContentWidthPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1415,7 +1415,7 @@ items:
   type: Property
   source:
     id: ContentHeightPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1440,7 +1440,7 @@ items:
   type: Property
   source:
     id: RenderUnitsPerPixel
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1465,7 +1465,7 @@ items:
   type: Property
   source:
     id: RenderWidthUnits
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1490,7 +1490,7 @@ items:
   type: Property
   source:
     id: RenderHeightUnits
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1515,7 +1515,7 @@ items:
   type: Property
   source:
     id: RenderAnchorX
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1540,7 +1540,7 @@ items:
   type: Property
   source:
     id: RenderAnchorY
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -1565,7 +1565,7 @@ items:
   type: Method
   source:
     id: SetupBackgroundPaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1600,7 +1600,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1634,7 +1634,7 @@ items:
   type: Method
   source:
     id: DrawSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 154
   assemblies:
   - DrawnUi.Maui
@@ -1672,7 +1672,7 @@ items:
   type: Method
   source:
     id: SetMeasuredAsEmpty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 206
   assemblies:
   - DrawnUi.Maui
@@ -1704,7 +1704,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.SpriteFrameImage.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui

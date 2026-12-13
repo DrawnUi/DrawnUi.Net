@@ -35,7 +35,7 @@ items:
   type: Class
   source:
     id: SkiaSwitch
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1365,7 +1365,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1390,7 +1390,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1417,7 +1417,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1451,7 +1451,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -1473,7 +1473,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -1495,7 +1495,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1517,7 +1517,7 @@ items:
   type: Field
   source:
     id: MaterialOutlineColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -1542,7 +1542,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1569,7 +1569,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1591,7 +1591,7 @@ items:
   type: Method
   source:
     id: ApplyOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 285
   assemblies:
   - DrawnUi.Maui
@@ -1613,7 +1613,7 @@ items:
   type: Method
   source:
     id: ApplyOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 300
   assemblies:
   - DrawnUi.Maui
@@ -1635,7 +1635,7 @@ items:
   type: Field
   source:
     id: Track
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 324
   assemblies:
   - DrawnUi.Maui
@@ -1658,7 +1658,7 @@ items:
   type: Field
   source:
     id: Thumb
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -1681,7 +1681,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 327
   assemblies:
   - DrawnUi.Maui
@@ -1703,7 +1703,7 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -1728,7 +1728,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 340
   assemblies:
   - DrawnUi.Maui
@@ -1753,7 +1753,7 @@ items:
   type: Method
   source:
     id: GetThumbPosForOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 354
   assemblies:
   - DrawnUi.Maui
@@ -1777,7 +1777,7 @@ items:
   type: Method
   source:
     id: GetThumbPosForOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 361
   assemblies:
   - DrawnUi.Maui
@@ -1801,7 +1801,7 @@ items:
   type: Field
   source:
     id: AnimationSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 366
   assemblies:
   - DrawnUi.Maui
@@ -1824,7 +1824,7 @@ items:
   type: Method
   source:
     id: CanAnimate
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 368
   assemblies:
   - DrawnUi.Maui
@@ -1848,7 +1848,7 @@ items:
   type: Method
   source:
     id: OnToggledChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaSwitch.cs
     startLine: 375
   assemblies:
   - DrawnUi.Maui

@@ -30,7 +30,7 @@ items:
   type: Struct
   source:
     id: DrawingContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -60,7 +60,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -94,7 +94,7 @@ items:
   type: Method
   source:
     id: WithContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -121,7 +121,7 @@ items:
   type: Method
   source:
     id: WithDestination
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -148,7 +148,7 @@ items:
   type: Method
   source:
     id: WithScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -178,7 +178,7 @@ items:
   type: Method
   source:
     id: WithParameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -208,7 +208,7 @@ items:
   type: Method
   source:
     id: WithAlpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -240,7 +240,7 @@ items:
   type: Property
   source:
     id: Alpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -270,7 +270,7 @@ items:
   type: Method
   source:
     id: WithArguments
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -304,7 +304,7 @@ items:
   type: Method
   source:
     id: WithArgument
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -334,7 +334,7 @@ items:
   type: Method
   source:
     id: GetArgument
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -371,7 +371,7 @@ items:
   type: Method
   source:
     id: CreateForRecordingImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui
@@ -400,7 +400,7 @@ items:
   type: Method
   source:
     id: CreateForRecordingOperations
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -429,7 +429,7 @@ items:
   type: Property
   source:
     id: Context
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -456,7 +456,7 @@ items:
   type: Property
   source:
     id: Scale
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -483,7 +483,7 @@ items:
   type: Property
   source:
     id: Destination
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -510,7 +510,7 @@ items:
   type: Property
   source:
     id: Parameters
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 181
   assemblies:
   - DrawnUi.Maui

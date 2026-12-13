@@ -112,7 +112,7 @@ items:
   type: Class
   source:
     id: SkiaSlider
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1396,7 +1396,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1421,7 +1421,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1448,7 +1448,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1478,7 +1478,7 @@ items:
   type: Method
   source:
     id: OnAccessibilitySetValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1511,7 +1511,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1538,7 +1538,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1565,7 +1565,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityActivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -1593,7 +1593,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityKey
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1628,7 +1628,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1653,7 +1653,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1687,7 +1687,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1721,7 +1721,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -1743,7 +1743,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -1770,7 +1770,7 @@ items:
   type: Field
   source:
     id: Trail
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1793,7 +1793,7 @@ items:
   type: Property
   source:
     id: StyleContentCreated
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -1827,7 +1827,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 193
   assemblies:
   - DrawnUi.Maui
@@ -1849,7 +1849,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 316
   assemblies:
   - DrawnUi.Maui
@@ -1876,7 +1876,7 @@ items:
   type: Property
   source:
     id: MaterialPalettePrimary
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 476
   assemblies:
   - DrawnUi.Maui
@@ -1903,7 +1903,7 @@ items:
   type: Property
   source:
     id: MaterialPaletteTrack
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 483
   assemblies:
   - DrawnUi.Maui
@@ -1930,7 +1930,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 499
   assemblies:
   - DrawnUi.Maui
@@ -1961,7 +1961,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 617
   assemblies:
   - DrawnUi.Maui
@@ -1992,7 +1992,7 @@ items:
   type: Method
   source:
     id: UpdateMaterialAppearance
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 745
   assemblies:
   - DrawnUi.Maui
@@ -2019,7 +2019,7 @@ items:
   type: Method
   source:
     id: UpdateWindowsAppearance
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 774
   assemblies:
   - DrawnUi.Maui
@@ -2046,7 +2046,7 @@ items:
   type: Method
   source:
     id: GetThumbCenterOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 824
   assemblies:
   - DrawnUi.Maui
@@ -2078,7 +2078,7 @@ items:
   type: Method
   source:
     id: UpdateTrailGeometry
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 843
   assemblies:
   - DrawnUi.Maui
@@ -2111,7 +2111,7 @@ items:
   type: Method
   source:
     id: UpdateDefaultAppearance
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 861
   assemblies:
   - DrawnUi.Maui
@@ -2140,7 +2140,7 @@ items:
   type: Method
   source:
     id: Darken
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 895
   assemblies:
   - DrawnUi.Maui
@@ -2177,7 +2177,7 @@ items:
   type: Method
   source:
     id: ApplyThumbColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 904
   assemblies:
   - DrawnUi.Maui
@@ -2207,7 +2207,7 @@ items:
   type: Field
   source:
     id: ThumbColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 989
   assemblies:
   - DrawnUi.Maui
@@ -2230,7 +2230,7 @@ items:
   type: Property
   source:
     id: ThumbColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 997
   assemblies:
   - DrawnUi.Maui
@@ -2260,7 +2260,7 @@ items:
   type: Field
   source:
     id: TrailStartOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1003
   assemblies:
   - DrawnUi.Maui
@@ -2283,7 +2283,7 @@ items:
   type: Property
   source:
     id: TrailStartOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1011
   assemblies:
   - DrawnUi.Maui
@@ -2315,7 +2315,7 @@ items:
   type: Field
   source:
     id: TrailEndOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1017
   assemblies:
   - DrawnUi.Maui
@@ -2338,7 +2338,7 @@ items:
   type: Property
   source:
     id: TrailEndOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1025
   assemblies:
   - DrawnUi.Maui
@@ -2370,7 +2370,7 @@ items:
   type: Field
   source:
     id: CupertinoTrackHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1033
   assemblies:
   - DrawnUi.Maui
@@ -2393,7 +2393,7 @@ items:
   type: Property
   source:
     id: CupertinoTrackHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1039
   assemblies:
   - DrawnUi.Maui
@@ -2420,7 +2420,7 @@ items:
   type: Field
   source:
     id: CupertinoThumbDiameterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1045
   assemblies:
   - DrawnUi.Maui
@@ -2443,7 +2443,7 @@ items:
   type: Property
   source:
     id: CupertinoThumbDiameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1051
   assemblies:
   - DrawnUi.Maui
@@ -2470,7 +2470,7 @@ items:
   type: Field
   source:
     id: TrackColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1057
   assemblies:
   - DrawnUi.Maui
@@ -2493,7 +2493,7 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1064
   assemblies:
   - DrawnUi.Maui
@@ -2523,7 +2523,7 @@ items:
   type: Field
   source:
     id: TrackSelectedColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1070
   assemblies:
   - DrawnUi.Maui
@@ -2546,7 +2546,7 @@ items:
   type: Property
   source:
     id: TrackSelectedColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1078
   assemblies:
   - DrawnUi.Maui
@@ -2576,7 +2576,7 @@ items:
   type: Field
   source:
     id: CupertinoThumbBorderWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1084
   assemblies:
   - DrawnUi.Maui
@@ -2599,7 +2599,7 @@ items:
   type: Property
   source:
     id: CupertinoThumbBorderWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1090
   assemblies:
   - DrawnUi.Maui
@@ -2626,7 +2626,7 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1102
   assemblies:
   - DrawnUi.Maui
@@ -2651,7 +2651,7 @@ items:
   type: Field
   source:
     id: moreHotspotSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1107
   assemblies:
   - DrawnUi.Maui
@@ -2676,7 +2676,7 @@ items:
   type: Field
   source:
     id: lastTouchX
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1109
   assemblies:
   - DrawnUi.Maui
@@ -2699,7 +2699,7 @@ items:
   type: Field
   source:
     id: touchArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1114
   assemblies:
   - DrawnUi.Maui
@@ -2724,7 +2724,7 @@ items:
   type: Field
   source:
     id: _panningStartOffsetPts
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1116
   assemblies:
   - DrawnUi.Maui
@@ -2747,7 +2747,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1118
   assemblies:
   - DrawnUi.Maui
@@ -2772,7 +2772,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1126
   assemblies:
   - DrawnUi.Maui
@@ -2800,7 +2800,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1128
   assemblies:
   - DrawnUi.Maui
@@ -2831,7 +2831,7 @@ items:
   type: Field
   source:
     id: ClickOnTrailEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1352
   assemblies:
   - DrawnUi.Maui
@@ -2854,7 +2854,7 @@ items:
   type: Property
   source:
     id: ClickOnTrailEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1356
   assemblies:
   - DrawnUi.Maui
@@ -2879,7 +2879,7 @@ items:
   type: Field
   source:
     id: EnableRangeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1362
   assemblies:
   - DrawnUi.Maui
@@ -2902,7 +2902,7 @@ items:
   type: Property
   source:
     id: EnableRange
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1365
   assemblies:
   - DrawnUi.Maui
@@ -2927,7 +2927,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1371
   assemblies:
   - DrawnUi.Maui
@@ -2950,7 +2950,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1380
   assemblies:
   - DrawnUi.Maui
@@ -2977,7 +2977,7 @@ items:
   type: Field
   source:
     id: SliderHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1386
   assemblies:
   - DrawnUi.Maui
@@ -3000,7 +3000,7 @@ items:
   type: Property
   source:
     id: SliderHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1389
   assemblies:
   - DrawnUi.Maui
@@ -3025,7 +3025,7 @@ items:
   type: Field
   source:
     id: MinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1395
   assemblies:
   - DrawnUi.Maui
@@ -3048,7 +3048,7 @@ items:
   type: Property
   source:
     id: Min
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1398
   assemblies:
   - DrawnUi.Maui
@@ -3073,7 +3073,7 @@ items:
   type: Field
   source:
     id: MaxProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1404
   assemblies:
   - DrawnUi.Maui
@@ -3096,7 +3096,7 @@ items:
   type: Property
   source:
     id: Max
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1407
   assemblies:
   - DrawnUi.Maui
@@ -3121,7 +3121,7 @@ items:
   type: Field
   source:
     id: StartProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1413
   assemblies:
   - DrawnUi.Maui
@@ -3144,7 +3144,7 @@ items:
   type: Property
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1421
   assemblies:
   - DrawnUi.Maui
@@ -3171,7 +3171,7 @@ items:
   type: Field
   source:
     id: EndProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1453
   assemblies:
   - DrawnUi.Maui
@@ -3194,7 +3194,7 @@ items:
   type: Property
   source:
     id: End
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1465
   assemblies:
   - DrawnUi.Maui
@@ -3221,7 +3221,7 @@ items:
   type: Field
   source:
     id: StartThumbXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1479
   assemblies:
   - DrawnUi.Maui
@@ -3244,7 +3244,7 @@ items:
   type: Property
   source:
     id: StartThumbX
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1482
   assemblies:
   - DrawnUi.Maui
@@ -3269,7 +3269,7 @@ items:
   type: Field
   source:
     id: EndThumbXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1488
   assemblies:
   - DrawnUi.Maui
@@ -3292,7 +3292,7 @@ items:
   type: Property
   source:
     id: EndThumbX
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1491
   assemblies:
   - DrawnUi.Maui
@@ -3317,7 +3317,7 @@ items:
   type: Field
   source:
     id: StepProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1497
   assemblies:
   - DrawnUi.Maui
@@ -3340,7 +3340,7 @@ items:
   type: Property
   source:
     id: Step
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1500
   assemblies:
   - DrawnUi.Maui
@@ -3365,7 +3365,7 @@ items:
   type: Field
   source:
     id: RangeMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1506
   assemblies:
   - DrawnUi.Maui
@@ -3388,7 +3388,7 @@ items:
   type: Property
   source:
     id: RangeMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1509
   assemblies:
   - DrawnUi.Maui
@@ -3413,7 +3413,7 @@ items:
   type: Field
   source:
     id: ValueStringFormatProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1515
   assemblies:
   - DrawnUi.Maui
@@ -3436,7 +3436,7 @@ items:
   type: Property
   source:
     id: ValueStringFormat
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1519
   assemblies:
   - DrawnUi.Maui
@@ -3461,7 +3461,7 @@ items:
   type: Field
   source:
     id: MinMaxStringFormatProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1525
   assemblies:
   - DrawnUi.Maui
@@ -3484,7 +3484,7 @@ items:
   type: Property
   source:
     id: MinMaxStringFormat
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1529
   assemblies:
   - DrawnUi.Maui
@@ -3509,7 +3509,7 @@ items:
   type: Field
   source:
     id: AvailableWidthAdjustmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1535
   assemblies:
   - DrawnUi.Maui
@@ -3532,7 +3532,7 @@ items:
   type: Property
   source:
     id: AvailableWidthAdjustment
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1541
   assemblies:
   - DrawnUi.Maui
@@ -3559,7 +3559,7 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1547
   assemblies:
   - DrawnUi.Maui
@@ -3582,7 +3582,7 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1555
   assemblies:
   - DrawnUi.Maui
@@ -3609,7 +3609,7 @@ items:
   type: Field
   source:
     id: IgnoreWrongDirectionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1561
   assemblies:
   - DrawnUi.Maui
@@ -3632,7 +3632,7 @@ items:
   type: Property
   source:
     id: IgnoreWrongDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1570
   assemblies:
   - DrawnUi.Maui
@@ -3659,7 +3659,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1580
   assemblies:
   - DrawnUi.Maui
@@ -3691,7 +3691,7 @@ items:
   type: Method
   source:
     id: OnEndChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1654
   assemblies:
   - DrawnUi.Maui
@@ -3713,7 +3713,7 @@ items:
   type: Method
   source:
     id: OnStartChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1659
   assemblies:
   - DrawnUi.Maui
@@ -3735,7 +3735,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1664
   assemblies:
   - DrawnUi.Maui
@@ -3760,7 +3760,7 @@ items:
   type: Event
   source:
     id: StartChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1672
   assemblies:
   - DrawnUi.Maui
@@ -3783,7 +3783,7 @@ items:
   type: Event
   source:
     id: EndChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1673
   assemblies:
   - DrawnUi.Maui
@@ -3806,7 +3806,7 @@ items:
   type: Method
   source:
     id: AdjustToStepValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1675
   assemblies:
   - DrawnUi.Maui
@@ -3840,7 +3840,7 @@ items:
   type: Method
   source:
     id: RecalculateValues
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1684
   assemblies:
   - DrawnUi.Maui
@@ -3862,7 +3862,7 @@ items:
   type: Method
   source:
     id: MoveEndThumbHere
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1700
   assemblies:
   - DrawnUi.Maui
@@ -3890,7 +3890,7 @@ items:
   type: Method
   source:
     id: MoveStartThumbHere
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1714
   assemblies:
   - DrawnUi.Maui
@@ -3918,7 +3918,7 @@ items:
   type: Property
   source:
     id: IsPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1813
   assemblies:
   - DrawnUi.Maui
@@ -3943,7 +3943,7 @@ items:
   type: Method
   source:
     id: ConvertOffsetsToValues
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1918
   assemblies:
   - DrawnUi.Maui

@@ -30,7 +30,7 @@ items:
   type: Class
   source:
     id: SkiaProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1352,7 +1352,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1377,7 +1377,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1404,7 +1404,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1431,7 +1431,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1465,7 +1465,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -1487,7 +1487,7 @@ items:
   type: Property
   source:
     id: ResolvedTrackColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1517,7 +1517,7 @@ items:
   type: Property
   source:
     id: ResolvedProgressColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1547,7 +1547,7 @@ items:
   type: Property
   source:
     id: ResolvedTrackHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1577,7 +1577,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -1599,7 +1599,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 205
   assemblies:
   - DrawnUi.Maui
@@ -1621,7 +1621,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -1648,7 +1648,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -1670,7 +1670,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -1704,7 +1704,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 396
   assemblies:
   - DrawnUi.Maui
@@ -1729,7 +1729,7 @@ items:
   type: Field
   source:
     id: MaterialProgressGap
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 408
   assemblies:
   - DrawnUi.Maui
@@ -1754,7 +1754,7 @@ items:
   type: Method
   source:
     id: UpdateVisualState
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Progress\SkiaProgress.cs
     startLine: 417
   assemblies:
   - DrawnUi.Maui

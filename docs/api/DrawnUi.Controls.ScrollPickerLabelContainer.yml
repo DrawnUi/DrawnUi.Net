@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: ScrollPickerLabelContainer
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1322,7 +1322,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1347,7 +1347,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1372,7 +1372,7 @@ items:
   type: Field
   source:
     id: ColorTextSelectedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1395,7 +1395,7 @@ items:
   type: Property
   source:
     id: ColorTextSelected
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1420,7 +1420,7 @@ items:
   type: Field
   source:
     id: ColorTextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -1443,7 +1443,7 @@ items:
   type: Property
   source:
     id: ColorText
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1468,7 +1468,7 @@ items:
   type: Method
   source:
     id: UpdateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1490,7 +1490,7 @@ items:
   type: Property
   source:
     id: IsSelected
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1515,7 +1515,7 @@ items:
   type: Property
   source:
     id: TextOpacity
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1540,7 +1540,7 @@ items:
   type: Method
   source:
     id: OnPositionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerLabelContainer.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui

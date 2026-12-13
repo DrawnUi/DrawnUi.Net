@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: VirtualScroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1398,7 +1398,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1423,7 +1423,7 @@ items:
   type: Property
   source:
     id: IsContentActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1450,7 +1450,7 @@ items:
   type: Property
   source:
     id: UseVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1483,7 +1483,7 @@ items:
   type: Method
   source:
     id: SetDetectIndexChildPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1510,7 +1510,7 @@ items:
   type: Method
   source:
     id: SetContentSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1532,7 +1532,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1556,7 +1556,7 @@ items:
   type: Method
   source:
     id: GetMeasuredView
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -1596,7 +1596,7 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\VirtualScroll.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui

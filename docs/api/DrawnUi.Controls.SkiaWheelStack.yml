@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: SkiaWheelStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelStack.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -1313,7 +1313,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelStack.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1338,7 +1338,7 @@ items:
   type: Method
   source:
     id: GetOnScreenVisibleArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelStack.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelStack.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui

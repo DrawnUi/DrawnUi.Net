@@ -57,7 +57,7 @@ items:
   type: Class
   source:
     id: SkiaSpinner
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1364,7 +1364,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1389,7 +1389,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1417,7 +1417,7 @@ items:
   type: Field
   source:
     id: Wheel
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1440,7 +1440,7 @@ items:
   type: Method
   source:
     id: CreateWheel
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1464,7 +1464,7 @@ items:
   type: Method
   source:
     id: ApplyItemsSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1489,7 +1489,7 @@ items:
   type: Method
   source:
     id: OnItemSourceChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1513,7 +1513,7 @@ items:
   type: Method
   source:
     id: OnItemsSourceCollectionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1546,7 +1546,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1569,7 +1569,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1594,7 +1594,7 @@ items:
   type: Field
   source:
     id: WheelRotationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1617,7 +1617,7 @@ items:
   type: Property
   source:
     id: WheelRotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1642,7 +1642,7 @@ items:
   type: Property
   source:
     id: ItemTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 206
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1667,7 @@ items:
   type: Field
   source:
     id: SelectionPositionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1690,7 +1690,7 @@ items:
   type: Property
   source:
     id: SidePosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -1717,7 +1717,7 @@ items:
   type: Field
   source:
     id: SnapProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 244
   assemblies:
   - DrawnUi.Maui
@@ -1740,7 +1740,7 @@ items:
   type: Property
   source:
     id: Snap
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 253
   assemblies:
   - DrawnUi.Maui
@@ -1767,7 +1767,7 @@ items:
   type: Field
   source:
     id: VelocityProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 259
   assemblies:
   - DrawnUi.Maui
@@ -1790,7 +1790,7 @@ items:
   type: Property
   source:
     id: Velocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 268
   assemblies:
   - DrawnUi.Maui
@@ -1817,7 +1817,7 @@ items:
   type: Field
   source:
     id: DecelerationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 274
   assemblies:
   - DrawnUi.Maui
@@ -1840,7 +1840,7 @@ items:
   type: Property
   source:
     id: Deceleration
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 283
   assemblies:
   - DrawnUi.Maui
@@ -1870,7 +1870,7 @@ items:
   type: Field
   source:
     id: InverseVisualRotationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui
@@ -1893,7 +1893,7 @@ items:
   type: Property
   source:
     id: InverseVisualRotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 299
   assemblies:
   - DrawnUi.Maui
@@ -1920,7 +1920,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui
@@ -1943,7 +1943,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 314
   assemblies:
   - DrawnUi.Maui
@@ -1970,7 +1970,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 321
   assemblies:
   - DrawnUi.Maui
@@ -1997,7 +1997,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 332
   assemblies:
   - DrawnUi.Maui
@@ -2027,7 +2027,7 @@ items:
   type: Property
   source:
     id: ItemsCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 419
   assemblies:
   - DrawnUi.Maui
@@ -2052,7 +2052,7 @@ items:
   type: Method
   source:
     id: GetSelectionPositionOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 513
   assemblies:
   - DrawnUi.Maui
@@ -2078,7 +2078,7 @@ items:
   type: Method
   source:
     id: SpinToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 535
   assemblies:
   - DrawnUi.Maui
@@ -2115,7 +2115,7 @@ items:
   type: Method
   source:
     id: SpinToIndexShortest
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 553
   assemblies:
   - DrawnUi.Maui
@@ -2149,7 +2149,7 @@ items:
   type: Method
   source:
     id: GetShortestRotationDistance
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 572
   assemblies:
   - DrawnUi.Maui
@@ -2186,7 +2186,7 @@ items:
   type: Method
   source:
     id: GetRotationForIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 588
   assemblies:
   - DrawnUi.Maui
@@ -2220,7 +2220,7 @@ items:
   type: Method
   source:
     id: SpinToRandom
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 614
   assemblies:
   - DrawnUi.Maui
@@ -2244,7 +2244,7 @@ items:
   type: Method
   source:
     id: Rotate
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 632
   assemblies:
   - DrawnUi.Maui
@@ -2276,7 +2276,7 @@ items:
   type: Field
   source:
     id: _rangeAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 655
   assemblies:
   - DrawnUi.Maui
@@ -2299,7 +2299,7 @@ items:
   type: Field
   source:
     id: _flingAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 656
   assemblies:
   - DrawnUi.Maui
@@ -2322,7 +2322,7 @@ items:
   type: Method
   source:
     id: StopScrolling
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 658
   assemblies:
   - DrawnUi.Maui
@@ -2344,7 +2344,7 @@ items:
   type: Field
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 720
   assemblies:
   - DrawnUi.Maui
@@ -2367,7 +2367,7 @@ items:
   type: Field
   source:
     id: InContact
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 747
   assemblies:
   - DrawnUi.Maui
@@ -2390,7 +2390,7 @@ items:
   type: Property
   source:
     id: HadDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 748
   assemblies:
   - DrawnUi.Maui
@@ -2415,7 +2415,7 @@ items:
   type: Method
   source:
     id: ResetPan
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 750
   assemblies:
   - DrawnUi.Maui
@@ -2437,7 +2437,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 772
   assemblies:
   - DrawnUi.Maui
@@ -2465,7 +2465,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Spinner\SkiaSpinner.cs
     startLine: 774
   assemblies:
   - DrawnUi.Maui

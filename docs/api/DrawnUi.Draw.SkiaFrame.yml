@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: SkiaFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Fluent\SkiaFrame.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Fluent\SkiaFrame.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1383,7 +1383,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Fluent\SkiaFrame.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Fluent\SkiaFrame.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1408,7 +1408,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-d1106\src\Shared\DrawnUi\Features\Fluent\SkiaFrame.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Fluent\SkiaFrame.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
