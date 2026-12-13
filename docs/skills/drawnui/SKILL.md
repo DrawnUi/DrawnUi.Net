@@ -35,6 +35,10 @@ Start here before guessing patterns:
 
 For Blazor-specific work load the **`drawnui-blazor`** skill. For pure-WebAssembly (`DrawnUi.Web`, no Blazor) see the section below.
 
+## Add-ons
+
+Add-ons maintained with DrawnUI have their skills here (`drawnui-3d`, `drawnui-camera`, `drawnui-shaders`...). An add-on from another author ships its skill in its own repository: before writing code with it, open the repository linked from its NuGet, npm or crates.io page and load the skill in its `skills/` folder.
+
 ## Core Rules
 
 - **A label's `FillGradient` goes to one place** (all engines, 2026-11-05): no background = gradient text; with `BackgroundColor` (or a solid `Background`) the gradient fills the background and the text keeps `TextColor`. A Sweep gradient with `Value2 = 0` (the default) covers the full circle; `Value1` / `Value2` set the start and sweep angles. A gradient's `Light` above 1 raises each color's HSL lightness by that share of itself (hue and saturation kept, 1.4 = 40% lighter), below 1 darkens it, the same on every head and engine.
