@@ -2,7 +2,7 @@
 name: drawnui-net-harness
 description: Use for headless, pure-.NET (no device/GPU) testing and runtime debugging of DrawnUi controls — render frames, simulate gestures, settle background measurement, detect blank/empty renders, reproduce SkiaScroll/SkiaLayout virtualization + windowed-list bugs. Trigger on "test in .net harness", "headless", "repro without device", DrawnUi.Testing, HeadlessCanvasHost, GestureRobot, VirtualizationProbe.
 ---
-<!-- Copy of skills/drawnui-net-harness in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-net-harness in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUi .NET Headless Harness
