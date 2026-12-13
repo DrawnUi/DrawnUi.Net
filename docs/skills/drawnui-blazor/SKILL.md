@@ -4,10 +4,16 @@ description: DrawnUI in Blazor WebAssembly apps — startup (UseDrawnUiAsync), C
 version: 2.0.0
 tags: [drawnui, blazor, webassembly, dotnet]
 ---
+<!-- Copy of skills/drawnui-blazor in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI Blazor
 
+Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+
 DrawnUI's Blazor head (NuGet `DrawnUi.Blazor.Wasm` / `DrawnUi.Blazor.Server`): a `Canvas` Razor component drawing on WebGL or raster. For pure-WASM without Blazor see the `drawnui-web-app` skill; framework rules in `drawnui`, C# composition in `drawnui-fluent`.
+
+**New Blazor DrawnUI app: start from the DrawnUI Blazor starter (`tpls/Blazor/EmptyCode` in the DrawnUi repo) and load `drawnui-web-tweaks` first; apply its rules while building (no Safari / phone issues left for later).**
 
 ## Startup
 
