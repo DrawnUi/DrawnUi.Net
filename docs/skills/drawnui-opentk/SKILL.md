@@ -4,7 +4,7 @@ description: DrawnUI on the OpenTK desktop head (Windows/Linux, plus what macOS 
 version: 1.1.0
 tags: [drawnui, opentk, desktop, opengl, dotnet]
 ---
-<!-- Copy of skills/drawnui-opentk in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-opentk in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI OpenTK (desktop head)

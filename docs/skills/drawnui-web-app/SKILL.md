@@ -4,7 +4,7 @@ description: Scaffold a DrawnUi.Web app — pure WebAssembly (no Blazor) DrawnUI
 version: 1.1.0
 tags: [drawnui, web, webassembly, wasm, shared-project, scaffolding]
 ---
-<!-- Copy of skills/drawnui-web-app in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-web-app in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUi.Web App Scaffolding
