@@ -6,9 +6,26 @@ description: "DrawnUI agent skills teach Claude Code, Codex, Cursor and other AI
 
 DrawnUI ships agent skills — focused instruction files that teach an AI coding agent how this framework actually works, so it stops guessing at APIs and layout rules.
 
-They are maintained in the repository under [`docs/skills/`](https://github.com/DrawnUi/DrawnUi.Net/tree/main/docs/skills) and published here, so the version you download always matches the current codebase.
+They live in the [DrawnUI Skills](https://github.com/DrawnUi/DrawnUi.Skills) repository, for Rust, .NET and React, and are published here too.
 
-## Quick install
+## Quick start
+
+1. You need an AI coding agent (Claude Code, Codex, Cursor) and Node.js.
+2. Add the skills:
+
+   ```
+   npx skills add DrawnUi/DrawnUi.Skills
+   ```
+
+3. In an empty folder, ask your agent:
+
+   ```
+   build me a habit tracker for desktop, phone and web
+   ```
+
+It checks your machine, builds the app in Rust (or C# or React, if you ask for it) and runs it on desktop, in the browser and on your phone.
+
+## Install by asking your agent
 
 Paste this into your agent (Claude Code, Cursor, Copilot — anything that can fetch URLs and write files):
 
