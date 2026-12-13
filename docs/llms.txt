@@ -8,18 +8,18 @@ All DrawnUI skills for every engine (Rust, .NET, React) live in one repo: https:
 
 Save under `~/.claude/skills/<name>/SKILL.md` (or your agent's skill folder) to teach your agent DrawnUI. Some skills are multi-file bundles — if a SKILL.md links to `references/*.md`, fetch those alongside it into the same folder, keeping the relative paths.
 
-- [DrawnUI for Rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md): cross-platform Rust GUI apps with the `drawnui` crate: setup, builders, desktop, Android, iOS and browser builds
-- [DrawnUI framework skill](https://drawnui.net/skills/drawnui/SKILL.md): controls, layouts, caching, gestures, virtualization — deep framework guidance
-- [DrawnUI fluent C# skill](https://drawnui.net/skills/drawnui-fluent/SKILL.md): fluent code-behind composition patterns for building UI in C#
-- [DrawnUI game dev skill](https://drawnui.net/skills/drawnui-game/SKILL.md): games on DrawnUi.Gaming.DrawnGame — game loop, sprite pooling, collision, input, MAUI+Blazor project templates, WASM startup optimization
-- [DrawnUI web app skill](https://drawnui.net/skills/drawnui-web-app/SKILL.md): scaffold pure-WebAssembly DrawnUi.Web apps, shared-source projects, hot reload, WASM runtime bug hunting
-- [DrawnUI Blazor skill](https://drawnui.net/skills/drawnui-blazor/SKILL.md): Blazor WASM apps — startup, gestures, rendering modes, single-thread divergences, font subsetting, GitHub Pages publishing
-- [DrawnUI OpenTK skill](https://drawnui.net/skills/drawnui-opentk/SKILL.md): desktop apps — DrawnUiWindow, CanvasHost GL overlays, update modes, window chrome/icon, Linux fixes, instant desktop test harness
-- [DrawnUI headless testing skill](https://drawnui.net/skills/drawnui-net-harness/SKILL.md): pure-.NET headless harness — render frames offscreen, simulate gestures, reproduce scroll/virtualization bugs without a device
-- [DrawnUI PDF skill](https://drawnui.net/skills/drawnui-pdf/SKILL.md): render a layout to PDF, JPEG or any Skia canvas — report templates bound to a view model, real paper pages split between table rows, async images, preview window, headless server-side export
-- [DrawnUI shaders skill](https://drawnui.net/skills/drawnui-shaders/SKILL.md): writing SkSL shaders for VisualEffects and porting GLSL / Shadertoy / CodePen shaders to DrawnUI
-- [DrawnUI 3D skill](https://drawnui.net/skills/drawnui-3d/SKILL.md): the 3D add-on — SkiaModel3D and SkiaScene3D, glTF loading, animations, materials, looks, framing, interaction, performance; .NET, React and Rust
-- [SkiaSharp SKMesh skill](https://drawnui.net/skills/drawnui-skmesh/SKILL.md): experimental SKMesh custom mesh drawing with SkSL — spec/buffers/DrawMesh, WASM trimming and backend traps. Bundle — also fetch [references/api-overview.md](https://drawnui.net/skills/drawnui-skmesh/references/api-overview.md) and [references/examples.md](https://drawnui.net/skills/drawnui-skmesh/references/examples.md)
+- [DrawnUI for Rust skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-rust/SKILL.md): cross-platform Rust GUI apps with the `drawnui` crate: setup, builders, desktop, Android, iOS and browser builds
+- [DrawnUI framework skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui/SKILL.md): controls, layouts, caching, gestures, virtualization — deep framework guidance
+- [DrawnUI fluent C# skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-fluent/SKILL.md): fluent code-behind composition patterns for building UI in C#
+- [DrawnUI game dev skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-game/SKILL.md): games on DrawnUi.Gaming.DrawnGame — game loop, sprite pooling, collision, input, MAUI+Blazor project templates, WASM startup optimization
+- [DrawnUI web app skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-web-app/SKILL.md): scaffold pure-WebAssembly DrawnUi.Web apps, shared-source projects, hot reload, WASM runtime bug hunting
+- [DrawnUI Blazor skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-blazor/SKILL.md): Blazor WASM apps — startup, gestures, rendering modes, single-thread divergences, font subsetting, GitHub Pages publishing
+- [DrawnUI OpenTK skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-opentk/SKILL.md): desktop apps — DrawnUiWindow, CanvasHost GL overlays, update modes, window chrome/icon, Linux fixes, instant desktop test harness
+- [DrawnUI headless testing skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-net-harness/SKILL.md): pure-.NET headless harness — render frames offscreen, simulate gestures, reproduce scroll/virtualization bugs without a device
+- [DrawnUI PDF skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-pdf/SKILL.md): render a layout to PDF, JPEG or any Skia canvas — report templates bound to a view model, real paper pages split between table rows, async images, preview window, headless server-side export
+- [DrawnUI shaders skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-shaders/SKILL.md): writing SkSL shaders for VisualEffects and porting GLSL / Shadertoy / CodePen shaders to DrawnUI
+- [DrawnUI 3D skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-3d/SKILL.md): the 3D add-on — SkiaModel3D and SkiaScene3D, glTF loading, animations, materials, looks, framing, interaction, performance; .NET, React and Rust
+- [SkiaSharp SKMesh skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-skmesh/SKILL.md): experimental SKMesh custom mesh drawing with SkSL — spec/buffers/DrawMesh, WASM trimming and backend traps. Bundle — also fetch [references/api-overview.md](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-skmesh/references/api-overview.md) and [references/examples.md](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-skmesh/references/examples.md)
 - [Fiddle driving skill](https://drawfiddle.com/skills/drawnui-fiddle/SKILL.md): drive the in-browser playground programmatically (window.fiddle API)
 
 ## Docs
@@ -44,7 +44,7 @@ DrawnUI for React (npm `drawnui-react`) is the same engine in TypeScript on Canv
 - [DrawnUI for React overview](https://drawnui.net/articles/react/index.html)
 - [Source](https://github.com/DrawnUi/DrawnUi.React)
 - [Live demo](https://helloreact.drawnui.net)
-- [DrawnUI React skill](https://helloreact.drawnui.net/skills/drawnui-react/SKILL.md): install, startup, composition rules for agents
+- [DrawnUI React skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-react/SKILL.md): install, startup, composition rules for agents
 
 ## DrawnUI for Rust
 
@@ -54,8 +54,8 @@ DrawnUI for Rust (crate `drawnui`, stable since 1.0, MIT) is a cross-platform GU
 - [Source](https://github.com/DrawnUi/DrawnUi.Rust)
 - [Crate](https://crates.io/crates/drawnui) and [API docs](https://docs.rs/drawnui)
 - [Live demo](https://hellorust.drawnui.net)
-- [DrawnUI Rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md): adding the crate, the browser build, the web page, Android, Linux, for agents
-- [Porting .NET DrawnUI to Rust](https://hellorust.drawnui.net/skills/drawnui-port-net-to-rust/SKILL.md): porting a DrawnUI .NET app, page or custom control to the Rust crate: the workflow, the C# to Rust mapping, a worked example
+- [DrawnUI Rust skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-rust/SKILL.md): adding the crate, the browser build, the web page, Android, Linux, for agents
+- [Porting .NET DrawnUI to Rust](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-port-net-to-rust/SKILL.md): porting a DrawnUI .NET app, page or custom control to the Rust crate: the workflow, the C# to Rust mapping, a worked example
 
 ## Try in browser
 

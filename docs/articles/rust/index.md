@@ -16,8 +16,8 @@ The `drawnui` crate is MIT licensed and stable since version 1.0, on [crates.io]
 
 - Source: [github.com/DrawnUi/DrawnUi.Rust](https://github.com/DrawnUi/DrawnUi.Rust)
 - Crate: [`drawnui`](https://crates.io/crates/drawnui) · API docs: [docs.rs/drawnui](https://docs.rs/drawnui)
-- Agent skill: [drawnui-rust/SKILL.md](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md)
-- Porting a .NET DrawnUI app to Rust: [drawnui-port-net-to-rust/SKILL.md](https://hellorust.drawnui.net/skills/drawnui-port-net-to-rust/SKILL.md)
+- Agent skill: [drawnui-rust/SKILL.md](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-rust/SKILL.md)
+- Porting a .NET DrawnUI app to Rust: [drawnui-port-net-to-rust/SKILL.md](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-port-net-to-rust/SKILL.md)
 
 ## Try in browser
 
@@ -233,4 +233,4 @@ egui rebuilds the UI from your code on each repaint (immediate mode), iced follo
 
 ### Can my AI coding agent write DrawnUI apps?
 
-Yes. The [drawnui-rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md) teaches Claude Code, Codex, Cursor and other agents the crate, the builders and the build setup for every platform. Quick start: `npx skills add DrawnUi/DrawnUi.Skills`, then ask your agent in an empty folder: "build me a habit tracker for desktop, phone and web". See [AI Skills](../ai-skills.md).
+Yes. The [drawnui-rust skill](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-rust/SKILL.md) teaches Claude Code, Codex, Cursor and other agents the crate, the builders and the build setup for every platform. Quick start: `npx skills add DrawnUi/DrawnUi.Skills`, then ask your agent in an empty folder: "build me a habit tracker for desktop, phone and web". See [AI Skills](../ai-skills.md).

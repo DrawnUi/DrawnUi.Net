@@ -14,7 +14,7 @@ The package is stable since version 1.0, on [npm](https://www.npmjs.com/package/
 
 - Source: [github.com/DrawnUi/DrawnUi.React](https://github.com/DrawnUi/DrawnUi.React)
 - Live demo: [helloreact.drawnui.net](https://helloreact.drawnui.net)
-- Agent skill: [drawnui-react/SKILL.md](https://helloreact.drawnui.net/skills/drawnui-react/SKILL.md)
+- Agent skill: [drawnui-react/SKILL.md](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-react/SKILL.md)
 
 ## Install
 
