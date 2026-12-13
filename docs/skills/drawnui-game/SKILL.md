@@ -4,7 +4,7 @@ description: Use when creating or modifying games built on DrawnUi.Gaming.DrawnG
 version: 1.2.0
 tags: [drawnui, game, maui, skia, dotnet]
 ---
-<!-- Copy of skills/drawnui-game in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-game in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI Game Development Skill

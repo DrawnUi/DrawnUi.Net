@@ -6,7 +6,7 @@ triggers:
 version: 1.10.1
 tags: [drawnui, blazor, webassembly, dotnet]
 ---
-<!-- Copy of skills/drawnui in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI

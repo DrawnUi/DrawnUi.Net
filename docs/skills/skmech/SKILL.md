@@ -4,7 +4,7 @@ description: Guidance for SkiaSharp SKMesh custom mesh drawing with SkSL shaders
 version: 1.0.1
 tags: [drawnui, skiasharp, mesh, shader, sksl]
 ---
-<!-- Copy of skills/skmech in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/skmech in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # SKMech / SKMesh

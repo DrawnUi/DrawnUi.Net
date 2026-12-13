@@ -2,7 +2,7 @@
 name: drawnui-web-tweaks
 description: Rules to apply WHILE BUILDING any DrawnUI app or game for the browser, in any engine - DrawnUI for .NET (Blazor WebAssembly, pure WebAssembly / DrawnUi.Web), DrawnUi.React (CanvasKit) and DrawnUI for Rust (wasm) - so it works on iOS Safari, Android Chrome, in-app WebViews (Telegram) and desktop browsers from its first version - version floor and starter, gestures mode, page and canvas CSS, text input and the phone keyboard, keys, audio on iOS, files and downloads, deploys that never serve old builds, build settings, storage, caches around backdrops, WebGL context loss, and the release test pass. Load before creating, porting or publishing a DrawnUI web app, together with the engine's own skill.
 ---
-<!-- Copy of skills/drawnui-web-tweaks in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-web-tweaks in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI web tweaks

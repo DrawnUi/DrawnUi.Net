@@ -4,7 +4,7 @@ description: Real 3D inside a DrawnUI screen with the 3D add-on — SkiaModel3D 
 version: 1.0.0
 tags: [drawnui, 3d, gltf, dotnet, react, rust]
 ---
-<!-- Copy of skills/drawnui-3d in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-3d in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI 3D

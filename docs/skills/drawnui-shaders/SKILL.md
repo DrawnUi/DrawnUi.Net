@@ -10,7 +10,7 @@ triggers:
 version: 1.0.0
 tags: [drawnui, skiasharp, shader, sksl, glsl]
 ---
-<!-- Copy of skills/drawnui-shaders in https://github.com/DrawnUi/skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-shaders in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # DrawnUI shaders (SkSL)
