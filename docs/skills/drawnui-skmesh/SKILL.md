@@ -1,10 +1,10 @@
 ---
-name: skmech
+name: drawnui-skmesh
 description: Guidance for SkiaSharp SKMesh custom mesh drawing with SkSL shaders. Use this whenever the user mentions SKMesh, SKMech, custom vertex meshes, mesh shaders, SkSL vertex/fragment programs, 2.5D effects, perspective-warped quads, indexed triangle meshes, or wants to draw geometry through SKCanvas.DrawMesh instead of regular paths or SKVertices.
 version: 1.0.1
 tags: [drawnui, skiasharp, mesh, shader, sksl]
 ---
-<!-- Copy of skills/skmech in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
+<!-- Copy of skills/drawnui-skmesh in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
 
 
 # SKMech / SKMesh
