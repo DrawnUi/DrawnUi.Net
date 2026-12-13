@@ -4,8 +4,12 @@ description: Use when creating or modifying games built on DrawnUi.Gaming.DrawnG
 version: 1.2.0
 tags: [drawnui, game, maui, skia, dotnet]
 ---
+<!-- Copy of skills/drawnui-game in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI Game Development Skill
+
+Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 Use this skill when creating or modifying games built on `DrawnUi.Gaming.DrawnGame` for MAUI and/or Blazor WASM targets (the same base class ships for pure WebAssembly, OpenTK and WPF).
 
@@ -289,6 +293,7 @@ public class MyGame : DrawnUi.Gaming.DrawnGame   // alias: MauiGame = DrawnUi.Ga
 | `StartLoop(int delayMs=0)` | Begin game tick |
 | `StopLoop()` | Stop game tick |
 | `GameLoop(float deltaSeconds)` | Override - called every frame |
+| `AllowInBackground` | `InBackground.None` (default): the loop rests while the canvas draws no frames. `InBackground.Loop`: the loop keeps ticking at the display's rate with real time between ticks while the window is minimized or the tab hidden (an emulator or a game's music keeps going); nothing is drawn, the first frame after showing draws the current state. Same as DrawnUI for Rust `.allow_in_background(InBackground::Loop)`. Phones stop a backgrounded app unless it declares a background mode itself; a hidden browser tab ticks at full rate while the page plays sound |
 | `Pause()` / `Resume()` | App lifecycle hooks; set `IsPaused`, `Resume()` also resets `LastFrameTimeNanos` |
 | `OnPaused()` / `OnResumed()` | Override for pause/resume logic |
 | `LastFrameTimeNanos` | Protected - last frame timestamp (nanos) |
@@ -539,7 +544,7 @@ public class MyGame : DrawnUi.Gaming.DrawnGame
 
 ## Hidden pop-ups: switch them off, never "park" them at a near-zero opacity
 
-Keeping pop-up labels drawn every frame at Opacity 0.004 (so their first show costs no first draw) is a trap: about 20 styled labels plus 3 ray images drawn every frame took a phone (BV8800, Android Debug) from 90 to 23 fps, and labels that had been shown once kept costing even at Opacity 0. Pattern that works (measured): put the pop-ups in their own small Fill layer, cache them as Image, let them be drawn during the first ~1.5 s (cache made), then park them with `SkipRendering = true` while not showing and `false` just before showing. `SkipRendering` keeps the control's layout and its cache; `IsVisible` toggling re-runs layout and drops the cache, so every show records the pop-up again (Blazor WASM Debug, 2026-11-09). `SkipRendering` is a plain property that requests no redraw: the game loop redraws every frame anyway; outside a loop call `Repaint()` after setting it. Never toggle IsVisible on a child of the big game field (that relayout was the original "EDGE!" hitch).
+Keeping pop-up labels drawn every frame at Opacity 0.004 (so their first show costs no first draw) is a trap: about 20 styled labels plus 3 ray images drawn every frame took a phone (mid-range Mali phone, Android Debug) from 90 to 23 fps, and labels that had been shown once kept costing even at Opacity 0. Pattern that works (measured): put the pop-ups in their own small Fill layer, cache them as Image, let them be drawn during the first ~1.5 s (cache made), then park them with `SkipRendering = true` while not showing and `false` just before showing. `SkipRendering` keeps the control's layout and its cache; `IsVisible` toggling re-runs layout and drops the cache, so every show records the pop-up again (Blazor WASM Debug, 2026-11-09). `SkipRendering` is a plain property that requests no redraw: the game loop redraws every frame anyway; outside a loop call `Repaint()` after setting it. Never toggle IsVisible on a child of the big game field (that relayout was the original "EDGE!" hitch).
 
 Park with `SkipRendering` only a control that was laid out and drawn once. A control with `SkipRendering = true` from the start is left out of the measure: its `MeasuredSize` and `DrawingRect` stay 0, and setting `SkipRendering = false` later does not lay it out, so it never appears.
 
@@ -839,7 +844,7 @@ public class GhostSprite : SkiaSpriteSet
 
 **Never** set GPU cache nested inside a parent that already has GPU cache unless you know that subtree is fully stable.
 
-**Spin the cached sprite, not its child.** A child's transform (a letter with `RotationX` += per frame inside an `Operations`-cached SkiaShape) costs the sprite a cache re-record every frame: cheap on Android Release (BV8800: 5-10 falling power-ups = 11.1-11.4 ms/frame, a steady 90 FPS), ~1.5 ms per sprite on Blazor WASM Debug. `RotationX` on the cached sprite itself costs no re-record and draws correctly with `Operations` (2026-11-09); collisions are unaffected because `GetHitBox()` uses the layout box. A label with `Image` cache drew nothing under a 3D `RotationX`; `Operations` draws it. Before calling a cache setting slow, A/B ONE variable with the sprites behaving normally: a stress phase that also spawns many sprites and bursts in one frame, or sprites stuck in a corner (see "Sprites moved by Left / Top stay cached"), confounds the measurement.
+**Spin the cached sprite, not its child.** A child's transform (a letter with `RotationX` += per frame inside an `Operations`-cached SkiaShape) costs the sprite a cache re-record every frame: cheap on Android Release (mid-range Mali phone: 5-10 falling power-ups = 11.1-11.4 ms/frame, a steady 90 FPS), ~1.5 ms per sprite on Blazor WASM Debug. `RotationX` on the cached sprite itself costs no re-record and draws correctly with `Operations` (2026-11-09); collisions are unaffected because `GetHitBox()` uses the layout box. A label with `Image` cache drew nothing under a 3D `RotationX`; `Operations` draws it. Before calling a cache setting slow, A/B ONE variable with the sprites behaving normally: a stress phase that also spawns many sprites and bursts in one frame, or sprites stuck in a corner (see "Sprites moved by Left / Top stay cached"), confounds the measurement.
 
 **Timed effects (level reveal etc.) run on their own animator, not the game loop** (`control.AnimateRangeAsync(v => ..., 0, 1, ms, easing, cancel: token)`): a level can be built while the loop is stopped (new game, reset). Cancelling that token fires the callback once more SYNCHRONOUSLY — a stop method called from the callback must clear its fields BEFORE cancelling, or the nested call races it (2026-11-07: NRE left a disposed SkiaShaderEffect attached → the whole bricks layer drew nothing). Remove + dispose the effect when done so normal play blits the plain cache.
 

@@ -27,6 +27,9 @@ public class ShaderDoubleTexturesEffect : SkiaShaderEffect
         if (image == _controlFrom?.RenderObject?.Image) return false;
         if (image == AssignedControlTo?.RenderObject?.Image) return false;
 
+        // The image read from PrimarySource is kept for every frame
+        if (image == ResizedPrimaryImage) return false;
+
         // It's a snapshot we created, safe to dispose
         return true;
     }

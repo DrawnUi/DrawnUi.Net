@@ -10,10 +10,14 @@ triggers:
 version: 1.0.0
 tags: [drawnui, skiasharp, shader, sksl, glsl]
 ---
+<!-- Copy of skills/drawnui-shaders in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI shaders (SkSL)
 
-DrawnUI draws with SkiaSharp, so shaders are **SkSL runtime effects**. Load the `drawnui` skill as well for controls and caching, and `drawnui-fluent` for C# composition. Custom meshes with SkSL vertex programs: `skmech`.
+Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+
+DrawnUI draws with SkiaSharp, so shaders are **SkSL runtime effects**. Load the `drawnui` skill as well for controls and caching, and `drawnui-fluent` for C# composition. Custom meshes with SkSL vertex programs: `drawnui-skmesh`.
 
 ## 1. A shader on a control
 
@@ -269,3 +273,22 @@ half4 main(float2 p) {
 - Twinkle = alpha times `0.55 + 0.45 * sin(phase + age * 24)`; fade = `1 - t²`; shrink with age. Warm gold and white read as magic over cool blue scenes.
 
 **Measuring frame rate in a shared browser**: CDP CPU throttling (`Emulation.setCPUThrottlingRate`) slows the whole tab. The app's own FPS badge then shows the throttled numbers to anyone watching it (at 6x a 60 fps scene shows about 20). Compare against a baseline built from a git worktree, run back to back in the same browser and window size, and report the unthrottled run as the result.
+
+## 13. Shaders on 3D models (the 3D add-on)
+
+`SkiaModel3D` and `SkiaScene3D` take SkSL in material slots. Each slot takes the unchanged text of a `SkiaShaderEffect` (`half4 main(float2 fragCoord)`), and the add-on translates it for GL, Vulkan and Metal. Full contract, names per engine and examples: the `drawnui-3d` skill.
+
+| Slot | What its output does |
+|---|---|
+| color | Base color in place of the material's color and texture, then lit by the scene. Premultiplied sRGB. |
+| glow | Emissive, added after tone mapping and fog, so it stays bright in the dark. `.a` scales it. |
+| alpha | `.a` multiplies the surface alpha; such surfaces draw in the blended pass. |
+| normal | rgb = tangent-space normal map, green up. |
+| movement | Vertex stage: rgb is added to the vertex position in model units, before skinning. |
+
+- Inputs: `fragCoord = uv * shaderSize` (y down), `iResolution` = shader size (512 x 512 by default), `iTime` (a slot that reads it redraws every frame while on screen), `iMouse` mapped onto the surface. Declare 3D extras as uniforms when needed: `iPosition`, `iNormal`, `iViewDirection`, `iMaterialIndex`, and `uniform shader iMaterialImage` (the material's own texture, so a color slot can tint it instead of replacing it).
+- A look that depends on one value, like a particle's age, is drawn by one slot; don't split it across color and glow. Example: fire particles have a black material and no color slot, and the glow slot draws the whole look (flame first, then grey smoke). That gives one value per fragment and one program less.
+- Slots in different stages that must agree on a value (movement places a particle, glow colors it) compute it from the same inputs with a sin-free hash (section 6). A `sin` hash can give different numbers per stage or per GPU.
+- No statement after an unconditional `return`: the Vulkan / Metal translation rejects unreachable code, and the surface then draws plain (the control's shader error names the cause).
+- Many slot sets on one screen: warm their programs up while loading (section 8 applies to 3D too).
+- Lengthening one phase of a particle's life (smoke rising high above a short flame): make the box taller and the life longer at the same climb rate, squeeze the other phases into a smaller share of the life, and raise the particle count in the same ratio, so the short phase keeps its size and density.
