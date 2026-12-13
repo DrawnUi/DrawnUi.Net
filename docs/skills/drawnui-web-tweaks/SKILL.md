@@ -31,7 +31,7 @@ Build web apps so the known browser traps never happen. Every rule exists becaus
 - Viewport meta: `width=device-width, initial-scale=1`.
 - Do not add your own `user-select`, focus-outline or touch-callout rules on the canvas: the engine sets them; app CSS fighting them brings selection and blue frames back.
 - .NET: pure Wasm canvas pre-boot style `touch-action:none; display:block` (the library replaces touch-action for `Enabled`).
-- React: give the `Canvas` a CSS size; the engine sizes its backing store from the device-pixel box and redraws on resize.
+- React: the `Canvas` takes the CSS box the app gives it (the engine sizes its backing store from the device-pixel box and redraws on resize), so the viewport-unit rule above applies: `height:100vh; height:100dvh;`, or no viewport unit at all: `html, body { height:100% }`, a flex column at `height:100%`, and a root with `flex:1; min-height:0` holding the `Canvas` at `height:100%`.
 - Rust: the template canvas has `touch-action:none` and `100dvh`; the page loads `<app>.js` + `drawnui_host.js` of the same drawnui version and calls `DrawnUi.start({ canvas, create })`.
 
 ## 4. Text input and the phone keyboard
