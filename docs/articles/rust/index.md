@@ -233,4 +233,4 @@ egui rebuilds the UI from your code on each repaint (immediate mode), iced follo
 
 ### Can my AI coding agent write DrawnUI apps?
 
-Yes. The [drawnui-rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md) teaches Claude Code, Codex, Cursor and other agents the crate, the builders and the build setup for every platform. See [AI Skills](../ai-skills.md).
+Yes. The [drawnui-rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md) teaches Claude Code, Codex, Cursor and other agents the crate, the builders and the build setup for every platform. Quick start: `npx skills add DrawnUi/DrawnUi.Skills`, then ask your agent in an empty folder: "build me a habit tracker for desktop, phone and web". See [AI Skills](../ai-skills.md).
