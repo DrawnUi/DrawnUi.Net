@@ -312,6 +312,40 @@ public static class Add3dSettings
         }
     }
 
+#if ANDROID
+    static float _renderScale = 0.8f;
+#else
+    static float _renderScale = 1f;
+#endif
+
+    /// <summary>
+    /// The resolution every 3D control draws at, as a share of its size in pixels (0.25 to 1), then scaled up to fill
+    /// it: 0.8 on Android, 1 elsewhere until the app sets another. Fewer pixels to shade keep heavy scenes fluid on
+    /// phones; 1 draws every pixel. Setting it redraws every 3D control.
+    /// </summary>
+    public static float RenderScale
+    {
+        get => _renderScale;
+        set
+        {
+            value = Math.Clamp(value, 0.25f, 1f);
+            if (_renderScale == value)
+                return;
+            _renderScale = value;
+            lock (Smoothed)
+            {
+                Smoothed.RemoveAll(w => !w.TryGetTarget(out _));
+                foreach (var w in Smoothed)
+                    if (w.TryGetTarget(out var control))
+                        control.Update();
+            }
+        }
+    }
+
+    /// <summary>The pixels a control of <paramref name="w"/> x <paramref name="h"/> draws its 3D at (<see cref="RenderScale"/>).</summary>
+    internal static (int W, int H) Scaled(int w, int h) =>
+        _renderScale >= 1f ? (w, h) : (Math.Max(1, (int)MathF.Round(w * _renderScale)), Math.Max(1, (int)MathF.Round(h * _renderScale)));
+
     static Antialias3D _antialias = Antialias3D.X4;
     static readonly List<WeakReference<SkiaControl>> Smoothed = new();
 

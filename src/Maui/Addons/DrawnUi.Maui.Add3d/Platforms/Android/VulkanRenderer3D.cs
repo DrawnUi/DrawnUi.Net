@@ -42,14 +42,17 @@ internal sealed unsafe class VulkanRenderer3D
     const uint VERTEX_INPUT_RATE_INSTANCE = 1;
     /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
     static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
-    /// <summary>DRAWNUI_3D_DEBUG=taps4: 4 compared shadow taps over the 16-tap footprint (measurement only, as DrawnUI for Rust's flag).</summary>
     /// <summary>
     /// The frame's opaque surfaces write their depth first, then each pixel is lit once: a tiled phone GPU otherwise
     /// lights every surface behind the nearest one (City on a Mali-G57: 12 fps without, 36 with).
     /// DRAWNUI_3D_DEBUG=noprepass turns it off (measurement).
     /// </summary>
     static readonly bool Prepass = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noprepass") != true;
-    static readonly bool Taps4 = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("taps4") == true;
+    /// <summary>
+    /// Shadow maps read with 4 compared taps (each a hardware 2 x 2 filter) over the 16-tap footprint, as phone engines
+    /// do (City on a Mali-G57: +27%). DRAWNUI_3D_DEBUG=taps16 reads all 16 (measurement).
+    /// </summary>
+    static readonly bool Taps4 = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("taps16") != true;
     /// <summary>SkSL inputs the draw sets itself: an app uniform of the same name is not written over them.</summary>
     static readonly string[] Standard = { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
 

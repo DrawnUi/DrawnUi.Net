@@ -1040,6 +1040,18 @@ internal sealed unsafe partial class Renderer3D
     /// Draws the objects into the control's texture in one pass and returns the image Skia shows of it (null when
     /// nothing could be drawn). Skia's GL state is reset after the GL calls.
     /// </summary>
+    static readonly SKSamplingOptions Upscale = new(SKFilterMode.Linear);
+
+    /// <summary>A control's 3D image on its canvas at <paramref name="w"/> x <paramref name="h"/> pixels, smoothly
+    /// scaled up when it was drawn smaller (<see cref="Add3dSettings.RenderScale"/>).</summary>
+    public static void Show(SKCanvas canvas, SKImage image, float x, float y, int w, int h)
+    {
+        if (image.Width == w && image.Height == h)
+            canvas.DrawImage(image, SKRect.Create(x, y, w, h));
+        else
+            canvas.DrawImage(image, SKRect.Create(x, y, w, h), Upscale);
+    }
+
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         Picks.Clear();

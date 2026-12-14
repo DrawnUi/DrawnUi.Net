@@ -1274,14 +1274,15 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         // Nothing changed since the last render (a parent redraws: the page scrolls, a sibling changes): its image
         // again, no 3D pass. Every renderer (GL, Vulkan, Metal) keeps one image per control until a resize or a new
         // device, and records the context it belongs to.
-        if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == w && _target.Height == h)
+        var (rw, rh) = Add3dSettings.Scaled(w, h);
+        if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == rw && _target.Height == rh)
         {
-            ctx.Context.Canvas.DrawImage(_target.Image, SKRect.Create(dest.Left, dest.Top, w, h));
+            Renderer3D.Show(ctx.Context.Canvas, _target.Image, dest.Left, dest.Top, w, h);
             return;
         }
-        var image = Render(gr, w, h, ctx.Scale);
+        var image = Render(gr, rw, rh, ctx.Scale * rw / w);
         if (image != null)
-            ctx.Context.Canvas.DrawImage(image, SKRect.Create(dest.Left, dest.Top, w, h));
+            Renderer3D.Show(ctx.Context.Canvas, image, dest.Left, dest.Top, w, h);
     }
 
     SKImage Render(GRContext gr, int w, int h, float scale)
@@ -1336,7 +1337,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         {
             // Its programs start compiling first: the driver builds them side by side.
             _surface?.Prepare(gr, _particles != null ? _materials.Concat(_particles.Materials) : _materials);
-            Render(gr, w, h, RenderingScale);
+            var (rw, rh) = Add3dSettings.Scaled(w, h);
+            Render(gr, rw, rh, RenderingScale * rw / w);
         }
     }
 
