@@ -234,10 +234,19 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>What surfaces drawn in one instanced call share (Vulkan's; the view follows from the group's list).</summary>
-    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn);
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
+    {
+        // Looked up per object per pass (2000 barrels: thousands a frame): hashed by what tells groups apart, not all 44 numbers.
+        public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive);
+    }
 
     /// <summary>The instanced draws of the view being listed: per key its draw and its objects' rows.</summary>
     readonly Dictionary<InstanceKey, (int Draw, List<float> Rows)> _groups = new();
+    InstanceKey _lastKey;
+    Frustum3D _frustum;
+    Matrix4x4 _frustumOf;
+    bool _frustumMade;
+    List<float> _lastRows;
     readonly Stack<List<float>> _rowLists = new();
     /// <summary>The row a draw of one object reads (never used: u_instanced is off there).</summary>
     uint _oneRow;
@@ -1495,6 +1504,7 @@ internal sealed unsafe class MetalRenderer3D
                 _rowLists.Push(rows);
             }
             _groups.Clear();
+            _lastRows = null;
         }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
@@ -1831,7 +1841,10 @@ internal sealed unsafe class MetalRenderer3D
         var nodes = scene.Nodes;
         var shaders = style.Shaders;
         // Surfaces outside the view's frustum (the camera's, a light's for a shadow map) are not drawn.
-        var frustum = new Frustum3D(view.ViewProj);
+        // One frustum per pass, not per object (its planes are normalized).
+        if (!_frustumMade || _frustumOf != view.ViewProj)
+            (_frustum, _frustumOf, _frustumMade) = (new Frustum3D(view.ViewProj), view.ViewProj, true);
+        var frustum = _frustum;
         var kept = Frustum3D.Kept(item, slots);
         for (var i = 0; i < nodes.Length; i++)
         {
@@ -1877,14 +1890,22 @@ internal sealed unsafe class MetalRenderer3D
                     var key = new InstanceKey(program, gpu, node.Mesh, k, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
                         program.ReadsMaterialImage ? color : default, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
+                    // Copies of one model come in a row: the group of the surface before, without a lookup.
+                    if (_lastRows != null && key.Equals(_lastKey))
+                    {
+                        Row(_lastRows, model, color, f, BeforeOf(style, view, item, i, model, false));
+                        continue;
+                    }
                     if (_groups.TryGetValue(key, out var group))
                     {
+                        (_lastKey, _lastRows) = (key, group.Rows);
                         Row(group.Rows, model, color, f, BeforeOf(style, view, item, i, model, false));
                         continue;
                     }
                     var rows = _rowLists.Count > 0 ? _rowLists.Pop() : new List<float>();
                     Row(rows, model, color, f, BeforeOf(style, view, item, i, model, false));
                     _groups[key] = (_draws.Count, rows);
+                    (_lastKey, _lastRows) = (key, rows);
                 }
                 if (joints == uint.MaxValue)
                 {
