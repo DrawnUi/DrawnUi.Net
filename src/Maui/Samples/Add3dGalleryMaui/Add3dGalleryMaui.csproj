@@ -1,5 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- Android Release: every method compiled ahead of time with LLVM, not only the startup ones (profiled AOT).
+         The per-object 3D work then runs about 2.5x faster than under the JIT (Crowd: 32 -> 12 ms per frame on a Mali-G57 phone). -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release' And $(TargetFramework.Contains('-android'))">
+        <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+        <EnableLLVM>true</EnableLLVM>
+    </PropertyGroup>
+
     <PropertyGroup>
         <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
