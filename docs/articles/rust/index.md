@@ -153,7 +153,7 @@ Drawn UI holds its own against native widgets. On a mid-range Android phone at 9
 - **13% faster start**: first content on screen 320 ms after the app window appears, against 367 ms.
 - **7% more frames drawn** while scrolling: 1426 against 1331.
 - **Slowest 1% of frames twice as fast**: 11.0 ms against 21.9 ms; slowest frame in all 3 runs 32.7 ms against 43.7 ms.
-- **Photos in place in 99.9–100% of frames** when scrolling back.
+- **Photos in place in 99.9% of frames** when scrolling back, against 99.5%.
 
 ### Web: Rust GUI in the browser
 
