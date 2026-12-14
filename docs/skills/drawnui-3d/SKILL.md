@@ -205,6 +205,13 @@ phone: a mesh built from code shows broken triangles. Pass such parameters with 
 
 ## Performance rules
 
+- Phone defaults on Android: 3D is drawn at 0.8 of the control's pixels and scaled up smoothly,
+  and shadow maps are read with 4 filtered taps, the settings mobile game engines use. A lit city
+  scene runs up to 1.7x faster on a mid-range phone. Other platforms draw every pixel with 16
+  taps. Set the share app-wide with `Add3dSettings.RenderScale` (.NET) or
+  `drawnui_add3d::set_render_scale` (Rust; a control's own `pixel_ratio` takes priority), 0.25 to
+  1; `RenderScale = 1` / `set_render_scale(1.0)` draws every pixel on Android too.
+
 - Cache the cards around a resting model the usual way. Never cache a control that changes every
   frame (an animated model, a turning viewer): its cache would be rebuilt every frame for nothing.
 - A model that is still (no animation, no drag, no auto-rotate) asks for no frames.
