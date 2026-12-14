@@ -39,6 +39,8 @@ internal sealed class Primitive3D
     /// <summary>glTF TANGENT (xyz, w = the bitangent's sign); empty = none, the normal map takes its frame from the texture coordinates.</summary>
     public Vector4[] Tangents = Array.Empty<Vector4>();
     public uint[] Indices;
+    /// <summary>Its levels of detail once made (<see cref="Lod3D"/>), simplest last; null until then or without any.</summary>
+    public volatile Lod3D.Level[] Levels;
     public int Material = -1;
 
     /// <summary>The triangles' box tree for rays (taps, points hidden behind the model), made at the first ray; rigid primitives only.</summary>

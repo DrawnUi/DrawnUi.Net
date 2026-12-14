@@ -14,6 +14,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dFluent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Particles3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Lod3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Simplify3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)RayTree.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Pick3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Scene3D.cs" />

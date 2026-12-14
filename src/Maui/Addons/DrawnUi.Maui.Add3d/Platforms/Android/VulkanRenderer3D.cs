@@ -130,6 +130,16 @@ internal sealed unsafe class VulkanRenderer3D
         public ulong[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
         public int[][] Counts;
         public GpuTexture[] Textures;
+        /// <summary>Per mesh, per primitive its levels of detail on the device (<see cref="Lod3D"/>), uploaded once made.</summary>
+        public LodBuffer[][] Lods;
+    }
+
+    /// <summary>A primitive's levels of detail: their indices in one buffer, per level its offset and count.</summary>
+    sealed class LodBuffer
+    {
+        public ulong Buffer, Memory;
+        public ulong[] Offsets;
+        public int[] Counts;
     }
 
     /// <summary>One submission: its command buffer, its fence, the uniforms its draws read and the pools of their texture sets.</summary>
@@ -216,6 +226,8 @@ internal sealed unsafe class VulkanRenderer3D
         public int TexStart, TexCount;
         public GpuModel Model;
         public int Mesh, Primitive;
+        /// <summary>Its level of detail: 0 = in full, k = the primitive's level k - 1.</summary>
+        public int Level;
         /// <summary>The floor's corners: their offset in the slot's buffer.</summary>
         public uint Corners;
         /// <summary>How many corners it draws (0 = the floor's 4).</summary>
@@ -229,15 +241,18 @@ internal sealed unsafe class VulkanRenderer3D
     }
 
     /// <summary>What surfaces drawn in one instanced call share (GL's BatchKey; the view follows from the group's list).</summary>
-    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
     {
         // Looked up per object per pass (2000 barrels: thousands a frame): hashed by what tells groups apart, not all 44 numbers.
-        public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive);
+        public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive, Level);
     }
 
     /// <summary>The instanced draws of the view being listed: per key its draw and its objects' rows.</summary>
     readonly Dictionary<InstanceKey, (int Draw, List<float> Rows)> _groups = new();
     InstanceKey _lastKey;
+    /// <summary>The frame's camera and size: what every pass's levels of detail are measured with.</summary>
+    Matrix4x4 _frameVp;
+    int _frameW, _frameH;
     Frustum3D _frustum;
     Matrix4x4 _frustumOf;
     bool _frustumMade;
@@ -364,6 +379,14 @@ internal sealed unsafe class VulkanRenderer3D
         {
             vkDestroyBuffer(_device, model.Buffer, IntPtr.Zero);
             vkFreeMemory(_device, model.Memory, IntPtr.Zero);
+            if (model.Lods != null)
+                foreach (var lods in model.Lods)
+                    foreach (var lod in lods)
+                        if (lod != null)
+                        {
+                            vkDestroyBuffer(_device, lod.Buffer, IntPtr.Zero);
+                            vkFreeMemory(_device, lod.Memory, IntPtr.Zero);
+                        }
         }
         _uploadedTextures.Clear();
         _uploadedModels.Clear();
@@ -371,6 +394,30 @@ internal sealed unsafe class VulkanRenderer3D
         _envs.Clear();
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, GpuTexture>();
+    }
+
+    /// <summary>A primitive's levels of detail on the device, uploaded the first time they are asked for once made; null before.</summary>
+    LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
+    {
+        if (model.Lods[mesh][prim] is { } done)
+            return done;
+        if (p.Levels is not { Length: > 0 } levels)
+            return null;
+        ulong total = 0;
+        foreach (var l in levels)
+            total += (ulong)l.Indices.Length * 4 + 16;
+        var buffer = HostBuffer(total, BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
+        var lod = new LodBuffer { Buffer = buffer, Memory = memory, Offsets = new ulong[levels.Length], Counts = new int[levels.Length] };
+        ulong at = 0;
+        for (var l = 0; l < levels.Length; l++)
+        {
+            var indices = levels[l].Indices;
+            fixed (uint* src = indices)
+                Buffer.MemoryCopy(src, mapped + at, indices.Length * 4L, indices.Length * 4L);
+            (lod.Offsets[l], lod.Counts[l]) = (at, indices.Length);
+            at = (at + (ulong)indices.Length * 4 + 15) & ~15ul;
+        }
+        return model.Lods[mesh][prim] = lod;
     }
 
     void FreeTexture(GpuTexture texture)
@@ -481,6 +528,7 @@ internal sealed unsafe class VulkanRenderer3D
     {
         if (_failed)
             return null;
+        (_frameVp, _frameW, _frameH) = (viewProj, w, h);
         var device = view.VkDevice;
         if (device == IntPtr.Zero)
             return null;
@@ -1539,6 +1587,8 @@ internal sealed unsafe class VulkanRenderer3D
                 model.Counts[m][k] = p.Indices.Length;
             }
         }
+        model.Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray();
+        Lod3D.Start(scene);
         model.Buffer = buffer;
         model.Memory = memory;
         return model;
@@ -2684,13 +2734,16 @@ internal sealed unsafe class VulkanRenderer3D
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
                     continue;
                 var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
+                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
+                if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
+                    level = 0;
                 // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
                 var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 List<float> rows = null;
                 if (instanced)
                 {
                     var f = item.Field;
-                    var key = new InstanceKey(program, gpu, node.Mesh, k, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
                         program.ReadsMaterialImage ? color : default, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                     // Copies of one model come in a row: the group of the surface before, without a lookup.
@@ -2823,7 +2876,7 @@ internal sealed unsafe class VulkanRenderer3D
                 _draws.Add(new DrawCall
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
-                    JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
+                    JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
                     Instances = _oneRow, Copies = 1,
                 });
             }
@@ -3055,6 +3108,12 @@ internal sealed unsafe class VulkanRenderer3D
             buffers[Streams] = slot.Buffer;
             offsets[Streams] = d.Instances;
             vkCmdBindVertexBuffers(cb, 0, Streams + 1, buffers, offsets);
+            if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
+            {
+                vkCmdBindIndexBuffer(cb, lod.Buffer, lod.Offsets[d.Level - 1], INDEX_TYPE_UINT32);
+                vkCmdDrawIndexed(cb, (uint)lod.Counts[d.Level - 1], d.Copies, 0, 0, 0);
+                continue;
+            }
             vkCmdBindIndexBuffer(cb, d.Model.Buffer, streams[Streams], INDEX_TYPE_UINT32);
             vkCmdDrawIndexed(cb, (uint)d.Model.Counts[d.Mesh][d.Primitive], d.Copies, 0, 0, 0);
         }
@@ -3062,3 +3121,4 @@ internal sealed unsafe class VulkanRenderer3D
 
     #endregion
 }
+
