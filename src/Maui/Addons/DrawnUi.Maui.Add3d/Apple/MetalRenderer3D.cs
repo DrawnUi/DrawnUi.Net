@@ -836,7 +836,9 @@ internal sealed unsafe class MetalRenderer3D
             if (blend)
                 Blend(velocity);
         }
-        var archive = _archive;
+        // Depth-only pipelines (no fragment stage) stay out of the archive: the GPU archiver refuses them and the whole
+        // archive then fails to save. They compile in a moment anyway.
+        var archive = info.FragmentFunction == null ? null : _archive;
         if (archive != null)
             info.BinaryArchives = new[] { archive };
         var state = _mtl.CreateRenderPipelineState(info, out var error);
