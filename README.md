@@ -110,8 +110,11 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.6
+## What's New 1.11.0.7
 
+  * Android (Vulkan): up to 24% more frames per second on GPU-heavy screens
+  * Shader effects on uncached controls draw over the control's own area, the same as on cached ones
+  * ShaderDoubleTexturesEffect reads the image from PrimarySource on every frame
   * Lists load the next page earlier during a fast scroll, so new items are ready when the scroll stops.
   * New LoadMoreLatencyMs: tell the list how long a page takes to arrive, and it asks for it in time. Without it, the list measures that time itself.
   * Faster drawing of see-through text, shapes and cached rows: more frames and smoother scrolling in lists with translucent content.
@@ -121,7 +124,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Smoother recycled lists: drawing keeps full speed while rows are prepared ahead, also as the list grows (long list on a mid-range phone: 9% more frames drawn, slowest frame twice as fast)
   * Smoother scrolling of lists with rows of different heights: saved row images reuse GPU memory
   * Text labels drawn on different threads now work in parallel
-  * Android: GPU cache sized to 3 screens by default, about a third less GPU memory with the same smoothness (Super.GpuResourceCacheBytes)
+  * Android: GPU cache sized to 12 screens by default, so more images stay on the GPU and image-heavy pages draw faster (Super.GpuResourceCacheBytes)
   * Shell: Back, Home and tabs show a tint under the mouse (SkiaShell.NavButtonHoverColor, TabHoverColor)
   * Shell: build your own nav bar and tab bar, or switch them off (NavBarTemplate, TabBarTemplate, ShowNavBar, ShowTabBar, TabSelected)
   * A new Background brush set while the app runs redraws the control at once
