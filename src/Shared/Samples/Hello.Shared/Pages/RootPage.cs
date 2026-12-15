@@ -47,7 +47,7 @@ public class RootPage : SkiaLayer
                     Spacing = 24,
                     Padding = new Thickness(PagePadding, 24, PagePadding, 40),
                     HorizontalOptions = LayoutOptions.Center,
-                    UseCache = SkiaCacheType.Image,
+                    UseCache = SkiaCacheType.Operations, // tall content: an Image cache would pass the GPU texture limit on dense phones
                     Children = BuildContent(),
                 }.Assign(out _content),
             }.Fill(),
