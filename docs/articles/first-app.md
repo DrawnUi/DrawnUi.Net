@@ -6,6 +6,8 @@ description: "Create your first DrawnUI app for .NET MAUI from scratch in a few 
 
 This quickstart guide will help you create your first DrawnUi.Maui application from scratch in just a few minutes.
 
+Prefer a ready project? [Start from a template](templates.md): a running app for MAUI, Blazor, WebAssembly, OpenTK, WPF or React.
+
 > **Host support**
 >
 > This article is a **.NET MAUI XAML tutorial**. It assumes a MAUI app host, `DrawnUi.Maui`, `MauiProgram.cs`, and a `ContentPage` containing a DrawnUI `Canvas`.
