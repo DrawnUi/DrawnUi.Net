@@ -49,6 +49,14 @@ internal static unsafe class Vk
     public const uint IMAGE_ASPECT_COLOR_BIT = 0x1;
     public const uint QUEUE_FAMILY_IGNORED = ~0u;
 
+    public const uint PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT = 0x400;
+    public const uint ACCESS_COLOR_ATTACHMENT_READ_BIT = 0x80;
+    public const uint ACCESS_COLOR_ATTACHMENT_WRITE_BIT = 0x100;
+    public const uint PIPELINE_STAGE_FRAGMENT_SHADER_BIT = 0x80;
+    public const uint PIPELINE_STAGE_TRANSFER_BIT = 0x1000;
+    public const uint ACCESS_SHADER_READ_BIT = 0x20;
+    public const uint ACCESS_TRANSFER_READ_BIT = 0x800;
+    public const uint ACCESS_TRANSFER_WRITE_BIT = 0x1000;
     public const uint PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT = 0x2000;
     public const uint PIPELINE_STAGE_ALL_COMMANDS_BIT = 0x10000;
     public const uint ACCESS_MEMORY_READ_BIT = 0x8000;

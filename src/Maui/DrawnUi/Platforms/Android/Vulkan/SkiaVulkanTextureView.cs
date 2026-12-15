@@ -569,12 +569,16 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
         Vk.vkResetFences(device, 1, &fence);
         var image = _images[index];
 
-        // before Skia: wait for the image, then color-attachment layout (contents discarded: the frame is redrawn)
+        // The acquired image is first used by Skia: drawn into, sampled or copied (backdrops, readback). Only those
+        // stages wait for it, as Skia's own wait does (fragment + transfer): vertex work, a 3D view's frame included,
+        // overlaps the display still holding the image.
+        const uint imageStages = Vk.PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | Vk.PIPELINE_STAGE_FRAGMENT_SHADER_BIT | Vk.PIPELINE_STAGE_TRANSFER_BIT;
         Barrier(_before[slot], image, Vk.IMAGE_LAYOUT_UNDEFINED, Vk.IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
-            Vk.PIPELINE_STAGE_ALL_COMMANDS_BIT, 0,
-            Vk.PIPELINE_STAGE_ALL_COMMANDS_BIT, Vk.ACCESS_MEMORY_READ_BIT | Vk.ACCESS_MEMORY_WRITE_BIT);
+            imageStages, 0,
+            imageStages, Vk.ACCESS_COLOR_ATTACHMENT_READ_BIT | Vk.ACCESS_COLOR_ATTACHMENT_WRITE_BIT | Vk.ACCESS_SHADER_READ_BIT
+                         | Vk.ACCESS_TRANSFER_READ_BIT | Vk.ACCESS_TRANSFER_WRITE_BIT);
         var acquired = _acquired[slot];
-        var waitStage = Vk.PIPELINE_STAGE_ALL_COMMANDS_BIT;
+        var waitStage = imageStages;
         Submit(_before[slot], &acquired, &waitStage, null, 0);
 
         var surface = _surfaces[index];
@@ -594,7 +598,7 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
 
         // after Skia: present layout, then the present may start
         Barrier(_after[slot], image, Vk.IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, Vk.IMAGE_LAYOUT_PRESENT_SRC_KHR,
-            Vk.PIPELINE_STAGE_ALL_COMMANDS_BIT, Vk.ACCESS_MEMORY_WRITE_BIT,
+            imageStages, Vk.ACCESS_COLOR_ATTACHMENT_WRITE_BIT | Vk.ACCESS_TRANSFER_WRITE_BIT,
             Vk.PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0);
         var renderDone = _renderDone[index];
         Submit(_after[slot], null, null, &renderDone, fence);
