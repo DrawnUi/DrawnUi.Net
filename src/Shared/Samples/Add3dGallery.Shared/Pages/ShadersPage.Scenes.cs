@@ -12,7 +12,10 @@ public partial class ShadersPage
         {
             using var stream = await SkiaImageManager.OpenStreamAsync(Files + file);
             if (stream == null)
+            {
+                Console.WriteLine($"[Scenes] {file}: not loaded ({Files + file} gave no data)");
                 return null;
+            }
             using var copy = new MemoryStream();
             await stream.CopyToAsync(copy);
             return copy.ToArray();
