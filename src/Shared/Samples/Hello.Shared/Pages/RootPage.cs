@@ -90,7 +90,7 @@ public class RootPage : SkiaLayer
                 Spacing = Gap,
                 Split = 0, // as many columns as fit at MinimumColumnWidth
                 MinimumColumnWidth = ColumnMinimum,
-                UseCache = SkiaCacheType.ImageComposite, // a hovered card re-records alone
+                // no cache of its own: the page content records it (Operations); a bitmap of all cards passes the GPU texture limit on phones
                 Children = Catalog.Samples.Select(BuildCard).ToList(),
             },
             BuildFooter(),
