@@ -28,6 +28,7 @@ Build web apps so the known browser traps never happen. Every rule exists becaus
 ## 3. Page and canvas CSS
 
 - Full-screen apps: `html, body { margin:0; height:100%; overflow:hidden }`, canvas `width:100%; height:100%; display:block`. Never a bare `100vh` on phones: it is the tallest viewport and the bottom goes under the browser bars. Where a viewport unit is needed, write `height:100vh; height:100dvh;` (dvh wins where supported).
+- An app embedded in a page section (a tool under a landing hero): size its box from the visible height, `height:min(78vh, 760px); height:min(78dvh, 760px);`, and give it no `min-height` floor. A floor (520 px) makes the box taller than a phone held sideways (342 px), and the app is cut off whatever the visitor scrolls. Make the app itself fit short boxes instead: let a short canvas (`on_canvas_resized` / resize callback) drop decorative pieces, and a narrow one keep only the main controls (the rest stays in its menu).
 - Viewport meta: `width=device-width, initial-scale=1`.
 - Do not add your own `user-select`, focus-outline or touch-callout rules on the canvas: the engine sets them; app CSS fighting them brings selection and blue frames back.
 - .NET: pure Wasm canvas pre-boot style `touch-action:none; display:block` (the library replaces touch-action for `Enabled`).

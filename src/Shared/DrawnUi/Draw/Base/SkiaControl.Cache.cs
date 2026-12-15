@@ -497,11 +497,26 @@ public partial class SkiaControl
         return (pixels + step - 1) / step * step;
     }
 
+    /// <summary>
+    /// Largest texture side many phone GPUs accept. A cache bigger than this can cost a whole frame
+    /// to draw on an accelerated canvas (measured: a 11392 px tall Image cache scrolled at 59 fps on a 90 Hz phone).
+    /// </summary>
+    public const int GpuTextureLimit = 8192;
+
+    private bool _warnedTextureLimit;
+
     public SKSurface CreateSurface(int width, int height, bool isGpu)
     {
         SKSurface surface = null;
         if (Superview is DrawnView view)
         {
+            if (!_warnedTextureLimit && view.IsUsingHardwareAcceleration
+                && (width > GpuTextureLimit || height > GpuTextureLimit))
+            {
+                _warnedTextureLimit = true;
+                Super.Log($"[Cache] {GetType().Name} {Tag} caches {width}x{height} px, past the {GpuTextureLimit} px GPU texture limit of many phones, which can cost a whole frame to draw. For tall scroll content use UseCache = Operations.");
+            }
+
             surface = view.CreateSurface(width, height, isGpu);
         }
 
