@@ -102,8 +102,8 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Shader effects on uncached controls draw over the control's own area, the same as on cached ones
   * ShaderDoubleTexturesEffect reads the image from PrimarySource on every frame
   * Blazor WebAssembly and DrawnUi.Web: a key your app uses no longer also triggers the browser's own action (KeyboardManager.MarkKeyHandled, LastKeyUsed)
-  * Web starters: reload on a new version, update prompt, storage, button font
-  * Pure WebAssembly template: the canvas ends above the phone browser's bottom bar
+  * Blazor and WebAssembly app templates (dotnet new): users get your new version without clearing the cache. The app reloads once after a deploy, or shows a "New version available" bar with Reload. Settings saved in the app survive reloads
+  * WebAssembly app template: the page fits the phone screen, above the browser's bottom bar
   * Lists load the next page earlier during a fast scroll, so new items are ready when the scroll stops.
   * New LoadMoreLatencyMs: tell the list how long a page takes to arrive, and it asks for it in time. Without it, the list measures that time itself.
   * Faster drawing of see-through text, shapes and cached rows: more frames and smoother scrolling in lists with translucent content.
