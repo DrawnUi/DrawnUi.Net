@@ -15,7 +15,7 @@ Every DrawnUI host has a starter app in the repo under [`tpls/`](https://github.
 | [`tpls/WPF/EmptyCode`](https://github.com/DrawnUi/DrawnUi.Net/tree/main/tpls/WPF/EmptyCode) | WPF window | `DrawnUi.Wpf` | `MainWindow.cs` |
 | [`tpls/React/EmptyCode`](https://github.com/DrawnUi/DrawnUi.Net/tree/main/tpls/React/EmptyCode) | Vite + React in the browser | `drawnui-react` (npm) | `src/MainPage.tsx` |
 
-The .NET templates target .NET 11 and pin the current DrawnUI release (`1.11.0.6` at the time of writing) in their `.csproj`. Raise that version when a new release comes out. The React template takes the latest `drawnui-react` from npm.
+The .NET templates target .NET 11 and pin the current DrawnUI release (`1.11.0.7` at the time of writing) in their `.csproj`. Raise that version when a new release comes out. The React template takes the latest `drawnui-react` from npm.
 
 ## Copy one
 
