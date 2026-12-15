@@ -43,7 +43,7 @@ npm install && npm run dev   # React
 - **Fonts.** OpenSans Regular and Semibold registered as `FontText` and `FontTextTitle`, the same names DrawnUI Fiddle uses, so code exported from the Fiddle finds its fonts. Labels and button captions draw in `FontText` by default. The React template also adds symbol and emoji fonts, since a browser canvas has no system fonts to fall back on.
 - **Startup.** `UseDrawnUi()` with its settings in `MauiProgram.cs` / `Program.cs` / `App.xaml.cs` / `src/main.tsx`, and one canvas showing your page.
 - **Assets.** `drawnui.svg` and `dotnetbotcar.png`, addressed by bare file name (`Source = "drawnui.svg"`), as in the Fiddle.
-- **Desktop window.** MAUI on Windows / Mac and OpenTK open a phone-sized window (375 x 750), so the layout matches mobile. Change or remove those numbers for a normal window. OpenTK and WPF come with an app icon, MAUI with its icon and splash screen.
+- **Desktop window.** MAUI on Windows / Mac, OpenTK and WPF open a phone-sized window (375 x 750), so the layout matches mobile. Change or remove those numbers for a normal window. OpenTK and WPF come with an app icon, MAUI with its icon and splash screen.
 - **Keyboard.** MAUI listens to hardware keys on desktop (`UseDesktopKeyboard`).
 - **Web: new versions and saved settings.** The Blazor and WebAssembly templates reload once when a new deploy arrives, check for newer versions every 30 minutes with a "New version available" bar, and keep settings across reloads. See [New versions and saved settings](web/getting-started.md#new-versions-and-saved-settings).
 - **Publishing.** The OpenTK template publishes one trimmed executable per platform; see its `README.md`.
