@@ -177,6 +177,18 @@ The dev server serves the app at `http://localhost:<port>`.
 
 Run with `dotnet watch --project MyApp.csproj`. `DrawnUi.Web` has built-in scene hot reload — fully automatic, no debugger or extra setup: editing per-frame logic (game loop, paint, gesture handlers) applies live, and the scene tree built in your `RunAsync` factory is **rebuilt automatically** on a C# Hot Reload update (`Super.HotReload` → `BrowserHost.RebuildScene()`, reusing the same WebGL context). Call `BrowserHost.RebuildScene()` to force a rebuild. Note: the factory must rebuild the whole tree. XAML hot reload does not apply (DrawnUi.Web is code-only).
 
+## New versions and saved settings
+
+Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new deploy to their users and keep app settings across reloads. All of it lives in `AppHost.cs` in your project, plus a small `drawnApp` script in `wwwroot/index.html`.
+
+- **New deploy at startup.** `Program.cs` first calls `AppHost.ReloadIfVersionChanged()`. When this build's version differs from the one the browser saw last time, the page reloads once, so fonts, images and data come fresh with the new build.
+- **New deploy while the app is open.** `AppHost.WatchForUpdatesAsync()` reads `version.json` at startup and every 30 minutes. When the server has a newer version, the app shows a "New version available" bar with **Reload** and **Later**. It also accepts a GitHub release URL (`https://api.github.com/repos/OWNER/REPO/releases/latest`) instead of `version.json`.
+- **Settings.** `AppHost.Get(key)` and `AppHost.Set(key, value)` store values in the browser that survive reloads; in private mode they simply return nothing.
+
+**Where the version comes from:** the `<Version>` property in your `.csproj` (starts at `1.0.0`). Publishing writes it to `wwwroot/version.json`. Raise it for every release, and the steps above take care of the rest.
+
+**Turn it off:** remove the `ReloadIfVersionChanged()` and `WatchForUpdatesAsync()` lines from `Program.cs` (one or both). To drop the update bar alone, remove its handler of `AppHost.UpdateAvailable` from the main page. `AppHost.Get` / `Set` keep working either way.
+
 ## Related
 
 - [DrawnUi.Web Overview](index.md)

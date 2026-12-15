@@ -79,6 +79,7 @@ builder.UseDrawnUi();
 
 ### Documentation & Guides
 - **[Platforms and Packages](platforms.md)** - Choose the right package and host before you start
+- **[Start from a Template](templates.md)** - Ready starter apps for MAUI, Blazor, WebAssembly, OpenTK, WPF and React
 - **[.NET MAUI](maui/index.md)** - Native-host setup, MAUI guidance, and MAUI tutorials
 - **[Installation and Setup](maui/getting-started.md)** - .NET MAUI installation and setup
 - **[MAUI Tutorials](maui/tutorials.md)** - MAUI-only tutorials and example projects

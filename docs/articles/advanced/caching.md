@@ -50,6 +50,8 @@ Rasterizes to a CPU `SKBitmap`. Costs memory proportional to pixel area; fast to
 
 Use for: complex layouts, buttons, cards, anything with shadows or gradients.
 
+**Content inside a scroll:** `Image` fits scroll content while its pixel height (height in units x screen density) stays under **8192 px**, the GPU texture limit of many phones. For taller scroll content use `Operations`. On a 90 Hz phone at 480 dpi, content of 1152 x 11392 px scrolled at 59 fps with `Image` and at 90 fps with `Operations`. When cached content passes that limit, DrawnUI writes a one-time `[Cache] ... past the 8192 px GPU texture limit` line to the log, naming this fix.
+
 ### `ImageDoubleBuffered`
 Creates two CPU surfaces. Shows previous cache while rendering new one on a background thread — zero jank during updates.
 
@@ -86,6 +88,8 @@ Use for: small, stable overlays — headers, navigation bars, toolbars.
 | Container with mixed static + live children | `ImageComposite` |
 | Small header/navbar overlay | `GPU` |
 | Scroll view, drawer, carousel | `None` |
+| Content inside a scroll, under 8192 px tall (units x density) | `Image` |
+| Content inside a scroll, taller | `Operations` |
 | Native embedded view (`SkiaMauiElement`) | `None` |
 | Control with a shader effect reading `iImage1` | `Image` or `GPU` (never `Operations`: no texture for the shader) |
 
