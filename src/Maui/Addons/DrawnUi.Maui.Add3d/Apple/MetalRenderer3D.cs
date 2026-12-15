@@ -146,6 +146,16 @@ internal sealed unsafe class MetalRenderer3D
         public nuint[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
         public int[][] Counts;
         public IMTLTexture[] Textures;
+        /// <summary>Per mesh, per primitive its levels of detail on the device (<see cref="Lod3D"/>), uploaded once made.</summary>
+        public LodBuffer[][] Lods;
+    }
+
+    /// <summary>A primitive's levels of detail: their indices in one buffer, per level its offset and count.</summary>
+    sealed class LodBuffer
+    {
+        public IMTLBuffer Buffer;
+        public nuint[] Offsets;
+        public int[] Counts;
     }
 
     /// <summary>A buffer of one frame's uniforms; busy until the GPU finished the frame.</summary>
@@ -225,6 +235,8 @@ internal sealed unsafe class MetalRenderer3D
         public int TexStart, TexCount;
         public GpuModel Model;
         public int Mesh, Primitive;
+        /// <summary>Its level of detail: 0 = in full, k = the primitive's level k - 1.</summary>
+        public int Level;
         /// <summary>The floor's corners: their offset in the frame's buffer.</summary>
         public uint Corners;
         /// <summary>How many corners it draws (0 = the floor's 4).</summary>
@@ -234,15 +246,43 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>What surfaces drawn in one instanced call share (Vulkan's; the view follows from the group's list).</summary>
-    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
     {
         // Looked up per object per pass (2000 barrels: thousands a frame): hashed by what tells groups apart, not all 44 numbers.
-        public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive);
+        public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive, Level);
     }
 
     /// <summary>The instanced draws of the view being listed: per key its draw and its objects' rows.</summary>
     readonly Dictionary<InstanceKey, (int Draw, List<float> Rows)> _groups = new();
     InstanceKey _lastKey;
+    /// <summary>The frame's camera and size: what every pass's levels of detail are measured with.</summary>
+    Matrix4x4 _frameVp;
+    int _frameW, _frameH;
+
+    /// <summary>A primitive's levels of detail on the device, uploaded the first time they are asked for once made; null before.</summary>
+    LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
+    {
+        if (model.Lods[mesh][prim] is { } done)
+            return done;
+        if (p.Levels is not { Length: > 0 } levels)
+            return null;
+        nuint total = 0;
+        foreach (var l in levels)
+            total += (nuint)l.Indices.Length * 4 + 16;
+        var buffer = _mtl.CreateBuffer(total, MTLResourceOptions.StorageModeShared);
+        var mapped = (byte*)buffer.Contents;
+        var lod = new LodBuffer { Buffer = buffer, Offsets = new nuint[levels.Length], Counts = new int[levels.Length] };
+        nuint at = 0;
+        for (var l = 0; l < levels.Length; l++)
+        {
+            var indices = levels[l].Indices;
+            fixed (uint* src = indices)
+                System.Buffer.MemoryCopy(src, mapped + at, indices.Length * 4L, indices.Length * 4L);
+            (lod.Offsets[l], lod.Counts[l]) = (at, indices.Length);
+            at = (at + (nuint)indices.Length * 4 + 15) & ~(nuint)15;
+        }
+        return model.Lods[mesh][prim] = lod;
+    }
     Frustum3D _frustum;
     Matrix4x4 _frustumOf;
     bool _frustumMade;
@@ -421,6 +461,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         if (_failed)
             return null;
+        (_frameVp, _frameW, _frameH) = (viewProj, w, h);
         try
         {
             if (device.Handle != _device)
@@ -795,7 +836,9 @@ internal sealed unsafe class MetalRenderer3D
             if (blend)
                 Blend(velocity);
         }
-        var archive = _archive;
+        // Depth-only pipelines (no fragment stage) stay out of the archive: the GPU archiver refuses them and the whole
+        // archive then fails to save. They compile in a moment anyway.
+        var archive = info.FragmentFunction == null ? null : _archive;
         if (archive != null)
             info.BinaryArchives = new[] { archive };
         var state = _mtl.CreateRenderPipelineState(info, out var error);
@@ -956,6 +999,8 @@ internal sealed unsafe class MetalRenderer3D
             }
         }
         model.Buffer = buffer;
+        model.Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray();
+        Lod3D.Start(scene);
         return model;
     }
 
@@ -1882,12 +1927,15 @@ internal sealed unsafe class MetalRenderer3D
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
                     continue;
                 var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
+                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
+                if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
+                    level = 0;
                 // As Vulkan: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
                 var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 if (instanced)
                 {
                     var f = item.Field;
-                    var key = new InstanceKey(program, gpu, node.Mesh, k, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
                         program.ReadsMaterialImage ? color : default, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                     // Copies of one model come in a row: the group of the surface before, without a lookup.
@@ -2018,7 +2066,7 @@ internal sealed unsafe class MetalRenderer3D
                 _draws.Add(new DrawCall
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
-                    JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k,
+                    JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
                     Instances = _oneRow, Copies = 1,
                 });
             }
@@ -2188,7 +2236,10 @@ internal sealed unsafe class MetalRenderer3D
             for (var a = 0; a < Streams; a++)
                 encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
             encoder.SetVertexBuffer(uniforms, d.Instances, Streams);
-            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)d.Model.Counts[d.Mesh][d.Primitive], MTLIndexType.UInt32, d.Model.Buffer, streams[Streams], d.Copies);
+            if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
+                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)lod.Counts[d.Level - 1], MTLIndexType.UInt32, lod.Buffer, lod.Offsets[d.Level - 1], d.Copies);
+            else
+                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)d.Model.Counts[d.Mesh][d.Primitive], MTLIndexType.UInt32, d.Model.Buffer, streams[Streams], d.Copies);
         }
     }
 

@@ -107,6 +107,9 @@ internal static class Lod3D
     // ponytail: levels held by (scene, object key, node, primitive), never pruned: a few bytes per surface ever drawn.
     [ThreadStatic] static Dictionary<(Scene3D, int, int, int), int> _held;
 
+    /// <summary>DRAWNUI_3D_DEBUG=nolod draws every surface in full (as DrawnUI for Rust's flag).</summary>
+    static readonly bool Off = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("nolod") == true;
+
     /// <summary>
     /// The level a surface draws in a pass (0 = in full), measured with the frame's camera (<paramref name="vp"/>, its
     /// size in pixels) in every pass; a shadow map takes one level simpler.
@@ -114,7 +117,7 @@ internal static class Lod3D
     public static int Of(in RenderItem item, int node, Primitive3D p, int prim, in Matrix4x4 vp, int w, int h, bool shadow)
     {
         var levels = p.Levels;
-        if (levels == null || levels.Length == 0 || item.Scene.Nodes[node].Skin >= 0)
+        if (Off || levels == null || levels.Length == 0 || item.Scene.Nodes[node].Skin >= 0)
             return 0;
         var pose = item.Pose[node];
         var at = Vector4.Transform(new Vector4(Vector3.Transform(p.Sphere.Center, pose), 1), vp);
