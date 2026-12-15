@@ -302,6 +302,7 @@ items:
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
   - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
@@ -6902,6 +6903,13 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GpuTextureLimit
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl

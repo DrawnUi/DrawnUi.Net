@@ -22,7 +22,7 @@ items:
   source:
     id: CacheValidityType
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1477
+    startLine: 1492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -45,7 +45,7 @@ items:
   source:
     id: Valid
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1479
+    startLine: 1494
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -67,7 +67,7 @@ items:
   source:
     id: Missing
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1480
+    startLine: 1495
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -89,7 +89,7 @@ items:
   source:
     id: SizeMismatch
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1481
+    startLine: 1496
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -111,7 +111,7 @@ items:
   source:
     id: GraphicContextMismatch
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1482
+    startLine: 1497
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -133,7 +133,7 @@ items:
   source:
     id: EffectsMarginMismatch
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1488
+    startLine: 1503
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -160,7 +160,7 @@ items:
   source:
     id: SamplingMismatch
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1494
+    startLine: 1509
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -187,7 +187,7 @@ items:
   source:
     id: OpacityMismatch
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1497
+    startLine: 1512
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

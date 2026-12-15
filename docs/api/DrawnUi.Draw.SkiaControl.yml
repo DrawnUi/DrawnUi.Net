@@ -304,6 +304,7 @@ items:
   - DrawnUi.Draw.SkiaControl.GetVisualChildren
   - DrawnUi.Draw.SkiaControl.GetVisualParent
   - DrawnUi.Draw.SkiaControl.GetWidthRequestPixelsWIthMargins(System.Single)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.HasFillGradient
   - DrawnUi.Draw.SkiaControl.HasItemTemplate
   - DrawnUi.Draw.SkiaControl.HasPlatformClip
@@ -2310,6 +2311,34 @@ items:
   nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
   fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
   name.vb: CacheSurfaceSize(Integer)
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  id: GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  langs:
+  - csharp
+  - vb
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  type: Field
+  source:
+    id: GpuTextureLimit
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 503
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Largest texture side many phone GPUs accept. A cache bigger than this can cost a whole frame
+
+    to draw on an accelerated canvas (measured: a 11392 px tall Image cache scrolled at 59 fps on a 90 Hz phone).
+  example: []
+  syntax:
+    content: public const int GpuTextureLimit = 8192
+    return:
+      type: System.Int32
+    content.vb: Public Const GpuTextureLimit As Integer = 8192
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   id: CreateSurface(System.Int32,System.Int32,System.Boolean)
@@ -2324,7 +2353,7 @@ items:
   source:
     id: CreateSurface
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 499
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2358,7 +2387,7 @@ items:
   source:
     id: ReturnSurface
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 517
+    startLine: 532
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2383,7 +2412,7 @@ items:
   source:
     id: RenderObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 538
+    startLine: 553
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2417,7 +2446,7 @@ items:
   source:
     id: OnCacheCreated
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 618
+    startLine: 633
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2439,7 +2468,7 @@ items:
   source:
     id: OnCacheDestroyed
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 623
+    startLine: 638
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2461,7 +2490,7 @@ items:
   source:
     id: CreatedCache
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 657
+    startLine: 672
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2484,7 +2513,7 @@ items:
   source:
     id: CountGpuCachesFromPreparedPicture
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 662
+    startLine: 677
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2509,7 +2538,7 @@ items:
   source:
     id: DestroyRenderingObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 664
+    startLine: 679
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2531,7 +2560,7 @@ items:
   source:
     id: DrawRenderObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 677
+    startLine: 692
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2571,7 +2600,7 @@ items:
   source:
     id: IsRenderObjectValid
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 687
+    startLine: 702
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2600,7 +2629,7 @@ items:
   source:
     id: CreateRenderedObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 705
+    startLine: 720
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2643,7 +2672,7 @@ items:
   source:
     id: RasterizeToCache
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 715
+    startLine: 730
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2668,7 +2697,7 @@ items:
   source:
     id: CheckCachedObjectValid
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 731
+    startLine: 746
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2699,7 +2728,7 @@ items:
   source:
     id: PaintsLiveInOffscreenBake
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 812
+    startLine: 827
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2729,7 +2758,7 @@ items:
   source:
     id: IsCacheGPU
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 814
+    startLine: 829
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2754,7 +2783,7 @@ items:
   source:
     id: UsingCacheType
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 819
+    startLine: 834
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2779,7 +2808,7 @@ items:
   source:
     id: IsCacheComposite
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 876
+    startLine: 891
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2804,7 +2833,7 @@ items:
   source:
     id: CreateRenderingObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 901
+    startLine: 916
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2842,7 +2871,7 @@ items:
   source:
     id: DelegateDrawCache
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1100
+    startLine: 1115
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2867,7 +2896,7 @@ items:
   source:
     id: DrawRenderObjectInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1102
+    startLine: 1117
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2894,7 +2923,7 @@ items:
   source:
     id: IsCacheImage
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1125
+    startLine: 1140
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2919,7 +2948,7 @@ items:
   source:
     id: IsCacheOperations
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1138
+    startLine: 1153
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2944,7 +2973,7 @@ items:
   source:
     id: DoubleBufferedCacheIsStale
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1210
+    startLine: 1225
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2978,7 +3007,7 @@ items:
   source:
     id: UseRenderingObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1231
+    startLine: 1246
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3007,7 +3036,7 @@ items:
   source:
     id: DrawPlaceholderAsControl
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1455
+    startLine: 1470
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3044,7 +3073,7 @@ items:
   source:
     id: DrawPlaceholder
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1461
+    startLine: 1476
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3069,7 +3098,7 @@ items:
   source:
     id: CacheValidity
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1475
+    startLine: 1490
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3094,7 +3123,7 @@ items:
   source:
     id: GetOffscreenRenderingAction
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1500
+    startLine: 1515
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3118,7 +3147,7 @@ items:
   source:
     id: PushToOffscreenRendering
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1506
+    startLine: 1521
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3145,7 +3174,7 @@ items:
   source:
     id: semaphoreOffsecreenProcess
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1667
+    startLine: 1682
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3168,7 +3197,7 @@ items:
   source:
     id: ProcessOffscreenCacheRenderingAsync
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1686
+    startLine: 1701
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3192,7 +3221,7 @@ items:
   source:
     id: NeedUpdateFrontCache
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1748
+    startLine: 1763
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3219,7 +3248,7 @@ items:
   source:
     id: InvalidateCache
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1794
+    startLine: 1809
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3241,7 +3270,7 @@ items:
   source:
     id: InvalidateCacheWithPrevious
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1800
+    startLine: 1815
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3263,7 +3292,7 @@ items:
   source:
     id: GetCacheRecordingArea
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1814
+    startLine: 1829
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3292,7 +3321,7 @@ items:
   source:
     id: GetCacheArea
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1822
+    startLine: 1837
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3321,7 +3350,7 @@ items:
   source:
     id: DrawUsingRenderObject
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1847
+    startLine: 1862
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3361,7 +3390,7 @@ items:
   source:
     id: PrepareOffscreenCache
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 2061
+    startLine: 2076
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3388,7 +3417,7 @@ items:
   source:
     id: TryUseExistingRenderingObjectOrCreateNewAndPaint
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 2097
+    startLine: 2112
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3420,7 +3449,7 @@ items:
   source:
     id: PrepareNode
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 2122
+    startLine: 2137
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3454,7 +3483,7 @@ items:
   source:
     id: DrawDirectInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 2179
+    startLine: 2194
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3485,7 +3514,7 @@ items:
   source:
     id: CreateRenderingObjectAndPaint
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 2206
+    startLine: 2221
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
