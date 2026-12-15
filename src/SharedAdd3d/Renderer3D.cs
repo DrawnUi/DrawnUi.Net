@@ -107,6 +107,41 @@ internal sealed unsafe partial class Renderer3D
         public uint[][] Vaos;
         public int[][] Counts;
         public uint[] Textures;
+        /// <summary>Per mesh, per primitive its index buffer (bound back after a level of detail is drawn).</summary>
+        public uint[][] Elements;
+        /// <summary>Per mesh, per primitive its levels of detail (<see cref="Lod3D"/>): their indices in one buffer, per level its byte offset and count; uploaded once made.</summary>
+        public LodBuffer[][] Lods;
+    }
+
+    sealed class LodBuffer
+    {
+        public uint Buffer;
+        public int[] Offsets, Counts;
+    }
+
+    /// <summary>The frame's camera and size: what every pass's levels of detail are measured with.</summary>
+    Matrix4x4 _frameVp;
+    int _frameW, _frameH;
+
+    /// <summary>A primitive's levels of detail on the GPU, uploaded the first time they are asked for once made; null before.</summary>
+    static LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
+    {
+        if (model.Lods[mesh][prim] is { } done)
+            return done;
+        if (p.Levels is not { Length: > 0 } levels)
+            return null;
+        var all = new List<uint>();
+        var lod = new LodBuffer { Offsets = new int[levels.Length], Counts = new int[levels.Length] };
+        for (var l = 0; l < levels.Length; l++)
+        {
+            (lod.Offsets[l], lod.Counts[l]) = (all.Count * 4, levels[l].Indices.Length);
+            all.AddRange(levels[l].Indices);
+        }
+        // Not through a vertex array: an element buffer bound under one would become its own.
+        Gl.glBindVertexArray(0);
+        lod.Buffer = Buffer(ELEMENT_ARRAY_BUFFER, all.ToArray());
+        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, 0);
+        return model.Lods[mesh][prim] = lod;
     }
 
     /// <summary>One renderer per GL context: two canvases (each with its own context, maybe its own thread) never share GL objects.</summary>
@@ -232,12 +267,12 @@ internal sealed unsafe partial class Renderer3D
     readonly List<List<(int Item, int Node, int Primitive, Vector4 Color)>> _groups = new();
 
     /// <summary>What surfaces drawn in one instanced call share: all but their place and color (the color too when a slot reads it as iMaterialImage).</summary>
-    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, Program3D Program, float Cut, float Rough, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
+    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, int Level, Program3D Program, float Cut, float Rough, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
     {
         // Written out (Math3D.Same): the generated equality allocates on the WebAssembly interpreter.
         public bool Equals(BatchKey o) => Same(this, o);
 
-        public static bool Same(in BatchKey a, in BatchKey o) => ReferenceEquals(a.Scene, o.Scene) && a.Mesh == o.Mesh && a.Primitive == o.Primitive
+        public static bool Same(in BatchKey a, in BatchKey o) => ReferenceEquals(a.Scene, o.Scene) && a.Mesh == o.Mesh && a.Primitive == o.Primitive && a.Level == o.Level
             && ReferenceEquals(a.Program, o.Program) && a.Cut.Equals(o.Cut) && a.Rough.Equals(o.Rough) && Equals(a.Image, o.Image) && a.Skin == o.Skin
             && Math3D.Same(a.Color, o.Color) && Math3D.Same(a.Mouse, o.Mouse) && Math3D.Same(a.Turn, o.Turn);
 
@@ -790,7 +825,8 @@ internal sealed unsafe partial class Renderer3D
 
     static GpuModel Upload(Scene3D scene)
     {
-        var model = new GpuModel { Textures = new uint[scene.Images.Length], Vaos = new uint[scene.Meshes.Length][], Counts = new int[scene.Meshes.Length][] };
+        var model = new GpuModel { Textures = new uint[scene.Images.Length], Vaos = new uint[scene.Meshes.Length][], Counts = new int[scene.Meshes.Length][],
+            Elements = new uint[scene.Meshes.Length][], Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray() };
         for (var i = 0; i < scene.Images.Length; i++)
             model.Textures[i] = Texture(scene.Images[i]);
         for (var m = 0; m < scene.Meshes.Length; m++)
@@ -798,6 +834,7 @@ internal sealed unsafe partial class Renderer3D
             var primitives = scene.Meshes[m];
             model.Vaos[m] = new uint[primitives.Length];
             model.Counts[m] = new int[primitives.Length];
+            model.Elements[m] = new uint[primitives.Length];
             for (var k = 0; k < primitives.Length; k++)
             {
                 var p = primitives[k];
@@ -811,12 +848,13 @@ internal sealed unsafe partial class Renderer3D
                 Attribute(4, p.Weights, 4);
                 Attribute(5, p.OutlineDirections(), 3);
                 Attribute(6, p.Tangents, 4);
-                Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
+                model.Elements[m][k] = Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
                 Gl.glBindVertexArray(0);
                 model.Vaos[m][k] = vao;
                 model.Counts[m][k] = p.Indices.Length;
             }
         }
+        Lod3D.Start(scene);
         return model;
     }
 
@@ -1223,6 +1261,7 @@ internal sealed unsafe partial class Renderer3D
         _state = default;
         _jointAt.Clear();
         _jointFloats = _jointSent = 0;
+        (_frameVp, _frameW, _frameH) = (viewProj, w, h);
         var camera = new Pass(this, style, viewProj, Eye(viewProj), w, h, units, imageSize, baseProgram, slots);
 
         // Shadows first: each casting light's depth map, the objects seen from the light.
@@ -1650,6 +1689,15 @@ internal sealed unsafe partial class Renderer3D
         /// Puts a program in use: what it reads for the whole pass the first time (a program keeps its uniforms), the
         /// pass's own values each time.
         /// </summary>
+        /// <summary>The level of detail a surface draws in this pass (0 = in full): none in a pick, one simpler in a shadow map.</summary>
+        int LevelOf(in RenderItem item, int node, Primitive3D p, int prim, bool skinned, GpuModel gpu, int mesh)
+        {
+            if (Kind is 1 or 2 || skinned)
+                return 0;
+            var level = Lod3D.Of(item, node, p, prim, _r._frameVp, _r._frameW, _r._frameH, Kind == 3);
+            return level > 0 && LodOf(gpu, mesh, prim, p) != null ? level : 0;
+        }
+
         void Use(Program3D p)
         {
             _current = p;
@@ -1811,7 +1859,7 @@ internal sealed unsafe partial class Renderer3D
                             continue;
                         var f = item.Field;
                         var color = SurfaceColor(material, changed);
-                        var key = new BatchKey(scene, node.Mesh, k, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                        var key = new BatchKey(scene, node.Mesh, k, LevelOf(item, i, p, k, skinned, gpu, node.Mesh), program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
                             program.U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
                             new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                         var g = r.GroupOf(key, ref groups, out var added);
@@ -2090,7 +2138,13 @@ internal sealed unsafe partial class Renderer3D
                         Surfaces.Add((item.Key, i, k));
                         Gl.glUniform1f(u.PickId, Surfaces.Count);
                     }
+                    var level = LevelOf(item, i, p, k, skinned, gpu, node.Mesh);
+                    var lod = level > 0 ? gpu.Lods[node.Mesh][k] : null;
+                    var indexCount = lod != null ? lod.Counts[level - 1] : counts[k];
+                    var indexAt = lod != null ? lod.Offsets[level - 1] : 0;
                     Gl.glBindVertexArray(vaos[k]);
+                    if (lod != null)
+                        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, lod.Buffer);
                     if (instanced)
                     {
                         // Per copy: its matrix's 3 rows, its color, its field place and (motion blur only) its
@@ -2111,14 +2165,17 @@ internal sealed unsafe partial class Renderer3D
                         if (_velocity)
                             for (var c = 0u; c < 4; c++)
                                 Attribute(11 + c, 20 + (int)c * 4);
-                        Gl.glDrawElementsInstanced(TRIANGLES, counts[k], UNSIGNED_INT, 0, lead.Count);
+                        Gl.glDrawElementsInstanced(TRIANGLES, indexCount, UNSIGNED_INT, indexAt, lead.Count);
                         for (var at = 7u; at < 16; at++)
                             Gl.glDisableVertexAttribArray(at);
                         Gl.glBindBuffer(ARRAY_BUFFER, 0);
                         Gl.glUniform1i(u.Instanced, 0);
                     }
                     else
-                        Gl.glDrawElements(TRIANGLES, counts[k], UNSIGNED_INT, 0);
+                        Gl.glDrawElements(TRIANGLES, indexCount, UNSIGNED_INT, indexAt);
+                    // The vertex array keeps its own index buffer.
+                    if (lod != null)
+                        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, gpu.Elements[node.Mesh][k]);
                 }
             }
         }

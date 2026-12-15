@@ -41,12 +41,14 @@ internal static class Lod3D
                 if (p.Joints.Length == 0 && p.Indices.Length / 3 >= MinTriangles && p.Normals?.Length == p.Positions.Length)
                     jobs.Add(p);
         if (jobs.Count > 0)
-            Task.Run(() =>
+            Task.Run(async () =>
             {
                 foreach (var p in jobs)
                     try
                     {
                         p.Levels = Make(p);
+                        // One primitive at a time: where there is one thread (the browser), frames run between them.
+                        await Task.Yield();
                     }
                     catch (Exception e)
                     {
