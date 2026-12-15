@@ -767,7 +767,7 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
         if (VulkanGpu.IsAvailable)
             _gpu.Park();
         else
-            _gpu.Dispose();
+            _gpu.Quarantine();
         _gpu = null;
     }
 
