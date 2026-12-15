@@ -243,6 +243,7 @@ internal sealed unsafe class MetalRenderer3D
         public uint Count;
         /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the frame's buffer and count.</summary>
         public uint Instances, Copies;
+        public InstanceStream3D Stream;
     }
 
     /// <summary>What surfaces drawn in one instanced call share (Vulkan's; the view follows from the group's list).</summary>
@@ -301,6 +302,19 @@ internal sealed unsafe class MetalRenderer3D
     IMTLBinaryArchive _archive;
     readonly object _archiveGate = new();
     ConditionalWeakTable<Scene3D, GpuModel> _models = new();
+    readonly ConditionalWeakTable<InstanceStream3D, IMTLBuffer> _streams = new();
+
+    IMTLBuffer InstanceBuffer(InstanceStream3D stream)
+    {
+        if (_streams.TryGetValue(stream, out var cached))
+            return cached;
+        var size = checked(stream.Rows.Length * sizeof(float));
+        var buffer = _mtl.CreateBuffer((nuint)size, MTLResourceOptions.StorageModeShared);
+        fixed (float* src = stream.Rows)
+            Buffer.MemoryCopy(src, (void*)buffer.Contents, size, size);
+        _streams.Add(stream, buffer);
+        return buffer;
+    }
     // ponytail: like models, the texture of an image that is gone is freed only with the device.
     /// <summary>Images put on materials from code (Texture3D), by their pixels: uploaded once per device.</summary>
     ConditionalWeakTable<Image3D, IMTLTexture> _images = new();
@@ -514,6 +528,7 @@ internal sealed unsafe class MetalRenderer3D
         _mtl = device;
         _align = device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
+        _streams.Clear();
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
         _colorTextures.Clear();
         _programs.Clear();
@@ -675,7 +690,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         if (_programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, _) = Programs3D.SlotTexts(slots);
+        var (vs, fs, _) = Programs3D.MetalTexts(slots);
         program = Build(vs, fs, slots[Slot.Alpha] != null, 0);
         _programs[slots] = program;
         return program;
@@ -836,9 +851,14 @@ internal sealed unsafe class MetalRenderer3D
             if (blend)
                 Blend(velocity);
         }
-        // Depth-only pipelines (no fragment stage) stay out of the archive: the GPU archiver refuses them and the whole
-        // archive then fails to save. They compile in a moment anyway.
+        // A single unsupported pipeline prevents serialization of the entire archive.
+        // iOS also rejects instanced surface programs even with a fragment function.
+        // Keep their in-memory pipeline cache and the separate translated shader cache.
         var archive = info.FragmentFunction == null ? null : _archive;
+#if IOS
+        if (program.T.Instances)
+            archive = null;
+#endif
         if (archive != null)
             info.BinaryArchives = new[] { archive };
         var state = _mtl.CreateRenderPipelineState(info, out var error);
@@ -1931,8 +1951,16 @@ internal sealed unsafe class MetalRenderer3D
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
                 // As Vulkan: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
-                if (instanced)
+                var instanced = !NoInstancing && !style.DisableAutoInstance && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                if (item.Batch != null)
+                {
+                    if (view.Pick is 1 or 2) continue;
+                    if (!program.T.Instances)
+                        throw new NotSupportedException("InstancedMesh3D requires an instancing-capable shader translator.");
+                    instanced = true;
+                    model = item.Batch.Parameters;
+                }
+                else if (instanced)
                 {
                     var f = item.Field;
                     var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
@@ -2067,7 +2095,8 @@ internal sealed unsafe class MetalRenderer3D
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
-                    Instances = _oneRow, Copies = 1,
+                    Stream = item.Batch?.Stream,
+                    Instances = item.Batch == null ? _oneRow : 0, Copies = (uint)(item.Batch?.Count ?? 1),
                 });
             }
         }
@@ -2235,7 +2264,7 @@ internal sealed unsafe class MetalRenderer3D
             var streams = d.Model.Offsets[d.Mesh][d.Primitive];
             for (var a = 0; a < Streams; a++)
                 encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
-            encoder.SetVertexBuffer(uniforms, d.Instances, Streams);
+            encoder.SetVertexBuffer(d.Stream == null ? uniforms : InstanceBuffer(d.Stream), d.Instances, Streams);
             if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
                 encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)lod.Counts[d.Level - 1], MTLIndexType.UInt32, lod.Buffer, lod.Offsets[d.Level - 1], d.Copies);
             else

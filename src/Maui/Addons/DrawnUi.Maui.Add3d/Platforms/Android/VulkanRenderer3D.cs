@@ -234,6 +234,7 @@ internal sealed unsafe class VulkanRenderer3D
         public uint Count;
         /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the slot's buffer and count.</summary>
         public uint Instances, Copies;
+        public InstanceStream3D Stream;
         /// <summary>A cut surface (its fragments can be discarded): no depth pre-pass.</summary>
         public bool Cut;
         /// <summary>A depth pre-pass draw: 1 + the index of the draw it repeats (its textures); 0 = none.</summary>
@@ -300,6 +301,47 @@ internal sealed unsafe class VulkanRenderer3D
     readonly Dictionary<uint, GpuTexture> _colorTextures = new();
     /// <summary>Every model and texture uploaded on the device (the blank ones aside), freed with <see cref="FreeUploads"/>.</summary>
     readonly List<GpuModel> _uploadedModels = new();
+
+    // An immutable stream can be shared by all submissions. Retire it only after
+    // the fence of the last submission using it has been waited on.
+    sealed class UploadedStream
+    {
+        public WeakReference<InstanceStream3D> Owner;
+        public ulong Buffer, Memory, Serial;
+        public Submission Last;
+    }
+
+    readonly List<UploadedStream> _streams = new();
+
+    ulong InstanceBuffer(InstanceStream3D stream, Submission slot)
+    {
+        foreach (var upload in _streams)
+            if (upload.Owner.TryGetTarget(out var current) && current == stream)
+            {
+                upload.Last = slot;
+                upload.Serial = slot.Serial;
+                return upload.Buffer;
+            }
+        var size = (ulong)stream.Rows.Length * sizeof(float);
+        var buffer = HostBuffer(size, BUFFER_USAGE_VERTEX_BUFFER_BIT, out var memory, out var mapped);
+        fixed (float* src = stream.Rows)
+            Buffer.MemoryCopy(src, mapped, size, size);
+        _streams.Add(new UploadedStream { Owner = new(stream), Buffer = buffer, Memory = memory, Last = slot, Serial = slot.Serial });
+        return buffer;
+    }
+
+    void FreeStreams(bool all)
+    {
+        for (int i = _streams.Count - 1; i >= 0; i--)
+        {
+            var upload = _streams[i];
+            if (!all && (upload.Last.Serial == upload.Serial || upload.Owner.TryGetTarget(out _)))
+                continue;
+            vkDestroyBuffer(_device, upload.Buffer, IntPtr.Zero);
+            vkFreeMemory(_device, upload.Memory, IntPtr.Zero);
+            _streams.RemoveAt(i);
+        }
+    }
     readonly List<GpuTexture> _uploadedTextures = new();
     readonly List<RenderTarget> _released = new();
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
@@ -373,6 +415,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>Frees every uploaded model and texture (the queue is idle): the next draw uploads what it needs again.</summary>
     void FreeUploads()
     {
+        FreeStreams(true);
         foreach (var texture in _uploadedTextures)
             FreeTexture(texture);
         foreach (var model in _uploadedModels)
@@ -599,6 +642,7 @@ internal sealed unsafe class VulkanRenderer3D
         _family = view.VkQueueFamily;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, GpuTexture>();
+        _streams.Clear();
         _uploadedModels.Clear();
         _uploadedTextures.Clear();
         _colorTextures.Clear();
@@ -1972,6 +2016,7 @@ internal sealed unsafe class VulkanRenderer3D
         vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue);
         vkResetFences(_device, 1, &fence);
         slot.Serial++;
+        FreeStreams(false);
         foreach (var pool in slot.Pools)
             vkResetDescriptorPool(_device, pool, 0);
         vkResetCommandBuffer(slot.Commands, 0);
@@ -2738,9 +2783,17 @@ internal sealed unsafe class VulkanRenderer3D
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
                 // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                var instanced = !NoInstancing && !style.DisableAutoInstance && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 List<float> rows = null;
-                if (instanced)
+                if (item.Batch != null)
+                {
+                    if (view.Pick is 1 or 2) continue;
+                    if (!program.T.Instances)
+                        throw new NotSupportedException("InstancedMesh3D requires an instancing-capable shader translator.");
+                    instanced = true;
+                    model = item.Batch.Parameters;
+                }
+                else if (instanced)
                 {
                     var f = item.Field;
                     var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
@@ -2877,7 +2930,8 @@ internal sealed unsafe class VulkanRenderer3D
                 {
                     Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
-                    Instances = _oneRow, Copies = 1,
+                    Stream = item.Batch?.Stream,
+                    Instances = item.Batch == null ? _oneRow : 0, Copies = (uint)(item.Batch?.Count ?? 1),
                 });
             }
         }
@@ -3104,8 +3158,7 @@ internal sealed unsafe class VulkanRenderer3D
                 buffers[a] = d.Model.Buffer;
                 offsets[a] = streams[a];
             }
-            // The objects' rows, in the slot's buffer.
-            buffers[Streams] = slot.Buffer;
+            buffers[Streams] = d.Stream == null ? slot.Buffer : InstanceBuffer(d.Stream, slot);
             offsets[Streams] = d.Instances;
             vkCmdBindVertexBuffers(cb, 0, Streams + 1, buffers, offsets);
             if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)

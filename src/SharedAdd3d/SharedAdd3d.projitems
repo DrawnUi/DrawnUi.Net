@@ -35,6 +35,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Surface3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Warmup3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)InstancedMesh3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Prefetch3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)CanvasWatch.cs" />
   </ItemGroup>

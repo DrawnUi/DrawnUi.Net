@@ -170,13 +170,49 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     }
 
     /// <summary>The synced texts with LF line ends whatever the checkout made of them, as DrawnUI for Rust composes them.</summary>
-    static readonly string MainVsLf = MainVs.Replace("\r\n", "\n"), MainFsLf = MainFs.Replace("\r\n", "\n");
+    static readonly string MainVsLf = WithInstancePan(MainVs).Replace("\r\n", "\n"), MainFsLf = MainFs.Replace("\r\n", "\n");
+
+    // Explicit batches store the foot in the first spare column of their previous pose.
+    // A horizontal field translation is identical in world and light space. Apply it
+    // before both projections so the shadow follows the visible copy.
+    static string WithInstancePan(string vs) => vs.Replace("mat4 m = model * skin;", """
+#ifdef DUI_INSTANCING
+    bool dui_batch = u_instanced && u_model[3].w == 0.0;
+    if (dui_batch) {
+        vec3 pan = u_model[3].xyz;
+        float dx = pan.x;
+        if (pan.z > 0.0) dx -= pan.z * floor((a_i_before0.x + dx - pan.y) / pan.z);
+        model[3] = model[3] + vec4(dx, 0.0, 0.0, 0.0);
+    }
+#endif
+    mat4 m = model * skin;
+""").Replace("v_before = before * vec4(dui_p, 1.0);", """
+    v_before = before * vec4(dui_p, 1.0);
+#ifdef DUI_INSTANCING
+    if (dui_batch) v_before = v_clip;
+#endif
+""");
 
     internal static readonly Slot[] VertexSlots = { Slot.Movement };
     internal static readonly Slot[] FragmentSlots = { Slot.Color, Slot.Alpha, Slot.Normal, Slot.Glow };
 
+    // The Apple translator shipped before draw blocks expands u_field as it reads
+    // the macro. It must already know that u_instanced is stored as an integer.
+    internal static (string Vs, string Fs, List<Decl> Decls) MetalTexts(Slots slots)
+    {
+        var (vs, fs, decls) = SlotTexts(slots, instancing: true);
+        const string flag = "uniform bool u_instanced;\n";
+        const string field = "uniform highp mat4 u_field_one;";
+        vs = vs.Replace(flag, "").Replace(field, flag + field);
+        // Older translators assign locations only to unqualified varyings.
+        static string Locate(string text, string direction) => text
+            .Replace($"flat {direction} vec3 v_ifield;", $"layout(location=6) flat {direction} vec3 v_ifield;")
+            .Replace($"flat {direction} vec4 v_icolor;", $"layout(location=7) flat {direction} vec4 v_icolor;");
+        return (Locate(vs, "out"), Locate(fs, "in"), decls);
+    }
+
     /// <summary>The GL ES vertex and fragment texts of these slots (none: the plain program), and the uniforms the slots declare.</summary>
-    internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots)
+    internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false)
     {
         var decls = new List<Decl>();
         var vs = WithSlots(MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
@@ -184,6 +220,14 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n");
+        // GL and Metal use the instance streams declared by both stages. Vulkan adds
+        // this define in its native translator before preprocessing the same sources.
+        if (instancing)
+        {
+            const string header = "#version 300 es\n#define DUI_INSTANCING\n";
+            vs = vs.Replace("#version 300 es\n", header);
+            fs = fs.Replace("#version 300 es\n", header);
+        }
         return (vs, fs, decls);
     }
 

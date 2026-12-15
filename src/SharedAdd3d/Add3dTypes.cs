@@ -590,11 +590,14 @@ internal readonly struct Frustum3D
         }
         else
         {
-            pose = shadow ? item.Pose[node] * item.Field : item.Pose[node];
+            if (shadow)
+                Math3D.Multiply(in item.Pose[node], in item.Field, out pose);
+            else
+                pose = item.Pose[node];
             (center, radius) = p.Sphere;
         }
-        var at = Vector3.Transform(center, pose);
-        var r = -radius * MathF.Max(new Vector3(pose.M11, pose.M12, pose.M13).Length(), MathF.Max(new Vector3(pose.M21, pose.M22, pose.M23).Length(), new Vector3(pose.M31, pose.M32, pose.M33).Length()));
+        var at = Math3D.CenterOf(center, pose);
+        var r = -radius * Math3D.MaxScale(pose);
         static float D(Vector4 plane, Vector3 at) => plane.X * at.X + plane.Y * at.Y + plane.Z * at.Z + plane.W;
         return D(_left, at) >= r && D(_right, at) >= r && D(_bottom, at) >= r && D(_top, at) >= r && D(_near, at) >= r && D(_far, at) >= r;
     }
@@ -657,7 +660,7 @@ internal readonly struct Frustum3D
     /// <summary>Never culled: snow and rain, and objects whose slots move vertices (their bounds at rest do not hold).</summary>
     public static bool Kept(in RenderItem item, Slots slots)
     {
-        if (item.Key == Particles3D.Key || slots?[Slot.Movement] != null)
+        if (item.Batch != null || item.Key == Particles3D.Key || slots?[Slot.Movement] != null)
             return true;
         if (item.Materials != null)
             foreach (var m in item.Materials)
@@ -700,6 +703,26 @@ internal static class Math3D
 
     /// <summary>Mixes <paramref name="v"/> into hash <paramref name="h"/> (FNV-1a step).</summary>
     public static int Mix(int h, int v) => (h ^ v) * 16777619;
+
+    // Avoid emulated SIMD for the per-surface bounds and LOD tests in the browser.
+    internal static Vector3 CenterOf(Vector3 c, in Matrix4x4 m) =>
+#if BROWSER
+        new(c.X * m.M11 + c.Y * m.M21 + c.Z * m.M31 + m.M41,
+            c.X * m.M12 + c.Y * m.M22 + c.Z * m.M32 + m.M42,
+            c.X * m.M13 + c.Y * m.M23 + c.Z * m.M33 + m.M43);
+#else
+        Vector3.Transform(c, m);
+#endif
+
+    internal static float Length3(float x, float y, float z) =>
+#if BROWSER
+        MathF.Sqrt(x * x + y * y + z * z);
+#else
+        new Vector3(x, y, z).Length();
+#endif
+
+    internal static float MaxScale(in Matrix4x4 m) =>
+        MathF.Max(Length3(m.M11, m.M12, m.M13), MathF.Max(Length3(m.M21, m.M22, m.M23), Length3(m.M31, m.M32, m.M33)));
 
     /// <summary>
     /// <paramref name="a"/> times <paramref name="b"/>, as <c>a * b</c>, written out in floats: the WebAssembly interpreter
@@ -813,6 +836,7 @@ internal static class Math3D
 /// </summary>
 internal struct RenderItem
 {
+    public InstancedMesh3D Batch;
     public Scene3D Scene;
     public Matrix4x4[] Pose;
     /// <summary>Its pose the frame before, for motion blur (null = it was not there: no blur).</summary>
@@ -1100,6 +1124,7 @@ internal struct ShadowSettings
 /// <summary>How a control draws its objects: the look, and an outline around every shape.</summary>
 internal struct RenderStyle
 {
+    public bool DisableAutoInstance;
     public Look Look;
     /// <summary>Outline width in pixels (0 = none).</summary>
     public float Outline;

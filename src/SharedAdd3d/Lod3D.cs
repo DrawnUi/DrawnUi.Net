@@ -24,24 +24,27 @@ internal static class Lod3D
     /// <summary>How much the shading inputs count against moving the surface: normals, texture coordinates.</summary>
     static readonly float[] Weights = { 0.5f, 0.5f, 0.5f, 1, 1 };
 
-    static readonly ConditionalWeakTable<Scene3D, object> Started = new();
+    static readonly ConditionalWeakTable<Scene3D, Lazy<Task>> Started = new();
 
     /// <summary>
     /// Starts making the levels of the scene's primitives on a worker, once per scene. Skinned primitives get none:
     /// their joints move vertices the simplifier does not see.
     /// </summary>
-    public static void Start(Scene3D scene)
+    public static void Start(Scene3D scene) => _ = PrepareAsync(scene);
+
+    public static Task PrepareAsync(Scene3D scene) =>
+        Started.GetValue(scene, static s => new Lazy<Task>(() => BuildLevels(s))).Value;
+
+    static Task BuildLevels(Scene3D scene)
     {
-        if (Started.TryGetValue(scene, out _))
-            return;
-        Started.Add(scene, null);
         var jobs = new List<Primitive3D>();
         foreach (var mesh in scene.Meshes)
             foreach (var p in mesh)
                 if (p.Joints.Length == 0 && p.Indices.Length / 3 >= MinTriangles && p.Normals?.Length == p.Positions.Length)
                     jobs.Add(p);
-        if (jobs.Count > 0)
-            Task.Run(async () =>
+        if (jobs.Count == 0)
+            return Task.CompletedTask;
+        return Task.Run(async () =>
             {
                 foreach (var p in jobs)
                     try
@@ -107,6 +110,16 @@ internal static class Lod3D
     // ponytail: levels held by (scene, object key, node, primitive), never pruned: a few bytes per surface ever drawn.
     [ThreadStatic] static Dictionary<(Scene3D, int, int, int), int> _held;
 
+    // The interpreter boxes each member of a ValueTuple when hashing and comparing it.
+    sealed class SurfaceComparer : IEqualityComparer<(Scene3D Scene, int Key, int Node, int Primitive)>
+    {
+        public bool Equals((Scene3D Scene, int Key, int Node, int Primitive) x, (Scene3D Scene, int Key, int Node, int Primitive) y) =>
+            ReferenceEquals(x.Scene, y.Scene) && x.Key == y.Key && x.Node == y.Node && x.Primitive == y.Primitive;
+
+        public int GetHashCode((Scene3D Scene, int Key, int Node, int Primitive) x) =>
+            Math3D.Mix(Math3D.Mix(Math3D.Mix(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(x.Scene), x.Key), x.Node), x.Primitive);
+    }
+
     /// <summary>DRAWNUI_3D_DEBUG=nolod draws every surface in full (as DrawnUI for Rust's flag).</summary>
     static readonly bool Off = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("nolod") == true;
 
@@ -119,12 +132,17 @@ internal static class Lod3D
         var levels = p.Levels;
         if (Off || levels == null || levels.Length == 0 || item.Scene.Nodes[node].Skin >= 0)
             return 0;
-        var pose = item.Pose[node];
-        var at = Vector4.Transform(new Vector4(Vector3.Transform(p.Sphere.Center, pose), 1), vp);
-        var scale = MathF.Max(new Vector3(pose.M11, pose.M12, pose.M13).Length(), MathF.Max(new Vector3(pose.M21, pose.M22, pose.M23).Length(), new Vector3(pose.M31, pose.M32, pose.M33).Length()));
-        // System.Numerics: clip = point * vp, so clip x is vp's first column.
-        var perUnit = 0.5f * MathF.Max(w * new Vector3(vp.M11, vp.M21, vp.M31).Length(), h * new Vector3(vp.M12, vp.M22, vp.M32).Length()) / MathF.Max(MathF.Abs(at.W), 1e-6f);
-        _held ??= new();
+        ref readonly var pose = ref item.Pose[node];
+        // Orthographic cameras have constant clip W, independent of the object's position.
+        var clipW = vp.M44;
+        if (vp.M14 != 0 || vp.M24 != 0 || vp.M34 != 0)
+        {
+            var c = Math3D.CenterOf(p.Sphere.Center, pose);
+            clipW += c.X * vp.M14 + c.Y * vp.M24 + c.Z * vp.M34;
+        }
+        var scale = Math3D.MaxScale(pose);
+        var perUnit = 0.5f * MathF.Max(w * Math3D.Length3(vp.M11, vp.M21, vp.M31), h * Math3D.Length3(vp.M12, vp.M22, vp.M32)) / MathF.Max(MathF.Abs(clipW), 1e-6f);
+        _held ??= new(new SurfaceComparer());
         var key = (item.Scene, item.Key, node, prim);
         var level = Choose(levels, perUnit * scale, _held.TryGetValue(key, out var h0) ? h0 : 0);
         if (!shadow)

@@ -11,7 +11,7 @@ public partial class ShadersPage : SkiaLayer
     /// <summary>The large models and panoramas, served next to the gallery (not shipped inside the app).</summary>
     internal static readonly string Files = "https://add3d.drawnui.net/files/";
 
-    readonly List<(string Name, SkiaControl Screen, Button3D Tab, ActionOnTickAnimator Camera)> _screens = new();
+    readonly List<(string Name, SkiaScroll Screen, Button3D Tab, ActionOnTickAnimator Camera, Action Load)> _screens = new();
     readonly long _start = System.Diagnostics.Stopwatch.GetTimestamp();
     int _shown = -1;
 
@@ -50,27 +50,35 @@ public partial class ShadersPage : SkiaLayer
             }.WithRowDefinitions("Auto,*"),
         };
         // The order of the Rust example's tabs.
-        Add(tabs, screens, "Slots", SlotsScreen(), SlotsFrame);
-        Add(tabs, screens, "Lights", LightsScreen(), LightsFrame);
-        Add(tabs, screens, "Studio", StudioScreen(), _ => { });
-        Add(tabs, screens, "Street", StreetScreen(), StreetCamera);
-        Add(tabs, screens, "City", CityScreen(), CityCamera);
-        Add(tabs, screens, "Sunset", SunsetScreen(), SunsetCamera);
-        Add(tabs, screens, "Glow", GlowScreen(), GlowCamera);
-        Add(tabs, screens, "Motion", MotionScreen(), MotionFrame);
-        Add(tabs, screens, "Crowd", CrowdScreen(), CrowdFrame);
+        Add(tabs, screens, "Slots", SlotsScreen, SlotsFrame);
+        Add(tabs, screens, "Lights", LightsScreen, LightsFrame);
+        Add(tabs, screens, "Studio", StudioScreen, _ => { });
+        Add(tabs, screens, "Street", StreetScreen, StreetCamera);
+        Add(tabs, screens, "City", CityScreen, CityCamera);
+        Add(tabs, screens, "Sunset", SunsetScreen, SunsetCamera);
+        Add(tabs, screens, "Glow", GlowScreen, GlowCamera);
+        Add(tabs, screens, "Motion", MotionScreen, MotionFrame);
+        Add(tabs, screens, "Crowd", CrowdScreen, CrowdFrame);
         Show(0);
     }
 
-    void Add(SkiaRow tabs, SkiaLayer screens, string name, SkiaLayout content, Action<float> camera)
+    void Add(SkiaRow tabs, SkiaLayer screens, string name, Func<SkiaLayout> create, Action<float> camera)
     {
         var index = _screens.Count;
-        var screen = new SkiaScroll { VerticalOptions = LayoutOptions.Fill, IsVisible = false, Content = content };
+        var screen = new SkiaScroll { VerticalOptions = LayoutOptions.Fill, IsVisible = false };
         var tab = new Button3D(name, Theme.Quiet, 110) { AccessibilityRole = Aria.RoleTab }.OnTapped(_ => Show(index));
         tabs.AddSubView(tab);
         screens.AddSubView(screen);
-        _screens.Add((name, screen, tab, new ActionOnTickAnimator(screen, _ => camera(Seconds))));
-        camera(0);
+        void Load()
+        {
+            screen.Content = create();
+            camera(0);
+            _width = 0; // Include newly created views on the next measure at the same width.
+        }
+        _screens.Add((name, screen, tab, new ActionOnTickAnimator(screen, _ => camera(Seconds)), Load));
+        // In WebAssembly, decoding all the other tabs competes with the visible scene on the UI thread.
+        if (!OperatingSystem.IsBrowser())
+            Load();
     }
 
     /// <summary>Shows screen <paramref name="index"/>; the others stop.</summary>
@@ -81,8 +89,10 @@ public partial class ShadersPage : SkiaLayer
         _shown = index;
         for (var i = 0; i < _screens.Count; i++)
         {
-            var (_, screen, tab, camera) = _screens[i];
+            var (_, screen, tab, camera, load) = _screens[i];
             var on = i == index;
+            if (on && screen.Content == null)
+                load();
             screen.IsVisible = on;
             tab.Fill = on ? Theme.Accent : Theme.Quiet;
             tab.AccessibilityIsPressed = on;
@@ -97,7 +107,10 @@ public partial class ShadersPage : SkiaLayer
     internal void ProbeShow(string name) => Show(_screens.FindIndex(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase)));
 
     /// <summary>For <see cref="PerfProbe"/>: every 3D view of the shown screen has read its model.</summary>
-    internal bool ProbeReady => Models3D(_screens[_shown].Screen).All(m => m.LoadState == LoadState3D.Ready);
+    // Crowd uses a SkiaScene3D populated asynchronously, so it has no SkiaModel3D to wait for.
+    internal bool ProbeReady => _screens[_shown].Name == "Crowd"
+        ? _barrelReady && _crowdShown == _crowdAsked
+        : Models3D(_screens[_shown].Screen).All(m => m.LoadState == LoadState3D.Ready);
 
     static IEnumerable<SkiaModel3D> Models3D(SkiaControl control) =>
         (control is SkiaModel3D model ? new[] { model } : Enumerable.Empty<SkiaModel3D>())

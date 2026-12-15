@@ -215,6 +215,26 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>Texels a row of the joint texture holds (a joint matrix is 4 of them), and the rows it may have (the least every GL ES 3 device has).</summary>
     const int JointRow = 1024, JointRowsMax = 2048;
     uint _instanceBuffer, _jointTexture;
+
+    readonly List<(WeakReference<InstanceStream3D> Owner, uint Buffer)> _streams = new();
+
+    uint InstanceBuffer(InstanceStream3D stream)
+    {
+        for (int i = _streams.Count - 1; i >= 0; i--)
+        {
+            var (owner, id) = _streams[i];
+            if (!owner.TryGetTarget(out var live))
+            {
+                Gl.glDeleteBuffers(1, &id);
+                _streams.RemoveAt(i);
+            }
+            else if (live == stream)
+                return id;
+        }
+        var buffer = Buffer(ARRAY_BUFFER, stream.Rows);
+        _streams.Add((new(stream), buffer));
+        return buffer;
+    }
     int _jointHeight;
     float[] _instances = new float[InstanceFloats * 256];
     /// <summary>The skinned objects' joint matrices of the frame: where each (item, skin) starts (in joints), the floats, how many the texture holds.</summary>
@@ -225,6 +245,8 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The pass's instanced surfaces: per leading one its copies (start, count), the others count 0 (their leader draws them).</summary>
     /// <summary>Keyed by <see cref="SurfaceKey"/>.</summary>
     readonly Dictionary<long, (int Start, int Count)> _batch = new();
+    // Single-surface followers have nothing left to draw after batching.
+    bool[] _followers = Array.Empty<bool>();
 
     /// <summary>An item's surface as one number (a value-tuple key allocates per lookup on the WebAssembly interpreter).</summary>
     static long SurfaceKey(int item, int node, int primitive) => ((long)item << 40) | ((long)(uint)node << 20) | (uint)primitive;
@@ -243,6 +265,12 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The group of <paramref name="key"/> among the first <paramref name="groups"/>, or a new one (true).</summary>
     int GroupOf(in BatchKey key, ref int groups, out bool added)
     {
+        // Consecutive copies normally share one group. Avoid a dictionary lookup for each.
+        if (groups > 0 && BatchKey.Same(_groupKeys[groups - 1], key))
+        {
+            added = false;
+            return groups - 1;
+        }
         var hash = BatchKey.Hash(key);
         var head = _groupOf.TryGetValue(hash, out var g) ? g : -1;
         for (g = head; g >= 0; g = _groupNext[g])
@@ -453,11 +481,8 @@ internal sealed unsafe partial class Renderer3D
     {
         if (_programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, decls) = SlotTexts(slots);
-        // GL draws equal surfaces of many objects in one call.
-        const string Instancing = "#version 300 es\n#define DUI_INSTANCING\n";
-        vs = WithJoints(vs.Replace("#version 300 es\n", Instancing), GlJoints());
-        fs = fs.Replace("#version 300 es\n", Instancing);
+        var (vs, fs, decls) = SlotTexts(slots, instancing: true);
+        vs = WithJoints(vs, GlJoints());
         program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
         program.Id = Link(vs, fs, out program.Vs, out program.Fs);
         _programs[slots] = program;
@@ -1062,6 +1087,13 @@ internal sealed unsafe partial class Renderer3D
             ref readonly var item = ref items[o];
             Mix(ref h, RuntimeHelpers.GetHashCode(item.Scene));
             Mix(ref h, item.Blob ? 1 : 0);
+            if (item.Batch is { } batch)
+            {
+                Mix(ref h, RuntimeHelpers.GetHashCode(batch.Stream));
+                Mix(ref h, BitConverter.SingleToInt32Bits(batch.Offset));
+                Mix(ref h, BitConverter.SingleToInt32Bits(batch.Left));
+                Mix(ref h, BitConverter.SingleToInt32Bits(batch.Width));
+            }
             if (item.Pose != null)
                 Bits(ref h, MemoryMarshal.Cast<Matrix4x4, int>(item.Pose.AsSpan()));
             if (item.Hidden != null)
@@ -1781,10 +1813,10 @@ internal sealed unsafe partial class Renderer3D
                     Gl.glDepthMask(0);
                 }
                 // Equal surfaces of several objects: one instanced draw, led by the first of them.
-                _batched = !NoInstancing && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
+                _batched = !NoInstancing && !_style.DisableAutoInstance && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
                 for (var o = 0; o < count; o++)
                     // Snow and rain are never picked (a tap goes through them) and cast no shadow.
-                    if ((Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
+                    if ((!_batched || !_r._followers[o]) && (Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
                         DrawItem(o, items[o], blendPass);
             }
             Gl.glDisable(BLEND);
@@ -1833,11 +1865,15 @@ internal sealed unsafe partial class Renderer3D
             var r = _r;
             r._batch.Clear();
             r._groupOf.Clear();
+            if (r._followers.Length < count)
+                r._followers = new bool[count];
+            else
+                Array.Clear(r._followers, 0, count);
             var groups = 0;
             for (var o = 0; o < count; o++)
             {
                 ref readonly var item = ref items[o];
-                if (Kind != 0 && item.Key == Particles3D.Key || Kind == 3 && item.Blob)
+                if (item.Batch != null || Kind != 0 && item.Key == Particles3D.Key || Kind == 3 && item.Blob)
                     continue;
                 var scene = item.Scene;
                 var gpu = r.Model(scene);
@@ -1924,7 +1960,10 @@ internal sealed unsafe partial class Renderer3D
                         // The first value of an identity matrix carries where its joints start.
                         model.M11 = row;
                     }
-                    r._batch[SurfaceKey(o, i, k)] = (start, c == 0 ? group.Count : 0);
+                    if (c != 0 && scene.Nodes.Length == 1 && scene.Meshes[node.Mesh].Length == 1)
+                        r._followers[o] = true;
+                    else
+                        r._batch[SurfaceKey(o, i, k)] = (start, c == 0 ? group.Count : 0);
                     ref readonly var f = ref item.Field;
                     // GL reads the matrices by columns: the rows of GL's matrix are System.Numerics' columns. Written
                     // value by value: spans and copies cost more than the values on the WebAssembly interpreter.
@@ -2030,6 +2069,12 @@ internal sealed unsafe partial class Renderer3D
                     // Drawn by its group's leader.
                     (int Start, int Count) lead = default;
                     var instanced = _batched && r._batch.TryGetValue(SurfaceKey(o, i, k), out lead);
+                    if (item.Batch is { } batch)
+                    {
+                        if (Kind is 1 or 2) continue;
+                        instanced = true;
+                        lead = (0, batch.Count);
+                    }
                     if (instanced && lead.Count == 0)
                         continue;
                     if (_current != program)
@@ -2052,6 +2097,8 @@ internal sealed unsafe partial class Renderer3D
                         if (skinned)
                             fixed (Matrix4x4* j = r._joints)
                                 Gl.glUniformMatrix4fv(u.Joints, Math.Min(jointCount, GlJoints()), 0, (float*)j);
+                        if (item.Batch != null)
+                            model = item.Batch.Parameters;
                         Gl.glUniformMatrix4fv(u.Model, 1, 0, (float*)&model);
                         if (_velocity)
                         {
@@ -2150,7 +2197,7 @@ internal sealed unsafe partial class Renderer3D
                         // Per copy: its matrix's 3 rows, its color, its field place and (motion blur only) its
                         // matrix the frame before: (location, float in the copy) rows 7-9, color 10, field 15, before 11-14.
                         Gl.glUniform1i(u.Instanced, 1);
-                        Gl.glBindBuffer(ARRAY_BUFFER, r._instanceBuffer);
+                        Gl.glBindBuffer(ARRAY_BUFFER, item.Batch != null ? r.InstanceBuffer(item.Batch.Stream) : r._instanceBuffer);
                         void Attribute(uint at, int offset)
                         {
                             Gl.glEnableVertexAttribArray(at);
@@ -2162,7 +2209,9 @@ internal sealed unsafe partial class Renderer3D
                         Attribute(9, 8);
                         Attribute(10, 12);
                         Attribute(15, 16);
-                        if (_velocity)
+                        if (item.Batch != null)
+                            Attribute(11, 20);
+                        else if (_velocity)
                             for (var c = 0u; c < 4; c++)
                                 Attribute(11 + c, 20 + (int)c * 4);
                         Gl.glDrawElementsInstanced(TRIANGLES, indexCount, UNSIGNED_INT, indexAt, lead.Count);

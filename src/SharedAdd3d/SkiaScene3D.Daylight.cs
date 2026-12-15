@@ -245,7 +245,13 @@ public partial class SkiaScene3D
             _fieldTurn = Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ;
         }
         var m = _fieldTurn;
+#if BROWSER
+        // Rotation about X and the Y/Z swap leave X untouched.
+        m.M42 = o.Y * m.M22 - o.Y * m.M32 + o.Y;
+        m.M43 = o.Y * m.M23 - o.Y * m.M33;
+#else
         m.Translation = Vector3.TransformNormal(new Vector3(-o.X, o.Y, -o.Y), m) + new Vector3(o.X, o.Y, 0);
+#endif
         return m;
     }
 
@@ -266,7 +272,7 @@ public partial class SkiaScene3D
     internal ShadowQuality3D Quality => _surface?.Shadows.On == true ? _shadowQuality ?? Add3dSettings.Shadows : ShadowQuality3D.Off;
 
     /// <summary>The object gets a blob shadow: every object under Blob, under Maps those set so (<see cref="SetBlobShadow"/>), none under Off.</summary>
-    bool Blobbed(Object3D o) => Quality switch
+    bool Blobbed(Object3D o) => o.Batch == null && Quality switch
     {
         ShadowQuality3D.Blob => true,
         ShadowQuality3D.Maps => o.Blob,
@@ -335,8 +341,13 @@ public partial class SkiaScene3D
                 continue;
             first ??= o;
             var (a, b) = BoxOf(o);
+#if BROWSER
+            lo = new(MathF.Min(lo.X, a.X), MathF.Min(lo.Y, a.Y), MathF.Min(lo.Z, a.Z));
+            hi = new(MathF.Max(hi.X, b.X), MathF.Max(hi.Y, b.Y), MathF.Max(hi.Z, b.Z));
+#else
             lo = Vector3.Min(lo, a);
             hi = Vector3.Max(hi, b);
+#endif
         }
         return first == null ? null : (lo, hi, first);
     }

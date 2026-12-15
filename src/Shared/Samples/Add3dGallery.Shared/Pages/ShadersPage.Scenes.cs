@@ -31,9 +31,13 @@ public partial class ShadersPage
     static SkiaGradient Backdrop(Color top, Color bottom) => Sky([top, bottom], [0, 1]);
 
     /// <summary>A row of choices, one of them on: gold while on.</summary>
-    static SkiaRow Choices(string[] captions, int on, Action<int> apply, double width = 140)
+    static SkiaRow Choices(string[] captions, int on, Action<int> apply, double width = 140) =>
+        Choices(captions, on, apply, width, out _);
+
+    static SkiaRow Choices(string[] captions, int on, Action<int> apply, double width, out Action<int> select)
     {
         var buttons = new Button3D[captions.Length];
+        select = Pick;
         void Pick(int index)
         {
             for (var i = 0; i < buttons.Length; i++)
@@ -352,14 +356,31 @@ public partial class ShadersPage
 
     SkiaScene3D _crowd;
     static readonly Vector2 Yard = new(1000, 520);
-    static readonly int[] Counts = { 500, 2000, 5000 };
+    static readonly int[] Counts = { 500, 2000, 5000, 10000 };
     const float Pan = 24;
     /// <summary>Barrel tints over the file's blue paint: as painted, faded, darker, rusty, sun-bleached.</summary>
     static readonly Color[] Tints = { Colors.White, Color.FromRgb(226, 230, 236), Color.FromRgb(170, 176, 190), Color.FromRgb(236, 206, 180), Color.FromRgb(214, 234, 255) };
 
+    enum CrowdMode { Instanced, Automatic, Individual }
+    CrowdMode _crowdMode;
+    Action<int> _chooseMode, _chooseCount;
     int _crowdAsked = 2000, _crowdShown;
+    (string Name, float X, float Y)[] _individual = [];
+
+    internal void ProbeCrowd(string mode)
+    {
+        _chooseCount(Array.IndexOf(Counts, 5000));
+        _chooseMode((int)(mode switch
+        {
+            "crowd-individual" => CrowdMode.Individual,
+            "crowd-auto" => CrowdMode.Automatic,
+            _ => CrowdMode.Instanced,
+        }));
+    }
+
     bool _barrelReady;
-    readonly List<(string Name, float X, float Y)> _placed = new();
+    InstancedMesh3D _barrels;
+    float _pan;
     float _crowdLast = -1;
     uint _seed = 0x9E3779B9;
 
@@ -389,32 +410,51 @@ public partial class ShadersPage
         var count = _crowdAsked;
         if (_crowdShown != count)
         {
+            _seed = 0x9E3779B9;
             _crowd.ClearObjects();
-            _placed.Clear();
+            _crowd.AutoInstance = _crowdMode != CrowdMode.Individual;
+            var copies = new MeshInstance3D[count];
             var (across, cell, span) = Grid(count);
             var step = span / across;
             for (var i = 0; i < count; i++)
             {
-                var name = $"b{i}";
                 var x = i % across * step + step * ((Random01() - 0.5f) * 0.3f) - cell * 0.5f;
                 var y = i / across * cell + cell * (0.7f + (Random01() - 0.5f) * 0.3f);
-                _crowd.Add(name, "barrel", x, y, cell * 0.95f);
-                _crowd.SetFacing(name, Random01() * 360);
-                _crowd.SetMaterialColor(name, "barrel_03", Tints[(int)(Random01() * Tints.Length) % Tints.Length]);
-                _placed.Add((name, x, y));
+                copies[i] = new(x, y, cell * 0.95f, Random01() * 360, Tints[(int)(Random01() * Tints.Length) % Tints.Length]);
             }
+            if (_crowdMode == CrowdMode.Instanced)
+            {
+                _individual = [];
+                _barrels = _crowd.AddInstances("yard", "barrel", copies);
+            }
+            else
+            {
+                _barrels = null;
+                _individual = new (string, float, float)[count];
+                for (int i = 0; i < count; i++)
+                {
+                    var b = copies[i];
+                    var name = $"b{i}";
+                    _crowd.Add(name, "barrel", b.X, b.Y, b.Size);
+                    _crowd.SetFacing(name, b.Facing);
+                    _crowd.SetMaterialColor(name, "barrel_03", b.Color);
+                    _individual[i] = (name, b.X, b.Y);
+                }
+            }
+            _pan = 0;
             _crowdShown = count;
         }
         var (_, cellSize, spanWidth) = Grid(count);
-        for (var i = 0; i < _placed.Count; i++)
-        {
-            var (name, x, y) = _placed[i];
-            x += Pan * dt;
-            if (x > Yard.X + cellSize * 0.5f)
-                x -= spanWidth;
-            _placed[i] = (name, x, y);
-            _crowd.SetPosition(name, x, y);
-        }
+        _pan = (_pan + Pan * dt) % spanWidth;
+        var left = -cellSize * 0.5f;
+        if (_barrels != null)
+            _barrels.PanX(_pan, left, spanWidth);
+        else
+            foreach (var (name, x, y) in _individual)
+            {
+                var at = x + _pan;
+                _crowd.SetPosition(name, at - spanWidth * MathF.Floor((at - left) / spanWidth), y);
+            }
     }
 
     SkiaLayout CrowdScreen()
@@ -423,10 +463,18 @@ public partial class ShadersPage
         {
             if (await Fetch("barrel-ac47c9c9a3.glb") is not { } bytes)
                 return;
-            MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(async () =>
             {
-                _crowd.Model("barrel", bytes);
-                _barrelReady = true;
+                try
+                {
+                    _crowd.Model("barrel", bytes);
+                    await _crowd.PrepareLevelsAsync("barrel");
+                    _barrelReady = true;
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"[Scenes] barrel preparation failed: {e.Message}");
+                }
             });
         });
         return Screen("Crowd",
@@ -446,11 +494,16 @@ public partial class ShadersPage
                 HorizontalOptions = LayoutOptions.Center,
                 Children =
                 {
-                    Choices(Counts.Select(c => $"{c} barrels").ToArray(), 1, i => _crowdAsked = Counts[i], 150),
+                    Choices(["Instanced", "Auto", "Individual"], 0, i =>
+                    {
+                        _crowdMode = (CrowdMode)i;
+                        _crowdShown = 0;
+                    }, 94, out _chooseMode),
+                    Choices(Counts.Select(c => c.ToString()).ToArray(), 1, i => _crowdAsked = Counts[i], 68, out _chooseCount),
                     Toggle("Ambient occlusion", false, on => _crowd.AmbientOcclusion = on ? new AmbientOcclusion(0.02f, 1.2f) : null, 190).CenterX(),
                 }
             },
-            "Steel barrel, Poly Haven (CC0). Copies of one model are drawn together, one call for all of them.");
+            "Instanced uses one GPU buffer. Auto groups separate objects. Individual draws each barrel separately. Steel barrel by Poly Haven (CC0).");
     }
 
     #endregion

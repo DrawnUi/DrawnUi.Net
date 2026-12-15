@@ -10,6 +10,8 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal static class Renderer3D
 {
+    public static void Show(SKCanvas canvas, SKImage image, float x, float y, int w, int h) { }
+
     public static SKImage? Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h) => null;
 
     /// <summary>No GPU here: every pick is left to the CPU (Taken stays null).</summary>

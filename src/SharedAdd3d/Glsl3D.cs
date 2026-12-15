@@ -84,12 +84,20 @@ internal static unsafe class Glsl3D
     [DllImport(Library)]
     static extern void dui_glsl_free(byte* p, nuint len);
 
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || ADD3D_TESTS
     [DllImport(Library)]
     static extern int dui_glsl_translate_msl(byte* vs, nuint vsLen, byte* fs, nuint fsLen, byte* cache, nuint cacheLen, byte** output, nuint* outputLen);
 
     /// <summary>The program of these two texts in MSL, as <see cref="Translate"/>.</summary>
-    public static Program TranslateMsl(string vs, string fs, string cacheDir) => Call(vs, fs, cacheDir, true);
+    public static Program TranslateMsl(string vs, string fs, string cacheDir)
+    {
+        // std140 gives each scalar array element a 16-byte stride. The MSL writer
+        // emits packed arrays instead, shifting every later uniform by 48 bytes.
+        // Both shadow pairs support the same [s] indexing as two-lane vectors.
+        fs = fs.Replace("int u_shadow_light[2]", "ivec2 u_shadow_light")
+               .Replace("float u_shadow_bias[2]", "vec2 u_shadow_bias");
+        return Call(vs, fs, cacheDir, true);
+    }
 #endif
 
     /// <summary>
@@ -108,7 +116,7 @@ internal static unsafe class Glsl3D
         int code;
         fixed (byte* pv = v, pf = f, pc = c)
         {
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || ADD3D_TESTS
             if (msl)
                 code = dui_glsl_translate_msl(pv, (nuint)v.Length, pf, (nuint)f.Length, pc, (nuint)(c?.Length ?? 0), &output, &length);
             else

@@ -11,12 +11,16 @@ namespace DrawnUi.Net.Tests.Add3d;
 /// </summary>
 public class VulkanTranslateTests
 {
+    static bool HasMsl;
+
     static bool Loaded()
     {
         var path = Environment.GetEnvironmentVariable("DRAWNUI_GLSL_LIB");
         if (string.IsNullOrEmpty(path) || !File.Exists(path))
             return false;
-        NativeLibrary.SetDllImportResolver(typeof(Glsl3D).Assembly, (name, _, _) => name == Glsl3D.Library ? NativeLibrary.Load(path) : IntPtr.Zero);
+        var handle = NativeLibrary.Load(path);
+        HasMsl = NativeLibrary.TryGetExport(handle, "dui_glsl_translate_msl", out _);
+        NativeLibrary.SetDllImportResolver(typeof(Glsl3D).Assembly, (name, _, _) => name == Glsl3D.Library ? handle : IntPtr.Zero);
         return true;
     }
 
@@ -83,6 +87,52 @@ public class VulkanTranslateTests
         Assert.True(program.Blocks[Glsl3D.Draw].TryGet("u_instanced", out _));
         Assert.Equal("u_field_one", program.FieldName);
         Assert.True(program.Instances);
+    }
+
+    [Fact]
+    public void Metal_surface_shaders_enable_instancing_in_both_stages()
+    {
+        foreach (var slots in new[] { Slots.Empty, Slots.Empty.Variant(false, 1), Slots.Empty.Variant(true, 2) })
+        {
+            var (vs, fs, _) = Programs3D.MetalTexts(slots);
+            Assert.StartsWith("#version 300 es\n#define DUI_INSTANCING\n", vs);
+            Assert.StartsWith("#version 300 es\n#define DUI_INSTANCING\n", fs);
+            var flag = vs.IndexOf("uniform bool u_instanced;", StringComparison.Ordinal);
+            Assert.True(flag >= 0 && flag < vs.IndexOf("#define u_field ", StringComparison.Ordinal));
+            Assert.Contains("layout(location=6) flat out vec3 v_ifield;", vs);
+            Assert.Contains("layout(location=7) flat in vec4 v_icolor;", fs);
+            if (!Library.Value || !HasMsl)
+                continue;
+            var program = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, Programs3D.MaxJoints), fs, null);
+            Assert.True(program.Instances);
+            Assert.Equal("u_field_one", program.FieldName);
+            Assert.Contains("a_i_row0", program.VsMsl);
+        }
+    }
+
+    [Fact]
+    public void Metal_shadow_pairs_preserve_the_layout_of_slot_uniforms()
+    {
+        if (!Library.Value || !HasMsl)
+            return;
+        var glow = Slots.Empty.Set(Slot.Glow, "uniform float2 iResolution;\nhalf4 main(float2 p) { return half4(p / iResolution, 0.0, 1.0); }");
+        var (vs, fs, _) = Programs3D.MetalTexts(glow);
+        var program = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, Programs3D.MaxJoints), fs, null);
+        Assert.True(program.Blocks[Glsl3D.FsBlock].TryGet("iResolution", out _));
+        CheckShadowPairs(program);
+        CheckShadowPairs(Glsl3D.TranslateMsl(Programs3D.GroundVs, Programs3D.GroundFs, null));
+    }
+
+    static void CheckShadowPairs(Glsl3D.Program program)
+    {
+        var block = program.Blocks[Glsl3D.FsBlock];
+        Assert.True(block.TryGet("u_shadow_light", out var light));
+        Assert.True(block.TryGet("u_shadow_bias", out var bias));
+        Assert.Equal((true, 2u, 1u), (light.Int, light.Rows, light.Count));
+        Assert.Equal((false, 2u, 1u), (bias.Int, bias.Rows, bias.Count));
+        Assert.Equal(light.Offset + 8, bias.Offset);
+        Assert.Contains("int2 u_shadow_light;", program.FsMsl);
+        Assert.Contains("float2 u_shadow_bias;", program.FsMsl);
     }
 
     [Fact]

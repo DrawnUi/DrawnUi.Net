@@ -34,6 +34,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         public string Name;
         public ModelEntry Model;
+        public InstancedMesh3D Batch;
         public float X, Y, Size, Facing;
         public bool Visible = true;
         public Player3D Player;
@@ -49,6 +50,14 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         /// <summary>Its box in field space this frame (<see cref="BoxOf"/>), made in frame <see cref="BoxFrame"/>.</summary>
         public Vector3 BoxLo, BoxHi;
         public int BoxFrame;
+#if BROWSER
+        // Panning changes only the translation. Keep the model transform and
+        // its field-space bounds at the origin between interpreter frames.
+        public float CachedTilt = float.NaN, CachedSize, CachedFacing;
+        public Matrix4x4 AtOrigin;
+        public Vector3 OriginLo, OriginHi;
+        public bool HasBounds;
+#endif
     }
 
     /// <summary>Counts renders: an object's box is made once per render however many shadows ask for it.</summary>
@@ -57,12 +66,26 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>The object's model box placed in field space, made once per render (the shadows read it per object).</summary>
     (Vector3 Lo, Vector3 Hi) BoxOf(Object3D o)
     {
+        if (o.Batch != null)
+            return o.Batch.Bounds();
         if (o.BoxFrame != _boxFrame)
         {
+#if BROWSER
+            if (!o.HasBounds)
+            {
+                // Placement and FieldSpace have already prepared both turns in Render.
+                Math3D.Multiply(in o.AtOrigin, in _fieldTurn, out var m);
+                (o.OriginLo, o.OriginHi) = Shadows3D.Moved(m, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+                o.HasBounds = true;
+            }
+            o.BoxLo = new(o.OriginLo.X + o.X, o.OriginLo.Y + o.Y, o.OriginLo.Z);
+            o.BoxHi = new(o.OriginHi.X + o.X, o.OriginHi.Y + o.Y, o.OriginHi.Z);
+#else
             var placement = Placement(o);
             var field = FieldSpace(o);
             Math3D.Multiply(in placement, in field, out var m);
             (o.BoxLo, o.BoxHi) = Shadows3D.Moved(m, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+#endif
             o.BoxFrame = _boxFrame;
         }
         return (o.BoxLo, o.BoxHi);
@@ -100,6 +123,15 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Update();
         }
     }
+
+    /// <summary>Combine compatible regular objects into instanced draws. Explicit
+    /// InstancedMesh3D batches always use their own stream.</summary>
+    public bool AutoInstance
+    {
+        get => _autoInstance;
+        set { _autoInstance = value; Update(); }
+    }
+    bool _autoInstance = true;
 
     /// <summary>How objects are drawn: Lit (default), Toon or Flat.</summary>
     public Look Look
@@ -203,6 +235,15 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         return this;
     }
 
+    /// <summary>Prepare a registered model's levels of detail before displaying a large
+    /// population. This avoids drawing every copy at full resolution on the first frame.</summary>
+    public Task PrepareLevelsAsync(string model)
+    {
+        var entry = _models.Find(m => m.Name == model)
+            ?? throw new ArgumentException("Register the model first.", nameof(model));
+        return Lod3D.PrepareAsync(entry.Scene);
+    }
+
     /// <summary>A model made in code (<see cref="Model3D"/>) objects can be made of, by name.</summary>
     public SkiaScene3D Model(string name, Model3D model)
     {
@@ -292,7 +333,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Moves an object: where it stands, in the layer's points.</summary>
     public bool SetPosition(string name, float x, float y)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.X = x;
         o.Y = y;
@@ -303,7 +344,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Turns an object around its vertical axis, degrees (0 = facing the player, 90 = to the right).</summary>
     public bool SetFacing(string name, float degrees)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.Facing = degrees;
         Update();
@@ -313,7 +354,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>An object's height in points.</summary>
     public bool SetSize(string name, float size)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.Size = size;
         Update();
@@ -328,7 +369,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// </summary>
     public bool SetBlobShadow(string name, bool on)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.Blob = on;
         Update();
@@ -365,7 +406,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Recolors one material of one object; null = the file's color.</summary>
     public bool SetMaterialColor(string name, string material, Color color)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         var i = o.Model.Scene.MaterialNamed(material);
         if (i < 0)
@@ -497,6 +538,27 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>The object's place in the layer: points, y down on the field, nearer the lower it stands.</summary>
     Matrix4x4 Placement(Object3D o)
     {
+#if BROWSER
+        if (o.CachedTilt != _tilt || o.CachedSize != o.Size || o.CachedFacing != o.Facing)
+        {
+            o.CachedTilt = _tilt;
+            o.CachedSize = o.Size;
+            o.CachedFacing = o.Facing;
+            o.AtOrigin = AtOrigin(o);
+            o.HasBounds = false;
+        }
+        var b = o.AtOrigin;
+#else
+        var b = AtOrigin(o);
+#endif
+        b.M41 += o.X;
+        b.M42 -= o.Y;
+        b.M43 += o.Y;
+        return b;
+    }
+
+    Matrix4x4 AtOrigin(Object3D o)
+    {
         var scale = o.Size / o.Model.Height;
         // translate(-anchor) * scale * rotateY(facing) * rotateX(tilt) * translate(x, -y, y), multiplied in floats
         var m = Matrix4x4.CreateScale(scale);
@@ -507,9 +569,6 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var rx = Matrix4x4.CreateRotationX(Math3D.Radians(_tilt));
         Math3D.Multiply(in m, in ry, out var a);
         Math3D.Multiply(in a, in rx, out var b);
-        b.M41 += o.X;
-        b.M42 -= o.Y;
-        b.M43 += o.Y;
         return b;
     }
 
@@ -549,6 +608,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         foreach (var o in _objects)
         {
             if (!o.Visible)
+                continue;
+            if (o.Batch != null)
                 continue;
             Pose(o);
             var scene = o.Model.Scene;
@@ -628,14 +689,18 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             var o = _objects[k];
             if (!o.Visible)
                 continue;
-            Pose(o);
+            if (o.Batch != null)
+                PrepareInstances(o);
+            else
+                Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
+            _items[count++] = new RenderItem { Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
         }
         scale = MathF.Max(scale, 0.1f);
         var viewProj = Camera(w / scale, h / scale);
         var style = DaylightStyle(_outlineWidth * scale, count, w, h, viewProj);
+        style.DisableAutoInstance = !_autoInstance;
         // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
         var pick = _picks.Next(w, h);
         style.Pick = pick;

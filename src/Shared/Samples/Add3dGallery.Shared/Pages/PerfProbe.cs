@@ -95,7 +95,9 @@ public static class PerfProbe
             Tour(0);
             return;
         }
-        if (_mode.StartsWith("city-") || _mode is "city" or "sunset" or "cityplussunset" or "slots" or "lights" or "studio" or "street" or "glow" or "motion" or "crowd")
+        // Repeat the same seeded 5,000-barrel yard with each submission path.
+        var crowd = _mode is "crowd-instanced" or "crowd-auto" or "crowd-individual";
+        if (crowd || _mode.StartsWith("city-") || _mode is "city" or "sunset" or "cityplussunset" or "slots" or "lights" or "studio" or "street" or "glow" or "motion" or "crowd")
         {
             IDrawnBase parent = _page.Parent;
             while (parent is SkiaControl control && parent is not GalleryRoot)
@@ -104,7 +106,9 @@ public static class PerfProbe
             // city-<stage>: the City with one stage off (noshadow, nofog, noaa, notone, half), to find where its frame goes
             var tweak = _mode.StartsWith("city-") ? _mode[5..] : null;
             var first = _mode == "cityplussunset" || tweak != null ? "city" : _mode;
-            var scenes = ((GalleryRoot)parent).ProbeScenes(first);
+            var scenes = ((GalleryRoot)parent).ProbeScenes(crowd ? "crowd" : first);
+            if (crowd)
+                scenes.ProbeCrowd(_mode);
             // the city is 15 MB from the web: measured once it is read and drawn
             void Wait()
             {
