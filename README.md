@@ -101,6 +101,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Android (Vulkan): up to 24% more frames per second on GPU-heavy screens
   * Shader effects on uncached controls draw over the control's own area, the same as on cached ones
   * ShaderDoubleTexturesEffect reads the image from PrimarySource on every frame
+  * A cache too big for the phone's GPU is named in the log once, with the setting that keeps scrolling at full speed (UseCache = Operations for tall scroll content)
   * Blazor WebAssembly and DrawnUi.Web: a key your app uses no longer also triggers the browser's own action (KeyboardManager.MarkKeyHandled, LastKeyUsed)
   * Blazor and WebAssembly starter projects (tpls/Blazor, tpls/Wasm in the repo): users get your new version without clearing the cache. The app reloads once after a deploy, or shows a "New version available" bar with Reload. Settings saved in the app survive reloads
   * WebAssembly app template: the page fits the phone screen, above the browser's bottom bar
