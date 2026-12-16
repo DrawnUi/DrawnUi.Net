@@ -56,10 +56,37 @@ public class DrawnUiWindow : GameWindow
         _gestures = new DesktopGestureHandler(canvas);
     }
 
+    /// <summary>
+    /// Windows: draw through ANGLE (OpenGL ES 3 on Direct3D 11) instead of the desktop OpenGL driver, when libEGL.dll
+    /// and libGLESv2.dll are next to the app. Many separate draws cost far less there than in desktop GL drivers.
+    /// Set to false before the first window to use the desktop OpenGL driver. Also off with DRAWNUI_ANGLE=0.
+    /// </summary>
+    public static bool UseAngle { get; set; } = Environment.GetEnvironmentVariable("DRAWNUI_ANGLE") != "0";
+
+    /// <summary>True when this process draws through ANGLE (set when the first window is made).</summary>
+    public static bool IsAngle { get; private set; }
+
     private static NativeWindowSettings HideUntilCentered(NativeWindowSettings s)
     {
         s.StartVisible = false;
+        if (UseAngle && OperatingSystem.IsWindows() && AngleLibrariesPresent())
+        {
+            // GLFW makes the context through EGL; ANGLE draws it with Direct3D 11
+            GLFW.InitHint(InitHintANGLEPlatformType.ANGLEPlatformType, ANGLEPlatformType.D3D11);
+            GLFW.WindowHint(WindowHintContextApi.ContextCreationApi, ContextApi.EglContextApi);
+            s.API = ContextAPI.OpenGLES;
+            s.APIVersion = new Version(3, 0);
+            s.Profile = ContextProfile.Any;
+            s.Flags &= ~ContextFlags.ForwardCompatible;
+            IsAngle = true;
+        }
         return s;
+    }
+
+    private static bool AngleLibrariesPresent()
+    {
+        var dir = AppContext.BaseDirectory;
+        return File.Exists(Path.Combine(dir, "libEGL.dll")) && File.Exists(Path.Combine(dir, "libGLESv2.dll"));
     }
 
     protected override void OnLoad()
@@ -85,8 +112,11 @@ public class DrawnUiWindow : GameWindow
 
         GL.ClearColor(0.07f, 0.08f, 0.11f, 1f);
 
-        var glInterface = GRGlInterface.Create();
+        var glInterface = IsAngle
+            ? GRGlInterface.CreateGles(name => GLFW.GetProcAddress(name))
+            : GRGlInterface.Create();
         _grContext = GRContext.CreateGl(glInterface);
+        Super.Log($"[OpenTK] {GL.GetString(StringName.Version)}");
 
         _drawable = new GpuDrawable { GRContext = _grContext };
         _canvas.ConnectDesktopDrawable(_drawable);

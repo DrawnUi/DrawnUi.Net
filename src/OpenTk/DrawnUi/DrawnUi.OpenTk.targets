@@ -1,0 +1,16 @@
+<Project>
+    <!-- Windows: ANGLE (libEGL.dll, libGLESv2.dll) for the app's architecture, next to its exe, where DrawnUiWindow looks for it -->
+    <PropertyGroup>
+        <_DrawnUiAngleRid Condition="$(RuntimeIdentifier.EndsWith('arm64')) Or ('$(RuntimeIdentifier)' == '' And '$(PlatformTarget)' == 'ARM64')">win-arm64</_DrawnUiAngleRid>
+        <_DrawnUiAngleRid Condition="'$(_DrawnUiAngleRid)' == '' And ($(RuntimeIdentifier.EndsWith('x86')) Or '$(PlatformTarget)' == 'x86')">win-x86</_DrawnUiAngleRid>
+        <_DrawnUiAngleRid Condition="'$(_DrawnUiAngleRid)' == ''">win-x64</_DrawnUiAngleRid>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' == '' Or $(RuntimeIdentifier.StartsWith('win'))">
+        <None Include="$(MSBuildThisFileDirectory)..\runtimes\$(_DrawnUiAngleRid)\native\libEGL.dll;$(MSBuildThisFileDirectory)..\runtimes\$(_DrawnUiAngleRid)\native\libGLESv2.dll">
+            <Link>%(Filename)%(Extension)</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <Visible>false</Visible>
+            <Pack>false</Pack>
+        </None>
+    </ItemGroup>
+</Project>
