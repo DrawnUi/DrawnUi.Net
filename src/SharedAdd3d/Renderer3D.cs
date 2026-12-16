@@ -99,6 +99,8 @@ internal sealed unsafe partial class Renderer3D
         public float LastRough = float.NaN, LastCut = float.NaN, LastNormalScale = float.NaN, LastMetal = float.NaN, LastOcclusion = float.NaN;
         public int LastMaps = int.MinValue, LastMaterial = int.MinValue;
         public Vector3 LastEmissive = new(float.NaN);
+        public Matrix4x4 LastField = new(float.NaN, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        public Vector4 LastMouse = new(float.NaN);
     }
 
     /// <summary>One model on the GPU: per mesh, per primitive its vertex array and index count; its textures.</summary>
@@ -2113,14 +2115,16 @@ internal sealed unsafe partial class Renderer3D
                         // Blended surfaces leave the move and depth of what is under them.
                         if (_second != 0)
                             Gl.glUniform1i(u.Velocity, blendPass ? 0 : _second);
-                        if (u.Mouse >= 0)
+                        if (u.Mouse >= 0 && item.Mouse != program.LastMouse)
                         {
                             var mouse = item.Mouse;
+                            program.LastMouse = mouse;
                             Gl.glUniform4fv(u.Mouse, 1, (float*)&mouse);
                         }
-                        if (u.Field >= 0)
+                        if (u.Field >= 0 && item.Field != program.LastField)
                         {
                             var field = item.Field;
+                            program.LastField = field;
                             Gl.glUniformMatrix4fv(u.Field, 1, 0, (float*)&field);
                         }
                     }
