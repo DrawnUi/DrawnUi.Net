@@ -58,10 +58,10 @@ public class DrawnUiWindow : GameWindow
 
     /// <summary>
     /// Windows: draw through ANGLE (OpenGL ES 3 on Direct3D 11) instead of the desktop OpenGL driver, when libEGL.dll
-    /// and libGLESv2.dll are next to the app. Many separate draws cost far less there than in desktop GL drivers.
-    /// Set to false before the first window to use the desktop OpenGL driver. Also off with DRAWNUI_ANGLE=0.
+    /// and libGLESv2.dll are next to the app.
+    /// Off by default (the desktop OpenGL driver); set to true before the first window, or DRAWNUI_ANGLE=1, to use it.
     /// </summary>
-    public static bool UseAngle { get; set; } = Environment.GetEnvironmentVariable("DRAWNUI_ANGLE") != "0";
+    public static bool UseAngle { get; set; } = Environment.GetEnvironmentVariable("DRAWNUI_ANGLE") == "1";
 
     /// <summary>True when this process draws through ANGLE (set when the first window is made).</summary>
     public static bool IsAngle { get; private set; }
