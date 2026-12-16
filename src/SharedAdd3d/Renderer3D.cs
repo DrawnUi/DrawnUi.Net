@@ -81,6 +81,9 @@ internal sealed unsafe partial class Renderer3D
     sealed class Program3D
     {
         public uint Id, Vs, Fs;
+        /// <summary>The same program without the per-copy inputs (<c>DUI_INSTANCING</c>), for surfaces drawn one at a time:
+        /// ANGLE (D3D11) fetches every declared vertex input per vertex, even one whose array is off. Started with this one.</summary>
+        public Program3D Single;
         public bool Ready;
         /// <summary>Why it did not compile; null = it did (or is not built yet).</summary>
         public string Error;
@@ -487,6 +490,10 @@ internal sealed unsafe partial class Renderer3D
         vs = WithJoints(vs, GlJoints());
         program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
         program.Id = Link(vs, fs, out program.Vs, out program.Fs);
+        var (vs1, fs1, decls1) = SlotTexts(slots);
+        var single = new Program3D { Decls = decls1, Blend = program.Blend };
+        single.Id = Link(WithJoints(vs1, GlJoints()), fs1, out single.Vs, out single.Fs);
+        program.Single = single;
         _programs[slots] = program;
         return program;
     }
@@ -502,6 +509,8 @@ internal sealed unsafe partial class Renderer3D
     static Program3D Finish(Program3D p)
     {
         p.Ready = true;
+        if (p.Single != null && Finish(p.Single).Error != null)
+            p.Single = null;
         int ok;
         Gl.glGetProgramiv(p.Id, LINK_STATUS, &ok);
         if (ok == 0)
@@ -2079,6 +2088,8 @@ internal sealed unsafe partial class Renderer3D
                     }
                     if (instanced && lead.Count == 0)
                         continue;
+                    if (!instanced && program.Single != null)
+                        program = program.Single;
                     if (_current != program)
                     {
                         Use(program);
