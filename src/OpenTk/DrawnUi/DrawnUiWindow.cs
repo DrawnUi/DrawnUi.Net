@@ -57,19 +57,30 @@ public class DrawnUiWindow : GameWindow
     }
 
     /// <summary>
-    /// Windows: draw through ANGLE (OpenGL ES 3 on Direct3D 11) instead of the desktop OpenGL driver, when libEGL.dll
-    /// and libGLESv2.dll are next to the app.
-    /// Off by default (the desktop OpenGL driver); set to true before the first window, or DRAWNUI_ANGLE=1, to use it.
+    /// The GPU backend the window asks for, read when the first window is made. <see cref="GpuBackend.Auto"/>: ANGLE
+    /// (OpenGL ES 3 on Direct3D 11) on Windows when it works there, otherwise the desktop OpenGL driver; desktop OpenGL
+    /// on other systems. A request that cannot be met falls back to desktop OpenGL. Overridden by the environment
+    /// variable DRAWNUI_GL=angle|opengl. The backend in use is <see cref="ActualBackend"/>.
     /// </summary>
-    public static bool UseAngle { get; set; } = Environment.GetEnvironmentVariable("DRAWNUI_ANGLE") == "1";
+    public static GpuBackend Backend { get; set; } = GpuBackend.Auto;
 
-    /// <summary>True when this process draws through ANGLE (set when the first window is made).</summary>
-    public static bool IsAngle { get; private set; }
+    /// <summary>The backend this process draws with, set when the first window is made.</summary>
+    public static GpuBackend ActualBackend { get; private set; } = GpuBackend.OpenGL;
+
+    private static bool IsAngle => ActualBackend == GpuBackend.Angle;
 
     private static NativeWindowSettings HideUntilCentered(NativeWindowSettings s)
     {
         s.StartVisible = false;
-        if (UseAngle && OperatingSystem.IsWindows() && AngleLibrariesPresent())
+
+        var requested = Environment.GetEnvironmentVariable("DRAWNUI_GL")?.ToLowerInvariant() switch
+        {
+            "angle" => GpuBackend.Angle,
+            "opengl" or "native" => GpuBackend.OpenGL,
+            _ => Backend,
+        };
+
+        if (requested != GpuBackend.OpenGL && OperatingSystem.IsWindows() && AngleWorks())
         {
             // GLFW makes the context through EGL; ANGLE draws it with Direct3D 11
             GLFW.InitHint(InitHintANGLEPlatformType.ANGLEPlatformType, ANGLEPlatformType.D3D11);
@@ -78,15 +89,41 @@ public class DrawnUiWindow : GameWindow
             s.APIVersion = new Version(3, 0);
             s.Profile = ContextProfile.Any;
             s.Flags &= ~ContextFlags.ForwardCompatible;
-            IsAngle = true;
+            ActualBackend = GpuBackend.Angle;
+        }
+        else
+        {
+            if (requested == GpuBackend.Angle)
+                Super.Log("[OpenTK] ANGLE not available, desktop OpenGL instead");
+            ActualBackend = GpuBackend.OpenGL;
         }
         return s;
     }
 
-    private static bool AngleLibrariesPresent()
+    /// <summary>libEGL / libGLESv2 next to the app load and their EGL display initializes (Direct3D 11 is there).</summary>
+    private static unsafe bool AngleWorks()
     {
         var dir = AppContext.BaseDirectory;
-        return File.Exists(Path.Combine(dir, "libEGL.dll")) && File.Exists(Path.Combine(dir, "libGLESv2.dll"));
+        if (!File.Exists(Path.Combine(dir, "libGLESv2.dll"))
+            || !System.Runtime.InteropServices.NativeLibrary.TryLoad(Path.Combine(dir, "libEGL.dll"), out var egl))
+            return false;
+        try
+        {
+            var getDisplay = (delegate* unmanaged<nint, nint>)System.Runtime.InteropServices.NativeLibrary.GetExport(egl, "eglGetDisplay");
+            var initialize = (delegate* unmanaged<nint, int*, int*, uint>)System.Runtime.InteropServices.NativeLibrary.GetExport(egl, "eglInitialize");
+            var terminate = (delegate* unmanaged<nint, uint>)System.Runtime.InteropServices.NativeLibrary.GetExport(egl, "eglTerminate");
+            var display = getDisplay(0);
+            int major, minor;
+            if (display == 0 || initialize(display, &major, &minor) == 0)
+                return false;
+            terminate(display);
+            return true;
+        }
+        catch (Exception e)
+        {
+            Super.Log($"[OpenTK] ANGLE: {e.Message}");
+            return false;
+        }
     }
 
     protected override void OnLoad()
