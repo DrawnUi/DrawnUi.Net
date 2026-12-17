@@ -1107,11 +1107,48 @@ public partial class SkiaImageManager : IDisposable
 
         if (Uri.TryCreate(source, UriKind.Absolute, out var uri) && uri.Scheme != "file")
         {
-            using var client = Super.Services.CreateHttpClient();
-            return await client.GetStreamAsync(uri, cancel);
+            // the stream owns the client: on iOS disposing the client ends its session while the body is still read
+            var client = Super.Services.CreateHttpClient();
+            try
+            {
+                return new ClientOwnedStream(await client.GetStreamAsync(uri, cancel), client);
+            }
+            catch
+            {
+                client.Dispose();
+                throw;
+            }
         }
 
         return await OpenLocalFileAsync(source);
+    }
+
+    /// <summary>A response stream that disposes its HttpClient with itself.</summary>
+    sealed class ClientOwnedStream(Stream inner, HttpClient client) : Stream
+    {
+        public override bool CanRead => inner.CanRead;
+        public override bool CanSeek => inner.CanSeek;
+        public override bool CanWrite => false;
+        public override long Length => inner.Length;
+        public override long Position { get => inner.Position; set => inner.Position = value; }
+        public override void Flush() => inner.Flush();
+        public override int Read(byte[] buffer, int offset, int count) => inner.Read(buffer, offset, count);
+        public override int Read(Span<byte> buffer) => inner.Read(buffer);
+        public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) => inner.ReadAsync(buffer, offset, count, cancellationToken);
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => inner.ReadAsync(buffer, cancellationToken);
+        public override long Seek(long offset, SeekOrigin origin) => inner.Seek(offset, origin);
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                inner.Dispose();
+                client.Dispose();
+            }
+            base.Dispose(disposing);
+        }
     }
 
     /// <summary>
