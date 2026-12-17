@@ -21,10 +21,12 @@ Path: `src/Blazor/Samples/BlazorSandbox/`
 
 This is the best sample to start with if you want the strongest current Blazor runtime for general DrawnUI surfaces.
 
+[SEO Pre-render](publishing.md#seo-pre-render) runs during docs publication. BlazorSandbox.Prerender reads public menu routes and renders Razor headings, explanations and C# examples into static HTML. Blazor takes over after startup. See [SkiaSlider](https://drawnui.net/sandbox/sliders/) and [sandbox sitemap](https://drawnui.net/sandbox/sitemap.xml).
+
 Hosted sample:
 
 - <a href="https://drawnui.net/sandbox/" target="_blank" rel="noopener noreferrer">Open Blazor WebAssembly sample</a>
-- <a href="https://drawnui.net/sandbox/parallax-gameloop" target="_blank" rel="noopener noreferrer">Play the Parallax game</a>: a side-scroller with two shader effects (see-through pillars around the heroine, a sparkle trail behind her) at 60 fps
+- <a href="https://drawnui.net/sandbox/parallax-gameloop/" target="_blank" rel="noopener noreferrer">Play the Parallax game</a>: a side-scroller with two shader effects (see-through pillars around the heroine, a sparkle trail behind her) at 60 fps
 
 ## BlazorSandboxServer
 

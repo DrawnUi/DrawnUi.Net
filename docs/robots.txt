@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /sandbox/*.wasm
 
 Sitemap: https://drawnui.net/sitemap.xml
+Sitemap: https://drawnui.net/sandbox/sitemap.xml

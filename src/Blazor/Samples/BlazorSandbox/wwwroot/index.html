@@ -4,7 +4,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DrawnUI for Blazor</title>
+    <title>DrawnUI Blazor Sandbox</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DrawnUI Blazor Sandbox" />
+    <meta name="twitter:card" content="summary_large_image" />
     <base href="/" />
     <link rel="preload" id="webassembly" />
     <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -16,7 +19,8 @@
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
     <script>
-        globalThis.preloadModule = (src) => import(src);
+        globalThis.blazorSandboxReady = () => document.getElementById("dui-static")?.remove();
+        globalThis.preloadModule = (src) => import(new URL(src, document.baseURI).href);
 
         globalThis.blazorSandboxStorage = {
             get(key) {
