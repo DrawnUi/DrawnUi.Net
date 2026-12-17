@@ -28,6 +28,7 @@ internal static unsafe class Gl
     static delegate* unmanaged<uint, uint, void> _glAttachShader;
     static delegate* unmanaged<uint, void> _glLinkProgram;
     static delegate* unmanaged<uint, uint, int*, void> _glGetProgramiv;
+    static delegate* unmanaged<uint, byte*> _glGetString;
     static delegate* unmanaged<uint, byte*, int> _glGetUniformLocation;
     static delegate* unmanaged<uint, void> _glUseProgram;
     static delegate* unmanaged<int, uint*, void> _glGenBuffers;
@@ -117,6 +118,7 @@ internal static unsafe class Gl
         _glAttachShader = (delegate* unmanaged<uint, uint, void>)Load("glAttachShader");
         _glLinkProgram = (delegate* unmanaged<uint, void>)Load("glLinkProgram");
         _glGetProgramiv = (delegate* unmanaged<uint, uint, int*, void>)Load("glGetProgramiv");
+        _glGetString = (delegate* unmanaged<uint, byte*>)Load("glGetString");
         _glGetUniformLocation = (delegate* unmanaged<uint, byte*, int>)Load("glGetUniformLocation");
         _glUseProgram = (delegate* unmanaged<uint, void>)Load("glUseProgram");
         _glGenBuffers = (delegate* unmanaged<int, uint*, void>)Load("glGenBuffers");
@@ -214,6 +216,7 @@ internal static unsafe class Gl
     public static void glAttachShader(uint program, uint shader) => _glAttachShader(program, shader);
     public static void glLinkProgram(uint program) => _glLinkProgram(program);
     public static void glGetProgramiv(uint program, uint pname, int* value) => _glGetProgramiv(program, pname, value);
+    public static byte* glGetString(uint name) => _glGetString(name);
     public static int glGetUniformLocation(uint program, byte* name) => _glGetUniformLocation(program, name);
     public static void glUseProgram(uint program) => _glUseProgram(program);
     public static void glGenBuffers(int n, uint* buffers) => _glGenBuffers(n, buffers);

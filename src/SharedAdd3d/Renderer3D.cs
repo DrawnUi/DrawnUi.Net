@@ -129,6 +129,15 @@ internal sealed unsafe partial class Renderer3D
     int _frameW, _frameH;
 
     /// <summary>A primitive's levels of detail on the GPU, uploaded the first time they are asked for once made; null before.</summary>
+    /// <summary>The most indices a surface's level may have to be drawn instanced on ANGLE (Direct3D), as in DrawnUI for Rust.</summary>
+    // ponytail: one cut between the two measured meshes (1700 fine, 9000 slow); measure more GPUs to move it.
+    const int AngleBatchMax = 4096;
+
+    bool? _angleD3d;
+
+    /// <summary>The context is ANGLE on Direct3D (GL_RENDERER "ANGLE (... Direct3D11 ...)").</summary>
+    bool AngleD3d => _angleD3d ??= System.Runtime.InteropServices.Marshal.PtrToStringAnsi((nint)Gl.glGetString(0x1F01))?.Contains("Direct3D") == true;
+
     static LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
     {
         if (model.Lods[mesh][prim] is { } done)
@@ -1906,7 +1915,12 @@ internal sealed unsafe partial class Renderer3D
                             continue;
                         var f = item.Field;
                         var color = SurfaceColor(material, changed);
-                        var key = new BatchKey(scene, node.Mesh, k, LevelOf(item, i, p, k, skinned, gpu, node.Mesh), program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                        var level = LevelOf(item, i, p, k, skinned, gpu, node.Mesh);
+                        // On ANGLE (Direct3D) an instanced draw of a dense mesh costs more than the same copies drawn one at
+                        // a time (Intel Arc, 5000 barrels of 9000 indices: 22 vs 60 fps; at 1700 indices instanced holds 60).
+                        if (r.AngleD3d && (level > 0 ? LodOf(gpu, node.Mesh, k, p).Counts[level - 1] : gpu.Counts[node.Mesh][k]) > AngleBatchMax)
+                            continue;
+                        var key = new BatchKey(scene, node.Mesh, k, level, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
                             program.U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
                             new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                         var g = r.GroupOf(key, ref groups, out var added);
