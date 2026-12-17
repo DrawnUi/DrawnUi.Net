@@ -52,7 +52,7 @@ SkiaShell::new(/* ... */).page_meta([
 ])
 ```
 
-Every part is optional. `image_alt` and `export` come in next DrawnUI for Rust release.
+Every part is optional. `image_alt` and `export` since drawnui 1.8.8.
 
 - **Written per page**: `<title>`, description, canonical, `og:title`, `og:description`, `og:url`, `og:image` (with alt) and matching `twitter:` tags. Relative picture becomes absolute with site URL.
 - **From your template**: everything else, such as `og:type`, `og:site_name`, `twitter:card`, image size tags, icons and theme color. Keep one of each in template; pre-render stops when template has duplicates.
@@ -61,7 +61,7 @@ Every part is optional. `image_alt` and `export` come in next DrawnUI for Rust r
 
 .NET (Blazor, DrawnUi.Web), coming in next DrawnUI release: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage("og/pong.jpg", "Pong game drawn in Blazor")`, `.WithExport(false)` for screens without page, with `SkiaShell.WithPageMeta(...)`; written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
 
-React, coming in next drawnui-react release: `PageMeta` prop on `SkiaShell` with `Title`, `Description`, `Image`, `ImageAlt`, `Export` per route; see [DrawnUI for React](react/index.md#seo-pre-render).
+React, since drawnui-react 1.5.0: `PageMeta` prop on `SkiaShell` with `Title`, `Description`, `Image`, `ImageAlt`, `Export` per route; see [DrawnUI for React](react/index.md#seo-pre-render).
 
 After deploy, open picture's URL to confirm it answers as JPG, then check card in SiteCheck.
 

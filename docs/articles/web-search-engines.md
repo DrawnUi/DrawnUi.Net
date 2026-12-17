@@ -31,7 +31,7 @@ What gets page and what it holds:
 - Page holds text the screen's accessibility tree exposes: labels, headings, buttons. Virtualized lists give only rows drawn; custom-painted text is not seen; remote data must arrive within frames drawn.
 - Set explicit description on important routes rather than relying on first long text.
 
-Coming in next DrawnUI for Rust release: `image_alt`, `export`, checks before writing, clean addresses in app, site-folder links.
+Since drawnui 1.8.8: `image_alt`, `export`, checks before writing, clean addresses in app, site-folder links, tab title.
 
 Example: screens of [HelloRust](https://hellorust.drawnui.net) have their own pages, such as [Pong](https://hellorust.drawnui.net/rust-pong-game/).
 
@@ -43,9 +43,9 @@ Same contract and output for .NET: `PageMeta` with `SkiaShell.WithPageMeta(...)`
 
 ### React
 
-> **Coming in next drawnui-react release.**
+> **Since drawnui-react 1.5.0.**
 
-Same contract: `PageMeta` prop on `SkiaShell`, `RunPrerenderIfRequested` in `prerender.tsx`, `drawnUiPrerender` Vite plugin, build with `DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build`. Setup: [DrawnUI for React](react/index.md#seo-pre-render).
+Same contract: `PageMeta` prop on `SkiaShell`, `RunPrerenderIfRequested` in `prerender.tsx`, `drawnUiPrerender` Vite plugin, build with `DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build`. Setup: [DrawnUI for React](react/index.md#seo-pre-render). Example: [Pong in HelloReact](https://helloreact.drawnui.net/react-pong-game/).
 
 ## Keep crawlers off the wasm
 

@@ -114,7 +114,7 @@ Want to see it in action? The demo includes Pong, ported line by line from the .
 
 ## SEO Pre-render
 
-> **Coming in next drawnui-react release.**
+> **Since drawnui-react 1.5.0.**
 
 Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each exported `SkiaShell` screen at build time: its text, title, description, canonical, link preview tags, links to other pages, `sitemap.xml` and `robots.txt`. Full rules: [Make web app content discoverable by search engines](../web-search-engines.md).
 
@@ -161,7 +161,7 @@ Without `DRAWNUI_PRERENDER` build is unchanged. Site in folder (`https://example
 
 Route whose page throws while built, or that never opens within 300 frames, stops run before writing (`route "x" did not open: <error>`). Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
 
-Share cards: [Share cards for web apps](../web-share-cards.md).
+Example: [Pong in HelloReact](https://helloreact.drawnui.net/react-pong-game/). Share cards: [Share cards for web apps](../web-share-cards.md).
 
 ## Still in progress
 
