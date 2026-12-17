@@ -161,7 +161,7 @@ In the browser your code and Skia live in one WebAssembly module and call each o
 
 #### Search engines
 
-Drawn app's text lives in canvas, so crawler sees empty page. SEO Pre-render (since drawnui 1.8.6, 1.8.7 recommended) writes HTML page for each exported `SkiaShell` screen. Build web app, then run desktop build once on its output:
+Drawn app's text lives in canvas, so crawler sees empty page. SEO Pre-render (since drawnui 1.8.6, 1.8.7 recommended: it keeps home page title from your page template unless `page_meta` sets one) writes HTML page for each exported `SkiaShell` screen. Build web app, then run desktop build once on its output:
 
 ```bash
 DRAWNUI_PRERENDER=./dist DRAWNUI_SITE_URL=https://example.org/ cargo run --release

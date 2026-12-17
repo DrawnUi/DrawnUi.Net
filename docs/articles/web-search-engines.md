@@ -8,7 +8,7 @@ A DrawnUI web app draws its text on a canvas. People read it; search engines see
 
 ## SEO Pre-render: one page per screen
 
-DrawnUI for Rust (since 1.8.6, 1.8.7 recommended) writes static HTML page for each exported screen of `SkiaShell` app. Build web app first, then run app's desktop build once on its output folder:
+DrawnUI for Rust (since 1.8.6, 1.8.7 recommended: it keeps home page title from your page template unless `page_meta` sets one) writes static HTML page for each exported screen of `SkiaShell` app. Build web app first, then run app's desktop build once on its output folder:
 
 ```bash
 DRAWNUI_PRERENDER=./dist DRAWNUI_SITE_URL=https://example.org/ cargo run --release
