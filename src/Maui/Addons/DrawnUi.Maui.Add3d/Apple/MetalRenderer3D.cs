@@ -1960,7 +1960,7 @@ internal sealed unsafe class MetalRenderer3D
         // One frustum per pass, not per object (its planes are normalized).
         if (!_frustumMade || _frustumOf != view.ViewProj)
             (_frustum, _frustumOf, _frustumMade) = (new Frustum3D(view.ViewProj), view.ViewProj, true);
-        var frustum = _frustum;
+        ref readonly var frustum = ref _frustum;
         var kept = Frustum3D.Kept(item, slots);
         for (var i = 0; i < nodes.Length; i++)
         {
