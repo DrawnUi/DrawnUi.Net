@@ -118,6 +118,8 @@ Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each e
 1. **Page addresses and titles** in app code (route `""` is home):
 
 ```csharp
+using DrawnUi.Draw;   // SkiaShell, PageMeta
+
 shell.WithPageMeta(
     ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
     ("pong", new PageMeta("blazor-pong-game")
@@ -137,7 +139,9 @@ Empty parts take defaults: address from nav title (ASCII words joined by `-`; ti
 ```
 
 ```csharp
-using DrawnUi.Infrastructure;
+using DrawnUi.Draw;            // SkiaShell, PageMeta, SkiaLabel, SkiaButton
+using DrawnUi.Infrastructure;  // ShellPrerender
+using DrawnUi.Models;          // Aria
 
 SkiaLabel.DefaultAccessibilityRole = Aria.RoleText;   // same roles as web app
 SkiaButton.DefaultAccessibilityRole = Aria.RoleButton;

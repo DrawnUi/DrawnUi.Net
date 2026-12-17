@@ -198,6 +198,8 @@ Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each e
 1. **Page addresses and titles** in app code (route `""` is home):
 
 ```csharp
+using DrawnUi.Draw;   // SkiaShell, PageMeta
+
 shell.WithPageMeta(
     ("", new PageMeta().WithTitle("Web UI demo drawn with SkiaSharp in WebAssembly")),
     ("pong", new PageMeta("wasm-pong-game")
@@ -217,7 +219,9 @@ Empty parts take defaults: address from nav title (ASCII words joined by `-`; ti
 ```
 
 ```csharp
-using DrawnUi.Infrastructure;
+using DrawnUi.Draw;            // SkiaShell, PageMeta, SkiaLabel, SkiaButton
+using DrawnUi.Infrastructure;  // ShellPrerender
+using DrawnUi.Models;          // Aria
 
 SkiaLabel.DefaultAccessibilityRole = Aria.RoleText;   // same roles as web app
 SkiaButton.DefaultAccessibilityRole = Aria.RoleButton;
@@ -243,6 +247,9 @@ Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `ww
 4. **Deep links**: keep shell your content built in static (HelloWeb: `HelloHead.Shell`, set by `HelloHead.Attach(shell)` in `BuildContent`), then after canvas's first frame call `BrowserHost.FollowRoutes(shell, appTitle)`, with same title passed to `ShellPrerender.RunIfRequested`; browser tab title follows screen (`SkiaShell.PageTitle(route, appTitle)`), like its pre-rendered page. It reads page's route hint, opens that screen (with catalog placed under it in history), keeps clean address for pre-rendered screens and `#/route` for others, and makes browser Back close popup first:
 
 ```csharp
+using DrawnUi.Draw;    // BrowserHost, SkiaDrawingContext
+using DrawnUi.Views;   // Canvas
+
 .RunAsync("drawnui-canvas", () =>
 {
     var canvas = new Canvas { Content = AppContent.Build() };   // Build stores HelloHead.Shell
