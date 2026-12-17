@@ -236,6 +236,8 @@ dotnet run --project App.Prerender.csproj -c Release
 del C:\site\out\wwwroot\index.template.html
 ```
 
+Site in folder (`https://example.org/app/`) needs page's `<base href>` set to that folder (`/app/`); otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
+
 Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `wwwroot`. Sample: `src/Wasm/Samples/HelloWeb` with `HelloWeb.Prerender`.
 
 4. **Deep links**: keep shell your content built in static (HelloWeb: `HelloHead.Shell`, set by `HelloHead.Attach(shell)` in `BuildContent`), then after canvas's first frame call `BrowserHost.FollowRoutes(shell)`. It reads page's route hint, opens that screen (with catalog placed under it in history), keeps clean address for pre-rendered screens and `#/route` for others, and makes browser Back close popup first:

@@ -157,7 +157,7 @@ plugins: [react(), drawnUiPrerender("prerender.tsx")]
 DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build
 ```
 
-Without `DRAWNUI_PRERENDER` build is unchanged. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
+Without `DRAWNUI_PRERENDER` build is unchanged. Site in folder (`https://example.com/app/`) sets Vite `base: "/app/"`, otherwise run stops with error saying so. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
 
 Route whose page throws while built, or that never opens within 300 frames, stops run before writing (`route "x" did not open: <error>`). Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
 

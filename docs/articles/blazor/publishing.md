@@ -156,6 +156,8 @@ dotnet run --project App.Prerender.csproj -c Release
 del C:\site\out\wwwroot\index.template.html
 ```
 
+Site in folder (`https://example.org/app/`) needs page's `<base href>` set to that folder (`/app/`); otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
+
 Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `wwwroot`. Reference script: `dev\publish-blazor-site.ps1` in DrawnUi repo.
 
 4. **Deep links**: page names its route in `<meta name="dui-route">` and lists exported pages in JSON map `#dui-pages`, no inline script, so it works under strict CSP. App reads both from small script file (never `eval`) and opens that route; pre-rendered screen keeps its clean address (`/blazor-pong-game/`), other screens use `#/route`. Remove static copy `#dui-static` with app's first drawn frame. Reference: HelloBlazor `MainPage.razor.cs` and `wwwroot/pages.js`:
