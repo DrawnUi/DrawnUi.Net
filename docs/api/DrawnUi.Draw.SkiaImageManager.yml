@@ -1166,7 +1166,7 @@ items:
   source:
     id: EnableHttpRetry
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1149
+    startLine: 1186
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1191,7 +1191,7 @@ items:
   source:
     id: HttpRetryMaxAttempts
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1155
+    startLine: 1192
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1219,7 +1219,7 @@ items:
   source:
     id: LoadImageFromInternetAsync
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1157
+    startLine: 1194
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
