@@ -38,7 +38,7 @@ When someone pastes a link to your app in a chat, a post or an email, the app sh
 
 ## Card per screen
 
-A shared link to one screen can show that screen's own card. DrawnUI for Rust (since 1.8.6) writes it during [SEO Pre-render](web-search-engines.md):
+Shared link to one screen can show that screen's own card. DrawnUI for Rust (since 1.8.6) writes it during [SEO Pre-render](web-search-engines.md):
 
 ```rust
 SkiaShell::new(/* ... */).page_meta([
@@ -46,13 +46,22 @@ SkiaShell::new(/* ... */).page_meta([
     ("pong", PageMeta::new("rust-pong-game")
         .title("Pong game in Rust GUI")
         .description("Pong written in Rust with DrawnUI, plays on desktop, phone and in the browser")
-        .image("assets/og/pong.jpg")),
+        .image("assets/og/pong.jpg")
+        .image_alt("Pong game drawn in Rust GUI")),
+    ("settings", PageMeta::default().export(false)),
 ])
 ```
 
-Every part is optional. Each screen's page gets its own `og:` and `twitter:` tags, and a relative picture becomes absolute with the site URL. Example: [Pong in HelloRust](https://hellorust.drawnui.net/rust-pong-game/) has its own picture and text.
+Every part is optional. `image_alt` and `export` come in next DrawnUI for Rust release.
 
-.NET (Blazor, DrawnUi.Web), coming in next DrawnUI release: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage(..)` with `SkiaShell.WithPageMeta(...)`, written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb); example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+- **Written per page**: `<title>`, description, canonical, `og:title`, `og:description`, `og:url`, `og:image` (with alt) and matching `twitter:` tags. Relative picture becomes absolute with site URL.
+- **From your template**: everything else, such as `og:type`, `og:site_name`, `twitter:card`, image size tags, icons and theme color. Keep one of each in template; pre-render stops when template has duplicates.
+- **Share clean URL** (`https://hellorust.drawnui.net/rust-pong-game/`), not `#/route` one: only clean address has screen's own card. Screen opened in app keeps that address, so copying it from address bar works.
+- Example: [Pong in HelloRust](https://hellorust.drawnui.net/rust-pong-game/) has its own picture and text.
+
+.NET (Blazor, DrawnUi.Web), coming in next DrawnUI release: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage("og/pong.jpg", "Pong game drawn in Blazor")`, `.WithExport(false)` for screens without page, with `SkiaShell.WithPageMeta(...)`; written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+
+After deploy, open picture's URL to confirm it answers as JPG, then check card in SiteCheck.
 
 ## Icons
 

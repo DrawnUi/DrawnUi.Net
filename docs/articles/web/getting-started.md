@@ -191,58 +191,75 @@ Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new de
 
 ## SEO Pre-render
 
-> **Coming in next DrawnUI release** (DrawnUi.Net, Blazor and DrawnUi.Web).
+> **Coming in next DrawnUI release** (DrawnUi.Net for DrawnUi.Web).
 
-Canvas text is invisible to crawlers. SEO Pre-render writes one HTML page per screen of `SkiaShell` app.
+Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each exported screen of `SkiaShell` app: its text, title, description, canonical, link preview tags, links to other pages, `sitemap.xml` and `robots.txt`. Full rules: [Make web app content discoverable by search engines](../web-search-engines.md).
 
-1. **Page addresses and titles** in app code (optional; route `""` is home):
+1. **Page addresses and titles** in app code (route `""` is home):
 
 ```csharp
 shell.WithPageMeta(
-    ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
-    ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor").WithImage("og/pong.jpg")));
+    ("", new PageMeta().WithTitle("Web UI demo drawn with SkiaSharp in WebAssembly")),
+    ("pong", new PageMeta("wasm-pong-game")
+        .WithTitle("Pong game in WebAssembly")
+        .WithImage("og/pong.jpg", "Pong game drawn in WebAssembly")),
+    ("settings", new PageMeta().WithExport(false)));
 ```
 
-Empty parts take defaults: address from nav title, title = nav title, description = screen's first long text.
+Empty parts take defaults: address from nav title (ASCII words joined by `-`; title without ASCII letters needs explicit address), title = nav title, description = screen's first long text. `WithExport(false)` for private, onboarding and screens that need arguments; other registered routes get page.
 
-2. **Console twin**: web head can't write files, so small console project (`Microsoft.NET.Sdk`, `Exe`, `net11.0`) references `DrawnUi.Net` (plus `DrawnUi.Net.Game` if used) and links app's content files (`<Compile Include="..\App\AppContent.cs" Link="AppContent.cs" />`). Its `Program.cs`:
+2. **Console twin**: web head can't write files, so small console project (`Microsoft.NET.Sdk`, `Exe`, `net11.0`) references `DrawnUi.Net` (plus `DrawnUi.Net.Game` if used) and links app's content files:
+
+```xml
+<ItemGroup>
+  <Compile Include="..\App\AppContent.cs" Link="AppContent.cs" />
+</ItemGroup>
+```
 
 ```csharp
+using DrawnUi.Infrastructure;
+
 SkiaLabel.DefaultAccessibilityRole = Aria.RoleText;   // same roles as web app
 SkiaButton.DefaultAccessibilityRole = Aria.RoleButton;
 ShellPrerender.RunIfRequested("My App", AppContent.Build);
 ```
 
-`ShellPrerender.RunIfRequested(title, makeContent, width = 1280, height = 800)` (namespace `DrawnUi.Infrastructure`) appends `title` to page titles ("Page - My App") and returns `false` when `DRAWNUI_PRERENDER` is not set.
+`RunIfRequested(title, makeContent, width = 1280, height = 800)` appends `title` to page titles ("Page - My App") and returns `false` when `DRAWNUI_PRERENDER` is not set. It prints one line per page (route, folder, URL, text length, status). Problems (duplicate or empty address, folders it did not make, route that never opens, broken or duplicate template tags) stop run before it writes anything, exit code 1, message naming route and fix. `ShellPrerender.Run(...)` returns page list and throws `PrerenderException` instead.
 
-3. **Publish**:
+3. **Publish** (absolute publish folder):
 
 ```bat
-dotnet publish App.csproj -c Release -o out
-set DRAWNUI_PRERENDER=out\wwwroot
-set DRAWNUI_SITE_URL=https://your.site/
+dotnet publish App.csproj -c Release -o C:\site\out
+set DRAWNUI_PRERENDER=C:\site\out\wwwroot
+set DRAWNUI_SITE_URL=https://example.org/
 dotnet run --project App.Prerender.csproj -c Release
-del out\wwwroot\index.template.html
+del C:\site\out\wwwroot\index.template.html
 ```
 
-`index.template.html` keeps original page so re-run starts clean; delete it before upload. Compressed `index.html.br` / `.gz` are removed for you. Upload `wwwroot`.
+Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `wwwroot`. Sample: `src/Wasm/Samples/HelloWeb` with `HelloWeb.Prerender`.
 
-Output: one page per screen at `/address/` with that screen's text, title, description, canonical link and Open Graph / X tags, links to every page, `sitemap.xml`, and `robots.txt` with `Disallow: /*.wasm` (written only when site has none).
-
-4. **Deep links**: after canvas's first frame call `BrowserHost.FollowRoutes(shell)`. It keeps `#/route` history entries, opens deep links from pre-rendered pages (with catalog placed under them in history) and makes browser Back close popup first. `drawnui-web.js` removes static copy by itself.
+4. **Deep links**: keep shell your content built in static (HelloWeb: `HelloHead.Shell`, set by `HelloHead.Attach(shell)` in `BuildContent`), then after canvas's first frame call `BrowserHost.FollowRoutes(shell)`. It reads page's route hint, opens that screen (with catalog placed under it in history), keeps clean address for pre-rendered screens and `#/route` for others, and makes browser Back close popup first:
 
 ```csharp
 .RunAsync("drawnui-canvas", () =>
 {
-    var canvas = new Canvas { Content = AppContent.Build() };
+    var canvas = new Canvas { Content = AppContent.Build() };   // Build stores HelloHead.Shell
     EventHandler<SkiaDrawingContext> drawn = null;
-    drawn = (_, _) => { canvas.WasDrawn -= drawn; BrowserHost.FollowRoutes(shell); };
+    drawn = (_, _) => { canvas.WasDrawn -= drawn; BrowserHost.FollowRoutes(HelloHead.Shell); };
     canvas.WasDrawn += drawn;
     return canvas;
 });
 ```
 
-Sample: `src/Wasm/Samples/HelloWeb` with `HelloWeb.Prerender`. More: [Make web app content discoverable by search engines](../web-search-engines.md), [Share cards for web apps](../web-share-cards.md).
+`drawnui-web.js` removes static copy with first accessibility snapshot that has nodes; app without accessibility nodes keeps copy behind its canvas.
+
+What gets page and what it holds:
+
+- Only registered routes with `Export` on get page; turn it off for private, onboarding and screens that need arguments.
+- Page holds text the screen's accessibility tree exposes: labels, headings, buttons. Virtualized lists give only rows drawn; custom-painted text is not seen; remote data must arrive within frames drawn.
+- Set explicit description on important routes rather than relying on first long text.
+
+Share cards: [Share cards for web apps](../web-share-cards.md).
 
 ## Related
 
