@@ -111,7 +111,7 @@ Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new de
 
 ## SEO Pre-render
 
-> **Coming in next DrawnUI release** (DrawnUi.Net for Blazor).
+> **Since DrawnUI for .NET 1.11.0.8** (Blazor).
 
 Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each exported screen of `SkiaShell` app: its text, title, description, canonical, link preview tags, links to other pages, `sitemap.xml` and `robots.txt`. Full rules: [Make web app content discoverable by search engines](../web-search-engines.md).
 

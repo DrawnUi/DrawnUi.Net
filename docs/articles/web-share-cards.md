@@ -59,7 +59,7 @@ Every part is optional. `image_alt` and `export` since drawnui 1.8.8.
 - **Share clean URL** (`https://hellorust.drawnui.net/rust-pong-game/`), not `#/route` one: only clean address has screen's own card. Screen opened in app keeps that address, so copying it from address bar works.
 - Example: [Pong in HelloRust](https://hellorust.drawnui.net/rust-pong-game/) has its own picture and text.
 
-.NET (Blazor, DrawnUi.Web), coming in next DrawnUI release: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage("og/pong.jpg", "Pong game drawn in Blazor")`, `.WithExport(false)` for screens without page, with `SkiaShell.WithPageMeta(...)`; written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+.NET (Blazor, DrawnUi.Web), since 1.11.0.8: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage("og/pong.jpg", "Pong game drawn in Blazor")`, `.WithExport(false)` for screens without page, with `SkiaShell.WithPageMeta(...)`; written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
 
 React, since drawnui-react 1.5.0: `PageMeta` prop on `SkiaShell` with `Title`, `Description`, `Image`, `ImageAlt`, `Export` per route; see [DrawnUI for React](react/index.md#seo-pre-render).
 
