@@ -56,10 +56,74 @@ public class DrawnUiWindow : GameWindow
         _gestures = new DesktopGestureHandler(canvas);
     }
 
+    /// <summary>
+    /// The GPU backend the window asks for, read when the first window is made. <see cref="GpuBackend.Auto"/>: ANGLE
+    /// (OpenGL ES 3 on Direct3D 11) on Windows when it works there, otherwise the desktop OpenGL driver; desktop OpenGL
+    /// on other systems. A request that cannot be met falls back to desktop OpenGL. Overridden by the environment
+    /// variable DRAWNUI_GL=angle|opengl. The backend in use is <see cref="ActualBackend"/>.
+    /// </summary>
+    public static GpuBackend Backend { get; set; } = GpuBackend.Auto;
+
+    /// <summary>The backend this process draws with, set when the first window is made.</summary>
+    public static GpuBackend ActualBackend { get; private set; } = GpuBackend.OpenGL;
+
+    private static bool IsAngle => ActualBackend == GpuBackend.Angle;
+
     private static NativeWindowSettings HideUntilCentered(NativeWindowSettings s)
     {
         s.StartVisible = false;
+
+        var requested = Environment.GetEnvironmentVariable("DRAWNUI_GL")?.ToLowerInvariant() switch
+        {
+            "angle" => GpuBackend.Angle,
+            "opengl" or "native" => GpuBackend.OpenGL,
+            _ => Backend,
+        };
+
+        if (requested != GpuBackend.OpenGL && OperatingSystem.IsWindows() && AngleWorks())
+        {
+            // GLFW makes the context through EGL; ANGLE draws it with Direct3D 11
+            GLFW.InitHint(InitHintANGLEPlatformType.ANGLEPlatformType, ANGLEPlatformType.D3D11);
+            GLFW.WindowHint(WindowHintContextApi.ContextCreationApi, ContextApi.EglContextApi);
+            s.API = ContextAPI.OpenGLES;
+            s.APIVersion = new Version(3, 0);
+            s.Profile = ContextProfile.Any;
+            s.Flags &= ~ContextFlags.ForwardCompatible;
+            ActualBackend = GpuBackend.Angle;
+        }
+        else
+        {
+            if (requested == GpuBackend.Angle)
+                Super.Log("[OpenTK] ANGLE not available, desktop OpenGL instead");
+            ActualBackend = GpuBackend.OpenGL;
+        }
         return s;
+    }
+
+    /// <summary>libEGL / libGLESv2 next to the app load and their EGL display initializes (Direct3D 11 is there).</summary>
+    private static unsafe bool AngleWorks()
+    {
+        var dir = AppContext.BaseDirectory;
+        if (!File.Exists(Path.Combine(dir, "libGLESv2.dll"))
+            || !System.Runtime.InteropServices.NativeLibrary.TryLoad(Path.Combine(dir, "libEGL.dll"), out var egl))
+            return false;
+        try
+        {
+            var getDisplay = (delegate* unmanaged<nint, nint>)System.Runtime.InteropServices.NativeLibrary.GetExport(egl, "eglGetDisplay");
+            var initialize = (delegate* unmanaged<nint, int*, int*, uint>)System.Runtime.InteropServices.NativeLibrary.GetExport(egl, "eglInitialize");
+            var terminate = (delegate* unmanaged<nint, uint>)System.Runtime.InteropServices.NativeLibrary.GetExport(egl, "eglTerminate");
+            var display = getDisplay(0);
+            int major, minor;
+            if (display == 0 || initialize(display, &major, &minor) == 0)
+                return false;
+            terminate(display);
+            return true;
+        }
+        catch (Exception e)
+        {
+            Super.Log($"[OpenTK] ANGLE: {e.Message}");
+            return false;
+        }
     }
 
     protected override void OnLoad()
@@ -85,8 +149,11 @@ public class DrawnUiWindow : GameWindow
 
         GL.ClearColor(0.07f, 0.08f, 0.11f, 1f);
 
-        var glInterface = GRGlInterface.Create();
+        var glInterface = IsAngle
+            ? GRGlInterface.CreateGles(name => GLFW.GetProcAddress(name))
+            : GRGlInterface.Create();
         _grContext = GRContext.CreateGl(glInterface);
+        Super.Log($"[OpenTK] {GL.GetString(StringName.Version)}");
 
         _drawable = new GpuDrawable { GRContext = _grContext };
         _canvas.ConnectDesktopDrawable(_drawable);

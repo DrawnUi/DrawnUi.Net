@@ -328,6 +328,7 @@
             _reportedAutoCanvasWidth = AutoCanvasWidth;
             _reportedAutoCanvasHeight = AutoCanvasHeight;
             AccessibilityManager.Changed += OnA11yChanged;
+            AccessibilityManager.RebuildSkipped += OnA11yRebuildSkipped;
             AccessibilityManager.KeyboardFocusRequested += OnA11yKeyboardFocusRequested;
             AccessibilityManager.ReaderRefocusRequested += OnA11yReaderRefocus;
             KeyboardManager.KeyDown += OnArrowStartsNavigation;
@@ -1088,6 +1089,7 @@
         _resizeCallbackRef?.Dispose();
 
         AccessibilityManager.Changed -= OnA11yChanged;
+        AccessibilityManager.RebuildSkipped -= OnA11yRebuildSkipped;
         AccessibilityManager.KeyboardFocusRequested -= OnA11yKeyboardFocusRequested;
         AccessibilityManager.ReaderRefocusRequested -= OnA11yReaderRefocus;
         FocusedItemChanged -= OnFocusedItemChangedA11y;
@@ -1106,6 +1108,21 @@
     {
         if (!KeyboardManager.IsKeyForOtherElement && HasNoKeyboardFocus && ArrowStartsNavigation(key) is { } forward)
             AccessibilityManager.FocusFirstTabStop(forward, (float)RenderingScale);
+    }
+
+    // a page that just opened (or the catalog after Back) may draw no more frames: rebuild the snapshot the rate limit
+    // skipped once it allows, as the other heads do, so readers never walk the page that left
+    private int _a11yRefreshVersion;
+
+    private void OnA11yRebuildSkipped(long remainingMs) => _ = RefreshA11yLater(Math.Max(1, remainingMs) + 16);
+
+    private async Task RefreshA11yLater(long dueMs)
+    {
+        var version = ++_a11yRefreshVersion;
+        await Task.Delay((int)dueMs);
+        if (version != _a11yRefreshVersion || IsDisposed)
+            return;
+        await InvokeAsync(() => AccessibilityManager.RefreshIfStale(RenderingScale > 0 ? RenderingScale : 1f));
     }
 
     private void OnA11yChanged()

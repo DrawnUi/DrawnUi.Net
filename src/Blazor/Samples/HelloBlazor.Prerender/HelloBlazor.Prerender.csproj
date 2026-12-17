@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        HelloBlazor's console twin for the static pre-render (search engines, link previews): the same app content drawn
+        headless once per page, written into the published site by dev\publish-blazor-site.ps1 with
+        DRAWNUI_PRERENDER=<wwwroot> and DRAWNUI_SITE_URL=<site>.
+    -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>HelloBlazor</RootNamespace>
+        <InvariantGlobalization>true</InvariantGlobalization>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Net\Addons\DrawnUi.Net.Game\DrawnUi.Net.Game.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\HelloBlazor\HelloApp.cs" Link="HelloApp.cs" />
+        <Compile Include="..\HelloBlazor\HelloHead.cs" Link="HelloHead.cs" />
+        <Compile Include="..\HelloBlazor\GlobalUsings.cs" Link="GlobalUsings.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+</Project>

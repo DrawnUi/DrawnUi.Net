@@ -110,8 +110,12 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.7
+## What's New 1.11.0.8
 
+  * Static search-engine pages for Blazor and WebAssembly apps: each screen gets its own page with its own title, description and share picture (ShellPrerender, PageMeta)
+  * Clean addresses for every screen, like /pong-game/, that reload and share with that screen's card
+  * Sites in a folder (example.org/app/) work as well as sites at the root
+  * The browser tab shows the title of the screen on display (BrowserHost.FollowRoutes(shell, appTitle))
   * Android (Vulkan): up to 24% more frames per second on GPU-heavy screens
   * Shader effects on uncached controls draw over the control's own area, the same as on cached ones
   * ShaderDoubleTexturesEffect reads the image from PrimarySource on every frame

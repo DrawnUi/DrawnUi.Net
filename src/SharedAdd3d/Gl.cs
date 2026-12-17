@@ -14,8 +14,12 @@ namespace DrawnUi.Add3d;
 internal static unsafe class Gl
 {
 #if OPENTK
-    /// <summary>Desktop OpenGL: the shaders are GLSL 330 core instead of GLSL ES 300.</summary>
-    public static readonly bool Desktop = true;
+    /// <summary>
+    /// Desktop OpenGL: the shaders are GLSL 330 core instead of GLSL ES 300. False when the window draws through ANGLE
+    /// (an OpenGL ES 3 context), read from the context's version string.
+    /// </summary>
+    public static readonly bool Desktop;
+    static delegate* unmanaged<float, void> _glClearDepthf;
 
     // Desktop GL exports only GL 1.1 from opengl32.dll on Windows: every entry point is looked up through GLFW, once,
     // the first time the renderer runs (on the canvas's GL thread, its context current).
@@ -81,6 +85,10 @@ internal static unsafe class Gl
 
     static Gl()
     {
+        var getString = (delegate* unmanaged<uint, byte*>)Load("glGetString");
+        var version = Marshal.PtrToStringAnsi((nint)getString(0x1F02)) ?? ""; // GL_VERSION
+        Desktop = !version.StartsWith("OpenGL ES", StringComparison.Ordinal);
+
         _glCreateShader = (delegate* unmanaged<uint, uint>)Load("glCreateShader");
         _glShaderSource = (delegate* unmanaged<uint, int, byte**, int*, void>)Load("glShaderSource");
         _glCompileShader = (delegate* unmanaged<uint, void>)Load("glCompileShader");
@@ -123,7 +131,10 @@ internal static unsafe class Gl
         _glFramebufferRenderbuffer = (delegate* unmanaged<uint, uint, uint, uint, void>)Load("glFramebufferRenderbuffer");
         _glViewport = (delegate* unmanaged<int, int, int, int, void>)Load("glViewport");
         _glClearColor = (delegate* unmanaged<float, float, float, float, void>)Load("glClearColor");
-        _glClearDepth = (delegate* unmanaged<double, void>)Load("glClearDepth");
+        if (Desktop)
+            _glClearDepth = (delegate* unmanaged<double, void>)Load("glClearDepth");
+        else
+            _glClearDepthf = (delegate* unmanaged<float, void>)Load("glClearDepthf");
         _glClear = (delegate* unmanaged<uint, void>)Load("glClear");
         _glEnable = (delegate* unmanaged<uint, void>)Load("glEnable");
         _glDisable = (delegate* unmanaged<uint, void>)Load("glDisable");
@@ -146,7 +157,7 @@ internal static unsafe class Gl
     {
         var proc = OpenTK.Windowing.GraphicsLibraryFramework.GLFW.GetProcAddress(name);
         if (proc == 0)
-            throw new EntryPointNotFoundException($"OpenGL entry point {name} not found (OpenGL 3.3 core or newer is needed).");
+            throw new EntryPointNotFoundException($"OpenGL entry point {name} not found (OpenGL 3.3 core or OpenGL ES 3 is needed).");
         return proc;
     }
 
@@ -192,7 +203,13 @@ internal static unsafe class Gl
     public static void glFramebufferRenderbuffer(uint target, uint attachment, uint renderbuffertarget, uint renderbuffer) => _glFramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer);
     public static void glViewport(int x, int y, int width, int height) => _glViewport(x, y, width, height);
     public static void glClearColor(float r, float g, float b, float a) => _glClearColor(r, g, b, a);
-    public static void glClearDepthf(float d) => _glClearDepth(d);
+    public static void glClearDepthf(float d)
+    {
+        if (Desktop)
+            _glClearDepth(d);
+        else
+            _glClearDepthf(d);
+    }
     public static void glClear(uint mask) => _glClear(mask);
     public static void glEnable(uint cap) => _glEnable(cap);
     public static void glDisable(uint cap) => _glDisable(cap);

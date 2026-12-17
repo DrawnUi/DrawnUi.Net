@@ -723,6 +723,8 @@ export function a11yUpdate(ints, nums, strs) {
         }
         // a moved element lost focus: give it back without telling C# (nothing changed for it)
         if (focused && focused.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
+        // SEO Pre-render: the page's static copy goes once the live overlay exists
+        if (count > 0) document.getElementById('dui-static')?.remove();
     } finally {
         a.updating = false;
     }
@@ -1086,4 +1088,61 @@ if (_first) {
         a11yLive, showLoader, hideLoader, showError, setModuleExports, textInputAttach, textInputFocus, keyboardWatch, getCanvasBottom,
         watchFullscreen, setPageFullscreen,
     };
+}
+
+/** SEO Pre-render's route -> page folder map (#dui-pages, every pre-rendered page has it); empty without one. */
+function duiPages() {
+    try {
+        return JSON.parse(document.getElementById('dui-pages')?.textContent || '{}');
+    } catch {
+        return {};
+    }
+}
+
+/** The screen the address names, as "#/route": its hash, else a pre-rendered page's folder (/pong-game/). */
+// the app folder as the page loaded: a relative <base> (or none) would follow pushState to the screen's folder
+const appBase = document.baseURI;
+
+function currentRoute() {
+    if (location.hash.length > 1) return location.hash;
+    const base = new URL(appBase).pathname;
+    if (!location.pathname.startsWith(base)) return '';
+    const folder = location.pathname.slice(base.length).split('/')[0];
+    const pages = duiPages();
+    const route = Object.keys(pages).find(r => pages[r] === folder);
+    return route ? '#/' + route : '';
+}
+
+/** The screen the address names at start: its hash, its pre-rendered folder, else the page's dui-route hint. */
+export function getStartRoute() {
+    const route = currentRoute();
+    if (route) return route;
+    const hint = document.querySelector('meta[name="dui-route"]')?.content || '';
+    return hint ? '#/' + hint : '';
+}
+
+/** Writes the shown screen into the address, as a new history entry or in place: a pre-rendered screen gets its own
+ * page's address (base + folder/), which reloads and shares with its own title and preview; others #/route; the home
+ * screen the site's own address (<base href>). */
+export function setRouteHash(route, replace) {
+    const folder = route ? duiPages()[route] : '';
+    const target = new URL(route ? (folder ? folder + '/' : '#/' + route) : '', appBase).href;
+    if (location.href === target) return;
+    if (replace) history.replaceState(null, '', target);
+    else history.pushState(null, '', target);
+}
+
+// the site's own home title, known when the app opened on the home page
+const homeTitle = currentRoute() || document.querySelector('meta[name="dui-route"]') ? null : document.title;
+
+/** The tab title of the shown screen: its own title, else (home) the site's home title, else the fallback. */
+export function setDocumentTitle(title, fallback) {
+    const next = title || homeTitle || fallback;
+    if (next && document.title !== next) document.title = next;
+}
+
+/** Calls back with the screen the address names ("#/route") when browser Back / Forward or a typed link changes it. */
+export function watchRouteHash(onChanged) {
+    window.addEventListener('popstate', () => onChanged(currentRoute()));
+    window.addEventListener('hashchange', () => onChanged(currentRoute()));
 }

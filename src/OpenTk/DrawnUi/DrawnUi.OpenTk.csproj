@@ -47,6 +47,21 @@
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
   </ItemGroup>
 
+  <!-- Windows: ANGLE 2.1.26626 (desktop HWND build, Electron 40.8.0), used by DrawnUiWindow when it sits next to the exe -->
+  <ItemGroup>
+    <!-- apps referencing this project get the x64 pair; NuGet consumers get their architecture's pair (buildTransitive targets) -->
+    <None Include="Natives\win-x64\*.dll">
+      <Link>%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>false</Pack>
+    </None>
+    <None Include="Natives\win-x64\*.dll" Pack="true" PackagePath="runtimes/win-x64/native" CopyToOutputDirectory="Never" Visible="false" />
+    <None Include="Natives\win-arm64\*.dll" Pack="true" PackagePath="runtimes/win-arm64/native" CopyToOutputDirectory="Never" Visible="false" />
+    <None Include="Natives\win-x86\*.dll" Pack="true" PackagePath="runtimes/win-x86/native" CopyToOutputDirectory="Never" Visible="false" />
+    <None Include="Natives\LICENSE.ANGLE.txt" Pack="true" PackagePath="runtimes" />
+    <None Include="DrawnUi.OpenTk.targets" Pack="true" PackagePath="buildTransitive/DrawnUi.OpenTk.targets" />
+  </ItemGroup>
+
   <!-- Net platform source files (same files DrawnUi.Net.csproj compiles) -->
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\**\*.cs" Exclude="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\obj\**\*.cs" />

@@ -1,10 +1,19 @@
-namespace Hello;
+﻿namespace Hello;
 
 /// <summary>What the shared Hello pages (Hello.Shared) need from this head: its name, the notes that describe its input
 /// and accessibility, and the page's hidden state.</summary>
 public static class HelloHead
 {
     public const string Title = "DrawnUI for Blazor";
+
+    /// <summary>The library package the menu's version line names.</summary>
+    public const string LibraryName = "DrawnUi.Blazor";
+
+    /// <summary>The platform name in search titles ("Shapes, gradients and shadows in Blazor").</summary>
+    public const string SeoName = "Blazor";
+
+    /// <summary>The first word of each page's address on the site (blazor-pong-game).</summary>
+    public const string AddressPrefix = "blazor";
 
     public const string AccessibilityNote = "Blazor head: every node is an invisible element over the canvas (role, name, hint, value, live regions), so screen readers read it as a web page. Tab, the arrow keys in groups, Enter and Space work as on the desktop heads.";
 
