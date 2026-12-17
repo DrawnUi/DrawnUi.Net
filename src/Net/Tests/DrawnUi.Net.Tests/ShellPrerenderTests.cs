@@ -174,4 +174,14 @@ public class ShellPrerenderTests : IDisposable
         }, Write(Plain), "https://example.org/");
         Assert.Contains($"name=\"description\" content=\"{cjk}\"", Read("tokyo/index.html"));
     }
+
+    [Fact]
+    public void RouteThatNeverOpens_StopsTheRun()
+    {
+        Write(Plain);
+        var ex = Assert.Throws<PrerenderException>(() => ShellPrerender.Run("Test", App(s =>
+            s.Routes["broken"] = _ => throw new InvalidOperationException("needs arguments")), _dir, "https://example.org/"));
+        Assert.Contains("\"broken\" did not open", ex.Message);
+        Assert.Equal(Plain, Read("index.html"));
+    }
 }
