@@ -854,7 +854,9 @@ internal sealed unsafe class MetalRenderer3D
         // A single unsupported pipeline prevents serialization of the entire archive.
         // iOS also rejects instanced surface programs even with a fragment function.
         // Keep their in-memory pipeline cache and the separate translated shader cache.
-        var archive = info.FragmentFunction == null ? null : _archive;
+        // The post passes (no vertex layout, no depth) are refused on Mac Catalyst as well: kept out, they are rebuilt
+        // each launch and the archive of every other pipeline is written again.
+        var archive = info.FragmentFunction == null || post ? null : _archive;
 #if IOS
         if (program.T.Instances)
             archive = null;
