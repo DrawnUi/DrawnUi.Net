@@ -179,7 +179,7 @@ SkiaShell::new(/* ... */).page_meta([
 ```
 
 - **Needs** `SkiaShell` with routes in history (desktop build runs same routes headless). Addresses: ASCII words joined by `-`; title without ASCII letters needs explicit address.
-- **Output**: page per exported route with its text, title, description, canonical, link preview tags and links, plus `sitemap.xml` and `robots.txt` (`Disallow: /*.wasm` with site's folder). Site in folder (`/app/`) needs `<base href="/app/">` in page, otherwise run stops with error saying so. Problems stop run before it writes, exit code 1; each run prints one line per page with status.
+- **Output**: page per exported route with its text, title, description, canonical, link preview tags and links, plus `sitemap.xml` and `robots.txt` (`Disallow: /*.wasm` with site's folder). Browser tab title follows screen (`SkiaShell::page_title`). Site in folder (`/app/`) needs `<base href="/app/">` with trailing slash, on same origin, otherwise run stops with error saying so. Problems stop run before it writes, exit code 1; each run prints one line per page with status.
 - **Limits**: virtualized lists give rows drawn, custom-painted text is not seen, screens that need arguments use `export(false)`; set descriptions on important routes.
 - **Coming in next release**: `image_alt`, `export`, checks before writing, clean addresses in app, site-folder links.
 - Full guide: [Make web app content discoverable by search engines](../web-search-engines.md); cards: [Share cards for web apps](../web-share-cards.md). Example: [Pong in HelloRust](https://hellorust.drawnui.net/rust-pong-game/).

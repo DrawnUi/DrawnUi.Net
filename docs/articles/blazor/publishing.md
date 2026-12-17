@@ -156,7 +156,7 @@ dotnet run --project App.Prerender.csproj -c Release
 del C:\site\out\wwwroot\index.template.html
 ```
 
-Site in folder (`https://example.org/app/`) needs page's `<base href>` set to that folder (`/app/`); otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
+Site in folder (`https://example.org/app/`) needs page's `<base href>` set to that folder with trailing slash, on same origin (`<base href="/app/">`); otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
 
 Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `wwwroot`. Reference script: `dev\publish-blazor-site.ps1` in DrawnUi repo.
 
@@ -171,6 +171,8 @@ window.helloLoaderDone = () => { document.querySelector('.loader')?.remove(); do
 ```
 
 If app fails to start, static copy stays readable.
+
+5. **Tab title**: on `RouteChanged` set `document.title` from `shell.PageTitle(route, appTitle)`, as HelloBlazor does in `MainPage.razor.cs`, so tab shows screen's title like its pre-rendered page.
 
 What gets page and what it holds:
 

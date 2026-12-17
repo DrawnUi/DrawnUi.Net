@@ -129,7 +129,7 @@ Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each e
 }}>
 ```
 
-Address defaults to nav title as ASCII words joined by `-`. `Export: false` for private, onboarding and screens that need arguments.
+Add `AppTitle="My app"` on `SkiaShell` so browser tab title follows screen. Address defaults to nav title as ASCII words joined by `-`. `Export: false` for private, onboarding and screens that need arguments.
 
 2. **Startup and content in module without DOM code** (`app.tsx`: `export async function Startup()`, `export function AppContent()`); `main.tsx` mounts `<Canvas><AppContent /></Canvas>`. Components the run draws guard `document` / `window` (`typeof document !== "undefined"`).
 
@@ -157,7 +157,7 @@ plugins: [react(), drawnUiPrerender("prerender.tsx")]
 DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build
 ```
 
-Without `DRAWNUI_PRERENDER` build is unchanged. Site in folder (`https://example.com/app/`) sets Vite `base: "/app/"`, otherwise run stops with error saying so. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
+Without `DRAWNUI_PRERENDER` build is unchanged. Site in folder (`https://example.com/app/`) sets Vite `base: "/app/"` (trailing slash, same origin), otherwise run stops with error saying so. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
 
 Route whose page throws while built, or that never opens within 300 frames, stops run before writing (`route "x" did not open: <error>`). Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
 

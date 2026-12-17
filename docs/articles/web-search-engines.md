@@ -19,8 +19,8 @@ DRAWNUI_PRERENDER=./dist DRAWNUI_SITE_URL=https://example.org/ cargo run --relea
 It draws each route headless and writes `index.html` plus `<address>/index.html`, `sitemap.xml` and `robots.txt`. Each page carries its screen's text as HTML, its own title, description, canonical link and link preview tags, and links to the other pages.
 
 - **Addresses**: ASCII words joined by `-`, from `PageMeta` address or nav bar title ("Tooltips & Menus" becomes `tooltips-menus/`). Title without ASCII letters needs explicit address.
-- **Site in folder**: links stay inside site's folder, so site under `/app/` works; absolute `<base>` is kept. Page's `<base href>` must be that folder (`/app/`; for Vite set `base`), otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
-- **Visitors** from search result land on that screen. Page names its route in `<meta name="dui-route">` and lists exported pages in JSON map (`#dui-pages`), no inline script, so pages work under strict CSP. Pre-rendered screen opened in app keeps its clean address (`/rust-pong-game/`), which reloads and shares with its own card; other screens use `#/route`, and old `#/route` links keep working. Static copy goes when app is up, nothing runs per frame for it.
+- **Site in folder**: links stay inside site's folder, so site under `/app/` works; absolute `<base>` is kept. Page's `<base href>` must be that folder with trailing slash, on same origin (`<base href="/app/">`; for Vite set `base`), otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
+- **Visitors** from search result land on that screen. Page names its route in `<meta name="dui-route">` and lists exported pages in JSON map (`#dui-pages`), no inline script, so pages work under strict CSP. Pre-rendered screen opened in app keeps its clean address (`/rust-pong-game/`), which reloads and shares with its own card; other screens use `#/route`, and old `#/route` links keep working. Static copy goes when app is up, nothing runs per frame for it. Browser tab title follows screen while app moves between screens (.NET `BrowserHost.FollowRoutes(shell, appTitle)` / `SkiaShell.PageTitle(route, appTitle)`, React `SkiaShell` `AppTitle`, Rust `SkiaShell::page_title`).
 - **Each run prints** one line per page: route, folder, URL, text length and status (`ok`, or warning: no text, same text as home, no heading).
 - **Checks before writing**: duplicate or empty address, folder or `sitemap-pages.xml` that pre-render did not make, route that never opens, template without `head` or `body`, template with more than one title, description, canonical, base or link preview tag. Any of them stops run before it writes anything, exit code 1, with message naming route and fix.
 - **Compressed copies** (`.br`, `.gz`) of every written file are deleted; publish step also deletes `index.template.html` (kept so re-run starts from original page).
@@ -97,7 +97,7 @@ Give the script and wasm addresses a content hash at publish time (`app.js?v=3f9
 
 - **Search Console URL Inspection**, "Test live URL": the rendered HTML shows the screen's text.
 - **[Rich Results Test](https://search.google.com/test/rich-results)**: the page loads and the JSON-LD is read.
-- **[DrawnUI SiteCheck](https://sitecheck.drawnui.net)**, "Crawler text": the text a crawler gets before JavaScript runs.
+- **[DrawnUI SiteCheck](https://sitecheck.drawnui.net)**, "Crawler text": the text a crawler gets before JavaScript runs. It finds site's folder from screen pages themselves and lists links that leave it.
 
 Run them after every publish.
 
