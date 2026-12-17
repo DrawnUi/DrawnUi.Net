@@ -19,6 +19,8 @@ DRAWNUI_PRERENDER=<web output folder> DRAWNUI_SITE_URL=https://your.site/ cargo 
 
 It draws each route headless and writes `index.html` plus `<page>/index.html`. Each page holds that screen's whole text as HTML, with its own title, description, canonical link and links to every other page, plus `sitemap.xml` and `robots.txt`.
 
+**Windows**: DrawnUI desktop app is GUI program, so PowerShell's `& app.exe` returns at once while pre-render is still writing. In build script use `Start-Process app.exe -Wait -NoNewWindow`.
+
 - **Addresses and titles** come from `SkiaShell::page_meta` and `PageMeta` (see [Share cards](web-share-cards.md#card-per-screen)); without them the address is made from the nav bar title ("Tooltips & Menus" becomes `tooltips-menus/`).
 - **Visitors** from a search result land on that screen. The static copy is removed once the app is up, and nothing runs per frame for it. Each page adds a few KB.
 - Example: every screen of [HelloRust](https://hellorust.drawnui.net) has its own page, such as [Pong](https://hellorust.drawnui.net/rust-pong-game/).
