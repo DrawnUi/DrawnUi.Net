@@ -173,6 +173,29 @@ It draws each `SkiaShell` route headless and writes `index.html` plus `<page>/in
 - **Keep crawlers off the wasm**: `robots.txt` must contain `Disallow: /*.wasm`. Without the multi-MB wasm, Google reads the HTML text right away. The pre-render writes this `robots.txt` when the site has none; a site with its own `robots.txt` adds the line itself.
 - **Check** each page after publishing with Search Console URL Inspection (Test live URL) and the Rich Results Test.
 
+### Sound
+
+Every sound in an app (effects, voices, music, sound made in code) plays through the [`drawnui-audio`](https://crates.io/crates/drawnui-audio) crate, with one code path for Windows, macOS, Linux, iOS, Android and the browser. No per-platform players to write.
+
+```toml
+drawnui-audio = "0.1"
+```
+
+```rust
+use drawnui_audio::{Audio, Layout, Note, Sample};
+
+let audio = Audio::open()?;                                           // keep it in the app state
+let click = Sample::decode(include_bytes!("../assets/click.wav"))?;   // WAV, MP3, OGG, FLAC
+audio.play(&click, Note::default());
+
+let tone = Sample::from_frames(frames, Layout::Mono, 44100);          // sound made in code (f32 frames)
+audio.play(&tone, Note { volume: 0.8, ..Note::default() });
+```
+
+- **Browser**: sound starts after the user's first tap, click or key; `Audio::open` works before it.
+- **Phones**: pause it with the app (`on_visibility_changed` + `audio.set_paused(!visible)`).
+- **Linux**: builds need `libasound2-dev`.
+
 ## Samples
 
 - **Demo app**: [hellorust.drawnui.net](https://hellorust.drawnui.net), one page per feature, source in the repository.
