@@ -2266,8 +2266,41 @@ internal sealed unsafe class MetalRenderer3D
         cb.Commit();
     }
 
+    /// <summary>
+    /// The encoder calls made once per draw, sent straight to objc_msgSend with their selectors looked up once: the
+    /// bindings' own path (a dynamic trampoline that measures each call's frame) cost about a quarter of a frame of
+    /// 5000 separate draws.
+    /// </summary>
+    static class Enc
+    {
+        const string ObjC = "/usr/lib/libobjc.dylib";
+        static readonly IntPtr SetVertexOffset = ObjCRuntime.Selector.GetHandle("setVertexBufferOffset:atIndex:");
+        static readonly IntPtr SetFragmentOffset = ObjCRuntime.Selector.GetHandle("setFragmentBufferOffset:atIndex:");
+        static readonly IntPtr SetVertex = ObjCRuntime.Selector.GetHandle("setVertexBuffer:offset:atIndex:");
+        static readonly IntPtr DrawIndexed = ObjCRuntime.Selector.GetHandle("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:");
+
+        [DllImport(ObjC, EntryPoint = "objc_msgSend")]
+        static extern void Send(IntPtr receiver, IntPtr selector, nuint a, nuint b);
+
+        [DllImport(ObjC, EntryPoint = "objc_msgSend")]
+        static extern void Send(IntPtr receiver, IntPtr selector, IntPtr a, nuint b, nuint c);
+
+        [DllImport(ObjC, EntryPoint = "objc_msgSend")]
+        static extern void Send(IntPtr receiver, IntPtr selector, nuint a, nuint b, nuint c, IntPtr d, nuint e, nuint f);
+
+        public static void VertexBufferOffset(IntPtr e, nuint offset, nuint index) => Send(e, SetVertexOffset, offset, index);
+
+        public static void FragmentBufferOffset(IntPtr e, nuint offset, nuint index) => Send(e, SetFragmentOffset, offset, index);
+
+        public static void VertexBuffer(IntPtr e, IMTLBuffer buffer, nuint offset, nuint index) => Send(e, SetVertex, buffer.Handle, offset, index);
+
+        public static void DrawIndexedPrimitives(IntPtr e, nuint count, IMTLBuffer indices, nuint offset, nuint instances) =>
+            Send(e, DrawIndexed, (nuint)MTLPrimitiveType.Triangle, count, (nuint)MTLIndexType.UInt32, indices.Handle, offset, instances);
+    }
+
     void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int pick, int samples, int target = 0)
     {
+        IntPtr enc = encoder.Handle;
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
         // clockwise here.
         encoder.SetFrontFacingWinding(MTLWinding.Clockwise);
@@ -2311,27 +2344,27 @@ internal sealed unsafe class MetalRenderer3D
             }
             if (lastVs != d.VsOffset)
             {
-                if (vsBound) encoder.SetVertexBufferOffset(d.VsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.VsBlock]);
+                if (vsBound) Enc.VertexBufferOffset(enc, d.VsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.VsBlock]);
                 else { encoder.SetVertexBuffer(uniforms, d.VsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.VsBlock]); vsBound = true; }
                 lastVs = d.VsOffset;
             }
             if (lastJoints != d.JointsOffset)
             {
-                if (jointsBound) encoder.SetVertexBufferOffset(d.JointsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Joints]);
+                if (jointsBound) Enc.VertexBufferOffset(enc, d.JointsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Joints]);
                 else { encoder.SetVertexBuffer(uniforms, d.JointsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Joints]); jointsBound = true; }
                 lastJoints = d.JointsOffset;
             }
             if (lastFs != d.FsOffset)
             {
-                if (fsBound) encoder.SetFragmentBufferOffset(d.FsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock]);
+                if (fsBound) Enc.FragmentBufferOffset(enc, d.FsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock]);
                 else { encoder.SetFragmentBuffer(uniforms, d.FsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock]); fsBound = true; }
                 lastFs = d.FsOffset;
             }
             if (d.Program.T.Blocks[Glsl3D.Draw].Size > 0 && lastDraw != d.DrawOffset)
             {
-                if (drawVsBound) encoder.SetVertexBufferOffset(d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]);
+                if (drawVsBound) Enc.VertexBufferOffset(enc, d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]);
                 else { encoder.SetVertexBuffer(uniforms, d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]); drawVsBound = true; }
-                if (drawFsBound) encoder.SetFragmentBufferOffset(d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]);
+                if (drawFsBound) Enc.FragmentBufferOffset(enc, d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]);
                 else { encoder.SetFragmentBuffer(uniforms, d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]); drawFsBound = true; }
                 lastDraw = d.DrawOffset;
             }
@@ -2368,7 +2401,7 @@ internal sealed unsafe class MetalRenderer3D
             if (lastModel != d.Model || lastMesh != d.Mesh || lastPrim != d.Primitive)
             {
                 for (var a = 0; a < Streams; a++)
-                    encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
+                    Enc.VertexBuffer(enc, d.Model.Buffer, streams[a], (nuint)a);
                 lastModel = d.Model; lastMesh = d.Mesh; lastPrim = d.Primitive;
             }
             var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(d.Stream);
@@ -2379,13 +2412,13 @@ internal sealed unsafe class MetalRenderer3D
             }
             else if (lastInst != d.Instances)
             {
-                encoder.SetVertexBufferOffset(d.Instances, Streams);
+                Enc.VertexBufferOffset(enc, d.Instances, Streams);
                 lastInst = d.Instances;
             }
             if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
-                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)lod.Counts[d.Level - 1], MTLIndexType.UInt32, lod.Buffer, lod.Offsets[d.Level - 1], d.Copies);
+                Enc.DrawIndexedPrimitives(enc, (nuint)lod.Counts[d.Level - 1], lod.Buffer, lod.Offsets[d.Level - 1], d.Copies);
             else
-                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)d.Model.Counts[d.Mesh][d.Primitive], MTLIndexType.UInt32, d.Model.Buffer, streams[Streams], d.Copies);
+                Enc.DrawIndexedPrimitives(enc, (nuint)d.Model.Counts[d.Mesh][d.Primitive], d.Model.Buffer, streams[Streams], d.Copies);
         }
     }
 
