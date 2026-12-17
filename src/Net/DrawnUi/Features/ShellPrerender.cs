@@ -77,6 +77,16 @@ public static class ShellPrerender
         // a relative <base> (or none) is written one folder deeper on a page; an absolute one already works there
         var templateBase = BaseHref(template);
         var absoluteBase = templateBase != null && (templateBase.StartsWith('/') || templateBase.Contains("://"));
+        // an absolute base names the site's folder itself: it must be the folder DRAWNUI_SITE_URL names, else every
+        // link and the app's own files resolve somewhere else on the live site
+        if (absoluteBase && site != null)
+        {
+            var baseUri = new Uri(new Uri(site), templateBase);
+            if (!string.Equals(baseUri.AbsolutePath, sitePath, StringComparison.Ordinal)
+                || (templateBase.Contains("://") && !string.Equals(baseUri.GetLeftPart(UriPartial.Path), site, StringComparison.OrdinalIgnoreCase)))
+                throw new PrerenderException($"index.html has <base href=\"{templateBase}\"> but DRAWNUI_SITE_URL is {site}: "
+                                             + $"publish with <base href=\"{sitePath}\"> (Blazor/WebAssembly: rewrite the base for the folder) or set DRAWNUI_SITE_URL to the site's real address.");
+        }
 
         var (nodes, shell, shells) = Render(makeContent, width, height, "");
         var warnings = new List<string>();

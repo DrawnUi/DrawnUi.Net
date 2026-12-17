@@ -184,4 +184,23 @@ public class ShellPrerenderTests : IDisposable
         Assert.Contains("\"broken\" did not open", ex.Message);
         Assert.Equal(Plain, Read("index.html"));
     }
+
+    [Theory]
+    [InlineData("/", "https://example.org/app/", false)]
+    [InlineData("/app/", "https://example.org/app/", true)]
+    [InlineData("https://other.org/app/", "https://example.org/app/", false)]
+    [InlineData("/", "https://example.org/", true)]
+    public void AbsoluteBase_MustMatchTheSiteFolder(string baseHref, string site, bool ok)
+    {
+        var html = Plain.Replace("<head>", $"<head><base href=\"{baseHref}\">");
+        Write(html);
+        if (ok)
+            ShellPrerender.Run("Test", App(), _dir, site);
+        else
+        {
+            var ex = Assert.Throws<PrerenderException>(() => ShellPrerender.Run("Test", App(), _dir, site));
+            Assert.Contains("DRAWNUI_SITE_URL", ex.Message);
+            Assert.Equal(html, Read("index.html"));
+        }
+    }
 }
