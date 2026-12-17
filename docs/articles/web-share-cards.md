@@ -52,6 +52,8 @@ SkiaShell::new(/* ... */).page_meta([
 
 Every part is optional. Each screen's page gets its own `og:` and `twitter:` tags, and a relative picture becomes absolute with the site URL. Example: [Pong in HelloRust](https://hellorust.drawnui.net/rust-pong-game/) has its own picture and text.
 
+.NET (Blazor, DrawnUi.Web), coming in next DrawnUI release: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage(..)` with `SkiaShell.WithPageMeta(...)`, written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb); example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+
 ## Icons
 
 ```html

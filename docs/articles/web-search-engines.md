@@ -23,6 +23,12 @@ It draws each route headless and writes `index.html` plus `<page>/index.html`. E
 - **Visitors** from a search result land on that screen. The static copy is removed once the app is up, and nothing runs per frame for it. Each page adds a few KB.
 - Example: every screen of [HelloRust](https://hellorust.drawnui.net) has its own page, such as [Pong](https://hellorust.drawnui.net/rust-pong-game/).
 
+### .NET: Blazor and DrawnUi.Web
+
+> **Coming in next DrawnUI release** (DrawnUi.Net, Blazor and DrawnUi.Web).
+
+Same API and output for .NET: `PageMeta` and `SkiaShell.WithPageMeta(...)` in app code, `ShellPrerender.RunIfRequested(...)` in small console twin of app, run on publish folder with `DRAWNUI_PRERENDER` and `DRAWNUI_SITE_URL`. Setup: [Blazor](blazor/publishing.md#seo-pre-render), [DrawnUi.Web](web/getting-started.md#seo-pre-render). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+
 ## Keep crawlers off the wasm
 
 ```text

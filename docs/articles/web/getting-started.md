@@ -189,6 +189,61 @@ Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new de
 
 **Turn it off:** remove the `ReloadIfVersionChanged()` and `WatchForUpdatesAsync()` lines from `Program.cs` (one or both). To drop the update bar alone, remove its handler of `AppHost.UpdateAvailable` from the main page. `AppHost.Get` / `Set` keep working either way.
 
+## SEO Pre-render
+
+> **Coming in next DrawnUI release** (DrawnUi.Net, Blazor and DrawnUi.Web).
+
+Canvas text is invisible to crawlers. SEO Pre-render writes one HTML page per screen of `SkiaShell` app.
+
+1. **Page addresses and titles** in app code (optional; route `""` is home):
+
+```csharp
+shell.WithPageMeta(
+    ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
+    ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor").WithImage("og/pong.jpg")));
+```
+
+Empty parts take defaults: address from nav title, title = nav title, description = screen's first long text.
+
+2. **Console twin**: web head can't write files, so small console project (`Microsoft.NET.Sdk`, `Exe`, `net11.0`) references `DrawnUi.Net` (plus `DrawnUi.Net.Game` if used) and links app's content files (`<Compile Include="..\App\AppContent.cs" Link="AppContent.cs" />`). Its `Program.cs`:
+
+```csharp
+SkiaLabel.DefaultAccessibilityRole = Aria.RoleText;   // same roles as web app
+SkiaButton.DefaultAccessibilityRole = Aria.RoleButton;
+ShellPrerender.RunIfRequested("My App", AppContent.Build);
+```
+
+`ShellPrerender.RunIfRequested(title, makeContent, width = 1280, height = 800)` (namespace `DrawnUi.Infrastructure`) appends `title` to page titles ("Page - My App") and returns `false` when `DRAWNUI_PRERENDER` is not set.
+
+3. **Publish**:
+
+```bat
+dotnet publish App.csproj -c Release -o out
+set DRAWNUI_PRERENDER=out\wwwroot
+set DRAWNUI_SITE_URL=https://your.site/
+dotnet run --project App.Prerender.csproj -c Release
+del out\wwwroot\index.template.html
+```
+
+`index.template.html` keeps original page so re-run starts clean; delete it before upload. Compressed `index.html.br` / `.gz` are removed for you. Upload `wwwroot`.
+
+Output: one page per screen at `/address/` with that screen's text, title, description, canonical link and Open Graph / X tags, links to every page, `sitemap.xml`, and `robots.txt` with `Disallow: /*.wasm` (written only when site has none).
+
+4. **Deep links**: after canvas's first frame call `BrowserHost.FollowRoutes(shell)`. It keeps `#/route` history entries, opens deep links from pre-rendered pages (with catalog placed under them in history) and makes browser Back close popup first. `drawnui-web.js` removes static copy by itself.
+
+```csharp
+.RunAsync("drawnui-canvas", () =>
+{
+    var canvas = new Canvas { Content = AppContent.Build() };
+    EventHandler<SkiaDrawingContext> drawn = null;
+    drawn = (_, _) => { canvas.WasDrawn -= drawn; BrowserHost.FollowRoutes(shell); };
+    canvas.WasDrawn += drawn;
+    return canvas;
+});
+```
+
+Sample: `src/Wasm/Samples/HelloWeb` with `HelloWeb.Prerender`. More: [Make web app content discoverable by search engines](../web-search-engines.md), [Share cards for web apps](../web-share-cards.md).
+
 ## Related
 
 - [DrawnUi.Web Overview](index.md)

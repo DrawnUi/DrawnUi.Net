@@ -109,29 +109,49 @@ Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new de
 
 **Turn it off:** remove the `ReloadIfVersionChanged()` and `WatchForUpdatesAsync()` lines from `Program.cs` (one or both). To drop the update bar alone, remove its handler of `AppHost.UpdateAvailable` from the main page. `AppHost.Get` / `Set` keep working either way.
 
-## Search engines
+## SEO Pre-render
 
-Blazor draws the app on a canvas, so crawlers see no text. SEO Pre-render writes one HTML page per screen of a `SkiaShell` app.
+> **Coming in next DrawnUI release** (DrawnUi.Net, Blazor and DrawnUi.Web).
 
-1. Name pages (optional) with `WithPageMeta`; route `""` is home:
+Blazor draws app on canvas, so crawlers see no text. SEO Pre-render writes one HTML page per screen of `SkiaShell` app.
+
+1. **Page addresses and titles** in app code (optional; route `""` is home):
 
 ```csharp
 shell.WithPageMeta(
-    ("", new PageMeta().WithTitle("Cross-platform .NET demo")),
-    ("pong", new PageMeta("blazor-pong-game")
-        .WithTitle("Pong game in Blazor")
-        .WithDescription("Pong written in C# with DrawnUI, running in the browser")
-        .WithImage("og/pong.jpg")));
+    ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
+    ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor").WithImage("og/pong.jpg")));
 ```
 
 Empty parts take defaults: address from nav title, title = nav title, description = screen's first long text.
 
-2. Add small console app that shares Blazor app's content code and calls `ShellPrerender.RunIfRequested(appTitle, () => BuildContent())` (namespace `DrawnUi.Infrastructure`, package DrawnUi.Net).
-3. After `dotnet publish`, run it with `DRAWNUI_PRERENDER=<published wwwroot>` and `DRAWNUI_SITE_URL=https://your.site/`.
+2. **Console twin**: web head can't write files, so small console project (`Microsoft.NET.Sdk`, `Exe`, `net11.0`) references `DrawnUi.Net` (plus `DrawnUi.Net.Game` if used) and links app's content files (`<Compile Include="..\App\AppContent.cs" Link="AppContent.cs" />`). Its `Program.cs`:
 
-Output: one page per screen at `/address/` with that screen's text, title, description, canonical link and Open Graph / X tags, links to every page, `sitemap.xml`, and `robots.txt` with `Disallow: /*.wasm` (written only when the site has none). The app removes the static copy when it starts, and a deep link opens its screen. Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+```csharp
+SkiaLabel.DefaultAccessibilityRole = Aria.RoleText;   // same roles as web app
+SkiaButton.DefaultAccessibilityRole = Aria.RoleButton;
+ShellPrerender.RunIfRequested("My App", AppContent.Build);
+```
 
-More: [Make web app content discoverable by search engines](../web-search-engines.md), [Share cards for web apps](../web-share-cards.md).
+`ShellPrerender.RunIfRequested(title, makeContent, width = 1280, height = 800)` (namespace `DrawnUi.Infrastructure`) appends `title` to page titles ("Page - My App") and returns `false` when `DRAWNUI_PRERENDER` is not set.
+
+3. **Publish**:
+
+```bat
+dotnet publish App.csproj -c Release -o out
+set DRAWNUI_PRERENDER=out\wwwroot
+set DRAWNUI_SITE_URL=https://your.site/
+dotnet run --project App.Prerender.csproj -c Release
+del out\wwwroot\index.template.html
+```
+
+`index.template.html` keeps original page so re-run starts clean; delete it before upload. Compressed `index.html.br` / `.gz` are removed for you. Upload `wwwroot`.
+
+Output: one page per screen at `/address/` with that screen's text, title, description, canonical link and Open Graph / X tags, links to every page, `sitemap.xml`, and `robots.txt` with `Disallow: /*.wasm` (written only when site has none).
+
+4. **Deep links**: each pre-rendered page sets `window.duiRoute`. When address has no `#` route, read it at startup and open that route (HelloBlazor does it in `MainPage.razor.cs`, `OpenStartPage`). Remove static copy `#dui-static` when app is up (HelloBlazor does it in its loader-done script).
+
+Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/). More: [Make web app content discoverable by search engines](../web-search-engines.md), [Share cards for web apps](../web-share-cards.md).
 
 ## Checklist
 
