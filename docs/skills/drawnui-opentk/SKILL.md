@@ -9,7 +9,7 @@ tags: [drawnui, opentk, desktop, opengl, dotnet]
 
 # DrawnUI OpenTK (desktop head)
 
-Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 Package `DrawnUi.OpenTk` (+ addon `DrawnUi.OpenTk.Game` for games: `DrawnGame` from the shared `SharedGame` sources; `KeyboardManager` is in the core package). Framework rules in `drawnui` skill, C# composition in `drawnui-fluent`, GL-state-restore contract detail in the `drawnui` skill's "OpenTK / Mixed GL+DrawnUI" section.
 

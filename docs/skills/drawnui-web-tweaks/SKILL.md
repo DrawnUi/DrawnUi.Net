@@ -123,8 +123,12 @@ On a real iPhone (Safari) and an Android phone (Chrome), plus desktop Chromium, 
 ## 13. Search engines
 
 - The canvas holds no text a crawler can read: write each screen's text into real HTML (DrawnUI for
-  Rust: the static pre-render, `DRAWNUI_PRERENDER`, see the drawnui-rust skill).
-- **Keep crawlers off the wasm**: `robots.txt` with `Disallow: /*.wasm`. Google's renderer gives up
+  Rust, DrawnUI for .NET and DrawnUi.React: SEO Pre-render, `DRAWNUI_PRERENDER` / `PageMeta`, see the
+  drawnui-rust, drawnui-blazor / drawnui-web-app and drawnui-react skills). The pre-render writes `robots.txt` and the
+  sitemaps itself; a site in a folder needs `<base href="/app/">` (Vite `base`) with a trailing slash. Check the
+  published pages with SiteCheck.
+- **Keep crawlers off the wasm**: `robots.txt` at the origin's root with `Disallow: /*.wasm` (the
+  app's path for an app under one). Google's renderer gives up
   on pages that pull megabytes of wasm ("Something went wrong" in the URL Inspection live test,
   "Crawl failed" in the Rich Results Test); without the wasm it reads the page's HTML text.
 - One HTML page per screen, each with only its own text, a descriptive address and title, a sitemap

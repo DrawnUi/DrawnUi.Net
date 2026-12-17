@@ -7,7 +7,7 @@ description: Use for headless, pure-.NET (no device/GPU) testing and runtime deb
 
 # DrawnUi .NET Headless Harness
 
-Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 Pure managed DrawnUi runs WITHOUT a window, device, or GPU. Render to an offscreen SkiaSharp
 surface on a deterministic synthetic clock, drive real gestures, inspect structure + pixels. Ideal

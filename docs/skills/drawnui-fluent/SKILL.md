@@ -9,7 +9,7 @@ tags: [drawnui, csharp, fluent, code-behind, maui, blazor]
 
 # DrawnUI Fluent Extensions — C# Code-Behind
 
-Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 ## Containers — use semantic aliases
 

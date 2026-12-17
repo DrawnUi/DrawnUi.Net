@@ -9,7 +9,7 @@ tags: [drawnui, blazor, webassembly, dotnet]
 
 # DrawnUI Blazor
 
-Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 DrawnUI's Blazor head (NuGet `DrawnUi.Blazor.Wasm` / `DrawnUi.Blazor.Server`): a `Canvas` Razor component drawing on WebGL or raster. For pure-WASM without Blazor see the `drawnui-web-app` skill; framework rules in `drawnui`, C# composition in `drawnui-fluent`.
 
@@ -187,9 +187,40 @@ Runtime fixes Pages hosting needs:
 
 Validate the deployed app, not the workflow logs: subpath opens, no `_framework` 404s, DrawnUI loader leaves splash, console clean.
 
-## SEO for Blazor WASM sites — block the payload from crawlers (2026-08-14)
+## SEO Pre-render (DrawnUI for .NET 1.11.0.8): a static page per screen
 
-Google indexes a Blazor WASM page badly (or "Oops" fails in GSC Request Indexing) because its renderer stalls downloading the multi-MB runtime. VERIFIED 2026-08-14: robots-blocking the payload immediately fixed failing Request Indexing on both fiddle.drawnui.net and a blog post iframing a WASM sample. Fix — the page's indexable content must be STATIC HTML, and robots must never fetch the payload:
+An app on `SkiaShell` gets one plain-HTML page per exported route, written from its accessibility tree: title,
+description, canonical, link preview tags, links to every page, sitemap.xml, robots.txt (`Disallow: <folder>*.wasm`).
+Use it instead of the hand-written footer below when the app has screens.
+
+- Per route: `shell.WithPageMeta(("", new PageMeta().WithTitle("...")), ("pong", new PageMeta("blazor-pong-game").WithTitle("...").WithImage("og/pong.jpg", "alt")))`.
+  Private, onboarding or argument-needing screens: `.WithExport(false)`. Addresses are ASCII words joined by "-": a
+  title without ASCII letters needs an explicit address.
+- A console twin (plain `Microsoft.NET.Sdk` Exe referencing DrawnUi.Net, linking the app's content files) calls
+  `ShellPrerender.RunIfRequested("Site name", AppContent.Build)` after setting the same label/button roles as the app.
+- Publish order: `dotnet publish` the app, then run the twin with `DRAWNUI_PRERENDER=<published wwwroot>` and
+  `DRAWNUI_SITE_URL=https://site/folder/`, then delete `index.template.html`. Problems (duplicate or empty address,
+  a folder it did not make, a route that never opens, a template without head/body) stop it before writing, with
+  exit code 1.
+- The page: read `<meta name="dui-route">` (start route on a pre-rendered page) and `#dui-pages` (route -> folder
+  JSON) from a script file, not eval; open the route at the first drawn frame; write a pre-rendered screen's own
+  address (`base + folder/`) into the history, others `#/route`; remove `#dui-static` with the loader. Reference:
+  HelloBlazor `MainPage.razor.cs` + `wwwroot/pages.js`.
+- NavigationManager.Uri still names the old address right after a NavigateTo: when writing two history entries in a
+  row (catalog under a deep link), do not skip the second because Uri "already" matches.
+- Tab title: on every `RouteChanged` set `document.title` to `shell.PageTitle(route, "Site name")` (the title that
+  route's static page has; null for a home without its own PageMeta title = keep the site's home title). HelloBlazor:
+  `helloTitle` in `pages.js`, called from `OnRouteChanged`.
+- A site in a folder (`https://site/app/`) publishes with `<base href="/app/">`: trailing slash, same origin as
+  `DRAWNUI_SITE_URL`. A base that names another folder or origin stops the run with that fix in the message.
+- The run writes `robots.txt` (every sitemap listed, `Disallow: <folder>*.wasm`) and the sitemaps; files it did not
+  make are never overwritten. Check the result with SiteCheck: it reports duplicate head tags, pages without text,
+  pages with the same text, links leaving the site's folder, and sitemap gaps.
+
+### Older apps without SEO Pre-render (static footer)
+
+
+For an app that does not use SEO Pre-render: google indexes a Blazor WASM page badly (or "Oops" fails in GSC Request Indexing) because its renderer stalls downloading the multi-MB runtime. VERIFIED 2026-08-14: robots-blocking the payload immediately fixed failing Request Indexing on both fiddle.drawnui.net and a blog post iframing a WASM sample. Fix — the page's indexable content must be STATIC HTML, and robots must never fetch the payload:
 
 1. **Static SEO content in index.html**: real `<h1>` + prose + links in a `<footer>` OUTSIDE `#app` (Blazor never replaces it), always `display:block`, kept below the fold via `#app { min-height:100vh }` — NEVER `display:none` (discounted, and Googlebot may snapshot before boot finishes). Plus keyworded `<title>`, meta description, canonical, JSON-LD WebApplication.
 2. **robots.txt blocks payload**: `Disallow: /_framework/`, `/_content/`, `decode.js`; explicitly `Allow:` favicon paths under `_content` (longest-match wins). Bots then see splash + SEO footer instantly — deterministic, no crawl budget burn. The old "never block CSS/JS" guidance targets pages whose CONTENT needs JS; here content is deliberately static.

@@ -7,7 +7,7 @@ description: Render a DrawnUI layout (XAML or C#) into a PDF, a JPEG/PNG or any 
 
 # DrawnUI to PDF
 
-Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 A DrawnUI control does not know where it is drawn. On screen the `Canvas` measures it, arranges it and hands it a Skia canvas. Hand it a PDF page canvas instead and the same XAML prints. Text, shapes and custom `Paint` code stay vectors in the PDF, images stay images.
 

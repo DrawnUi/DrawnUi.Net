@@ -15,7 +15,7 @@ tags: [drawnui, skiasharp, shader, sksl, glsl]
 
 # DrawnUI shaders (SkSL)
 
-Works with: DrawnUI for .NET 1.11.0.6 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 DrawnUI draws with SkiaSharp, so shaders are **SkSL runtime effects**. Load the `drawnui` skill as well for controls and caching, and `drawnui-fluent` for C# composition. Custom meshes with SkSL vertex programs: `drawnui-skmesh`.
 
