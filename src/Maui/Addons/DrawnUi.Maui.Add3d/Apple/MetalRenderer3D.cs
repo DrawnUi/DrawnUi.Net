@@ -773,6 +773,7 @@ internal sealed unsafe class MetalRenderer3D
                 if (prebuild == 0)
                 {
                     Pipeline(program, 1, 1, false);
+                    Pipeline(program, 8, 1, false);
                     Pipeline(program, 3, 1, false);
                 }
                 SaveArchive(program);
@@ -826,7 +827,7 @@ internal sealed unsafe class MetalRenderer3D
         }.Any(a => a.InVs || a.InFs);
     }
 
-    static int PipelineKey(int kind, int samples, bool blend, int target) => kind | samples << 3 | (blend ? 1 << 6 : 0) | target << 7;
+    static int PipelineKey(int kind, int samples, bool blend, int target) => kind | samples << 4 | (blend ? 1 << 7 : 0) | target << 8;
 
     /// <summary>
     /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick, 4 a pass after
@@ -840,7 +841,8 @@ internal sealed unsafe class MetalRenderer3D
         lock (program.Pipelines)
             if (program.Pipelines.TryGetValue(key, out var made))
                 return made;
-        var shadow = kind == 1;
+        // 8: a shadow map of surfaces that cut nothing away: depth only, no fragment stage.
+        var shadow = kind is 1 or 8;
         // A pass after the scene: a triangle made from the vertex index, over the whole frame, no depth.
         var post = kind is 4 or 5;
         // 6: the environment under a mirror floor's reflection, drawn where it left the frame uncovered (no depth test: DrawAll).
@@ -849,7 +851,7 @@ internal sealed unsafe class MetalRenderer3D
         {
             VertexFunction = program.Vs,
             // A shadow map keeps the fragment stage for what cut slots and masks cut away; it writes no color.
-            FragmentFunction = kind == 7 ? null : program.Fs,
+            FragmentFunction = kind is 7 or 8 ? null : program.Fs,
             VertexDescriptor = post ? null : kind is 2 or 6 ? _groundLayout : _layout,
             DepthAttachmentPixelFormat = post ? MTLPixelFormat.Invalid : MTLPixelFormat.Depth32Float,
             RasterSampleCount = (nuint)(shadow || post || kind == 3 ? 1 : samples),
@@ -2289,7 +2291,7 @@ internal sealed unsafe class MetalRenderer3D
             if (d.Map != map || d.Pick != pick)
                 continue;
             var frame = d.Kind is not (1 or 3);
-            var pipeline = Pipeline(d.Program, d.Kind, frame ? samples : 1, d.Blend, frame ? target : 0);
+            var pipeline = Pipeline(d.Program, d.Kind == 1 && !d.Cut ? 8 : d.Kind, frame ? samples : 1, d.Blend, frame ? target : 0);
             if (pipeline == null)
                 continue;
             if (pipeline != bound)
