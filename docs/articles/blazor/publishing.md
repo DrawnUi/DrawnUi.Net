@@ -109,6 +109,30 @@ Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new de
 
 **Turn it off:** remove the `ReloadIfVersionChanged()` and `WatchForUpdatesAsync()` lines from `Program.cs` (one or both). To drop the update bar alone, remove its handler of `AppHost.UpdateAvailable` from the main page. `AppHost.Get` / `Set` keep working either way.
 
+## Search engines
+
+Blazor draws the app on a canvas, so crawlers see no text. Static pre-render writes one HTML page per screen of a `SkiaShell` app.
+
+1. Name pages (optional) with `WithPageMeta`; route `""` is home:
+
+```csharp
+shell.WithPageMeta(
+    ("", new PageMeta().WithTitle("Cross-platform .NET demo")),
+    ("pong", new PageMeta("blazor-pong-game")
+        .WithTitle("Pong game in Blazor")
+        .WithDescription("Pong written in C# with DrawnUI, running in the browser")
+        .WithImage("og/pong.jpg")));
+```
+
+Empty parts take defaults: address from nav title, title = nav title, description = screen's first long text.
+
+2. Add small console app that shares Blazor app's content code and calls `ShellPrerender.RunIfRequested(appTitle, () => BuildContent())` (namespace `DrawnUi.Infrastructure`, package DrawnUi.Net).
+3. After `dotnet publish`, run it with `DRAWNUI_PRERENDER=<published wwwroot>` and `DRAWNUI_SITE_URL=https://your.site/`.
+
+Output: one page per screen at `/address/` with that screen's text, title, description, canonical link and Open Graph / X tags, links to every page, `sitemap.xml`, and `robots.txt` with `Disallow: /*.wasm` (written only when the site has none). The app removes the static copy when it starts, and a deep link opens its screen. Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+
+More: [Make web app content discoverable by search engines](../web-search-engines.md), [Share cards for web apps](../web-share-cards.md).
+
 ## Checklist
 
 Every DrawnUI Blazor WASM production deploy, in order:
