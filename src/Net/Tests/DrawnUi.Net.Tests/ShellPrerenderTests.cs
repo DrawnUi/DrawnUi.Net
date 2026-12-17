@@ -190,6 +190,7 @@ public class ShellPrerenderTests : IDisposable
     [InlineData("/app/", "https://example.org/app/", true)]
     [InlineData("https://other.org/app/", "https://example.org/app/", false)]
     [InlineData("/", "https://example.org/", true)]
+    [InlineData("//other.org/app/", "https://example.org/app/", false)]
     public void AbsoluteBase_MustMatchTheSiteFolder(string baseHref, string site, bool ok)
     {
         var html = Plain.Replace("<head>", $"<head><base href=\"{baseHref}\">");

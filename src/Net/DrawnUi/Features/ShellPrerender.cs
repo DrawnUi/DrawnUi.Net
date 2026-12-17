@@ -83,7 +83,7 @@ public static class ShellPrerender
         {
             var baseUri = new Uri(new Uri(site), templateBase);
             if (!string.Equals(baseUri.AbsolutePath, sitePath, StringComparison.Ordinal)
-                || (templateBase.Contains("://") && !string.Equals(baseUri.GetLeftPart(UriPartial.Path), site, StringComparison.OrdinalIgnoreCase)))
+                || !string.Equals(baseUri.GetLeftPart(UriPartial.Authority), new Uri(site).GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
                 throw new PrerenderException($"index.html has <base href=\"{templateBase}\"> but DRAWNUI_SITE_URL is {site}: "
                                              + $"publish with <base href=\"{sitePath}\"> (Blazor/WebAssembly: rewrite the base for the folder) or set DRAWNUI_SITE_URL to the site's real address.");
         }

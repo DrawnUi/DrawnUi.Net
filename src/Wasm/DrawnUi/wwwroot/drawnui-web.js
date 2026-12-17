@@ -1100,9 +1100,12 @@ function duiPages() {
 }
 
 /** The screen the address names, as "#/route": its hash, else a pre-rendered page's folder (/pong-game/). */
+// the app folder as the page loaded: a relative <base> (or none) would follow pushState to the screen's folder
+const appBase = document.baseURI;
+
 function currentRoute() {
     if (location.hash.length > 1) return location.hash;
-    const base = new URL(document.baseURI).pathname;
+    const base = new URL(appBase).pathname;
     if (!location.pathname.startsWith(base)) return '';
     const folder = location.pathname.slice(base.length).split('/')[0];
     const pages = duiPages();
@@ -1123,7 +1126,7 @@ export function getStartRoute() {
  * screen the site's own address (<base href>). */
 export function setRouteHash(route, replace) {
     const folder = route ? duiPages()[route] : '';
-    const target = new URL(route ? (folder ? folder + '/' : '#/' + route) : '', document.baseURI).href;
+    const target = new URL(route ? (folder ? folder + '/' : '#/' + route) : '', appBase).href;
     if (location.href === target) return;
     if (replace) history.replaceState(null, '', target);
     else history.pushState(null, '', target);
