@@ -240,7 +240,7 @@ Site in folder (`https://example.org/app/`) needs page's `<base href>` set to th
 
 Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `wwwroot`. Sample: `src/Wasm/Samples/HelloWeb` with `HelloWeb.Prerender`.
 
-4. **Deep links**: keep shell your content built in static (HelloWeb: `HelloHead.Shell`, set by `HelloHead.Attach(shell)` in `BuildContent`), then after canvas's first frame call `BrowserHost.FollowRoutes(shell, appTitle)`; with `appTitle` browser tab title follows screen (`SkiaShell.PageTitle(route, appTitle)`), like its pre-rendered page. It reads page's route hint, opens that screen (with catalog placed under it in history), keeps clean address for pre-rendered screens and `#/route` for others, and makes browser Back close popup first:
+4. **Deep links**: keep shell your content built in static (HelloWeb: `HelloHead.Shell`, set by `HelloHead.Attach(shell)` in `BuildContent`), then after canvas's first frame call `BrowserHost.FollowRoutes(shell, appTitle)`, with same title passed to `ShellPrerender.RunIfRequested`; browser tab title follows screen (`SkiaShell.PageTitle(route, appTitle)`), like its pre-rendered page. It reads page's route hint, opens that screen (with catalog placed under it in history), keeps clean address for pre-rendered screens and `#/route` for others, and makes browser Back close popup first:
 
 ```csharp
 .RunAsync("drawnui-canvas", () =>

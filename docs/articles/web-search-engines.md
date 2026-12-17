@@ -39,13 +39,13 @@ Example: screens of [HelloRust](https://hellorust.drawnui.net) have their own pa
 
 > **Coming in next DrawnUI release** (DrawnUi.Net, Blazor and DrawnUi.Web).
 
-Same contract and output for .NET: `PageMeta` with `SkiaShell.WithPageMeta(...)` in app code, `ShellPrerender.RunIfRequested(...)` in small console twin of app, run on publish folder with `DRAWNUI_PRERENDER` and `DRAWNUI_SITE_URL`. `ShellPrerender.Run(...)` returns page list and throws `PrerenderException` on problems. Setup: [Blazor](blazor/publishing.md#seo-pre-render), [DrawnUi.Web](web/getting-started.md#seo-pre-render).
+Same contract and output for .NET: `PageMeta` with `SkiaShell.WithPageMeta(...)` in app code, `ShellPrerender.RunIfRequested(...)` in small console twin of app, run on publish folder with `DRAWNUI_PRERENDER` and `DRAWNUI_SITE_URL`. `ShellPrerender.Run(...)` returns page list and throws `PrerenderException` on problems. Setup: [Blazor](blazor/publishing.md#seo-pre-render), [DrawnUi.Web](web/getting-started.md#seo-pre-render). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
 
 ### React
 
 > **Coming in next drawnui-react release.**
 
-Same contract: `PageMeta` prop on `SkiaShell`, `RunPrerenderIfRequested` in `prerender.tsx`, `drawnUiPrerender` Vite plugin, build with `DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build`. Setup: [DrawnUI for React](react/index.md#seo-pre-render). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+Same contract: `PageMeta` prop on `SkiaShell`, `RunPrerenderIfRequested` in `prerender.tsx`, `drawnUiPrerender` Vite plugin, build with `DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build`. Setup: [DrawnUI for React](react/index.md#seo-pre-render).
 
 ## Keep crawlers off the wasm
 
@@ -97,7 +97,7 @@ Give the script and wasm addresses a content hash at publish time (`app.js?v=3f9
 
 - **Search Console URL Inspection**, "Test live URL": the rendered HTML shows the screen's text.
 - **[Rich Results Test](https://search.google.com/test/rich-results)**: the page loads and the JSON-LD is read.
-- **[DrawnUI SiteCheck](https://sitecheck.drawnui.net)**, "Crawler text": the text a crawler gets before JavaScript runs. It finds site's folder from screen pages themselves and lists links that leave it.
+- **[DrawnUI SiteCheck](https://sitecheck.drawnui.net)**, "Crawler text": the text a crawler gets before JavaScript runs. It finds site's folder from screen pages themselves (route and address, not `<base>`) and flags: page without text of its own, same main text as another page, main text length against navigation, canonical that is not this page, duplicate head tags, route page without `dui-route` meta, links outside site's folder, pages in sitemap not reached by links and pages reached by links missing from sitemap.
 
 Run them after every publish.
 
