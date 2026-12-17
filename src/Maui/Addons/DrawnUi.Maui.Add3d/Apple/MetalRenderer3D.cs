@@ -274,6 +274,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The instanced draws of the view being listed: per key its draw and its objects' rows.</summary>
     readonly Dictionary<InstanceKey, (int Draw, List<float> Rows)> _groups = new();
     InstanceKey _lastKey;
+    /// <summary>The field turn of <see cref="_lastKey"/>, kept whole: compared in place for the next surface.</summary>
+    Matrix4x4 _lastField;
     /// <summary>The frame's camera and size: what every pass's levels of detail are measured with.</summary>
     Matrix4x4 _frameVp;
     int _frameW, _frameH;
@@ -2011,26 +2013,28 @@ internal sealed unsafe class MetalRenderer3D
                 }
                 else if (instanced)
                 {
-                    var f = item.Field;
-                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
-                        program.ReadsMaterialImage ? color : default, item.Mouse,
-                        new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
-                    // Copies of one model come in a row: the group of the surface before, without a lookup.
-                    if (_lastRows != null && key.Equals(_lastKey))
+                    ref readonly var f = ref item.Field;
+                    var rough = changed.HasRoughness ? changed.Roughness : float.NaN;
+                    var keyColor = program.ReadsMaterialImage ? color : default;
+                    // Copies of one model come in a row: the group of the surface before, compared field by field
+                    // without building a key (a large struct a frame would build and compare once per object per pass).
+                    if (_lastRows != null && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse, f))
                     {
                         Row(_lastRows, model, color, f, BeforeOf(style, view, item, i, model, false));
                         continue;
                     }
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse,
+                        new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                     if (_groups.TryGetValue(key, out var group))
                     {
-                        (_lastKey, _lastRows) = (key, group.Rows);
+                        (_lastKey, _lastRows, _lastField) = (key, group.Rows, f);
                         Row(group.Rows, model, color, f, BeforeOf(style, view, item, i, model, false));
                         continue;
                     }
                     var rows = _rowLists.Count > 0 ? _rowLists.Pop() : new List<float>();
                     Row(rows, model, color, f, BeforeOf(style, view, item, i, model, false));
                     _groups[key] = (_draws.Count, rows);
-                    (_lastKey, _lastRows) = (key, rows);
+                    (_lastKey, _lastRows, _lastField) = (key, rows, f);
                 }
                 if (joints == uint.MaxValue)
                 {
@@ -2161,6 +2165,17 @@ internal sealed unsafe class MetalRenderer3D
             return Matrix4x4.Identity;
         var camera = style.Before is { } b ? (view.Mirror is { } m ? m.Matrix * b : b) : view.ViewProj;
         return skinned ? camera : item.Before != null && node < item.Before.Length ? item.Before[node] * camera : model * view.ViewProj;
+    }
+
+    /// <summary>The surface would join the group of the surface before (<see cref="InstanceKey"/>'s fields, the turn's last row ignored).</summary>
+    bool SameAsLast(Program program, GpuModel gpu, int mesh, int primitive, int level, float cut, float rough, object image, Vector4 color, Vector4 mouse, in Matrix4x4 f)
+    {
+        ref readonly var l = ref _lastKey;
+        ref readonly var t = ref _lastField;
+        return ReferenceEquals(l.Program, program) && ReferenceEquals(l.Model, gpu) && l.Mesh == mesh && l.Primitive == primitive && l.Level == level
+            && l.Cut.Equals(cut) && l.Rough.Equals(rough) && ReferenceEquals(l.Image, image) && l.Color.Equals(color) && l.Mouse.Equals(mouse)
+            && t.M11 == f.M11 && t.M12 == f.M12 && t.M13 == f.M13 && t.M14 == f.M14 && t.M21 == f.M21 && t.M22 == f.M22 && t.M23 == f.M23 && t.M24 == f.M24
+            && t.M31 == f.M31 && t.M32 == f.M32 && t.M33 == f.M33 && t.M34 == f.M34;
     }
 
     /// <summary>An object's row of an instanced draw (<see cref="InstanceStride"/>): the shaders read matrices by columns, so its rows are System.Numerics' columns.</summary>
