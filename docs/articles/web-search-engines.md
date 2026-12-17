@@ -39,7 +39,13 @@ Example: screens of [HelloRust](https://hellorust.drawnui.net) have their own pa
 
 > **Coming in next DrawnUI release** (DrawnUi.Net, Blazor and DrawnUi.Web).
 
-Same contract and output for .NET: `PageMeta` with `SkiaShell.WithPageMeta(...)` in app code, `ShellPrerender.RunIfRequested(...)` in small console twin of app, run on publish folder with `DRAWNUI_PRERENDER` and `DRAWNUI_SITE_URL`. `ShellPrerender.Run(...)` returns page list and throws `PrerenderException` on problems. Setup: [Blazor](blazor/publishing.md#seo-pre-render), [DrawnUi.Web](web/getting-started.md#seo-pre-render). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
+Same contract and output for .NET: `PageMeta` with `SkiaShell.WithPageMeta(...)` in app code, `ShellPrerender.RunIfRequested(...)` in small console twin of app, run on publish folder with `DRAWNUI_PRERENDER` and `DRAWNUI_SITE_URL`. `ShellPrerender.Run(...)` returns page list and throws `PrerenderException` on problems. Setup: [Blazor](blazor/publishing.md#seo-pre-render), [DrawnUi.Web](web/getting-started.md#seo-pre-render).
+
+### React
+
+> **Coming in next drawnui-react release.**
+
+Same contract: `PageMeta` prop on `SkiaShell`, `RunPrerenderIfRequested` in `prerender.tsx`, `drawnUiPrerender` Vite plugin, build with `DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build`. Setup: [DrawnUI for React](react/index.md#seo-pre-render). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
 
 ## Keep crawlers off the wasm
 

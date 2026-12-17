@@ -61,6 +61,8 @@ Every part is optional. `image_alt` and `export` come in next DrawnUI for Rust r
 
 .NET (Blazor, DrawnUi.Web), coming in next DrawnUI release: `new PageMeta("blazor-pong-game").WithTitle(..).WithDescription(..).WithImage("og/pong.jpg", "Pong game drawn in Blazor")`, `.WithExport(false)` for screens without page, with `SkiaShell.WithPageMeta(...)`; written by [SEO Pre-render](web-search-engines.md#net-blazor-and-drawnuiweb). Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/).
 
+React, coming in next drawnui-react release: `PageMeta` prop on `SkiaShell` with `Title`, `Description`, `Image`, `ImageAlt`, `Export` per route; see [DrawnUI for React](react/index.md#seo-pre-render).
+
 After deploy, open picture's URL to confirm it answers as JPG, then check card in SiteCheck.
 
 ## Icons

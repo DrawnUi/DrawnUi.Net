@@ -112,6 +112,57 @@ You can write games with DrawnUI for React the same way you would in .NET. Drawn
 
 Want to see it in action? The demo includes Pong, ported line by line from the .NET sample. [Play it here](https://helloreact.drawnui.net/#/pong), then open [the game's code](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/demo/pages/pong) and [the page that puts it on screen](https://github.com/DrawnUi/DrawnUi.React/blob/master/samples/demo/pages/PongPage.tsx). The engine side is [`DrawnGame.ts`](https://github.com/DrawnUi/DrawnUi.React/blob/master/src/controls/DrawnGame.ts).
 
+## SEO Pre-render
+
+> **Coming in next drawnui-react release.**
+
+Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each exported `SkiaShell` screen at build time: its text, title, description, canonical, link preview tags, links to other pages, `sitemap.xml` and `robots.txt`. Full rules: [Make web app content discoverable by search engines](../web-search-engines.md).
+
+1. **Page data on shell** (all optional; names match .NET and Rust):
+
+```tsx
+<SkiaShell Routes={ROUTES} Titles={TITLES} PageMeta={{
+  "": { Title: "Canvas UI demo" },
+  pong: { Address: "react-pong-game", Title: "Pong game in React", Image: "og/pong.jpg",
+          ImageAlt: "Pong on a canvas", Description: "..." },
+  item: { Export: false },
+}}>
+```
+
+Address defaults to nav title as ASCII words joined by `-`. `Export: false` for private, onboarding and screens that need arguments.
+
+2. **Startup and content in module without DOM code** (`app.tsx`: `export async function Startup()`, `export function AppContent()`); `main.tsx` mounts `<Canvas><AppContent /></Canvas>`. Components the run draws guard `document` / `window` (`typeof document !== "undefined"`).
+
+3. **`prerender.tsx`**:
+
+```tsx
+import { RunPrerenderIfRequested } from "drawnui-react/prerender";
+import { AppContent, Startup } from "./app";
+
+await Startup();
+await RunPrerenderIfRequested("My app", () => <AppContent />);
+```
+
+4. **`vite.config.ts`**:
+
+```ts
+import { drawnUiPrerender } from "drawnui-react/vite";
+
+plugins: [react(), drawnUiPrerender("prerender.tsx")]
+```
+
+5. **Build**:
+
+```bash
+DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build
+```
+
+Without `DRAWNUI_PRERENDER` build is unchanged. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
+
+Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
+
+Share cards: [Share cards for web apps](../web-share-cards.md).
+
 ## Still in progress
 
 Work continues control by control against the .NET sources. Not there yet:
