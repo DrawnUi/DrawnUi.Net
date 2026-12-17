@@ -1205,7 +1205,10 @@ internal sealed unsafe class VulkanRenderer3D
                 }
                 if (prebuild == 0)
                     foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
+                    {
                         Pipeline(program, 1, 1, false, cull);
+                        Pipeline(program, 8, 1, false, cull);
+                    }
                 SavePipelines(device, cache);
             }
             catch (Exception e)
@@ -1282,7 +1285,7 @@ internal sealed unsafe class VulkanRenderer3D
         }.Any(a => a.InVs || a.InFs);
     }
 
-    static int PipelineKey(int kind, uint samples, bool blend, uint cull, int target) => kind | (int)samples << 3 | (blend ? 1 << 6 : 0) | (int)cull << 7 | target << 9;
+    static int PipelineKey(int kind, uint samples, bool blend, uint cull, int target) => kind | (int)samples << 4 | (blend ? 1 << 7 : 0) | (int)cull << 8 | target << 10;
 
     /// <summary>
     /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick, 4 a pass after
@@ -1298,7 +1301,7 @@ internal sealed unsafe class VulkanRenderer3D
         var post = kind is 4 or 5;
         // 6: the environment under a mirror floor's reflection, drawn where it left the frame uncovered, at any depth.
         var under = kind == 6;
-        var renderPass = kind switch { 1 => _shadowPass, 3 => _pickPass, 4 => _postLevelPass, 5 => _postOutputPass, _ => ScenePass(samples, target) };
+        var renderPass = kind switch { 1 or 8 => _shadowPass, 3 => _pickPass, 4 => _postLevelPass, 5 => _postOutputPass, _ => ScenePass(samples, target) };
         if (renderPass == 0)
             return 0;
         var main = stackalloc byte[] { (byte)'m', (byte)'a', (byte)'i', (byte)'n', 0 };
@@ -1337,7 +1340,8 @@ internal sealed unsafe class VulkanRenderer3D
             sType = STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO, topology = ground ? PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP : PRIMITIVE_TOPOLOGY_TRIANGLE_LIST,
         };
         var viewport = new PipelineViewportStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO, viewportCount = 1, scissorCount = 1 };
-        var shadow = kind == 1;
+        // 8: a shadow map of surfaces that cut nothing away: depth only, no fragment stage.
+        var shadow = kind is 1 or 8;
         // The image keeps GL's row order (shown bottom-left first), so GL's counter-clockwise front faces are clockwise
         // in Vulkan's framebuffer space. A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
         var raster = new PipelineRasterizationStateCreateInfo
@@ -1366,7 +1370,7 @@ internal sealed unsafe class VulkanRenderer3D
         var dynamicState = new PipelineDynamicStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO, dynamicStateCount = 2, pDynamicStates = dynamic };
         var info = new GraphicsPipelineCreateInfo
         {
-            sType = STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, stageCount = kind == 7 ? 1u : 2u, pStages = stages, pVertexInputState = &vertexInput,
+            sType = STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, stageCount = kind is 7 or 8 ? 1u : 2u, pStages = stages, pVertexInputState = &vertexInput,
             pInputAssemblyState = &assembly, pViewportState = &viewport, pRasterizationState = &raster, pMultisampleState = &multisample,
             pDepthStencilState = &depth, pColorBlendState = &colorBlend, pDynamicState = &dynamicState, layout = program.Layout,
             renderPass = renderPass, basePipelineIndex = -1,
@@ -3126,7 +3130,7 @@ internal sealed unsafe class VulkanRenderer3D
             if (d.Map != map || d.Pick != pick)
                 continue;
             var frame = d.Kind is not (1 or 3);
-            var pipeline = Pipeline(d.Program, d.Kind, frame ? samples : 1, d.Blend, d.Cull, frame ? target : 0);
+            var pipeline = Pipeline(d.Program, d.Kind == 1 && !d.Cut ? 8 : d.Kind, frame ? samples : 1, d.Blend, d.Cull, frame ? target : 0);
             if (pipeline == 0)
                 continue;
             if (pipeline != bound)

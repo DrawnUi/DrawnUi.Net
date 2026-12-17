@@ -318,6 +318,7 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern uint glCreateProgram();
     [DllImport(Lib)] public static extern void glAttachShader(uint program, uint shader);
     [DllImport(Lib)] public static extern void glLinkProgram(uint program);
+    [DllImport(Lib)] public static extern byte* glGetString(uint name);
     [DllImport(Lib)] public static extern void glGetProgramiv(uint program, uint pname, int* value);
     [DllImport(Lib)] public static extern int glGetUniformLocation(uint program, byte* name);
     [DllImport(Lib)] public static extern void glUseProgram(uint program);
