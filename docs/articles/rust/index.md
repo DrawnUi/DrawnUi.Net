@@ -161,6 +161,9 @@ In the browser your code and Skia live in one WebAssembly module and call each o
 
 #### Search engines
 
+Full guide: [Make web app content discoverable by search engines](../web-search-engines.md); share cards: [Share cards for web apps](../web-share-cards.md).
+
+
 A drawn app's text lives in the canvas, so a crawler would see an empty page. Static pre-render (since drawnui 1.8.6) gives every screen a page search engines can read:
 
 1. Build the web app.
@@ -203,6 +206,7 @@ audio.play(&tone, Note { volume: 0.8, ..Note::default() });
 - **Game**: [Dungeon Run](https://run.drawnui.net), source in [`examples/dungeon`](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/dungeon).
 - **Emulator**: [DrawnCPC](https://cpc.drawnui.net), Amstrad CPC 6128 emulator with catalogue of CPC games, demos and music: desktop menu bar with keyboard navigation, popup windows, settings kept on desktop and web, tool screens (debugger, hex editor, selectable text), on-screen keyboard with phone layout, sound through drawnui-audio, web build, accessibility throughout. Source on [GitHub](https://github.com/taublast/DrawnCPC).
 - **Shipped app**: [Net Connect](https://github.com/taublast/DrawnVpnClient), a VLESS + REALITY client for Android, iOS, macOS and Windows from one Rust source: a shell with pages, a recycled server list, popup menus, a language dropdown, toasts, and a connect button drawn with an SkSL shader. Source on GitHub, downloads in its releases.
+- **Game**: [Totipu](https://totipu.drawnui.net), word puzzle: connect letters to fill crossword grids, 50 levels per language in six languages, scenery that changes every five levels. Android, iPhone, Windows and browsers. Its web build is a full search and share example: language pages with hreflang, JSON-LD, robots.txt, sitemap and JPG share card ([Share cards](../web-share-cards.md), [Search engines](../web-search-engines.md)). Source on [GitHub](https://github.com/taublast/Totipu).
 - **Desktop and web app**: [DrawnCut](https://drawncut.com), screen recorder in the tray and trimmer that cuts video to the exact frame, on Windows and macOS, with the same trimmer in the browser on desktop and phones: overlay for picking the screen area, timeline with thumbnails and handles, 8 languages switched live, keyboard and screen-reader support, web export through WebCodecs. Source on [GitHub](https://github.com/taublast/DrawnCut), downloads in its releases.
 
 The demo app lives in [`examples/hellorust`](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/hellorust): one canvas and a `SkiaShell` whose root menu opens a page per feature. The same app runs on the desktop and in the browser. To run it locally:
