@@ -192,6 +192,7 @@ let tone = Sample::from_frames(frames, Layout::Mono, 44100);          // sound m
 audio.play(&tone, Note { volume: 0.8, ..Note::default() });
 ```
 
+- **Open `Audio` once when the app starts**, before the first tap, and keep it. Browsers unlock sound on a tap, click or key only for an output that already exists (iOS Safari keeps an output opened later silent), so never open it lazily on the first sound.
 - **Browser**: sound starts after the user's first tap, click or key; `Audio::open` works before it.
 - **Phones**: pause it with the app (`on_visibility_changed` + `audio.set_paused(!visible)`).
 - **Linux**: builds need `libasound2-dev`.
