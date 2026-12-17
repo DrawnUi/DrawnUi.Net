@@ -77,15 +77,19 @@ internal static class Lod3D
         var from = p.Indices;
         while (made.Count < Levels)
         {
-            // About half the triangles of the level before, simplified from it (its error adds to that one's).
+            // Target half the previous triangle count, but measure against the original mesh.
+            // Restarting from an intermediate mesh loses its quadrics and sums worst-case
+            // errors from unrelated edges, often keeping an unnecessarily dense level.
             var target = from.Length / 2 / 3 * 3;
             if (target / 3 < MinTriangles / 2)
                 break;
-            var indices = Simplify3D.Simplify(from, positions, attributes, Weights, target, 1, out var error);
+            var indices = Simplify3D.Simplify(p.Indices, positions, attributes, Weights, target, 1, out var error);
             // The simplifier stopped early (borders, seams): under a quarter fewer triangles.
             if (indices.Length * 4 > from.Length * 3)
                 break;
-            made.Add(new Level { Indices = indices, Error = (made.Count > 0 ? made[^1].Error : 0) + error * scale });
+            // Choose walks levels in order. Numerical noise must not lower a later threshold.
+            var previous = made.Count == 0 ? 0 : made[^1].Error;
+            made.Add(new Level { Indices = indices, Error = MathF.Max(previous, error * scale) });
             from = indices;
         }
         return made.ToArray();
