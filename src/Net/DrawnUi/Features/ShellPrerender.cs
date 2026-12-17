@@ -134,7 +134,7 @@ public static class ShellPrerender
         var map = JsonSerializer.Serialize(pages.ToDictionary(p => p.Route, p => p.Slug));
 
         // The home page keeps the site's own title (and its link preview titles) unless the app set one.
-        var homeTitle = home.Title.Length > 0 ? $"{home.Title} - {title}" : TitleTag.IsMatch(template) ? "" : title;
+        var homeTitle = shell.PageTitle("", title) ?? (TitleTag.IsMatch(template) ? "" : title);
         var written = new List<(string Path, string Html)>();
         var results = new List<PrerenderPage>();
         var homePage = Fill(template, homeTitle, home, nodes, links, map, null, site, absoluteBase);
@@ -148,7 +148,7 @@ public static class ShellPrerender
                 errors.Add($"route \"{p.Route}\" did not open (the shell shows \"{routeShell?.Route}\"); it needs arguments or data? set WithExport(false).");
                 continue;
             }
-            var pageTitle = $"{(p.Meta.Title.Length > 0 ? p.Meta.Title : p.Title)} - {title}";
+            var pageTitle = shell.PageTitle(p.Route, title);
             var filled = Fill(template, pageTitle, p.Meta, routeNodes, links, map, (p.Slug, p.Route), site, absoluteBase);
             written.Add((Path.Combine(folder, p.Slug, "index.html"), filled.Html));
             results.Add(new PrerenderPage(p.Route, p.Slug, site == null ? null : site + p.Slug + "/", filled.TextLength,

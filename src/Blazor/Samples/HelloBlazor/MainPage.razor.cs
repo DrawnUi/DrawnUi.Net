@@ -137,6 +137,8 @@ public partial class MainPage : IDisposable
 
     void OnRouteChanged(string route)
     {
+        // the tab shows the screen's title, as its pre-rendered page does
+        _ = JS.InvokeVoidAsync("helloTitle", HelloHead.Shell?.PageTitle(route, HelloHead.Title), HelloHead.Title);
         if (_fromUrl)
             return;
         // a page opened in the app gets its own history entry; going back in the app replaces it

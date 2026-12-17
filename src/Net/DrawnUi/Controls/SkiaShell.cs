@@ -192,6 +192,20 @@ public class SkiaShell : SkiaLayer
     /// </summary>
     public Dictionary<string, PageMeta> PageMeta { get; set; } = new();
 
+    /// <summary>
+    /// The browser title of a route, as its pre-rendered page has it: "page title - appTitle" (PageMeta.Title, else the
+    /// nav title, else the route name). The home route gives null unless its PageMeta sets a title: the site keeps its own.
+    /// </summary>
+    public string PageTitle(string route, string appTitle)
+    {
+        route ??= "";
+        var meta = PageMeta.TryGetValue(route, out var m) ? m : null;
+        var own = meta?.Title.Length > 0 ? meta.Title : null;
+        if (route.Length == 0)
+            return own == null ? null : $"{own} - {appTitle}";
+        return $"{own ?? (Titles.TryGetValue(route, out var t) ? t : route)} - {appTitle}";
+    }
+
     /// <summary>Adds search engine and link preview settings per route ("" = home) to <see cref="PageMeta"/>.</summary>
     public SkiaShell WithPageMeta(params (string route, PageMeta meta)[] pages)
     {

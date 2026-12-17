@@ -63,7 +63,7 @@ public static partial class Program
                 drawn = (_, _) =>
                 {
                     canvas.WasDrawn -= drawn;
-                    BrowserHost.FollowRoutes(HelloHead.Shell);
+                    BrowserHost.FollowRoutes(HelloHead.Shell, HelloHead.Title);
                     _ = SkiaImageManager.Instance.PreloadImages(new List<string> { "images/baboon.jpg" });
                 };
                 canvas.WasDrawn += drawn;

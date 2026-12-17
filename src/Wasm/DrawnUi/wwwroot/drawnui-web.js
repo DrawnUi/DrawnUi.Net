@@ -1132,6 +1132,15 @@ export function setRouteHash(route, replace) {
     else history.pushState(null, '', target);
 }
 
+// the site's own home title, known when the app opened on the home page
+const homeTitle = currentRoute() || document.querySelector('meta[name="dui-route"]') ? null : document.title;
+
+/** The tab title of the shown screen: its own title, else (home) the site's home title, else the fallback. */
+export function setDocumentTitle(title, fallback) {
+    const next = title || homeTitle || fallback;
+    if (next && document.title !== next) document.title = next;
+}
+
 /** Calls back with the screen the address names ("#/route") when browser Back / Forward or a typed link changes it. */
 export function watchRouteHash(onChanged) {
     window.addEventListener('popstate', () => onChanged(currentRoute()));

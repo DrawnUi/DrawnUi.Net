@@ -157,6 +157,9 @@ public static partial class BrowserHost
     [JSImport("getStartRoute", "drawnui-web")]
     private static partial string JsGetStartRoute();
 
+    [JSImport("setDocumentTitle", "drawnui-web")]
+    private static partial void JsSetDocumentTitle(string title, string fallback);
+
     [JSImport("setRouteHash", "drawnui-web")]
     private static partial void JsSetRouteHash(string route, bool replace);
 
@@ -168,7 +171,7 @@ public static partial class BrowserHost
     /// screen at start (#/route, or a pre-rendered page's window.duiRoute, see SEO Pre-render), a page shown in the app
     /// writes #/route as a history entry, and browser Back / Forward or a typed link shows the screen it names.
     /// </summary>
-    public static void FollowRoutes(SkiaShell shell)
+    public static void FollowRoutes(SkiaShell shell, string appTitle = null)
     {
         var following = false;
 
@@ -212,6 +215,9 @@ public static partial class BrowserHost
 
         shell.RouteChanged += (_, route) =>
         {
+            // the tab shows the screen's title, as its pre-rendered page does (appTitle as in ShellPrerender.RunIfRequested)
+            if (appTitle != null)
+                JsSetDocumentTitle(shell.PageTitle(route, appTitle), appTitle);
             if (!following)
                 JsSetRouteHash(RouteOf("#/" + route), string.IsNullOrEmpty(route));
         };
