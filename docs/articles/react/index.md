@@ -159,7 +159,7 @@ DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build
 
 Without `DRAWNUI_PRERENDER` build is unchanged. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
 
-Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
+Route whose page throws while built, or that never opens within 300 frames, stops run before writing (`route "x" did not open: <error>`). Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
 
 Share cards: [Share cards for web apps](../web-share-cards.md).
 
