@@ -119,3 +119,18 @@ On a real iPhone (Safari) and an Android phone (Chrome), plus desktop Chromium, 
 6. Rotate, send to background and return: canvas redraws, audio resumes.
 7. Change a setting, reload: it is kept.
 8. Export or share a file on the iPhone.
+
+## 13. Search engines
+
+- The canvas holds no text a crawler can read: write each screen's text into real HTML (DrawnUI for
+  Rust: the static pre-render, `DRAWNUI_PRERENDER`, see the drawnui-rust skill).
+- **Keep crawlers off the wasm**: `robots.txt` with `Disallow: /*.wasm`. Google's renderer gives up
+  on pages that pull megabytes of wasm ("Something went wrong" in the URL Inspection live test,
+  "Crawl failed" in the Rich Results Test); without the wasm it reads the page's HTML text.
+- One HTML page per screen, each with only its own text, a descriptive address and title, a sitemap
+  and canonical links; the first page stays a few KB heavier at most.
+- Share banner (`og:image`, 1200 x 630), loader picture and README banner: JPG (quality 85-90,
+  progressive), never PNG; a PNG banner is several times heavier for the same look. When the app
+  draws its own banner with Skia, encode it as JPEG. PNG only for favicons and icons.
+- Test after every publish with Search Console URL Inspection ("Test live URL") and the Rich
+  Results Test.

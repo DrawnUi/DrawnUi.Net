@@ -212,6 +212,15 @@ phone: a mesh built from code shows broken triangles. Pass such parameters with 
   `drawnui_add3d::set_render_scale` (Rust; a control's own `pixel_ratio` takes priority), 0.25 to
   1; `RenderScale = 1` / `set_render_scale(1.0)` draws every pixel on Android too.
 
+- .NET apps with many 3D objects on Android: compile every method ahead of time for Release,
+  `<AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>` and `<EnableLLVM>true</EnableLLVM>`
+  in an Android Release PropertyGroup. The default compiles only startup code ahead and leaves
+  the per-object 3D work to the JIT; full AOT runs it about 2.5x faster (2,000 barrels: 32 ms to
+  12 ms of CPU per frame on a mid-range phone). The APK grows and the build takes longer.
+
+- Models made of big meshes are drawn with simpler versions of themselves when small on screen
+  (levels of detail, made in the background after the model loads, error under a pixel).
+
 - Cache the cards around a resting model the usual way. Never cache a control that changes every
   frame (an animated model, a turning viewer): its cache would be rebuilt every frame for nothing.
 - A model that is still (no animation, no drag, no auto-rotate) asks for no frames.
