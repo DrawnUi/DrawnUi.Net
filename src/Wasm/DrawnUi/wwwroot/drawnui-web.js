@@ -1090,22 +1090,47 @@ if (_first) {
     };
 }
 
-/** The screen the address names: its hash (#/route), else a pre-rendered page's window.duiRoute (SEO Pre-render). */
-export function getStartRoute() {
-    return location.hash.length > 1 ? location.hash : (window.duiRoute || '');
+/** SEO Pre-render's route -> page folder map (#dui-pages, every pre-rendered page has it); empty without one. */
+function duiPages() {
+    try {
+        return JSON.parse(document.getElementById('dui-pages')?.textContent || '{}');
+    } catch {
+        return {};
+    }
 }
 
-/** Writes the shown screen into the address (#/route; empty = no hash), as a new history entry or in place. */
+/** The screen the address names, as "#/route": its hash, else a pre-rendered page's folder (/pong-game/). */
+function currentRoute() {
+    if (location.hash.length > 1) return location.hash;
+    const base = new URL(document.baseURI).pathname;
+    if (!location.pathname.startsWith(base)) return '';
+    const folder = location.pathname.slice(base.length).split('/')[0];
+    const pages = duiPages();
+    const route = Object.keys(pages).find(r => pages[r] === folder);
+    return route ? '#/' + route : '';
+}
+
+/** The screen the address names at start: its hash, its pre-rendered folder, else the page's dui-route hint. */
+export function getStartRoute() {
+    const route = currentRoute();
+    if (route) return route;
+    const hint = document.querySelector('meta[name="dui-route"]')?.content || '';
+    return hint ? '#/' + hint : '';
+}
+
+/** Writes the shown screen into the address, as a new history entry or in place: a pre-rendered screen gets its own
+ * page's address (base + folder/), which reloads and shares with its own title and preview; others #/route; the home
+ * screen the site's own address (<base href>). */
 export function setRouteHash(route, replace) {
-    // the site's own address (<base href>), as the Blazor head writes it: a pre-rendered page (/pong-game/) is left
-    const target = new URL(route ? '#/' + route : '', document.baseURI).href;
+    const folder = route ? duiPages()[route] : '';
+    const target = new URL(route ? (folder ? folder + '/' : '#/' + route) : '', document.baseURI).href;
     if (location.href === target) return;
     if (replace) history.replaceState(null, '', target);
     else history.pushState(null, '', target);
 }
 
-/** Calls back with the address's hash when browser Back / Forward or a typed link changes it. */
+/** Calls back with the screen the address names ("#/route") when browser Back / Forward or a typed link changes it. */
 export function watchRouteHash(onChanged) {
-    window.addEventListener('popstate', () => onChanged(location.hash));
-    window.addEventListener('hashchange', () => onChanged(location.hash));
+    window.addEventListener('popstate', () => onChanged(currentRoute()));
+    window.addEventListener('hashchange', () => onChanged(currentRoute()));
 }

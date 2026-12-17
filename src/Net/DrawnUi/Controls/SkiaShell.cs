@@ -86,11 +86,21 @@ public sealed class PageMeta
     /// <summary>The link preview picture, absolute or relative to the site. Empty: the web page's own.</summary>
     public string Image { get; init; } = "";
 
-    public PageMeta WithTitle(string title) => new(Address) { Title = title ?? "", Description = Description, Image = Image };
+    /// <summary>What the link preview picture shows, for screen readers. Empty: the page title.</summary>
+    public string ImageAlt { get; init; } = "";
 
-    public PageMeta WithDescription(string description) => new(Address) { Title = Title, Description = description ?? "", Image = Image };
+    /// <summary>False: the route gets no page, no link and no sitemap entry (private or onboarding screens, screens
+    /// that need arguments). Default true.</summary>
+    public bool Export { get; init; } = true;
 
-    public PageMeta WithImage(string image) => new(Address) { Title = Title, Description = Description, Image = image ?? "" };
+    public PageMeta WithTitle(string title) => new(Address) { Title = title ?? "", Description = Description, Image = Image, ImageAlt = ImageAlt, Export = Export };
+
+    public PageMeta WithDescription(string description) => new(Address) { Title = Title, Description = description ?? "", Image = Image, ImageAlt = ImageAlt, Export = Export };
+
+    /// <param name="alt">What the picture shows. Default: the page title.</param>
+    public PageMeta WithImage(string image, string alt = null) => new(Address) { Title = Title, Description = Description, Image = image ?? "", ImageAlt = alt ?? ImageAlt, Export = Export };
+
+    public PageMeta WithExport(bool export) => new(Address) { Title = Title, Description = Description, Image = Image, ImageAlt = ImageAlt, Export = export };
 }
 
 /// <summary>

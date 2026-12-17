@@ -65,12 +65,7 @@
         <img class="loader-logo" src="drawnui_gray.svg" alt="" />
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
-    <script>
-        // The loading screen; Blazor fills --blazor-load-percentage as its files arrive. The app calls this with its first
-        // drawn frame, and the screen goes at once: no fade, the app is there to see.
-        // the static copy of the page (search engines, dev\publish-blazor-site.ps1) goes with it: the live app is there
-        window.helloLoaderDone = () => { document.querySelector(".loader")?.remove(); document.getElementById("dui-static")?.remove(); };
-    </script>
+    <script src="pages.js"></script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 

@@ -50,25 +50,46 @@ public partial class MainPage : IDisposable
         _canvas.WasDrawn += drawn;
     }
 
-    /// <summary>The page the address names: its hash, else the pre-rendered page's window.duiRoute (/pong/).</summary>
+    /// <summary>SEO Pre-render's route -> page folder map; empty on a site without it.</summary>
+    Dictionary<string, string> _pages = new();
+
+    /// <summary>The page the address names: its hash, its pre-rendered folder (/blazor-pong-game/), else the page's
+    /// route hint.</summary>
     async Task OpenStartPage()
     {
+        var info = await JS.InvokeAsync<PagesInfo>("helloPages");
+        try
+        {
+            _pages = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(info.Pages) ?? new();
+        }
+        catch (System.Text.Json.JsonException)
+        {
+        }
         var route = RouteOf(Navigation.Uri);
-        if (route == "")
-            route = RouteOf(Navigation.BaseUri + await JS.InvokeAsync<string>("eval", "window.duiRoute || ''"));
+        if (route == "" && Catalog.Samples.Any(s => s.Route == info.Route))
+            route = info.Route;
         if (route != "")
         {
-            WriteAddress("", replace: true);
-            WriteAddress(route, replace: false);
+            // Navigation.Uri still names the first address after the first write: write both whatever it says
+            WriteAddress("", replace: true, always: true);
+            WriteAddress(route, replace: false, always: true);
         }
-        FollowAddress(Navigation.BaseUri + (route == "" ? "" : "#/" + route));
+        FollowAddress(Navigation.Uri);
     }
 
-    /// <summary>"#/svg" or "#/shell/shapes" -> "svg" / "shell"; no hash -> "" (the catalog).</summary>
-    static string RouteOf(string uri)
+    record PagesInfo(string Route, string Pages);
+
+    /// <summary>"#/svg", "#/shell/shapes" or a pre-rendered folder "blazor-svg-rendering/" -> "svg" / "shell"; else ""
+    /// (the catalog).</summary>
+    string RouteOf(string uri)
     {
         var hash = new Uri(uri).Fragment.TrimStart('#').Trim('/');
         var first = hash.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+        if (first == "" && uri.StartsWith(Navigation.BaseUri, StringComparison.Ordinal))
+        {
+            var folder = uri[Navigation.BaseUri.Length..].Split('/', '?', '#')[0];
+            first = _pages.FirstOrDefault(p => p.Value == folder && folder.Length > 0).Key ?? "";
+        }
         return Catalog.Samples.Any(s => s.Route == first) ? first : "";
     }
 
@@ -122,10 +143,12 @@ public partial class MainPage : IDisposable
         WriteAddress(route, replace: string.IsNullOrEmpty(route));
     }
 
-    void WriteAddress(string route, bool replace)
+    void WriteAddress(string route, bool replace, bool always = false)
     {
-        var target = Navigation.BaseUri + (string.IsNullOrEmpty(route) ? "" : "#/" + route);
-        if (string.Equals(Navigation.Uri, target, StringComparison.Ordinal))
+        // a pre-rendered page has its own address (it reloads and shares with its own title and preview), others #/route
+        var target = Navigation.BaseUri + (string.IsNullOrEmpty(route) ? ""
+            : _pages.TryGetValue(route, out var folder) ? folder + "/" : "#/" + route);
+        if (!always && string.Equals(Navigation.Uri, target, StringComparison.Ordinal))
             return;
         _written.Add(target);
         Navigation.NavigateTo(target, new NavigationOptions { ReplaceHistoryEntry = replace });
