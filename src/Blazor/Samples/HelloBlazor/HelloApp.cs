@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Hello;
 using Hello.Pages;
 using Thickness = DrawnUi.Views.Thickness;
@@ -44,6 +44,37 @@ public static class HelloApp
             ["a11y"] = _ => new AccessibilityPage(),
         };
         shell.Titles = Catalog.Samples.ToDictionary(s => s.Route, s => s.Title);
+        // search engines and link previews: each page's address and title (the static pre-render, HelloBlazor.Prerender)
+        shell.WithPageMeta(
+            ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
+            ("cells", new PageMeta("blazor-virtual-list").WithTitle("Virtual list with recycled cells in Blazor")),
+            ("uneven", new PageMeta("blazor-list-variable-height").WithTitle("List with variable row heights in Blazor")),
+            ("images", new PageMeta("blazor-images").WithTitle("Images in Blazor: loading, caching, aspect")),
+            ("svg", new PageMeta("blazor-svg-rendering").WithTitle("SVG rendering in Blazor")),
+            ("shapes", new PageMeta("blazor-shapes").WithTitle("Shapes, gradients and shadows in Blazor")),
+            ("text", new PageMeta("blazor-text-rendering").WithTitle("Text rendering in Blazor: spans, emoji, right to left")),
+            ("layouts", new PageMeta("blazor-layouts").WithTitle("Blazor UI layouts: stack, row, grid, wrap")),
+            ("looks", new PageMeta("blazor-controls").WithTitle("Blazor UI controls: buttons, switches, sliders")),
+            ("snapping", new PageMeta("blazor-carousel-drawer").WithTitle("Carousel and drawer with snapping in Blazor")),
+            ("animations", new PageMeta("blazor-lottie-gif").WithTitle("Lottie and GIF animations in Blazor")),
+            ("shell", new PageMeta("blazor-navigation").WithTitle("Navigation in Blazor: pages, popups, toasts")),
+            ("menus", new PageMeta("blazor-context-menu").WithTitle("Tooltips and context menus in Blazor")),
+            ("editor", new PageMeta("blazor-text-editor").WithTitle("Text editor control in Blazor")),
+            ("keyboard", new PageMeta("blazor-keyboard-input").WithTitle("Keyboard input in Blazor")),
+            ("scroll", new PageMeta("blazor-smooth-scrolling").WithTitle("Smooth scrolling in Blazor")),
+            ("shaders", new PageMeta("blazor-shaders").WithTitle("GPU shaders in Blazor")),
+            ("sprites", new PageMeta("blazor-sprite-animation").WithTitle("Sprite animation in Blazor")),
+            ("transforms", new PageMeta("blazor-3d-transforms").WithTitle("2D and 3D transforms in Blazor")),
+            ("reorder", new PageMeta("blazor-drag-and-drop-list").WithTitle("Drag-and-drop list reordering in Blazor")),
+            ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor")
+                .WithDescription("Pong written in C# with DrawnUI for Blazor: drawn with SkiaSharp, plays in the browser with keyboard and touch")),
+            ("a11y", new PageMeta("blazor-accessibility").WithTitle("Accessible Blazor canvas UI: keyboard and screen readers")));
+        // each page's description: its catalog card text
+        foreach (var sample in Catalog.Samples)
+        {
+            if (shell.PageMeta.TryGetValue(sample.Route, out var meta) && meta.Description.Length == 0)
+                shell.PageMeta[sample.Route] = meta.WithDescription(sample.Text);
+        }
 
         // A tap on a page's empty space (or a card's) takes the focus there, so a focused editor lets go of its caret;
         // buttons keep it. The shell's page layer blocks taps below without taking the focus (drawnui-hello-app).

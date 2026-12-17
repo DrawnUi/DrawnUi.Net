@@ -1,4 +1,4 @@
-# Publishes a Blazor sample site of this repo to its Cloudflare Pages project. Needs CLOUDFLARE_API_TOKEN (user env)
+﻿# Publishes a Blazor sample site of this repo to its Cloudflare Pages project. Needs CLOUDFLARE_API_TOKEN (user env)
 # and the wasm-tools workload.
 #   dev\publish-blazor-site.ps1 -Site hello   -> https://helloblazor.drawnui.net (src/Blazor/Samples/HelloBlazor)
 #   dev\publish-blazor-site.ps1 -Site add3d   -> https://add3dblazor.drawnui.net (src/Blazor/Samples/Add3dGallery)
@@ -49,6 +49,20 @@ foreach ($name in @('_framework/blazor.webassembly.js', 'drawnui_gray.svg', 'fav
     }
 }
 Set-Content $index $html -NoNewline -Encoding utf8
+
+# HelloBlazor: a static page per screen for search engines and link previews, drawn by the app's console twin
+if ($Site -eq 'hello') {
+    $env:DRAWNUI_PRERENDER = $root
+    $env:DRAWNUI_SITE_URL = 'https://helloblazor.drawnui.net/'
+    try {
+        dotnet run --project (Join-Path $PSScriptRoot '..\src\Blazor\Samples\HelloBlazor.Prerender\HelloBlazor.Prerender.csproj') -c Release -nologo
+        if ($LASTEXITCODE -ne 0) { throw 'prerender failed' }
+    }
+    finally {
+        Remove-Item Env:DRAWNUI_PRERENDER, Env:DRAWNUI_SITE_URL -ErrorAction SilentlyContinue
+    }
+    Remove-Item (Join-Path $root 'index.template.html') -ErrorAction SilentlyContinue
+}
 
 if ($NoDeploy) { Write-Host "built: $root"; return }
 

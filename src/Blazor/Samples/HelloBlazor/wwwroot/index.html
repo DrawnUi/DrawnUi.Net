@@ -13,12 +13,27 @@
     <meta property="og:title" content="DrawnUI for Blazor" />
     <meta property="og:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://helloblazor.drawnui.net/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DrawnUI for Blazor: the demo app in the browser" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://helloblazor.drawnui.net/og.jpg" />
     <meta name="twitter:title" content="DrawnUI for Blazor" />
     <meta name="twitter:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
     <base href="/" />
     <link rel="preload" id="webassembly" />
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"DrawnUI for Blazor","url":"https://helloblazor.drawnui.net/",
+     "description":"Demo of DrawnUI for Blazor: layouts, controls, gestures, effects and animations drawn with SkiaSharp in .NET WebAssembly.",
+     "applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","inLanguage":"en",
+     "image":"https://helloblazor.drawnui.net/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+     "author":{"@type":"Organization","name":"DrawnUI","url":"https://drawnui.net"}}
+    </script>
     <meta name="theme-color" content="#212529" />
     <style>
         /* The canvas fills the window: every wrapper down to the canvas gets the full height. */
@@ -53,7 +68,8 @@
     <script>
         // The loading screen; Blazor fills --blazor-load-percentage as its files arrive. The app calls this with its first
         // drawn frame, and the screen goes at once: no fade, the app is there to see.
-        window.helloLoaderDone = () => document.querySelector(".loader")?.remove();
+        // the static copy of the page (search engines, dev\publish-blazor-site.ps1) goes with it: the live app is there
+        window.helloLoaderDone = () => { document.querySelector(".loader")?.remove(); document.getElementById("dui-static")?.remove(); };
     </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>

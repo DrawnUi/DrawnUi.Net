@@ -1,4 +1,4 @@
-using Hello;
+﻿using Hello;
 using Hello.Pages;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
@@ -44,16 +44,24 @@ public partial class MainPage : IDisposable
             _ = JS.InvokeVoidAsync("helloLoaderDone");
             // a deep link: the catalog goes under it in the history, so browser Back lands there, as from a page
             // opened in the app
-            var route = RouteOf(Navigation.Uri);
-            if (route != "")
-            {
-                WriteAddress("", replace: true);
-                WriteAddress(route, replace: false);
-            }
-            FollowAddress(Navigation.BaseUri + (route == "" ? "" : "#/" + route));
+            _ = OpenStartPage();
             _ = SkiaImageManager.Instance.PreloadImages(new List<string> { "images/baboon.jpg" });
         };
         _canvas.WasDrawn += drawn;
+    }
+
+    /// <summary>The page the address names: its hash, else the pre-rendered page's window.duiRoute (/pong/).</summary>
+    async Task OpenStartPage()
+    {
+        var route = RouteOf(Navigation.Uri);
+        if (route == "")
+            route = RouteOf(Navigation.BaseUri + await JS.InvokeAsync<string>("eval", "window.duiRoute || ''"));
+        if (route != "")
+        {
+            WriteAddress("", replace: true);
+            WriteAddress(route, replace: false);
+        }
+        FollowAddress(Navigation.BaseUri + (route == "" ? "" : "#/" + route));
     }
 
     /// <summary>"#/svg" or "#/shell/shapes" -> "svg" / "shell"; no hash -> "" (the catalog).</summary>
