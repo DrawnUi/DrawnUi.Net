@@ -135,8 +135,31 @@ internal sealed unsafe partial class Renderer3D
 
     bool? _angleD3d;
 
+#if BROWSER
+    /// <summary>
+    /// The context is ANGLE on Direct3D. WebGL masks GL_RENDERER ("WebKit WebGL"): the browser's unmasked renderer
+    /// (WEBGL_debug_renderer_info) tells it, read from a context of its own.
+    /// </summary>
+    bool AngleD3d => _angleD3d ??= UnmaskedRenderer().Contains("Direct3D");
+
+    [System.Runtime.InteropServices.JavaScript.JSImport("globalThis.eval")]
+    private static partial string Eval(string code);
+
+    static string UnmaskedRenderer()
+    {
+        try
+        {
+            return Eval("(()=>{try{const g=document.createElement('canvas').getContext('webgl2'),e=g&&g.getExtension('WEBGL_debug_renderer_info'),r=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g&&g.getExtension('WEBGL_lose_context')?.loseContext();return String(r||'')}catch(_){return ''}})()") ?? "";
+        }
+        catch
+        {
+            return "";
+        }
+    }
+#else
     /// <summary>The context is ANGLE on Direct3D (GL_RENDERER "ANGLE (... Direct3D11 ...)").</summary>
     bool AngleD3d => _angleD3d ??= System.Runtime.InteropServices.Marshal.PtrToStringAnsi((nint)Gl.glGetString(0x1F01))?.Contains("Direct3D") == true;
+#endif
 
     static LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
     {
