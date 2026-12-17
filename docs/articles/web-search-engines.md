@@ -101,7 +101,7 @@ Give the script and wasm addresses a content hash at publish time (`app.js?v=3f9
 
 Run them after every publish.
 
-[DrawnUI SiteCheck](https://sitecheck.drawnui.net) itself is single-page example: one HTML page with its text, tags and JSON-LD before its app loads.
+[DrawnUI SiteCheck](https://sitecheck.drawnui.net) itself is single-page example: one HTML page with its text and tags before its app loads.
 
 ## Example
 
