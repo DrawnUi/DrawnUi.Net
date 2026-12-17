@@ -5,6 +5,27 @@ namespace DrawnUi.Net.Tests.Add3d;
 
 public class Glsl3DWriteTests
 {
+    [Fact]
+    public void Metal_light_arrays_use_full_slots_but_read_the_original_components()
+    {
+        var widths = new Dictionary<string, uint>();
+        var fs = Glsl3D.PadLightArrays("""
+            uniform float iLightKind[8];
+            uniform vec3 iLightColor[8];
+            uniform float iLightRange[8];
+            uniform float2 iLightCone[8];
+            lightAt(iLightKind[i], iLightColor[i], iLightRange[0], iLightCone[i]);
+            """, widths);
+        Assert.Contains("uniform vec4 iLightKind[8];", fs);
+        Assert.Contains("uniform vec4 iLightRange[8];", fs);
+        Assert.Contains("uniform vec4 iLightCone[8];", fs);
+        Assert.Contains("uniform vec3 iLightColor[8];", fs);
+        Assert.Contains("lightAt(iLightKind[i].x, iLightColor[i], iLightRange[0].x, iLightCone[i].xy);", fs);
+        Assert.Equal(1u, widths["iLightKind"]);
+        Assert.Equal(1u, widths["iLightRange"]);
+        Assert.Equal(2u, widths["iLightCone"]);
+    }
+
     /// <summary>The GL rule, one value at a time: element i / per, column k / rows 16 bytes apart, row k % rows.</summary>
     static void Reference(Span<byte> block, Glsl3D.Member m, ReadOnlySpan<float> values)
     {
