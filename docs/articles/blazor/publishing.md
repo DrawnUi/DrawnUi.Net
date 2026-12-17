@@ -111,7 +111,7 @@ Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new de
 
 ## Search engines
 
-Blazor draws the app on a canvas, so crawlers see no text. Static pre-render writes one HTML page per screen of a `SkiaShell` app.
+Blazor draws the app on a canvas, so crawlers see no text. SEO Pre-render writes one HTML page per screen of a `SkiaShell` app.
 
 1. Name pages (optional) with `WithPageMeta`; route `""` is home:
 

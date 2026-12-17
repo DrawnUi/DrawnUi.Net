@@ -38,7 +38,7 @@ When someone pastes a link to your app in a chat, a post or an email, the app sh
 
 ## Card per screen
 
-A shared link to one screen can show that screen's own card. DrawnUI for Rust (since 1.8.6) writes it during the [static pre-render](web-search-engines.md):
+A shared link to one screen can show that screen's own card. DrawnUI for Rust (since 1.8.6) writes it during [SEO Pre-render](web-search-engines.md):
 
 ```rust
 SkiaShell::new(/* ... */).page_meta([

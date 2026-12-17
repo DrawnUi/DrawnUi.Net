@@ -1,12 +1,12 @@
 ---
-description: "Make DrawnUI web app content discoverable by search engines: static pre-render of every screen, robots.txt that keeps crawlers off the wasm, language pages with hreflang, JSON-LD, version stamps and checks."
+description: "Make DrawnUI web app content discoverable by search engines: SEO Pre-render of every screen, robots.txt that keeps crawlers off the wasm, language pages with hreflang, JSON-LD, version stamps and checks."
 ---
 
 # Make web app content discoverable by search engines
 
 A DrawnUI web app draws its text on a canvas. People read it; search engines see an empty page. This article shows how to give every screen a page that search engines can read and index, while visitors still get the full app.
 
-## Pre-render each screen
+## SEO Pre-render: one page per screen
 
 DrawnUI for Rust (since 1.8.6) writes a static HTML page for every screen of a `SkiaShell` app:
 
@@ -31,7 +31,7 @@ Disallow: /*.wasm
 Sitemap: https://your.site/sitemap.xml
 ```
 
-Google's renderer gives up on pages that pull megabytes of WebAssembly: URL Inspection's live test reports "Something went wrong" and the Rich Results Test "Crawl failed". Without the wasm it reads the page's HTML text, which is everything it needs. The pre-render writes this `robots.txt` when the site has none; a site with its own `robots.txt` adds the line itself.
+Google's renderer gives up on pages that pull megabytes of WebAssembly: URL Inspection's live test reports "Something went wrong" and the Rich Results Test "Crawl failed". Without the wasm it reads the page's HTML text, which is everything it needs. SEO Pre-render writes this `robots.txt` when the site has none; a site with its own `robots.txt` adds the line itself.
 
 ## Language pages
 
