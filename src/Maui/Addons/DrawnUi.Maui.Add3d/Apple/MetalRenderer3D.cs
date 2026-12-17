@@ -37,6 +37,17 @@ internal sealed unsafe class MetalRenderer3D
     const uint InstanceStride = 144;
     static readonly (int Location, uint Offset)[] InstanceInputs = { (7, 0), (8, 16), (9, 32), (10, 48), (15, 64), (11, 80), (12, 96), (13, 112), (14, 128) };
     static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
+    /// <summary>
+    /// The frame's opaque surfaces write their depth first, then each pixel is lit once (as Vulkan): a crowd's overdraw
+    /// otherwise runs the lit shader, shadow lookups included, for every surface behind the nearest one.
+    /// DRAWNUI_3D_DEBUG=noprepass turns it off (measurement).
+    /// </summary>
+    static readonly bool Prepass = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noprepass") != true;
+    /// <summary>
+    /// Shadow maps read with 4 compared taps (each a hardware 2 x 2 filter) over the 16-tap footprint (as Vulkan).
+    /// DRAWNUI_3D_DEBUG=taps16 reads all 16 (measurement).
+    /// </summary>
+    static readonly bool Taps4 = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("taps16") != true;
     /// <summary>SkSL inputs the draw sets itself: an app uniform of the same name is not written over them.</summary>
     static readonly string[] Standard = { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
 
@@ -223,13 +234,17 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>One surface drawn: its program, its pipeline, its uniform offsets, its textures and what it draws.</summary>
+    readonly List<DrawCall> _depthDraws = new();
+
     struct DrawCall
     {
         public Program Program;
         /// <summary>The shadow map it draws into; -1 = the frame.</summary>
         public int Map;
-        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick's pixel.</summary>
+        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick's pixel, 7 a frame surface's depth alone (the pre-pass).</summary>
         public int Kind;
+        /// <summary>A cut surface (its fragments can be discarded): no depth pre-pass.</summary>
+        public bool Cut;
         /// <summary>The pick pass it draws in (1, 2); 0 = none.</summary>
         public int Pick;
         public bool Blend;
@@ -297,7 +312,7 @@ internal sealed unsafe class MetalRenderer3D
 
     IntPtr _device;
     IMTLDevice _mtl;
-    IMTLDepthStencilState _depthWrite, _depthRead, _depthNone;
+    IMTLDepthStencilState _depthWrite, _depthRead, _depthWriteEqual, _depthReadEqual, _depthNone;
     IMTLSamplerState _sampler, _childSampler, _shadowSampler;
     MTLVertexDescriptor _layout, _groundLayout;
     IMTLTexture _white, _blankDepth;
@@ -569,6 +584,8 @@ internal sealed unsafe class MetalRenderer3D
         _sampleCounts = 1u | (device.SupportsTextureSampleCount(2) ? 2u : 0) | (device.SupportsTextureSampleCount(4) ? 4u : 0);
         _depthWrite = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = true });
         _depthRead = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Less, DepthWriteEnabled = false });
+        _depthWriteEqual = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.LessEqual, DepthWriteEnabled = true });
+        _depthReadEqual = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.LessEqual, DepthWriteEnabled = false });
         _depthNone = device.CreateDepthStencilState(new MTLDepthStencilDescriptor { DepthCompareFunction = MTLCompareFunction.Always, DepthWriteEnabled = false });
         // Materials' textures: repeat, mipmaps. Text and fine lines on a surface at an angle (a tilted card) stay sharp,
         // as on GL and Vulkan.
@@ -725,7 +742,11 @@ internal sealed unsafe class MetalRenderer3D
         {
             try
             {
-                var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
+                if (Taps4)
+                    fs = fs.Replace("#version 300 es", "#version 300 es\n#define DUI_SHADOW_TAPS4");
+                // The depth pre-pass and the lit pass compute the same position: invariant, or the two pipelines may
+                // compile it differently and the lit pass misses its own depth (speckles).
+                var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints).Replace("#version 300 es", "#version 300 es\ninvariant gl_Position;"), fs, CacheDir.Value);
                 program.T = t;
                 program.Archive = OpenArchive(t, out program.ArchiveUrl);
                 program.Vs = Function(t.VsMsl, t.VsEntry);
@@ -744,6 +765,8 @@ internal sealed unsafe class MetalRenderer3D
                     }
                     Pipeline(program, 0, s, false);
                     Pipeline(program, 0, s, true);
+                    if (Prepass)
+                        Pipeline(program, 7, s, false);
                 }
                 if (prebuild == 0)
                 {
@@ -763,7 +786,7 @@ internal sealed unsafe class MetalRenderer3D
 
     IMTLFunction Function(string source, string entry)
     {
-        using var library = _mtl.CreateLibrary(source, new MTLCompileOptions(), out var error);
+        using var library = _mtl.CreateLibrary(source, new MTLCompileOptions { PreserveInvariance = true }, out var error);
         if (library == null)
             throw new InvalidOperationException(error?.LocalizedDescription ?? "the shader does not compile");
         return library.CreateFunction(entry) ?? throw new InvalidOperationException($"no function {entry}");
@@ -824,7 +847,7 @@ internal sealed unsafe class MetalRenderer3D
         {
             VertexFunction = program.Vs,
             // A shadow map keeps the fragment stage for what cut slots and masks cut away; it writes no color.
-            FragmentFunction = program.Fs,
+            FragmentFunction = kind == 7 ? null : program.Fs,
             VertexDescriptor = post ? null : kind is 2 or 6 ? _groundLayout : _layout,
             DepthAttachmentPixelFormat = post ? MTLPixelFormat.Invalid : MTLPixelFormat.Depth32Float,
             RasterSampleCount = (nuint)(shadow || post || kind == 3 ? 1 : samples),
@@ -832,7 +855,7 @@ internal sealed unsafe class MetalRenderer3D
         var color = info.ColorAttachments[0];
         // A pick reads the point and the normal as they are: a float pixel.
         color.PixelFormat = shadow ? MTLPixelFormat.Invalid : kind == 3 ? MTLPixelFormat.RGBA32Float
-            : kind == 4 || kind is 0 or 2 or 6 && target > 0 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RGBA8Unorm;
+            : kind == 4 || kind is 0 or 2 or 6 or 7 && target > 0 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RGBA8Unorm;
         void Blend(MTLRenderPipelineColorAttachmentDescriptor c)
         {
             c.BlendingEnabled = true;
@@ -851,7 +874,7 @@ internal sealed unsafe class MetalRenderer3D
         if (blend)
             Blend(color);
         // The second target (velocity, depth) blends as the color (a blended surface writes none: 0 with alpha 0).
-        if (target >= 2 && kind is 0 or 2 or 6)
+        if (target >= 2 && kind is 0 or 2 or 6 or 7)
         {
             var velocity = info.ColorAttachments[1];
             velocity.PixelFormat = target == 3 ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RG16Float;
@@ -1509,6 +1532,7 @@ internal sealed unsafe class MetalRenderer3D
         }
         if (style.Outline > 0)
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
+        var opaqueView = views;
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
         list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
         // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
@@ -1554,6 +1578,7 @@ internal sealed unsafe class MetalRenderer3D
             });
         }
 
+        var firstOpaque = -1;
         for (var v = 0; v < views; v++)
         {
             if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
@@ -1563,6 +1588,8 @@ internal sealed unsafe class MetalRenderer3D
                 env.Kind = 6;
                 _draws.Add(env);
             }
+            if (v == opaqueView)
+                firstOpaque = _draws.Count;
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
@@ -1579,6 +1606,19 @@ internal sealed unsafe class MetalRenderer3D
             }
             _groups.Clear();
             _lastRows = null;
+            // The depth pre-pass: the view's opaque surfaces again, before them, depth only (the same uniforms and rows).
+            if (Prepass && v == opaqueView && firstOpaque >= 0)
+            {
+                var end = _draws.Count;
+                _depthDraws.Clear();
+                for (var k = firstOpaque; k < end; k++)
+                    if (_draws[k] is { Kind: 0, Blend: false, Cut: false } d)
+                    {
+                        d.Kind = 7;
+                        _depthDraws.Add(d);
+                    }
+                _draws.InsertRange(firstOpaque, _depthDraws);
+            }
         }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
@@ -2102,7 +2142,7 @@ internal sealed unsafe class MetalRenderer3D
                 var cull = !view.Outline && (material?.DoubleSided ?? false) ? MTLCullMode.None : view.Outline != (view.Mirror != null) ? MTLCullMode.Front : MTLCullMode.Back;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
                     Stream = item.Batch?.Stream,
                     Instances = item.Batch == null ? _oneRow : 0, Copies = (uint)(item.Batch?.Count ?? 1),
@@ -2242,7 +2282,8 @@ internal sealed unsafe class MetalRenderer3D
                 encoder.SetRenderPipelineState(pipeline);
                 bound = pipeline;
             }
-            var state = d.Kind == 6 ? _depthNone : d.Blend ? _depthRead : _depthWrite;
+            // With the pre-pass the frame's surfaces meet their own depth: less or equal.
+            var state = d.Kind == 6 ? _depthNone : Prepass && d.Kind == 0 ? d.Blend ? _depthReadEqual : _depthWriteEqual : d.Blend ? _depthRead : _depthWrite;
             if (depth != state)
             {
                 encoder.SetDepthStencilState(state);
