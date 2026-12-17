@@ -229,6 +229,21 @@ internal static unsafe class Glsl3D
     public static void Write(Span<byte> block, in Member m, ReadOnlySpan<float> values)
     {
         var per = (int)Math.Max(1, m.Rows * m.Columns);
+        if (!m.Int && m.Rows > 0)
+        {
+            // Floats: each column (a scalar, a vector, a matrix column) is one copy of Rows floats.
+            var rows = (int)m.Rows;
+            var dst = MemoryMarshal.Cast<byte, float>(block);
+            for (int i = 0, e = 0; i < values.Length && e < m.Count; e++)
+                for (var c = 0; c < Math.Max(1, (int)m.Columns) && i < values.Length; c++, i += rows)
+                {
+                    var at = (int)(m.Offset + e * m.Stride) + c * 16;
+                    var n = Math.Min(rows, values.Length - i);
+                    if (at + n * 4 <= block.Length && (at & 3) == 0)
+                        values.Slice(i, n).CopyTo(dst.Slice(at >> 2, n));
+                }
+            return;
+        }
         for (var i = 0; i < values.Length; i++)
         {
             uint e = (uint)(i / per), k = (uint)(i % per);
