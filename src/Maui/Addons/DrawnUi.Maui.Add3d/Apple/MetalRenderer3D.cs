@@ -176,6 +176,9 @@ internal sealed unsafe class MetalRenderer3D
     sealed class Program
     {
         public Task Built;
+        /// <summary>Its pipelines kept between launches, a file of its own (<see cref="OpenArchive"/>); null = none.</summary>
+        public IMTLBinaryArchive Archive;
+        public NSUrl ArchiveUrl;
         /// <summary>Why it did not build; null = it did (or is not finished).</summary>
         public string Error;
         public Glsl3D.Program T;
@@ -299,8 +302,6 @@ internal sealed unsafe class MetalRenderer3D
     MTLVertexDescriptor _layout, _groundLayout;
     IMTLTexture _white, _blankDepth;
     /// <summary>The pipelines compiled on this device, kept between launches; null where the device has none (simulator).</summary>
-    IMTLBinaryArchive _archive;
-    readonly object _archiveGate = new();
     ConditionalWeakTable<Scene3D, GpuModel> _models = new();
     readonly ConditionalWeakTable<InstanceStream3D, IMTLBuffer> _streams = new();
 
@@ -437,7 +438,8 @@ internal sealed unsafe class MetalRenderer3D
                     r.Pipeline(plain, 0, s, true, 1);
                     r.Pipeline(ground, 2, s, true, 1);
                 }
-                r.SaveArchive();
+                SaveArchive(plain);
+                SaveArchive(ground);
             });
             return true;
         }
@@ -595,7 +597,6 @@ internal sealed unsafe class MetalRenderer3D
             SAddressMode = MTLSamplerAddressMode.Repeat, TAddressMode = MTLSamplerAddressMode.ClampToEdge,
         });
 
-        _archive = OpenArchive();
         // The plain program and the shadow floor's, built on their own threads while the rest is made.
         Start(Slots.Empty);
         _ground = Build(Programs3D.GroundVs, Programs3D.GroundFs, false, 1);
@@ -637,6 +638,8 @@ internal sealed unsafe class MetalRenderer3D
         {
             var dir = Path.Combine(Microsoft.Maui.Storage.FileSystem.Current.CacheDirectory, "drawnui-3d");
             Directory.CreateDirectory(dir);
+            // The single archive of earlier versions (one file for all programs), replaced by one per program.
+            File.Delete(Path.Combine(dir, "pipelines.metallib"));
             return dir;
         }
         catch
@@ -645,14 +648,18 @@ internal sealed unsafe class MetalRenderer3D
         }
     });
 
-    NSUrl ArchiveUrl => CacheDir.Value == null ? null : NSUrl.FromFilename(Path.Combine(CacheDir.Value, "pipelines.metallib"));
-
-    /// <summary>The binary archive of earlier launches, or a new one; null when the device keeps none.</summary>
-    IMTLBinaryArchive OpenArchive()
+    /// <summary>
+    /// The binary archive of a program's pipelines from earlier launches, or a new one; null when the device keeps none.
+    /// One file per program: an archive writes only the pipelines added since it was opened, so one file for all
+    /// programs kept only the last page's.
+    /// </summary>
+    IMTLBinaryArchive OpenArchive(Glsl3D.Program t, out NSUrl url)
     {
-        var url = ArchiveUrl;
-        if (url == null)
+        url = null;
+        if (CacheDir.Value == null)
             return null;
+        var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(t.VsMsl + "\0" + t.FsMsl)), 0, 12);
+        url = NSUrl.FromFilename(Path.Combine(CacheDir.Value, $"pipelines-{hash}.metallib"));
         try
         {
             // An archive from another OS or GPU does not open, and one grown past 8 MB with the pipelines of shader
@@ -674,14 +681,13 @@ internal sealed unsafe class MetalRenderer3D
         }
     }
 
-    /// <summary>Writes the archive with the pipelines added since the last write (OpenArchive drops it past 8 MB).</summary>
-    void SaveArchive()
+    /// <summary>Writes a program's archive with the pipelines added since it was opened (OpenArchive drops it past 8 MB).</summary>
+    static void SaveArchive(Program p)
     {
-        var url = ArchiveUrl;
-        if (_archive == null || url == null)
+        if (p.Archive == null || p.ArchiveUrl == null)
             return;
-        lock (_archiveGate)
-            if (!_archive.Serialize(url, out var error))
+        lock (p.Archive)
+            if (!p.Archive.Serialize(p.ArchiveUrl, out var error))
                 Super.Log($"[SkiaModel3D] Metal pipeline cache not saved: {error?.LocalizedDescription}");
     }
 
@@ -721,6 +727,7 @@ internal sealed unsafe class MetalRenderer3D
             {
                 var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints), fs, CacheDir.Value);
                 program.T = t;
+                program.Archive = OpenArchive(t, out program.ArchiveUrl);
                 program.Vs = Function(t.VsMsl, t.VsEntry);
                 program.Fs = Function(t.FsMsl, t.FsEntry);
                 Find(program);
@@ -743,7 +750,7 @@ internal sealed unsafe class MetalRenderer3D
                     Pipeline(program, 1, 1, false);
                     Pipeline(program, 3, 1, false);
                 }
-                SaveArchive();
+                SaveArchive(program);
             }
             catch (Exception e)
             {
@@ -856,7 +863,7 @@ internal sealed unsafe class MetalRenderer3D
         // Keep their in-memory pipeline cache and the separate translated shader cache.
         // The post passes (no vertex layout, no depth) are refused on Mac Catalyst as well: kept out, they are rebuilt
         // each launch and the archive of every other pipeline is written again.
-        var archive = info.FragmentFunction == null || post ? null : _archive;
+        var archive = info.FragmentFunction == null || post ? null : program.Archive;
 #if IOS
         if (program.T.Instances)
             archive = null;
@@ -867,7 +874,7 @@ internal sealed unsafe class MetalRenderer3D
         if (state == null)
             Super.Log($"[SkiaModel3D] pipeline failed: {error?.LocalizedDescription}");
         else if (archive != null)
-            lock (_archiveGate)
+            lock (archive)
                 archive.AddRenderPipelineFunctions(info, out _);
         lock (program.Pipelines)
             program.Pipelines[key] = state;
