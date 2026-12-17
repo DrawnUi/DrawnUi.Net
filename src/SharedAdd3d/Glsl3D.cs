@@ -96,6 +96,9 @@ internal static unsafe class Glsl3D
         // Both shadow pairs support the same [s] indexing as two-lane vectors.
         fs = fs.Replace("int u_shadow_light[2]", "ivec2 u_shadow_light")
                .Replace("float u_shadow_bias[2]", "vec2 u_shadow_bias");
+        // GL ES names the vertex's index gl_VertexID, the translator (Vulkan GLSL) gl_VertexIndex: the full-frame
+        // triangle of the post passes (bloom, shafts, AO) is made from it.
+        vs = vs.Replace("gl_VertexID", "gl_VertexIndex");
         return Call(vs, fs, cacheDir, true);
     }
 #endif
