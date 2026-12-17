@@ -723,6 +723,8 @@ export function a11yUpdate(ints, nums, strs) {
         }
         // a moved element lost focus: give it back without telling C# (nothing changed for it)
         if (focused && focused.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
+        // SEO Pre-render: the page's static copy goes once the live overlay exists
+        if (count > 0) document.getElementById('dui-static')?.remove();
     } finally {
         a.updating = false;
     }
@@ -1086,4 +1088,24 @@ if (_first) {
         a11yLive, showLoader, hideLoader, showError, setModuleExports, textInputAttach, textInputFocus, keyboardWatch, getCanvasBottom,
         watchFullscreen, setPageFullscreen,
     };
+}
+
+/** The screen the address names: its hash (#/route), else a pre-rendered page's window.duiRoute (SEO Pre-render). */
+export function getStartRoute() {
+    return location.hash.length > 1 ? location.hash : (window.duiRoute || '');
+}
+
+/** Writes the shown screen into the address (#/route; empty = no hash), as a new history entry or in place. */
+export function setRouteHash(route, replace) {
+    // the site's own address (<base href>), as the Blazor head writes it: a pre-rendered page (/pong-game/) is left
+    const target = new URL(route ? '#/' + route : '', document.baseURI).href;
+    if (location.href === target) return;
+    if (replace) history.replaceState(null, '', target);
+    else history.pushState(null, '', target);
+}
+
+/** Calls back with the address's hash when browser Back / Forward or a typed link changes it. */
+export function watchRouteHash(onChanged) {
+    window.addEventListener('popstate', () => onChanged(location.hash));
+    window.addEventListener('hashchange', () => onChanged(location.hash));
 }

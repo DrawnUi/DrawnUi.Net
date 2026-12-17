@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using DrawnUi.Draw;
 using DrawnUi.Testing;
 using DrawnUi.Views;
@@ -67,6 +67,9 @@ public static class ShellPrerender
         // The home page keeps the site's own title (and its link preview titles) unless the app set one.
         var homeTitle = home.Title.Length > 0 ? $"{home.Title} - {title}" : template.Contains("<title>") ? "" : title;
         File.WriteAllText(page, Fill(template, homeTitle, home, nodes, links, "", null, site));
+        // dotnet publish wrote compressed copies of the old page: a server that prefers them would serve it without the text
+        File.Delete(page + ".br");
+        File.Delete(page + ".gz");
         foreach (var p in pages)
         {
             var (routeNodes, _) = Render(makeContent, width, height, p.Route);

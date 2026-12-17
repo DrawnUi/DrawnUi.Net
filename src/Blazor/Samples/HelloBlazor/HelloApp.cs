@@ -46,29 +46,29 @@ public static class HelloApp
         shell.Titles = Catalog.Samples.ToDictionary(s => s.Route, s => s.Title);
         // search engines and link previews: each page's address and title (the static pre-render, HelloBlazor.Prerender)
         shell.WithPageMeta(
-            ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
-            ("cells", new PageMeta("blazor-virtual-list").WithTitle("Virtual list with recycled cells in Blazor")),
-            ("uneven", new PageMeta("blazor-list-variable-height").WithTitle("List with variable row heights in Blazor")),
-            ("images", new PageMeta("blazor-images").WithTitle("Images in Blazor: loading, caching, aspect")),
-            ("svg", new PageMeta("blazor-svg-rendering").WithTitle("SVG rendering in Blazor")),
-            ("shapes", new PageMeta("blazor-shapes").WithTitle("Shapes, gradients and shadows in Blazor")),
-            ("text", new PageMeta("blazor-text-rendering").WithTitle("Text rendering in Blazor: spans, emoji, right to left")),
-            ("layouts", new PageMeta("blazor-layouts").WithTitle("Blazor UI layouts: stack, row, grid, wrap")),
-            ("looks", new PageMeta("blazor-controls").WithTitle("Blazor UI controls: buttons, switches, sliders")),
-            ("snapping", new PageMeta("blazor-carousel-drawer").WithTitle("Carousel and drawer with snapping in Blazor")),
-            ("animations", new PageMeta("blazor-lottie-gif").WithTitle("Lottie and GIF animations in Blazor")),
-            ("shell", new PageMeta("blazor-navigation").WithTitle("Navigation in Blazor: pages, popups, toasts")),
-            ("menus", new PageMeta("blazor-context-menu").WithTitle("Tooltips and context menus in Blazor")),
-            ("editor", new PageMeta("blazor-text-editor").WithTitle("Text editor control in Blazor")),
-            ("keyboard", new PageMeta("blazor-keyboard-input").WithTitle("Keyboard input in Blazor")),
-            ("scroll", new PageMeta("blazor-smooth-scrolling").WithTitle("Smooth scrolling in Blazor")),
-            ("shaders", new PageMeta("blazor-shaders").WithTitle("GPU shaders in Blazor")),
-            ("sprites", new PageMeta("blazor-sprite-animation").WithTitle("Sprite animation in Blazor")),
-            ("transforms", new PageMeta("blazor-3d-transforms").WithTitle("2D and 3D transforms in Blazor")),
-            ("reorder", new PageMeta("blazor-drag-and-drop-list").WithTitle("Drag-and-drop list reordering in Blazor")),
-            ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor").WithImage("og/pong.jpg")
-                .WithDescription("Pong written in C# with DrawnUI for Blazor: drawn with SkiaSharp, plays in the browser with keyboard and touch")),
-            ("a11y", new PageMeta("blazor-accessibility").WithTitle("Accessible Blazor canvas UI: keyboard and screen readers")));
+            ("", new PageMeta().WithTitle($"{HelloHead.SeoName} UI demo drawn with SkiaSharp")),
+            ("cells", new PageMeta($"{HelloHead.AddressPrefix}-virtual-list").WithTitle($"Virtual list with recycled cells in {HelloHead.SeoName}")),
+            ("uneven", new PageMeta($"{HelloHead.AddressPrefix}-list-variable-height").WithTitle($"List with variable row heights in {HelloHead.SeoName}")),
+            ("images", new PageMeta($"{HelloHead.AddressPrefix}-images").WithTitle($"Images in {HelloHead.SeoName}: loading, caching, aspect")),
+            ("svg", new PageMeta($"{HelloHead.AddressPrefix}-svg-rendering").WithTitle($"SVG rendering in {HelloHead.SeoName}")),
+            ("shapes", new PageMeta($"{HelloHead.AddressPrefix}-shapes").WithTitle($"Shapes, gradients and shadows in {HelloHead.SeoName}")),
+            ("text", new PageMeta($"{HelloHead.AddressPrefix}-text-rendering").WithTitle($"Text rendering in {HelloHead.SeoName}: spans, emoji, right to left")),
+            ("layouts", new PageMeta($"{HelloHead.AddressPrefix}-layouts").WithTitle($"{HelloHead.SeoName} UI layouts: stack, row, grid, wrap")),
+            ("looks", new PageMeta($"{HelloHead.AddressPrefix}-controls").WithTitle($"{HelloHead.SeoName} UI controls: buttons, switches, sliders")),
+            ("snapping", new PageMeta($"{HelloHead.AddressPrefix}-carousel-drawer").WithTitle($"Carousel and drawer with snapping in {HelloHead.SeoName}")),
+            ("animations", new PageMeta($"{HelloHead.AddressPrefix}-lottie-gif").WithTitle($"Lottie and GIF animations in {HelloHead.SeoName}")),
+            ("shell", new PageMeta($"{HelloHead.AddressPrefix}-navigation").WithTitle($"Navigation in {HelloHead.SeoName}: pages, popups, toasts")),
+            ("menus", new PageMeta($"{HelloHead.AddressPrefix}-context-menu").WithTitle($"Tooltips and context menus in {HelloHead.SeoName}")),
+            ("editor", new PageMeta($"{HelloHead.AddressPrefix}-text-editor").WithTitle($"Text editor control in {HelloHead.SeoName}")),
+            ("keyboard", new PageMeta($"{HelloHead.AddressPrefix}-keyboard-input").WithTitle($"Keyboard input in {HelloHead.SeoName}")),
+            ("scroll", new PageMeta($"{HelloHead.AddressPrefix}-smooth-scrolling").WithTitle($"Smooth scrolling in {HelloHead.SeoName}")),
+            ("shaders", new PageMeta($"{HelloHead.AddressPrefix}-shaders").WithTitle($"GPU shaders in {HelloHead.SeoName}")),
+            ("sprites", new PageMeta($"{HelloHead.AddressPrefix}-sprite-animation").WithTitle($"Sprite animation in {HelloHead.SeoName}")),
+            ("transforms", new PageMeta($"{HelloHead.AddressPrefix}-3d-transforms").WithTitle($"2D and 3D transforms in {HelloHead.SeoName}")),
+            ("reorder", new PageMeta($"{HelloHead.AddressPrefix}-drag-and-drop-list").WithTitle($"Drag-and-drop list reordering in {HelloHead.SeoName}")),
+            ("pong", new PageMeta($"{HelloHead.AddressPrefix}-pong-game").WithTitle($"Pong game in {HelloHead.SeoName}").WithImage("og/pong.jpg")
+                .WithDescription($"Pong written in C# with {HelloHead.Title}: drawn with SkiaSharp, plays in the browser with keyboard and touch")),
+            ("a11y", new PageMeta($"{HelloHead.AddressPrefix}-accessibility").WithTitle($"Accessible {HelloHead.SeoName} canvas UI: keyboard and screen readers")));
         // each page's description: its catalog card text
         foreach (var sample in Catalog.Samples)
         {
@@ -109,7 +109,7 @@ public static class HelloApp
                     Margin = new Thickness(0, 40, 0, 0),
                     Children = new List<SkiaControl> { main },
                 },
-                new AppMenuBar(HelloHead.Title, () => $"DrawnUi.Blazor {VersionOf(typeof(Canvas))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                new AppMenuBar(HelloHead.Title, () => $"{HelloHead.LibraryName} {VersionOf(typeof(Canvas))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
                 {
                     VerticalOptions = LayoutOptions.Start,
                     ZIndex = 100,
@@ -135,7 +135,7 @@ public static class HelloApp
         // a right click (long press, Menu key) that no control took shows the library versions
         .OnContextMenu((me, e) =>
         {
-            shell.ShowToast($"DrawnUi.Blazor {VersionOf(typeof(Canvas))} · SkiaSharp {VersionOf(typeof(SKCanvas))}", 3000);
+            shell.ShowToast($"{HelloHead.LibraryName} {VersionOf(typeof(Canvas))} · SkiaSharp {VersionOf(typeof(SKCanvas))}", 3000);
             return true;
         });
     }
