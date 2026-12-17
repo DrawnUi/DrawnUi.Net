@@ -161,14 +161,14 @@ In the browser your code and Skia live in one WebAssembly module and call each o
 
 #### Search engines
 
-A drawn app's text lives in the canvas, so a crawler would see an empty page. Static pre-render gives every screen a page search engines can read:
+A drawn app's text lives in the canvas, so a crawler would see an empty page. Static pre-render (since drawnui 1.8.6) gives every screen a page search engines can read:
 
 1. Build the web app.
 2. Run the app's desktop build once from its folder with `DRAWNUI_PRERENDER=<web output folder>` and `DRAWNUI_SITE_URL=https://your.site/`.
 
 It draws each `SkiaShell` route headless and writes `index.html` plus `<page>/index.html`. Each page holds that screen's whole text as HTML, with its own title, description, canonical link and links to every other page, plus `sitemap.xml` and `robots.txt`.
 
-- **Addresses and titles**: `SkiaShell::page_meta([(route, address, title), ...])`, where route `""` is the home page. Without it the address comes from the nav bar title ("Tooltips & Menus" becomes `tooltips-menus/`).
+- **Addresses, titles and share cards**: `SkiaShell::page_meta([(route, PageMeta::new("address").title(..).description(..).image(..)), ...])`, where route `""` is the home page. Every part is optional; `PageMeta::default()` keeps the automatic address, made from the nav bar title ("Tooltips & Menus" becomes `tooltips-menus/`). Each screen gets its own `og:` and `twitter:` tags, so a shared link shows that screen's card. A relative picture is made absolute with the site URL; 1200x630 suits every preview. Example: [Pong in HelloRust](https://hellorust.drawnui.net/rust-pong-game/).
 - **Visitors**: someone arriving from a search result lands on that screen; the static copy is removed once the app is up. Each page adds a few KB, and nothing runs per frame.
 - **Keep crawlers off the wasm**: `robots.txt` must contain `Disallow: /*.wasm`. Without the multi-MB wasm, Google reads the HTML text right away. The pre-render writes this `robots.txt` when the site has none; a site with its own `robots.txt` adds the line itself.
 - **Check** each page after publishing with Search Console URL Inspection (Test live URL) and the Rich Results Test.
