@@ -66,7 +66,7 @@ public static class HelloApp
             ("sprites", new PageMeta("blazor-sprite-animation").WithTitle("Sprite animation in Blazor")),
             ("transforms", new PageMeta("blazor-3d-transforms").WithTitle("2D and 3D transforms in Blazor")),
             ("reorder", new PageMeta("blazor-drag-and-drop-list").WithTitle("Drag-and-drop list reordering in Blazor")),
-            ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor")
+            ("pong", new PageMeta("blazor-pong-game").WithTitle("Pong game in Blazor").WithImage("og/pong.jpg")
                 .WithDescription("Pong written in C# with DrawnUI for Blazor: drawn with SkiaSharp, plays in the browser with keyboard and touch")),
             ("a11y", new PageMeta("blazor-accessibility").WithTitle("Accessible Blazor canvas UI: keyboard and screen readers")));
         // each page's description: its catalog card text
