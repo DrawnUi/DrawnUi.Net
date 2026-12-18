@@ -346,6 +346,11 @@ internal sealed unsafe class VulkanRenderer3D
     readonly List<RenderTarget> _released = new();
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
     readonly Dictionary<Slots, Program> _programs = new();
+    /// <summary>The programs of scenes with a mirror floor: only they keep its clipping. Scenes without one draw programs
+    /// with no mirror clipping (as the Metal and GL renderers): a discard, even behind a uniform branch, can turn off
+    /// early depth tests on tiled GPUs (Mali, Adreno).</summary>
+    readonly Dictionary<Slots, Program> _mirrorPrograms = new();
+    bool _mirrorScene;
     Program _ground;
     /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
     Program _blob;
@@ -648,6 +653,7 @@ internal sealed unsafe class VulkanRenderer3D
         _colorTextures.Clear();
         _envs.Clear();
         _programs.Clear();
+        _mirrorPrograms.Clear();
         _post = null;
         _ao = null;
         _shafts = null;
@@ -1138,18 +1144,21 @@ internal sealed unsafe class VulkanRenderer3D
     }
 
     /// <summary>Starts building the program of these slots on a thread of its own.</summary>
-    Program Start(Slots slots)
+    Program Start(Slots slots, bool mirror = false)
     {
-        if (_programs.TryGetValue(slots, out var program))
+        var programs = mirror ? _mirrorPrograms : _programs;
+        if (programs.TryGetValue(slots, out var program))
             return program;
         var (vs, fs, _) = Programs3D.SlotTexts(slots);
+        if (!mirror)
+            fs = fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
         program = Build(vs, fs, slots[Slot.Alpha] != null, 0);
-        _programs[slots] = program;
+        programs[slots] = program;
         return program;
     }
 
     /// <summary>The program of these slots, built (waits for its thread the first time).</summary>
-    Program Get(Slots slots) => Ready(Start(slots ?? Slots.Empty));
+    Program Get(Slots slots, bool mirror = false) => Ready(Start(slots ?? Slots.Empty, mirror));
 
     static Program Ready(Program p)
     {
@@ -2189,11 +2198,12 @@ internal sealed unsafe class VulkanRenderer3D
         for (var o = 0; o < count && !skins; o++)
             skins = items[o].Scene.Skins.Length > 0;
         var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting);
+        _mirrorScene = style.Mirror != null;
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
-        var plain = Get(Slots.Empty.Variant(false, casting));
-        var baseProgram = Get(slots);
+        var plain = Get(Slots.Empty.Variant(false, casting), _mirrorScene);
+        var baseProgram = Get(slots, _mirrorScene);
         if (skins)
-            Get(slots.Variant(true, casting));
+            Get(slots.Variant(true, casting), _mirrorScene);
         if (baseProgram.Error != null)
             baseProgram = plain;
         // Models and images first: an upload submits and waits on its own command buffer.
@@ -2215,9 +2225,9 @@ internal sealed unsafe class VulkanRenderer3D
                         ImageTexture(m.Image.Pixels);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
                     {
-                        Get(slots.With(m.Shaders));
+                        Get(slots.With(m.Shaders), _mirrorScene);
                         if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, casting));
+                            Get(slots.With(m.Shaders).Variant(true, casting), _mirrorScene);
                         readsImage |= Reads(m.Shaders);
                     }
                 }
@@ -2769,9 +2779,9 @@ internal sealed unsafe class VulkanRenderer3D
                 keyed = keyed.Variant(skinVariant, slots.Shadows);
                 if (keyed != slots)
                 {
-                    program = Get(keyed);
+                    program = Get(keyed, _mirrorScene);
                     if (program.Error != null)
-                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows)) : plain;
+                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows), _mirrorScene) : plain;
                 }
                 var blend = (material?.Blend ?? false) || program.Blend;
                 if (changed.Hidden || blend != view.Blend)
