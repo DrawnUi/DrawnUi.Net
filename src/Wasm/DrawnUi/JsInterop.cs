@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices.JavaScript;
+﻿using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
 
 namespace DrawnUi.Draw;
@@ -50,6 +50,9 @@ public static partial class JsInterop
     /// </summary>
     /// <param name="elementId">Id of the HTML canvas element.</param>
     /// <param name="lockGestures">True for <c>GesturesMode.Lock</c>, false for <c>GesturesMode.Enabled</c>.</param>
+    [JSImport("applyNoSelect", "drawnui-web")]
+    public static partial void ApplyNoSelect(string elementId);
+
     [JSImport("applyGestureStyle", "drawnui-web")]
     public static partial void ApplyGestureStyle(string elementId, bool lockGestures);
 
