@@ -260,6 +260,7 @@ internal sealed unsafe class MetalRenderer3D
         public uint Count;
         /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the frame's buffer and count.</summary>
         public uint Instances, Copies;
+        public bool SeparateDraws;
         public InstanceStream3D Stream;
     }
 
@@ -326,6 +327,7 @@ internal sealed unsafe class MetalRenderer3D
     Matrix4x4 _frustumOf;
     bool _frustumMade;
     List<float> _lastRows;
+    int _individualDraw = -1;
     readonly Stack<List<float>> _rowLists = new();
     /// <summary>The row a draw of one object reads (never used: u_instanced is off there).</summary>
     uint _oneRow;
@@ -1616,16 +1618,10 @@ internal sealed unsafe class MetalRenderer3D
                 // Snow and rain are never picked: a tap goes through them.
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
                     Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+            FinishIndividual();
             // The view's instanced draws read their objects' rows.
             foreach (var (d, rows) in _groups.Values)
-            {
-                var call = _draws[d];
-                call.Instances = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(rows)));
-                call.Copies = (uint)(rows.Count / (InstanceStride / 4));
-                _draws[d] = call;
-                rows.Clear();
-                _rowLists.Push(rows);
-            }
+                FinishRows(d, rows, separate: false);
             _groups.Clear();
             _lastRows = null;
             // The depth pre-pass: the view's opaque surfaces again, before them, depth only (the same uniforms and rows).
@@ -1968,6 +1964,27 @@ internal sealed unsafe class MetalRenderer3D
         ShadowValues(p, vs, fs, style.Shadows, view.Pick == 0 ? casting : 0);
     }
 
+    void FinishRows(int draw, List<float> rows, bool separate)
+    {
+        ref var call = ref CollectionsMarshal.AsSpan(_draws)[draw];
+        call.Instances = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(rows)));
+        call.Copies = (uint)(rows.Count / (InstanceStride / 4));
+        call.SeparateDraws = separate;
+        rows.Clear();
+        _rowLists.Push(rows);
+    }
+
+    // Individual objects keep their draw order and one Metal call per object. Only
+    // consecutive compatible surfaces share the material, textures and uniform blocks.
+    void FinishIndividual()
+    {
+        if (_individualDraw < 0)
+            return;
+        FinishRows(_individualDraw, _lastRows, separate: true);
+        _lastRows = null;
+        _individualDraw = -1;
+    }
+
     /// <summary>The surfaces of one object in one view: their uniforms, textures and draws.</summary>
     void Surfaces(IMTLCommandQueue queue, MtlTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots, Program baseProgram, Program plain,
         Vector2 imageSize, int casting, int w, int h)
@@ -2021,8 +2038,11 @@ internal sealed unsafe class MetalRenderer3D
                 var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
-                // As Vulkan: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !style.DisableAutoInstance && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                // Both Auto and Individual can read transforms and colors from the instance stream.
+                // Keep the full uniform path for non-affine transforms in Individual mode.
+                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                if (style.DisableAutoInstance && (model.M14 != 0 || model.M24 != 0 || model.M34 != 0 || model.M44 != 1 || item.Field.M44 != 1))
+                    instanced = false;
                 if (item.Batch != null)
                 {
                     if (view.Pick is 1 or 2) continue;
@@ -2038,14 +2058,18 @@ internal sealed unsafe class MetalRenderer3D
                     var keyColor = program.ReadsMaterialImage ? color : default;
                     // Copies of one model come in a row: the group of the surface before, compared field by field
                     // without building a key (a large struct a frame would build and compare once per object per pass).
-                    if (_lastRows != null && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse, f))
+                    // A different draw between two matching surfaces breaks an individual run.
+                    if (_lastRows != null && (_individualDraw < 0 || _individualDraw == _draws.Count - 1)
+                        && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse, f))
                     {
                         Row(_lastRows, model, color, f, BeforeOf(style, view, item, i, model, false));
                         continue;
                     }
                     var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
-                    if (_groups.TryGetValue(key, out var group))
+                    if (style.DisableAutoInstance)
+                        FinishIndividual();
+                    else if (_groups.TryGetValue(key, out var group))
                     {
                         (_lastKey, _lastRows, _lastField) = (key, group.Rows, f);
                         Row(group.Rows, model, color, f, BeforeOf(style, view, item, i, model, false));
@@ -2053,7 +2077,10 @@ internal sealed unsafe class MetalRenderer3D
                     }
                     var rows = _rowLists.Count > 0 ? _rowLists.Pop() : new List<float>();
                     Row(rows, model, color, f, BeforeOf(style, view, item, i, model, false));
-                    _groups[key] = (_draws.Count, rows);
+                    if (style.DisableAutoInstance)
+                        _individualDraw = _draws.Count;
+                    else
+                        _groups[key] = (_draws.Count, rows);
                     (_lastKey, _lastRows, _lastField) = (key, rows, f);
                 }
                 if (joints == uint.MaxValue)
@@ -2405,8 +2432,18 @@ internal sealed unsafe class MetalRenderer3D
             var lod = d.Level > 0 ? d.Model.Lods[d.Mesh][d.Primitive] : null;
             var range = lod == null ? d.Model.Indices[d.Mesh][d.Primitive] : lod.Indices[d.Level - 1];
             var offset = d.Blend || d.Pick != 0 || d.Cut ? range.Offset : range.OpaqueOffset;
-            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type,
-                lod?.Buffer ?? d.Model.Buffer, offset, d.Copies);
+            var indices = lod?.Buffer ?? d.Model.Buffer;
+            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, indices, offset,
+                d.SeparateDraws ? 1u : d.Copies);
+            if (d.SeparateDraws)
+            {
+                for (uint row = 1; row < d.Copies; row++)
+                {
+                    lastInst += InstanceStride;
+                    encoder.SetVertexBufferOffset(lastInst, Streams);
+                    encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, indices, offset, 1);
+                }
+            }
         }
     }
 
