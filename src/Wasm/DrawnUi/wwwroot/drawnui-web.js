@@ -464,6 +464,12 @@ export function applyGestureStyle(elementId, lock) {
 
     _shareInput = !lock;
     detachTouchSharing();
+
+    // the canvas draws its own selection and menus in every mode: a long press never starts the browser's
+    // text selection or callout
+    el.style.userSelect = 'none';
+    el.style.webkitUserSelect = 'none';
+    el.style.webkitTouchCallout = 'none';
     if (lock) {
         el.style.touchAction = 'none';
     } else {
@@ -478,8 +484,6 @@ export function applyGestureStyle(elementId, lock) {
     }
 
     if (lock) {
-        el.style.userSelect = 'none';
-        el.style.webkitUserSelect = 'none';
         document.documentElement.style.overscrollBehavior = 'none';
         document.body.style.overscrollBehavior = 'none';
 
@@ -488,8 +492,6 @@ export function applyGestureStyle(elementId, lock) {
         _gestureGuardHandler = e => e.preventDefault();
         el.addEventListener('touchmove', _gestureGuardHandler, { passive: false });
     } else {
-        el.style.userSelect = '';
-        el.style.webkitUserSelect = '';
         document.documentElement.style.overscrollBehavior = '';
         document.body.style.overscrollBehavior = '';
         detachGestureGuard();
