@@ -383,6 +383,63 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 
 `OutlineWidth` and `OutlineColor` draw an ink line around every shape; Toon or Flat with an outline gives a drawn look. Looks switch live: models, positions and animations stay. `Antialias = true` smooths edges per control; it costs GPU time, so keep it for large controls.
 
+## SkSL shaders on 3D surfaces
+
+3D shaders in DrawnUI are written in **SkSL** and are **cross-platform**: one SkSL text is a 3D shader on OpenGL (Windows, Linux, Android), WebGL2 (browsers), Vulkan (Android) and Metal (iOS, macOS). No GLSL, MSL or SPIR-V to write. It is the same text a 2D `SkiaShaderEffect` takes (`half4 main(float2 fragCoord)`), so one shader can run on a 2D control and on a 3D surface.
+
+### How it reaches the GPU
+
+Hand the text to a slot on `SkiaModel3D` or `SkiaScene3D`; nothing else is registered or compiled by the app. DrawnUI 3D inserts the slot into its own 3D program and compiles it for the GPU the canvas runs on: as GLSL on OpenGL and WebGL2, translated to SPIR-V on Vulkan and to MSL on Metal.
+
+| Slot | What its result does | .NET | Rust (build / set) |
+|---|---|---|---|
+| Glow | added on top, unlit (emissive) | `GlowShader` | `.glow_shader(sksl)` / `set_glow_shader(Some(..))` |
+| Color | replaces material's color and texture, then lit | `ColorShader` | `.color_shader` / `set_color_shader` |
+| Normal | rgb = tangent-space normal map, green up | `NormalShader` | `.normal_shader` / `set_normal_shader` |
+| Movement | rgb added to vertex position, in model units | `MovementShader` | `.movement_shader` / `set_movement_shader` |
+| Alpha | `.a` multiplies surface's alpha | `AlphaShader` | `.alpha_shader` / `set_alpha_shader` |
+
+`null` / `None` turns slot off. Material can have its own: `SetMaterialGlowShader` (.NET), `set_material_glow_shader(material, ..)` (Rust; on `SkiaScene3D` `(object, material, ..)`), same for every slot; material's slot wins over control's.
+
+### Glow example
+
+```csharp
+model.GlowShader = """
+    uniform float iTime;
+    uniform float2 iResolution;
+    uniform float2 iOffset;
+    half4 main(float2 fragCoord) {
+        float2 p = (fragCoord - iOffset) / iResolution - 0.5;
+        float rings = pow(0.5 + 0.5 * sin(length(p) * 40.0 - iTime * 4.0), 8.0);
+        half3 c = half3(0.1, 0.9, 1.0) * rings;
+        return half4(c, max(max(c.r, c.g), c.b));
+    }
+    """;
+```
+
+### Rules for slot text
+
+- One complete SkSL effect: its `uniform` lines, helper functions and `half4 main(float2 fragCoord)`.
+- Declare every input it reads as `uniform`.
+- Read images only through `uniform shader name;` with `name.eval(point)`.
+- Index uniform arrays only with loop counter; no Skia-only helpers beyond `child.eval(p)`.
+- Keep names free of prefixes `u_`, `v_`, `a_`, `o_`, `dui_` (used by DrawnUI 3D itself).
+
+### Inputs
+
+- As in 2D: `fragCoord` = surface's uv times shader size (y down), `iResolution` = that size (512 x 512 by default; `ShaderWidth` / `ShaderHeight`, Rust `.shader_size(w, h)`), `iOffset` = 0, `iTime`, `iMouse` (press or drag on surface; per object in scene). Write `(fragCoord - iOffset) / iResolution` and same text works in 2D and 3D.
+- 3D only: `uniform float3 iPosition;` (surface point), `iNormal` (facing viewer), `iViewDirection` (toward viewer), `uniform int iMaterialIndex;` (-1 = none), `uniform shader iMaterialImage;` with `iMaterialImageResolution` (material's own texture, so color slot can tint it instead of replacing it).
+- Your own uniforms: `SetShaderUniform(name, ...)` (Rust `.shader_uniform(name, &[..])`); image child: `SetShaderImage(name, texture)` (Rust `.shader_image(name, texture)`).
+
+### Good to know
+
+- Slot that reads `iTime` redraws every frame while control is on screen; one without it costs nothing per frame.
+- Surfaces with movement slot are tapped where they are drawn (hit test runs on GPU).
+- Return premultiplied colors as in 2D; DrawnUI 3D linearizes them before lighting.
+- **Compile errors**: surface draws without slot, reason is in `ShaderError` (.NET) / `error()`, `shader_error()` (Rust), one line per failing program, named by object and material.
+- **Prepare while loading**: `canvas.PrepareShaders(...)` (.NET), `prepare_shaders(cx, &[ShaderSet::new().glow(t).lit(true)])` (Rust) builds programs before 3D shows; otherwise first frame that draws new slot text compiles it.
+- **Lights**: `Lights.Sksl` (.NET) / `LIGHTS_SKSL` (Rust), prepended to slot or 2D effect, gives `lightSurface(...)`, `lightToon(...)`, `toLinear` / `fromLinear` and app's lights, so 2D layer and 3D model light same way.
+
 ## Performance
 
 - A model that is still (no animation, no drag, no auto-rotate) asks for no frames. A layer off screen stops its animations.
