@@ -186,6 +186,11 @@ internal sealed unsafe partial class Renderer3D
 
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
     readonly Dictionary<Slots, Program3D> _programs = new();
+    /// <summary>The programs of scenes with a mirror floor: only they keep its clipping (see <see cref="_mirrorScene"/>).</summary>
+    readonly Dictionary<Slots, Program3D> _mirrorPrograms = new();
+    /// <summary>The scene being drawn has a mirror floor. Scenes without one draw programs with no mirror clipping:
+    /// a discard, even behind a uniform branch, can turn off early depth tests on tiled GPUs (Apple, Mali, Adreno).</summary>
+    bool _mirrorScene;
     bool _ready;
     /// <summary>The most samples per pixel this context offers (GL_MAX_SAMPLES).</summary>
     int _maxSamples = 1;
@@ -514,26 +519,34 @@ internal sealed unsafe partial class Renderer3D
     /// Starts compiling and linking the program of these slots without asking for its status: the driver (Chrome's GPU
     /// process on the web) does the work in parallel and the first draw finds it done.
     /// </summary>
-    Program3D Start(Slots slots)
+    Program3D Start(Slots slots, bool mirror = false)
     {
-        if (_programs.TryGetValue(slots, out var program))
+        var programs = mirror ? _mirrorPrograms : _programs;
+        if (programs.TryGetValue(slots, out var program))
             return program;
         var (vs, fs, decls) = SlotTexts(slots, instancing: true);
+        if (!mirror)
+            fs = NoMirror(fs);
         vs = WithJoints(vs, GlJoints());
         program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
         program.Id = Link(vs, fs, out program.Vs, out program.Fs);
         var (vs1, fs1, decls1) = SlotTexts(slots);
+        if (!mirror)
+            fs1 = NoMirror(fs1);
         var single = new Program3D { Decls = decls1, Blend = program.Blend };
         single.Id = Link(WithJoints(vs1, GlJoints()), fs1, out single.Vs, out single.Fs);
         program.Single = single;
-        _programs[slots] = program;
+        programs[slots] = program;
         return program;
     }
 
+    /// <summary>The fragment text without its mirror clipping (as the Metal renderer's <c>MetalTexts</c>).</summary>
+    static string NoMirror(string fs) => fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
+
     /// <summary>The program of these slots, built and its uniforms looked up (waits for the compile the first time).</summary>
-    Program3D Get(Slots slots)
+    Program3D Get(Slots slots, bool mirror = false)
     {
-        var p = Start(slots ?? Slots.Empty);
+        var p = Start(slots ?? Slots.Empty, mirror);
         // the lookups below capture p: kept in their own method, so the call on every draw allocates nothing
         return p.Ready ? p : Finish(p);
     }
@@ -1213,11 +1226,12 @@ internal sealed unsafe partial class Renderer3D
         for (var o = 0; o < count && !skins; o++)
             skins = items[o].Scene.Skins.Length > 0;
         var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, maps);
+        _mirrorScene = style.Mirror != null;
         // Every program this draw uses, built now (the first time a set of slots is drawn on this context).
-        var plain = Get(Slots.Empty.Variant(false, maps));
-        var baseProgram = Get(slots);
+        var plain = Get(Slots.Empty.Variant(false, maps), _mirrorScene);
+        var baseProgram = Get(slots, _mirrorScene);
         if (skins)
-            Get(slots.Variant(true, maps));
+            Get(slots.Variant(true, maps), _mirrorScene);
         if (baseProgram.Error != null)
             baseProgram = plain;
         var units = 0u;
@@ -1240,9 +1254,9 @@ internal sealed unsafe partial class Renderer3D
                         ImageTexture(m.Image.Pixels);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
                     {
-                        Get(slots.With(m.Shaders));
+                        Get(slots.With(m.Shaders), _mirrorScene);
                         if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, maps));
+                            Get(slots.With(m.Shaders).Variant(true, maps), _mirrorScene);
                     }
                 }
         if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _groundProgram == 0)
@@ -1887,9 +1901,9 @@ internal sealed unsafe partial class Renderer3D
                 if (!ReferenceEquals(keyed, _lastSlots))
                 {
                     _lastSlots = keyed;
-                    _lastProgram = r.Get(keyed);
+                    _lastProgram = r.Get(keyed, r._mirrorScene);
                     if (_lastProgram.Error != null)
-                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows));
+                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows), r._mirrorScene);
                 }
                 program = _lastProgram;
             }
