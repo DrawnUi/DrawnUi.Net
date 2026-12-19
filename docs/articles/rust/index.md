@@ -208,6 +208,10 @@ audio.play(&tone, Note { volume: 0.8, ..Note::default() });
 - **Phones**: pause it with the app (`on_visibility_changed` + `audio.set_paused(!visible)`).
 - **Linux**: builds need `libasound2-dev`.
 
+### Maps
+
+[`drawnui-maps`](https://crates.io/crates/drawnui-maps) add-on draws OpenStreetMap maps on desktop, Android, iOS and web: pan, pinch, fling and fly-to, pins with any control as icon, route lines and areas, keyboard and screen reader support, tiles cached on disk. Setup and API: [drawnui-maps README](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/drawnui-maps).
+
 ## Samples
 
 - **Demo app**: [hellorust.drawnui.net](https://hellorust.drawnui.net), one page per feature, source in the repository.
