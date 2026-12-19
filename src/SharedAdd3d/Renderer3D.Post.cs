@@ -38,6 +38,10 @@ internal sealed unsafe partial class Renderer3D
         public int W, H;
         public uint Frame, Color, Depth;
         public Level[] Down, Up;
+        public bool ReadDepth;
+        public Level[] Extra = Array.Empty<Level>();
+        public PostChain3D Route;
+        public Level Gather;
         /// <summary>
         /// The scene frame's second target (0 = none): how far each pixel's surface moved since the frame before (motion
         /// blur) and its depth (ambient occlusion); two half floats for either, four for both.
@@ -262,6 +266,8 @@ internal sealed unsafe partial class Renderer3D
     {
         if (t.Post is not Post3D p)
             return;
+        foreach (var l in p.Extra) FreeLevel(l);
+        if (p.Gather.Frame != 0) FreeLevel(p.Gather);
         foreach (var l in p.Down)
             FreeLevel(l);
         foreach (var l in p.Up)
@@ -298,9 +304,9 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>The bloom frames of this size (made or re-made here), null without bloom or where the GL cannot draw half floats.</summary>
-    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, bool shafts, int w, int h)
+    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, bool shafts, int w, int h, bool readDepth = false)
     {
-        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h || old.Motion != motion || old.Ao != ao || old.Shafts != shafts))
+        if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h || old.Motion != motion || old.Ao != ao || old.Shafts != shafts || old.ReadDepth != readDepth))
         {
             FreePost(t);
             if (!on || _noHalfFloat)
@@ -325,8 +331,8 @@ internal sealed unsafe partial class Renderer3D
             down.Add(HalfFloatLevel(sw, sh));
         }
         var up = down.Take(Math.Max(0, down.Count - 1)).Select(l => HalfFloatLevel(l.W, l.H)).ToArray();
-        var post = new Post3D { W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up, Motion = motion, Ao = ao, Shafts = shafts };
-        var format = SecondFormat(motion, ao || shafts);
+        var post = new Post3D { ReadDepth = readDepth, W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up, Motion = motion, Ao = ao, Shafts = shafts };
+        var format = SecondFormat(motion, ao || shafts || readDepth);
         if (format != 0)
         {
             // The velocity / depth texture goes on the scene frame as its second target; its own frame is not needed.
@@ -369,6 +375,18 @@ internal sealed unsafe partial class Renderer3D
         return (Post3D)t.Post;
     }
 
+    void SelectPost(uint program)
+    {
+        if (_lastLocations == program) return;
+        _lastLocations = program;
+        (_lastScene, _lastBloom, _lastStrength, _lastTone, _lastExposure) = (Location(program, "u_scene"), Location(program, "u_bloom"),
+            Location(program, "u_strength"), Location(program, "u_tone"), Location(program, "u_exposure"));
+        (_lastBlur, _lastBlurred, _lastNear, _lastAa) = (Location(program, "u_blur"), Location(program, "u_blurred"),
+            Location(program, "u_near"), Location(program, "u_aa"));
+        (_lastAoOn, _lastAo) = (Location(program, "u_ao_on"), Location(program, "u_ao"));
+        (_lastShaftsOn, _lastShafts, _lastShaftsColor) = (Location(program, "u_shafts_on"), Location(program, "u_shafts"), Location(program, "u_shafts_color"));
+    }
+
     void PostPrograms()
     {
         if (_postLast != 0)
@@ -405,12 +423,7 @@ internal sealed unsafe partial class Renderer3D
         (_downSrc, _downTexel, _downThreshold) = (Location(_postDown, "u_src"), Location(_postDown, "u_texel"), Location(_postDown, "u_threshold"));
         (_upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain) = (Location(_postUp, "u_small"), Location(_postUp, "u_texel"),
             Location(_postUp, "u_small_gain"), Location(_postUp, "u_level"), Location(_postUp, "u_level_gain"));
-        (_lastScene, _lastBloom, _lastStrength, _lastTone, _lastExposure) = (Location(_postLast, "u_scene"), Location(_postLast, "u_bloom"),
-            Location(_postLast, "u_strength"), Location(_postLast, "u_tone"), Location(_postLast, "u_exposure"));
-        (_lastBlur, _lastBlurred, _lastNear, _lastAa) = (Location(_postLast, "u_blur"), Location(_postLast, "u_blurred"),
-            Location(_postLast, "u_near"), Location(_postLast, "u_aa"));
-        (_lastAoOn, _lastAo) = (Location(_postLast, "u_ao_on"), Location(_postLast, "u_ao"));
-        (_lastShaftsOn, _lastShafts, _lastShaftsColor) = (Location(_postLast, "u_shafts_on"), Location(_postLast, "u_shafts"), Location(_postLast, "u_shafts_color"));
+        SelectPost(_postLast);
         uint vao;
         if (_postVao == 0)
         {
@@ -425,7 +438,7 @@ internal sealed unsafe partial class Renderer3D
     /// pass (the scene drawn without multisampling). <paramref name="ao"/>: ambient occlusion, <paramref name="aoRadius"/> its
     /// radius in world units, <paramref name="inverse"/> clip space to world. <paramref name="shafts"/>: light shafts this frame.
     /// </summary>
-    void PostPasses(Post3D p, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, Shafts? shafts, ToneMapping tone, float exposure, uint output, bool aa)
+    void PostPasses(Post3D p, PostChain3D chain, DepthOfField? lens, ShaderInputs shaders, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, Shafts? shafts, ToneMapping tone, float exposure, uint output, bool aa)
     {
         PostPrograms();
         var bloom = glowAsked ?? default;
@@ -436,7 +449,8 @@ internal sealed unsafe partial class Renderer3D
         Gl.glDisable(CULL_FACE);
         Gl.glDisable(BLEND);
         Gl.glBindVertexArray(_postVao);
-        for (var unit = 0u; unit < 6; unit++)
+        var units = chain != null || lens.HasValue ? 10u : 6u;
+        for (var unit = 0u; unit < units; unit++)
             Gl.glBindSampler(unit, 0);
         void DrawInto(in Level l)
         {
@@ -571,7 +585,9 @@ internal sealed unsafe partial class Renderer3D
                 Gl.glDrawArrays(TRIANGLES, 0, 3);
             }
         }
-        Gl.glUseProgram(_postLast);
+        var last = RunPost(p,chain,lens,shaders,inverse)?.Program.Id ?? _postLast;
+        SelectPost(last);
+        Gl.glUseProgram(last);
         Gl.glBindFramebuffer(FRAMEBUFFER, output);
         Gl.glViewport(0, 0, p.W, p.H);
         Bind(0, p.Color);
@@ -598,7 +614,7 @@ internal sealed unsafe partial class Renderer3D
         var color = rays?.Color ?? Vector3.Zero;
         Gl.glUniform3fv(_lastShaftsColor, 1, (float*)&color);
         Gl.glDrawArrays(TRIANGLES, 0, 3);
-        for (var unit = 0u; unit < 6; unit++)
+        for (var unit = 0u; unit < units; unit++)
             Bind(unit, 0);
         Gl.glBindVertexArray(0);
         Gl.glUseProgram(0);

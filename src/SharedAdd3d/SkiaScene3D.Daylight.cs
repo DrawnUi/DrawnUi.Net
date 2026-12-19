@@ -219,6 +219,12 @@ public partial class SkiaScene3D
     /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
 
+    /// <summary>Ordered SkSL passes on desktop GL and WebGL2. Set null to disable.</summary>
+    public PostChain3D PostChain { get => _surface?.PostChain; set { Surface.PostChain = value; Update(); } }
+
+    /// <summary>Depth-based focus on desktop GL and WebGL2.</summary>
+    public DepthOfField? DepthOfField { get => _surface?.DepthOfField; set { Surface.DepthOfField = value; Update(); } }
+
     /// <summary>
     /// A polished floor under the objects that mirrors them, on the ground the lowest one stands on; null = none (the
     /// default). Drawn on GL, Vulkan and Metal.
@@ -237,6 +243,9 @@ public partial class SkiaScene3D
     /// </summary>
     Matrix4x4 FieldSpace(Object3D o)
     {
+        // A free camera: one world, z up as height (as DrawnUI for Rust).
+        if (_camera != null)
+            return Shaders3D.SwapYZ;
         // Translation (-x, y, -y), the tilt and the axis swap (made once per tilt), translation (x, y, 0): every
         // object every frame, so the two translations are folded in without matrix products.
         if (_fieldTilt != _tilt)
@@ -378,7 +387,10 @@ public partial class SkiaScene3D
             style.AoRadius = ao.Radius * MathF.Sqrt(w * w + h * h) / (float)Math.Max(RenderingScale, 0.01);
         // The lights' (field) space back to world, for directions: what every object's field space turns.
         if (style.LightShafts != null)
-            Matrix4x4.Invert(Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ, out style.LightsToWorld);
+            if (_camera != null)
+                style.LightsToWorld = Shaders3D.SwapYZ;
+            else
+                Matrix4x4.Invert(Matrix4x4.CreateRotationX(Math3D.Radians(-_tilt)) * Shaders3D.SwapYZ, out style.LightsToWorld);
         return style;
     }
 
@@ -410,6 +422,8 @@ public partial class SkiaScene3D
     /// <summary>A ground point (x, y) and a height to the world: an object standing at (x, y) has its foot at (x, -y, y), its up tilted with the layer.</summary>
     Matrix4x4 GroundToWorld()
     {
+        if (_camera != null)
+            return Shaders3D.SwapYZ;
         var t = Math3D.Radians(_tilt);
         return new Matrix4x4(1, 0, 0, 0, 0, -1, 1, 0, 0, MathF.Cos(t), MathF.Sin(t), 0, 0, 0, 0, 1);
     }

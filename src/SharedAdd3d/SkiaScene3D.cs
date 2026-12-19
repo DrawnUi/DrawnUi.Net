@@ -47,17 +47,31 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         public Vector4 Mouse;
         /// <summary>A blob shadow under it in place of its shadow in the maps (<see cref="SetBlobShadow"/>).</summary>
         public bool Blob;
+        /// <summary>Placed in world units by <see cref="SetTransform"/> / <see cref="Attach"/>; null = it stands on the field.</summary>
+        public Spatial3D Spatial;
+        /// <summary>Nodes the app poses over the animation (<see cref="SetNodePose"/>): node, translation, rotation.</summary>
+        public List<(int Node, Vector3? T, Quaternion? R)> Offsets;
         /// <summary>Its box in field space this frame (<see cref="BoxOf"/>), made in frame <see cref="BoxFrame"/>.</summary>
         public Vector3 BoxLo, BoxHi;
         public int BoxFrame;
-#if BROWSER
-        // Panning changes only the translation. Keep the model transform and
-        // its field-space bounds at the origin between interpreter frames.
+#if BROWSER || OPENTK
+        // Panning only changes translation. Reuse rotation and scale at the origin.
         public float CachedTilt = float.NaN, CachedSize, CachedFacing;
         public Matrix4x4 AtOrigin;
+#endif
+#if BROWSER
         public Vector3 OriginLo, OriginHi;
         public bool HasBounds;
 #endif
+    }
+
+    sealed class Spatial3D
+    {
+        /// <summary>Its transform relative to its parent (or the world).</summary>
+        public Matrix4x4 Local;
+        /// <summary>The object it is attached to, null = none, and that object's node it hangs from (-1 = its origin).</summary>
+        public string Parent;
+        public int ParentNode = -1;
     }
 
     /// <summary>Counts renders: an object's box is made once per render however many shadows ask for it.</summary>
@@ -71,6 +85,15 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         if (o.BoxFrame != _boxFrame)
         {
 #if BROWSER
+            if (o.Spatial != null)
+            {
+                var placement = Placement(o);
+                var field = FieldSpace(o);
+                Math3D.Multiply(in placement, in field, out var sm);
+                (o.BoxLo, o.BoxHi) = Shadows3D.Moved(sm, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            }
+            else
+            {
             if (!o.HasBounds)
             {
                 // Placement and FieldSpace have already prepared both turns in Render.
@@ -80,6 +103,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             }
             o.BoxLo = new(o.OriginLo.X + o.X, o.OriginLo.Y + o.Y, o.OriginLo.Z);
             o.BoxHi = new(o.OriginHi.X + o.X, o.OriginHi.Y + o.Y, o.OriginHi.Z);
+            }
 #else
             var placement = Placement(o);
             var field = FieldSpace(o);
@@ -304,7 +328,10 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Hidden = new bool[scene.Nodes.Length],
         };
         if (_byName.TryGetValue(name, out var old))
+        {
+            DetachChildren(name);
             _objects[_objects.IndexOf(old)] = obj;
+        }
         else
             _objects.Add(obj);
         _byName[name] = obj;
@@ -315,8 +342,10 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Removes an object; false when there is none such.</summary>
     public bool Remove(string name)
     {
-        if (!_byName.Remove(name, out var obj))
+        if (!_byName.ContainsKey(name))
             return false;
+        DetachChildren(name);
+        _byName.Remove(name, out var obj);
         _objects.Remove(obj);
         Changed();
         return true;
@@ -538,14 +567,18 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>The object's place in the layer: points, y down on the field, nearer the lower it stands.</summary>
     Matrix4x4 Placement(Object3D o)
     {
-#if BROWSER
+        if (o.Spatial != null)
+            return SpatialPlacement(o);
+#if BROWSER || OPENTK
         if (o.CachedTilt != _tilt || o.CachedSize != o.Size || o.CachedFacing != o.Facing)
         {
             o.CachedTilt = _tilt;
             o.CachedSize = o.Size;
             o.CachedFacing = o.Facing;
             o.AtOrigin = AtOrigin(o);
+#if BROWSER
             o.HasBounds = false;
+#endif
         }
         var b = o.AtOrigin;
 #else
@@ -578,12 +611,15 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var scene = o.Model.Scene;
         var locals = _locals.AsSpan(0, scene.Nodes.Length);
         o.Player.Locals(scene, locals);
+        ApplyOffsets(o, locals);
         scene.World(locals, o.Pose, Placement(o));
     }
 
     /// <summary>A straight-on view of the layer in points, deep enough for any object.</summary>
-    static Matrix4x4 Camera(float w, float h)
+    Matrix4x4 ViewProjection(float w, float h)
     {
+        if (_camera is { } camera)
+            return camera.ViewProj(w / MathF.Max(h, 0.001f));
         var depth = (w + h) * 4 + 10_000;
         return Math3D.OrthographicGl(0, w, -h, 0, -depth, depth);
     }
@@ -602,7 +638,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var (w, h) = SizeInPoints();
         if (w <= 0 || h <= 0)
             return null;
-        var (from, dir) = Scene3D.Ray(Camera(w, h), x / w, y / h);
+        var (from, dir) = Scene3D.Ray(ViewProjection(w, h), x / w, y / h);
         SceneHit best = null;
         var bestDistance = float.MaxValue;
         foreach (var o in _objects)
@@ -698,7 +734,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             _items[count++] = new RenderItem { Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
         }
         scale = MathF.Max(scale, 0.1f);
-        var viewProj = Camera(w / scale, h / scale);
+        var viewProj = ViewProjection(w / scale, h / scale);
         var style = DaylightStyle(_outlineWidth * scale, count, w, h, viewProj);
         style.DisableAutoInstance = !_autoInstance;
         // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.

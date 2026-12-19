@@ -186,6 +186,7 @@ internal sealed unsafe partial class Renderer3D
 
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
     readonly Dictionary<Slots, Program3D> _programs = new();
+    readonly Dictionary<Slots, Program3D> _mirrorPrograms = new();
     bool _ready;
     /// <summary>The most samples per pixel this context offers (GL_MAX_SAMPLES).</summary>
     int _maxSamples = 1;
@@ -514,26 +515,27 @@ internal sealed unsafe partial class Renderer3D
     /// Starts compiling and linking the program of these slots without asking for its status: the driver (Chrome's GPU
     /// process on the web) does the work in parallel and the first draw finds it done.
     /// </summary>
-    Program3D Start(Slots slots)
+    Program3D Start(Slots slots, bool mirror = false)
     {
-        if (_programs.TryGetValue(slots, out var program))
+        var programs = mirror ? _mirrorPrograms : _programs;
+        if (programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, decls) = SlotTexts(slots, instancing: true);
+        var (vs, fs, decls) = SlotTexts(slots, instancing: true, mirrorClip: mirror);
         vs = WithJoints(vs, GlJoints());
         program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
         program.Id = Link(vs, fs, out program.Vs, out program.Fs);
-        var (vs1, fs1, decls1) = SlotTexts(slots);
+        var (vs1, fs1, decls1) = SlotTexts(slots, mirrorClip: mirror);
         var single = new Program3D { Decls = decls1, Blend = program.Blend };
         single.Id = Link(WithJoints(vs1, GlJoints()), fs1, out single.Vs, out single.Fs);
         program.Single = single;
-        _programs[slots] = program;
+        programs[slots] = program;
         return program;
     }
 
     /// <summary>The program of these slots, built and its uniforms looked up (waits for the compile the first time).</summary>
-    Program3D Get(Slots slots)
+    Program3D Get(Slots slots, bool mirror = false)
     {
-        var p = Start(slots ?? Slots.Empty);
+        var p = Start(slots ?? Slots.Empty, mirror);
         // the lookups below capture p: kept in their own method, so the call on every draw allocates nothing
         return p.Ready ? p : Finish(p);
     }
@@ -1257,7 +1259,8 @@ internal sealed unsafe partial class Renderer3D
         // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it make the
         // control's texture; with motion blur a velocity image is drawn with the scene.
         // Ambient occlusion: the depth drawn with the scene (the second target), darkened in the passes after it.
-        var hdr = style.WantsPost && !_noHalfFloat;
+        var readDepth = style.PostChain != null || style.DepthOfField.HasValue;
+        var hdr = (style.WantsPost || readDepth) && !_noHalfFloat;
         var motion = hdr && style.MotionBlur != null;
         var ao = hdr && style.AmbientOcclusion != null;
         var shafts = hdr && style.LightShafts != null;
@@ -1265,14 +1268,14 @@ internal sealed unsafe partial class Renderer3D
         var down = hdr && Add3dSettings.HdrSamples < style.Samples;
         if (hdr)
             style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
-        var second = SecondFormat(motion, ao || shafts);
+        var second = SecondFormat(motion, ao || shafts || readDepth);
         EnsureTarget(gr, target, w, h, style.Samples, hdr, second, down);
-        var post = EnsurePost(target, hdr, motion, ao, shafts, w, h);
+        var post = EnsurePost(target, hdr, motion, ao, shafts, w, h, readDepth);
         if (hdr && post == null)
             EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = ao = shafts = false, second = 0);
         style.Hdr = hdr;
         style.Velocity = motion;
-        style.SecondOut = RenderStyle.Second(motion, ao || shafts);
+        style.SecondOut = RenderStyle.Second(motion, ao || shafts || (hdr && readDepth));
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
         var slotted = baseProgram != plain;
@@ -1393,8 +1396,11 @@ internal sealed unsafe partial class Renderer3D
         var mirrored = false;
         if (style.Mirror is { } floor && floor.ViewProj(viewProj, out var mirrorVp))
         {
+            var reflection = Get(slots, mirror: true);
+            if (reflection.Error != null)
+                reflection = Get(Slots.Empty.Variant(false, maps), mirror: true);
             Gl.glFrontFace(CW);
-            new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, baseProgram, slots) { Mirror = floor }.Run(items, count);
+            new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, reflection, slots) { Mirror = floor }.Run(items, count);
             Gl.glFrontFace(CCW);
             mirrored = true;
         }
@@ -1548,7 +1554,7 @@ internal sealed unsafe partial class Renderer3D
         {
             Matrix4x4.Invert(viewProj, out var inverse);
             Shafts? rays = style.LightShafts is { } ls ? Add3d.Shafts.Of(ls, style.Shaders.Lights, style.LightsToWorld, viewProj) : null;
-            PostPasses(post, style.Bloom, style.MotionBlur, style.AmbientOcclusion, style.AoRadius, inverse, rays, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
+            PostPasses(post, style.PostChain, style.DepthOfField, style.Shaders, style.Bloom, style.MotionBlur, style.AmbientOcclusion, style.AoRadius, inverse, rays, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
         }
         Gl.glBindFramebuffer(FRAMEBUFFER, 0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
@@ -1770,7 +1776,15 @@ internal sealed unsafe partial class Renderer3D
             if (Kind is 1 or 2 || skinned)
                 return 0;
             var level = Lod3D.Of(item, node, p, prim, _r._frameVp, _r._frameW, _r._frameH, Kind == 3);
-            return level > 0 && LodOf(gpu, mesh, prim, p) != null ? level : 0;
+            if (level <= 0)
+                return 0;
+            if (gpu.Lods[mesh][prim] == null)
+            {
+                // Uploading indices unbinds the current VAO.
+                RestoreElements();
+                _vao = 0;
+            }
+            return LodOf(gpu, mesh, prim, p) != null ? level : 0;
         }
 
         void Use(Program3D p)
@@ -1841,6 +1855,8 @@ internal sealed unsafe partial class Renderer3D
         {
             // The outline first (back faces pushed out), then opaque, then blended, each in tree order; a shadow map:
             // what blocks the light, opaque surfaces only.
+            _vao = 0;
+            _mapsModel = null;
             var first = Kind == 0 && _style.Outline > 0 ? 0 : 1;
             var last = Kind == 3 ? 1 : 2;
             for (var pass = first; pass <= last; pass++)
@@ -1861,6 +1877,7 @@ internal sealed unsafe partial class Renderer3D
                     // Snow and rain are never picked (a tap goes through them) and cast no shadow.
                     if ((!_batched || !_r._followers[o]) && (Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
                         DrawItem(o, items[o], blendPass);
+                RestoreElements();
             }
             Gl.glDisable(BLEND);
             Gl.glDepthMask(1);
@@ -1887,9 +1904,9 @@ internal sealed unsafe partial class Renderer3D
                 if (!ReferenceEquals(keyed, _lastSlots))
                 {
                     _lastSlots = keyed;
-                    _lastProgram = r.Get(keyed);
+                    _lastProgram = r.Get(keyed, Mirror.HasValue);
                     if (_lastProgram.Error != null)
-                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows));
+                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows), Mirror.HasValue);
                 }
                 program = _lastProgram;
             }
@@ -2082,6 +2099,21 @@ internal sealed unsafe partial class Renderer3D
         static Vector4 SurfaceColor(Material3D material, in MaterialOverride changed) =>
             changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
 
+        // Keep consecutive draws of one primitive on the same VAO and index buffer.
+        uint _vao, _lodBuffer, _originalElements;
+        GpuModel _mapsModel;
+        Material3D _mapsMaterial;
+        int _maps;
+
+        void RestoreElements()
+        {
+            if (_lodBuffer != 0)
+            {
+                Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, _originalElements);
+                _lodBuffer = 0;
+            }
+        }
+
         void DrawItem(int o, in RenderItem item, bool blendPass)
         {
             var r = _r;
@@ -2207,7 +2239,9 @@ internal sealed unsafe partial class Renderer3D
                         Gl.glActiveTexture(TEXTURE0);
                     }
                     var maps = 0;
-                    if (Kind == 0 && material != null)
+                    if (Kind == 0 && material != null && ReferenceEquals(_mapsModel, gpu) && ReferenceEquals(_mapsMaterial, material))
+                        maps = _maps;
+                    else if (Kind == 0 && material != null)
                     {
                         int Map(uint unit, int imageIndex)
                         {
@@ -2218,6 +2252,9 @@ internal sealed unsafe partial class Renderer3D
                             return 1 << (int)unit;
                         }
                         maps = Map(0, material.NormalMap) | Map(1, material.MetalRoughMap) | Map(2, material.EmissiveMap) | Map(3, material.OcclusionMap) | (material.Unlit ? 16 : 0);
+                        _mapsModel = gpu;
+                        _mapsMaterial = material;
+                        _maps = maps;
                         if (maps != 0)
                             Gl.glActiveTexture(TEXTURE0);
                     }
@@ -2241,9 +2278,19 @@ internal sealed unsafe partial class Renderer3D
                     var lod = level > 0 ? gpu.Lods[node.Mesh][k] : null;
                     var indexCount = lod != null ? lod.Counts[level - 1] : counts[k];
                     var indexAt = lod != null ? lod.Offsets[level - 1] : 0;
-                    Gl.glBindVertexArray(vaos[k]);
-                    if (lod != null)
-                        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, lod.Buffer);
+                    if (_vao != vaos[k])
+                    {
+                        RestoreElements();
+                        _vao = vaos[k];
+                        Gl.glBindVertexArray(_vao);
+                        _originalElements = gpu.Elements[node.Mesh][k];
+                    }
+                    var elements = lod?.Buffer ?? 0;
+                    if (_lodBuffer != elements)
+                    {
+                        _lodBuffer = elements;
+                        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, _lodBuffer != 0 ? _lodBuffer : _originalElements);
+                    }
                     if (instanced)
                     {
                         // Per copy: its matrix's 3 rows, its color, its field place and (motion blur only) its
@@ -2274,9 +2321,6 @@ internal sealed unsafe partial class Renderer3D
                     }
                     else
                         Gl.glDrawElements(TRIANGLES, indexCount, UNSIGNED_INT, indexAt);
-                    // The vertex array keeps its own index buffer.
-                    if (lod != null)
-                        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, gpu.Elements[node.Mesh][k]);
                 }
             }
         }

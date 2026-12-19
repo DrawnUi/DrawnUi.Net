@@ -1,0 +1,24 @@
+// Shop inspection mode. World-space sweep stays attached to watch as camera orbits.
+uniform float uSweep;
+
+half4 post(float2 uv, half4 color) {
+    float depth = dui_depth(uv);
+    if (depth > 10000.0 || color.a < 0.001) return color;
+    float3 p = dui_world(uv);
+    float cut = p.y + 0.18 * p.x - uSweep;
+    if (cut > 0.08) return color;
+
+    float edge = dui_input(uv).r;
+    float2 glow = dui_previous(uv).rg;
+    float3 lit = color.rgb / color.a;
+    float intensity = dot(lit, float3(0.2126, 0.7152, 0.0722));
+    float2 grid = abs(fract(p.xy * 10.5 + 0.5) - 0.5);
+    float ruling = 1.0 - smoothstep(0.006, 0.035, min(grid.x, grid.y));
+    float3 ink = float3(0.012, 0.045, 0.105) + float3(0.075, 0.26, 0.40) * sqrt(max(0.0, intensity));
+    ink += float3(0.03, 0.065, 0.09) * ruling;
+    ink = mix(ink, float3(0.50, 1.08, 1.52), edge);
+    float3 result = mix(ink, lit, smoothstep(-0.012, 0.012, cut));
+    result += float3(1.65, 0.68, 0.22) * (exp(-abs(cut) * 260.0) + 0.13 * exp(-abs(cut) * 42.0));
+    result += float3(0.045, 0.22, 0.36) * glow.x + float3(1.3, 0.42, 0.05) * glow.y;
+    return half4(result * color.a, color.a);
+}

@@ -1146,6 +1146,8 @@ internal struct RenderStyle
     public float AoRadius;
     /// <summary>Light shafts; null = none. <see cref="LightsToWorld"/>: the lights' space back to world, for directions.</summary>
     public LightShafts? LightShafts;
+    public PostChain3D PostChain;
+    public DepthOfField? DepthOfField;
     public Matrix4x4 LightsToWorld;
     /// <summary>The mirror floor; null = none.</summary>
     public Mirror? Mirror;

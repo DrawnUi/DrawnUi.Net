@@ -1,0 +1,127 @@
+using System.Diagnostics;
+using System.Numerics;
+using System.Text;
+using static System.MathF;
+using static Atelier.Watch;
+namespace Atelier;
+
+public sealed partial class WatchPage : SkiaLayer
+{
+    readonly SkiaScene3D scene=new() {
+        HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill,
+        ToneMapping=ToneMapping.AcesFilmic, GroundShadow=0, Shadows=true,
+        AccessibilityLabel="Atelier chronograph. Tap to separate parts."
+    };
+    readonly Stopwatch clock=new();
+    readonly EnvironmentImage studio=EnvironmentImage.FromHdr(Asset("studio.hdr"),1024);
+    readonly PostChain3D scanPasses=new(
+        new("edges", Shader("edges")), new("horizontal", Shader("horizontal"),2),
+        new("vertical", Shader("vertical"),2),new("finish",Shader("scan"),Input:"edges"));
+    static string Shader(string name)=>Encoding.UTF8.GetString(Asset(name+".sksl"));
+    bool steel, lacquer, brushed, leather, crystal=true, macro, exploded, scan, pressed;
+    float previous,separation,zoom,reveal,strapView,pressure;
+    int inspection=-1;
+    public WatchPage()
+    {
+        VerticalOptions=LayoutOptions.Fill;
+        FillGradient=new SkiaGradient {StartXRatio=0,StartYRatio=0,EndXRatio=.88f,EndYRatio=.75f,
+            Colors=new List<Color>{Color.FromRgb(50,66,76),Black}};
+        void Mount(string name,Model3D model,string parent=null)
+        {
+            scene.Model(name,model);
+            if(!scene.AddXyz(name,name,Vector3.Zero) || parent!=null&&!scene.Attach(name,parent))
+                throw new InvalidOperationException("Cannot place "+name);
+        }
+        Mount("case",Face());
+        Mount("body",Body(),"case");
+        Mount("hardware",Hardware(),"body");
+        Mount("movement",Movement(),"body");
+        Mount("bracelet",Bracelet(),"body");
+        Mount("leather",Leather(),"body");
+        Mount("upper",Pad(),"leather"); Mount("lower",Pad(),"leather");
+        Mount("rim",Rim(),"case"); Mount("glass",Crystal(),"case");
+        Mount("hour",Hand("hour",.44f,.063f),"case");
+        Mount("minute",Hand("minute",.645f,.045f),"case");
+        Mount("second",Hand("second",.74f,.012f,true),"case");
+        Mount("sub",Hand("sub",.11f,.011f,true),"case");
+        scene.SetMaterialImage("case","face",Dial());
+        var leatherTexture=Texture3D.Decode(Asset("leather.jpg"));
+        foreach(var pad in new[]{"upper","lower"}){
+            scene.SetMaterialImage(pad,"grain",leatherTexture);
+            scene.SetMaterialNormalShader(pad,"grain",Shader("leather"));
+        }
+        scene.Tapped3D+=(_,hit)=>{
+            if(!exploded){Toggle(7);return;}
+            int index=hit.Object switch {
+                "body"=>2,"rim"=>0,"movement"=>3,"hardware"=>4,"hour"=>5,"minute"=>6,"second"=>7,
+                "glass"=>8,"leather" or "upper" or "lower"=>9,_=>1
+            };
+            inspection=inspection==index?-1:index;
+            if(index==9&&inspection<0)pressed=false;
+            Refresh();
+        };
+        Children.Add(scene);
+        BuildUi();
+        Refresh();
+        Frame(0,1.35f);
+    }
+
+    public void Start(Canvas canvas)
+    {
+        clock.Start();
+        canvas.WasDrawn+=(_,_)=>{
+            float aspect=(float)(scene.Width/Max(1,(float)scene.Height));
+            if(aspect>0) Frame((float)clock.Elapsed.TotalSeconds,aspect);
+        };
+    }
+
+    void Frame(float t,float aspect)
+    {
+        float follow=1-Exp(-8*Math.Clamp(t-previous,0,.06f));
+        previous=t;
+        void Ease(ref float a,bool target)=>a+=((target?1:0)-a)*follow;
+        Ease(ref separation,exploded);Ease(ref zoom,macro);
+        Ease(ref reveal,inspection==3);Ease(ref strapView,inspection==9);Ease(ref pressure,pressed);
+        bool wide=aspect>1.1f;
+        LayoutControls(wide);
+        float e=separation,close=reveal*reveal;
+        float slide=reveal*(3.15f+Max(0,aspect-1.35f)*1.45f);
+        void Place(string name,float x,float y,float z,float rx=0,float rz=0)
+            =>scene.SetTransform(name,new(x,y,z),new(rx,0,rz),Vector3.One);
+        Place("case",(wide?.4f:0)-slide,0,0,0,-7);
+        Place("body",Cos(7*PI/180)*slide,Sin(7*PI/180)*slide,-.72f*e);
+        Place("glass",0,0,.21f+1.26f*e,90);
+        Place("rim",0,0,.11f+.88f*e);
+        Place("sub",0,-.323f,.171f,0,160-6*t);
+        Place("hour",0,0,.18f+.3f*e,0,55-t/120);
+        Place("minute",0,0,.198f+.426f*e,0,-60-.1f*t);
+        Place("second",0,0,.218f+.566f*e,0,-156-6*t);
+        scene.SetVisible("movement",e>.002f);
+        if(e>.002f)foreach(var (name,_,_,teeth,phase,dir) in Train)
+            scene.SetNodePose("movement",name,null,new(0,0,phase-dir*t*192/teeth));
+        if(leather){
+            scene.SetTransform("upper",new(0,1.81f,-.097f-pressure*.017f),new(-9,0,0),new(1,1,1-pressure*.53f));
+            Place("lower",0,-1.81f,-.097f,9);
+        }
+        float yaw=.29f+.17f*Sin(t*.48f)+.62f*e;
+        yaw+=(.32f+.09f*Sin(t*.48f)-yaw)*close;
+        float pitch=.25f+.17f*e-.23f*close;
+        float distance=((wide?5.05f:5.55f)-1.8f*zoom+.7f*e-(2.48f-.86f*Math.Clamp((1.15f-aspect)/.43f,0,1))*close)
+            *Max(1,.72f/Max(aspect,.12f));
+        var eye=new Vector3(Sin(yaw)*distance,pitch*distance,Cos(yaw)*distance);
+        var aim=new Vector3(0,0,.1f+.24f*e-1.06f*close);
+        if(strapView>.001f&&scene.WorldTransform("upper") is {} strap){
+            var center=strap.Translation+new Vector3(wide?-.17f:0,-.19f,0);
+            aim=Vector3.Lerp(aim,center,strapView);
+            eye=Vector3.Lerp(eye,center+new Vector3(.54f,.44f,1.98f)*Max(1,.63f/aspect),strapView);
+        }
+        scene.Camera=new Camera3D(eye,aim,36,.05f,60);
+        scene.Environment=new Environment3D(studio,1,25+Sin(t*.38f)*32);
+        if(scan)scene.SetShaderUniform("uSweep",1.36f*Sin(t*.83f));
+        if(inspection>=0){
+            var (obj,node,_,_)=Parts[inspection];
+            var pos=scene.NodeWorldTransform(obj,node)?.Translation??aim;
+            scene.DepthOfField=new DepthOfField(Vector3.Distance(eye,pos)-.05f,.4f,.062f,.017f);
+        }
+    }
+}

@@ -2266,6 +2266,18 @@ internal sealed unsafe class MetalRenderer3D
         cb.Commit();
     }
 
+    static void BindVertexUniform(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int block, uint offset, ref uint bound)
+    {
+        if (bound == offset)
+            return;
+        var slot = (nuint)Glsl3D.MslBuffers[block];
+        if (bound == uint.MaxValue)
+            encoder.SetVertexBuffer(uniforms, offset, slot);
+        else
+            encoder.SetVertexBufferOffset(offset, slot);
+        bound = offset;
+    }
+
     void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int pick, int samples, int target = 0)
     {
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
@@ -2274,18 +2286,13 @@ internal sealed unsafe class MetalRenderer3D
         IMTLRenderPipelineState bound = null;
         MTLCullMode? cull = null;
         IMTLDepthStencilState depth = null;
-        // Skip bindings a draw repeats from the one before it. Every per-object block lives in the same uniforms buffer
-        // at a different offset, so once a slot is bound only its offset moves: SetVertexBufferOffset is one call that
-        // marshals no buffer handle. Textures cannot be compared by slice: a new slice is appended for every draw
-        // (AddTexture), so TexStart never repeats and the entries themselves are compared.
-        GpuModel lastModel = null; var lastMesh = -1; var lastPrim = -1;
-        Program lastTexProgram = null; var lastTexStart = -1; var lastTexCount = -1;
-        nuint lastVs = nuint.MaxValue, lastJoints = nuint.MaxValue, lastFs = nuint.MaxValue, lastDraw = nuint.MaxValue;
-        bool vsBound = false, jointsBound = false, fsBound = false, drawVsBound = false, drawFsBound = false, instBound = false;
-        IMTLBuffer lastInstBuffer = null; nuint lastInst = nuint.MaxValue;
-        for (var k = 0; k < _draws.Count; k++)
+        // Buffer slots 8–11 hold uniforms for the lifetime of this encoder.
+        uint vs = uint.MaxValue, joints = uint.MaxValue, fs = uint.MaxValue, draw = uint.MaxValue;
+        var calls = CollectionsMarshal.AsSpan(_draws);
+        int previous = -1;
+        for (var k = 0; k < calls.Length; k++)
         {
-            var d = _draws[k];
+            ref readonly var d = ref calls[k];
             if (d.Map != map || d.Pick != pick)
                 continue;
             var frame = d.Kind is not (1 or 3);
@@ -2309,79 +2316,69 @@ internal sealed unsafe class MetalRenderer3D
                 encoder.SetCullMode(d.Cull);
                 cull = d.Cull;
             }
-            if (lastVs != d.VsOffset)
+            BindVertexUniform(encoder, uniforms, Glsl3D.VsBlock, d.VsOffset, ref vs);
+            BindVertexUniform(encoder, uniforms, Glsl3D.Joints, d.JointsOffset, ref joints);
+            if (fs != d.FsOffset)
             {
-                if (vsBound) encoder.SetVertexBufferOffset(d.VsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.VsBlock]);
-                else { encoder.SetVertexBuffer(uniforms, d.VsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.VsBlock]); vsBound = true; }
-                lastVs = d.VsOffset;
+                var slot = (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock];
+                if (fs == uint.MaxValue)
+                    encoder.SetFragmentBuffer(uniforms, d.FsOffset, slot);
+                else
+                    encoder.SetFragmentBufferOffset(d.FsOffset, slot);
+                fs = d.FsOffset;
             }
-            if (lastJoints != d.JointsOffset)
+            if (d.Program.T.Blocks[Glsl3D.Draw].Size > 0 && draw != d.DrawOffset)
             {
-                if (jointsBound) encoder.SetVertexBufferOffset(d.JointsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Joints]);
-                else { encoder.SetVertexBuffer(uniforms, d.JointsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Joints]); jointsBound = true; }
-                lastJoints = d.JointsOffset;
+                var slot = (nuint)Glsl3D.MslBuffers[Glsl3D.Draw];
+                if (draw == uint.MaxValue)
+                {
+                    encoder.SetVertexBuffer(uniforms, d.DrawOffset, slot);
+                    encoder.SetFragmentBuffer(uniforms, d.DrawOffset, slot);
+                }
+                else
+                {
+                    encoder.SetVertexBufferOffset(d.DrawOffset, slot);
+                    encoder.SetFragmentBufferOffset(d.DrawOffset, slot);
+                }
+                draw = d.DrawOffset;
             }
-            if (lastFs != d.FsOffset)
-            {
-                if (fsBound) encoder.SetFragmentBufferOffset(d.FsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock]);
-                else { encoder.SetFragmentBuffer(uniforms, d.FsOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.FsBlock]); fsBound = true; }
-                lastFs = d.FsOffset;
-            }
-            if (d.Program.T.Blocks[Glsl3D.Draw].Size > 0 && lastDraw != d.DrawOffset)
-            {
-                if (drawVsBound) encoder.SetVertexBufferOffset(d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]);
-                else { encoder.SetVertexBuffer(uniforms, d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]); drawVsBound = true; }
-                if (drawFsBound) encoder.SetFragmentBufferOffset(d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]);
-                else { encoder.SetFragmentBuffer(uniforms, d.DrawOffset, (nuint)Glsl3D.MslBuffers[Glsl3D.Draw]); drawFsBound = true; }
-                lastDraw = d.DrawOffset;
-            }
-            // ponytail: textures go to both stages (a movement slot may read a child in the vertex stage); bind per
-            // stage from the translator's report if the calls ever show in measurements.
+
+            // Every surface appends a fresh slice. Only the resources identify identical bindings.
+            bool first = previous < 0;
+            ref readonly var last = ref calls[first ? k : previous];
+            previous = k;
+            bool sameLayout = !first && last.Program == d.Program;
             var textures = d.Program.T.Textures;
-            var sameSlice = lastTexProgram == d.Program && lastTexCount == d.TexCount && lastTexStart >= 0;
             for (var i = 0; i < d.TexCount; i++)
             {
                 var (texture, sampler) = _textures[d.TexStart + i];
-                if (sameSlice)
-                {
-                    var (wasTexture, wasSampler) = _textures[lastTexStart + i];
-                    if (ReferenceEquals(wasTexture, texture) && ReferenceEquals(wasSampler, sampler))
-                        continue;
-                }
                 var at = (nuint)(textures[i].Binding / 2);
-                encoder.SetFragmentTexture(texture, at);
-                encoder.SetFragmentSamplerState(sampler, at);
-                encoder.SetVertexTexture(texture, at);
-                encoder.SetVertexSamplerState(sampler, at);
+                var wasBound = sameLayout && i < last.TexCount;
+                var old = wasBound ? _textures[last.TexStart + i] : default;
+                if (!wasBound || !ReferenceEquals(old.Texture, texture))
+                {
+                    encoder.SetFragmentTexture(texture, at);
+                    encoder.SetVertexTexture(texture, at);
+                }
+                if (!wasBound || !ReferenceEquals(old.Sampler, sampler))
+                {
+                    encoder.SetFragmentSamplerState(sampler, at);
+                    encoder.SetVertexSamplerState(sampler, at);
+                }
             }
-            lastTexProgram = d.Program; lastTexStart = d.TexStart; lastTexCount = d.TexCount;
             if (d.Model == null)
             {
                 encoder.SetVertexBuffer(uniforms, d.Corners, 0);
                 encoder.DrawPrimitives(MTLPrimitiveType.TriangleStrip, 0, d.Count == 0 ? 4 : d.Count);
-                // This rebound vertex buffer 0 for the corners, so the model streams must be bound again.
-                lastModel = null; lastMesh = -1; lastPrim = -1;
-                instBound = false; lastInstBuffer = null; lastInst = nuint.MaxValue;
                 continue;
             }
             var streams = d.Model.Offsets[d.Mesh][d.Primitive];
-            if (lastModel != d.Model || lastMesh != d.Mesh || lastPrim != d.Primitive)
-            {
+            // Ground and blob draws overwrite slot zero, so rebind after either.
+            if (first || last.Model != d.Model || last.Mesh != d.Mesh || last.Primitive != d.Primitive)
                 for (var a = 0; a < Streams; a++)
                     encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
-                lastModel = d.Model; lastMesh = d.Mesh; lastPrim = d.Primitive;
-            }
-            var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(d.Stream);
-            if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
-            {
-                encoder.SetVertexBuffer(instBuffer, d.Instances, Streams);
-                instBound = true; lastInstBuffer = instBuffer; lastInst = d.Instances;
-            }
-            else if (lastInst != d.Instances)
-            {
-                encoder.SetVertexBufferOffset(d.Instances, Streams);
-                lastInst = d.Instances;
-            }
+            if (first || last.Model == null || last.Stream != d.Stream || last.Instances != d.Instances)
+                encoder.SetVertexBuffer(d.Stream == null ? uniforms : InstanceBuffer(d.Stream), d.Instances, Streams);
             if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
                 encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)lod.Counts[d.Level - 1], MTLIndexType.UInt32, lod.Buffer, lod.Offsets[d.Level - 1], d.Copies);
             else

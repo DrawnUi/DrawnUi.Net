@@ -1,0 +1,16 @@
+// Red stores sharp geometry edges. Green stores moving inspection line.
+uniform float2 iResolution;
+uniform float uSweep;
+half4 post(float2 uv, half4 color) {
+    float depth = dui_depth(uv);
+    if (depth > 10000.0 || color.a < 0.001) return half4(0.0);
+    float3 p = dui_world(uv);
+    float cut = p.y + 0.18 * p.x - uSweep;
+    // Silhouette and relief come from opaque geometry. Read neighbors in pixels.
+    float2 dx = float2(1.0 / iResolution.x, 0.0);
+    float2 dy = float2(0.0, 1.0 / iResolution.y);
+    float ex = abs(dui_depth(uv + dx) + dui_depth(uv - dx) - 2.0 * depth);
+    float ey = abs(dui_depth(uv + dy) + dui_depth(uv - dy) - 2.0 * depth);
+    float edge = smoothstep(0.002, 0.023, max(ex, ey));
+    return half4(edge * (1.0 - smoothstep(-0.012, 0.012, cut)), exp(-abs(cut)*150.0), 0.0, 1.0);
+}

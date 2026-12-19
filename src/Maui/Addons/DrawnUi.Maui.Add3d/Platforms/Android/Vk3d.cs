@@ -472,6 +472,10 @@ internal static unsafe class Vk3d
 
     [DllImport(Lib)] public static extern void vkCmdBeginRenderPass(IntPtr cb, RenderPassBeginInfo* info, uint contents);
     [DllImport(Lib)] public static extern void vkCmdEndRenderPass(IntPtr cb);
+    [DllImport(Lib)] public static extern int vkCreateQueryPool(IntPtr device, byte* info, IntPtr allocator, ulong* pool);
+    [DllImport(Lib)] public static extern void vkCmdResetQueryPool(IntPtr cb, ulong pool, uint first, uint count);
+    [DllImport(Lib)] public static extern void vkCmdWriteTimestamp(IntPtr cb, uint stage, ulong pool, uint query);
+    [DllImport(Lib)] public static extern int vkGetQueryPoolResults(IntPtr device, ulong pool, uint first, uint count, nuint size, ulong* data, ulong stride, uint flags);
     [DllImport(Lib)] public static extern void vkCmdBindPipeline(IntPtr cb, uint bindPoint, ulong pipeline);
     [DllImport(Lib)] public static extern void vkCmdSetViewport(IntPtr cb, uint first, uint count, Viewport* viewports);
     [DllImport(Lib)] public static extern void vkCmdSetScissor(IntPtr cb, uint first, uint count, Rect2D* scissors);

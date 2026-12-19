@@ -9,6 +9,21 @@ namespace DrawnUi.Net.Tests.Add3d;
 public class DaylightTests
 {
     [Fact]
+    public void Ordinary_GL_pass_omits_mirror_clipping_but_keeps_material_cutout()
+    {
+        var slots = Slots.Empty.WithCut(true);
+        var (_, ordinary, _) = Programs3D.SlotTexts(slots, instancing: true, mirrorClip: false);
+        var (_, mirror, _) = Programs3D.SlotTexts(slots, instancing: true, mirrorClip: true);
+
+        const string clip = "if (u_mirror_fade.x > 0.0)";
+        Assert.DoesNotContain(clip, ordinary);
+        Assert.Contains(clip, mirror);
+        Assert.Contains("#define DUI_CUT", ordinary);
+        Assert.Contains("if (c.a < u_cut) discard;", ordinary);
+        Assert.Equal(mirror, Programs3D.SlotTexts(slots, instancing: true).Fs);
+    }
+
+    [Fact]
     public void Slot_hoists_uniforms_and_renames_its_names()
     {
         var decls = new List<Decl>();

@@ -27,6 +27,8 @@ internal static unsafe class Gl
     static delegate* unmanaged<uint> _glCreateProgram;
     static delegate* unmanaged<uint, uint, void> _glAttachShader;
     static delegate* unmanaged<uint, void> _glLinkProgram;
+    static delegate* unmanaged<uint, void> _glDeleteProgram;
+    static delegate* unmanaged<uint, void> _glDeleteShader;
     static delegate* unmanaged<uint, uint, int*, void> _glGetProgramiv;
     static delegate* unmanaged<uint, byte*> _glGetString;
     static delegate* unmanaged<uint, byte*, int> _glGetUniformLocation;
@@ -117,6 +119,8 @@ internal static unsafe class Gl
         _glCreateProgram = (delegate* unmanaged<uint>)Load("glCreateProgram");
         _glAttachShader = (delegate* unmanaged<uint, uint, void>)Load("glAttachShader");
         _glLinkProgram = (delegate* unmanaged<uint, void>)Load("glLinkProgram");
+        _glDeleteProgram = (delegate* unmanaged<uint, void>)Load("glDeleteProgram");
+        _glDeleteShader = (delegate* unmanaged<uint, void>)Load("glDeleteShader");
         _glGetProgramiv = (delegate* unmanaged<uint, uint, int*, void>)Load("glGetProgramiv");
         _glGetString = (delegate* unmanaged<uint, byte*>)Load("glGetString");
         _glGetUniformLocation = (delegate* unmanaged<uint, byte*, int>)Load("glGetUniformLocation");
@@ -215,6 +219,8 @@ internal static unsafe class Gl
     public static uint glCreateProgram() => _glCreateProgram();
     public static void glAttachShader(uint program, uint shader) => _glAttachShader(program, shader);
     public static void glLinkProgram(uint program) => _glLinkProgram(program);
+    public static void glDeleteProgram(uint id) => _glDeleteProgram(id);
+    public static void glDeleteShader(uint id) => _glDeleteShader(id);
     public static void glGetProgramiv(uint program, uint pname, int* value) => _glGetProgramiv(program, pname, value);
     public static byte* glGetString(uint name) => _glGetString(name);
     public static int glGetUniformLocation(uint program, byte* name) => _glGetUniformLocation(program, name);
@@ -319,6 +325,8 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glAttachShader(uint program, uint shader);
     [DllImport(Lib)] public static extern void glLinkProgram(uint program);
     [DllImport(Lib)] public static extern byte* glGetString(uint name);
+    [DllImport(Lib)] public static extern void glDeleteProgram(uint id);
+    [DllImport(Lib)] public static extern void glDeleteShader(uint id);
     [DllImport(Lib)] public static extern void glGetProgramiv(uint program, uint pname, int* value);
     [DllImport(Lib)] public static extern int glGetUniformLocation(uint program, byte* name);
     [DllImport(Lib)] public static extern void glUseProgram(uint program);

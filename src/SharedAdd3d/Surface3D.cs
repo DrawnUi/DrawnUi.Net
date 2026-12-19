@@ -22,6 +22,8 @@ internal sealed class Surface3D
     public MotionBlur? MotionBlur;
     public AmbientOcclusion? AmbientOcclusion;
     public LightShafts? LightShafts;
+    public PostChain3D PostChain;
+    public DepthOfField? DepthOfField;
     public MirrorFloor? MirrorFloor;
     public Environment3D? Environment;
     /// <summary>The lights the app set on the control (<c>Lights</c>).</summary>
@@ -95,7 +97,7 @@ internal sealed class Surface3D
     }
 
     /// <summary>A slot reads iTime: the surfaces move with time.</summary>
-    public bool Animates(MaterialOverride[] materials) => Shaders.Reads("iTime", materials);
+    public bool Animates(MaterialOverride[] materials) => PostChain?.Animated == true || Shaders.Reads("iTime", materials);
 
     /// <summary>A slot reads iMouse: the press, drag and release are hit-tested for it.</summary>
     public bool ReadsMouse(MaterialOverride[] materials) => Shaders.Reads("iMouse", materials);
@@ -140,6 +142,8 @@ internal sealed class Surface3D
         MotionBlur = MotionBlur,
         AmbientOcclusion = AmbientOcclusion,
         LightShafts = LightShafts,
+        PostChain = PostChain,
+        DepthOfField = DepthOfField,
         Shaders = Shaders,
         Shadows = shadows,
     };

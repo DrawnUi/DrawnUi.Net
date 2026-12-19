@@ -150,6 +150,9 @@ internal sealed unsafe class VulkanRenderer3D
         public byte* Mapped;
         public ulong Size;
         public readonly List<ulong> Pools = new();
+        /// <summary>GPU times (DRAWNUI_3D_DEBUG=gputimes): its timestamp pool and how many stamps its last frame wrote.</summary>
+        public ulong Times;
+        public int Stamped;
         /// <summary>Counts the slot's submissions: a pick knows its own is finished once the slot moved on.</summary>
         public ulong Serial;
     }
@@ -660,6 +663,7 @@ internal sealed unsafe class VulkanRenderer3D
         var device = stackalloc byte[1024];
         vkGetPhysicalDeviceProperties(_physical, device);
         var align = *(ulong*)(device + 296 + 320);
+        _tickNs = *(float*)(device + 296 + 424);
         _align = align is >= 1 and <= 256 && (align & (align - 1)) == 0 ? (int)align : 256;
 
         var props = stackalloc byte[520];
@@ -2015,6 +2019,8 @@ internal sealed unsafe class VulkanRenderer3D
         var fence = slot.Fence;
         vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue);
         vkResetFences(_device, 1, &fence);
+        if (GpuTimes && slot.Stamped > 0)
+            ReadTimes(slot);
         slot.Serial++;
         FreeStreams(false);
         foreach (var pool in slot.Pools)
@@ -2023,6 +2029,60 @@ internal sealed unsafe class VulkanRenderer3D
         var begin = new CommandBufferBeginInfo { sType = STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, flags = COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT };
         Check(vkBeginCommandBuffer(slot.Commands, &begin), "begin");
         return slot;
+    }
+
+    /// <summary>DRAWNUI_3D_DEBUG=gputimes: the GPU time of each pass, averaged over 60 frames, in the log (as Rust's debug.drawnui.gputimes).</summary>
+    static readonly bool GpuTimes = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("gputimes") == true;
+    const int TimeStamps = 8;
+    float _tickNs;
+    /// <summary>A tick in ms; devices that report no period (0) get thousands of ticks.</summary>
+    double Tick => _tickNs > 0 ? _tickNs / 1e6 : 1e-3;
+    readonly double[] _timeSums = new double[TimeStamps];
+    int _timeFrames;
+
+    /// <summary>Writes a stamp after the work recorded so far (the first: before any).</summary>
+    void Stamp(IntPtr cb, Submission slot)
+    {
+        if (!GpuTimes)
+            return;
+        if (slot.Stamped == 0)
+        {
+            if (slot.Times == 0)
+            {
+                var info = stackalloc byte[32];
+                new Span<byte>(info, 32).Clear();
+                *(uint*)info = 11; // VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO
+                *(uint*)(info + 20) = 2; // VK_QUERY_TYPE_TIMESTAMP
+                *(uint*)(info + 24) = TimeStamps;
+                ulong pool;
+                Check(vkCreateQueryPool(_device, info, IntPtr.Zero, &pool), "query pool");
+                slot.Times = pool;
+            }
+            vkCmdResetQueryPool(cb, slot.Times, 0, TimeStamps);
+            vkCmdWriteTimestamp(cb, 0x1, slot.Times, 0); // top of pipe
+            slot.Stamped = 1;
+            return;
+        }
+        if (slot.Stamped < TimeStamps)
+            vkCmdWriteTimestamp(cb, 0x2000, slot.Times, (uint)slot.Stamped++); // bottom of pipe
+    }
+
+    void ReadTimes(Submission slot)
+    {
+        var stamps = stackalloc ulong[TimeStamps];
+        if (vkGetQueryPoolResults(_device, slot.Times, 0, (uint)slot.Stamped, (nuint)(slot.Stamped * 8), stamps, 8, 1) == 0)
+        {
+            for (var k = 1; k < slot.Stamped; k++)
+                _timeSums[k] += (stamps[k] - stamps[k - 1]) * Tick;
+            _timeSums[0] += (stamps[slot.Stamped - 1] - stamps[0]) * Tick;
+            if (++_timeFrames == 60)
+            {
+                DrawnUi.Draw.Super.Log($"[Add3d gputimes] {(_tickNs > 0 ? "ms" : "k ticks")}: total {_timeSums[0] / 60:0.00} | shadows {_timeSums[1] / 60:0.00} | scene {_timeSums[2] / 60:0.00} | after {_timeSums[3] / 60:0.00}");
+                Array.Clear(_timeSums);
+                _timeFrames = 0;
+            }
+        }
+        slot.Stamped = 0;
     }
 
     void Submit(Submission slot)
@@ -2997,6 +3057,7 @@ internal sealed unsafe class VulkanRenderer3D
         var clears = stackalloc ClearValue[5];
         clears[0] = clears[2] = clears[3] = clears[4] = default;
         clears[1] = new ClearValue { r = 1 };
+        Stamp(cb, slot);
         if (drawMaps)
             for (var k = 0; k < casting; k++)
             {
@@ -3005,11 +3066,13 @@ internal sealed unsafe class VulkanRenderer3D
                 DrawAll(cb, slot, sets, k, 0, 1);
                 vkCmdEndRenderPass(cb);
             }
+        Stamp(cb, slot);
         var msaa = t.Samples > 1;
         var target = t.Kind;
         Begin(cb, ScenePass((uint)t.Samples, target), t.Framebuffer, (uint)w, (uint)h, (msaa ? 3u : 2u) + (target >= 2 ? msaa ? 2u : 1u : 0u), clears);
         DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target);
         vkCmdEndRenderPass(cb);
+        Stamp(cb, slot);
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
         var dynamicOffsets = stackalloc uint[4];
         var uniforms = slot.Set;
@@ -3056,6 +3119,7 @@ internal sealed unsafe class VulkanRenderer3D
             };
             vkCmdPipelineBarrier(cb, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_HOST_BIT, 0, 0, IntPtr.Zero, 1, (IntPtr)(&toHost), 0, null);
         }
+        Stamp(cb, slot);
         Check(vkEndCommandBuffer(cb), "end");
         Submit(slot);
     }

@@ -172,6 +172,10 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     /// <summary>The synced texts with LF line ends whatever the checkout made of them, as DrawnUI for Rust composes them.</summary>
     static readonly string MainVsLf = WithInstancePan(MainVs).Replace("\r\n", "\n"), MainFsLf = MainFs.Replace("\r\n", "\n");
 
+    // A uniform branch containing discard can inhibit early depth tests even with zero fade.
+    // Specialize the template before inserting user slots. Material alpha tests stay intact.
+    static readonly string MainFsNoMirror = MainFsLf.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
+
     // Explicit batches store the foot in the first spare column of their previous pose.
     // A horizontal field translation is identical in world and light space. Apply it
     // before both projections so the shadow follows the visible copy.
@@ -212,11 +216,11 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     }
 
     /// <summary>The GL ES vertex and fragment texts of these slots (none: the plain program), and the uniforms the slots declare.</summary>
-    internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false)
+    internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false, bool mirrorClip = true)
     {
         var decls = new List<Decl>();
         var vs = WithSlots(MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
-        var fs = WithSlots(MainFsLf, slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
+        var fs = WithSlots(mirrorClip ? MainFsLf : MainFsNoMirror, slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n");
