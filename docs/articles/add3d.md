@@ -373,6 +373,29 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 - `Play`, `PlayOnce`, `Hold`, `SetSpeed` and `AnimationEnded` work per object, `SetMaterialColor` and `SetMaterialImage` per object and material.
 - `Tapped3D` tells which object, node and material was hit.
 
+### Objects in full 3D
+
+> **In development** (DrawnUi.Net branch add3d-daylight, not in a release yet).
+
+Besides objects on the 2D field, `SkiaScene3D` places objects in world units (y up, as in glTF) with a camera the app sets:
+
+```csharp
+scene.Camera = new Camera3D(Position: new(0, 1.5f, 4), LookAt: Vector3.Zero, FovDeg: 35, Near: .1f, Far: 50);
+
+scene.AddXyz("case", "case", Vector3.Zero);                              // object of model "case" at position
+scene.AddXyz("crown", "crown", Vector3.Zero);
+scene.Attach("crown", "case");                                           // crown follows case
+scene.SetTransform("case", new(0, 0, 0), new(-9, 0, 0), Vector3.One);    // position, XYZ degrees, scale
+scene.SetNodePose("case", "lid", translation: null, degrees: new(70, 0, 0)); // open lid over its animation
+```
+
+- `Camera`: `null` (default) = straight-on view of field in points; objects keep their transforms when it changes.
+- `SetTransform(name, position, degrees, scale)`: relative to parent or world; from then on object is placed in world units. False for unknown object, batch, non-finite values or scale 0.
+- `Attach(child, parent, node = null)`: child's transform becomes relative to parent's origin, or to parent's named node (that node's animation moves it too). Both need a transform. `Detach(child)` undoes it. False for unknown names, nodes or loop.
+- `SetNodePose(name, node, translation, degrees)`: poses one node over its animation (lid opening, crown pulled out); attached objects follow. Both `null` = animation's own pose again.
+- `WorldTransform(name)` and `NodeWorldTransform(name, node)`: final `Matrix4x4` with animation and parents included (camera focus, labels); position is `.Translation`.
+- Objects keep tap picking, attached ones included.
+
 ## Looks
 
 | `Look` | What it gives |
@@ -439,6 +462,30 @@ model.GlowShader = """
 - **Compile errors**: surface draws without slot, reason is in `ShaderError` (.NET) / `error()`, `shader_error()` (Rust), one line per failing program, named by object and material.
 - **Prepare while loading**: `canvas.PrepareShaders(...)` (.NET), `prepare_shaders(cx, &[ShaderSet::new().glow(t).lit(true)])` (Rust) builds programs before 3D shows; otherwise first frame that draws new slot text compiles it.
 - **Lights**: `Lights.Sksl` (.NET) / `LIGHTS_SKSL` (Rust), prepended to slot or 2D effect, gives `lightSurface(...)`, `lightToon(...)`, `toLinear` / `fromLinear` and app's lights, so 2D layer and 3D model light same way.
+
+### Post passes and depth of field
+
+> **In development** (DrawnUi.Net branch add3d-daylight; DrawnUI for Rust has same features in development). OpenGL and WebGL2 only for now.
+
+`PostChain` on `SkiaModel3D` and `SkiaScene3D` runs 1 to 16 SkSL passes over finished 3D image, in order:
+
+```csharp
+scene.PostChain = new PostChain3D(
+    new PostPass3D("edges", edgesSksl),
+    new PostPass3D("horizontal", blurXSksl, Divisor: 2),
+    new PostPass3D("vertical", blurYSksl, Divisor: 2),
+    new PostPass3D("finish", scanSksl, Input: "edges"));
+
+scene.DepthOfField = new DepthOfField(FocusDistance: 2.4f, FocusRange: .4f);
+```
+
+- Each pass is SkSL `half4 post(float2 uv, half4 color)`. First pass reads scene; later passes read previous one through `dui_previous`, and `Input` names an earlier pass to read through `dui_input`. Passes can also read scene depth and world position.
+- `Divisor` 1, 2 or 4 runs pass at lower resolution; last pass runs at full size.
+- Final color includes built-in effects, before bloom and tone mapping. `null` turns chain off.
+- `DepthOfField(FocusDistance, FocusRange = .36, Aperture = .087, MaxBlur = .035)`: focus distance and sharp range in scene units, aperture and maximum blur as fractions of image height. `null` turns it off. Sharp foreground over blurred background keeps hard edge.
+- Not on Vulkan or Metal yet.
+
+Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with `src/OpenTk/Samples/AtelierOpenTk` and `src/Wasm/Samples/AtelierWeb` uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
 
 ## Performance
 
