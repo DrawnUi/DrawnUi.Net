@@ -1,6 +1,7 @@
 #nullable disable
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace DrawnUi.Add3d;
 
@@ -99,7 +100,38 @@ internal static unsafe class Glsl3D
         // GL ES names the vertex's index gl_VertexID, the translator (Vulkan GLSL) gl_VertexIndex: the full-frame
         // triangle of the post passes (bloom, shafts, AO) is made from it.
         vs = vs.Replace("gl_VertexID", "gl_VertexIndex");
-        return Call(vs, fs, cacheDir, true);
+        // Naga emits tightly packed float[8] and float2[8] in Metal, while reflection
+        // reserves 16 bytes per element. Keep the CPU input widths and pad only on GPU.
+        var padded = new Dictionary<string, uint>();
+        fs = PadLightArrays(fs, padded);
+        var program = Call(vs, fs, cacheDir, true);
+        var block = program.Blocks[FsBlock];
+        foreach (var (name, rows) in padded)
+            if (block.TryGet(name, out var member))
+                block.Members[name] = member with { Rows = rows };
+        return program;
+    }
+
+    internal static string PadLightArrays(string fs, Dictionary<string, uint> padded)
+    {
+        if (!fs.Contains("iLight"))
+            return fs;
+        // Match declarations separately so a literal index is also a valid read.
+        return Regex.Replace(fs,
+            @"\b(?:(?<type>float2|float|vec2)\s+)?(?<name>iLightKind|iLightRange|iLightCone)\s*\[[^\]]+\]",
+            match =>
+            {
+                var name = match.Groups["name"].Value;
+                var type = match.Groups["type"];
+                if (type.Success)
+                {
+                    padded[name] = type.Value == "float" ? 1u : 2u;
+                    return "vec4" + match.Value.Substring(type.Length);
+                }
+                return padded.TryGetValue(name, out var rows)
+                    ? match.Value + (rows == 1 ? ".x" : ".xy")
+                    : match.Value;
+            });
     }
 #endif
 

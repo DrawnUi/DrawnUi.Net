@@ -202,9 +202,13 @@ vec4 dui_eval(sampler2D s, vec2 p) {
 
     // The Apple translator shipped before draw blocks expands u_field as it reads
     // the macro. It must already know that u_instanced is stored as an integer.
-    internal static (string Vs, string Fs, List<Decl> Decls) MetalTexts(Slots slots)
+    internal static (string Vs, string Fs, List<Decl> Decls) MetalTexts(Slots slots, bool mirror = false)
     {
         var (vs, fs, decls) = SlotTexts(slots, instancing: true);
+        // Even a uniform branch around discard can force late fragment tests on Metal.
+        // Compile out mirror clipping for scenes without reflections. Alpha cuts stay intact.
+        if (!mirror)
+            fs = fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
         const string flag = "uniform bool u_instanced;\n";
         const string field = "uniform highp mat4 u_field_one;";
         vs = vs.Replace(flag, "").Replace(field, flag + field);

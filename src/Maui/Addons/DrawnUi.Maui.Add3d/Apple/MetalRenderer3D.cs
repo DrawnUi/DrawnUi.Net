@@ -154,8 +154,8 @@ internal sealed unsafe class MetalRenderer3D
     sealed class GpuModel
     {
         public IMTLBuffer Buffer;
-        public nuint[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
-        public int[][] Counts;
+        public nuint[][][] Offsets; // [mesh][primitive][0..6 vertex streams]
+        public IndexRange[][] Indices;
         public IMTLTexture[] Textures;
         /// <summary>Per mesh, per primitive its levels of detail on the device (<see cref="Lod3D"/>), uploaded once made.</summary>
         public LodBuffer[][] Lods;
@@ -165,8 +165,7 @@ internal sealed unsafe class MetalRenderer3D
     sealed class LodBuffer
     {
         public IMTLBuffer Buffer;
-        public nuint[] Offsets;
-        public int[] Counts;
+        public IndexRange[] Indices;
     }
 
     /// <summary>A buffer of one frame's uniforms; busy until the GPU finished the frame.</summary>
@@ -261,6 +260,7 @@ internal sealed unsafe class MetalRenderer3D
         public uint Count;
         /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the frame's buffer and count.</summary>
         public uint Instances, Copies;
+        public bool SeparateDraws;
         public InstanceStream3D Stream;
     }
 
@@ -280,6 +280,31 @@ internal sealed unsafe class MetalRenderer3D
     Matrix4x4 _frameVp;
     int _frameW, _frameH;
 
+    readonly record struct IndexRange(int Count, MTLIndexType Type, nuint Offset, nuint OpaqueOffset);
+
+    // Two 16-bit lists fit in the original 32-bit budget plus at most two bytes of
+    // alignment. Metal requires a four-byte boundary for the second list.
+    static IndexRange UploadIndices(byte* dst, ref nuint at, int vertices, uint[] indices)
+    {
+        var start = at;
+        var count = indices.Length;
+        if (!MetalIndices.CanPack(vertices, indices))
+        {
+            indices.AsSpan().CopyTo(new Span<uint>(dst + start, count));
+            at = (start + (nuint)count * 4 + 15) & ~(nuint)15;
+            return new IndexRange(count, MTLIndexType.UInt32, start, start);
+        }
+        var original = new Span<ushort>(dst + start, count);
+        for (int i = 0; i < count; i++)
+            original[i] = (ushort)indices[i];
+        var bytes = (nuint)count * 2;
+        var second = (start + bytes + 3) & ~(nuint)3;
+        var ordered = MetalIndices.Reorder(original, new Span<ushort>(dst + second, count), vertices);
+        var opaque = ordered ? second : start;
+        at = (opaque + bytes + 15) & ~(nuint)15;
+        return new IndexRange(count, MTLIndexType.UInt16, start, opaque);
+    }
+
     /// <summary>A primitive's levels of detail on the device, uploaded the first time they are asked for once made; null before.</summary>
     LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
     {
@@ -289,25 +314,20 @@ internal sealed unsafe class MetalRenderer3D
             return null;
         nuint total = 0;
         foreach (var l in levels)
-            total += (nuint)l.Indices.Length * 4 + 16;
+            total += (nuint)l.Indices.Length * 4 + 32;
         var buffer = _mtl.CreateBuffer(total, MTLResourceOptions.StorageModeShared);
         var mapped = (byte*)buffer.Contents;
-        var lod = new LodBuffer { Buffer = buffer, Offsets = new nuint[levels.Length], Counts = new int[levels.Length] };
+        var lod = new LodBuffer { Buffer = buffer, Indices = new IndexRange[levels.Length] };
         nuint at = 0;
         for (var l = 0; l < levels.Length; l++)
-        {
-            var indices = levels[l].Indices;
-            fixed (uint* src = indices)
-                System.Buffer.MemoryCopy(src, mapped + at, indices.Length * 4L, indices.Length * 4L);
-            (lod.Offsets[l], lod.Counts[l]) = (at, indices.Length);
-            at = (at + (nuint)indices.Length * 4 + 15) & ~(nuint)15;
-        }
+            lod.Indices[l] = UploadIndices(mapped, ref at, p.Positions.Length, levels[l].Indices);
         return model.Lods[mesh][prim] = lod;
     }
     Frustum3D _frustum;
     Matrix4x4 _frustumOf;
     bool _frustumMade;
     List<float> _lastRows;
+    int _individualDraw = -1;
     readonly Stack<List<float>> _rowLists = new();
     /// <summary>The row a draw of one object reads (never used: u_instanced is off there).</summary>
     uint _oneRow;
@@ -340,6 +360,7 @@ internal sealed unsafe class MetalRenderer3D
     readonly Dictionary<uint, IMTLTexture> _colorTextures = new();
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
     readonly Dictionary<Slots, Program> _programs = new();
+    readonly Dictionary<Slots, Program> _mirrorPrograms = new();
     Program _ground;
     /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
     Program _blob;
@@ -551,6 +572,7 @@ internal sealed unsafe class MetalRenderer3D
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
         _colorTextures.Clear();
         _programs.Clear();
+        _mirrorPrograms.Clear();
         _frames.Clear();
         _envs.Clear();
         _post = null;
@@ -711,18 +733,19 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>Starts building the program of these slots on a thread of its own.</summary>
-    Program Start(Slots slots)
+    Program Start(Slots slots, bool mirror = false)
     {
-        if (_programs.TryGetValue(slots, out var program))
+        var programs = mirror ? _mirrorPrograms : _programs;
+        if (programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, _) = Programs3D.MetalTexts(slots);
+        var (vs, fs, _) = Programs3D.MetalTexts(slots, mirror);
         program = Build(vs, fs, slots[Slot.Alpha] != null, 0);
-        _programs[slots] = program;
+        programs[slots] = program;
         return program;
     }
 
     /// <summary>The program of these slots, built (waits for its thread the first time).</summary>
-    Program Get(Slots slots) => Ready(Start(slots ?? Slots.Empty));
+    Program Get(Slots slots, bool mirror = false) => Ready(Start(slots ?? Slots.Empty, mirror));
 
     static Program Ready(Program p)
     {
@@ -998,7 +1021,7 @@ internal sealed unsafe class MetalRenderer3D
         {
             Textures = new IMTLTexture[scene.Images.Length],
             Offsets = new nuint[scene.Meshes.Length][][],
-            Counts = new int[scene.Meshes.Length][],
+            Indices = new IndexRange[scene.Meshes.Length][],
         };
         for (var i = 0; i < scene.Images.Length; i++)
             model.Textures[i] = UploadTexture(scene.Images[i], queue);
@@ -1011,7 +1034,7 @@ internal sealed unsafe class MetalRenderer3D
         foreach (var p in primitives)
         {
             var n = (nuint)p.Positions.Length;
-            total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4);
+            total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4 + 2);
         }
         var buffer = _mtl.CreateBuffer(Math.Max(16, total), MTLResourceOptions.StorageModeShared);
         var mapped = (byte*)buffer.Contents;
@@ -1033,7 +1056,7 @@ internal sealed unsafe class MetalRenderer3D
         {
             var primitives = scene.Meshes[m];
             model.Offsets[m] = new nuint[primitives.Length][];
-            model.Counts[m] = new int[primitives.Length];
+            model.Indices[m] = new IndexRange[primitives.Length];
             for (var k = 0; k < primitives.Length; k++)
             {
                 var p = primitives[k];
@@ -1047,9 +1070,8 @@ internal sealed unsafe class MetalRenderer3D
                     Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
                     Put(p.OutlineDirections(), n, Vector3.Zero),
                     Put(p.Tangents, n, Vector4.Zero),
-                    Put(p.Indices, p.Indices.Length, 0u),
                 };
-                model.Counts[m][k] = p.Indices.Length;
+                model.Indices[m][k] = UploadIndices(mapped, ref at, n, p.Indices);
             }
         }
         model.Buffer = buffer;
@@ -1415,10 +1437,10 @@ internal sealed unsafe class MetalRenderer3D
             skins = items[o].Scene.Skins.Length > 0;
         var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting);
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
-        var plain = Get(Slots.Empty.Variant(false, casting));
-        var baseProgram = Get(slots);
+        var plain = Get(Slots.Empty.Variant(false, casting), style.Mirror != null);
+        var baseProgram = Get(slots, style.Mirror != null);
         if (skins)
-            Get(slots.Variant(true, casting));
+            Get(slots.Variant(true, casting), style.Mirror != null);
         if (baseProgram.Error != null)
             baseProgram = plain;
         // Models and images first: an upload may commit its own command buffer (mipmaps).
@@ -1438,9 +1460,9 @@ internal sealed unsafe class MetalRenderer3D
                         ImageTexture(m.Image.Pixels, queue);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
                     {
-                        Get(slots.With(m.Shaders));
+                        Get(slots.With(m.Shaders), style.Mirror != null);
                         if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, casting));
+                            Get(slots.With(m.Shaders).Variant(true, casting), style.Mirror != null);
                         readsImage |= Reads(m.Shaders);
                     }
                 }
@@ -1596,16 +1618,10 @@ internal sealed unsafe class MetalRenderer3D
                 // Snow and rain are never picked: a tap goes through them.
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
                     Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+            FinishIndividual();
             // The view's instanced draws read their objects' rows.
             foreach (var (d, rows) in _groups.Values)
-            {
-                var call = _draws[d];
-                call.Instances = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(rows)));
-                call.Copies = (uint)(rows.Count / (InstanceStride / 4));
-                _draws[d] = call;
-                rows.Clear();
-                _rowLists.Push(rows);
-            }
+                FinishRows(d, rows, separate: false);
             _groups.Clear();
             _lastRows = null;
             // The depth pre-pass: the view's opaque surfaces again, before them, depth only (the same uniforms and rows).
@@ -1948,6 +1964,27 @@ internal sealed unsafe class MetalRenderer3D
         ShadowValues(p, vs, fs, style.Shadows, view.Pick == 0 ? casting : 0);
     }
 
+    void FinishRows(int draw, List<float> rows, bool separate)
+    {
+        ref var call = ref CollectionsMarshal.AsSpan(_draws)[draw];
+        call.Instances = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(rows)));
+        call.Copies = (uint)(rows.Count / (InstanceStride / 4));
+        call.SeparateDraws = separate;
+        rows.Clear();
+        _rowLists.Push(rows);
+    }
+
+    // Individual objects keep their draw order and one Metal call per object. Only
+    // consecutive compatible surfaces share the material, textures and uniform blocks.
+    void FinishIndividual()
+    {
+        if (_individualDraw < 0)
+            return;
+        FinishRows(_individualDraw, _lastRows, separate: true);
+        _lastRows = null;
+        _individualDraw = -1;
+    }
+
     /// <summary>The surfaces of one object in one view: their uniforms, textures and draws.</summary>
     void Surfaces(IMTLCommandQueue queue, MtlTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots, Program baseProgram, Program plain,
         Vector2 imageSize, int casting, int w, int h)
@@ -1988,9 +2025,9 @@ internal sealed unsafe class MetalRenderer3D
                 keyed = keyed.Variant(skinVariant, slots.Shadows);
                 if (keyed != slots)
                 {
-                    program = Get(keyed);
+                    program = Get(keyed, style.Mirror != null);
                     if (program.Error != null)
-                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows)) : plain;
+                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows), style.Mirror != null) : plain;
                 }
                 var blend = (material?.Blend ?? false) || program.Blend;
                 if (changed.Hidden || blend != view.Blend)
@@ -2001,8 +2038,11 @@ internal sealed unsafe class MetalRenderer3D
                 var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
-                // As Vulkan: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !style.DisableAutoInstance && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                // Both Auto and Individual can read transforms and colors from the instance stream.
+                // Keep the full uniform path for non-affine transforms in Individual mode.
+                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                if (style.DisableAutoInstance && (model.M14 != 0 || model.M24 != 0 || model.M34 != 0 || model.M44 != 1 || item.Field.M44 != 1))
+                    instanced = false;
                 if (item.Batch != null)
                 {
                     if (view.Pick is 1 or 2) continue;
@@ -2018,14 +2058,18 @@ internal sealed unsafe class MetalRenderer3D
                     var keyColor = program.ReadsMaterialImage ? color : default;
                     // Copies of one model come in a row: the group of the surface before, compared field by field
                     // without building a key (a large struct a frame would build and compare once per object per pass).
-                    if (_lastRows != null && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse, f))
+                    // A different draw between two matching surfaces breaks an individual run.
+                    if (_lastRows != null && (_individualDraw < 0 || _individualDraw == _draws.Count - 1)
+                        && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse, f))
                     {
                         Row(_lastRows, model, color, f, BeforeOf(style, view, item, i, model, false));
                         continue;
                     }
                     var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
-                    if (_groups.TryGetValue(key, out var group))
+                    if (style.DisableAutoInstance)
+                        FinishIndividual();
+                    else if (_groups.TryGetValue(key, out var group))
                     {
                         (_lastKey, _lastRows, _lastField) = (key, group.Rows, f);
                         Row(group.Rows, model, color, f, BeforeOf(style, view, item, i, model, false));
@@ -2033,7 +2077,10 @@ internal sealed unsafe class MetalRenderer3D
                     }
                     var rows = _rowLists.Count > 0 ? _rowLists.Pop() : new List<float>();
                     Row(rows, model, color, f, BeforeOf(style, view, item, i, model, false));
-                    _groups[key] = (_draws.Count, rows);
+                    if (style.DisableAutoInstance)
+                        _individualDraw = _draws.Count;
+                    else
+                        _groups[key] = (_draws.Count, rows);
                     (_lastKey, _lastRows, _lastField) = (key, rows, f);
                 }
                 if (joints == uint.MaxValue)
@@ -2286,9 +2333,12 @@ internal sealed unsafe class MetalRenderer3D
         IMTLRenderPipelineState bound = null;
         MTLCullMode? cull = null;
         IMTLDepthStencilState depth = null;
-        // Buffer slots 8–11 hold uniforms for the lifetime of this encoder.
+        // Buffer slots 8â€“11 hold uniforms for the lifetime of this encoder.
         uint vs = uint.MaxValue, joints = uint.MaxValue, fs = uint.MaxValue, draw = uint.MaxValue;
         var calls = CollectionsMarshal.AsSpan(_draws);
+        bool instBound = false;
+        IMTLBuffer lastInstBuffer = null;
+        nuint lastInst = nuint.MaxValue;
         int previous = -1;
         for (var k = 0; k < calls.Length; k++)
         {
@@ -2368,6 +2418,7 @@ internal sealed unsafe class MetalRenderer3D
             }
             if (d.Model == null)
             {
+                instBound = false;
                 encoder.SetVertexBuffer(uniforms, d.Corners, 0);
                 encoder.DrawPrimitives(MTLPrimitiveType.TriangleStrip, 0, d.Count == 0 ? 4 : d.Count);
                 continue;
@@ -2377,12 +2428,32 @@ internal sealed unsafe class MetalRenderer3D
             if (first || last.Model != d.Model || last.Mesh != d.Mesh || last.Primitive != d.Primitive)
                 for (var a = 0; a < Streams; a++)
                     encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
-            if (first || last.Model == null || last.Stream != d.Stream || last.Instances != d.Instances)
-                encoder.SetVertexBuffer(d.Stream == null ? uniforms : InstanceBuffer(d.Stream), d.Instances, Streams);
-            if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
-                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)lod.Counts[d.Level - 1], MTLIndexType.UInt32, lod.Buffer, lod.Offsets[d.Level - 1], d.Copies);
-            else
-                encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)d.Model.Counts[d.Mesh][d.Primitive], MTLIndexType.UInt32, d.Model.Buffer, streams[Streams], d.Copies);
+            var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(d.Stream);
+            if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
+            {
+                encoder.SetVertexBuffer(instBuffer, d.Instances, Streams);
+                instBound = true; lastInstBuffer = instBuffer; lastInst = d.Instances;
+            }
+            else if (lastInst != d.Instances)
+            {
+                encoder.SetVertexBufferOffset(d.Instances, Streams);
+                lastInst = d.Instances;
+            }
+            var lod = d.Level > 0 ? d.Model.Lods[d.Mesh][d.Primitive] : null;
+            var range = lod == null ? d.Model.Indices[d.Mesh][d.Primitive] : lod.Indices[d.Level - 1];
+            var offset = d.Blend || d.Pick != 0 || d.Cut ? range.Offset : range.OpaqueOffset;
+            var indices = lod?.Buffer ?? d.Model.Buffer;
+            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, indices, offset,
+                d.SeparateDraws ? 1u : d.Copies);
+            if (d.SeparateDraws)
+            {
+                for (uint row = 1; row < d.Copies; row++)
+                {
+                    lastInst += InstanceStride;
+                    encoder.SetVertexBufferOffset(lastInst, Streams);
+                    encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, indices, offset, 1);
+                }
+            }
         }
     }
 

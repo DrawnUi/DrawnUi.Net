@@ -90,6 +90,21 @@ public class VulkanTranslateTests
     }
 
     [Fact]
+    public void Metal_skips_mirror_clipping_only_for_scenes_without_reflections()
+    {
+        var slots = Slots.Empty.Variant(false, 1).WithCut(true);
+        var regular = Programs3D.MetalTexts(slots);
+        var reflected = Programs3D.MetalTexts(slots, mirror: true);
+        Assert.Equal(regular.Vs, reflected.Vs);
+        const string clip = "if (u_mirror_fade.x > 0.0)";
+        Assert.Contains(clip, reflected.Fs);
+        Assert.DoesNotContain(clip, regular.Fs);
+        Assert.Equal(reflected.Fs.Replace(clip, "if (false)"), regular.Fs);
+        Assert.Contains("#define DUI_CUT", regular.Fs);
+        Assert.Contains("if (c.a < u_cut) discard;", regular.Fs);
+    }
+
+    [Fact]
     public void Metal_surface_shaders_enable_instancing_in_both_stages()
     {
         foreach (var slots in new[] { Slots.Empty, Slots.Empty.Variant(false, 1), Slots.Empty.Variant(true, 2) })

@@ -16,9 +16,9 @@ public class PickerTests
 
     static Picked At(float u) => new(0, 3, 0, Vector3.Zero, Vector3.UnitZ, new Vector2(u, 0));
 
-    static Hit Found(Picked p) => new($"gpu {p.Uv.X}");
+    static Hit Found(Picked p) => new(FormattableString.Invariant($"gpu {p.Uv.X}"));
 
-    static Hit Cpu(float fx, float fy) => new($"cpu {fx}");
+    static Hit Cpu(float fx, float fy) => new(FormattableString.Invariant($"cpu {fx}"));
 
     [Fact]
     public void GpuPicksKeepTheOrderAsked()
