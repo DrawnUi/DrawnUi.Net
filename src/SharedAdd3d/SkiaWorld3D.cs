@@ -93,12 +93,32 @@ public class SkiaWorld3D : SkiaControl
         if (image != null) Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
     }
 
+#if ANDROID
+    bool reportedUnavailable;
+#endif
     internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
     {
         if (w <= 0 || h <= 0 || Build == null) return null;
 #if ANDROID
-        if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not DrawnUi.Views.SkiaVulkanTextureView view)
-            throw new PlatformNotSupportedException("World3D requires accelerated Vulkan canvas on Android.");
+        var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+        if (platformView == null) return null;
+        if (platformView is not DrawnUi.Views.SkiaVulkanTextureView view)
+        {
+            // DrawnView can switch to GL after Vulkan failure. Leave sibling controls usable.
+            const string message = "World3D requires accelerated Vulkan canvas on Android.";
+            if (!reportedUnavailable)
+            {
+                Android.Util.Log.Warn("World3D", message);
+                reportedUnavailable = true;
+            }
+            if (pending != null)
+            {
+                pending.TrySetException(new PlatformNotSupportedException(message));
+                ClearWarmup();
+            }
+            return null;
+        }
+        reportedUnavailable = false;
         if (World == null || gr != context || !World.Owns(view))
 #else
         if (World == null || gr != context)

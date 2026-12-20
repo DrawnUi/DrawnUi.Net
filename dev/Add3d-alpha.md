@@ -11,8 +11,8 @@
 | 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Closed for Windows integration baseline. Clean Rust 964107c passed 149 tests and clean .NET f7b6f941f ran WPF with rebuilt DLL, 217 colors and GL error 0. Other hosts tracked separately. |
 | 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
 | 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 387 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
-| **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Verify real device loss. Investigate MAUI p95 and longer sustained load. |
-| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Compare Metal and Vulkan pixels and timings. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
+| **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Simulated fallback passed. Verify real device loss, EGL warning and MAUI presentation p95. |
+| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. Catalyst and iOS simulator exercised with Metal bridge. | Compare Metal and Vulkan pixels and timings. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
 
 Assembly counts include separate .NET 9 and 10 targets. Apple targets use WorldBridge for source builds or Add3DWorldApple when packing. Windows cross-check uses isolated managed builds with WORLD3D_METAL defined. Default packages without bridge still omit World3D on Apple. Type presence checks and World signature comparisons cannot prove GPU output or performance.
 
@@ -49,16 +49,16 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 
 | Target | Model and Scene | World3D | Evidence still needed |
 | --- | --- | --- | --- |
-| Rust Windows GL and Emscripten | integrated, 149 library and 96 Coast tests | earlier Coast web traces | linked archive verified on both .NET browser hosts |
+| Rust Windows GL and Emscripten | integrated, 150 library and 96 Coast tests | earlier Coast web traces | linked archive verified on both .NET browser hosts |
 | Rust Android | existing backend | Vulkan verified on BV8800 | Long soak and device loss |
-| Rust Apple and Linux | audit separately | M1 rendered Coast on Mac integration branch | C# Metal bridge, Apple mobile and Linux |
+| Rust Apple and Linux | audit separately | M1 rendered Coast on Mac integration branch | physical Apple devices and Linux |
 | OpenTK Windows x64 | built | WGL bridge exercised in .NET 10 suite, 10 tests total | clean .NET 10 package consumer passed including LOD, device lifetime remains open |
 | WPF Windows x64 | built | .NET 10 accelerated ANGLE smoke, 1/1 warm-up, 2 batches, 396 triangles, 212 colors, width 557 to 657, GL error 0 | teardown, context recreation and device loss |
 | MAUI Windows | built | ANGLE .NET 9 and 10 GPU smoke and control resize | resume and packaged app |
 | Blazor .NET 10 | built | Isles verified from local packages | mobile and Safari |
 | Standalone Wasm .NET 10 | built | Isles verified from local packages | independent mobile and Safari runs |
 | MAUI Android | built | .NET 9 and 10 arm64 Vulkan on BV8800 | Device loss and p95 investigation |
-| MAUI iOS and Catalyst | separate Mac builds reported | missing in Windows checkout | Metal renderer and binding, device verification |
+| MAUI iOS and Catalyst | Atelier verified on Mac agent | Metal integrated, opt-in Apple package | physical devices and Intel desktop coverage |
 | OpenTK Mac and Linux | portable managed assembly | Windows/browser runtime guard | native backend and actual desktop tests, independent of Catalyst |
 | React | SkiaModel3D and SkiaScene3D source | no World3D export found | separate CanvasKit integration decision |
 
@@ -79,7 +79,7 @@ Run from .NET checkout after Release builds. See Add3d-parity.md for native brid
     dotnet run -c Release --project src/Wpf/Tests/World3DSmoke
     dotnet pack src/Wpf/Addons/DrawnUi.Wpf.Add3d -c Release -p:Add3DWorldWinX64=<absolute-dll-path>
 
-Normal check inspects 14 platform-specific assemblies for public type and selected member names, excluding platform-neutral MAUI placeholders. Strict check intentionally fails until missing mobile hosts are covered. Neither examines method signatures or rendered output. Smoke test alone reads back pixels. Production renderer borrows GPU texture.
+Normal check inspects 14 platform-specific assemblies for public type and selected member names, excluding platform-neutral MAUI placeholders. World3D signatures are compared across assemblies that enable World3D. Strict mode requires World3D everywhere, including Apple. Use -AppleOutput <directory> for separate feature-enabled builds at <directory>/<tfm>/DrawnUi.Maui.Add3d.dll. This check does not verify native linkage or rendered output. Smoke test alone reads back pixels. Production renderer borrows GPU texture.
 
 
 ### Android Vulkan follow-up · local integration
@@ -185,6 +185,21 @@ Stationary reprojection bypass keeps heat haze, camera cuts, motion history rese
 
 ### Apple packaging and local release checks
 
-MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Physical iPhone unverified. Separate macOS dylib with shared C# sources passed. MAUI NuGet does not cover plain net10.0/osx-arm64.
+MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Fix 26db21061 isolates Mono/LLVM vector alignment issue behind private by-reference call. Mac agent confirmed all 22 values in Rust and rendered 396 triangles with 10/10 programs, shadows, reflections and probes on both Catalyst and simulator Release. No duplicate native symbols. Simulator reported 2 nonblocking assembly warnings. Physical iPhone unverified. Separate macOS dylib with shared C# sources passed. MAUI NuGet does not cover plain net10.0/osx-arm64.
 
 Run dev/check-maui-add3d-package.ps1 -Package <nupkg> with same optional native path arguments as pack. Validates bundled translator, transitive targets and supplied native inputs. Windows run rejected stale .NET 9 Android library and accepted rebuilt package matching .NET 9/10 ARM64 Android plus both Windows architectures. dev/check-world-bridge.ps1 supports Apple __Internal and Mach-O symbol prefixes. Negative test against translator-only arm64 archive identified all 29 missing World3D exports.
+
+### Checkpoint 4 · sustained combined workload
+
+BV8800, 1080×2144, sequential 120 s per host after 5 s startup. Run python examples/worldcheck/measure.py --seconds 120 maui rust in Rust checkout. Includes presentation. No real device loss injected.
+
+| Host | FPS by 30 s interval | Overall FPS | Median / p95 ms | PSS KiB at end |
+| --- | --- | --- | --- | --- |
+| MAUI .NET 10 | 15.73 / 15.72 / 15.70 / 15.75 | 15.72 | 65.46 / 87.30 | 330720 |
+| Rust | 16.11 / 16.08 / 16.09 / 16.13 | 16.10 | 65.46 / 65.55 | 174926 |
+
+Both stayed stable in these short windows. MAUI was 2.4% behind by average FPS with worse tail latency. PSS includes host and runtime. Battery sensor went from 28.2 to 29.2 °C across both runs. GPU temperature unknown. Separate Android presentation layers and sequential runs limit inference.
+
+Android Vulkan fallback on add3d-alpha. World3D requires Vulkan. If DrawnView switches to GL after failure, World3D skips drawing, logs once and rejects new WarmUpAsync requests with PlatformNotSupportedException. Provide 2D fallback. No automatic recovery of World3D on GL.
+
+World3DSmoke .NET 10 Release on BV8800 with --ez fallback true calls private host failure handler after 30 frames in test process only. Verified switch to MauiSKGLTextureView, 1 World3D warning, rejected warm-up and 12 subsequent refresh requests without crash. Android logged libEGL call without current context during GL startup. This simulates fallback, not actual GPU loss. Force-stop test process before retesting Vulkan.

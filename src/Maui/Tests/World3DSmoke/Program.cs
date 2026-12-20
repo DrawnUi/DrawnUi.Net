@@ -15,9 +15,10 @@ namespace WorldSmoke;
     MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
-    internal static bool Reflections, Combined, Lod, Pace;
+    internal static bool Reflections, Combined, Lod, Pace, Fallback;
     protected override void OnCreate(Android.OS.Bundle state)
     {
+        Fallback=Intent?.GetBooleanExtra("fallback",false)==true;
         Reflections=Intent?.GetBooleanExtra("reflections",false)==true;
         Lod=Intent?.GetBooleanExtra("lod",false)==true;
         Pace=Intent?.GetBooleanExtra("pace",false)==true;
@@ -80,7 +81,30 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
         var ticks = MainActivity.Pace ? new long[361] : null;
         int gen0=0, gen1=0, gen2=0;
         int frames=0;
+        var canvas=new Canvas { RenderingMode=RenderingModeType.Accelerated, Content=scene };
         scene.Frame=(s,t)=>{
+            if(MainActivity.Fallback && frames==30)
+            {
+                MainActivity.Fallback=false;
+                MainThread.BeginInvokeOnMainThread(async ()=>{
+                    // Invoke actual host fallback without invalidating shared GPU resources.
+                    var view=(canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+                    if(view is not SkiaVulkanTextureView vk) throw new InvalidOperationException("Expected Vulkan");
+                    var fail=vk.GetType().GetMethod("Fail",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                    if(fail==null) throw new MissingMethodException("SkiaVulkanTextureView.Fail");
+                    fail.Invoke(vk,["WorldSmoke simulated failure"]);
+                    await Task.Delay(1500);
+                    var next=(canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+                    try { await scene.WarmUpAsync().WaitAsync(TimeSpan.FromSeconds(5)); }
+                    catch(PlatformNotSupportedException) when(next!=null && next is not SkiaVulkanTextureView)
+                    {
+                        for(int j=0;j<12;j++){scene.Update();await Task.Delay(50);}
+                        Android.Util.Log.Info("WorldSmoke",$"fallback={next.GetType().Name} warmup rejected");
+                        return;
+                    }
+                    throw new InvalidOperationException("Expected unsupported World3D after fallback");
+                });
+            }
             if(MainActivity.Lod)
             {
                 int step=(frames/90)%5;
@@ -183,7 +207,6 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
             if(frames==420) MainThread.BeginInvokeOnMainThread(()=>s.Margin=new Thickness(0));
             s.Update();
         };
-        var canvas=new Canvas { RenderingMode=RenderingModeType.Accelerated, Content=scene };
         return new Window(new ContentPage { Content=new Grid { Children={canvas} } });
     }
 }

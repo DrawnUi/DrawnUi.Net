@@ -31,3 +31,7 @@ Start separately with `--ez lod true` for 5 camera steps. Hidden template contri
 Start with `--ez pace true` for combined mode without periodic stats logging. After 90 frames it measures 360 render-thread callback intervals and reports median, p95, maximum in milliseconds and GC collection count deltas. Compare against concurrent SurfaceFlinger samples. Callback timing includes scheduling and waits between frames.
 
 Counts represent managed updates. Measure presented FPS separately. Smoke does not simulate device loss.
+
+Android Vulkan fallback on add3d-alpha. World3D requires Vulkan. If DrawnView switches to GL after failure, World3D skips drawing, logs once and rejects new WarmUpAsync requests with PlatformNotSupportedException. Provide 2D fallback. No automatic recovery of World3D on GL.
+
+World3DSmoke .NET 10 Release on BV8800 with --ez fallback true calls private host failure handler after 30 frames in test process only. Verified switch to MauiSKGLTextureView, 1 World3D warning, rejected warm-up and 12 subsequent refresh requests without crash. Android logged libEGL call without current context during GL startup. This simulates fallback, not actual GPU loss. Force-stop test process before retesting Vulkan.
