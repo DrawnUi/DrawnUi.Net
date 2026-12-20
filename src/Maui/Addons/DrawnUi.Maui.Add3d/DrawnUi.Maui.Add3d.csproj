@@ -40,6 +40,12 @@
          DrawnUi.Rust commit in Apple/Native/SOURCE.txt. -->
     <ItemGroup Condition="$(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst'))">
         <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+        <!-- World3D uses the host architecture's Rust net-world static library. -->
+        <NativeReference Include="$(WorldBridge)" Condition="'$(WorldBridge)' != ''">
+            <Kind>Static</Kind>
+            <SmartLink>true</SmartLink>
+            <Frameworks>Metal QuartzCore</Frameworks>
+        </NativeReference>
         <NativeReference Include="Apple\Native\drawnui_add3d_glsl.xcframework">
             <Kind>Static</Kind>
             <ForceLoad>true</ForceLoad>

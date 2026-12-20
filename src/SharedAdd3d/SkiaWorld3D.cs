@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS
+#if OPENTK || BROWSER || WPF || WINDOWS || IOS || MACCATALYST || WORLD3D_METAL
 #nullable enable
 using System.Numerics;
 using System.Threading;
@@ -9,7 +9,7 @@ using SkiaSharp;
 namespace DrawnUi.Add3d;
 
 /// <summary>World3D hosted in accelerated DrawnUI canvas. Link native World3D before use.
-/// Build runs with GL current. Frame updates transforms in registration order before drawing.</summary>
+/// Build runs with GPU context current. Frame updates transforms in registration order before drawing.</summary>
 public class SkiaWorld3D : SkiaControl
 {
     public Action<World3DGl>? Build { get; set; }
@@ -25,6 +25,9 @@ public class SkiaWorld3D : SkiaControl
     public bool Msaa { get; set; } = true;
     public bool ScreenReflections { get; set; }
     public World3DGl? World { get; private set; }
+#if WORLD3D_METAL
+    internal GRMtlBackendContext? MetalBackend { get; set; }
+#endif
     GRContext? context;
     long start;
     TaskCompletionSource<WorldShaderWarmup>? pending;
@@ -32,7 +35,7 @@ public class SkiaWorld3D : SkiaControl
     CancellationTokenRegistration cancellation;
 
     /// <summary>Call on UI thread before first frame. Keep control visible under splash.
-    /// Each paint pumps compilation on owning GL context. Concurrent calls share first request.</summary>
+    /// Each paint pumps compilation on owning GPU context. Concurrent calls share first request.</summary>
     public Task<WorldShaderWarmup> WarmUpAsync(IProgress<WorldShaderWarmup>? progress=null, CancellationToken token=default)
     {
         if(token.IsCancellationRequested)return Task.FromCanceled<WorldShaderWarmup>(token);
@@ -85,12 +88,28 @@ public class SkiaWorld3D : SkiaControl
         var d = ctx.Destination;
         int w = (int)MathF.Round(d.Width), h = (int)MathF.Round(d.Height);
         var gr = Superview?.GetGRContext();
-        if (gr == null || w <= 0 || h <= 0 || Build == null) return;
+        if (gr == null) return;
+        var image = RenderWorld(gr, w, h, ctx.Context.FrameTimeNanos);
+        if (image != null) Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
+    }
+
+    internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
+    {
+        if (w <= 0 || h <= 0 || Build == null) return null;
         if (World == null || gr != context)
         {
             World?.Abandon();
             World = null;
+#if IOS || MACCATALYST
+            if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView
+                is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return null;
+            var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
+#elif WORLD3D_METAL
+            if (MetalBackend == null) return null;
+            var next = new World3DGl(gr, MetalBackend.DeviceHandle, MetalBackend.QueueHandle);
+#else
             var next = new World3DGl(gr);
+#endif
             try
             {
                 Build(next);
@@ -100,14 +119,13 @@ public class SkiaWorld3D : SkiaControl
             catch { next.Dispose(); throw; }
             World = next;
             context = gr;
-            start = ctx.Context.FrameTimeNanos;
+            start = frameTimeNanos;
         }
-        float seconds = (ctx.Context.FrameTimeNanos - start) * 1e-9f;
+        float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
-        if(!Prepared(World))return;
+        if(!Prepared(World))return null;
         var (rw,rh) = Add3dSettings.Scaled(w,h);
-        var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
-        Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
+        return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
     }
 
     DrawnUi.Views.DrawnView? watched;

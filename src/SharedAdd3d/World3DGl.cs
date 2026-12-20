@@ -1,4 +1,7 @@
-#if OPENTK || BROWSER || WPF || WINDOWS
+#if IOS || MACCATALYST || MACOS || WORLD3D_METAL
+#define WORLD_METAL
+#endif
+#if OPENTK || BROWSER || WPF || WINDOWS || WORLD_METAL
 #nullable enable
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -50,14 +53,20 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
     Vector3 Acceleration,float Lifetime,float StartSize,float EndSize,Vector4 Color,
     float Aspect=1,uint Seed=1,bool Additive=false);
 
-/// <summary>Experimental Windows and browser OpenGL bridge. Create, draw and dispose on same GL thread
+/// <summary>World3D bridge for OpenGL, WebGL2 and Metal. Create, draw and dispose on the render thread
 /// with same context current. Dispose before tearing down context. Requires native World3D v1.</summary>
 public sealed unsafe class World3DGl : IDisposable
 {
+#if IOS || MACCATALYST
+    const string Dll = "__Internal";
+#else
     const string Dll = "drawnui_add3d";
+#endif
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
-#if WPF || (WINDOWS && !OPENTK)
+#if WORLD_METAL
+    static extern ulong dui_world_create_metal_v1(nint device, nint queue);
+#elif WPF || (WINDOWS && !OPENTK)
     static extern ulong dui_world_create_angle_v1();
 #else
     static extern ulong dui_world_create_v1();
@@ -66,13 +75,13 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
 
-    /// <summary>Advance shader preparation on current GL context. Call once per paint until complete, before rendering.</summary>
+    /// <summary>Advance shader preparation on current GPU context. Call once per paint until complete, before rendering.</summary>
     public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false)
     {
         Check();
         uint* p=stackalloc uint[3];
         uint state=dui_world_warmup_v1(_id,screenReflections?2u:0u,p);
-        if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GL context and shader log.");
+        if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GPU context and shader log.");
         return new((int)p[0],(int)p[1],p[2]!=0,state==2);
     }
 
@@ -91,7 +100,11 @@ public sealed unsafe class World3DGl : IDisposable
         uint* indices, int count, float* parameters, int copies);
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+#if WORLD_METAL
+    static extern nint dui_world_frame_metal_v1(ulong id, int width, int height, Matrix4x4* transforms, int count, float* frame);
+#else
     static extern uint dui_world_frame_v1(ulong id, int width, int height, Matrix4x4* transforms, int count, float* frame);
+#endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
@@ -399,10 +412,22 @@ public sealed unsafe class World3DGl : IDisposable
     readonly int _thread = Environment.CurrentManagedThreadId;
     ulong _id;
     SKImage? _image;
-    uint _texture;
+    nuint _texture;
     bool _msaa;
     public int Count { get; private set; }
 
+#if WORLD_METAL
+    /// Supply the Metal device and command queue that back the canvas GRContext.
+    public World3DGl(GRContext context, nint device, nint queue)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        if (context.Backend != GRBackend.Metal || device == 0 || queue == 0)
+            throw new ArgumentException("World3D requires the canvas Metal device and queue.");
+        _context = context;
+        _id = dui_world_create_metal_v1(device, queue);
+        if (_id == 0) throw new InvalidOperationException("Cannot create Metal renderer.");
+    }
+#else
     public World3DGl(GRContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -417,6 +442,8 @@ public sealed unsafe class World3DGl : IDisposable
 #endif
         if (_id == 0) throw new InvalidOperationException("No current OpenGL context.");
     }
+
+#endif
 
     void Check()
     {
@@ -440,7 +467,7 @@ public sealed unsafe class World3DGl : IDisposable
         fixed (Vector2* uv = CollectionsMarshal.AsSpan(mesh.Uvs))
         fixed (uint* idx = CollectionsMarshal.AsSpan(mesh.Indices))
             if (dui_world_mesh_v1(_id,n,pos,norm,uv,idx,mesh.Indices.Count,args,copies) == 0)
-                throw new ArgumentException("Invalid mesh, material or GL context.");
+                throw new ArgumentException("Invalid mesh, material or GPU context.");
         int first = Count;
         Count += copies;
         return first;
@@ -464,6 +491,11 @@ public sealed unsafe class World3DGl : IDisposable
             _image.Dispose();
             _image = null;
         }
+#if WORLD_METAL
+        nuint tex;
+        fixed (Matrix4x4* data = transforms)
+            tex = (nuint)dui_world_frame_metal_v1(_id,width,height,data,Count,args);
+#else
         uint tex;
         try
         {
@@ -471,13 +503,18 @@ public sealed unsafe class World3DGl : IDisposable
                 tex = dui_world_frame_v1(_id,width,height,data,Count,args);
         }
         finally { _context.ResetContext(); }
-        if (tex == 0) throw new InvalidOperationException("World3D frame failed. Check camera, transforms and GL context.");
+#endif
+        if (tex == 0) throw new InvalidOperationException("World3D frame failed. Check camera, transforms and GPU context.");
         if (_image == null || tex != _texture)
         {
             _image?.Dispose();
+#if WORLD_METAL
+            using var backend = new GRBackendTexture(width,height,false,new GRMtlTextureInfo((nint)tex));
+#else
             using var backend = new GRBackendTexture(width,height,false,new GRGlTextureInfo(0x0DE1,tex,0x8058));
+#endif
             _image = SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Opaque)
-                ?? throw new InvalidOperationException("Cannot wrap World3D GL texture.");
+                ?? throw new InvalidOperationException("Cannot wrap World3D texture.");
             _texture = tex;
             _msaa = msaa;
         }
@@ -505,9 +542,11 @@ public sealed unsafe class World3DGl : IDisposable
         _context.Flush();
         _image?.Dispose();
         _image = null;
-        if (dui_world_free_v1(_id) == 0) throw new InvalidOperationException("Restore original GL context before disposal.");
+        if (dui_world_free_v1(_id) == 0) throw new InvalidOperationException("Restore original GPU context before disposal.");
         _id = 0;
+#if !WORLD_METAL
         _context.ResetContext();
+#endif
     }
 }
 
