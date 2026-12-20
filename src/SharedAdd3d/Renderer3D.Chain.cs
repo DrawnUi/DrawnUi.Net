@@ -46,10 +46,7 @@ internal sealed unsafe partial class Renderer3D
         string fs = builtIn;
         if (fs == null)
         {
-            var code = Shaders3D.LibraryCode(source, p.Decls);
-            var defines = intermediate ? "#define DUI_INTERMEDIATE\n#define DUI_POST" : "#define DUI_POST";
-            fs = PostChainFs.Replace("//DUI_POST_BEGIN", defines)
-                .Replace("//DUI_POST\n", SkslPrelude + "\n" + Shaders3D.GlslDeclarations(p.Decls) + "\n" + code + "\n");
+            fs = PostFragment(source, intermediate, p.Decls);
         }
         p.Id = Link(PostVs, fs, out p.Vs, out p.Fs);
         Finish(p);

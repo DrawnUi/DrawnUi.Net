@@ -27,6 +27,48 @@ public class VulkanTranslateTests
     static readonly Lazy<bool> Library = new(Loaded);
 
     [Fact]
+    public void Post_chain_keeps_named_inputs_live_and_recycles_only_expired_levels()
+    {
+        var chain = new PostChain3D(
+            new("edges", "a"), new("blurX", "b", 2), new("blurY", "c", 2),
+            new("next", "d", 2), new("finish", "e", Input: "edges"));
+        Assert.Equal(new[] { 1, 2, 2 }, chain.Scales);
+        Assert.Equal(new[] { 0, 1, 2, 1 }, chain.Slots);
+        Assert.Equal(chain.Slots[0], chain.Inputs[^1]);
+        Assert.NotEqual(chain.Slots[^1], chain.Inputs[^1]);
+    }
+
+    [Fact]
+    public void Metal_post_passes_translate_depth_named_inputs_and_user_uniforms()
+    {
+        const string source = """
+            uniform float uSweep;
+            uniform float2 iResolution;
+            half4 post(float2 uv, half4 color) {
+                float mask = step(dui_depth(uv), uSweep);
+                return mix(color, dui_input(uv) + dui_previous(uv + 1.0 / iResolution), mask);
+            }
+            """;
+        foreach (bool intermediate in new[] { true, false })
+        {
+            var fs = Programs3D.PostFragment(source, intermediate, new());
+            Assert.Equal(intermediate, fs.Contains("#define DUI_INTERMEDIATE"));
+            Assert.DoesNotContain("//DUI_POST", fs);
+            if (!Library.Value || !HasMsl) continue;
+            var shader = Glsl3D.TranslateMsl(Programs3D.PostVs, fs, null);
+            foreach (var name in new[] { "uSweep", "iResolution", "u_dof_inverse", "u_dof_ba" })
+                Assert.True(shader.Declares(name), name);
+            foreach (var name in new[] { "u_input", "u_previous", "u_dof_depth" })
+                Assert.Contains(shader.Textures, t => t.Name == name);
+        }
+        if (!Library.Value || !HasMsl) return;
+        var gather = Glsl3D.TranslateMsl(Programs3D.PostVs, Programs3D.PostDofFs, null);
+        Assert.True(gather.Declares("u_dof"));
+        var finish = Glsl3D.TranslateMsl(Programs3D.PostVs, Programs3D.PostChainFs, null);
+        Assert.Contains(finish.Textures, t => t.Name == "u_dofed");
+    }
+
+    [Fact]
     public void Every_kind_of_program_translates()
     {
         if (!Library.Value)
