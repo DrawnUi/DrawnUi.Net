@@ -243,7 +243,7 @@ internal sealed unsafe partial class Renderer3D
         uint texture, frame;
         Gl.glGenTextures(1, &texture);
         Gl.glBindTexture(TEXTURE_2D, texture);
-        Gl.glTexImage2D(TEXTURE_2D, 0, (int)internalFormat, w, h, 0, format, HALF_FLOAT, null);
+        Gl.glTexImage2D(TEXTURE_2D, 0, (int)internalFormat, w, h, 0, format, internalFormat == RGBA8 ? UNSIGNED_BYTE : HALF_FLOAT, null);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, (int)CLAMP_TO_EDGE);

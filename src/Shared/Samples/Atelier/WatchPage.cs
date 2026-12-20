@@ -33,28 +33,36 @@ public sealed partial class WatchPage : SkiaLayer
                 throw new InvalidOperationException("Cannot place "+name);
         }
         Mount("case",Face());
-        Mount("body",Body(),"case");
+        Mount("body",Watch.Body(),"case");
         Mount("hardware",Hardware(),"body");
         Mount("movement",Movement(),"body");
         Mount("bracelet",Bracelet(),"body");
         Mount("leather",Leather(),"body");
-        Mount("upper",Pad(),"leather"); Mount("lower",Pad(),"leather");
+#if CODEC_BRIDGE
+        scene.ModelFromGltf("inserts",Asset("khr.gltf"),uri => uri switch {
+            "khr.bin" or "leather.ktx2" => Asset(uri),
+#else
+        scene.ModelFromGltf("inserts",Asset("strap.gltf"),uri => uri switch {
+            "strap.bin" or "leather.jpg" => Asset(uri),
+#endif
+            _ => throw new InvalidDataException(uri)
+        });
+        if(!scene.AddXyz("grain","inserts",Vector3.Zero) || !scene.Attach("grain","leather"))
+            throw new InvalidOperationException("Cannot attach strap inserts");
         Mount("rim",Rim(),"case"); Mount("glass",Crystal(),"case");
         Mount("hour",Hand("hour",.44f,.063f),"case");
         Mount("minute",Hand("minute",.645f,.045f),"case");
         Mount("second",Hand("second",.74f,.012f,true),"case");
         Mount("sub",Hand("sub",.11f,.011f,true),"case");
         scene.SetMaterialImage("case","face",Dial());
-        var leatherTexture=Texture3D.Decode(Asset("leather.jpg"));
-        foreach(var pad in new[]{"upper","lower"}){
-            scene.SetMaterialImage(pad,"grain",leatherTexture);
-            scene.SetMaterialNormalShader(pad,"grain",Shader("leather"));
-        }
+        foreach(string part in new[]{"sapphire","underside","edge"})
+            scene.SetMaterialTransmission("glass",part,part=="edge" ? (.98f,1.77f,.0414f) : (1f,1.77f,.036f));
+        scene.SetMaterialNormalShader("grain","leather",Shader("leather"));
         scene.Tapped3D+=(_,hit)=>{
             if(!exploded){Toggle(7);return;}
             int index=hit.Object switch {
                 "body"=>2,"rim"=>0,"movement"=>3,"hardware"=>4,"hour"=>5,"minute"=>6,"second"=>7,
-                "glass"=>8,"leather" or "upper" or "lower"=>9,_=>1
+                "glass"=>8,"leather" or "grain"=>9,_=>1
             };
             inspection=inspection==index?-1:index;
             if(index==9&&inspection<0)pressed=false;
@@ -99,10 +107,7 @@ public sealed partial class WatchPage : SkiaLayer
         scene.SetVisible("movement",e>.002f);
         if(e>.002f)foreach(var (name,_,_,teeth,phase,dir) in Train)
             scene.SetNodePose("movement",name,null,new(0,0,phase-dir*t*192/teeth));
-        if(leather){
-            scene.SetTransform("upper",new(0,1.81f,-.097f-pressure*.017f),new(-9,0,0),new(1,1,1-pressure*.53f));
-            Place("lower",0,-1.81f,-.097f,9);
-        }
+        if(leather && inspection==9) scene.PoseAt("grain","Flex",.42f+.54f*pressure);
         float yaw=.29f+.17f*Sin(t*.48f)+.62f*e;
         yaw+=(.32f+.09f*Sin(t*.48f)-yaw)*close;
         float pitch=.25f+.17f*e-.23f*close;
@@ -110,7 +115,7 @@ public sealed partial class WatchPage : SkiaLayer
             *Max(1,.72f/Max(aspect,.12f));
         var eye=new Vector3(Sin(yaw)*distance,pitch*distance,Cos(yaw)*distance);
         var aim=new Vector3(0,0,.1f+.24f*e-1.06f*close);
-        if(strapView>.001f&&scene.WorldTransform("upper") is {} strap){
+        if(strapView>.001f&&scene.NodeWorldTransform("grain","upper") is {} strap){
             var center=strap.Translation+new Vector3(wide?-.17f:0,-.19f,0);
             aim=Vector3.Lerp(aim,center,strapView);
             eye=Vector3.Lerp(eye,center+new Vector3(.54f,.44f,1.98f)*Max(1,.63f/aspect),strapView);

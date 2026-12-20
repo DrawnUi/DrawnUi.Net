@@ -1,0 +1,146 @@
+#if OPENTK || BROWSER || WPF || WINDOWS
+#nullable enable
+using System.Numerics;
+using System.Threading;
+using System.Threading.Tasks;
+using DrawnUi.Draw;
+using SkiaSharp;
+
+namespace DrawnUi.Add3d;
+
+/// <summary>World3D hosted in accelerated DrawnUI canvas. Link native World3D before use.
+/// Build runs with GL current. Frame updates transforms in registration order before drawing.</summary>
+public class SkiaWorld3D : SkiaControl
+{
+    public Action<World3DGl>? Build { get; set; }
+#if WINDOWS && !OPENTK && !WPF
+    public new Action<SkiaWorld3D, float>? Frame { get; set; }
+#else
+    public Action<SkiaWorld3D, float>? Frame { get; set; }
+#endif
+    public Camera3D Camera { get; set; } = new(new(0,0,6), Vector3.Zero, 50, .05f, 500);
+    public Matrix4x4[] Transforms { get; private set; } = [];
+    /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
+    public float? SimulationTime { get; set; }
+    public bool Msaa { get; set; } = true;
+    public bool ScreenReflections { get; set; }
+    public World3DGl? World { get; private set; }
+    GRContext? context;
+    long start;
+    TaskCompletionSource<WorldShaderWarmup>? pending;
+    IProgress<WorldShaderWarmup>? observer;
+    CancellationTokenRegistration cancellation;
+
+    /// <summary>Call on UI thread before first frame. Keep control visible under splash.
+    /// Each paint pumps compilation on owning GL context. Concurrent calls share first request.</summary>
+    public Task<WorldShaderWarmup> WarmUpAsync(IProgress<WorldShaderWarmup>? progress=null, CancellationToken token=default)
+    {
+        if(token.IsCancellationRequested)return Task.FromCanceled<WorldShaderWarmup>(token);
+        if(pending!=null)return pending.Task;
+        var job=new TaskCompletionSource<WorldShaderWarmup>(TaskCreationOptions.RunContinuationsAsynchronously);
+        pending=job;
+        observer=progress;
+        cancellation=token.Register(()=>job.TrySetCanceled(token));
+        Update();
+        return job.Task;
+    }
+
+    void ClearWarmup()
+    {
+        cancellation.Dispose();
+        pending=null;
+        observer=null;
+    }
+
+    bool Prepared(World3DGl world)
+    {
+        var job=pending;
+        if(job==null)return true;
+        if(job.Task.IsCanceled){
+            ClearWarmup();
+            world.CancelShaderWarmup();
+            return true;
+        }
+        var status=world.PollShaderWarmup(ScreenReflections);
+        observer?.Report(status);
+        if(!status.Complete){Update();return false;}
+        ClearWarmup();
+        job.TrySetResult(status);
+        return true;
+    }
+
+    protected override void Paint(DrawingContext ctx)
+    {
+        try { PaintWorld(ctx); }
+        catch(Exception error){
+            pending?.TrySetException(error);
+            ClearWarmup();
+            throw;
+        }
+    }
+
+    void PaintWorld(DrawingContext ctx)
+    {
+        base.Paint(ctx);
+        var d = ctx.Destination;
+        int w = (int)MathF.Round(d.Width), h = (int)MathF.Round(d.Height);
+        var gr = Superview?.GetGRContext();
+        if (gr == null || w <= 0 || h <= 0 || Build == null) return;
+        if (World == null || gr != context)
+        {
+            World?.Abandon();
+            World = null;
+            var next = new World3DGl(gr);
+            try
+            {
+                Build(next);
+                Transforms = new Matrix4x4[next.Count];
+                Array.Fill(Transforms, Matrix4x4.Identity);
+            }
+            catch { next.Dispose(); throw; }
+            World = next;
+            context = gr;
+            start = ctx.Context.FrameTimeNanos;
+        }
+        float seconds = (ctx.Context.FrameTimeNanos - start) * 1e-9f;
+        Frame?.Invoke(this, seconds);
+        if(!Prepared(World))return;
+        var (rw,rh) = Add3dSettings.Scaled(w,h);
+        var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
+        Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
+    }
+
+    DrawnUi.Views.DrawnView? watched;
+    public override void SuperViewChanged()
+    {
+        base.SuperViewChanged();
+        if (watched != null) watched.PropertyChanged -= CanvasChanged;
+        watched = Superview;
+        if (watched != null) watched.PropertyChanged += CanvasChanged;
+    }
+
+    void CanvasChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DrawnUi.Views.DrawnView.CanvasView) && watched?.CanvasView == null)
+            Release();
+    }
+
+    void Release()
+    {
+        pending?.TrySetCanceled();
+        ClearWarmup();
+        if (context?.IsAbandoned == true) World?.Abandon();
+        else World?.Dispose();
+        context = null;
+        World = null;
+    }
+
+    public override void OnDisposing()
+    {
+        if (watched != null) watched.PropertyChanged -= CanvasChanged;
+        watched = null;
+        Release();
+        base.OnDisposing();
+    }
+}
+#endif

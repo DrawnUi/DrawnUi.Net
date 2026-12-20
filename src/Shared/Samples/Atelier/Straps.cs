@@ -55,6 +55,4 @@ internal static partial class Watch
         }
         return m;
     }
-    public static Model3D Pad()=>new Model3D()
-        .Part("grain",Mesh3D.RoundedCuboid(.655f,1.58f,.071f,.034f),Color.FromRgb(198,126,82)).Surface(0,.62f);
 }

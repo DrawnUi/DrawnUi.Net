@@ -13,8 +13,34 @@ namespace DrawnUi.Add3d;
 /// </summary>
 public sealed class Mesh3D
 {
+    /// <summary>Copy triangle streams for procedural geometry. UVs may be empty.</summary>
+    public static Mesh3D FromIndexed(ReadOnlySpan<Vector3> positions, ReadOnlySpan<Vector3> normals,
+        ReadOnlySpan<uint> indices, ReadOnlySpan<Vector2> uv = default)
+    {
+        if (positions.Length < 3 || positions.Length != normals.Length ||
+            (!uv.IsEmpty && uv.Length != positions.Length) || indices.IsEmpty || indices.Length % 3 != 0)
+            throw new ArgumentException("Invalid triangle streams.");
+        var mesh = new Mesh3D();
+        for (int i = 0; i < positions.Length; i++)
+        {
+            if (!float.IsFinite(positions[i].LengthSquared()) || !float.IsFinite(normals[i].LengthSquared()) ||
+                normals[i].LengthSquared() < 1e-16f || (!uv.IsEmpty && !float.IsFinite(uv[i].LengthSquared())))
+                throw new ArgumentException("Invalid vertex.");
+            mesh.Positions.Add(positions[i]);
+            mesh.Normals.Add(Vector3.Normalize(normals[i]));
+            if (!uv.IsEmpty) mesh.Uvs.Add(uv[i]);
+        }
+        foreach (uint index in indices)
+        {
+            if (index >= positions.Length) throw new ArgumentOutOfRangeException(nameof(indices));
+            mesh.Indices.Add(index);
+        }
+        return mesh;
+    }
+
     internal readonly List<Vector3> Positions = new();
     internal readonly List<Vector3> Normals = new();
+    internal readonly List<Vector4> Tangents = new();
     internal readonly List<uint> Indices = new();
     /// <summary>Outline directions per vertex; empty = the normals averaged per position.</summary>
     internal readonly List<Vector3> Outline = new();
@@ -101,11 +127,40 @@ public sealed class Mesh3D
                 mesh.Positions.Add(new Vector3(r1 * cos, y1, r1 * sin));
                 mesh.Normals.Add(new Vector3(nr * cos, ny, nr * sin));
                 mesh.Uvs.Add(new Vector2(1 - u, v1));
+                // U decreases around azimuth. Keep brush direction continuous around rings.
+                var tangent = new Vector4(sin, 0, -cos, -1);
+                mesh.Tangents.Add(tangent);
+                mesh.Tangents.Add(tangent);
             }
             for (uint s = 0; s < segments; s++)
             {
                 uint a = at + s * 2, b = at + s * 2 + 1, c = at + s * 2 + 3, d = at + s * 2 + 2;
                 mesh.Indices.AddRange(new[] { a, b, c, a, c, d });
+            }
+        }
+        return mesh;
+    }
+
+    /// <summary>Revolve a continuous curved profile, sharing normals between bands.
+    /// Use Lathe for sharp corners. Endpoints at radius zero meet on axis.</summary>
+    public static Mesh3D LatheSmooth(IReadOnlyList<(float Radius, float Height)> profile, int segments)
+    {
+        var mesh = Lathe(profile, segments);
+        int stride = 2 * (Math.Max(segments, 3) + 1);
+        var normals = mesh.Normals;
+        for (int i=0; i+1<profile.Count; i++)
+        {
+            for (int j=0; j<stride; j+=2)
+            {
+                int a = stride*i+j, b = a+1;
+                if (i == 0 && profile[i].Radius == 0)
+                    normals[a] = MathF.CopySign(1, normals[a].Y) * Vector3.UnitY;
+                if (profile[i+1].Radius == 0)
+                    normals[b] = MathF.CopySign(1, normals[b].Y) * Vector3.UnitY;
+                if (i+2 >= profile.Count) continue;
+                int next = a+stride;
+                var n = normals[b]+normals[next];
+                if (n.LengthSquared() > 1e-16f) normals[b] = normals[next] = Vector3.Normalize(n);
             }
         }
         return mesh;
@@ -756,6 +811,7 @@ public sealed class Model3D
                     Normals = p.Mesh.Normals.ToArray(),
                     // Only a mesh that gave one for every vertex keeps its own outline directions.
                     OutlineNormals = p.Mesh.Outline.Count == n ? p.Mesh.Outline.ToArray() : null,
+                    Tangents = p.Mesh.Tangents.Count == n ? p.Mesh.Tangents.ToArray() : Array.Empty<Vector4>(),
                     Uvs = p.Mesh.Uvs.Count == n ? p.Mesh.Uvs.ToArray() : new Vector2[n],
                     Indices = p.Mesh.Indices.ToArray(),
                     Material = i,

@@ -69,9 +69,11 @@ internal sealed unsafe partial class Renderer3D
 
     struct Uniforms
     {
+        public int Coat, Aniso, Transmission, TransmitMap, TransmitVp;
         public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Hdr, Velocity, Before, Fog, FogColor, FogRange;
         public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
         public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
+        public int MorphData, MorphWeights, MorphCount;
         public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
         public int Env, EnvRough, EnvOn, EnvSh, EnvLook;
         public int Instanced, JointRows, Mirror, MirrorFade;
@@ -98,6 +100,8 @@ internal sealed unsafe partial class Renderer3D
         public int Primed;
         // The values its per-surface uniforms hold now: written again only when they change (a crowd of one model
         // repeats the same materials object after object, and each write is a call into the driver).
+        public Vector3 LastTransmission = new(float.NaN);
+        public Vector2 LastCoat = new(float.NaN), LastAniso = new(float.NaN);
         public Vector4 LastColor = new(float.NaN);
         public float LastRough = float.NaN, LastCut = float.NaN, LastNormalScale = float.NaN, LastMetal = float.NaN, LastOcclusion = float.NaN;
         public int LastMaps = int.MinValue, LastMaterial = int.MinValue;
@@ -109,6 +113,7 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>One model on the GPU: per mesh, per primitive its vertex array and index count; its textures.</summary>
     sealed class GpuModel
     {
+        public Dictionary<Primitive3D,uint> Morph;
         public uint[][] Vaos;
         public int[][] Counts;
         public uint[] Textures;
@@ -253,28 +258,37 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
     static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
     /// <summary>The texture unit of the joint rows, read by the vertex shader (above the shadow maps).</summary>
-    const uint JointUnit = 16;
+    const uint JointUnit = 16, MorphUnit = 17;
     /// <summary>Texels a row of the joint texture holds (a joint matrix is 4 of them), and the rows it may have (the least every GL ES 3 device has).</summary>
     const int JointRow = 1024, JointRowsMax = 2048;
     uint _instanceBuffer, _jointTexture;
 
-    readonly List<(WeakReference<InstanceStream3D> Owner, uint Buffer)> _streams = new();
+    readonly List<(WeakReference<InstanceStream3D> Owner, uint Buffer, int Version)> _streams = new();
 
     uint InstanceBuffer(InstanceStream3D stream)
     {
         for (int i = _streams.Count - 1; i >= 0; i--)
         {
-            var (owner, id) = _streams[i];
+            var (owner, id, version) = _streams[i];
             if (!owner.TryGetTarget(out var live))
             {
                 Gl.glDeleteBuffers(1, &id);
                 _streams.RemoveAt(i);
             }
             else if (live == stream)
+            {
+                if (version != stream.UploadedVersion)
+                {
+                    Gl.glBindBuffer(ARRAY_BUFFER, id);
+                    fixed (float* data = stream.Rows)
+                        Gl.glBufferData(ARRAY_BUFFER, stream.Rows.Length * sizeof(float), data, STREAM_DRAW);
+                    _streams[i] = (owner,id,stream.UploadedVersion);
+                }
                 return id;
+            }
         }
         var buffer = Buffer(ARRAY_BUFFER, stream.Rows);
-        _streams.Add((new(stream), buffer));
+        _streams.Add((new(stream), buffer, stream.UploadedVersion));
         return buffer;
     }
     int _jointHeight;
@@ -337,13 +351,13 @@ internal sealed unsafe partial class Renderer3D
     readonly List<List<(int Item, int Node, int Primitive, Vector4 Color)>> _groups = new();
 
     /// <summary>What surfaces drawn in one instanced call share: all but their place and color (the color too when a slot reads it as iMaterialImage).</summary>
-    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, int Level, Program3D Program, float Cut, float Rough, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
+    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, int Level, Program3D Program, float Cut, float Rough, Vector2? Coat, Vector2? Aniso, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
     {
         // Written out (Math3D.Same): the generated equality allocates on the WebAssembly interpreter.
         public bool Equals(BatchKey o) => Same(this, o);
 
         public static bool Same(in BatchKey a, in BatchKey o) => ReferenceEquals(a.Scene, o.Scene) && a.Mesh == o.Mesh && a.Primitive == o.Primitive && a.Level == o.Level
-            && ReferenceEquals(a.Program, o.Program) && a.Cut.Equals(o.Cut) && a.Rough.Equals(o.Rough) && Equals(a.Image, o.Image) && a.Skin == o.Skin
+            && ReferenceEquals(a.Program, o.Program) && a.Cut.Equals(o.Cut) && a.Rough.Equals(o.Rough) && a.Coat == o.Coat && a.Aniso == o.Aniso && Equals(a.Image, o.Image) && a.Skin == o.Skin
             && Math3D.Same(a.Color, o.Color) && Math3D.Same(a.Mouse, o.Mouse) && Math3D.Same(a.Turn, o.Turn);
 
         /// <summary>The surface and its program only: keys that differ in color or place share a hash and are told apart by <see cref="Same"/>.</summary>
@@ -519,16 +533,28 @@ internal sealed unsafe partial class Renderer3D
     /// Starts compiling and linking the program of these slots without asking for its status: the driver (Chrome's GPU
     /// process on the web) does the work in parallel and the first draw finds it done.
     /// </summary>
+    // Keep ordinary draws on their existing program. Only animated surfaces fetch deltas.
+    readonly Dictionary<(Slots, bool), Program3D> _morphPrograms = new();
+    Program3D MorphProgram(Slots slots, bool mirror)
+    {
+        if (_morphPrograms.TryGetValue((slots, mirror), out var cached)) return cached;
+        var (vs, fs, decls) = SlotTexts(slots, mirrorClip: mirror, glSurface: true);
+        vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
+        var program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
+        program.Id = Link(WithJoints(vs, GlJoints()), fs, out program.Vs, out program.Fs);
+        return _morphPrograms[(slots, mirror)] = Finish(program);
+    }
+
     Program3D Start(Slots slots, bool mirror = false)
     {
         var programs = mirror ? _mirrorPrograms : _programs;
         if (programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, decls) = SlotTexts(slots, instancing: true, mirrorClip: mirror);
+        var (vs, fs, decls) = SlotTexts(slots, instancing: true, mirrorClip: mirror, glSurface: true);
         vs = WithJoints(vs, GlJoints());
         program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
         program.Id = Link(vs, fs, out program.Vs, out program.Fs);
-        var (vs1, fs1, decls1) = SlotTexts(slots, mirrorClip: mirror);
+        var (vs1, fs1, decls1) = SlotTexts(slots, mirrorClip: mirror, glSurface: true);
         var single = new Program3D { Decls = decls1, Blend = program.Blend };
         single.Id = Link(WithJoints(vs1, GlJoints()), fs1, out single.Vs, out single.Fs);
         program.Single = single;
@@ -589,6 +615,8 @@ internal sealed unsafe partial class Renderer3D
             Textured = Loc("u_textured"),
             Texture = Loc("u_texture"),
             Light = Loc("u_light"),
+            Transmission = Loc("u_transmission"), TransmitMap = Loc("u_transmit_map"), TransmitVp = Loc("u_transmit_vp"),
+            Coat = Loc("u_clearcoat"), Aniso = Loc("u_anisotropy"),
             Rough = Loc("u_rough"),
             Cut = Loc("u_cut"),
             Eye = Loc("u_eye"),
@@ -625,6 +653,7 @@ internal sealed unsafe partial class Renderer3D
             Shadow0 = Loc("u_shadow0"),
             Shadow1 = Loc("u_shadow1"),
             Maps = Loc("u_maps"),
+            MorphData = Loc("u_morph_data"), MorphCount = Loc("u_morph_count"), MorphWeights = Loc("u_morph_weights[0]"),
             NormalMap = Loc("u_normal_map"),
             NormalScale = Loc("u_normal_scale"),
             MrMap = Loc("u_mr_map"),
@@ -917,6 +946,20 @@ internal sealed unsafe partial class Renderer3D
                 uint vao;
                 Gl.glGenVertexArrays(1, &vao);
                 Gl.glBindVertexArray(vao);
+                if (p.TargetCount > 0)
+                {
+                    uint id;
+                    Gl.glGenTextures(1, &id);
+                    Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+                    Gl.glBindTexture(TEXTURE_2D, id);
+                    fixed (Vector4* ptr = p.Deltas)
+                        Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA32F, 2048, p.Deltas.Length / 2048, 0, RGBA, FLOAT, ptr);
+                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)NEAREST);
+                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
+                    Gl.glBindTexture(TEXTURE_2D, 0);
+                    Gl.glActiveTexture(TEXTURE0);
+                    (model.Morph ??= new())[p] = id;
+                }
                 Attribute(0, p.Positions, 3);
                 Attribute(1, p.Normals, 3);
                 Attribute(2, p.Uvs, 2);
@@ -924,6 +967,9 @@ internal sealed unsafe partial class Renderer3D
                 Attribute(4, p.Weights, 4);
                 Attribute(5, p.OutlineDirections(), 3);
                 Attribute(6, p.Tangents, 4);
+                Attribute(7, p.Colors, 4);
+                Attribute(8, p.NormalMetalUvs, 4);
+                Attribute(9, p.EmissionOcclusionUvs, 4);
                 model.Elements[m][k] = Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
                 Gl.glBindVertexArray(0);
                 model.Vaos[m][k] = vao;
@@ -951,14 +997,14 @@ internal sealed unsafe partial class Renderer3D
             // A new context: the old objects are left to the old one (deleted there, or gone with it).
             if (target.Context is GRContext old && Renderers.TryGetValue(old, out var owner))
                 lock (owner._released)
-                    owner._released.Add(new RenderTarget { Context = old, Post = target.Post, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, MsaaVelocity = target.MsaaVelocity, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
+                    owner._released.Add(new RenderTarget { Context = old, Post = target.Post, Behind = target.Behind, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, MsaaVelocity = target.MsaaVelocity, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
             // A pick the old context was reading: the CPU answers it.
             if (target.PickPending is PickPending lost)
                 Picks.Answered.Add((lost.Request, true, null));
             target.PickPending = null;
             target.PickBuffer = 0;
             target.MsaaFrame = target.MsaaColor = target.MsaaVelocity = 0;
-            target.Post = null;
+            target.Post = target.Behind = null;
             target.ShadowFrames = target.ShadowDepths = null;
             target.ShadowMapSize = 0;
             target.ShadowKey = null;
@@ -1106,6 +1152,7 @@ internal sealed unsafe partial class Renderer3D
                 }
                 DeleteShadowMaps(t);
                 FreePost(t);
+                if (t.Behind is Level behind) FreeLevel(behind);
                 if (t.PickPending is PickPending pending)
                     Gl.glDeleteSync(pending.Fence);
                 if (t.PickBuffer != 0)
@@ -1137,10 +1184,14 @@ internal sealed unsafe partial class Renderer3D
         {
             ref readonly var item = ref items[o];
             Mix(ref h, RuntimeHelpers.GetHashCode(item.Scene));
+            if (item.Morph != null)
+                foreach (var weights in item.Morph)
+                    for (int j=0; j<8; j++) Mix(ref h, BitConverter.SingleToInt32Bits(weights[j]));
             Mix(ref h, item.Blob ? 1 : 0);
             if (item.Batch is { } batch)
             {
                 Mix(ref h, RuntimeHelpers.GetHashCode(batch.Stream));
+                Mix(ref h, batch.Stream.UploadedVersion);
                 Mix(ref h, BitConverter.SingleToInt32Bits(batch.Offset));
                 Mix(ref h, BitConverter.SingleToInt32Bits(batch.Left));
                 Mix(ref h, BitConverter.SingleToInt32Bits(batch.Width));
@@ -1229,6 +1280,15 @@ internal sealed unsafe partial class Renderer3D
             Get(slots.Variant(true, maps), _mirrorScene);
         if (baseProgram.Error != null)
             baseProgram = plain;
+        bool glass = false;
+        for (int i = 0; i < count && !glass; i++)
+        {
+            var mats = items[i].Scene.Materials;
+            var edits = items[i].Materials;
+            for (int j = 0; j < mats.Length; j++)
+                if ((edits != null && j < edits.Length ? edits[j].Transmission ?? mats[j].Transmission : mats[j].Transmission).X > 0)
+                { glass = true; break; }
+        }
         var units = 0u;
         if (shaders != null)
         {
@@ -1237,7 +1297,7 @@ internal sealed unsafe partial class Renderer3D
                 if (items[o].Materials != null)
                     foreach (var m in items[o].Materials)
                         readsMaterial |= ReadsMaterialImage(m.Shaders);
-            units = Math3D.ChildImages(shaders.Images.Count, readsMaterial, ChildUnits);
+            units = Math3D.ChildImages(shaders.Images.Count, readsMaterial, glass ? ChildUnits - 1 : ChildUnits);
             foreach (var (_, image) in shaders.Images)
                 ImageTexture(image.Pixels);
         }
@@ -1342,6 +1402,7 @@ internal sealed unsafe partial class Renderer3D
         Gl.glVertexAttrib4f(3, 0, 0, 0, 0);
         Gl.glVertexAttrib4f(4, 1, 0, 0, 0);
         Gl.glVertexAttrib4f(6, 0, 0, 0, 0);
+        Gl.glVertexAttrib4f(7, 1, 1, 1, 1);
         // the GL state cache starts each draw empty: the last draw ended with culling and blending off
         _state = default;
         _jointAt.Clear();
@@ -1422,7 +1483,22 @@ internal sealed unsafe partial class Renderer3D
             EnvBackground(style.Env.Look(e), viewProj, style);
             Gl.glDisable(BLEND);
         }
+        if (target.Behind is Level old && (!glass || old.W != w || old.H != h || target.Hdr != target.BehindHdr))
+        {
+            FreeLevel(old);
+            target.Behind = null;
+        }
+        if (glass)
+        {
+            camera.GlassTarget = target;
+            camera.SourceFrame = frame;
+        }
         camera.Run(items, count);
+        if (glass)
+        {
+            Gl.glActiveTexture(TEXTURE0 + ChildUnits);
+            Gl.glBindTexture(TEXTURE_2D, 0);
+        }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
         if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _groundProgram != 0)
@@ -1524,6 +1600,8 @@ internal sealed unsafe partial class Renderer3D
                 Gl.glBindTexture(TEXTURE_2D, 0);
                 Gl.glBindSampler(1 + k, 0);
             }
+        Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+        Gl.glBindTexture(TEXTURE_2D, 0);
         for (var unit = EnvRoughUnit; unit < ShadowUnit + Shadows3D.MaxCasters; unit++)
         {
             Gl.glActiveTexture(TEXTURE0 + unit);
@@ -1794,6 +1872,29 @@ internal sealed unsafe partial class Renderer3D
             return LodOf(gpu, mesh, prim, p) != null ? level : 0;
         }
 
+        public RenderTarget GlassTarget;
+        public uint SourceFrame;
+        // Resolve opaque color once per view. Keep depth, viewport and draw attachments intact.
+        void CopyBehind()
+        {
+            Gl.glActiveTexture(TEXTURE0 + ChildUnits);
+            Gl.glBindSampler(ChildUnits, 0);
+            if (GlassTarget.Behind is not Level dst)
+            {
+                dst = FloatLevel(_w, _h, GlassTarget.Hdr ? RGBA16F : RGBA8, RGBA);
+                GlassTarget.Behind = dst;
+                GlassTarget.BehindHdr = GlassTarget.Hdr;
+            }
+            Gl.glBindFramebuffer(READ_FRAMEBUFFER, SourceFrame);
+            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, dst.Frame);
+            Gl.glBlitFramebuffer(0,0,_w,_h,0,0,_w,_h,COLOR_BUFFER_BIT,NEAREST);
+            Gl.glBindFramebuffer(FRAMEBUFFER, SourceFrame);
+            Gl.glBindTexture(TEXTURE_2D, dst.Texture);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR_MIPMAP_LINEAR);
+            Gl.glGenerateMipmap(TEXTURE_2D);
+            Gl.glActiveTexture(TEXTURE0);
+        }
+
         void Use(Program3D p)
         {
             _current = p;
@@ -1808,6 +1909,8 @@ internal sealed unsafe partial class Renderer3D
             p.Primed = _run;
             var vp = _viewProj;
             Gl.glUniformMatrix4fv(u.ViewProj, 1, 0, (float*)&vp);
+            Gl.glUniformMatrix4fv(u.TransmitVp, 1, 0, (float*)&vp);
+            Gl.glUniform1i(u.TransmitMap, GlassTarget == null ? 0 : (int)ChildUnits);
             var light = Light;
             Gl.glUniform3fv(u.Light, 1, (float*)&light);
             var eye = Eye;
@@ -1872,6 +1975,7 @@ internal sealed unsafe partial class Renderer3D
                 var blendPass = pass == 2;
                 _current = null;
                 Gl.glCullFace(_outlinePass ? FRONT : BACK);
+                if (blendPass && GlassTarget != null) CopyBehind();
                 if (blendPass && Kind == 0)
                 {
                     Gl.glEnable(BLEND);
@@ -1905,6 +2009,11 @@ internal sealed unsafe partial class Renderer3D
                 keyed = keyed.WithCut(true);
             var skinVariant = skinned && p.Joints.Length > 0;
             keyed = keyed.Variant(skinVariant, _slots.Shadows);
+            if (p.TargetCount > 0)
+            {
+                var morph = r.MorphProgram(keyed, r._mirrorScene);
+                if (morph.Error == null) return morph;
+            }
             if (keyed != _slots)
             {
                 // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
@@ -1956,9 +2065,9 @@ internal sealed unsafe partial class Renderer3D
                     {
                         var p = primitives[k];
                         var program = ProgramOf(item, p, skinned, out var material, out var changed, out var cut);
-                        if (changed.Hidden || (material?.Blend ?? false) || program.Blend)
+                        if (p.TargetCount > 0 || p.Colors != null || p.NormalMetalUvs != null || changed.Hidden || (material?.Blend ?? false) || program.Blend || (changed.Transmission ?? material?.Transmission ?? default).X > 0)
                             continue;
-                        if (!kept && !_frustum.MayShow(item, i, p, Kind == 3))
+                        if (!kept && p.TargetCount == 0 && !_frustum.MayShow(item, i, p, Kind == 3))
                             continue;
                         var f = item.Field;
                         var color = SurfaceColor(material, changed);
@@ -1967,7 +2076,7 @@ internal sealed unsafe partial class Renderer3D
                         // a time (Intel Arc, 5000 barrels of 9000 indices: 22 vs 60 fps; at 1700 indices instanced holds 60).
                         if (r.AngleD3d && (level > 0 ? LodOf(gpu, node.Mesh, k, p).Counts[level - 1] : gpu.Counts[node.Mesh][k]) > AngleBatchMax)
                             continue;
-                        var key = new BatchKey(scene, node.Mesh, k, level, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                        var key = new BatchKey(scene, node.Mesh, k, level, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Clearcoat, changed.Anisotropy, changed.Image,
                             program.U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
                             new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                         var g = r.GroupOf(key, ref groups, out var added);
@@ -2148,10 +2257,11 @@ internal sealed unsafe partial class Renderer3D
                     var p = primitives[k];
                     var materialIndex = p.Material;
                     var program = ProgramOf(item, p, skinned, out var material, out var changed, out var cut);
-                    var blend = (material?.Blend ?? false) || program.Blend;
+                    var trans = changed.Transmission ?? material?.Transmission ?? default;
+                    var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
                     if (changed.Hidden || blend != blendPass)
                         continue;
-                    if (!kept && !_frustum.MayShow(item, i, p, Kind == 3))
+                    if (!kept && p.TargetCount == 0 && !_frustum.MayShow(item, i, p, Kind == 3))
                         continue;
                     // Drawn by its group's leader.
                     (int Start, int Count) lead = default;
@@ -2231,6 +2341,20 @@ internal sealed unsafe partial class Renderer3D
                         r._state.Cull = cull ? 1 : 2;
                     }
                     Uniform(u.Color, ref program.LastColor, color);
+                    Uniform(u.Transmission, ref program.LastTransmission, GlassTarget != null && blendPass ? trans : default);
+                    var coat = changed.Clearcoat ?? material?.Clearcoat ?? default;
+                    if (u.Coat >= 0 && program.LastCoat != coat)
+                    {
+                        Gl.glUniform2f(u.Coat, coat.X, coat.Y);
+                        program.LastCoat = coat;
+                    }
+                    var brush = changed.Anisotropy ?? material?.Anisotropy ?? default;
+                    if (u.Aniso >= 0 && program.LastAniso != brush)
+                    {
+                        Vector3 direction = new(brush.X, MathF.Cos(brush.Y), MathF.Sin(brush.Y));
+                        Gl.glUniform3fv(u.Aniso, 1, (float*)&direction);
+                        program.LastAniso = brush;
+                    }
                     Uniform(u.Rough, ref program.LastRough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
                     Uniform(u.Cut, ref program.LastCut, cut);
                     Uniform(u.Material, ref program.LastMaterial, materialIndex);
@@ -2265,7 +2389,7 @@ internal sealed unsafe partial class Renderer3D
                         if (maps != 0)
                             Gl.glActiveTexture(TEXTURE0);
                     }
-                    Uniform(u.Maps, ref program.LastMaps, maps);
+                    Uniform(u.Maps, ref program.LastMaps, p.NormalMetalUvs != null ? maps | 32 : maps);
                     Uniform(u.NormalScale, ref program.LastNormalScale, material?.NormalScale ?? 1);
                     Uniform(u.Metal, ref program.LastMetal, material?.Metallic ?? 0);
                     Uniform(u.Emissive, ref program.LastEmissive, material?.Emissive ?? Vector3.Zero);
@@ -2280,6 +2404,17 @@ internal sealed unsafe partial class Renderer3D
                     {
                         Surfaces.Add((item.Key, i, k));
                         Gl.glUniform1f(u.PickId, Surfaces.Count);
+                    }
+                    if (p.TargetCount > 0 && u.MorphCount >= 0)
+                    {
+                        Gl.glUniform1i(u.MorphCount, p.TargetCount);
+                        Gl.glUniform1i(u.MorphData, (int)MorphUnit);
+                        Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+                        Gl.glBindSampler(MorphUnit, 0);
+                        Gl.glBindTexture(TEXTURE_2D, gpu.Morph[p]);
+                        Gl.glActiveTexture(TEXTURE0);
+                        var weights = item.Morph == null ? node.Rest.Morph : item.Morph[i];
+                        Gl.glUniform1fv(u.MorphWeights, p.TargetCount, (float*)&weights);
                     }
                     var level = LevelOf(item, i, p, k, skinned, gpu, node.Mesh);
                     var lod = level > 0 ? gpu.Lods[node.Mesh][k] : null;

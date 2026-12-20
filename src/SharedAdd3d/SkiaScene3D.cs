@@ -465,6 +465,21 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Stops or resumes every animation of the layer.</summary>
     public void SetPlaying(bool on) => IsPlaying = on;
 
+    /// <summary>Hold main clip at absolute time in seconds. Play or Hold resumes playback.</summary>
+    public bool PoseAt(string name, string animation, float seconds)
+    {
+        if (!float.IsFinite(seconds) || !_byName.TryGetValue(name, out var o)) return false;
+        int index = o.Model.Scene.AnimationNamed(animation);
+        if (index < 0) return false;
+        var player = o.Player;
+        player.Hold(index);
+        player.FadeNow();
+        player.Main.Time = Math.Clamp(seconds, 0, o.Model.Scene.Animations[index].Duration);
+        player.Playing = false;
+        Changed();
+        return true;
+    }
+
     bool WithAnimation(string name, string animation, int how)
     {
         if (!_byName.TryGetValue(name, out var o))
@@ -649,7 +664,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
                 continue;
             Pose(o);
             var scene = o.Model.Scene;
-            if (scene.RayHit(o.Pose, o.Hidden, o.Materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv) && t < bestDistance)
+            if (scene.RayHit(o.Pose, o.Hidden, o.Materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv, o.Player.Morph) && t < bestDistance)
             {
                 bestDistance = t;
                 best = new SceneHit(o.Name, scene.Nodes[node].Name, scene.MaterialOf(node, primitive)) { Normal = normal, Uv = uv };
@@ -731,7 +746,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
                 Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
+            _items[count++] = new RenderItem { Morph = o.Player.Morph, Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
         }
         scale = MathF.Max(scale, 0.1f);
         var viewProj = ViewProjection(w / scale, h / scale);

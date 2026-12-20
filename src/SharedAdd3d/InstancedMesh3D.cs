@@ -6,7 +6,24 @@ namespace DrawnUi.Add3d;
 
 /// <summary>One rigid copy in layer points. The origin is the bottom centre, facing is in degrees.
 /// Color replaces the base tint. Null keeps the file's tint.</summary>
-public readonly record struct MeshInstance3D(float X, float Y, float Size, float Facing = 0, Color Color = null);
+public readonly record struct MeshInstance3D(float X, float Y, float Size, float Facing = 0, Color Color = null)
+{
+    internal Matrix4x4? WorldMatrix { get; init; }
+
+    /// <summary>Place copy in world units with original pivot. Use positive determinant affine transform and scene camera.</summary>
+    public static MeshInstance3D World(Matrix4x4 transform, Color color = null)
+    {
+        float extent = MathF.Max(new Vector3(transform.M11,transform.M12,transform.M13).Length(),
+            MathF.Max(new Vector3(transform.M21,transform.M22,transform.M23).Length(),
+                new Vector3(transform.M31,transform.M32,transform.M33).Length()));
+        float determinant = transform.GetDeterminant();
+        if (!float.IsFinite(determinant) || determinant <= 0 || !float.IsFinite(extent)
+            || transform.M14 != 0 || transform.M24 != 0 || transform.M34 != 0 || transform.M44 != 1
+            || !float.IsFinite(transform.M41) || !float.IsFinite(transform.M42) || !float.IsFinite(transform.M43))
+            throw new ArgumentException("Expected finite right-handed affine transform.", nameof(transform));
+        return new(transform.M41, transform.M42, extent, 0, color) { WorldMatrix = transform };
+    }
+}
 
 /// <summary>
 /// A single opaque mesh repeated across a SkiaScene3D. All copies share a material and LOD.
@@ -19,12 +36,19 @@ public sealed class InstancedMesh3D
     readonly WeakReference<SkiaScene3D> _owner;
     internal readonly MeshInstance3D[] Items;
     internal InstanceStream3D Stream;
+    internal bool Spatial => Items[0].WorldMatrix.HasValue;
+    internal int Revision;
     internal float Offset, Left, Width;
 
     internal InstancedMesh3D(SkiaScene3D owner, ReadOnlySpan<MeshInstance3D> items)
     {
         if (items.IsEmpty) throw new ArgumentException("Supply at least one copy.", nameof(items));
-        foreach (var item in items) Validate(item);
+        foreach (var item in items)
+        {
+            Validate(item);
+            if (item.WorldMatrix.HasValue != items[0].WorldMatrix.HasValue)
+                throw new ArgumentException("Keep field and world copies in separate batches.");
+        }
         Items = items.ToArray();
         _owner = new(owner);
     }
@@ -44,10 +68,22 @@ public sealed class InstancedMesh3D
         set
         {
             Validate(value);
+            if (value.WorldMatrix.HasValue != Spatial) throw new ArgumentException("Cannot change coordinate space.");
             Items[index] = value;
-            Stream = null;
+            Revision++;
             Invalidate();
         }
+    }
+
+    /// <summary>Replace transform block without allocating new instance buffers. Colors stay unchanged.</summary>
+    public void SetTransforms(ReadOnlySpan<Matrix4x4> transforms)
+    {
+        if (!Spatial || transforms.Length != Count) throw new ArgumentException("Expected one transform per world copy.");
+        // Validate first so failed updates leave previous frame intact.
+        foreach (var m in transforms) MeshInstance3D.World(m);
+        for (int i = 0; i < Count; i++) Items[i] = MeshInstance3D.World(transforms[i], Items[i].Color);
+        Revision++;
+        Invalidate();
     }
 
     /// <summary>Absolute horizontal offset in points. With positive width, wrap each foot into [left, left + width).</summary>
@@ -69,7 +105,7 @@ public sealed class InstancedMesh3D
 
     // Explicit batches supply the entire model in the vertex stream. The unused draw model
     // carries the horizontal pan and wrap range. An ordinary affine model has M44 = 1.
-    internal Matrix4x4 Parameters => new() { M41 = Offset, M42 = Left, M43 = Width, M44 = 0 };
+    internal Matrix4x4 Parameters => new() { M11 = Spatial ? 1 : 0, M41 = Offset, M42 = Left, M43 = Width, M44 = 0 };
 
     internal (Vector3 Lo, Vector3 Hi) Bounds()
     {
@@ -81,10 +117,12 @@ public sealed class InstancedMesh3D
     }
 }
 
-// Immutable after preparation. The stream identity is the GPU cache key, also across passes.
+// Each GPU caches stream identity and revision independently.
 internal sealed class InstanceStream3D
 {
     public float[] Rows;
+    public int Revision, UploadedVersion;
+    public bool Camera;
     public float Tilt, MinExtent, MaxExtent;
     public Vector3 Lo, Hi;
     public Matrix4x4 Largest;
@@ -98,11 +136,13 @@ public partial class SkiaScene3D
     {
         var scene = _models.Find(m => m.Name == model)?.Scene
             ?? throw new ArgumentException("Register the model first.", nameof(model));
-        if (scene.Nodes.Length != 1 || scene.Nodes[0].Mesh < 0 || scene.Nodes[0].Skin >= 0 ||
+        if (scene.HasMorphs || scene.Nodes.Length != 1 || scene.Nodes[0].Mesh < 0 || scene.Nodes[0].Skin >= 0 ||
             scene.Animations.Length != 0 || scene.Meshes[scene.Nodes[0].Mesh].Length != 1)
             throw new NotSupportedException("InstancedMesh3D requires one rigid node and one primitive.");
         var material = scene.Meshes[scene.Nodes[0].Mesh][0].Material;
-        if (material >= 0 && scene.Materials[material].Blend)
+        if (scene.Meshes[scene.Nodes[0].Mesh][0].Colors != null || scene.Meshes[scene.Nodes[0].Mesh][0].NormalMetalUvs != null)
+            throw new NotSupportedException("Vertex colors and independent UV streams require regular scene objects.");
+        if (material >= 0 && (scene.Materials[material].Blend || scene.Materials[material].Transmission.X > 0))
             throw new NotSupportedException("InstancedMesh3D requires an opaque or masked material.");
         var batch = new InstancedMesh3D(this, instances);
         Add(name, model, 0, 0, instances[0].Size);
@@ -113,7 +153,7 @@ public partial class SkiaScene3D
     void PrepareInstances(Object3D o)
     {
         var batch = o.Batch;
-        if (batch.Stream is { } old && old.Tilt == _tilt)
+        if (batch.Stream is { } old && old.Tilt == _tilt && old.Camera == (_camera != null) && old.Revision == batch.Revision)
         {
             o.Pose[0] = old.Largest;
             return;
@@ -121,12 +161,15 @@ public partial class SkiaScene3D
         var scene = o.Model.Scene;
         var material = scene.Meshes[scene.Nodes[0].Mesh][0].Material;
         var tint = material >= 0 ? scene.Materials[material].Color : new Vector4(.8f, .8f, .8f, 1);
-        var stream = new InstanceStream3D
-        {
-            Rows = new float[checked(batch.Count * 36)], Tilt = _tilt,
-            Lo = new(float.MaxValue), Hi = new(float.MinValue)
-        };
-        var copy = new Object3D { Model = o.Model };
+        var stream = batch.Stream ?? new InstanceStream3D { Rows = new float[checked(batch.Count * 36)] };
+        stream.Revision = batch.Revision;
+        stream.UploadedVersion++;
+        stream.Camera = _camera != null;
+        stream.Tilt = _tilt;
+        stream.Lo = new(float.MaxValue);
+        stream.Hi = new(float.MinValue);
+        stream.MinExtent = stream.MaxExtent = 0;
+        var copy = batch.Spatial ? null : new Object3D { Model = o.Model };
         var local = _locals.AsSpan(0, 1);
         scene.Rest(local);
         var own = local[0].ToMatrix();
@@ -134,9 +177,18 @@ public partial class SkiaScene3D
         for (int i = 0; i < batch.Count; i++)
         {
             var p = batch.Items[i];
-            (copy.X, copy.Y, copy.Size, copy.Facing) = (p.X, p.Y, p.Size, p.Facing);
-            var place = Placement(copy);
-            var field = FieldSpace(copy);
+            Matrix4x4 place, field;
+            if (p.WorldMatrix is Matrix4x4 matrix)
+            {
+                place = matrix;
+                field = Shaders3D.SwapYZ;
+            }
+            else
+            {
+                (copy.X, copy.Y, copy.Size, copy.Facing) = (p.X, p.Y, p.Size, p.Facing);
+                place = Placement(copy);
+                field = FieldSpace(copy);
+            }
             Math3D.Multiply(in own, in place, out var m);
             Math3D.Multiply(in place, in field, out var ground);
             var (lo, hi) = Shadows3D.Moved(ground, scene.BoundsMin, scene.BoundsMax);

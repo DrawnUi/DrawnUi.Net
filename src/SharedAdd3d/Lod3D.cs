@@ -40,7 +40,7 @@ internal static class Lod3D
         var jobs = new List<Primitive3D>();
         foreach (var mesh in scene.Meshes)
             foreach (var p in mesh)
-                if (p.Joints.Length == 0 && p.Indices.Length / 3 >= MinTriangles && p.Normals?.Length == p.Positions.Length)
+                if (p.TargetCount == 0 && p.Joints.Length == 0 && p.Indices.Length / 3 >= MinTriangles && p.Normals?.Length == p.Positions.Length)
                     jobs.Add(p);
         if (jobs.Count == 0)
             return Task.CompletedTask;

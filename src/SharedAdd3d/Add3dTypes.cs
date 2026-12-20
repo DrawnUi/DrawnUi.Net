@@ -480,6 +480,8 @@ internal struct MaterialOverride
     public bool Hidden;
     /// <summary>An image in place of the file's own, null = the file's.</summary>
     public Texture3D Image;
+    public Vector2? Clearcoat, Anisotropy;
+    public Vector3? Transmission;
     public bool HasRoughness;
     /// <summary>0 glossy .. 1 matte, in place of the file's roughness.</summary>
     public float Roughness;
@@ -498,7 +500,18 @@ public sealed class Texture3D
 {
     internal readonly Image3D Pixels;
 
-    Texture3D(Image3D pixels) => Pixels = pixels;
+    internal Texture3D(Image3D pixels) => Pixels = pixels;
+
+    /// <summary>Decode color and matching separate opacity map. Red channel supplies linear coverage.</summary>
+    public static Texture3D DecodeWithAlpha(byte[] color, byte[] mask)
+    {
+        var rgb = Scene3D.DecodeImage(color);
+        var alpha = Scene3D.DecodeImage(mask);
+        if (rgb == null || alpha == null || rgb.Width != alpha.Width || rgb.Height != alpha.Height)
+            throw new ArgumentException("Color and opacity maps must decode at identical dimensions.");
+        for (int i = 0; i < rgb.Rgba.Length; i += 4) rgb.Rgba[i + 3] = alpha.Rgba[i];
+        return new Texture3D(rgb);
+    }
 
     /// <summary>From encoded bytes (PNG, JPEG, WebP); null when they are not an image.</summary>
     public static Texture3D Decode(byte[] encoded)
@@ -521,9 +534,17 @@ public sealed class Texture3D
     public int Height => Pixels.Height;
 }
 
-/// <summary>A node's own transform: translation, rotation, scale.</summary>
+/// <summary>Fixed glTF weight storage matching shared vertex shader.</summary>
+[System.Runtime.CompilerServices.InlineArray(8)]
+internal struct MorphWeights3D
+{
+    float _first;
+}
+
+/// <summary>Local translation, rotation, scale and morph weights.</summary>
 internal struct NodeTransform
 {
+    public MorphWeights3D Morph;
     public Vector3 T;
     public Quaternion R;
     public Vector3 S;
@@ -836,6 +857,7 @@ internal static class Math3D
 /// </summary>
 internal struct RenderItem
 {
+    public MorphWeights3D[] Morph;
     public InstancedMesh3D Batch;
     public Scene3D Scene;
     public Matrix4x4[] Pose;
@@ -1233,6 +1255,8 @@ internal sealed class RenderTarget
     /// <summary>GL: made for bloom (a half-float scene, then the passes after it, in <see cref="Post"/>).</summary>
     public bool Hdr;
     public object Post;
+    public object Behind;
+    public bool BehindHdr;
     /// <summary>The objects of a renderer other than GL (Vulkan, Metal), null on GL.</summary>
     public object Native;
     public int Width, Height;

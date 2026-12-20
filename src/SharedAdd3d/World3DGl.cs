@@ -1,0 +1,514 @@
+#if OPENTK || BROWSER || WPF || WINDOWS
+#nullable enable
+using System.Numerics;
+using System.Runtime.InteropServices;
+using SkiaSharp;
+
+namespace DrawnUi.Add3d;
+
+/// <summary>World3D programs only. Texture upload and host composition can still require first draw.</summary>
+public readonly record struct WorldShaderWarmup(int Ready,int Total,bool Parallel,bool Complete);
+
+/// <summary>World-space point source. Color is linear. Radius is finite and positive.</summary>
+[StructLayout(LayoutKind.Sequential, Pack=4)]
+public readonly record struct PointLight3D(Vector3 Position, Vector3 Color, float Intensity, float Radius);
+
+/// <summary>Depth-tested additive billboard. Direction is parent-local, zero is omnidirectional.</summary>
+public readonly record struct Glow3D(Vector3 Color, float Intensity=1, float Size=1,
+    float MinPixels=0, float FadeStart=100, float MaxDistance=150, Vector3 Direction=default, float Power=1)
+{
+    public Glow3D() : this(Vector3.One) { }
+}
+
+/// <summary>Animated perspective fog. World units, linear light colors and wind in units/second.</summary>
+public readonly record struct VolumetricFog3D(float Density=.028f,float BaseHeight=0,float HeightFalloff=.24f,
+    float Start=4,float Strength=1,Vector3? Color=null,Vector3? SunColor=null,Vector3 Offset=default,
+    Vector3? Wind=null,float Scale=22,float Variation=.86f,float Distance=140,int Steps=12,int Divisor=2,
+    float LightScatter=.55f)
+{
+    public VolumetricFog3D():this(Density:.028f){}
+}
+
+/// <summary>Opt-in GL finish. Bloom threshold in display RGB, focus in world units, blur in pixels, exposure in stops.</summary>
+public readonly record struct PostProcessing3D(float Bloom=0, float Threshold=.8f, float FocusDistance=10,
+    float FocusRange=4, float BlurPixels=0, float Exposure=0, float Contrast=1, float Saturation=1,
+    Vector3? Balance=null)
+{
+    public PostProcessing3D():this(Bloom:0) {}
+}
+
+/// <summary>GPU rain above horizontal impact plane. Distances are world units, wind is XZ velocity.</summary>
+public readonly record struct Rain3D(int Count=5600,uint Seed=37,float HalfWidth=18,float HalfDepth=22,
+    float Height=12,Vector2? Wind=null,float FallSpeed=12,float Shutter=.016f,float Width=.014f,
+    float RippleRadius=.14f,Vector4? Color=null)
+{
+    public Rain3D():this(Count:5600){}
+}
+
+/// <summary>Local-space repeating GPU emitter. Extent and Spread are half-ranges. Aspect is height/width.</summary>
+public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 Velocity,Vector3 Spread,
+    Vector3 Acceleration,float Lifetime,float StartSize,float EndSize,Vector4 Color,
+    float Aspect=1,uint Seed=1,bool Additive=false);
+
+/// <summary>Experimental Windows and browser OpenGL bridge. Create, draw and dispose on same GL thread
+/// with same context current. Dispose before tearing down context. Requires native World3D v1.</summary>
+public sealed unsafe class World3DGl : IDisposable
+{
+    const string Dll = "drawnui_add3d";
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+#if WPF || (WINDOWS && !OPENTK)
+    static extern ulong dui_world_create_angle_v1();
+#else
+    static extern ulong dui_world_create_v1();
+#endif
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
+
+    /// <summary>Advance shader preparation on current GL context. Call once per paint until complete, before rendering.</summary>
+    public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false)
+    {
+        Check();
+        uint* p=stackalloc uint[3];
+        uint state=dui_world_warmup_v1(_id,screenReflections?2u:0u,p);
+        if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GL context and shader log.");
+        return new((int)p[0],(int)p[1],p[2]!=0,state==2);
+    }
+
+    /// <summary>Release pending GL links on owning context. Completed programs remain cached.</summary>
+    public void CancelShaderWarmup()
+    {
+        Check();
+        if(dui_world_warmup_v1(_id,1,null)==0)throw new InvalidOperationException("World3D context unavailable.");
+    }
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_free_v1(ulong id);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_mesh_v1(ulong id, int n, Vector3* p, Vector3* normals, Vector2* uv,
+        uint* indices, int count, float* parameters, int copies);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_frame_v1(ulong id, int width, int height, Matrix4x4* transforms, int count, float* frame);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_light_v1(ulong id, float* input, int size, int steps);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_capture_v1(ulong id, int kind, int* indices, int count, float* input, int size, int budget);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_receiver_v1(ulong id, int index, int planar, float probe);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_stats_v1(ulong id, ulong* output);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_map_v1(ulong id,int index,int slot,int width,int height,byte* rgba,int length,int repeat);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_wet_v1(ulong id,int index,float* parameters);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_panorama_v1(ulong id, int width, int height, float* pixels, byte* rgba,
+        int side, float exposure, float peak);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_surface_v1(ulong id, int index, float reflection, float exposure, float cutoff, uint flags);
+
+    /// <summary>Set reflection cube from 2:1 Radiance panorama. Returns matching display texture
+    /// for optional unlit sky. Peak limits reflected radiance before shared-range packing.</summary>
+    public Texture3D SetEnvironmentHdr(byte[] hdr, float exposure = 1, int side = 256, float peak = 8)
+    {
+        Check();
+        var (at, w, h) = EnvReader.Header(hdr);
+        if (h < 8 || h > 2048 || w != 2*h) throw new ArgumentException("Expected 2:1 HDR, maximum 4096 x 2048.");
+        var rgb = new float[w*h*3];
+        for (int y = 0; y < h; y++) at = EnvReader.Scanline(hdr, at, w, rgb, y*w*3);
+        var rgba = new byte[w*h*4];
+        fixed (float* src = rgb)
+        fixed (byte* dst = rgba)
+            if (dui_world_panorama_v1(_id,w,h,src,dst,side,exposure,peak) == 0)
+                throw new ArgumentException("Invalid cube side (16..512), exposure or peak (1..64).");
+        return new Texture3D(new Image3D { Width=w, Height=h, Rgba=rgba });
+    }
+
+    /// <summary>Configure whole material group. Environment reflection is independent of screen reflections.
+    /// Positive exposure enables filmic tone mapping.</summary>
+    public void SetSurface(int index, float reflection = 0, float exposure = 0, float alphaCutoff = 0,
+        bool doubleSided = false, bool unlit = false, bool receivesShadow = true, bool castsShadow = true, bool alphaBlend = false)
+    {
+        Check();
+        uint flags = (doubleSided?1u:0) | (unlit?2u:0) | (receivesShadow?4u:0) | (castsShadow?8u:0) | (alphaBlend?16u:0);
+        if (dui_world_surface_v1(_id,index,reflection,exposure,alphaCutoff,flags)==0)
+            throw new ArgumentException("Invalid group, reflectivity, exposure or alpha cutoff.");
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_points_v1(ulong id, PointLight3D* lights, int count);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_glow_v1(ulong id, int parent, float* settings);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_glow_tints_v1(ulong id, int first, Vector4* colors, int count);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_finish_v1(ulong id, float* settings);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_tint_v1(ulong id, int index, float* rgba);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_particles_v1(ulong id,int parent,int count,uint seed,float* settings);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_particle_state_v1(ulong id,int index,float* settings);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_rain_v1(ulong id,int count,uint seed,float* parameters);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_rain_state_v1(ulong id,int index,float* parameters);
+
+    public int AddRain(Vector3 center,in Rain3D rain)
+    {
+        Check();
+        var c=rain.Color??new Vector4(.78f,.87f,1,.42f);
+        var wind=rain.Wind??new Vector2(1.6f,.35f);
+        float* data=stackalloc float[]{center.X,center.Y,center.Z,rain.HalfWidth,rain.HalfDepth,
+            rain.Height,wind.X,wind.Y,rain.FallSpeed,rain.Shutter,rain.Width,rain.RippleRadius,c.X,c.Y,c.Z,c.W};
+        uint handle=dui_world_rain_v1(_id,rain.Count,rain.Seed,data);
+        if(handle==0)throw new ArgumentException("Invalid rain settings.");
+        return (int)handle-1;
+    }
+
+    /// <summary>Scroll along +Z and supply its speed to align streaks. Intensity zero disables drawing.</summary>
+    public void SetRainState(int index,Vector3 center,float seconds,float intensity=1,float scroll=0,float speed=0)
+    {
+        Check();
+        float* data=stackalloc float[]{center.X,center.Y,center.Z,seconds,intensity,scroll,speed};
+        if(dui_world_rain_state_v1(_id,index,data)==0)throw new ArgumentException("Invalid rain state.");
+    }
+
+    public int AddParticles(Vector3 origin,in ParticleSystem3D p,int? parent=null)
+    {
+        Check();
+        var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
+        float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
+            a.X,a.Y,a.Z,p.Lifetime,p.StartSize,p.EndSize,p.Aspect,c.X,c.Y,c.Z,c.W,p.Additive?1:0};
+        if(parent.HasValue && (uint)parent.Value>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(parent));
+        uint handle=dui_world_particles_v1(_id,parent??-1,p.Count,p.Seed,data);
+        if(handle==0)throw new ArgumentException("Invalid particle settings.");
+        return (int)handle-1;
+    }
+
+    /// <summary>Use simulation time to freeze during pause. Negative time follows renderer clock.</summary>
+    public void SetParticleState(int index,Vector3 origin,float seconds,float opacity=1)
+    {
+        Check();
+        float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,seconds,opacity};
+        if(dui_world_particle_state_v1(_id,index,data)==0)throw new ArgumentException("Invalid particle state.");
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_ambient_v1(ulong id,float* settings);
+
+    /// <summary>Call after SetLighting. Scale environment reflections and tint any active atmosphere.</summary>
+    public void SetEnvironmentLight(float intensity,Vector3 haze,Vector3 sunHaze)
+    {
+        Check();
+        float* data=stackalloc float[]{intensity,haze.X,haze.Y,haze.Z,sunHaze.X,sunHaze.Y,sunHaze.Z};
+        if(dui_world_ambient_v1(_id,data)==0)throw new ArgumentException("Invalid environment light.");
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_object_motion_v1(ulong id,int index,int enabled);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_shutter_v1(ulong id,float seconds,int reset);
+
+    /// <summary>Mark moving opaque mesh instance. Uses projected velocity relative to camera.</summary>
+    public void SetObjectMotion(int index,bool enabled=true)
+    {
+        Check();
+        if(dui_world_object_motion_v1(_id,index,enabled?1:0)==0)
+            throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    float shutter;
+    /// <summary>Exposure in seconds. Zero disables blur. Reset on cuts and teleports.</summary>
+    public void SetShutter(float seconds,bool resetHistory=false)
+    {
+        Check();
+        if(dui_world_shutter_v1(_id,seconds,resetHistory?1:0)==0)
+            throw new ArgumentOutOfRangeException(nameof(seconds));
+        shutter=seconds;
+    }
+    public void ResetMotionHistory()=>SetShutter(shutter,true);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_volume_v1(ulong id,float* parameters);
+
+    /// <summary>Set null to disable. Independent of SetLighting analytical haze.</summary>
+    public void SetVolumetricFog(VolumetricFog3D? settings)
+    {
+        Check();
+        var f=settings.GetValueOrDefault();
+        var c=f.Color??new Vector3(.4f,.5f,.59f);
+        var sun=f.SunColor??new Vector3(.32f,.26f,.17f);
+        var offset=f.Offset;
+        var wind=f.Wind??new Vector3(1,0,.3f);
+        float* data=stackalloc float[]{f.Density,f.BaseHeight,f.HeightFalloff,f.Start,f.Strength,
+            c.X,c.Y,c.Z,sun.X,sun.Y,sun.Z,offset.X,offset.Y,offset.Z,wind.X,wind.Y,wind.Z,
+            f.Scale,f.Variation,f.Distance,f.Steps,f.Divisor,f.LightScatter};
+        if(dui_world_volume_v1(_id,settings.HasValue?data:null)==0)
+            throw new ArgumentException("Nonfinite volumetric fog settings.");
+    }
+
+    public void SetPostProcessing(PostProcessing3D? settings)
+    {
+        Check();
+        var f=settings.GetValueOrDefault();
+        var b=f.Balance??Vector3.One;
+        float* data=stackalloc float[] { f.Bloom,f.Threshold,f.FocusDistance,f.FocusRange,f.BlurPixels,
+            f.Exposure,f.Contrast,f.Saturation,b.X,b.Y,b.Z };
+        if(dui_world_finish_v1(_id,settings.HasValue?data:null)==0)
+            throw new ArgumentException("Invalid post processing settings.");
+    }
+
+    /// <summary>Linear color multiplier on one mesh instance.</summary>
+    public void SetTint(int index,Vector4 rgba)
+    {
+        Check();
+        if(dui_world_tint_v1(_id,index,(float*)&rgba)==0)
+            throw new ArgumentException("Invalid tint or mesh index.");
+    }
+
+    /// <summary>Replace active list. First 12 valid lights contribute to metallic-roughness surfaces.
+    /// Empty span clears all points. Submit world coordinates even for moving parents.</summary>
+    public void SetPointLights(ReadOnlySpan<PointLight3D> lights)
+    {
+        Check();
+        fixed (PointLight3D* data=lights)
+            if (dui_world_points_v1(_id,data,lights.Length)==0)
+                throw new InvalidOperationException("World3D point light update failed.");
+    }
+
+    /// <summary>Attach to mesh instance or world. Returned glow index is independent of Transforms.</summary>
+    public int AddGlow(Vector3 position, in Glow3D glow, int? parent=null)
+    {
+        Check();
+        if (parent.HasValue && (uint)parent.Value >= (uint)Count)
+            throw new ArgumentOutOfRangeException(nameof(parent));
+        var c=glow.Color;
+        var d=glow.Direction;
+        float* settings=stackalloc float[] {position.X,position.Y,position.Z,c.X,c.Y,c.Z,glow.Intensity,
+            glow.Size,glow.MinPixels,glow.FadeStart,glow.MaxDistance,d.X,d.Y,d.Z,glow.Power};
+        uint index=dui_world_glow_v1(_id,parent??-1,settings);
+        if (index==0) throw new ArgumentException("Invalid glow settings or glow budget exceeded.");
+        return (int)index-1;
+    }
+
+    /// <summary>Update consecutive glows in one call. RGB is linear, W is intensity. Zero intensity hides.</summary>
+    public void SetGlowTints(int first, ReadOnlySpan<Vector4> tints)
+    {
+        Check();
+        fixed (Vector4* data=tints)
+            if (dui_world_glow_tints_v1(_id,first,data,tints.Length)==0)
+                throw new ArgumentException("Invalid glow range or non-finite or negative tint.");
+    }
+
+    public enum Map { Base, Normal, MetalRoughness, AmbientOcclusion, Emissive, Wear }
+
+    /// <summary>Copy RGBA once per material group. Replacements must preserve dimensions and wrapping.</summary>
+    public void SetMap(int index, Map slot, Texture3D texture, bool repeat = true)
+    {
+        Check();
+        ArgumentNullException.ThrowIfNull(texture);
+        var bytes = texture.Pixels.Rgba;
+        fixed (byte* p = bytes)
+            if (dui_world_map_v1(_id,index,(int)slot,texture.Width,texture.Height,p,bytes.Length,repeat ? 1 : 0) == 0)
+                throw new ArgumentException("Invalid group, slot or incompatible texture.");
+    }
+
+    /// <summary>Wear map alpha controls moisture. Strength zero restores dry material.</summary>
+    public void SetWetness(int index, float strength, float roughness = .1f, float darkening = .3f,
+        float flatten = .7f, Vector2? repeat = null)
+    {
+        Check();
+        var tile = repeat ?? Vector2.One;
+        float* p = stackalloc float[] {strength,roughness,darkening,flatten,tile.X,tile.Y};
+        if (dui_world_wet_v1(_id,index,p) == 0) throw new ArgumentException("Expected wear map and finite parameters.");
+    }
+
+    public readonly record struct FrameStats(ulong Visible, ulong Batches, ulong ShadowBatches, ulong ScreenBatches,
+        ulong PlanarBatches, ulong ProbeFaces, ulong ProbeBatches, ulong Triangles);
+
+    /// <summary>Optional diagnostic call. Does not read GPU pixels.</summary>
+    public FrameStats Stats
+    {
+        get
+        {
+            Check();
+            ulong* data = stackalloc ulong[8];
+            if (dui_world_stats_v1(_id,data)==0) throw new InvalidOperationException();
+            return new(data[0],data[1],data[2],data[3],data[4],data[5],data[6],data[7]);
+        }
+    }
+
+    /// <summary>Lighting colors are linear. Zero shadow size or density disables respective effect.</summary>
+    public void SetLighting(Vector3 sun, Vector3 radiance, Vector3 sky, Vector3 ground, Vector3 clear,
+        int shadowSize=0, float span=10, Vector3 center=default, float density=0, float falloff=.018f,
+        float shaftStrength=0, int shaftSamples=0)
+    {
+        Check();
+        if (shadowSize != 0 && (shadowSize < 64 || shadowSize > 4096 || !BitOperations.IsPow2(shadowSize)))
+            throw new ArgumentOutOfRangeException(nameof(shadowSize), "Use 0 or power of 2 from 64 to 4096.");
+        float* data = stackalloc float[] {sun.X,sun.Y,sun.Z,radiance.X,radiance.Y,radiance.Z,sky.X,sky.Y,sky.Z,
+            ground.X,ground.Y,ground.Z,clear.X,clear.Y,clear.Z,span,center.X,center.Y,center.Z,density,falloff,shaftStrength};
+        if (dui_world_light_v1(_id,data,shadowSize,shaftSamples)==0) throw new ArgumentException("Invalid lighting or shadow bounds.");
+    }
+
+    /// <summary>Applies to whole copy group sharing material. Set reflection above zero at registration for SSR.</summary>
+    public void SetReceiver(int index, bool planar, float probe=0)
+    {
+        Check();
+        if (!float.IsFinite(probe) || dui_world_receiver_v1(_id,index,planar ? 1 : 0,probe)==0)
+            throw new ArgumentException("Invalid receiver index or strength.");
+    }
+
+    /// <summary>Choose reflected instance indices. Empty selection disables planar capture.</summary>
+    public void SetPlane(ReadOnlySpan<int> indices, float y=0, int divisor=2)
+    {
+        Check();
+        float* data = stackalloc float[] {y,0,0,0};
+        fixed(int* p=indices)
+            if (dui_world_capture_v1(_id,0,p,indices.Length,data,divisor,0)==0)
+                throw new ArgumentException("Invalid plane, selection or divisor.");
+    }
+
+    /// <summary>Replace local cubemap. Avoid changing selection each frame. Empty selection disables probe.</summary>
+    public void SetProbe(ReadOnlySpan<int> indices, Vector3 center, float radius, int size=64, int facesPerFrame=2)
+    {
+        Check();
+        float* data = stackalloc float[] {center.X,center.Y,center.Z,radius};
+        fixed(int* p=indices)
+            if (dui_world_capture_v1(_id,1,p,indices.Length,data,size,facesPerFrame)==0)
+                throw new ArgumentException("Invalid probe or selection.");
+    }
+
+    readonly GRContext _context;
+    readonly int _thread = Environment.CurrentManagedThreadId;
+    ulong _id;
+    SKImage? _image;
+    uint _texture;
+    bool _msaa;
+    public int Count { get; private set; }
+
+    public World3DGl(GRContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        if ((!OperatingSystem.IsWindows() && !OperatingSystem.IsBrowser()) || context.Backend != GRBackend.OpenGL)
+            throw new PlatformNotSupportedException("World3DGl requires Windows OpenGL or browser WebGL2.");
+        _context = context;
+#if WPF || (WINDOWS && !OPENTK)
+        _id = dui_world_create_angle_v1();
+        if (_id == 0) throw new PlatformNotSupportedException("World3D requires current ANGLE ES 3 context.");
+#else
+        _id = dui_world_create_v1();
+#endif
+        if (_id == 0) throw new InvalidOperationException("No current OpenGL context.");
+    }
+
+    void Check()
+    {
+        ObjectDisposedException.ThrowIf(_id == 0, this);
+        if (_thread != Environment.CurrentManagedThreadId)
+            throw new InvalidOperationException("Use World3DGl on its creating thread.");
+    }
+
+    /// <summary>Copy immutable indexed geometry once. Returns first matrix index for this group.</summary>
+    public int Add(Mesh3D mesh, Vector3 linearRgb, int copies = 1, float metallic = 0, float roughness = .5f,
+        float coat = 0, float coatRoughness = .1f, float reflection = 0)
+    {
+        Check();
+        ArgumentNullException.ThrowIfNull(mesh);
+        if (copies < 1 || copies > 1_000_000 - Count) throw new ArgumentOutOfRangeException(nameof(copies));
+        int n = mesh.Positions.Count;
+        if (n != mesh.Normals.Count || (mesh.Uvs.Count != 0 && mesh.Uvs.Count != n))
+            throw new ArgumentException("Mismatched mesh streams.", nameof(mesh));
+        float* args = stackalloc float[] {linearRgb.X,linearRgb.Y,linearRgb.Z,metallic,roughness,coat,coatRoughness,reflection};
+        fixed (Vector3* pos = CollectionsMarshal.AsSpan(mesh.Positions), norm = CollectionsMarshal.AsSpan(mesh.Normals))
+        fixed (Vector2* uv = CollectionsMarshal.AsSpan(mesh.Uvs))
+        fixed (uint* idx = CollectionsMarshal.AsSpan(mesh.Indices))
+            if (dui_world_mesh_v1(_id,n,pos,norm,uv,idx,mesh.Indices.Count,args,copies) == 0)
+                throw new ArgumentException("Invalid mesh, material or GL context.");
+        int first = Count;
+        Count += copies;
+        return first;
+    }
+
+    /// <summary>Borrow GPU image until next Render or Dispose. Do not dispose or cache returned image.
+    /// Matrices use System.Numerics row-vector layout in registration order.</summary>
+    public SKImage Render(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms,
+        float seconds = 0, bool msaa = true, bool screenReflections = false)
+    {
+        Check();
+        if (transforms.Length != Count || Count == 0) throw new ArgumentException("Provide one matrix per copy.");
+        if (width <= 0 || height <= 0 || width > 16384 || height > 16384) throw new ArgumentOutOfRangeException(nameof(width));
+        var eye = camera.Position;
+        var aim = camera.LookAt;
+        float* args = stackalloc float[] {eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,
+            camera.Far,seconds,msaa ? 1 : 0,screenReflections ? 1 : 0};
+        _context.Flush();
+        if (_image != null && (_image.Width != width || _image.Height != height || msaa != _msaa))
+        {
+            _image.Dispose();
+            _image = null;
+        }
+        uint tex;
+        try
+        {
+            fixed (Matrix4x4* data = transforms)
+                tex = dui_world_frame_v1(_id,width,height,data,Count,args);
+        }
+        finally { _context.ResetContext(); }
+        if (tex == 0) throw new InvalidOperationException("World3D frame failed. Check camera, transforms and GL context.");
+        if (_image == null || tex != _texture)
+        {
+            _image?.Dispose();
+            using var backend = new GRBackendTexture(width,height,false,new GRGlTextureInfo(0x0DE1,tex,0x8058));
+            _image = SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Opaque)
+                ?? throw new InvalidOperationException("Cannot wrap World3D GL texture.");
+            _texture = tex;
+            _msaa = msaa;
+        }
+        return _image;
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_abandon_v1(ulong id);
+
+    // Retire CPU state only after context loss. Never reuse GL names in replacement context.
+    internal void Abandon()
+    {
+        if (_id == 0) return;
+        Check();
+        _image?.Dispose();
+        _image = null;
+        if (dui_world_abandon_v1(_id) == 0) throw new InvalidOperationException("Invalid World3D handle.");
+        _id = 0;
+    }
+
+    public void Dispose()
+    {
+        if (_id == 0) return;
+        Check();
+        _context.Flush();
+        _image?.Dispose();
+        _image = null;
+        if (dui_world_free_v1(_id) == 0) throw new InvalidOperationException("Restore original GL context before disposal.");
+        _id = 0;
+        _context.ResetContext();
+    }
+}
+
+#endif
