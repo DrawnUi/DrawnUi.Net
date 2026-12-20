@@ -492,7 +492,14 @@ namespace DrawnUi.Controls
             try
             {
                 //show root view, hopefully behind the stack :)
-                RevealNavigationView(GetRootView(tab));
+                var root = GetRootView(tab);
+                RevealNavigationView(root);
+                if (root != null)
+                {
+                    TopView = root.View;
+                    ActiveView = root;
+                    PreviousVisibleView = root;
+                }
 
                 stack = GetNavigationStack(tab);
                 foreach (var subView in stack.ToList())
@@ -500,6 +507,7 @@ namespace DrawnUi.Controls
                     //todo send disappearing
                     SendOnDisappearing(subView.View);
                     RemoveSubView(subView.View);
+                    subView.View.SendOnRemoved();
                     if (!subView.Preserve)
                         subView.View.Dispose();
                 }
@@ -741,11 +749,6 @@ namespace DrawnUi.Controls
         {
             await SemaphoreNavigationStack.WaitAsync();
 
-            if (IsApplyingIdex)
-                return;
-
-            IsApplyingIdex = true;
-
             try
             {
                 while (NavigationBusy)
@@ -755,38 +758,31 @@ namespace DrawnUi.Controls
 
                 NavigationBusy = true;
 
-                OrderedIndex applyMe = null;
-                var index = new OrderedIndex(-1, false);
-                while (index != null)
+                // indices that arrive while one is being applied (an animated tab switch takes a while) are applied
+                // after it: the last one asked for always wins, the ones in between are skipped
+                while (true)
                 {
+                    OrderedIndex applyMe = null;
+                    OrderedIndex index;
+                    while ((index = _queue.Pop()) != null)
+                    {
+                        if (index.Index >= 0)
+                            applyMe = index;
+                    }
+
+                    if (applyMe == null)
+                        break;
+
+                    IsApplyingIdex = true;
                     try
                     {
-                        index = _queue.Pop();
-
-                        if (index != null && index.Index >= 0)
-                        {
-                            applyMe = index;
-                            //await Dispatcher.DispatchAsync(() => ApplySelectedIndex(index));
-                            //    .WithCancellation(cancel.Token);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        IsApplyingIdex = false;
-                        Trace.WriteLine(e);
+                        await ApplySelectedIndex(applyMe);
                     }
                     finally
                     {
                         IsApplyingIdex = false;
                     }
                 }
-
-                if (applyMe != null)
-                {
-                    await ApplySelectedIndex(applyMe);
-                }
-
-                applyMe = null;
             }
             catch (Exception e)
             {
@@ -797,6 +793,13 @@ namespace DrawnUi.Controls
                 NavigationBusy = false;
                 _processing = false;
                 SemaphoreNavigationStack.Release();
+            }
+
+            // an index pushed between the last check and clearing _processing found it still set: pick it up
+            if (_queue.Count > 0 && !_processing)
+            {
+                _processing = true;
+                _ = ProcessIndexBufferAsync();
             }
         }
 
@@ -1052,6 +1055,9 @@ namespace DrawnUi.Controls
                 NavigationStackEntry? previousVisibleView = PreviousVisibleView;
                 TopView = newVisibleView.View;
 
+                // the page being popped: taken down once below, whichever path shows the new top
+                var popped = IsPopping ? previousVisibleView : null;
+
                 void OnViewLoaded(SkiaControl loadedView)
                 {
                     if (IsRendered || !FirstViewAppeared)
@@ -1146,13 +1152,17 @@ namespace DrawnUi.Controls
 
                                 SetNewVisibleViewAsOneVisible();
 
-                                if (IsPopping)
+                                if (IsPopping && popped != null)
                                 {
-                                    RemoveSubView(previousVisibleView.View);
+                                    RemoveSubView(popped.View);
                                     PreviousVisibleView = null;
+                                    UnloadView(popped);
+                                    popped = null;
                                 }
-
-                                UnloadView(previousVisibleView);
+                                else
+                                {
+                                    UnloadView(previousVisibleView);
+                                }
                             }
                             catch (Exception e)
                             {
@@ -1195,6 +1205,18 @@ namespace DrawnUi.Controls
                         //no previous view, just show top view
                         SetNewVisibleViewAsOneVisible();
                     }
+
+                    // a pop without animation (or one whose page could not draw) takes the popped page down at once,
+                    // as the animated pop does
+                    if (popped != null)
+                    {
+                        RemoveSubView(popped.View);
+                        IsPopping = true;
+                        UnloadView(popped);
+                    }
+
+                    IsPushing = false;
+                    IsPopping = false;
 
 
                     PreviousVisibleView = newVisibleView;
@@ -1264,6 +1286,7 @@ namespace DrawnUi.Controls
             if (IsPopping)
             {
                 SendOnDisappearing(view.View);
+                view.View.SendOnRemoved();
                 if (!view.Preserve && view.View is IDisposable disposable)
                 {
                     DisposeObject(disposable);

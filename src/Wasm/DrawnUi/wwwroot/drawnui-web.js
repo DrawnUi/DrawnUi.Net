@@ -451,6 +451,19 @@ function detachGestureGuard() {
 }
 
 /**
+ * The canvas draws its own selection and menus in every gesture mode: a long press never starts the browser's
+ * text selection or callout on it.
+ * @param {string} elementId canvas element id
+ */
+export function applyNoSelect(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.style.userSelect = 'none';
+    el.style.webkitUserSelect = 'none';
+    el.style.webkitTouchCallout = 'none';
+}
+
+/**
  * Apply gesture CSS to the canvas (and page) based on the DrawnUI Canvas.Gestures mode.
  * @param {string} elementId canvas element id
  * @param {boolean} lock true = GesturesMode.Lock, false = GesturesMode.Enabled
@@ -478,8 +491,6 @@ export function applyGestureStyle(elementId, lock) {
     }
 
     if (lock) {
-        el.style.userSelect = 'none';
-        el.style.webkitUserSelect = 'none';
         document.documentElement.style.overscrollBehavior = 'none';
         document.body.style.overscrollBehavior = 'none';
 
@@ -488,8 +499,6 @@ export function applyGestureStyle(elementId, lock) {
         _gestureGuardHandler = e => e.preventDefault();
         el.addEventListener('touchmove', _gestureGuardHandler, { passive: false });
     } else {
-        el.style.userSelect = '';
-        el.style.webkitUserSelect = '';
         document.documentElement.style.overscrollBehavior = '';
         document.body.style.overscrollBehavior = '';
         detachGestureGuard();

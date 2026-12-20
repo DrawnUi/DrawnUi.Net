@@ -221,6 +221,43 @@ public class DrawnSwapChainPanel : SwapChainPanel
 		glesContext?.DestroySurface();
 	}
 
+	internal Canvas? OwnerCanvas { get; set; }
+
+	private bool PrepareWindowSurface()
+	{
+		// Keep existing resize probe for embedded views and workers that cannot read XAML bounds.
+		if (DrawInBackground || OwnerCanvas?.IsPageSizedCanvas != true)
+		{
+			glesContext.SwapBuffers();
+			return true;
+		}
+
+		var width = Math.Round(ActualWidth * RealDpi);
+		var height = Math.Round(ActualHeight * RealDpi);
+		if (width <= 0 || height <= 0)
+			return false;
+
+		glesContext.GetSurfaceDimensions(out var w, out var h);
+		if (w == width && h == height)
+			return true;
+
+		// ANGLE normally resizes after presenting. Rebind only the window surface
+		// so the first present at this size contains a complete draw.
+		if (!glesContext.ReleaseCurrent())
+			return glesContext.SwapBuffers();
+
+		DestroyRenderSurface();
+		EnsureRenderSurface();
+		if (!glesContext.HasSurface)
+			return false;
+
+		glesContext.MakeCurrent();
+		OpenGles.BindFramebuffer(OpenGles.GL_FRAMEBUFFER, 0);
+		(this as SKSwapChainPanelRetained)?.GRContext?.ResetContext();
+		glesContext.GetSurfaceDimensions(out w, out h);
+		return (w == width && h == height) || glesContext.SwapBuffers();
+	}
+
 	private void RenderFrame()
 	{
 		if (inFrame)
@@ -243,10 +280,8 @@ public class DrawnSwapChainPanel : SwapChainPanel
 		if (pendingSizeChange)
 		{
 			pendingSizeChange = false;
-			if (!EnableRenderLoop)
-			{
-				glesContext.SwapBuffers();
-			}
+			if (!EnableRenderLoop && !PrepareWindowSurface())
+				return;
 		}
 		glesContext.GetSurfaceDimensions(out var width, out var height);
 		glesContext.SetViewportSize(width, height);
