@@ -172,3 +172,13 @@ Use PowerShell 7 and run dev/check-add3d-api.ps1 -RequireWorld -AppleOutput <pat
 - Android BV8800 at 1080×2144, combined workload with moving object and static camera. MAUI .NET 10 before 15.37/15.38 FPS. Omitting unused transient depth alone 15.42/15.38 FPS. Also skipping identity camera reprojection 15.78/15.72 FPS. Rust with depth change 15.73/15.75 FPS, then 16.07/16.07. Repeated 16-second windows per build. Both medians ~65.47 ms. p95 stayed near 87.3 ms MAUI and 65.55 ms Rust. PSS varied, no measured memory win. Timings cover separate Android presentation layers, not CPU or GPU isolation.
 - Dynamic captures retain 11/11 warm-up and scene counters. Closest pair among 6 before and 6 after averaged 0.62 levels absolute error per RGB channel on downsampled crop. Poses differ. No pixel equality claim.
 - Apple distribution still blocked. Mac agent found default local Apple package missing native GLSL translator, and World requires explicit linking. Managed signature parity alone cannot close packaging gate.
+
+### Android callback versus presentation pacing
+
+Use World3DSmoke and Rust examples/worldcheck/measure.py --pace --seconds 34 maui maui. Android 11 BV8800, full-scale Vulkan combined at 1080×2144. 360 consecutive render-thread intervals per run after warm-up. Median 63.27/63.32 ms, p95 65.25/65.09 ms, max 66.69/66.86 ms. No managed GC collections in either interval. Overlapping SurfaceFlinger activity-window samples 537/541 at 15.74/15.76 FPS, median 65.47 ms and p95 87.30/87.31 ms.
+
+Separate 120-row gfxinfo framestats slice during second run showed DrawStart intervals p95 66.36 ms and FrameCompleted intervals p95 82.20 ms. QueueBufferDuration median 59.74 ms and p95 72.50 ms. Durations overlap GPU work. Do not add them to callback times or attribute all delay to MAUI. TextureView passes through Android UI composition, Rust SurfaceView uses separate layer. Investigate presentation path before changing C# allocation or shader translation. No claim of direct per-frame correlation.
+
+### GL validation
+
+Stationary reprojection bypass keeps heat haze, camera cuts, motion history reset and opaque alpha. Moving-object overlay remains separate. Windows Rust 150 tests and C# OpenTK WorldBridgeTests passed. Release Blazor Isles 1200×720, Chrome Intel Arc D3D11, 563 callbacks with instanced draws in 9991.7 ms, p95 33.3 ms, 0 readbacks during timing and 0 GL errors. No isolated GL speedup claim.

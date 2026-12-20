@@ -28,4 +28,6 @@ Use ANDROID_SERIAL for device selection when multiple devices are connected. Che
 
 Start separately with `--ez lod true` for 5 camera steps. Hidden template contributes no direct draw. Expected triangle counts are 396, 396, 24, 24, 396. Repeat at 3.6 units demonstrates hysteresis.
 
+Start with `--ez pace true` for combined mode without periodic stats logging. After 90 frames it measures 360 render-thread callback intervals and reports median, p95, maximum in milliseconds and GC collection count deltas. Compare against concurrent SurfaceFlinger samples. Callback timing includes scheduling and waits between frames.
+
 Counts represent managed updates. Measure presented FPS separately. Smoke does not simulate device loss.

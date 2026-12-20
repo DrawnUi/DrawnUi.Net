@@ -15,12 +15,13 @@ namespace WorldSmoke;
     MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
-    internal static bool Reflections, Combined, Lod;
+    internal static bool Reflections, Combined, Lod, Pace;
     protected override void OnCreate(Android.OS.Bundle state)
     {
         Reflections=Intent?.GetBooleanExtra("reflections",false)==true;
         Lod=Intent?.GetBooleanExtra("lod",false)==true;
-        Combined=Intent?.GetBooleanExtra("combined",false)==true;
+        Pace=Intent?.GetBooleanExtra("pace",false)==true;
+        Combined=Pace || Intent?.GetBooleanExtra("combined",false)==true;
         base.OnCreate(state);
     }
 }
@@ -74,6 +75,10 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
             }
         };
         var ready=scene.WarmUpAsync();
+        // Capture render-thread callback intervals separately from SurfaceFlinger.
+        // Record timestamps only during measurement. Sort and log after last sample.
+        var ticks = MainActivity.Pace ? new long[361] : null;
+        int gen0=0, gen1=0, gen2=0;
         int frames=0;
         scene.Frame=(s,t)=>{
             if(MainActivity.Lod)
@@ -90,7 +95,22 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
             {
                 s.SimulationTime=frames/60f;
                 s.Transforms[1]=Matrix4x4.CreateTranslation(0,.20f,.34f)*Matrix4x4.CreateRotationY(frames*.022f);
-                if(ready.IsCompletedSuccessfully && ++frames%30==1)
+                if(ready.IsCompletedSuccessfully && ticks != null && frames >= 90 && frames < 90+ticks.Length)
+                {
+                    int i=frames-90;
+                    if(i==0) {gen0=GC.CollectionCount(0); gen1=GC.CollectionCount(1); gen2=GC.CollectionCount(2);}
+                    ticks[i]=System.Diagnostics.Stopwatch.GetTimestamp();
+                    if(i==ticks.Length-1)
+                    {
+                        var counts=(GC.CollectionCount(0)-gen0,GC.CollectionCount(1)-gen1,GC.CollectionCount(2)-gen2);
+                        double[] intervals=new double[i];
+                        for(int j=0;j<i;j++)
+                            intervals[j]=System.Diagnostics.Stopwatch.GetElapsedTime(ticks[j],ticks[j+1]).TotalMilliseconds;
+                        Array.Sort(intervals);
+                        Android.Util.Log.Info("WorldSmoke",$"callback intervals={i} median={intervals[i/2]:F2} p95={intervals[i*95/100]:F2} max={intervals[i-1]:F2} gc={counts}");
+                    }
+                }
+                if(ready.IsCompletedSuccessfully && ++frames%30==1 && ticks==null)
                     Android.Util.Log.Info("WorldSmoke",$"combined={frames} scale={Add3dSettings.RenderScale} {ready.Result} {s.World!.Stats} size={s.DrawingRect}");
                 s.Update();
                 return;
