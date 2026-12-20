@@ -8,10 +8,10 @@
 
 | # | Checkpoint | Verified progress | Next check |
 | --- | --- | --- | --- |
-| 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Rebuild from clean checkouts with pinned Skia archives and declared dependencies. |
-| 2 | Windows packages and web linking | Local x64 packages contain tested DLL when configured. | Run clean NuGet consumers, ARM64, MAUI Windows and packaged Wasm. |
+| 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Rust clean Windows checkout passed 149 tests. Verify clean .NET checkout using rebuilt bridge. |
+| 2 | Windows packages and web linking | WPF x64 clean NuGet consumer passed. | OpenTK consumer, ARM64, MAUI Windows and packaged Wasm. |
 | 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. World3D present in 10/14 including local Android work. | Integrate 4 Apple MAUI targets and verify feature behavior separately. |
-| **4** | **Android Vulkan** | BV8800 native Rust frame, adaptive run, hot resume and distance fades verified. MAUI .NET 10 Vulkan dial and shadow transition passed. | Verify advanced effects and device loss. |
+| **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Verify real device loss and sustained thermal behavior. Investigate MAUI p95. |
 | **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Integrate Metal changes and verify missing Scan pass. Verify Apple mobile, desktop hosts, React and matched Three.js scenes. |
 
 Assembly counts include separate .NET 9 and 10 targets. Missing World3D targets in Windows integration checkout are iOS and Catalyst on both versions. Mac agent has compiled those separately. Presence checks cover names only. They cannot prove GPU output or performance.
@@ -49,15 +49,15 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 
 | Target | Model and Scene | World3D | Evidence still needed |
 | --- | --- | --- | --- |
-| Rust Windows GL and Emscripten | integrated, 147 library tests | earlier Coast web traces | rerun web after shared edits and merged shaders |
-| Rust Android | existing backend | Vulkan verified on BV8800 | MAUI and pass-specific comparison |
+| Rust Windows GL and Emscripten | integrated, 149 library and 96 Coast tests | earlier Coast web traces | rerun web after shared edits and merged shaders |
+| Rust Android | existing backend | Vulkan verified on BV8800 | Thermal soak and device loss |
 | Rust Apple and Linux | audit separately | M1 rendered Coast on Mac integration branch | C# Metal bridge, Apple mobile and Linux |
 | OpenTK Windows x64 | built | WGL bridge exercised in .NET 10 suite, 10 tests total | clean consumer and device lifetime |
-| WPF Windows x64 | built | .NET 10 accelerated ANGLE smoke, 1/1 warm-up, 2 batches, 396 triangles, 212 colors, width 557 to 657, GL error 0 | teardown, context recreation, device loss and package install |
+| WPF Windows x64 | built | .NET 10 accelerated ANGLE smoke, 1/1 warm-up, 2 batches, 396 triangles, 212 colors, width 557 to 657, GL error 0 | teardown, context recreation and device loss |
 | MAUI Windows | built | ANGLE .NET 9 and 10 compiled | actual WinUI GPU presentation, resume and resize |
 | Blazor .NET 10 | built | earlier Isles and Christmas playback with linked archive | repeat from packaged archive, mobile and Safari |
 | Standalone Wasm .NET 10 | built | API present | link archive, exercise real app |
-| MAUI Android | built | .NET 10 arm64 Vulkan on BV8800 | .NET 9 runtime, device loss and missing render passes |
+| MAUI Android | built | .NET 9 and 10 arm64 Vulkan on BV8800 | Device loss, thermal and p95 checks |
 | MAUI iOS and Catalyst | built | absent | Metal renderer and binding, device verification |
 | OpenTK Mac and Linux | portable managed assembly | Windows/browser runtime guard | native backend and actual desktop tests, independent of Catalyst |
 | React | SkiaModel3D and SkiaScene3D source | no World3D export found | separate CanvasKit integration decision |
@@ -66,8 +66,8 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 
 1. Reconcile branches and establish repeatable builds. Inspect source and binary API inventories separately. Keep Rust first, C# changes and bridge in same patch. Verify a real host before ticking support.
 2. Finish Windows packaging and web linking. Local x64 WPF, OpenTK and MAUI NuGets contain exact tested DLL when packed with Add3DWorldWinX64. Validate package dependencies, ABI version mismatch diagnostics, stock ANGLE, cold load, recreation, cleanup and ARM64. Browser samples still link local archives. Resolve build warnings before distribution. NU1903 was reported for Microsoft.Extensions.Validation 10.0.7 and 10.0.15 in Blazor, NU1902 for Microsoft.Build.Tasks.Git 8.0.0 in MAUI. SDK flags .NET 9 mobile workloads as unsupported.
-3. Reconcile public features. C# bridge covers indexed meshes and copies, maps, clear coat, fog, points, glow, probes, wetness, planar and screen reflections, particles, rain, motion, post and warm-up. Audit gaps including Rust group hierarchy, distant LOD selection, ribbons, scatter, local environment zones and custom material stages. Shared Model/Scene work needs separate clear-coat, glass, animation, pick and codec fixtures across GL, Vulkan and Metal. Windows codec bridge remains optional. Draco pending.
-4. Android Vulkan in progress. Current Rust path has shadows, mirror and shutter/heat pass. Do not assume dynamic probes, selective planar, SSR, object blur, volumetric fog, grading or warm-up from shared shaders. Match passes or explicitly report unavailable capability. Avoid forced GL fallback. Validate C# on same hardware, camera and internal resolution as Rust, with median/p95 frame times, memory and thermal behavior.
+3. Reconcile public features. C# bridge covers indexed meshes and copies, maps, clear coat, fog, points, glow, probes, wetness, planar and screen reflections, particles, rain, motion, post and warm-up. Audit gaps including Rust group hierarchy, ribbons, scatter, local environment zones and custom material stages. Shared Model/Scene work needs separate clear-coat, glass, animation, pick and codec fixtures across GL, Vulkan and Metal. Windows codec bridge remains optional. Draco pending.
+4. Android Vulkan in progress. Combined run below covers primary passes on Android arm64. Confirm device loss recovery, check cold startup and sustained thermal behavior. Keep GPU presentation separate from callback rates.
 5. Apple Metal and dedicated desktop, followed by independent React web coverage. Require sample output, visual fixtures and performance by backend. Compare identical workloads to Three.js before making performance claims.
 
 ## Repeatable checks
@@ -85,9 +85,42 @@ Normal check inspects 14 platform-specific assemblies for public type and select
 ### Android Vulkan follow-up · local integration
 
 - Rust Coast now requests warm-up after configuring first frame. Initial setup still blocked for ~1.03 s. 35 variants completed 4.121 s from scene setup on fresh install, 0.465 s cached. 282 progress ticks, maximum measured gap 23 ms after initial setup. Fresh-install repeats took 3.926 to 4.343 s. Verified 7/35 visible on splash. Black interval remains before first progress. Different pass list from experiment above. No like-for-like cold speedup claim.
-- MAUI .NET 9 and 10 Android add-on assemblies built with World3D symbols. Only .NET 10 executed on BV8800 arm64. WPF and MAUI dial scenes with same geometry and camera, different blue finish, reached 1/1, 2 batches and 396 triangles. WPF x64 209 to 218 colors, width 557 to 657, GL error 0. MAUI used Vulkan canvas device and queue, no pixel readback in bridge. Confirmed moving hand, MSAA off/on, 1080×2145 to 936×1785 and back, hot resume same PID.
+- MAUI .NET 9 and 10 Android add-on assemblies built with World3D symbols. Initial run used .NET 10 on BV8800 arm64. See combined check below for .NET 9. WPF and MAUI dial scenes with same geometry and camera, different blue finish, reached 1/1, 2 batches and 396 triangles. WPF x64 209 to 218 colors, width 557 to 657, GL error 0. MAUI used Vulkan canvas device and queue, no pixel readback in bridge. Confirmed moving hand, MSAA off/on, 1080×2145 to 936×1785 and back, hot resume same PID.
 - Fixed-pose C# shadow check at frames 601 and 901 on BV8800 switched 0 to 2 shadow batches. Bridge now scales default bias to shadow texel size. Stripes disappeared on lit face while hand still casts visible shadow. Check contact on larger scenes separately. OpenTK WorldBridgeTests passed 1/1.
 - Build Rust dev/net-world-android.ps1, pass printed property to dotnet build src/Maui/Tests/World3DSmoke -c Release -f net10.0-android. Clean host outputs when switching native binaries. Incremental build once failed at MauiApplication.n_onCreate. No packaged Android support claim.
 - Mac agent reports .NET 9/10 iOS and Catalyst builds, Catalyst ARM64 native bridge, Isles HUD and Atelier exploded and macro views. 135 Add3D tests passed there. Isolated Skia patch needed for Catalyst. No simulator or physical iPhone run and Scan custom post pass missing. Changes remain on Mac.
 
-**Vulkan capability limits on add3d-alpha.** A compiled World3DGl method does not guarantee Vulkan pass execution. Android renderer currently schedules shadow, mirror, main and camera motion / heat-haze passes. Do not advertise dynamic probe capture, SSR, selective planar SSR, per-object velocity blur, volumetric fog or PostProcessing3D bloom, depth of field and grading on this backend. GL and WebGL2 use separate pass scheduling. Verify each effect with fixed camera and output comparisons.
+**Vulkan capability limits on add3d-alpha.** A compiled World3DGl method does not guarantee Vulkan pass execution. Android now schedules shadow, mirror, main, camera motion, heat haze, object blur, dynamic probes, SSR and selective planar passes. GL and WebGL2 use separate pass scheduling. Verify each effect with fixed camera and output comparisons.
+
+Android Vulkan development update. World3D.post_processing and volumetric_fog use same finish and volume shader sources and uniforms as GL. C# World3DGl.SetPostProcessing and SetVolumetricFog use existing bindings. Verified grading, bloom, focus blur, fog, combination with MSAA on/off and reset in MAUI .NET 10 on BV8800. Bloom uses quarter-size target. Fog and focus blur replay visible depth writers into single-sampled D16. Replay covers standard alpha cutoff but custom fragment discard and polygon offsets can differ. Avoid enabling extra passes without measuring frame time.
+
+On Android Vulkan development builds set ScreenReflections on SkiaWorld3D and reflection on World3DGl.Add. Use SetReceiver(index,true) plus SetPlane for selective planar reflections. For local cubemap call SetSurface(index,reflection:1), SetReceiver(index,false,probe:1), and SetProbe with explicit subject indices. Use SetObjectMotion and SetShutter for opaque standard-vertex objects. ResetMotionHistory on cuts. Camera-depth replay and scratch targets cost bandwidth. D16 precision and custom fragment discard can differ from GL. Probe copies and mipmaps only scheduled faces. Replacing or moving probe abruptly invalidates others. Verified BV8800 MAUI .NET 10, development bridge only.
+
+World3DGl.SetDistantLod(index, template, near, far) exposes Rust Node::set_distant_lod on add3d-alpha. Register both with Add, hide dedicated template using SetVisible(template,false) and keep its transform slot. Supply same local origin. Target uses template base mesh and material at camera distance >= far, keeps that choice until distance < near, and keeps its own transform. ClearDistantLod(index) restores base geometry. Use matching net-world bridge with dui_world_lod_v1 and dui_world_visible_v1. Rebuild native or Wasm bridge before calling. Apple integration separate.
+
+### Android combined workload · BV8800
+
+Arm64 Release, full 1080×2144, 4x MSAA requested, no adaptive resolution. Rust WorldCheck versus MAUI World3DSmoke with combined intent. Same rotating hand and dial, 396 triangles, 11/11 warm-up, 512 px shadows, 2 probe faces, selective planar, SSR, object and camera motion, fog, bloom and focus. SurfaceFlinger presentation timestamps after 5 s warm-up. MAUI uses activity window and Rust uses SurfaceView. These measure host presentation, not GPU duration. PSS is process snapshot including runtime. MAUI smoke disables AOT and trimming.
+
+| Host | Presented FPS, 2 runs | Median ms | p95 ms | Total PSS KiB |
+| --- | --- | --- | --- | --- |
+| Rust | 15.77 / 15.78 | 65.47 | 65.55 / 65.56 | 177103 / 191114 |
+| MAUI .NET 10 | 15.47 / 15.40 | 65.47 | 87.31 / 87.33 | 337486 / 334486 |
+| MAUI .NET 9 | 15.40 / 15.35 | 65.47 | 87.33 / 87.30 | 341545 / 325496 |
+
+First series used cached native Skia 0.153.7 with 0.153.8 bindings. .NET 10, Rust, Rust, .NET 10, then .NET 9 twice. View changes with update count. No thermal controls or fixed phase alignment. At Android default scale 0.8, MAUI .NET 10 presented 23.27 FPS in separate run. Never compare that to full resolution as host speedup. .NET 9 workload warned NETSDK1202. Relaunch with task clearing twice produced 3 independent warm-ups and continued rendering within same .NET 9 process. This does not simulate VK_ERROR_DEVICE_LOST.
+
+### Rebuilding local alpha · Rust 964107c
+
+- Use rust-skia 384c7141d9ce6a944f0e3243e82ac3012ecfee01 as sibling of Rust repo. Match 0.153.8 archive key starting with 384c7141d9ce6a944f0e. Android arm64 Vulkan release URL returned HTTP 404 during check. Run `./dev/skia-binaries.ps1 -Android aarch64-linux-android` with NDK 26, then `./dev/net-world-android.ps1 -TargetDir "$PWD/target/a/android"`. Local ARM64 archive SHA256 was 9334FA306EC0DC609F2E0B6A9B2F436C2CB7EA3DFA6CFB7CDA002562C4C3C36F. Local archive digest identifies this run only. For other cargo builds set SKIA_BINARIES_URL to file URI ending in /target/skia-bin/skia-binaries-{key}.tar.gz.
+- Recreate sibling repos from dev/winit-android and dev/android-activity-null-text instructions. Replayed 3 winit patches and 1 activity patch with git am on Windows. Resulting trees match development checkouts a07f6b67dd01502de10986bdbf436a57764a7404 and d63ff3573b7a16a3ba7d3811fe4f1d9fcbf25d15 respectively.
+- Install matching native bridge when using SetVisible, SetDistantLod or ClearDistantLod. Windows OpenTK regression covers both transitions, invalid indices, hysteresis, restoration and combined passes. WPF .NET 10 resize passed with 218 colors and GL error 0.
+
+### Repeat with matching native Skia 0.153.8
+
+- Clean Rust checkout 964107c, Cargo offline and locked, fresh siblings with patches reapplied, cached Windows archive and fresh target. 149/149 library tests. Integration checkout 96/96 Coast tests.
+- Local NuGet WPF 1.0.0-alpha.964107 consumer outside repo. Only package reference to DrawnUi.Wpf.Add3d. No project or DLL reference. Verified native SHA256 equals Rust output. 217 colors, 557 to 657 resize, GL error 0.
+- Rebuilt ARM64 Skia key 384c7141d9ce6a944f0e. Combined stress scene on BV8800 in Rust, .NET 10, .NET 10, Rust order. Rust 15.76 / 15.80 FPS with p95 65.55 ms. MAUI 15.39 / 15.41 with p95 87.36 / 87.30 ms. Median 65.47 ms all 4 runs. PSS 178367–193673 KiB Rust, 337310–342495 KiB MAUI. Separate aborted sequence excluded after ADB timeout. Timing script in examples/worldcheck/measure.py.
+- Android MAUI .NET 10 LOD fixture produced 396, 396, 24, 24, 396 triangles with 2 visible instances. WorldCheck and World3DSmoke exercise shared passes. No full-scene parity claim for Coast on Android.
+- Same Skia rebuild with .NET 9 returned 15.40 / 15.38 FPS, median 65.47 ms, p95 87.32 / 87.31 ms, PSS 345359 / 329290 KiB. All 5 LOD steps matched .NET 10.
+- Linked fresh Emscripten static bridge into local Blazor Isles Release. Chrome WebGL2 Intel Arc ANGLE D3D11, 1200×720. 583 animation frames with instanced draws over 9991.5 ms, p95 16.9 ms, 0 readPixels calls during measurement, GL error 0 at end. Source-linked run. No packaged Wasm claim.

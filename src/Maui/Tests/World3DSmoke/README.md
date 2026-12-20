@@ -20,6 +20,11 @@ Use ANDROID_SERIAL for device selection when multiple devices are connected. Cle
 - Check blue dial and orange hand with moving pose. WarmUpAsync should report 1/1 ready, 2 batches and 396 triangles.
 - At frames 90 and 180 MSAA toggles off and back on. At 240 and 420 margins resize and restore control.
 - At 540 hand stops above dial under side lighting. Compare frames 601 and 901. Only change at 810 is enabling 512 px shadow map. Expect cast shadow, 2 shadow batches and stable lighting on unoccluded surfaces.
-- Animation resumes at 1080. Background and reopen activity. Verify frame count continues, image remains visible and hand moves.
+- At updates 1080, 1320, 1560 and 1800 compare grayscale, bloom, focus blur and volume fog. At 2040 combine fog and post, at 2280 turn off MSAA, at 2520 return to baseline.
+- At 2760 check screen reflections. From 3000 check moving hand, 3280 resets motion history on every frame, 3560 disables shutter. At 3840 check planar reflection. At 4080 and 4320 check local probe at 128 px / 2 faces and 64 px / 6 faces. At 4560 disable probe. Compare against 901.
+- Start with `--ez reflections true` for polished dial and skip intermediate post phases. Force-stop test package before changing intent extras.
+- Start with `--ez combined true` for matching Rust `examples/worldcheck` load. Full render scale with 1 physical pixel bottom inset at 3x on BV8800. This overrides Android default 0.8 only in combined mode. Expect 396 triangles, 2 shadow batches, 1 screen batch, 2 planar batches, 2 probe faces, camera shutter, object motion, fog, focus blur and bloom. Background and reopen activity. Verify frame count continues and hand moves.
+
+Start separately with `--ez lod true` for 5 camera steps. Hidden template contributes no direct draw. Expected triangle counts are 396, 396, 24, 24, 396. Repeat at 3.6 units demonstrates hysteresis.
 
 Counts represent managed updates. Measure presented FPS separately. Smoke does not simulate device loss.

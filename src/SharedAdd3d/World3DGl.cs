@@ -29,7 +29,7 @@ public readonly record struct VolumetricFog3D(float Density=.028f,float BaseHeig
     public VolumetricFog3D():this(Density:.028f){}
 }
 
-/// <summary>Opt-in GL finish. Bloom threshold in display RGB, focus in world units, blur in pixels, exposure in stops.</summary>
+/// <summary>Opt-in World3D finish. Bloom threshold in display RGB, focus in world units, blur in pixels, exposure in stops.</summary>
 public readonly record struct PostProcessing3D(float Bloom=0, float Threshold=.8f, float FocusDistance=10,
     float FocusRange=4, float BlurPixels=0, float Exposure=0, float Contrast=1, float Saturation=1,
     Vector3? Balance=null)
@@ -234,6 +234,35 @@ public sealed unsafe class World3DGl : IDisposable
     static extern uint dui_world_object_motion_v1(ulong id,int index,int enabled);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_shutter_v1(ulong id,float seconds,int reset);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_lod_v1(ulong id,int index,int template,float near,float far);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_visible_v1(ulong id,int index,uint enabled);
+
+    /// <summary>Hide or show one registered copy without changing its transform slot.</summary>
+    public void SetVisible(int index,bool visible)
+    {
+        Check();
+        if(dui_world_visible_v1(_id,index,visible?1u:0u)==0)
+            throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    /// <summary>Use template's base mesh and material beyond far, restore original inside near.
+    /// Camera distances use world units. Hide dedicated templates with SetVisible. Both meshes need same local origin.</summary>
+    public void SetDistantLod(int index,int template,float near,float far)
+    {
+        Check();
+        if(template<0 || template>=Count || template==index) throw new ArgumentOutOfRangeException(nameof(template));
+        if(!(near>0 && near<=far && float.IsFinite(far*far))) throw new ArgumentException("Require finite 0 < near <= far.");
+        if(dui_world_lod_v1(_id,index,template,near,far)==0) throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    public void ClearDistantLod(int index)
+    {
+        Check();
+        if(dui_world_lod_v1(_id,index,-1,0,0)==0) throw new ArgumentOutOfRangeException(nameof(index));
+    }
 
     /// <summary>Mark moving opaque mesh instance. Uses projected velocity relative to camera.</summary>
     public void SetObjectMotion(int index,bool enabled=true)
