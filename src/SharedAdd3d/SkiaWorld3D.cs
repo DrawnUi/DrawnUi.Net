@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS || IOS || MACCATALYST || WORLD3D_METAL
+#if OPENTK || BROWSER || WPF || WINDOWS || WORLD3D_METAL
 #nullable enable
 using System.Numerics;
 using System.Threading;
@@ -25,7 +25,7 @@ public class SkiaWorld3D : SkiaControl
     public bool Msaa { get; set; } = true;
     public bool ScreenReflections { get; set; }
     public World3DGl? World { get; private set; }
-#if WORLD3D_METAL
+#if WORLD3D_METAL && !IOS && !MACCATALYST
     internal GRMtlBackendContext? MetalBackend { get; set; }
 #endif
     GRContext? context;

@@ -31,6 +31,11 @@
         <None Remove="Platforms\Android\Native\**" />
     </ItemGroup>
 
+    <!-- __Internal P/Invokes require native symbols even if an app only uses Model/Scene. -->
+    <PropertyGroup Condition="'$(WorldBridge)' != '' And ($(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst')))">
+        <DefineConstants>$(DefineConstants);WORLD3D_METAL</DefineConstants>
+    </PropertyGroup>
+
     <!-- The Metal renderer: iOS and Mac Catalyst only. -->
     <ItemGroup Condition="!$(TargetFramework.Contains('-ios')) And !$(TargetFramework.Contains('maccatalyst'))">
         <Compile Remove="Apple\**" />
