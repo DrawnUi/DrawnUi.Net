@@ -99,7 +99,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 ## What's New 1.10.9.16
 
   * Shell: pages, popups and modals get OnAppearing, OnAppeared, OnDisappearing, OnDisappeared and OnRemoved; quick tab changes always end on the tab you picked. See [Page lifecycle](https://drawnui.net/articles/page-lifecycle.html)
-  * Images: a failed load is tried again with RetryLoading (default 1; 0 turns it off; -1 keeps trying until the source changes), waiting 1 s, 4 s, then 15 s. Images showing the same address share one timer, and failed images load again when the network comes back. See [Image loading and retry](https://drawnui.net/articles/images-retry.html)
+  * Images: a failed load is tried again with RetryLoading (default 1; 0 turns it off; -1 keeps trying until the source changes), waiting 1 s, 4 s, then 15 s. Images showing the same address share one timer, and on MAUI apps, failed images load again when the network comes back. See [Image loading and retry](https://drawnui.net/articles/images-retry.html)
   * Maps: OpenStreetMap tiles in one line with CustomizeDownloadedTiles.CreateOpenStreetMapLayer("MyApp/1.2 (+https://myapp.com)"), with your app's User-Agent and tiles cached on disk. See [Maps](https://drawnui.net/articles/maps.html)
   * Browser: a long press on the canvas never selects page text or opens the browser callout, in every gesture mode
   * Windows: full-page accelerated canvases stay steady while you resize the window
