@@ -184,7 +184,22 @@ Engine controls (`drawnui-react/core`) implement the same methods.
 - A page that is only covered, or a tab switch, gets `OnDisappeared`, never `OnRemoved`.
 - A handler that throws is logged, and navigation goes on.
 
-More: [Page lifecycle](../page-lifecycle.md). Images that fail to load try again by `RetryLoading` (since 1.7.0): [Image loading and retry](../images-retry.md).
+More: [Page lifecycle](../page-lifecycle.md).
+
+## Images that load again
+
+Since drawnui-react 1.7.0, a picture that fails to load is tried again by itself:
+
+```tsx
+<SkiaImage Source={url} RetryLoading={3} />
+```
+
+- Up to 3 more tries, waiting 1 s, 4 s, then 15 s after each failure. Default 1; 0 turns it off; -1 keeps trying until the source changes.
+- Every control showing the same source shares one timer and one request. A waiting image shows its picture as soon as any other image loads the same source.
+- `Error` runs once per failed try, `HasError` gives the state.
+- When the browser comes back online, every failed picture loads again, whatever the value.
+
+Same rules in .NET and Rust: [Image loading and retry](../images-retry.md).
 
 ## Talking to the page (Fiddle API)
 
