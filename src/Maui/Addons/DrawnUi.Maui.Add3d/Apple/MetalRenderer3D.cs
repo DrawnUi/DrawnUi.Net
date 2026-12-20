@@ -29,6 +29,11 @@ internal sealed unsafe class MetalRenderer3D
     /// constant buffer offsets need 4 (Metal Feature Set Tables), else 256.
     /// </summary>
     int _align = 256;
+#if IOS
+    static readonly bool IsSimulator = ObjCRuntime.Runtime.Arch == ObjCRuntime.Arch.SIMULATOR;
+#else
+    static readonly bool IsSimulator = false;
+#endif
     /// <summary>The vertex streams: positions, normals, texture coordinates, joints, weights, outline normals, tangents.</summary>
     const int Streams = 7;
     static readonly int[] Sizes = { 3, 3, 2, 4, 4, 3, 4 };
@@ -591,7 +596,8 @@ internal sealed unsafe class MetalRenderer3D
     {
         _device = device.Handle;
         _mtl = device;
-        _align = device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
+        // Simulator reports Apple1 but requires 256-byte constant buffer offsets.
+        _align = !IsSimulator && device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
         _colorTextures.Clear();
@@ -723,6 +729,10 @@ internal sealed unsafe class MetalRenderer3D
     IMTLBinaryArchive OpenArchive(Glsl3D.Program t, out NSUrl url)
     {
         url = null;
+        // Simulator Metal can abort inside archive serialization when the GPU
+        // architecture is missing. Keep the in-memory pipeline cache there.
+        if (IsSimulator)
+            return null;
         if (CacheDir.Value == null)
             return null;
         var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(t.VsMsl + "\0" + t.FsMsl)), 0, 12);
