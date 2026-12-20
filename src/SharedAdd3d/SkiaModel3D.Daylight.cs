@@ -223,10 +223,10 @@ public partial class SkiaModel3D
     /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
 
-    /// <summary>Ordered SkSL passes on desktop GL and WebGL2. Set null to disable.</summary>
+    /// <summary>Ordered SkSL passes on desktop GL, WebGL2 and Metal. Set null to disable.</summary>
     public PostChain3D PostChain { get => _surface?.PostChain; set { Surface.PostChain = value; Update(); } }
 
-    /// <summary>Depth-based focus on desktop GL and WebGL2.</summary>
+    /// <summary>Depth-based focus on desktop GL, WebGL2 and Metal.</summary>
     public DepthOfField? DepthOfField { get => _surface?.DepthOfField; set { Surface.DepthOfField = value; Update(); } }
 
     /// <summary>A polished floor under the model that mirrors it; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>

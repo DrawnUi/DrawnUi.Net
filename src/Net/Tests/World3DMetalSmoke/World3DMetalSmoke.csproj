@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);ADD3D_TESTS;WORLD3D_METAL</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <WorldBridge Condition="'$(WorldBridge)' == ''">$(MSBuildProjectDirectory)/../../../../../DrawnUi.Rust/target/debug/libdrawnui_add3d.dylib</WorldBridge>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Addons/DrawnUi.Net.Game/DrawnUi.Net.Game.csproj" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.148.0" />
+    <Compile Include="../../../SharedAdd3d/*.cs" Exclude="../../../SharedAdd3d/Renderer3D*.cs;../../../SharedAdd3d/Gl.cs" />
+    <!-- Only the Model/Scene and window presentation hooks are headless. World3D draws on Metal. -->
+    <Compile Include="../DrawnUi.Net.Tests/Add3d/Renderer3D.Headless.cs" />
+    <Compile Include="../../../Blazor/Samples/IslesBlazor/GlobalUsings.cs" />
+    <Compile Include="../../../Shared/Samples/Isles/*.cs" />
+    <EmbeddedResource Include="../../../Shared/Samples/Isles/Assets/*" LogicalName="Isles.%(Filename)%(Extension)" />
+    <None Include="$(WorldBridge)" Link="libdrawnui_add3d.dylib" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

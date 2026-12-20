@@ -29,6 +29,11 @@ internal sealed unsafe class MetalRenderer3D
     /// constant buffer offsets need 4 (Metal Feature Set Tables), else 256.
     /// </summary>
     int _align = 256;
+#if IOS
+    static readonly bool IsSimulator = ObjCRuntime.Runtime.Arch == ObjCRuntime.Arch.SIMULATOR;
+#else
+    static readonly bool IsSimulator = false;
+#endif
     /// <summary>The vertex streams: positions, normals, texture coordinates, joints, weights, outline normals, tangents.</summary>
     const int Streams = 7;
     static readonly int[] Sizes = { 3, 3, 2, 4, 4, 3, 4 };
@@ -84,6 +89,11 @@ internal sealed unsafe class MetalRenderer3D
         public MtlLevel ShaftsRaw, ShaftsSmooth;
         public MTLRenderPassDescriptor Output;
         public MtlLevel[] Down, Up;
+        public MtlLevel[] Extra = [];
+        public int[] Scales = [];
+        public MtlLevel Gather;
+        public PostChain3D Route;
+        public Program[] Stages;
         /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
         public MtlLevel Blurred, Blocks, Tiles, Near;
 
@@ -98,7 +108,7 @@ internal sealed unsafe class MetalRenderer3D
             Second?.Dispose();
             MsaaSecond?.Dispose();
             Output?.Dispose();
-            foreach (var l in (Down ?? []).Concat(Up ?? []).Append(Blurred).Append(Blocks).Append(Tiles).Append(Near).Append(AoRaw).Append(AoBlurred).Append(ShaftsRaw).Append(ShaftsSmooth))
+            foreach (var l in (Down ?? []).Concat(Up ?? []).Concat(Extra).Append(Gather).Append(Blurred).Append(Blocks).Append(Tiles).Append(Near).Append(AoRaw).Append(AoBlurred).Append(ShaftsRaw).Append(ShaftsSmooth))
             {
                 l.Pass?.Dispose();
                 l.Texture?.Dispose();
@@ -173,6 +183,15 @@ internal sealed unsafe class MetalRenderer3D
     {
         public IMTLBuffer Buffer;
         public volatile bool Busy;
+        // Reuse only after the completion handler releases this frame. The same
+        // stream can have newer rows while another command buffer reads the old ones.
+        public readonly ConditionalWeakTable<InstanceStream3D, InstanceUpload> Instances = new();
+    }
+
+    sealed class InstanceUpload
+    {
+        public IMTLBuffer Buffer;
+        public int Version;
     }
 
     /// <summary>Where a uniform is in each stage's block (a uniform both stages read is written in both).</summary>
@@ -340,19 +359,28 @@ internal sealed unsafe class MetalRenderer3D
     IMTLTexture _white, _blankDepth;
     /// <summary>The pipelines compiled on this device, kept between launches; null where the device has none (simulator).</summary>
     ConditionalWeakTable<Scene3D, GpuModel> _models = new();
-    readonly ConditionalWeakTable<InstanceStream3D, IMTLBuffer> _streams = new();
 
-    IMTLBuffer InstanceBuffer(InstanceStream3D stream)
+    IMTLBuffer InstanceBuffer(FrameBuffer frame, InstanceStream3D stream)
     {
-        if (_streams.TryGetValue(stream, out var cached))
-            return cached;
         var size = checked(stream.Rows.Length * sizeof(float));
-        var buffer = _mtl.CreateBuffer((nuint)size, MTLResourceOptions.StorageModeShared);
+        if (!frame.Instances.TryGetValue(stream, out var upload))
+        {
+            upload = new InstanceUpload
+            {
+                Buffer = _mtl.CreateBuffer((nuint)size, MTLResourceOptions.StorageModeShared)
+                    ?? throw new InvalidOperationException("Metal instance buffer allocation failed.")
+            };
+            frame.Instances.Add(stream, upload);
+        }
+        else if (upload.Version == stream.UploadedVersion)
+            return upload.Buffer;
+
         fixed (float* src = stream.Rows)
-            Buffer.MemoryCopy(src, (void*)buffer.Contents, size, size);
-        _streams.Add(stream, buffer);
-        return buffer;
+            Buffer.MemoryCopy(src, (void*)upload.Buffer.Contents, size, size);
+        upload.Version = stream.UploadedVersion;
+        return upload.Buffer;
     }
+
     // ponytail: like models, the texture of an image that is gone is freed only with the device.
     /// <summary>Images put on materials from code (Texture3D), by their pixels: uploaded once per device.</summary>
     ConditionalWeakTable<Image3D, IMTLTexture> _images = new();
@@ -529,7 +557,8 @@ internal sealed unsafe class MetalRenderer3D
             // make the control's image; with motion blur a velocity image is drawn with the scene.
             var s = style;
             // Ambient occlusion: the depth as a second target, shaded and blurred at half size.
-            var hdr = s.WantsPost && !_noPost;
+            var readDepth = s.PostChain != null || s.DepthOfField.HasValue;
+            var hdr = (s.WantsPost || readDepth) && !_noPost;
             if (hdr && PostPrograms() == null)
             {
                 // ponytail: a pass that did not build turns bloom off on this device; its error is in the log.
@@ -545,8 +574,9 @@ internal sealed unsafe class MetalRenderer3D
             s.Velocity = hdr && s.MotionBlur != null;
             var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
             var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
-            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts);
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, down);
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts || (hdr && readDepth));
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, down,
+                hdr ? s.PostChain : null, hdr && s.DepthOfField.HasValue);
             Render(queue, t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -566,9 +596,9 @@ internal sealed unsafe class MetalRenderer3D
     {
         _device = device.Handle;
         _mtl = device;
-        _align = device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
+        // Simulator reports Apple1 but requires 256-byte constant buffer offsets.
+        _align = !IsSimulator && device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
-        _streams.Clear();
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
         _colorTextures.Clear();
         _programs.Clear();
@@ -576,6 +606,8 @@ internal sealed unsafe class MetalRenderer3D
         _frames.Clear();
         _envs.Clear();
         _post = null;
+        _postStages.Clear();
+        _gather = _focused = null;
         _ao = null;
         _shafts = null;
         _bloom = null;
@@ -697,6 +729,10 @@ internal sealed unsafe class MetalRenderer3D
     IMTLBinaryArchive OpenArchive(Glsl3D.Program t, out NSUrl url)
     {
         url = null;
+        // Simulator Metal can abort inside archive serialization when the GPU
+        // architecture is missing. Keep the in-memory pipeline cache there.
+        if (IsSimulator)
+            return null;
         if (CacheDir.Value == null)
             return null;
         var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(t.VsMsl + "\0" + t.FsMsl)), 0, 12);
@@ -773,13 +809,15 @@ internal sealed unsafe class MetalRenderer3D
                 // compile it differently and the lit pass misses its own depth (speckles).
                 var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints).Replace("#version 300 es", "#version 300 es\ninvariant gl_Position;"), fs, CacheDir.Value);
                 program.T = t;
-                program.Archive = OpenArchive(t, out program.ArchiveUrl);
+                // Pipeline() excludes fullscreen passes from binary archives.
+                if (prebuild < 2)
+                    program.Archive = OpenArchive(t, out program.ArchiveUrl);
                 program.Vs = Function(t.VsMsl, t.VsEntry);
                 program.Fs = Function(t.FsMsl, t.FsEntry);
                 Find(program);
                 // The pipelines a draw asks for at the app's antialias level, made now.
-                if (prebuild >= 2)
-                    Pipeline(program, prebuild + 2, 1, false);
+                if (prebuild >= 2 && Pipeline(program, prebuild + 2, 1, false) == null)
+                    throw new InvalidOperationException("Metal post pipeline failed to compile.");
                 var counts = prebuild >= 2 ? Array.Empty<int>() : samples > 1 ? new[] { 1, samples } : new[] { 1 };
                 foreach (var s in counts)
                 {
@@ -1128,12 +1166,17 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The device's sample counts (bit n = n samples), asked once.</summary>
     uint _sampleCounts;
 
-    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool down)
+    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool down,
+        PostChain3D route, bool lens)
     {
+        var scales = route?.Scales ?? Array.Empty<int>();
+        bool depthOutput = ao || shafts || route != null || lens;
+        int kind = !hdr ? 0 : motion && depthOutput ? 3 : motion || depthOutput ? 2 : 1;
         var samples = SampleCount(samplesWanted, down);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr
-            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts)
+            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts
+            && t.Kind == kind && (t.Gather.Texture != null) == lens && scales.AsSpan().SequenceEqual(t.Scales))
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (t?.Pending is { } lost)
@@ -1160,7 +1203,7 @@ internal sealed unsafe class MetalRenderer3D
             depthInfo.StorageMode = memoryless ? MTLStorageMode.Memoryless : MTLStorageMode.Private;
         }
         t = new MtlTarget { Device = _device, Samples = samples, Color = _mtl.CreateTexture(colorInfo), Depth = _mtl.CreateTexture(depthInfo), Hdr = hdr, Motion = motion, Ao = ao,
-            Shafts = shafts, Kind = !hdr ? 0 : motion && (ao || shafts) ? 3 : motion || ao || shafts ? 2 : 1 };
+            Shafts = shafts, Kind = kind, Scales = scales };
         if (msaa && !hdr)
         {
             var msaaInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
@@ -1227,6 +1270,12 @@ internal sealed unsafe class MetalRenderer3D
                 a.StoreAction = MTLStoreAction.Store;
                 return l;
             }
+            // Slots come from PostChain3D's lifetime analysis, including named taps.
+            t.Extra = new MtlLevel[scales.Length];
+            for (int i = 0; i < scales.Length; i++)
+                t.Extra[i] = Level(Math.Max(1, w / scales[i]), Math.Max(1, h / scales[i]));
+            if (lens)
+                t.Gather = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
             var chain = new List<MtlLevel>();
             // The chain starts at a quarter of the size: the bright pass's 4 reads cover 4 x 4.
             int sw = w / 2, sh = h / 2;
@@ -1701,7 +1750,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
     void Post(Program p, bool level, MTLRenderPassDescriptor pass, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
         string n0, IMTLTexture v0, string n1 = null, IMTLTexture v1 = null, string n2 = null, IMTLTexture v2 = null, string n3 = null, IMTLTexture v3 = null,
-        string n4 = null, IMTLTexture v4 = null, string n5 = null, IMTLTexture v5 = null)
+        string n4 = null, IMTLTexture v4 = null, string n5 = null, IMTLTexture v5 = null,
+        IMTLTexture depth = null, IMTLTexture previous = null, IMTLTexture input = null, IMTLTexture focused = null)
     {
         var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
         var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
@@ -1711,7 +1761,15 @@ internal sealed unsafe class MetalRenderer3D
         var start = _textureCount;
         foreach (var x in p.T.Textures)
         {
-            var texture = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 : null;
+            var texture = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 :
+                x.Name switch
+                {
+                    "u_dof_depth" => depth,
+                    "u_previous" => previous,
+                    "u_input" => input,
+                    "u_dofed" => focused,
+                    _ => null
+                };
             AddTexture(texture ?? _white, _childSampler);
         }
         _postDraws.Add(new PostDraw { Program = p, Level = level, Pass = pass, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
@@ -1721,6 +1779,104 @@ internal sealed unsafe class MetalRenderer3D
     {
         Span<float> v = stackalloc float[] { x, y };
         Put(p, vs, fs, name, float.IsNaN(y) ? v[..1] : v);
+    }
+
+    // A failed post shader falls back to the normal final pass and stays cached.
+    readonly List<(string Source, bool Intermediate, Program Program)> _postStages = new();
+    Program _gather, _focused;
+
+    Program PostStage(string source, bool intermediate)
+    {
+        for (int i = 0; i < _postStages.Count; i++)
+        {
+            var entry = _postStages[i];
+            if (entry.Source != source || entry.Intermediate != intermediate) continue;
+            _postStages.RemoveAt(i);
+            _postStages.Add(entry);
+            return entry.Program;
+        }
+        Program program = null;
+        try
+        {
+            var fs = Programs3D.PostFragment(source, intermediate, new List<Decl>());
+            program = Build(Programs3D.PostVs, fs, false, intermediate ? 2 : 3);
+        }
+        catch (Exception error)
+        {
+            Super.Log($"[SkiaModel3D] Metal post shader: {error.Message}");
+        }
+        if (_postStages.Count >= 32) _postStages.RemoveAt(0);
+        _postStages.Add((source, intermediate, program));
+        return program;
+    }
+
+    static void PostInputs(Program p, Span<byte> vs, Span<byte> fs, ShaderInputs shaders,
+        int width, int height, Matrix4x4 inverse, bool motion, DepthOfField? lens)
+    {
+        Put(p, vs, fs, "iResolution", width, height);
+        Put(p, vs, fs, "iImageResolution", width, height);
+        if (shaders != null)
+        {
+            Put(p, vs, fs, "iTime", shaders.Time);
+            foreach (var (name, values) in shaders.Uniforms)
+                if (Array.IndexOf(Standard, name) < 0) Put(p, vs, fs, name, values);
+        }
+        Put(p, vs, fs, "u_dof_inverse", MemoryMarshal.CreateReadOnlySpan(ref inverse.M11, 16));
+        Put(p, vs, fs, "u_dof_ba", motion ? 1 : 0);
+        Put(p, vs, fs, "u_dof_on", lens.HasValue ? 1 : 0);
+        if (lens is { } d)
+        {
+            var v = Vector4.Max(Vector4.Zero, new Vector4(d.FocusDistance, d.FocusRange, d.Aperture, d.MaxBlur));
+            Put(p, vs, fs, "u_dof", MemoryMarshal.CreateReadOnlySpan(ref v.X, 4));
+        }
+    }
+
+    // Encode the intermediate passes before the final color conversion.
+    Program RunPost(MtlTarget t, PostChain3D chain, ref DepthOfField? lens, ShaderInputs shaders,
+        Matrix4x4 inverse, out IMTLTexture previous, out IMTLTexture input)
+    {
+        previous = input = t.Scene;
+        if (!ReferenceEquals(t.Route, chain))
+        {
+            // Start all compiles before waiting. Uniform edits keep the same route.
+            t.Route = chain;
+            t.Stages = chain == null ? null : new Program[chain.Passes.Length];
+            for (int i = 0; i < (t.Stages?.Length ?? 0); i++)
+                t.Stages[i] = PostStage(chain.Passes[i].Shader, i < chain.Slots.Length);
+        }
+        if (lens.HasValue)
+        {
+            _gather ??= Ready(Build(Programs3D.PostVs, Programs3D.PostDofFs, false, 2));
+            if (_gather.Error != null) lens = null;
+            else
+            {
+                var level = t.Gather;
+                var focus = lens;
+                Post(_gather, true, level.Pass, level.W, level.H, (p, vs, fs) =>
+                    PostInputs(p, vs, fs, shaders, level.W, level.H, inverse, t.Motion, focus),
+                    "u_scene", t.Scene, depth: t.Second);
+            }
+        }
+        if (chain != null)
+        {
+            for (var i = 0; i < chain.Passes.Length; i++)
+            {
+                bool intermediate = i < chain.Slots.Length;
+                var stage = t.Stages[i];
+                if (stage == null || Ready(stage).Error != null) break;
+                input = chain.Inputs[i] < 0 ? t.Scene : t.Extra[chain.Inputs[i]].Texture;
+                if (!intermediate) return stage;
+                var level = t.Extra[chain.Slots[i]];
+                var focus = lens;
+                Post(stage, true, level.Pass, level.W, level.H, (p, vs, fs) =>
+                    PostInputs(p, vs, fs, shaders, level.W, level.H, inverse, t.Motion, focus),
+                    "u_scene", t.Scene, depth: t.Second, previous: previous, input: input);
+                previous = level.Texture;
+            }
+        }
+        if (!lens.HasValue) return null;
+        _focused ??= Ready(Build(Programs3D.PostVs, Programs3D.PostChainFs, false, 3));
+        return _focused.Error == null ? _focused : null;
     }
 
     /// <summary>
@@ -1842,8 +1998,16 @@ internal sealed unsafe class MetalRenderer3D
         var exposure = style.Exposure;
         // Smoothing asked but the scene drawn single sampled: FXAA in the last pass.
         var aa = style.Samples > 1 && t.Samples <= 1 ? 1 : 0;
-        Post(last, false, t.Output, w, h, (p, vs, fs) =>
+        var lens = style.DepthOfField;
+        var shaders = style.Shaders;
+        var worldFromClip = Matrix4x4.Identity;
+        IMTLTexture previous = null, input = null;
+        Program final = null;
+        if ((lens.HasValue || style.PostChain != null) && Matrix4x4.Invert(viewProj, out worldFromClip))
+            final = RunPost(t, style.PostChain, ref lens, shaders, worldFromClip, out previous, out input);
+        Post(final ?? last, false, t.Output, w, h, (p, vs, fs) =>
         {
+            if (final != null) PostInputs(p, vs, fs, shaders, w, h, worldFromClip, t.Motion, lens);
             Put(p, vs, fs, "u_strength", strength);
             Put(p, vs, fs, "u_tone", tone);
             Put(p, vs, fs, "u_exposure", exposure);
@@ -1854,7 +2018,8 @@ internal sealed unsafe class MetalRenderer3D
             var color = rays.Color;
             Put(p, vs, fs, "u_shafts_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
         }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].Texture : t.Scene, "u_blurred", blurred ? t.Blurred.Texture : t.Scene, "u_near", blurred ? t.Near.Texture : t.Scene,
-            "u_ao", ao ? t.AoRaw.Texture : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.Texture : t.Scene);
+            "u_ao", ao ? t.AoRaw.Texture : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.Texture : t.Scene,
+            depth: t.Second, previous: previous, input: input, focused: t.Gather.Texture);
     }
 
     /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
@@ -2266,12 +2431,12 @@ internal sealed unsafe class MetalRenderer3D
                 maps.SetViewport(new MTLViewport(0, 0, t.ShadowSize, t.ShadowSize, 0, 1));
                 // A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
                 maps.SetDepthBias(4, 1.5f, 0);
-                DrawAll(maps, frame.Buffer, k, 0, 1);
+                DrawAll(maps, frame, k, 0, 1);
                 maps.EndEncoding();
             }
         using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
         encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
-        DrawAll(encoder, frame.Buffer, -1, 0, t.Samples, t.Kind);
+        DrawAll(encoder, frame, -1, 0, t.Samples, t.Kind);
         encoder.EndEncoding();
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
         foreach (var d in _postDraws)
@@ -2303,7 +2468,7 @@ internal sealed unsafe class MetalRenderer3D
                 using (var pick = cb.CreateRenderCommandEncoder(t.PickPass))
                 {
                     pick.SetViewport(new MTLViewport(0, 0, 1, 1, 0, 1));
-                    DrawAll(pick, frame.Buffer, -1, mode, 1);
+                    DrawAll(pick, frame, -1, mode, 1);
                     pick.EndEncoding();
                 }
                 using var blit = cb.BlitCommandEncoder;
@@ -2325,8 +2490,9 @@ internal sealed unsafe class MetalRenderer3D
         bound = offset;
     }
 
-    void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int pick, int samples, int target = 0)
+    void DrawAll(IMTLRenderCommandEncoder encoder, FrameBuffer slotFrame, int map, int pick, int samples, int target = 0)
     {
+        var uniforms = slotFrame.Buffer;
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
         // clockwise here.
         encoder.SetFrontFacingWinding(MTLWinding.Clockwise);
@@ -2428,7 +2594,7 @@ internal sealed unsafe class MetalRenderer3D
             if (first || last.Model != d.Model || last.Mesh != d.Mesh || last.Primitive != d.Primitive)
                 for (var a = 0; a < Streams; a++)
                     encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
-            var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(d.Stream);
+            var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(slotFrame, d.Stream);
             if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
             {
                 encoder.SetVertexBuffer(instBuffer, d.Instances, Streams);

@@ -10,7 +10,7 @@ public readonly record struct DepthOfField(float FocusDistance, float FocusRange
 /// <summary>Shared SkSL half4 post(float2 uv, half4 color). Input optionally names an earlier output.</summary>
 public sealed record PostPass3D(string Name, string Shader, int Divisor = 1, string Input = null);
 
-/// <summary>Immutable GL/WebGL2 routing. First pass reads scene, later passes read previous via dui_previous,
+/// <summary>Immutable GL, WebGL2 and Metal routing. First pass reads scene, later passes read previous via dui_previous,
 /// named input via dui_input. Final color includes built-in effects before bloom and tone mapping.</summary>
 public sealed class PostChain3D
 {

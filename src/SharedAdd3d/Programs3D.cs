@@ -248,4 +248,12 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         return (vs, fs, decls);
     }
 
+    // GL and Metal share the post ABI, SkSL conversion and depth helpers.
+    internal static string PostFragment(string source, bool intermediate, List<Decl> decls)
+    {
+        var code = Shaders3D.LibraryCode(source, decls);
+        var defines = intermediate ? "#define DUI_INTERMEDIATE\n#define DUI_POST" : "#define DUI_POST";
+        return PostChainFs.Replace("//DUI_POST_BEGIN", defines)
+            .Replace("//DUI_POST", SkslPrelude + "\n" + Shaders3D.GlslDeclarations(decls) + "\n" + code + "\n");
+    }
 }

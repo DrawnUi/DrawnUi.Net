@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS || ANDROID
+#if OPENTK || BROWSER || WPF || WINDOWS || WORLD3D_METAL || ANDROID
 #nullable enable
 using System.Numerics;
 using System.Threading;
@@ -13,7 +13,7 @@ namespace DrawnUi.Add3d;
 public class SkiaWorld3D : SkiaControl
 {
     public Action<World3DGl>? Build { get; set; }
-#if ANDROID || (WINDOWS && !OPENTK && !WPF)
+#if ANDROID || IOS || MACCATALYST || (WINDOWS && !OPENTK && !WPF)
     public new Action<SkiaWorld3D, float>? Frame { get; set; }
 #else
     public Action<SkiaWorld3D, float>? Frame { get; set; }
@@ -25,6 +25,9 @@ public class SkiaWorld3D : SkiaControl
     public bool Msaa { get; set; } = true;
     public bool ScreenReflections { get; set; }
     public World3DGl? World { get; private set; }
+#if WORLD3D_METAL && !IOS && !MACCATALYST
+    internal GRMtlBackendContext? MetalBackend { get; set; }
+#endif
     GRContext? context;
     long start;
     TaskCompletionSource<WorldShaderWarmup>? pending;
@@ -86,7 +89,14 @@ public class SkiaWorld3D : SkiaControl
         var d = ctx.Destination;
         int w = (int)MathF.Round(d.Width), h = (int)MathF.Round(d.Height);
         var gr = Superview?.GetGRContext();
-        if (gr == null || w <= 0 || h <= 0 || Build == null) return;
+        if (gr == null) return;
+        var image = RenderWorld(gr, w, h, ctx.Context.FrameTimeNanos);
+        if (image != null) Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
+    }
+
+    internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
+    {
+        if (w <= 0 || h <= 0 || Build == null) return null;
 #if ANDROID
         if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not DrawnUi.Views.SkiaVulkanTextureView view)
             throw new PlatformNotSupportedException("World3D requires accelerated Vulkan canvas on Android.");
@@ -99,6 +109,13 @@ public class SkiaWorld3D : SkiaControl
             World = null;
 #if ANDROID
             var next = new World3DGl(view);
+#elif IOS || MACCATALYST
+            if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView
+                is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return null;
+            var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
+#elif WORLD3D_METAL
+            if (MetalBackend == null) return null;
+            var next = new World3DGl(gr, MetalBackend.DeviceHandle, MetalBackend.QueueHandle);
 #else
             var next = new World3DGl(gr);
 #endif
@@ -111,14 +128,13 @@ public class SkiaWorld3D : SkiaControl
             catch { next.Dispose(); throw; }
             World = next;
             context = gr;
-            start = ctx.Context.FrameTimeNanos;
+            start = frameTimeNanos;
         }
-        float seconds = (ctx.Context.FrameTimeNanos - start) * 1e-9f;
+        float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
-        if(!Prepared(World))return;
+        if(!Prepared(World))return null;
         var (rw,rh) = Add3dSettings.Scaled(w,h);
-        var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
-        Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
+        return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
     }
 
     DrawnUi.Views.DrawnView? watched;
