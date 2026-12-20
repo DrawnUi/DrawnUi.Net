@@ -212,6 +212,34 @@ audio.play(&tone, Note { volume: 0.8, ..Note::default() });
 
 [`drawnui-maps`](https://crates.io/crates/drawnui-maps) add-on draws OpenStreetMap maps on desktop, Android, iOS and web: pan, pinch, fling and fly-to, pins with any control as icon, route lines and areas, keyboard and screen reader support, tiles cached on disk. Setup and API: [drawnui-maps README](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/drawnui-maps).
 
+### Talking to the page (Fiddle API)
+
+Since drawnui 1.8.11, `Fiddle` (in the prelude) lets an app read values from its address, send events to the page that embeds it, take messages from that page and load JSON. Same names and same messages as DrawnUI for .NET `Fiddle` and DrawnUi.React, so one embedding page serves every engine.
+
+```rust
+let q = Fiddle::query();
+let city = q.text("city", "Belgrade");   // ?city=London
+let count = q.int("count", 3);
+
+Fiddle::emit("buy", serde_json::json!({ "plan": "gold" }))?;
+
+Fiddle::on_message(|app: &mut App, cx, name, data| {
+    // page: iframe.contentWindow.postMessage({ fiddle: "theme", data: "dark" }, '*')
+});
+
+Fiddle::load("https://example.org/data.json",
+    |app: &mut App, json| { /* serde_json::Value */ },
+    |app: &mut App, error| { /* "HTTP 404", "bad JSON: ..." */ });
+```
+
+- **Query**: `text`, `int`, `double`, `bool`, `csv`, `list`, `has`, `keys`. In the browser it comes from page address; on desktop and phones from launch argument (`"?a=1"` or `--query=a=1`), else from `DRAWNUI_QUERY` variable.
+- **Events out**: in the browser `postMessage` to embedding page; on desktop and phones the handler set with `Fiddle::on_emit`.
+- **Loads**: https, answers up to 256 KB, 32 at a time. In the browser the page fetches them (server allows page's origin); on desktop and phones the app fetches them directly with feature `http`.
+- **More**: `Fiddle::open(url)` opens a link, `Fiddle::hold_ready()` / `Fiddle::ready()` delay the "ready" signal until a picture has loaded, `Fiddle::mode()` tells `"wasm"` from `"native"`.
+- Data up to 4 KB as JSON, names 1 to 64 characters.
+
+Full reference: the [drawnui-rust skill](https://hellorust.drawnui.net/skills/drawnui-rust/SKILL.md), section "Talking to the page and the outside (Fiddle API)".
+
 ## Samples
 
 - **Demo app**: [hellorust.drawnui.net](https://hellorust.drawnui.net), one page per feature, source in the repository.
