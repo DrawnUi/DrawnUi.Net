@@ -4,17 +4,17 @@
 
 ## Alpha audit · 1 of 5 closed · 4 remaining
 
-**Current work is #2 packaging, #3 API parity and #4 Android Vulkan. #5 Metal remains separate.** Numbers match work order below. Each checkpoint stays open until its remaining checks pass.
+**Current work is #2 packaging, #3 API parity and #4 Android Vulkan. #5 Metal integration and runtime verification are in progress.** Numbers match work order below. Each checkpoint stays open until its remaining checks pass.
 
 | # | Checkpoint | Verified progress | Next check |
 | --- | --- | --- | --- |
 | 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Closed for Windows integration baseline. Clean Rust 964107c passed 149 tests and clean .NET f7b6f941f ran WPF with rebuilt DLL, 217 colors and GL error 0. Other hosts tracked separately. |
 | 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
-| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. World3D present in 10/14 including local Android work. | Integrate 4 Apple MAUI targets and verify feature behavior separately. |
+| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 387 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
 | **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Verify real device loss. Investigate MAUI p95 and longer sustained load. |
-| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Integrate Metal changes. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
+| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Compare Metal and Vulkan pixels and timings. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
 
-Assembly counts include separate .NET 9 and 10 targets. Missing World3D targets in Windows integration checkout are iOS and Catalyst on both versions. Mac agent has compiled those separately. Type presence checks and World signature comparisons cannot prove GPU output or performance.
+Assembly counts include separate .NET 9 and 10 targets. Apple targets require WorldBridge to enable World3D. Windows cross-check uses isolated managed builds with WORLD3D_METAL defined. Default packages without bridge still omit World3D on Apple. Type presence checks and World signature comparisons cannot prove GPU output or performance.
 
 ## Integration · 2026-12-20
 
@@ -159,3 +159,9 @@ Mac-only Rust 798557a2f and .NET 7f5fd3d63. Agent reports Catalyst and iOS 26.5 
 - After package runs, metadata comparison found Android-only frame overload of PollShaderWarmup. Added same managed overload to GL and routed WarmUpAsync through it. Windows MAUI .NET 10 source host passed with 1/1 ready, 223 colors and resize 504 → 456. No native ABI change.
 - check-add3d-api.ps1 compares 382 displayed public signatures on 10 local World targets using PowerShell Roslyn, including named parameters and optional values. Excludes World3DGl constructor because native contexts differ. Does not compare enum values, struct layout or implementation. Run with -RequireWorld to require Apple targets too. Package runtime checks predate overload. Repacked 5 local Alpha packages after overload. Matched 16 managed DLLs (including 2 MAUI base targets outside rendering matrix), both Android arm64 bridges, Windows x64 and ARM64 DLLs and both browser archives byte for byte against local outputs. No publication.
 - Blazor Isles with rebuilt Wasm bridge and shared warm-up call, Chrome 1200×720. 466 instanced draw callbacks in 9991.6 ms, p95 33.5 ms. Sequential repeat 403 in 9974.9 ms vs previous source build 370 in 9941.5 ms, p95 50 ms both. 0 GL errors and 0 render-loop readbacks. Both under earlier rates. No controlled performance conclusion.
+
+### Metal integration · supersedes initial separate-branch results
+
+Merged Rust cd9deb3 and .NET 44bf509c0 on add3d-alpha. 149 Windows Rust tests passed on merge before Apple-only MSAA flag update. Mac agent verified frame MSAA selection and 396 → 396 → 24 → 24 → 396 LOD on Catalyst and iOS simulator using corresponding implementation. Baseline Metal combined workload skipped reflections and probe passes. Follow-up 437b898 / 214f8532 added them. Mac agent reports 10/10 programs ready, 0 additional pipelines across 3 frames, and verified draws on simulator and Catalyst. 140 Rust and 137 .NET tests passed on Mac. Windows retest passed 149 Rust tests and rebuilt Android arm64 bridge. No direct pixel or performance parity claim.
+
+Use PowerShell 7 and run dev/check-add3d-api.ps1 -RequireWorld -AppleOutput <path> with isolated assemblies under <path>/<tfm>/DrawnUi.Maui.Add3d.dll. Windows cross-check built 4 Apple managed targets with WORLD3D_METAL enabled, without native linking. Real Apple hosts require native bridge per World3D-native.md. Referencing core library and System.Runtime during inspection resolved spurious nullable differences. 387 compared signatures, including accessors, on all 14 targets. Host constructors excluded. This check alone cannot verify static linking, P/Invoke layout or callback behavior.

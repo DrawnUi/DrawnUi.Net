@@ -1,6 +1,6 @@
 #requires -Version 7.2
 # Reads PE metadata only. Passing says nothing about renderer dispatch or native packaging.
-param([string]$Configuration='Release', [switch]$RequireWorld)
+param([string]$Configuration='Release', [switch]$RequireWorld, [string]$AppleOutput)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 $targets=@{
@@ -14,7 +14,9 @@ $targets=@{
 # construction depends on host backend, so exclude only World3DGl constructors.
 function Get-WorldContract([string]$Path) {
     $ref=[Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($Path)
-    $comp=[Microsoft.CodeAnalysis.CSharp.CSharpCompilation]::Create('Audit').AddReferences([Microsoft.CodeAnalysis.MetadataReference[]]@($ref))
+    $core=[Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile([object].Assembly.Location)
+    $runtime=[Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile([System.Reflection.Assembly]::Load('System.Runtime').Location)
+    $comp=[Microsoft.CodeAnalysis.CSharp.CSharpCompilation]::Create('Audit').AddReferences([Microsoft.CodeAnalysis.MetadataReference[]]@($core,$runtime,$ref))
     $asm=$comp.GetAssemblyOrModuleSymbol($ref)
     $format=[Microsoft.CodeAnalysis.SymbolDisplayFormat]::CSharpErrorMessageFormat.WithMemberOptions(
         'IncludeParameters, IncludeType, IncludeContainingType, IncludeRef, IncludeModifiers'
@@ -37,6 +39,10 @@ foreach ($head in $targets.Keys | Sort-Object) {
     foreach ($tfm in $targets[$head]) {
         $name="DrawnUi.$head.Add3d"
         $path="$root/src/$head/Addons/$name/bin/$Configuration/$tfm/$name.dll"
+        # Optional isolated Apple builds use <root>/<tfm>/<assembly>.dll.
+        if($AppleOutput -and $tfm -match '-(ios|maccatalyst)$') {
+            $path=[IO.Path]::GetFullPath("$AppleOutput/$tfm/$name.dll",$PWD.Path)
+        }
         if (!(Test-Path -LiteralPath $path)) {
             Write-Warning "Missing $path"
             $failed=$true
