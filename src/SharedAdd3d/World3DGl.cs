@@ -422,6 +422,17 @@ public sealed unsafe class World3DGl : IDisposable
         int shadowSize=0, float span=10, Vector3 center=default, float density=0, float falloff=.018f,
         float shaftStrength=0, int shaftSamples=0)
     {
+        SetLightingCore(in sun, in radiance, in sky, in ground, in clear, shadowSize, span, in center,
+            density, falloff, shaftStrength, shaftSamples);
+    }
+
+    // iOS arm64 Mono AOT and LLVM disagree on stack-passed Vector3 padding. Keep the
+    // stackalloc and native call behind a by-reference boundary so vectors stay intact.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private void SetLightingCore(in Vector3 sun, in Vector3 radiance, in Vector3 sky, in Vector3 ground,
+        in Vector3 clear, int shadowSize, float span, in Vector3 center, float density, float falloff,
+        float shaftStrength, int shaftSamples)
+    {
         Check();
         if (shadowSize != 0 && (shadowSize < 64 || shadowSize > 4096 || !BitOperations.IsPow2(shadowSize)))
             throw new ArgumentOutOfRangeException(nameof(shadowSize), "Use 0 or power of 2 from 64 to 4096.");
