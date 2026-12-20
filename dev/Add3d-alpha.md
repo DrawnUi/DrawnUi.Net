@@ -206,3 +206,38 @@ Both stayed stable in these short windows. MAUI was 2.4% behind by average FPS w
 Android Vulkan fallback on add3d-alpha. World3D requires Vulkan. If DrawnView switches to GL after failure, World3D skips drawing, logs once and rejects new WarmUpAsync requests with PlatformNotSupportedException. Provide 2D fallback. No automatic recovery of World3D on GL.
 
 World3DSmoke .NET 10 Release on BV8800 with --ez fallback true calls private host failure handler after 30 frames in test process only. Verified switch to MauiSKGLTextureView, 1 World3D warning, rejected warm-up and 12 subsequent refresh requests without crash. Android logged libEGL call without current context during GL startup. This simulates fallback, not actual GPU loss. Force-stop test process before retesting Vulkan.
+
+### Checkpoint 5 · Coast renderer comparisons
+
+Rust `add3d-alpha` at `effe602` shares camera traversal with horizontal mirrors on GL, Vulkan and Metal. No public API change. Rebuild matching bridge. Direct C# World3D has no horizontal mirror switch. Its selective plane API remains separate.
+
+M1 Metal, 960×540, 4× MSAA, 300 frames per scene and build after warm-up, synchronous GPU completion. Yacht and traffic captures matched byte for byte. Disabling mirror changed 248909 pixels in yacht view. Disabling dynamic probes changed 1350 pixels in traffic. 142 Mac Release tests passed after fixing Apple import guard.
+
+| Scene | Traversal median ms | CPU submission median ms | GPU median ms |
+| --- | --- | --- | --- |
+| Yacht | 2.454 → 1.960 | 5.050 → 4.821 | 8.052 → 8.305 |
+| Traffic with probe | 1.673 → 1.334 | 4.602 → 4.426 | 8.142 → 8.402 |
+
+Chromium WebGL2, Intel Arc via ANGLE D3D11, Coast High Rain. Fixed view 44 at 1080p yielded 11.7 → 9.9 ms median callback and 58.24 → 58.43 FPS. Moving 1080p trial yielded 4.53 → 2.16 ms collection and 50.67 → 48.89 FPS. Fixed 1440p yielded 38.41 → 39.51 FPS. Terminal RGB captures matched in all 3 comparisons. These runs support lower traversal cost. No consistent throughput improvement.
+
+Rejected 4-tap shadow kernel after interleaved testing. GPU improvement inconclusive on Arc and M1. Channel changes up to 2/255. Separate color and depth blits and extra per-batch depth draws did not demonstrate savings either.
+
+#### Adaptive GL and WebGL2 resize · 93df588
+
+Coast instrumented Chromium WebGL2 replay, Intel Arc ANGLE D3D11, 2560×1440 High Rain. Prepared scene-sized resources before drawing. Kept sample counts, effect settings and scale schedule. Independent terminal RGB captures matched exactly. Excluded initial moving baseline affected by unrelated build load. Compared repeated baseline against changed build. Numbers below measure calls on CPU including driver waits.
+
+| Measurement | Baseline | Prepared |
+| --- | ---: | ---: |
+| Fixed view 44, 42 forced resizes, median callback ms | 36.15 | 13.90 |
+| Moving replay, 13 scale changes, median callback ms | 30.6 | 19.9 |
+| Moving resize p95 callback ms | 69.3 | 57.6 |
+| Median duration of next 3 display intervals ms | 66.7 | 50.0 |
+| Moving 2 delayed allocations, median callback ms | 32.70 | 8.85 |
+| Framebuffer checks across 15 allocation frames | 118 | 98 |
+| Total time in framebuffer checks ms | 467.8 | 267.4 |
+| Steady callback median ms | 5.8 | 5.9 |
+| Overall FPS, 2600 frames | 52.7 | 52.6 |
+
+No post-draw framebuffer checks observed in changed run. Long frame gaps outside callbacks persist in both builds. Scope is resize latency. No sustained 60 FPS claim.
+
+Windows Release suite passed 151 tests. Android arm64 bridge rebuilt. No new on-device run for this patch. Rebuilt Rust Wasm and .NET 10 Blazor Isles Release on Windows Chromium with Intel Arc D3D11, 1200×720, 586 callbacks over 10008 ms, p95 16.8 ms, 0 readbacks and 0 GL errors. Isles exercises shared GL path, not Coast horizontal mirror.
