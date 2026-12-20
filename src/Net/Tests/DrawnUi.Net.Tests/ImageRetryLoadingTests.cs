@@ -122,6 +122,25 @@ public class ImageRetryLoadingTests
     }
 
     [Fact]
+    public async Task WaitingControlsTakeASourceAnotherControlLoaded()
+    {
+        var probe = new Probe();
+        var url = NewUrl();
+        var a = Show(probe, url, -1);
+        await Task.Delay(1500); // a retried at 1 s, failed again: now waits for the 4 s retry
+        var b = Show(probe, url, -1);
+        await Task.Delay(300);
+        Assert.True(a.HasError && b.HasError);
+
+        probe.Working[url] = true;
+        var c = Show(probe, url, 0); // another control loads the source long before the next retry
+        await Task.Delay(800);
+        Assert.False(c.HasError);
+        Assert.False(a.HasError);
+        Assert.False(b.HasError);
+    }
+
+    [Fact]
     public async Task ADisposedControlEndsTheRetry()
     {
         var probe = new Probe();
