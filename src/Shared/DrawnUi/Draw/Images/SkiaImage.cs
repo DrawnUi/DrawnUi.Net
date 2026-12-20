@@ -582,7 +582,25 @@ public class SkiaImage : SkiaControl
         return SKImage.FromBitmap(bitmap);
     }
 
+    /// <summary>
+    /// Guards the source this control shows against a retry or a late load landing after the source changed:
+    /// a source change, a retry and the hand-over of a loaded picture never interleave.
+    /// </summary>
+    readonly object _sourceLock = new();
+
+    /// <summary>The source last given to <see cref="SetImageSource"/>.</summary>
+    ImageSource _currentSource;
+
     public virtual void SetImageSource(ImageSource source)
+    {
+        lock (_sourceLock)
+        {
+            _currentSource = source;
+            SetImageSourceLocked(source);
+        }
+    }
+
+    void SetImageSourceLocked(ImageSource source)
     {
         //until we implement 2-threads rendering this is needed for ImageDoubleBuffered cache rendering
         if (IsDisposing || IsDisposed)
@@ -768,11 +786,23 @@ public class SkiaImage : SkiaControl
 
                                     if (bitmap != null)
                                     {
-                                        CancelLoading?.Cancel();
-                                        ImageBitmap = new LoadedImageSource(bitmap)
+                                        // the source can change on another thread right now: the picture goes in only
+                                        // while this load is still the current one
+                                        lock (_sourceLock)
                                         {
-                                            ProtectBitmapFromDispose = SkiaImageManager.ReuseBitmaps
-                                        }; //at the end will use SetImage(new InstancedBitmap(bitmap));
+                                            if (cancel.Token.IsCancellationRequested)
+                                            {
+                                                if (!SkiaImageManager.ReuseBitmaps)
+                                                    DisposeObject(bitmap);
+                                                return null;
+                                            }
+
+                                            CancelLoading?.Cancel();
+                                            ImageBitmap = new LoadedImageSource(bitmap)
+                                            {
+                                                ProtectBitmapFromDispose = SkiaImageManager.ReuseBitmaps
+                                            }; //at the end will use SetImage(new InstancedBitmap(bitmap));
+                                        }
 
                                         //TraceLog($"[SkiaImage] Loaded {source}");
                                         OnSuccess(uri);
@@ -1279,10 +1309,15 @@ public class SkiaImage : SkiaControl
     /// </summary>
     internal bool RetryNow(string source)
     {
-        if (!HasError || IsDisposing || IsDisposed || _retrySource != source || LastSource == null)
-            return false;
-        ReloadSource();
-        return true;
+        lock (_sourceLock)
+        {
+            // the control still shows that source with an error: a source change takes the same lock
+            if (!HasError || IsDisposing || IsDisposed || _retrySource != source || _currentSource == null
+                || FrameworkImageSourceConverter.ConvertToString(_currentSource) != source)
+                return false;
+            SetImageSourceLocked(_currentSource);
+            return true;
+        }
     }
 
     protected virtual void SubscribeToCanReload()
@@ -1293,8 +1328,11 @@ public class SkiaImage : SkiaControl
 
     private void OnCanReloadSource(object sender, EventArgs e)
     {
-        if (HasError && !IsDisposing && !IsDisposed)
-            ReloadSource();
+        lock (_sourceLock)
+        {
+            if (HasError && !IsDisposing && !IsDisposed && _currentSource != null)
+                SetImageSourceLocked(_currentSource);
+        }
     }
 
     public bool HasError

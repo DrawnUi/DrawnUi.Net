@@ -17,6 +17,7 @@ public class ImageRetryLoadingTests
         public readonly ConcurrentDictionary<string, int> Requests = new();
         public readonly ConcurrentDictionary<string, bool> Working = new();
         public int Of(string url) => Requests.TryGetValue(url, out var n) ? n : 0;
+        public int DelayMs;
     }
 
     sealed class ProbeImage : SkiaImage
@@ -29,14 +30,28 @@ public class ImageRetryLoadingTests
         {
             var url = ((UriImageSource)source).Uri.ToString();
             _probe.Requests.AddOrUpdate(url, 1, (_, n) => n + 1);
+            return Load(url, cancel);
+        }
+
+        async Task<SKBitmap> Load(string url, CancellationTokenSource cancel)
+        {
+            if (_probe.DelayMs > 0)
+                await Task.Delay(Random.Shared.Next(_probe.DelayMs));
             if (_probe.Working.ContainsKey(url))
             {
                 var bitmap = new SKBitmap(2, 2);
-                bitmap.Erase(SKColors.Red);
-                return Task.FromResult(bitmap);
+                bitmap.Erase(ColorOf(url));
+                return bitmap;
             }
-            return Task.FromResult<SKBitmap>(null);
+            return null;
         }
+    }
+
+    /// <summary>Each source draws its own color, so a cell shows which source its picture came from.</summary>
+    static SKColor ColorOf(string url)
+    {
+        var h = (uint)url.GetHashCode();
+        return new SKColor((byte)h, (byte)(h >> 8), (byte)(h >> 16), 255);
     }
 
     static int _seed;
@@ -153,5 +168,54 @@ public class ImageRetryLoadingTests
         await Task.Delay(1500);
         // no source is asked again once no cell shows it
         Assert.Equal(before, probe.Requests.Values.Sum());
+    }
+
+    [Fact]
+    public async Task ARetryNeverLandsInACellThatChangedSource()
+    {
+        // cells rebind on many threads while failing sources come back mid-retry and loads finish late
+        var probe = new Probe { DelayMs = 30 };
+        var sources = Enumerable.Range(0, 12).Select(_ => NewUrl()).ToArray();
+        var cells = Enumerable.Range(0, 16).Select(_ => new ProbeImage(probe) { RetryLoading = -1 }).ToArray();
+        var current = new string[cells.Length];
+        var stop = DateTime.UtcNow.AddSeconds(6);
+        var flipper = Task.Run(async () =>
+        {
+            var i = 0;
+            while (DateTime.UtcNow < stop)
+            {
+                var url = sources[i++ % sources.Length];
+                if (!probe.Working.TryRemove(url, out _))
+                    probe.Working[url] = true;
+                await Task.Delay(40);
+            }
+        });
+        await Task.WhenAll(Enumerable.Range(0, cells.Length).Select(c => Task.Run(async () =>
+        {
+            var rnd = new Random(c);
+            while (DateTime.UtcNow < stop)
+            {
+                var url = sources[rnd.Next(sources.Length)];
+                lock (cells[c]) current[c] = url;
+                cells[c].SetImageSource(new UriImageSource { Uri = new Uri(url) });
+                await Task.Delay(rnd.Next(5, 120));
+            }
+        })));
+        await flipper;
+
+        // every source works now: let pending retries and late loads land
+        foreach (var url in sources)
+            probe.Working[url] = true;
+        await Task.Delay(16500);
+
+        for (var c = 0; c < cells.Length; c++)
+        {
+            var bitmap = cells[c].ImageBitmap?.Bitmap;
+            if (bitmap == null)
+                continue; // still empty is allowed, a wrong picture is not
+            Assert.Equal(ColorOf(current[c]), bitmap.GetPixel(0, 0));
+        }
+        Assert.True(cells.Count(c => c.ImageBitmap?.Bitmap != null) >= cells.Length - 2,
+            "retries brought the pictures back");
     }
 }
