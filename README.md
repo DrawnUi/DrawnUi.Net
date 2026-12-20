@@ -76,7 +76,7 @@ Please star ⭐ if you like it!
 * Create games: `DrawnUi.Maui.Game`, `DrawnUi.Blazor.Game`, `DrawnUi.Web.Game`, `DrawnUi.OpenTk.Game`, `DrawnUi.Wpf.Game`.
 * Real 3D models inside your screens: `DrawnUi.Maui.Add3d`, `DrawnUi.Blazor.Add3d`, `DrawnUi.Web.Add3d`, `DrawnUi.Wpf.Add3d`, `DrawnUi.OpenTk.Add3d` - see [3D](https://drawnui.net/articles/add3d.html).
 * .NET MAUI only: `DrawnUi.MauiGraphics`
-* .NET MAUI only: `DrawnUi.Maui.MapsUi`
+* .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
 * .NET MAUI only: `DrawnUi.Maui.Camera` - [Separate repo](https://github.com/taublast/DrawnUi.Maui.Camera).
 
 ---

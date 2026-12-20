@@ -110,6 +110,7 @@ public static partial class BrowserHost
 
         // Mirror Blazor Canvas GestureStyle at lib level: route Gestures mode to canvas/page CSS
         // (+ iOS swipe-away guard for Lock). Disabled = leave page defaults untouched.
+        JsInterop.ApplyNoSelect(_elementId!); // every mode, as the Blazor canvas
         if (canvas.Gestures != GesturesMode.Disabled)
             JsInterop.ApplyGestureStyle(_elementId!, canvas.Gestures == GesturesMode.Lock);
 

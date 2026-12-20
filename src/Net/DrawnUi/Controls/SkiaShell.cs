@@ -1,4 +1,4 @@
-using DrawnUi.Controls;
+﻿using DrawnUi.Controls;
 using DrawnUi.Views;
 using SkiaSharp;
 using Color = DrawnUi.Color;
@@ -395,6 +395,7 @@ public class SkiaShell : SkiaLayer
             _tabContainers[_selectedTab].AddSubView(host);
             _tabContainers[_selectedTab].RemoveSubView(oldHost);
             OnLayersChanged(oldView);
+            oldView.SendOnRemoved();
             oldHost.Dispose();
             return;
         }
@@ -659,6 +660,7 @@ public class SkiaShell : SkiaLayer
             _tabContainers[_selectedTab].RemoveSubView(entry.Host);
             stack.Remove(entry);
             OnLayersChanged(entry.View); // before Dispose: a disposed view is not notified
+            entry.View.SendOnRemoved();
             entry.Host.Dispose();
 
             NotifyNavigated(Route, NavigationSource.Pop);
@@ -725,8 +727,18 @@ public class SkiaShell : SkiaLayer
     private async Task PopTabToRootAsync(bool animateLast)
     {
         // Only the last pop animates: the pages below are covered, so animating them is invisible work.
-        while (Stack.Count > 1)
-            await PopPageAsync(false);
+        // They are never shown on the way either: no appeared / disappeared for pages passed through.
+        var hold = _holdLayers;
+        _holdLayers = true;
+        try
+        {
+            while (Stack.Count > 1)
+                await PopPageAsync(false);
+        }
+        finally
+        {
+            _holdLayers = hold;
+        }
 
         if (Stack.Count > 0)
             await PopPageAsync(animateLast);
@@ -937,6 +949,28 @@ public class SkiaShell : SkiaLayer
         if (Tabs is not { Count: > 0 })
             return;
 
+        // quick changes run one after another and the last one asked for wins: a change superseded while it
+        // waited for the running animation is skipped
+        var ticket = Interlocked.Increment(ref _tabRequest);
+        await _tabLock.WaitAsync();
+        try
+        {
+            if (ticket != Volatile.Read(ref _tabRequest))
+                return;
+
+            await SelectTabCoreAsync(index);
+        }
+        finally
+        {
+            _tabLock.Release();
+        }
+    }
+
+    private readonly SemaphoreSlim _tabLock = new(1, 1);
+    private int _tabRequest;
+
+    private async Task SelectTabCoreAsync(int index)
+    {
         var to = Math.Clamp(index, 0, Tabs.Count - 1);
         var from = _selectedTab;
         if (to == from)
@@ -1092,6 +1126,7 @@ public class SkiaShell : SkiaLayer
         _popups.Remove(popup);
         RemoveSubView(popup.Layer);
         OnLayersChanged(popup.Content);
+        popup.Content.SendOnRemoved();
         popup.Layer.Dispose();
         NotifyNavigated(Route, NavigationSource.Pop);
     }
@@ -1219,6 +1254,7 @@ public class SkiaShell : SkiaLayer
 
         RemoveSubView(entry.Layer);
         OnLayersChanged(entry.Content);
+        entry.Content.SendOnRemoved();
         entry.Layer.Dispose();
         NotifyNavigated(Route, NavigationSource.Pop);
     }
@@ -1297,6 +1333,7 @@ public class SkiaShell : SkiaLayer
 
         _toasts.Remove(toast);
         RemoveSubView(toast.Layer);
+        toast.Content?.SendOnRemoved();
         toast.Layer.Dispose();
         ToastsChanged?.Invoke(this, EventArgs.Empty);
     }
