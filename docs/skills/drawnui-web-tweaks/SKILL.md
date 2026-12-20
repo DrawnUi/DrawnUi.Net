@@ -27,6 +27,17 @@ Build web apps so the known browser traps never happen. Every rule exists becaus
 
 ## 3. Page and canvas CSS
 
+**Every web release, every browser and engine (.NET, React, Rust), including embedded widgets and games:** suppress native browser context menus throughout the DrawnUI interaction surface. Apply inside each iframe document and keep it in source templates so rebuilds retain it. CSS for touch callouts alone does not handle desktop right-click.
+
+```js
+// Bind once on mount. Use canvas or dedicated surface wrapper containing its overlays.
+const suppressNativeMenu = event => event.preventDefault();
+surface.addEventListener("contextmenu", suppressNativeMenu, { capture: true });
+// On unmount, remove listener with same callback and capture flag.
+```
+
+Keep event propagation intact so DrawnUI handles custom menus. Leave ordinary page content and unrelated browser controls alone. Preserve keyboard access and use a scoped listener for native text fields that need clipboard menus. Browser-reserved overrides can bypass page listeners.
+
 - Full-screen apps: `html, body { margin:0; height:100%; overflow:hidden }`, canvas `width:100%; height:100%; display:block`. Never a bare `100vh` on phones: it is the tallest viewport and the bottom goes under the browser bars. Where a viewport unit is needed, write `height:100vh; height:100dvh;` (dvh wins where supported).
 - An app embedded in a page section (a tool under a landing hero): size its box from the visible height, `height:min(78vh, 760px); height:min(78dvh, 760px);`, and give it no `min-height` floor. A floor (520 px) makes the box taller than a phone held sideways (342 px), and the app is cut off whatever the visitor scrolls. Make the app itself fit short boxes instead: let a short canvas (`on_canvas_resized` / resize callback) drop decorative pieces, and a narrow one keep only the main controls (the rest stays in its menu).
 - Viewport meta: `width=device-width, initial-scale=1`.
@@ -112,7 +123,7 @@ Files with fixed names, cached without cache-control, are not checked again for 
 
 On a real iPhone (Safari) and an Android phone (Chrome), plus desktop Chromium, read the console on each:
 1. First load from a cleared cache, then a reload after a new deploy: new version shows.
-2. Long press on the canvas: no selection, no callout, no blue frame.
+2. **Context menu check on every web release.** Check deployed surface, including embedded version. Right-click both artwork and controls in desktop Chromium, Firefox and Safari. Check secondary click and keyboard menu commands where supported. Confirm no native browser menu, normal primary clicks and working app menus. Verify browser menu still works outside widget. Test long press (1 s) on real iPhone Safari and Android Chrome: no selection, callout, native menu or blue frame. Include supported WebViews. Desktop emulation cannot replace real iPhone check. Record any untested browser explicitly.
 3. Double tap and long press on controls that use them; a sideways drag on a slider or carousel stays on it.
 4. A text field: keyboard opens on tap, field stays visible, return key closes it.
 5. Sound on first tap, music + effects together, volume changes the volume, sound back after a tab switch.
