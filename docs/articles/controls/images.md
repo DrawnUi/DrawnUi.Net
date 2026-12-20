@@ -43,6 +43,7 @@ SkiaImage is the core image control in DrawnUI, providing efficient image loadin
 | `RescalingQuality` | FilterQuality | Low | Quality of image rescaling (None, Low, Medium, High, Ultra) |
 | `EraseChangedContent` | bool | false | Erase existing image when new source is set but not loaded yet |
 | `DrawWhenEmpty` | bool | true | Whether to draw when no source is set |
+| `RetryLoading` | int | 1 | Tries after a failed load, 1 s, 4 s, 15 s apart: 0 = none, -1 = until the source changes. See [Image loading and retry](../images-retry.md) |
 
 #### Effects & Adjustments
 | Property | Type | Default | Description |
@@ -432,7 +433,7 @@ myImage.SetSource(async (cancellationToken) =>
 
 On MAUI an svg in `Resources/Images` is named as written, `native://logo.svg`: MAUI turns it into a png at build time and DrawnUI finds it. On WPF the image's own form works too: `Source="pack://application:,,,/Images/logo.png"`. A name that is not there raises `Error`, on every head. `Resources/Raw` stays the usual place for DrawnUI's own assets on MAUI, named by their plain file name.
 
-Every load ends with `Success` or `Error`: an image that cannot load raises `Error`.
+Every load ends with `Success` or `Error`: an image that cannot load raises `Error`, then tries again by `RetryLoading` ([Image loading and retry](../images-retry.md)).
 
 With `UseAssembly`, the folders of the plain path become dots, so `Images/embedded-image.png` in `MyApp` loads the resource `MyApp.Images.embedded-image.png` (the default name of a file marked `EmbeddedResource`, as long as the root namespace is the assembly name). Urls and `resource://` sources are not affected. Set `UseAssembly` before `Source`, or the image loads a second time. In code you can pass the assembly itself: `UseAssembly = typeof(App).Assembly`.
 

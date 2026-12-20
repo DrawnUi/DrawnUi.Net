@@ -438,7 +438,7 @@ public class CustomShell : SkiaShell
 
 ### Handling Page Lifecycle
 
-Implement `IVisibilityAware` on a page: the `SkiaViewSwitcher` calls it when the page shows and hides. `SkiaLayout` already has the four methods as virtual ones:
+Implement `IVisibilityAware` on a page: the shell calls it when the page shows, hides and leaves its stack for good (`OnRemoved`), also for popups, modals and toasts. `SkiaLayout` already has the show and hide methods as virtual ones. Full rules: [Page lifecycle](../page-lifecycle.md).
 
 ```csharp
 public class MyPage : SkiaLayout, IVisibilityAware

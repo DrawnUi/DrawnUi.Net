@@ -184,6 +184,8 @@ Engine controls (`drawnui-react/core`) implement the same methods.
 - A page that is only covered, or a tab switch, gets `OnDisappeared`, never `OnRemoved`.
 - A handler that throws is logged, and navigation goes on.
 
+More: [Page lifecycle](../page-lifecycle.md). Images that fail to load try again by `RetryLoading` (since 1.7.0): [Image loading and retry](../images-retry.md).
+
 ## Talking to the page (Fiddle API)
 
 Since drawnui-react 1.6.0, `import { Fiddle } from "drawnui-react"` gives the same embed API as DrawnUI for .NET and Rust, so one embedding page serves every engine.

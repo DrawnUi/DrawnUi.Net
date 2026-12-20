@@ -54,7 +54,7 @@ Alternatively, you can fork the DrawnUi repo and _reference the main project dir
 There are additional packages supporting optional features:
 - **DrawnUi.Maui.Camera** - Camera implementations for all platforms
 - **DrawnUi.Maui.Game** - Gaming helpers and frame time interpolators
-- **DrawnUi.Maui.MapsUi** - Integration with MapsUi
+- **DrawnUi.Maui.MapsUi** - Maps with OpenStreetMap tiles, see [Maps](maps.md)
 - **DrawnUi.MauiGraphics** - Integration with Maui.Graphics
 
 These must be referenced separately if needed.
