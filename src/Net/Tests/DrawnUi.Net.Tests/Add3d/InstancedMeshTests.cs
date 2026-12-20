@@ -19,7 +19,7 @@ namespace DrawnUi.Net.Tests.Add3d
             .Model("ball", new Model3D().Part("one", Mesh3D.Sphere(1), Colors.White));
 
         [Fact]
-        public void Pan_reuses_the_stream_and_edits_and_tilt_rebuild_it()
+        public void Pan_reuses_the_upload_and_edits_and_tilt_refresh_it_in_place()
         {
             var layer = Layer();
             MeshInstance3D[] copies = [new(30, 20, 10, 90, Colors.Red), new(50, 80, 15)];
@@ -29,6 +29,8 @@ namespace DrawnUi.Net.Tests.Add3d
             Assert.Single(layer.ObjectNames);
             layer.RenderBatchForTest();
             var initial = batch.Stream;
+            var rows = initial.Rows;
+            var version = initial.UploadedVersion;
             Assert.Equal(72, initial.Rows.Length);
             Assert.Equal(30f, initial.Rows[20]);
             Assert.Equal(50f, initial.Rows[56]);
@@ -38,20 +40,27 @@ namespace DrawnUi.Net.Tests.Add3d
             batch.PanX(17);
             layer.RenderBatchForTest();
             Assert.Same(initial, batch.Stream);
+            Assert.Equal(version, batch.Stream.UploadedVersion);
             Assert.Equal(bounds.Lo.X + 17, batch.Bounds().Lo.X, 4);
             batch.PanX(-103, -10, 100);
             layer.RenderBatchForTest();
             Assert.Same(initial, batch.Stream);
+            Assert.Equal(version, batch.Stream.UploadedVersion);
             Assert.Equal(-3f, batch.Parameters.M41);
             Assert.True(batch.Bounds().Lo.X < -10 && batch.Bounds().Hi.X > 90);
             batch[1] = batch[1] with { X = 90 };
             layer.RenderBatchForTest();
-            Assert.NotSame(initial, batch.Stream);
+            Assert.Same(initial, batch.Stream);
+            Assert.Same(rows, batch.Stream.Rows);
+            Assert.Equal(version + 1, batch.Stream.UploadedVersion);
             Assert.Equal(90f, batch.Stream.Rows[56]);
-            var edited = batch.Stream;
+            var edited = (float[])rows.Clone();
             layer.Tilt += 10;
             layer.RenderBatchForTest();
-            Assert.NotSame(edited, batch.Stream);
+            Assert.Same(initial, batch.Stream);
+            Assert.Same(rows, batch.Stream.Rows);
+            Assert.Equal(version + 2, batch.Stream.UploadedVersion);
+            Assert.NotEqual(edited, batch.Stream.Rows);
             Assert.True(layer.Remove("yard"));
             Assert.Empty(layer.ObjectNames);
         }

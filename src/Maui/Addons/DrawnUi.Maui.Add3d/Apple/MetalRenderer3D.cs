@@ -173,6 +173,15 @@ internal sealed unsafe class MetalRenderer3D
     {
         public IMTLBuffer Buffer;
         public volatile bool Busy;
+        // Reuse only after the completion handler releases this frame. The same
+        // stream can have newer rows while another command buffer reads the old ones.
+        public readonly ConditionalWeakTable<InstanceStream3D, InstanceUpload> Instances = new();
+    }
+
+    sealed class InstanceUpload
+    {
+        public IMTLBuffer Buffer;
+        public int Version;
     }
 
     /// <summary>Where a uniform is in each stage's block (a uniform both stages read is written in both).</summary>
@@ -340,19 +349,28 @@ internal sealed unsafe class MetalRenderer3D
     IMTLTexture _white, _blankDepth;
     /// <summary>The pipelines compiled on this device, kept between launches; null where the device has none (simulator).</summary>
     ConditionalWeakTable<Scene3D, GpuModel> _models = new();
-    readonly ConditionalWeakTable<InstanceStream3D, IMTLBuffer> _streams = new();
 
-    IMTLBuffer InstanceBuffer(InstanceStream3D stream)
+    IMTLBuffer InstanceBuffer(FrameBuffer frame, InstanceStream3D stream)
     {
-        if (_streams.TryGetValue(stream, out var cached))
-            return cached;
         var size = checked(stream.Rows.Length * sizeof(float));
-        var buffer = _mtl.CreateBuffer((nuint)size, MTLResourceOptions.StorageModeShared);
+        if (!frame.Instances.TryGetValue(stream, out var upload))
+        {
+            upload = new InstanceUpload
+            {
+                Buffer = _mtl.CreateBuffer((nuint)size, MTLResourceOptions.StorageModeShared)
+                    ?? throw new InvalidOperationException("Metal instance buffer allocation failed.")
+            };
+            frame.Instances.Add(stream, upload);
+        }
+        else if (upload.Version == stream.UploadedVersion)
+            return upload.Buffer;
+
         fixed (float* src = stream.Rows)
-            Buffer.MemoryCopy(src, (void*)buffer.Contents, size, size);
-        _streams.Add(stream, buffer);
-        return buffer;
+            Buffer.MemoryCopy(src, (void*)upload.Buffer.Contents, size, size);
+        upload.Version = stream.UploadedVersion;
+        return upload.Buffer;
     }
+
     // ponytail: like models, the texture of an image that is gone is freed only with the device.
     /// <summary>Images put on materials from code (Texture3D), by their pixels: uploaded once per device.</summary>
     ConditionalWeakTable<Image3D, IMTLTexture> _images = new();
@@ -568,7 +586,6 @@ internal sealed unsafe class MetalRenderer3D
         _mtl = device;
         _align = device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
-        _streams.Clear();
         _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
         _colorTextures.Clear();
         _programs.Clear();
@@ -2266,12 +2283,12 @@ internal sealed unsafe class MetalRenderer3D
                 maps.SetViewport(new MTLViewport(0, 0, t.ShadowSize, t.ShadowSize, 0, 1));
                 // A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
                 maps.SetDepthBias(4, 1.5f, 0);
-                DrawAll(maps, frame.Buffer, k, 0, 1);
+                DrawAll(maps, frame, k, 0, 1);
                 maps.EndEncoding();
             }
         using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
         encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
-        DrawAll(encoder, frame.Buffer, -1, 0, t.Samples, t.Kind);
+        DrawAll(encoder, frame, -1, 0, t.Samples, t.Kind);
         encoder.EndEncoding();
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
         foreach (var d in _postDraws)
@@ -2303,7 +2320,7 @@ internal sealed unsafe class MetalRenderer3D
                 using (var pick = cb.CreateRenderCommandEncoder(t.PickPass))
                 {
                     pick.SetViewport(new MTLViewport(0, 0, 1, 1, 0, 1));
-                    DrawAll(pick, frame.Buffer, -1, mode, 1);
+                    DrawAll(pick, frame, -1, mode, 1);
                     pick.EndEncoding();
                 }
                 using var blit = cb.BlitCommandEncoder;
@@ -2325,8 +2342,9 @@ internal sealed unsafe class MetalRenderer3D
         bound = offset;
     }
 
-    void DrawAll(IMTLRenderCommandEncoder encoder, IMTLBuffer uniforms, int map, int pick, int samples, int target = 0)
+    void DrawAll(IMTLRenderCommandEncoder encoder, FrameBuffer slotFrame, int map, int pick, int samples, int target = 0)
     {
+        var uniforms = slotFrame.Buffer;
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
         // clockwise here.
         encoder.SetFrontFacingWinding(MTLWinding.Clockwise);
@@ -2428,7 +2446,7 @@ internal sealed unsafe class MetalRenderer3D
             if (first || last.Model != d.Model || last.Mesh != d.Mesh || last.Primitive != d.Primitive)
                 for (var a = 0; a < Streams; a++)
                     encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
-            var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(d.Stream);
+            var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(slotFrame, d.Stream);
             if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
             {
                 encoder.SetVertexBuffer(instBuffer, d.Instances, Streams);
