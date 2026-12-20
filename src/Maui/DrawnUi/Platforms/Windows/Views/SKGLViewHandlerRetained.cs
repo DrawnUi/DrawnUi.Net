@@ -23,6 +23,7 @@ namespace DrawnUi.Views
 
         protected override void ConnectHandler(SKSwapChainPanelRetained platformView)
         {
+            platformView.OwnerCanvas = (VirtualView as SkiaViewAccelerated)?.Superview as Canvas;
             platformView.PaintSurface += OnPaintSurface;
 
             base.ConnectHandler(platformView);
@@ -34,6 +35,7 @@ namespace DrawnUi.Views
             //touchHandler = null;
 
             platformView.PaintSurface -= OnPaintSurface;
+            platformView.OwnerCanvas = null;
 
             base.DisconnectHandler(platformView);
 

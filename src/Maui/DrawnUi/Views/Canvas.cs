@@ -80,10 +80,20 @@ public class Canvas : DrawnView, IGestureListener
     private double _heightConstraint;
     private Size _measuredContent;
 
+#if WINDOWS || MACCATALYST
+    internal bool IsPageSizedCanvas => !NeedAutoSize &&
+        Parent is ContentPage page && ReferenceEquals(page.Content, this);
+#endif
+
     protected override void OnSizeChanged()
     {
         base.OnSizeChanged();
 
+#if WINDOWS || MACCATALYST
+        // Page already requests a repaint. Preserve normal invalidation for embedded and auto-sized views.
+        if (IsPageSizedCanvas)
+            return;
+#endif
         InvalidateChildren();
     }
 
