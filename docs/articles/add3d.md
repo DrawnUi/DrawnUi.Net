@@ -487,6 +487,42 @@ scene.DepthOfField = new DepthOfField(FocusDistance: 2.4f, FocusRange: .4f);
 
 Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with `src/OpenTk/Samples/AtelierOpenTk` and `src/Wasm/Samples/AtelierWeb` uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
 
+## In development: materials, loading and animation
+
+> [!NOTE]
+> In development, not in a released package yet. Rust names first, .NET names where the .NET side has them.
+
+### Materials
+
+- **Glossy top coat**: `set_material_clearcoat(name, Some((strength, roughness)))` (Rust), `SetMaterialClearcoat` (.NET). Values 0..1, strength 0 = off, `None` restores the glTF values. Reads `KHR_materials_clearcoat` factors, no clearcoat maps.
+- **Brushed metal**: anisotropy strength and rotation (radians), `SetMaterialAnisotropy` in .NET. No maps.
+- **Glass**: `set_material_transmission(material, Some((amount, ior, thickness)))`, `SetMaterialTransmission` in .NET; reads `KHR_materials_transmission`, `KHR_materials_ior` and volume thickness. It refracts what is behind on screen, rough glass blurs it; glass seen through glass is not modeled. OpenGL and WebGL2.
+- **Vertex colors**: glTF `COLOR_0` multiplies the base color. Custom SkSL color slots ignore it.
+- **Product finishes**: glTF `KHR_materials_variants`: Rust `GltfAsset3D::variant_names` and `resolve_variant`; .NET `SkiaModel3D.VariantNames`, a constructor taking the variant name, and `SkiaScene3D.Model` overloads with a variant.
+- **Texture placement**: `KHR_texture_transform` per PBR map, Rust and .NET. Maps on different UV sets: OpenGL and WebGL2.
+- **Studio lights in reflections**: `EnvironmentImage::from_hdr_with_panels(bytes, max_width, &[StudioPanel { center, size, roll, feather, radiance }])` paints softboxes into the HDR before filtering, so they light the scene and show in reflections.
+
+### Shapes
+
+- `Mesh3D::lathe_smooth(..)` / `Mesh3D.LatheSmooth`: turned shapes with smooth bands (lenses, crystals), brushed reflections run all the way around; `lathe(..)` keeps sharp corners.
+
+### Loading
+
+- **Files next to the model**: `GltfAsset3D::resolve(document_bytes, |uri| -> Option<&[u8]>)` hands over external buffers and images by exact URI from data you bundled or preloaded; no file or network access of its own. A missing or short file is an error naming the URI. Reuse one decoded asset with `SkiaModel3D::from_asset(&asset)` and `SkiaScene3D::new().model_asset("part", &asset)`.
+- **Sparse accessors** are read.
+- **Compressed geometry**: `EXT_meshopt_compression` and `KHR_meshopt_compression` v1. In .NET on Windows through the shared native library.
+- **Compressed textures**: Cargo feature `ktx2` loads `KHR_texture_basisu` (ETC1S, UASTC LDR, Zstd), decoded to RGBA8 on load. Without the feature, a model that lists it as optional loads its PNG/JPEG fallback. In .NET on Windows through the shared native library.
+
+### Animation
+
+- **Curved keyframes**: glTF `CUBICSPLINE` for translation, rotation and scale.
+- **Shape blends (morph targets)**: resting weights are applied on load; animated weights play on the GPU, up to 8 targets per mesh, before skinning.
+- **Freeze a moment**: `pose_at(clip, seconds)` on a model, `pose_at(object, clip, seconds)` on a scene: the main clip holds that time while other layers keep playing. `PoseAt` in .NET.
+
+### Fewer draws
+
+- `Model3D::batch_static(|name| bool)` merges chosen opaque parts that share a material, parent and channels into one mesh. The first part's name and pivot stay; absorbed names are gone, so leave out parts that need picking, overrides by name or motion. Parts whose blended shape offsets are all zero batch too.
+
 ## Performance
 
 - A model that is still (no animation, no drag, no auto-rotate) asks for no frames. A layer off screen stops its animations.

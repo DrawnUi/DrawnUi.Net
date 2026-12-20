@@ -93,6 +93,16 @@ let glow = world.add_glow(parent, local_position, Glow3D { color, intensity, siz
 - **Mirror floors**: `PlanarReflection::new(y, divisor)` with `include(root)` for the opaque objects shown in it; `planar_receiver` on the materials that show it. Wetness, bumps and blur apply. The sea keeps its own mirror.
 - **Reflection probes** for local reflections; a live probe fills in over a few frames, then rests.
 
+- **Local reflection zone**: `World3D::set_local_environment(Some(LocalEnvironment::new(center, half_size, fade, ground, sky)))` with up to 2 glowing strips (`set_strip(0 | 1, Some(ReflectedStrip::new(center, half_u, half_v, radiance)))`) for a garage, tunnel or room. Built-in materials reflect it by their reflectivity. Strips are not blocked by objects.
+- **Probe details**: `ReflectionProbe::new(center, radius, resolution, faces_per_frame)` (resolution 16 to 512, 1 to 6 faces per frame), include or exclude subtrees, `invalidate()`; `Material3D::set_probe_strength`. Captures included opaque objects from one point, so parallax is approximate.
+
+## Custom surface code
+
+Standard materials take two optional hooks, written in GLSL for the World3D standard shader:
+
+- `MATERIAL_DECAL`: bind `decalMap` and return `vec4 materialDecal(vec2 uv, vec4 filtered)` (straight linear RGB, coverage in alpha) for numbers, stripes and logos that stay sharp up close.
+- `MATERIAL_SURFACE`: `materialSurface(P, UV, A, D, diffuse.rgb, n, coatNormal)` runs after normal mapping, before lighting, and can change base color and normals.
+
 ## Finishing the picture
 
 # [.NET](#tab/net)
