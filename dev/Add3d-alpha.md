@@ -241,3 +241,14 @@ Coast instrumented Chromium WebGL2 replay, Intel Arc ANGLE D3D11, 2560×1440 Hig
 No post-draw framebuffer checks observed in changed run. Long frame gaps outside callbacks persist in both builds. Scope is resize latency. No sustained 60 FPS claim.
 
 Windows Release suite passed 151 tests. Android arm64 bridge rebuilt. No new on-device run for this patch. Rebuilt Rust Wasm and .NET 10 Blazor Isles Release on Windows Chromium with Intel Arc D3D11, 1200×720, 586 callbacks over 10008 ms, p95 16.8 ms, 0 readbacks and 0 GL errors. Isles exercises shared GL path, not Coast horizontal mirror.
+
+### Moving Coast stall isolation
+
+Chromium headless, Intel Arc ANGLE D3D11, High Rain, 2560×1440 output. Both 2100-frame replays below ran without GPU timer queries, forced waits or readbacks. GL errors 0.
+
+| Replay | Gap near frame 1605 | 1650 | 1837–1838 | 2075 |
+| --- | ---: | ---: | ---: | ---: |
+| Adaptive schedule | 533 ms | 367 ms | 417 ms | 467 ms |
+| Fixed 2048×1152 scene | 683 ms | 333 ms | 517 ms | 633 ms |
+
+Fixed replay kept scene viewport through all 2100 frames. Framebuffer checks occurred only at frame 1997. Adaptive changes and timer queries are unnecessary for reproducing these waits. Separate Chromium trace showed GPU process command flushes lasting 496, 378 and 241 ms with 2.5, 1.6 and 5.1 ms thread CPU respectively. No new WebGL links observed. Forced synchronization changed stall locations. Specific driver or rendering cause remains unconfirmed. Keep diagnostic barriers out of production.
