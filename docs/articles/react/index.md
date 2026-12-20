@@ -163,6 +163,45 @@ Route whose page throws while built, or that never opens within 300 frames, stop
 
 Example: [Pong in HelloReact](https://helloreact.drawnui.net/react-pong-game/). Share cards: [Share cards for web apps](../web-share-cards.md).
 
+## Page lifecycle
+
+Since drawnui-react 1.6.0, SkiaShell pages, popups, modals and toasts get `OnAppearing`, `OnAppeared`, `OnDisappearing`, `OnDisappeared` and `OnRemoved`, same calls as DrawnUI for .NET (`IVisibilityAware`). In JSX content:
+
+```tsx
+function Player() {
+  useShellLifecycle({
+    OnAppeared: () => video.play(),
+    OnDisappeared: () => video.pause(),
+    OnRemoved: () => stream.close(),
+  });
+  // ...
+}
+```
+
+Engine controls (`drawnui-react/core`) implement the same methods.
+
+- `OnRemoved` comes once, when the view leaves its stack for good: a popped page (also `PopToRoot` / `PopTabToRoot`), a closed popup, modal (also dragged down) or toast. It comes after the exit animation and `OnDisappearing`, before disposal.
+- A page that is only covered, or a tab switch, gets `OnDisappeared`, never `OnRemoved`.
+- A handler that throws is logged, and navigation goes on.
+
+## Talking to the page (Fiddle API)
+
+Since drawnui-react 1.6.0, `import { Fiddle } from "drawnui-react"` gives the same embed API as DrawnUI for .NET and Rust, so one embedding page serves every engine.
+
+```tsx
+const count = Fiddle.Query.Int("count", 5);       // ?count=8
+Fiddle.Emit("buy", { plan: "premium" });
+const off = Fiddle.OnMessage((name, data) => { /* from the page */ });
+Fiddle.Load("https://example.org/data.json", json => { /* ... */ }, err => { /* ... */ });
+```
+
+- **Query**: `Text`, `Int`, `Double`, `Bool`, `Csv`, `List`; URL parameters, any case.
+- **Events out**: `Emit` posts `{ fiddle, app, data }` to the embedding page (JSON up to 4 KB) and raises a `fiddle` CustomEvent on `window`.
+- **Messages in**: `OnMessage` receives `iframe.contentWindow.postMessage({ fiddle: name, data }, "*")` from the parent page without a reload; `ready` and `open` are the host's own names and are not delivered. It returns an unsubscribe function.
+- **Loads**: `Load` takes https only, answers up to 256 KB.
+- **Links**: `Open(url)`: embedded, the page gets `{ fiddle: "open", url }`; on its own, the app navigates.
+- **Ready**: `{ fiddle: "ready" }` goes once after the first complete frame; `HoldReady()` / `Ready()` delay it.
+
 ## Still in progress
 
 Work continues control by control against the .NET sources. Not there yet:
