@@ -306,6 +306,24 @@ public class SkiaImage : SkiaControl
         set { SetValue(ImageBitmapProperty, value); }
     }
 
+    public static readonly BindableProperty RetryLoadingProperty = BindableProperty.Create(
+        nameof(RetryLoading),
+        typeof(int),
+        typeof(SkiaImage),
+        1);
+
+    /// <summary>
+    /// Tries after a failed load, waiting 1 s, 4 s, 15 s, then 15 s between them: 0 = none, N = up to N tries,
+    /// -1 = until the source changes. Every control showing the same source shares one timer and one request.
+    /// Failed images also load again when the network comes back (<see cref="SkiaImageManager.CanReload"/>),
+    /// whatever this says. Default is 1.
+    /// </summary>
+    public int RetryLoading
+    {
+        get { return (int)GetValue(RetryLoadingProperty); }
+        set { SetValue(RetryLoadingProperty, value); }
+    }
+
     public static readonly BindableProperty LoadSourceOnFirstDrawProperty = BindableProperty.Create(
         nameof(LoadSourceOnFirstDraw),
         typeof(bool),
@@ -397,6 +415,7 @@ public class SkiaImage : SkiaControl
     public override void OnWillDisposeWithChildren()
     {
         CancelLoading?.Cancel();
+        LeaveRetry();
 
         Cleared = null;
         Error = null;
@@ -591,6 +610,10 @@ public class SkiaImage : SkiaControl
         }
 
         StopLoading();
+
+        // another source: out of the old one's retries and network-back reload
+        if (_retrySource != null && (source == null || _retrySource != FrameworkImageSourceConverter.ConvertToString(source)))
+            LeaveRetry();
 
         if (source == null)
         {
@@ -1216,12 +1239,50 @@ public class SkiaImage : SkiaControl
     {
         HasError = true;
         Error?.Invoke(this, new ContentLoadedEventArgs(source));
+        if (source != null && !IsDisposing && !IsDisposed)
+        {
+            _retrySource = source;
+            SubscribeToCanReload();
+            ImageRetries.Failed(source, this, RetryLoading);
+        }
     }
 
     public virtual void OnSuccess(string source)
     {
         HasError = false;
+        if (_retrySource != null)
+        {
+            SkiaImageManager.Instance.CanReload -= OnCanReloadSource;
+            ImageRetries.Loaded(_retrySource);
+            _retrySource = null;
+        }
         Success?.Invoke(this, new ContentLoadedEventArgs(source));
+    }
+
+    /// <summary>
+    /// The source whose load failed and that this control still shows: retried by <see cref="RetryLoading"/>
+    /// and reloaded when the network is back.
+    /// </summary>
+    string _retrySource;
+
+    void LeaveRetry()
+    {
+        if (_retrySource == null)
+            return;
+        SkiaImageManager.Instance.CanReload -= OnCanReloadSource;
+        ImageRetries.Leave(_retrySource, this);
+        _retrySource = null;
+    }
+
+    /// <summary>
+    /// A retry is due: the control loads its source again when it still shows that source with an error.
+    /// </summary>
+    internal bool RetryNow(string source)
+    {
+        if (!HasError || IsDisposing || IsDisposed || _retrySource != source || LastSource == null)
+            return false;
+        ReloadSource();
+        return true;
     }
 
     protected virtual void SubscribeToCanReload()
@@ -1232,7 +1293,8 @@ public class SkiaImage : SkiaControl
 
     private void OnCanReloadSource(object sender, EventArgs e)
     {
-        ReloadSource();
+        if (HasError && !IsDisposing && !IsDisposed)
+            ReloadSource();
     }
 
     public bool HasError
@@ -1515,6 +1577,7 @@ public class SkiaImage : SkiaControl
 
     public override void OnDisposing()
     {
+        LeaveRetry();
         LastSource = null;
         CancelLoading?.Cancel();
         ClearBitmap();
@@ -2137,5 +2200,101 @@ public class SkiaImage : SkiaControl
         y += dest.Top;
 
         return new SKRect(x, y, x + destWidth, y + destHeight);
+    }
+}
+
+/// <summary>
+/// Retries of failed image loads (<see cref="SkiaImage.RetryLoading"/>): one timer per source, shared by every
+/// control showing it with an error. Same rules in DrawnUI for Rust and DrawnUi.React.
+/// </summary>
+static class ImageRetries
+{
+    sealed class Entry
+    {
+        public int Done;
+        public System.Threading.Timer Timer;
+        public readonly HashSet<SkiaImage> Controls = new();
+        public readonly HashSet<SkiaImage> Out = new();
+    }
+
+    static readonly Dictionary<string, Entry> Entries = new();
+    static readonly object Lock = new();
+
+    /// <summary>The wait before try <paramref name="done"/> + 1: 1 s, 4 s, 15 s, then 15 s.</summary>
+    internal static int DelayMs(int done) => done switch { 0 => 1000, 1 => 4000, _ => 15000 };
+
+    internal static int Count
+    {
+        get { lock (Lock) return Entries.Count; }
+    }
+
+    public static void Failed(string source, SkiaImage control, int retries)
+    {
+        lock (Lock)
+        {
+            if (!Entries.TryGetValue(source, out var entry))
+                Entries[source] = entry = new Entry();
+            entry.Out.Remove(control);
+            if (retries < 0 || entry.Done < retries)
+                entry.Controls.Add(control);
+            if (entry.Controls.Count == 0)
+            {
+                if (entry.Out.Count == 0)
+                    Drop(source, entry);
+                return;
+            }
+            entry.Timer ??= new System.Threading.Timer(_ => Due(source), null, DelayMs(entry.Done), Timeout.Infinite);
+        }
+    }
+
+    static void Due(string source)
+    {
+        SkiaImage[] controls;
+        lock (Lock)
+        {
+            if (!Entries.TryGetValue(source, out var entry))
+                return;
+            entry.Timer?.Dispose();
+            entry.Timer = null;
+            entry.Done++;
+            controls = entry.Controls.ToArray();
+            entry.Controls.Clear();
+            foreach (var control in controls)
+                entry.Out.Add(control);
+        }
+
+        foreach (var control in controls)
+        {
+            if (!control.RetryNow(source))
+                Leave(source, control);
+        }
+    }
+
+    public static void Leave(string source, SkiaImage control)
+    {
+        lock (Lock)
+        {
+            if (!Entries.TryGetValue(source, out var entry))
+                return;
+            entry.Controls.Remove(control);
+            entry.Out.Remove(control);
+            if (entry.Controls.Count == 0 && entry.Out.Count == 0)
+                Drop(source, entry);
+        }
+    }
+
+    public static void Loaded(string source)
+    {
+        lock (Lock)
+        {
+            if (Entries.TryGetValue(source, out var entry))
+                Drop(source, entry);
+        }
+    }
+
+    static void Drop(string source, Entry entry)
+    {
+        entry.Timer?.Dispose();
+        Entries.Remove(source);
     }
 }
