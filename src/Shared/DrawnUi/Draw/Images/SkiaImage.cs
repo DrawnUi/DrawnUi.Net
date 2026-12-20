@@ -1286,6 +1286,8 @@ public class SkiaImage : SkiaControl
             ImageRetries.Loaded(_retrySource);
             _retrySource = null;
         }
+        else if (source != null)
+            ImageRetries.Loaded(source); // controls waiting to retry this source take it now
         Success?.Invoke(this, new ContentLoadedEventArgs(source));
     }
 
@@ -2321,13 +2323,20 @@ static class ImageRetries
         }
     }
 
+    /// <summary>The source loaded: controls still waiting for its retry take it now (from the cache).</summary>
     public static void Loaded(string source)
     {
+        SkiaImage[] waiting;
         lock (Lock)
         {
-            if (Entries.TryGetValue(source, out var entry))
-                Drop(source, entry);
+            if (!Entries.TryGetValue(source, out var entry))
+                return;
+            waiting = entry.Controls.ToArray();
+            Drop(source, entry);
         }
+
+        foreach (var control in waiting)
+            control.RetryNow(source);
     }
 
     static void Drop(string source, Entry entry)
