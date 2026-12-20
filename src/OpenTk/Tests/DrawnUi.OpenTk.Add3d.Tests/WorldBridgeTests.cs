@@ -87,6 +87,28 @@ public class WorldBridgeTests
         Matrix4x4[] scene = [..transforms, Matrix4x4.CreateTranslation(0,-.3f,0)];
         world.Render(480,320,camera,scene,screenReflections:true);
         var stats = world.Stats;
+        world.SetShutter(.012f,true);
+        world.SetObjectMotion(13);
+        world.SetPostProcessing(new PostProcessing3D(Bloom:.35f,Threshold:.7f,FocusDistance:2.55f,FocusRange:.25f,BlurPixels:4));
+        world.SetVolumetricFog(new VolumetricFog3D(Density:.04f,Start:0,Distance:8,Scale:2,Divisor:3));
+        var timer=System.Diagnostics.Stopwatch.StartNew();
+        WorldShaderWarmup progress;
+        do {
+            progress=world.PollShaderWarmup(screenReflections:true);
+            Assert.True(timer.Elapsed.TotalSeconds<30,progress.ToString());
+            if(!progress.Complete) Thread.Sleep(1);
+        } while(!progress.Complete);
+        Assert.Equal(progress.Total,progress.Ready);
+        for(int i=0;i<3;i++)
+        {
+            scene[13]=transforms[13]*Matrix4x4.CreateRotationY(i*.08f);
+            Assert.True(world.Render(480,320,camera,scene,i/60f,true,true).IsTextureBacked);
+        }
+        world.ResetMotionHistory();
+        world.SetShutter(0);
+        world.SetObjectMotion(13,false);
+        world.SetPostProcessing(null);
+        world.SetVolumetricFog(null);
         Assert.True(stats.ShadowBatches>0 && stats.PlanarBatches>0 && stats.ScreenBatches>0,stats.ToString());
         Assert.True(stats.ProbeFaces>0 && stats.ProbeBatches>0,stats.ToString());
         world.SetMap(floor,World3DGl.Map.Wear,texture);
@@ -96,6 +118,26 @@ public class WorldBridgeTests
         world.Render(480,320,camera,scene,screenReflections:true);
         Assert.Equal(0UL,world.Stats.PlanarBatches);
         Assert.Equal(0UL,world.Stats.ProbeFaces);
+        for(int i=1;i<scene.Length;i++) world.SetVisible(i,false);
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetVisible(scene.Length,false));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetDistantLod(0,0,3,4));
+        Assert.Throws<ArgumentException>(()=>world.SetDistantLod(0,1,4,3));
+        world.SetDistantLod(0,1,3.2f,4);
+        ulong Dial(float distance)
+        {
+            var view=new Camera3D(new(0,.6f*distance,.8f*distance),Vector3.Zero,45,.05f,100);
+            world.Render(256,256,view,scene);
+            Assert.Equal(1UL,world.Stats.Visible);
+            return world.Stats.Triangles;
+        }
+        ulong full=Dial(2.8f);
+        Assert.True(full>12);
+        Assert.Equal(full,Dial(3.6f));
+        Assert.Equal(12UL,Dial(4.4f));
+        Assert.Equal(12UL,Dial(3.6f));
+        Assert.Equal(full,Dial(2.8f));
+        world.ClearDistantLod(0);
+        Assert.Equal(full,Dial(4.4f));
         world.Dispose();
         Assert.Throws<ObjectDisposedException>(()=>world.Render(256,256,camera,transforms));
     }

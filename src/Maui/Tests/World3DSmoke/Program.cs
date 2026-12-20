@@ -1,0 +1,169 @@
+using System.Numerics;
+using Android.App;
+using Android.Content.PM;
+using Android.Runtime;
+using DrawnUi;
+using DrawnUi.Add3d;
+using DrawnUi.Draw;
+using DrawnUi.Views;
+using AppoMobi.Specials;
+using Canvas = DrawnUi.Views.Canvas;
+
+namespace WorldSmoke;
+
+[Activity(Name = "net.drawnui.worldsmoke.MainActivity", Theme = "@style/Maui.MainTheme.NoActionBar",
+    MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+public class MainActivity : MauiAppCompatActivity
+{
+    internal static bool Reflections, Combined, Lod;
+    protected override void OnCreate(Android.OS.Bundle state)
+    {
+        Reflections=Intent?.GetBooleanExtra("reflections",false)==true;
+        Lod=Intent?.GetBooleanExtra("lod",false)==true;
+        Combined=Intent?.GetBooleanExtra("combined",false)==true;
+        base.OnCreate(state);
+    }
+}
+
+[Application]
+public class MainApplication(IntPtr handle,JniHandleOwnership ownership) : MauiApplication(handle,ownership)
+{
+    protected override MauiApp CreateMauiApp()
+    {
+        var builder=MauiApp.CreateBuilder().UseMauiApp<SmokeApp>();
+        builder.UseDrawnUi(new() { UseVulkan=true });
+        return builder.Build();
+    }
+}
+
+public class SmokeApp : Microsoft.Maui.Controls.Application
+{
+    protected override Window CreateWindow(IActivationState activationState)
+    {
+        bool combined=MainActivity.Combined;
+        // Match full-resolution Rust fixture, including its even-pixel layout on BV8800.
+        if(combined) Add3dSettings.RenderScale=1;
+        bool polished=MainActivity.Reflections || combined;
+        var scene=new SkiaWorld3D {
+            ScreenReflections=combined,
+            Margin=combined ? new Thickness(0,0,0,1d/3) : new Thickness(0),
+            HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill,
+            Camera=new(new(.3f,1.8f,2.2f), Vector3.Zero,45,.05f,100),
+            Build=w=>{
+                w.Add(Mesh3D.Cylinder(.94f,.1f),polished ? new(.46f,.49f,.52f) : new(.08f,.24f,.55f),
+                    metallic:polished ? .94f : .32f,roughness:polished ? .08f : .5f,coat:.9f,reflection:1);
+                w.Add(Mesh3D.Cuboid(.05f,.09f,.72f),new(.95f,.07f,.01f));
+                if(MainActivity.Lod)
+                {
+                    int template=w.Add(Mesh3D.Cuboid(1.4f,.1f,1.4f),new(.7f,.31f,.08f));
+                    w.SetVisible(template,false);
+                    w.SetDistantLod(0,template,3.2f,4);
+                }
+                if(combined)
+                {
+                    w.SetLighting(new(-1,.8f,.1f),new(3f),new(.22f),new(.09f),new(.1f,.21f,.35f),512,3);
+                    w.SetSurface(0,reflection:1);
+                    w.SetReceiver(0,true,.8f);
+                    w.SetProbe([1],new(0,.05f,.52f),2,64,2);
+                    w.SetPlane([1],.05f,2);
+                    w.SetObjectMotion(1);
+                    w.SetShutter(.012f);
+                    w.SetPostProcessing(new PostProcessing3D(Bloom:.35f,Threshold:.7f,FocusDistance:2.55f,FocusRange:.25f,BlurPixels:4));
+                    w.SetVolumetricFog(new VolumetricFog3D(Density:.04f,Start:0,Distance:8,Scale:2,Divisor:3));
+                }
+            }
+        };
+        var ready=scene.WarmUpAsync();
+        int frames=0;
+        scene.Frame=(s,t)=>{
+            if(MainActivity.Lod)
+            {
+                int step=(frames/90)%5;
+                float z=step switch { 1 or 3=>3.6f, 2=>4.4f, _=>2.8f };
+                s.Camera=new(new(0,z*.6f,z*.8f),Vector3.Zero,45,.05f,100);
+                if(ready.IsCompletedSuccessfully && ++frames%90==45)
+                    Android.Util.Log.Info("WorldSmoke",$"lod={step} distance={z} {s.World!.Stats}");
+                s.Update();
+                return;
+            }
+            if(combined)
+            {
+                s.SimulationTime=frames/60f;
+                s.Transforms[1]=Matrix4x4.CreateTranslation(0,.20f,.34f)*Matrix4x4.CreateRotationY(frames*.022f);
+                if(ready.IsCompletedSuccessfully && ++frames%30==1)
+                    Android.Util.Log.Info("WorldSmoke",$"combined={frames} scale={Add3dSettings.RenderScale} {ready.Result} {s.World!.Stats} size={s.DrawingRect}");
+                s.Update();
+                return;
+            }
+            if(MainActivity.Reflections && frames==2) frames=540;
+            if(MainActivity.Reflections && frames==1020) frames=2520;
+            // Hold one pose during lighting comparison, then resume motion.
+            bool compare = frames >= 540 && frames < 5040;
+            s.Transforms[1]=Matrix4x4.CreateTranslation(0,compare ? .20f : .10f,.34f)
+                * Matrix4x4.CreateRotationY(compare ? 0 : t);
+            if(frames is 540 or 810)
+                s.World!.SetLighting(new(-1,.8f,.1f), new(3f), new(.22f), new(.09f), new(.1f,.21f,.35f),
+                    shadowSize: frames==540 ? 0 : 512, span: 3);
+            // Keep geometry and lighting fixed while toggling individual passes.
+            if(frames is 1080 or 1320 or 1560 or 1800 or 2040 or 2280 or 2520)
+            {
+                var world=s.World!;
+                world.SetVolumetricFog(frames is 1800 or 2040 or 2280
+                    ? new VolumetricFog3D(Density:.34f, Start:0, Distance:8, Scale:1.5f,
+                        Color:new(.79f,.68f,.52f), Wind:Vector3.Zero, Divisor:3) : null);
+                world.SetPostProcessing(frames switch {
+                    1080 => new PostProcessing3D(Saturation:0),
+                    1320 => new PostProcessing3D(Bloom:1.3f, Threshold:.55f),
+                    1560 => new PostProcessing3D(FocusDistance:2.35f, FocusRange:.10f, BlurPixels:18),
+                    2040 or 2280 => new PostProcessing3D(Bloom:.7f,Threshold:.65f,FocusDistance:2.4f,FocusRange:.14f,BlurPixels:8),
+                    _ => null
+                });
+                s.Msaa=frames!=2280;
+                Android.Util.Log.Info("WorldSmoke",$"phase={frames}");
+            }
+            if(frames==2760) s.ScreenReflections=true;
+            if(frames==3000)
+            {
+                s.ScreenReflections=false;
+                s.World!.SetShutter(.015f,true);
+                s.World.SetObjectMotion(1);
+            }
+            if(frames>=3000 && frames<3840)
+            {
+                s.SimulationTime=frames/60f;
+                // Pairs at identical poses exercise exposure and camera cuts.
+                s.Transforms[1]=Matrix4x4.CreateRotationY(.65f)*
+                    Matrix4x4.CreateTranslation(frames%2==0 ? 0 : .025f,.2f,.23f);
+                if(frames>=3280 && frames<3560) s.World!.ResetMotionHistory();
+                if(frames==3560) s.World!.SetShutter(0);
+            }
+            if(frames==3840)
+            {
+                s.SimulationTime=null;
+                s.ScreenReflections=true;
+                s.World!.SetReceiver(0,true);
+                s.World.SetPlane([1],.05f,2);
+            }
+            if(frames==4080)
+            {
+                s.ScreenReflections=false;
+                s.World!.SetPlane([]);
+                s.World.SetReceiver(0,false,1);
+                s.World.SetSurface(0,reflection:1);
+                s.World.SetProbe([1],new(0,.05f,.52f),2,128,2);
+            }
+            if(frames==4320) s.World!.SetProbe([1],new(0,.05f,.52f),2,64,6);
+            if(frames==4560) s.World!.SetProbe([],Vector3.Zero,2);
+            if(frames==4800) s.World!.SetSurface(0);
+            if(ready.IsCompletedSuccessfully && s.World.Stats.Batches>0 && ++frames%60==1)
+                Android.Util.Log.Info("WorldSmoke",$"frame={frames} {ready.Result} {s.World.Stats} msaa={s.Msaa} size={s.DrawingRect}");
+            if(frames==90) s.Msaa=false;
+            if(frames==180) s.Msaa=true;
+            if(frames==240) MainThread.BeginInvokeOnMainThread(()=>s.Margin=new Thickness(24,60));
+            if(frames==420) MainThread.BeginInvokeOnMainThread(()=>s.Margin=new Thickness(0));
+            s.Update();
+        };
+        var canvas=new Canvas { RenderingMode=RenderingModeType.Accelerated, Content=scene };
+        return new Window(new ContentPage { Content=new Grid { Children={canvas} } });
+    }
+}

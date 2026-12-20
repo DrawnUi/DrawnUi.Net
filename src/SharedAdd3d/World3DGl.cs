@@ -1,7 +1,7 @@
 #if MACOS || WORLD3D_METAL
 #define WORLD_METAL
 #endif
-#if OPENTK || BROWSER || WPF || WINDOWS || WORLD_METAL
+#if OPENTK || BROWSER || WPF || WINDOWS || WORLD_METAL || ANDROID
 #nullable enable
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -32,7 +32,7 @@ public readonly record struct VolumetricFog3D(float Density=.028f,float BaseHeig
     public VolumetricFog3D():this(Density:.028f){}
 }
 
-/// <summary>Opt-in GL finish. Bloom threshold in display RGB, focus in world units, blur in pixels, exposure in stops.</summary>
+/// <summary>Opt-in World3D finish. Bloom threshold in display RGB, focus in world units, blur in pixels, exposure in stops.</summary>
 public readonly record struct PostProcessing3D(float Bloom=0, float Threshold=.8f, float FocusDistance=10,
     float FocusRange=4, float BlurPixels=0, float Exposure=0, float Contrast=1, float Saturation=1,
     Vector3? Balance=null)
@@ -53,7 +53,7 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
     Vector3 Acceleration,float Lifetime,float StartSize,float EndSize,Vector4 Color,
     float Aspect=1,uint Seed=1,bool Additive=false);
 
-/// <summary>World3D bridge for OpenGL, WebGL2 and Metal. Create, draw and dispose on the render thread
+/// <summary>World3D bridge for OpenGL, WebGL2, Vulkan and Metal. Create, draw and dispose on the render thread
 /// with same context current. Dispose before tearing down context. Requires native World3D v1.</summary>
 public sealed unsafe class World3DGl : IDisposable
 {
@@ -62,6 +62,7 @@ public sealed unsafe class World3DGl : IDisposable
 #else
     const string Dll = "drawnui_add3d";
 #endif
+#if !ANDROID
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
 #if WORLD_METAL
@@ -74,22 +75,40 @@ public sealed unsafe class World3DGl : IDisposable
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
+#endif
 
-    /// <summary>Advance shader preparation on current GPU context. Call once per paint until complete, before rendering.</summary>
+    /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
     public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false)
     {
         Check();
+#if ANDROID
+        var poses = new Matrix4x4[Count];
+        Array.Fill(poses, Matrix4x4.Identity);
+        return PollShaderWarmup(512,512,new Camera3D(new(0,0,6),Vector3.Zero,50,.05f,500),poses,0,true,screenReflections);
+#else
+        return PollPrograms(screenReflections?2u:0u);
+#endif
+    }
+
+#if !ANDROID
+    WorldShaderWarmup PollPrograms(uint flags)
+    {
         uint* p=stackalloc uint[3];
-        uint state=dui_world_warmup_v1(_id,screenReflections?2u:0u,p);
+        uint state=dui_world_warmup_v1(_id,flags,p);
         if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GPU context and shader log.");
         return new((int)p[0],(int)p[1],p[2]!=0,state==2);
     }
+#endif
 
-    /// <summary>Release pending GL links on owning context. Completed programs remain cached.</summary>
+    /// <summary>Cancel pending preparation on owning render thread. Completed programs remain cached.</summary>
     public void CancelShaderWarmup()
     {
         Check();
+#if ANDROID
+        if(dui_world_cancel_vulkan_v1(_id)==0)throw new InvalidOperationException("World3D Vulkan owner unavailable.");
+#else
         if(dui_world_warmup_v1(_id,1,null)==0)throw new InvalidOperationException("World3D context unavailable.");
+#endif
     }
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
@@ -98,12 +117,14 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mesh_v1(ulong id, int n, Vector3* p, Vector3* normals, Vector2* uv,
         uint* indices, int count, float* parameters, int copies);
+#if !ANDROID
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
 #if WORLD_METAL
     static extern nint dui_world_frame_metal_v1(ulong id, int width, int height, Matrix4x4* transforms, int count, float* frame);
 #else
     static extern uint dui_world_frame_v1(ulong id, int width, int height, Matrix4x4* transforms, int count, float* frame);
+#endif
 #endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
@@ -237,6 +258,35 @@ public sealed unsafe class World3DGl : IDisposable
     static extern uint dui_world_object_motion_v1(ulong id,int index,int enabled);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_shutter_v1(ulong id,float seconds,int reset);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_lod_v1(ulong id,int index,int template,float near,float far);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_visible_v1(ulong id,int index,uint enabled);
+
+    /// <summary>Hide or show one registered copy without changing its transform slot.</summary>
+    public void SetVisible(int index,bool visible)
+    {
+        Check();
+        if(dui_world_visible_v1(_id,index,visible?1u:0u)==0)
+            throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    /// <summary>Use template's base mesh and material beyond far, restore original inside near.
+    /// Camera distances use world units. Hide dedicated templates with SetVisible. Both meshes need same local origin.</summary>
+    public void SetDistantLod(int index,int template,float near,float far)
+    {
+        Check();
+        if(template<0 || template>=Count || template==index) throw new ArgumentOutOfRangeException(nameof(template));
+        if(!(near>0 && near<=far && float.IsFinite(far*far))) throw new ArgumentException("Require finite 0 < near <= far.");
+        if(dui_world_lod_v1(_id,index,template,near,far)==0) throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    public void ClearDistantLod(int index)
+    {
+        Check();
+        if(dui_world_lod_v1(_id,index,-1,0,0)==0) throw new ArgumentOutOfRangeException(nameof(index));
+    }
 
     /// <summary>Mark moving opaque mesh instance. Uses projected velocity relative to camera.</summary>
     public void SetObjectMotion(int index,bool enabled=true)
@@ -412,9 +462,79 @@ public sealed unsafe class World3DGl : IDisposable
     readonly int _thread = Environment.CurrentManagedThreadId;
     ulong _id;
     SKImage? _image;
+#if ANDROID
+    ulong _texture;
+#else
     nuint _texture;
+#endif
     bool _msaa;
     public int Count { get; private set; }
+
+#if ANDROID
+    readonly DrawnUi.Views.SkiaVulkanTextureView _view;
+    readonly IDisposable _lease;
+    readonly uint _family;
+    readonly IntPtr _device;
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern ulong dui_world_create_vulkan_v1(ulong instance,ulong physical,ulong device,ulong queue,uint family,uint anisotropy);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_cancel_vulkan_v1(ulong id);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_frame_vulkan_v1(ulong id,int width,int height,Matrix4x4* transforms,int count,float* args,uint prepare,ulong* output);
+
+    public World3DGl(DrawnUi.Views.SkiaVulkanTextureView view)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        _context=view.GRContext ?? throw new InvalidOperationException("Vulkan canvas is not ready.");
+        _family=view.VkQueueFamily;
+        _device=view.VkDevice;
+        _view=view;
+        _lease=view.OnVulkanRelease(ReleaseVulkan);
+        _id=dui_world_create_vulkan_v1((ulong)view.VkInstance,(ulong)view.VkPhysicalDevice,
+            (ulong)_device,(ulong)view.VkQueue,_family,view.VkSamplerAnisotropy?1u:0u);
+        if(_id==0){ _lease.Dispose(); throw new InvalidOperationException("Cannot bind World3D to Vulkan canvas."); }
+    }
+    internal bool Owns(DrawnUi.Views.SkiaVulkanTextureView view) =>
+        _id!=0 && view==_view && view.VkDevice==_device && _thread==Environment.CurrentManagedThreadId;
+    void ReleaseVulkan()
+    {
+        if(_id==0)return;
+        if(!_context.IsAbandoned) _context.Flush();
+        _image?.Dispose();
+        _image=null;
+        if(dui_world_free_v1(_id)==0) throw new InvalidOperationException("Vulkan owner thread mismatch.");
+        _id=0;
+    }
+
+    public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
+    {
+        Check();
+        if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+        var eye=camera.Position;
+        var aim=camera.LookAt;
+        float* args=stackalloc float[]{eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,camera.Far,seconds,msaa?1:0,screenReflections?1:0};
+        ulong* p=stackalloc ulong[4];
+        fixed(Matrix4x4* data=transforms)
+        {
+            uint state=dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,1,p);
+            if(state==0) throw new InvalidOperationException("Vulkan shader preparation failed.");
+            return new((int)p[0],(int)p[1],p[2]!=0,state==2);
+        }
+    }
+#else
+    /// <summary>Prepare shaders for next frame. Metal selects sample count. GL and WebGL2 prepare scene variants
+    /// independently of camera and MSAA. Only screen reflections affect program selection.</summary>
+    public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
+    {
+        Check();
+        if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+#if WORLD_METAL
+        return PollPrograms((screenReflections?2u:0u) | (msaa?0u:4u));
+#else
+        return PollShaderWarmup(screenReflections);
+#endif
+    }
 
 #if WORLD_METAL
     /// Supply the Metal device and command queue that back the canvas GRContext.
@@ -443,6 +563,7 @@ public sealed unsafe class World3DGl : IDisposable
         if (_id == 0) throw new InvalidOperationException("No current OpenGL context.");
     }
 
+#endif
 #endif
 
     void Check()
@@ -491,6 +612,26 @@ public sealed unsafe class World3DGl : IDisposable
             _image.Dispose();
             _image = null;
         }
+#if ANDROID
+        ulong* info=stackalloc ulong[4];
+        fixed(Matrix4x4* data=transforms)
+            if(dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,0,info)!=2)
+                throw new InvalidOperationException("Vulkan frame failed.");
+        if(_image==null || _texture!=info[0])
+        {
+            _image?.Dispose();
+            var vk = new GRVkImageInfo {
+                Image=info[0], Alloc=new GRVkAlloc {Memory=info[1], Size=info[2]},
+                ImageLayout=5, Format=37, ImageUsageFlags=(uint)info[3],
+                SampleCount=1, LevelCount=1, CurrentQueueFamily=_family
+            };
+            using var backend=new GRBackendTexture(width,height,vk);
+            _image=SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Premul)
+                ?? throw new InvalidOperationException("Cannot wrap Vulkan resolve image.");
+            _texture=info[0];
+            _msaa=msaa;
+        }
+#else
 #if WORLD_METAL
         nuint tex;
         fixed (Matrix4x4* data = transforms)
@@ -518,9 +659,14 @@ public sealed unsafe class World3DGl : IDisposable
             _texture = tex;
             _msaa = msaa;
         }
+#endif
         return _image;
     }
 
+#if ANDROID
+    internal void Abandon() => Dispose();
+    public void Dispose() => _lease.Dispose();
+#else
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_abandon_v1(ulong id);
 
@@ -548,6 +694,7 @@ public sealed unsafe class World3DGl : IDisposable
         _context.ResetContext();
 #endif
     }
+#endif
 }
 
 #endif

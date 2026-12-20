@@ -46,8 +46,13 @@
     <Compile Include="$(MSBuildThisFileDirectory)Prefetch3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)CanvasWatch.cs" />
   </ItemGroup>
-  <!-- Explicit input for Windows Alpha packages. Web heads link their own Emscripten archive. -->
-  <ItemGroup Condition="'$(Add3DWorldWinX64)' != '' and ('$(MSBuildProjectName)' == 'DrawnUi.OpenTk.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Wpf.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Maui.Add3d')">
-    <None Include="$(Add3DWorldWinX64)" Pack="true" PackagePath="runtimes/win-x64/native/drawnui_add3d.dll" Visible="false" />
+  <!-- Only ship matching native archives when supplied by package build. -->
+  <ItemGroup Condition="'$(Add3DWorldWasm)' != '' and ('$(MSBuildProjectName)' == 'DrawnUi.Blazor.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Wasm.Add3d')">
+    <None Include="$(Add3DWorldWasm)" Pack="true" PackagePath="buildTransitive/native/drawnui_add3d.a" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)World3D.Wasm.targets" Pack="true" PackagePath="buildTransitive/$(PackageId).targets" Visible="false" />
+  </ItemGroup>
+  <ItemGroup Condition="('$(MSBuildProjectName)' == 'DrawnUi.OpenTk.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Wpf.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Maui.Add3d')">
+    <None Condition="'$(Add3DWorldWinArm64)' != ''" Include="$(Add3DWorldWinArm64)" Pack="true" PackagePath="runtimes/win-arm64/native/drawnui_add3d.dll" Visible="false" />
+    <None Condition="'$(Add3DWorldWinX64)' != ''" Include="$(Add3DWorldWinX64)" Pack="true" PackagePath="runtimes/win-x64/native/drawnui_add3d.dll" Visible="false" />
   </ItemGroup>
 </Project>
