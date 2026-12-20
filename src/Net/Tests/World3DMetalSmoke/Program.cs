@@ -1,9 +1,14 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
 
+#if WORLD3D_PACKAGE_TEST
+using DrawnUi.Add3d;
+using SkiaSharp;
+#endif
+
 namespace Isles;
 
-// Offscreen macOS host for the real Isles Build and Frame callbacks.
+// Offscreen macOS Metal checks. The source build also runs the Isles Build and Frame callbacks.
 public sealed partial class IslesPage
 {
     const string ObjC = "/usr/lib/libobjc.A.dylib";
@@ -26,10 +31,12 @@ public sealed partial class IslesPage
             using var backend = new GRMtlBackendContext { DeviceHandle = device, QueueHandle = queue };
             using var gr = GRContext.CreateMetal(backend) ?? throw new InvalidOperationException("No Skia Metal context.");
             CheckLod(gr, device, queue);
-            CheckCombined(gr, device, queue);
+            CheckCombined(gr, device, queue, args.FirstOrDefault());
+#if !WORLD3D_PACKAGE_TEST
             using var page = new IslesPage();
             page.view.MetalBackend = backend;
             page.RunFrames(gr, args.FirstOrDefault() ?? Path.GetTempPath());
+#endif
         }
         finally
         {
@@ -41,7 +48,7 @@ public sealed partial class IslesPage
 
     // World3DSmoke combined scene. Read back each result to exercise GPU completion,
     // then disable the passes and check that no stale captures remain active.
-    static void CheckCombined(GRContext gr, nint device, nint queue)
+    static void CheckCombined(GRContext gr, nint device, nint queue, string capturePath)
     {
         using var w = new World3DGl(gr, device, queue);
         w.Add(Mesh3D.Cylinder(.94f, .1f), new(.46f,.49f,.52f), metallic:.94f, roughness:.08f, coat:.9f, reflection:1);
@@ -68,6 +75,13 @@ public sealed partial class IslesPage
                 poses[1] = Matrix4x4.CreateTranslation(0,.2f,.34f) * Matrix4x4.CreateRotationY(frame * .022f);
                 var image = w.Render(480, 320, camera, poses, frame / 60f, msaa, true);
                 using var raster = image.ToRasterImage();
+#if WORLD3D_PACKAGE_TEST
+                if (frame == 0 && msaa && capturePath != null)
+                {
+                    using var png = raster.Encode(SKEncodedImageFormat.Png, 100);
+                    File.WriteAllBytes(capturePath, png.ToArray());
+                }
+#endif
                 using var pixels = raster.PeekPixels();
                 var stats = w.Stats;
                 if (frame == 0) Console.WriteLine($"Combined MSAA {msaa} {warm} {stats}");
@@ -122,6 +136,7 @@ public sealed partial class IslesPage
             throw new InvalidOperationException("LOD remained active after clear.");
     }
 
+#if !WORLD3D_PACKAGE_TEST
     void RunFrames(GRContext gr, string folder)
     {
         Directory.CreateDirectory(folder);
@@ -147,4 +162,5 @@ public sealed partial class IslesPage
             Console.WriteLine($"{image.Width}x{image.Height} {preparation.Result} {stats}");
         }
     }
+#endif
 }

@@ -59,6 +59,47 @@ Inspect the nupkg for `buildTransitive/DrawnUi.Maui.Add3d.targets` and `buildTra
 
 For a distribution smoke test, run the combined World3D scene in a package-only **Release** app on arm64 iOS Simulator with the default AOT settings. Exercise `SetLighting` with distinct ground and clear colors and a nonzero shadow size. Check the rendered frame and shadow pass. This catches a Mono/LLVM difference in stack alignment for consecutive `Vector3` parameters that a Debug run can miss. In a separate default-package app, render a Model or Scene. Both linked executables should define `_dui_glsl_translate_msl` once. Only the World3D app should define `_dui_world_create_metal_v1`.
 
+## Standalone macOS Metal on Apple silicon
+
+For a plain `net10.0` app targeting `osx-arm64`, reference **DrawnUi.Net.World3D.Metal**. The package depends on DrawnUi.Net and SkiaSharp.NativeAssets.macOS. It carries the Rust bridge at `runtimes/osx-arm64/native/libdrawnui_add3d.dylib`. No Apple workload, Catalyst slice, manual native copy or rendering define is needed by the app.
+
+The host supplies a Metal-backed SkiaSharp `GRContext` and the same device and command queue to `new World3DGl(gr, device, queue)`. Keep them alive through world disposal. Render and dispose on the creating thread. Consume the borrowed GPU image before another render or disposal. The host owns window presentation. See `src/Net/Tests/World3DMetalSmoke/Program.cs` for context setup, warm-up, drawing and readback.
+
+This package covers the direct World3D API. The OpenTK window uses OpenGL. Keep the OpenTK add-on separate because both assemblies define shared 3D types. The desktop package supplies no OpenTK window adapter, SkiaWorld3D control or Model/Scene renderer. The source smoke host adds the control and Isles through shared sources.
+
+### Local build and package-only smoke test
+
+From DrawnUi.Rust with the matching macOS Skia configuration, build the release cdylib. Use a staging copy for the install name and local ad hoc signature.
+
+```sh
+export FEED="$(mktemp -d)"
+export VERSION=1.0.0-local.1210
+export BRIDGE="$FEED/libdrawnui_add3d.dylib"
+CARGO_PROFILE_RELEASE_LTO=false cargo rustc --locked --release -p drawnui-add3d \
+  --features net-world --target aarch64-apple-darwin --lib --crate-type cdylib
+cp "${CARGO_TARGET_DIR:-target}/aarch64-apple-darwin/release/libdrawnui_add3d.dylib" "$BRIDGE"
+install_name_tool -id @rpath/libdrawnui_add3d.dylib "$BRIDGE"
+codesign --force --sign - "$BRIDGE"
+xcrun vtool -show-build "$BRIDGE"
+nm -gU "$BRIDGE" | grep _dui_world_create_metal_v1
+```
+
+From DrawnUi.Net in the same shell, pack both projects at the same fresh local version. Set `DEPS` to a local folder containing the transitive dependency packages. The isolated smoke app takes one exact package reference.
+
+```sh
+dotnet pack src/Net/DrawnUi/DrawnUi.Net.csproj -c Release -o "$FEED" -p:Version="$VERSION"
+dotnet pack src/Net/Addons/DrawnUi.Net.World3D.Metal -c Release -o "$FEED" \
+  -p:Version="$VERSION" -p:Add3DWorldOsxArm64="$BRIDGE"
+APP="$(mktemp -d)"
+cp src/Net/Tests/World3DMetalSmoke/*.csproj src/Net/Tests/World3DMetalSmoke/Program.cs "$APP/"
+cd "$APP"
+dotnet build -c Release -r osx-arm64 -p:WorldMetalPackageVersion="$VERSION" \
+  -p:NuGetAudit=false --source "$FEED" --source "$DEPS" --packages "$APP/packages"
+MTL_DEBUG_LAYER=1 ./bin/Release/net10.0/osx-arm64/World3DMetalSmoke "$APP/frame.png"
+```
+
+Verified on Apple M1 with macOS 27.2.1, macOS SDK 26.5, rustc 1.94.1, .NET SDK 10.0.404, C# compiler 5.9.0-1.26529.119 and CoreCLR 10.0.15. The 480×320 combined test reads back six frames each with MSAA enabled and disabled. Both modes reported 10/10 shaders ready, 396 triangles, two shadow batches, one screen batch and two planar batches. The test also checks cubemap coverage, pass reset and the 384-to-12 triangle LOD transition with hysteresis and clear. This is offscreen validation on arm64 only.
+
 ## Android Vulkan
 
 Borrow the canvas instance, physical device, device, queue and queue family. Keep queue submissions externally synchronized. Use `dui_world_frame_vulkan_v1` with prepare set to 1 for frame-specific shader polling or 0 for drawing. The four output words are ready count, total, parallel flag and reserved space during preparation, or image, memory, allocation size and usage during drawing. The existing resolve is bottom-left, R8G8B8A8_UNORM, optimally tiled, SHADER_READ_ONLY_OPTIMAL, one mip and one sample. Keep layout and queue ownership consistent across Skia reads and the next render. Retire resources only after GPU completion using the existing frame and completion serials or equivalent fences. A flush alone does not prove completion.

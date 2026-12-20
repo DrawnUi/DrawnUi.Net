@@ -2,13 +2,21 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
-    <DefineConstants>$(DefineConstants);ADD3D_TESTS;WORLD3D_METAL</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WorldMetalPackageVersion)' == ''">
+    <DefineConstants>$(DefineConstants);ADD3D_TESTS;WORLD3D_METAL</DefineConstants>
     <WorldBridge Condition="'$(WorldBridge)' == ''">$(MSBuildProjectDirectory)/../../../../../DrawnUi.Rust/target/debug/libdrawnui_add3d.dylib</WorldBridge>
   </PropertyGroup>
-  <ItemGroup>
+  <PropertyGroup Condition="'$(WorldMetalPackageVersion)' != ''">
+    <DefineConstants>$(DefineConstants);WORLD3D_PACKAGE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WorldMetalPackageVersion)' != ''">
+    <PackageReference Include="DrawnUi.Net.World3D.Metal" Version="[$(WorldMetalPackageVersion)]" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WorldMetalPackageVersion)' == ''">
     <ProjectReference Include="../../Addons/DrawnUi.Net.Game/DrawnUi.Net.Game.csproj" />
     <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.148.0" />
     <Compile Include="../../../SharedAdd3d/*.cs" Exclude="../../../SharedAdd3d/Renderer3D*.cs;../../../SharedAdd3d/Gl.cs" />
