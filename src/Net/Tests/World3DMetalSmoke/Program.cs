@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Isles;
@@ -24,6 +25,7 @@ public sealed partial class IslesPage
             if (queue == 0) throw new InvalidOperationException("No Metal queue.");
             using var backend = new GRMtlBackendContext { DeviceHandle = device, QueueHandle = queue };
             using var gr = GRContext.CreateMetal(backend) ?? throw new InvalidOperationException("No Skia Metal context.");
+            CheckLod(gr, device, queue);
             using var page = new IslesPage();
             page.view.MetalBackend = backend;
             page.RunFrames(gr, args.FirstOrDefault() ?? Path.GetTempPath());
@@ -34,6 +36,37 @@ public sealed partial class IslesPage
             Release(device, sel_registerName("release"));
             objc_autoreleasePoolPop(pool);
         }
+    }
+
+    static void CheckLod(GRContext gr, nint device, nint queue)
+    {
+        using var world = new World3DGl(gr, device, queue);
+        int model = world.Add(Mesh3D.Cylinder(.94f, .08f), new(.02f, .045f, .08f));
+        int template = world.Add(Mesh3D.Cuboid(1, .1f, 1), new(.95f, .64f, .32f));
+        world.SetVisible(template, false);
+        world.SetDistantLod(model, template, 3.2f, 4);
+        Matrix4x4[] poses = [Matrix4x4.Identity, Matrix4x4.Identity];
+        ulong Draw(float distance, bool msaa)
+        {
+            var camera = new Camera3D(new(0, .6f * distance, .8f * distance), Vector3.Zero, 45, .05f, 100);
+            var warm = world.PollShaderWarmup(256, 256, camera, poses, 0, msaa, false);
+            if (!warm.Complete || warm.Ready != warm.Total || warm.Total == 0)
+                throw new InvalidOperationException($"Incomplete Metal warmup {warm}");
+            var image = world.Render(256, 256, camera, poses, msaa: msaa);
+            var stats = world.Stats;
+            if (!image.IsTextureBacked || stats.Visible != 1)
+                throw new InvalidOperationException("Expected one visible GPU mesh.");
+            Console.WriteLine($"Distance {distance} MSAA {msaa} {warm} triangles {stats.Triangles}");
+            return stats.Triangles;
+        }
+
+        ulong full = Draw(2.8f, true);
+        if (full <= 12 || Draw(3.6f, true) != full || Draw(4.4f, true) != 12 ||
+            Draw(3.6f, false) != 12 || Draw(2.8f, false) != full)
+            throw new InvalidOperationException("Unexpected LOD transition.");
+        world.ClearDistantLod(model);
+        if (Draw(4.4f, false) != full)
+            throw new InvalidOperationException("LOD remained active after clear.");
     }
 
     void RunFrames(GRContext gr, string folder)

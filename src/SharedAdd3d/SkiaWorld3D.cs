@@ -55,7 +55,7 @@ public class SkiaWorld3D : SkiaControl
         observer=null;
     }
 
-    bool Prepared(World3DGl world)
+    bool Prepared(World3DGl world, int width, int height)
     {
         var job=pending;
         if(job==null)return true;
@@ -64,7 +64,6 @@ public class SkiaWorld3D : SkiaControl
             world.CancelShaderWarmup();
             return true;
         }
-        var (width,height) = Add3dSettings.Scaled((int)MathF.Round(DrawingRect.Width),(int)MathF.Round(DrawingRect.Height));
         var status=world.PollShaderWarmup(width,height,Camera,Transforms,SimulationTime??0,Msaa,ScreenReflections);
         observer?.Report(status);
         if(!status.Complete){Update();return false;}
@@ -107,15 +106,15 @@ public class SkiaWorld3D : SkiaControl
         {
             World?.Abandon();
             World = null;
-#if ANDROID
-            var next = new World3DGl(view);
-#elif IOS || MACCATALYST
+#if IOS || MACCATALYST
             if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView
                 is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return null;
             var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
 #elif WORLD3D_METAL
             if (MetalBackend == null) return null;
             var next = new World3DGl(gr, MetalBackend.DeviceHandle, MetalBackend.QueueHandle);
+#elif ANDROID
+            var next = new World3DGl(view);
 #else
             var next = new World3DGl(gr);
 #endif
@@ -132,8 +131,8 @@ public class SkiaWorld3D : SkiaControl
         }
         float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
-        if(!Prepared(World))return null;
         var (rw,rh) = Add3dSettings.Scaled(w,h);
+        if(!Prepared(World,rw,rh))return null;
         return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
     }
 

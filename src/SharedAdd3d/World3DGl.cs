@@ -86,12 +86,19 @@ public sealed unsafe class World3DGl : IDisposable
         Array.Fill(poses, Matrix4x4.Identity);
         return PollShaderWarmup(512,512,new Camera3D(new(0,0,6),Vector3.Zero,50,.05f,500),poses,0,true,screenReflections);
 #else
-        uint* p=stackalloc uint[3];
-        uint state=dui_world_warmup_v1(_id,screenReflections?2u:0u,p);
-        if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GPU context and shader log.");
-        return new((int)p[0],(int)p[1],p[2]!=0,state==2);
+        return PollPrograms(screenReflections?2u:0u);
 #endif
     }
+
+#if !ANDROID
+    WorldShaderWarmup PollPrograms(uint flags)
+    {
+        uint* p=stackalloc uint[3];
+        uint state=dui_world_warmup_v1(_id,flags,p);
+        if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GPU context and shader log.");
+        return new((int)p[0],(int)p[1],p[2]!=0,state==2);
+    }
+#endif
 
     /// <summary>Cancel pending preparation on owning render thread. Completed programs remain cached.</summary>
     public void CancelShaderWarmup()
@@ -516,13 +523,17 @@ public sealed unsafe class World3DGl : IDisposable
         }
     }
 #else
-    /// <summary>Prepare shaders for next frame. GL and WebGL2 prepare scene variants
+    /// <summary>Prepare shaders for next frame. Metal selects sample count. GL and WebGL2 prepare scene variants
     /// independently of camera and MSAA. Only screen reflections affect program selection.</summary>
     public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
     {
         Check();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+#if WORLD_METAL
+        return PollPrograms((screenReflections?2u:0u) | (msaa?0u:4u));
+#else
         return PollShaderWarmup(screenReflections);
+#endif
     }
 
 #if WORLD_METAL
@@ -554,6 +565,7 @@ public sealed unsafe class World3DGl : IDisposable
 
 #endif
 #endif
+
     void Check()
     {
         ObjectDisposedException.ThrowIf(_id == 0, this);
