@@ -14,7 +14,7 @@
 | **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Verify real device loss. Investigate MAUI p95 and longer sustained load. |
 | **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Compare Metal and Vulkan pixels and timings. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
 
-Assembly counts include separate .NET 9 and 10 targets. Apple targets require WorldBridge to enable World3D. Windows cross-check uses isolated managed builds with WORLD3D_METAL defined. Default packages without bridge still omit World3D on Apple. Type presence checks and World signature comparisons cannot prove GPU output or performance.
+Assembly counts include separate .NET 9 and 10 targets. Apple targets use WorldBridge for source builds or Add3DWorldApple when packing. Windows cross-check uses isolated managed builds with WORLD3D_METAL defined. Default packages without bridge still omit World3D on Apple. Type presence checks and World signature comparisons cannot prove GPU output or performance.
 
 ## Integration · 2026-12-20
 
@@ -171,7 +171,7 @@ Use PowerShell 7 and run dev/check-add3d-api.ps1 -RequireWorld -AppleOutput <pat
 - [MetalWorldBench](../src/Maui/Tests/MetalWorldBench/README.md) on M1 Catalyst, 1280×720 at 4× MSAA. Median serialized frame latency including GPU wait improved from 7.11 to 6.64 ms Rust and 7.27 to 6.93 ms C#. p95 after changes 7.45 and 7.50 ms. 16/16 post-change images matched baseline. No display FPS or iPhone claim.
 - Android BV8800 at 1080×2144, combined workload with moving object and static camera. MAUI .NET 10 before 15.37/15.38 FPS. Omitting unused transient depth alone 15.42/15.38 FPS. Also skipping identity camera reprojection 15.78/15.72 FPS. Rust with depth change 15.73/15.75 FPS, then 16.07/16.07. Repeated 16-second windows per build. Both medians ~65.47 ms. p95 stayed near 87.3 ms MAUI and 65.55 ms Rust. PSS varied, no measured memory win. Timings cover separate Android presentation layers, not CPU or GPU isolation.
 - Dynamic captures retain 11/11 warm-up and scene counters. Closest pair among 6 before and 6 after averaged 0.62 levels absolute error per RGB channel on downsampled crop. Poses differ. No pixel equality claim.
-- Apple distribution still blocked. Mac agent found default local Apple package missing native GLSL translator, and World requires explicit linking. Managed signature parity alone cannot close packaging gate.
+- Initial MAUI Apple package lacked native GLSL translator. See subsequent Apple package checks below.
 
 ### Android callback versus presentation pacing
 
@@ -182,3 +182,9 @@ Separate 120-row gfxinfo framestats slice during second run showed DrawStart int
 ### GL validation
 
 Stationary reprojection bypass keeps heat haze, camera cuts, motion history reset and opaque alpha. Moving-object overlay remains separate. Windows Rust 150 tests and C# OpenTK WorldBridgeTests passed. Release Blazor Isles 1200×720, Chrome Intel Arc D3D11, 563 callbacks with instanced draws in 9991.7 ms, p95 33.3 ms, 0 readbacks during timing and 0 GL errors. No isolated GL speedup claim.
+
+### Apple packaging and local release checks
+
+MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Physical iPhone unverified. Separate macOS dylib with shared C# sources passed. MAUI NuGet does not cover plain net10.0/osx-arm64.
+
+Run dev/check-maui-add3d-package.ps1 -Package <nupkg> with same optional native path arguments as pack. Validates bundled translator, transitive targets and supplied native inputs. Windows run rejected stale .NET 9 Android library and accepted rebuilt package matching .NET 9/10 ARM64 Android plus both Windows architectures. dev/check-world-bridge.ps1 supports Apple __Internal and Mach-O symbol prefixes. Negative test against translator-only arm64 archive identified all 29 missing World3D exports.

@@ -16,8 +16,10 @@ try {
         if(!($method.Attributes -band [Reflection.MethodAttributes]::PinvokeImpl)){continue}
         $import=$method.GetImport()
         $module=$reader.GetModuleReference($import.Module)
-        if($reader.GetString($module.Name) -eq 'drawnui_add3d') {
-            $reader.GetString($import.Name)
+        $library=$reader.GetString($module.Name)
+        $symbol=$reader.GetString($import.Name)
+        if($library -eq 'drawnui_add3d' -or ($library -eq '__Internal' -and $symbol -clike 'dui_world_*')) {
+            $symbol
         }
     })
 } finally {
@@ -29,11 +31,12 @@ $path=(Resolve-Path -LiteralPath $Bridge).Path
 $symbols=switch([IO.Path]::GetExtension($path)){
     '.dll' { & "$LlvmBin/llvm-readobj" --coff-exports $path }
     '.so' { & "$LlvmBin/llvm-nm" --dynamic --defined-only $path }
+    '.dylib' { & "$LlvmBin/llvm-nm" --extern-only --defined-only $path }
     '.a' { & "$LlvmBin/llvm-nm" --extern-only --defined-only $path 2>&1 | Where-Object {$_ -notmatch ": no symbols$"} }
     default { throw "Unsupported bridge format $path" }
 }
 if($LASTEXITCODE){throw "Cannot inspect $path"}
-$exports=@($symbols | ForEach-Object {if($_ -match '\b(dui_world_\w+_v[0-9]+)$'){$Matches[1]}})
+$exports=@($symbols | ForEach-Object {if($_ -match '(?:^|\s)_?(dui_world_\w+_v[0-9]+)$'){$Matches[1]}})
 $missing=@($imports | Where-Object {$_ -cnotin $exports})
 if($missing.Count){throw "Mismatched bridge $path missing $($missing -join ', ')"}
 "$Assembly matched $($imports.Count) imports in $path"
