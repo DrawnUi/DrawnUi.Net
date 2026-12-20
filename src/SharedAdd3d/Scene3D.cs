@@ -17,6 +17,20 @@ internal sealed class Node3D
 internal sealed class Primitive3D
 {
     public Vector3[] Positions;
+    public Vector4[] Colors;
+    public int TargetCount;
+    // Vertex-major XYZ deltas for position, normal and tangent. Matches shared DUI_MORPH.
+    public Vector4[] Deltas;
+    public Vector3 Position(int v, in MorphWeights3D weights)
+    {
+        var at = Positions[v];
+        for (int j = 0; j < TargetCount; j++)
+        {
+            var d = Deltas[(v * TargetCount + j) * 3];
+            at += weights[j] * new Vector3(d.X, d.Y, d.Z);
+        }
+        return at;
+    }
     public Vector3[] Normals;
     (Vector3, float)? _sphere;
 
@@ -33,6 +47,7 @@ internal sealed class Primitive3D
     // A race between two render threads only makes the same array twice; either is kept.
     public Vector3[] OutlineDirections() => OutlineNormals ??= Scene3D.AveragedNormals(Positions, Normals);
     public Vector2[] Uvs;
+    public Vector4[] NormalMetalUvs, EmissionOcclusionUvs;
     /// <summary>Joint indices as floats, empty when not skinned.</summary>
     public Vector4[] Joints = Array.Empty<Vector4>();
     public Vector4[] Weights = Array.Empty<Vector4>();
@@ -54,6 +69,8 @@ internal sealed class Material3D
     public Vector4 Color = Vector4.One;
     public int Texture = -1;
     /// <summary>glTF roughnessFactor: 1 = matte (no highlight), toward 0 = glossy.</summary>
+    public Vector2 Clearcoat, Anisotropy;
+    public Vector3 Transmission;
     public float Roughness = 1;
     public bool DoubleSided;
     public bool Blend;
@@ -108,6 +125,7 @@ internal enum ChannelPath
 {
     Translation,
     Rotation,
+    Weights,
     Scale
 }
 
@@ -115,7 +133,8 @@ internal sealed class Channel3D
 {
     public int Node;
     public ChannelPath Path;
-    public bool Step;
+    public bool Step, Cubic;
+    public int Width;
     public float[] Times;
     /// <summary>3 or 4 floats per key.</summary>
     public float[] Values;
@@ -139,6 +158,7 @@ internal sealed partial class Scene3D
     public Material3D[] Materials;
     public Image3D[] Images = Array.Empty<Image3D>();
     public Skin3D[] Skins = Array.Empty<Skin3D>();
+    public bool HasMorphs;
     public Animation3D[] Animations = Array.Empty<Animation3D>();
     /// <summary>Node indices with every parent before its children.</summary>
     public int[] Order;
@@ -367,6 +387,9 @@ internal sealed partial class Scene3D
             ref var l = ref local[c.Node];
             switch (c.Path)
             {
+                case ChannelPath.Weights:
+                    Sample(c, t, c.Width, l.Morph);
+                    break;
                 case ChannelPath.Translation:
                     Sample(c, t, 3, v);
                     l.T = new Vector3(v[0], v[1], v[2]);
@@ -423,15 +446,16 @@ internal sealed partial class Scene3D
     }
 
     /// <summary>A primitive's vertices in the scene as posed: skinned by its joints, else moved by its node.</summary>
-    public void PosedPositions(int node, Primitive3D primitive, ReadOnlySpan<Matrix4x4> pose, Span<Vector3> result)
+    public void PosedPositions(int node, Primitive3D primitive, ReadOnlySpan<Matrix4x4> pose, Span<Vector3> result, MorphWeights3D[] morph = null)
     {
+        var weights = morph == null ? Nodes[node].Rest.Morph : morph[node];
         var skin = Nodes[node].Skin;
         var skinned = skin >= 0 && skin < Skins.Length && primitive.Joints.Length == primitive.Positions.Length;
         if (!skinned)
         {
             var m = pose[node];
             for (var v = 0; v < primitive.Positions.Length; v++)
-                result[v] = Vector3.Transform(primitive.Positions[v], m);
+                result[v] = Vector3.Transform(primitive.Position(v, weights), m);
             return;
         }
 
@@ -439,7 +463,7 @@ internal sealed partial class Scene3D
         var count = JointMatrices(skin, pose, joints);
         for (var v = 0; v < primitive.Positions.Length; v++)
         {
-            var at = primitive.Positions[v];
+            var at = primitive.Position(v, weights);
             var j = primitive.Joints[v];
             var w = primitive.Weights[v];
             var sum = Vector3.Zero;
@@ -471,20 +495,20 @@ internal sealed partial class Scene3D
     /// with its normal there (world, facing the ray's start) and its texture coordinate.
     /// </summary>
     public bool RayHit(ReadOnlySpan<Matrix4x4> pose, ReadOnlySpan<bool> hidden, ReadOnlySpan<MaterialOverride> materials,
-        Vector3 from, Vector3 dir, out int hitNode, out int hitPrimitive, out float distance, out Vector3 normal, out Vector2 uv)
+        Vector3 from, Vector3 dir, out int hitNode, out int hitPrimitive, out float distance, out Vector3 normal, out Vector2 uv, MorphWeights3D[] morph = null)
     {
         normal = default;
         uv = default;
-        if (!Ray(pose, hidden, materials, from, dir, float.MaxValue, false, out hitNode, out hitPrimitive, out distance, out var triangle))
+        if (!Ray(pose, hidden, materials, from, dir, float.MaxValue, false, out hitNode, out hitPrimitive, out distance, out var triangle, morph))
             return false;
         var primitive = Meshes[Nodes[hitNode].Mesh][hitPrimitive];
         var idx = primitive.Indices;
         uint ia = idx[triangle * 3], ib = idx[triangle * 3 + 1], ic = idx[triangle * 3 + 2];
         Vector3 a, b, c;
         var skin = Nodes[hitNode].Skin;
-        if (skin >= 0 && skin < Skins.Length && primitive.Joints.Length == primitive.Positions.Length)
+        if (primitive.TargetCount > 0 || (skin >= 0 && skin < Skins.Length && primitive.Joints.Length == primitive.Positions.Length))
         {
-            PosedPositions(hitNode, primitive, pose, _rayScratch);
+            PosedPositions(hitNode, primitive, pose, _rayScratch, morph);
             (a, b, c) = (_rayScratch[ia], _rayScratch[ib], _rayScratch[ic]);
         }
         else
@@ -524,7 +548,7 @@ internal sealed partial class Scene3D
     [ThreadStatic] static Vector3[] _rayScratch;
 
     bool Ray(ReadOnlySpan<Matrix4x4> pose, ReadOnlySpan<bool> hidden, ReadOnlySpan<MaterialOverride> materials,
-        Vector3 from, Vector3 dir, float limit, bool anyHit, out int hitNode, out int hitPrimitive, out float distance, out int hitTriangle)
+        Vector3 from, Vector3 dir, float limit, bool anyHit, out int hitNode, out int hitPrimitive, out float distance, out int hitTriangle, MorphWeights3D[] morph = null)
     {
         hitNode = -1;
         hitPrimitive = -1;
@@ -542,7 +566,7 @@ internal sealed partial class Scene3D
                 var primitive = primitives[p];
                 if (primitive.Material >= 0 && primitive.Material < materials.Length && materials[primitive.Material].Hidden)
                     continue;
-                if (!(skin >= 0 && skin < Skins.Length && primitive.Joints.Length == primitive.Positions.Length))
+                if (primitive.TargetCount == 0 && !(skin >= 0 && skin < Skins.Length && primitive.Joints.Length == primitive.Positions.Length))
                 {
                     // A rigid part: the ray goes into the part's own space instead of every vertex out of it, and through
                     // its box tree. A point along a ray keeps its parameter through an affine map, so distances compare.
@@ -562,7 +586,7 @@ internal sealed partial class Scene3D
                 // A skinned part: its vertices where the pose puts them, tested one by one.
                 if (_rayScratch == null || _rayScratch.Length < primitive.Positions.Length)
                     _rayScratch = new Vector3[primitive.Positions.Length];
-                PosedPositions(i, primitive, pose, _rayScratch);
+                PosedPositions(i, primitive, pose, _rayScratch, morph);
                 var at = _rayScratch;
                 var idx = primitive.Indices;
                 var n = (uint)primitive.Positions.Length;
@@ -787,7 +811,7 @@ internal sealed partial class Scene3D
     public static void Sample(Channel3D c, float t, int width, Span<float> result)
     {
         var keys = c.Times.Length;
-        if (keys == 0 || c.Values.Length < keys * width)
+        if (keys == 0 || c.Values.Length < (long)keys * width * (c.Cubic ? 3 : 1))
         {
             result[..width].Clear();
             return;
@@ -804,14 +828,16 @@ internal sealed partial class Scene3D
         }
         var next = lo;
         var values = c.Values.AsSpan();
+        int stride = c.Cubic ? 3 * width : width;
+        int first = c.Cubic ? width : 0;
         if (next == 0)
         {
-            values.Slice(0, width).CopyTo(result);
+            values.Slice(first, width).CopyTo(result);
             return;
         }
         if (next >= keys)
         {
-            values.Slice((keys - 1) * width, width).CopyTo(result);
+            values.Slice((keys - 1) * stride + first, width).CopyTo(result);
             return;
         }
         int k0 = next - 1, k1 = next;
@@ -822,9 +848,19 @@ internal sealed partial class Scene3D
         }
         var span = MathF.Max(c.Times[k1] - c.Times[k0], 1e-6f);
         var f = Math.Clamp((t - c.Times[k0]) / span, 0, 1);
-        var a = values.Slice(k0 * width, width);
-        var b = values.Slice(k1 * width, width);
-        if (width == 4)
+        var a = values.Slice(k0 * stride + first, width);
+        var b = values.Slice(k1 * stride + first, width);
+        if (c.Cubic)
+        {
+            var outgoing = values.Slice(k0 * stride + 2 * width, width);
+            var incoming = values.Slice(k1 * stride, width);
+            float f2 = f * f, f3 = f2 * f;
+            for (int i = 0; i < width; i++)
+                result[i] = (2*f3 - 3*f2 + 1)*a[i] + (f3 - 2*f2 + f)*span*outgoing[i]
+                    + (3*f2 - 2*f3)*b[i] + (f3 - f2)*span*incoming[i];
+            return;
+        }
+        if (c.Path == ChannelPath.Rotation)
         {
             var q = Quaternion.Slerp(new Quaternion(a[0], a[1], a[2], a[3]), new Quaternion(b[0], b[1], b[2], b[3]), f);
             result[0] = q.X;

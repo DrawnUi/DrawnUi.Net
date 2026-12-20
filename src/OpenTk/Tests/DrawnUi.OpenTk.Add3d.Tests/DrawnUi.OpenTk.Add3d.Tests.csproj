@@ -21,4 +21,20 @@
         <ProjectReference Include="..\..\Addons\DrawnUi.OpenTk.Add3d\DrawnUi.OpenTk.Add3d.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <None Include="../../../Shared/Samples/Atelier/Assets/strap.*;../../../Shared/Samples/Atelier/Assets/leather.jpg" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+    <PropertyGroup Condition="'$(WorldBridge)' != ''">
+        <DefineConstants>$(DefineConstants);WORLD_BRIDGE</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(WorldBridge)' != ''">
+        <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+    <PropertyGroup Condition="'$(CodecBridge)' != ''">
+        <DefineConstants>$(DefineConstants);CODEC_BRIDGE</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(CodecBridge)' != ''">
+        <None Include="$(CodecBridge)" Link="drawnui_codecs.dll" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../../../Shared/Samples/Atelier/Compressed/*" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
 </Project>

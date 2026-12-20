@@ -97,12 +97,12 @@ internal static partial class Watch
     }
     internal static Model3D Crystal()
     {
-        Mesh3D Dome(bool top)=>Mesh3D.Lathe(Enumerable.Range(0,37).Select(i=>{
+        Mesh3D Dome(bool top)=>Mesh3D.LatheSmooth(Enumerable.Range(0,37).Select(i=>{
             float t=(top?36-i:i)/36f; return (.859f*t,.066f*(1-t*t)+(top?.036f:0));
         }).ToArray(),192);
-        return new Model3D().Part("underside",Dome(false),Color.FromRgba(220,234,255,7)).Surface(0,.025f)
-            .Part("sapphire",Dome(true),Color.FromRgba(220,234,255,22)).Surface(0,.025f)
+        return new Model3D().Part("underside",Dome(false),Color.FromRgba(255,255,255,7)).Surface(0,.025f)
+            .Part("sapphire",Dome(true),Color.FromRgba(255,255,255,22)).Surface(0,.025f)
             .Part("edge",Mesh3D.Lathe([(.859f,0),(.864f,.002f),(.867f,.006f),(.867f,.028f),(.865f,.033f),(.859f,.036f)],192),
-                Color.FromRgba(211,231,239,115)).Surface(0,.085f);
+                Color.FromRgba(224,235,240,115)).Surface(0,.085f);
     }
 }

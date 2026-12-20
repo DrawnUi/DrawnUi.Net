@@ -174,6 +174,9 @@ vec4 dui_eval(sampler2D s, vec2 p) {
 
     // A uniform branch containing discard can inhibit early depth tests even with zero fade.
     // Specialize the template before inserting user slots. Material alpha tests stay intact.
+    static readonly string GlVs = WithInstancePan(GlMainVs).Replace("\r\n", "\n"),
+        GlFs = GlMainFs.Replace("\r\n", "\n"),
+        GlFsNoMirror = GlFs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
     static readonly string MainFsNoMirror = MainFsLf.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
 
     // Explicit batches store the foot in the first spare column of their previous pose.
@@ -220,11 +223,11 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     }
 
     /// <summary>The GL ES vertex and fragment texts of these slots (none: the plain program), and the uniforms the slots declare.</summary>
-    internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false, bool mirrorClip = true)
+    internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false, bool mirrorClip = true, bool glSurface = false)
     {
         var decls = new List<Decl>();
-        var vs = WithSlots(MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
-        var fs = WithSlots(mirrorClip ? MainFsLf : MainFsNoMirror, slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
+        var vs = WithSlots(glSurface ? GlVs : MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
+        var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n");
@@ -233,6 +236,12 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         if (instancing)
         {
             const string header = "#version 300 es\n#define DUI_INSTANCING\n";
+            vs = vs.Replace("#version 300 es\n", header);
+            fs = fs.Replace("#version 300 es\n", header);
+        }
+        else if (glSurface)
+        {
+            const string header = "#version 300 es\n#define DUI_MAP_UV\n";
             vs = vs.Replace("#version 300 es\n", header);
             fs = fs.Replace("#version 300 es\n", header);
         }

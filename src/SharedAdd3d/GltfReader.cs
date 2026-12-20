@@ -1,20 +1,19 @@
 #nullable disable
 using System.Numerics;
 using System.Text.Json;
+using System.Runtime.InteropServices;
 using SkiaSharp;
 
 namespace DrawnUi.Add3d;
 
-// ponytail: no morph targets,
-// no sparse accessors, vertex colors ignored, CUBICSPLINE samplers read as linear. Add them when a model needs them.
 internal sealed partial class Scene3D
 {
     /// <summary>Reads a .glb (or a .gltf with its buffers embedded as data: URIs).</summary>
-    public static Scene3D Load(byte[] bytes)
+    public static Scene3D Load(byte[] bytes, string variant = null, Func<string, byte[]> resolve = null)
     {
         var (json, bin) = SplitGlb(bytes);
         using var doc = JsonDocument.Parse(json);
-        return new GltfReader(doc.RootElement, bin).Read();
+        return new GltfReader(doc.RootElement, bin, variant, resolve).Read();
     }
 
     static (ReadOnlyMemory<byte> Json, byte[] Bin) SplitGlb(byte[] bytes)
@@ -48,17 +47,62 @@ internal sealed partial class Scene3D
         return (bytes, null);
     }
 
+    const string Variants = "KHR_materials_variants";
+    internal static string[] VariantNames(byte[] bytes)
+    {
+        using var doc = JsonDocument.Parse(SplitGlb(bytes).Json);
+        return Names(doc.RootElement);
+    }
+    static bool Extension(JsonElement obj, string key, out JsonElement value)
+    {
+        value = default;
+        return obj.TryGetProperty("extensions", out var extensions) && extensions.TryGetProperty(key, out value);
+    }
+    static string[] Names(JsonElement root)
+    {
+        if (!Extension(root, Variants, out var ext)) return System.Array.Empty<string>();
+        var names = ext.GetProperty("variants").EnumerateArray().Select(x => x.GetProperty("name").GetString()).ToArray();
+        if (names.Any(x => x == null) || names.Distinct().Count() != names.Length)
+            throw new InvalidDataException("Missing or ambiguous variant name");
+        return names;
+    }
+
     sealed class GltfReader
     {
+        const string Ext = "EXT_meshopt_compression", Khr = "KHR_meshopt_compression", Basis = "KHR_texture_basisu";
+        const int Budget = 256 * 1024 * 1024;
+        readonly Dictionary<int,byte[]> _expanded = new();
+        readonly HashSet<int> _basisImages = new(), _unused = new();
+        int _remaining = Budget;
         readonly JsonElement _root;
+        Scene3D _scene;
         readonly byte[] _bin;
         readonly List<byte[]> _buffers = new();
 
         readonly JsonElement[] _accessors, _views, _textures;
 
-        public GltfReader(JsonElement root, byte[] bin)
+        readonly int _selected, _count;
+        readonly JsonElement[] _materials;
+        readonly Func<string, byte[]> _resolve;
+        readonly Dictionary<string, byte[]> _resources = new(StringComparer.Ordinal);
+        byte[] Resource(string uri)
         {
+            if (uri.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                return DataUri(uri) ?? throw new InvalidDataException("Invalid base64 URI");
+            if (!_resources.TryGetValue(uri, out var data))
+                _resources[uri] = data = _resolve?.Invoke(uri) ?? throw new InvalidDataException($"Unresolved glTF resource {uri}");
+            return data;
+        }
+
+        public GltfReader(JsonElement root, byte[] bin, string variant, Func<string, byte[]> resolve)
+        {
+            _resolve = resolve;
             _root = root;
+            var names = Names(root);
+            _count = names.Length;
+            _selected = variant == null ? -1 : System.Array.IndexOf(names, variant);
+            if (variant != null && _selected < 0) throw new InvalidDataException($"Unknown variant {variant}");
+            _materials = Array("materials");
             _bin = bin;
             _accessors = Array("accessors");
             _views = Array("bufferViews");
@@ -83,21 +127,110 @@ internal sealed partial class Scene3D
             return v.EnumerateArray().Select(x => x.GetSingle()).ToArray();
         }
 
+        bool Required(string key) => _root.TryGetProperty("extensionsRequired", out var list)
+            && list.EnumerateArray().Any(v=>v.GetString()==key);
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+        [DllImport("drawnui_codecs", CallingConvention=CallingConvention.Cdecl)]
+        static extern unsafe uint dui_decode_v1(int kind, byte* source, int length, byte* target, int capacity, int stride, int filter, int khr);
+
+        unsafe byte[] Expand(int kind, ReadOnlySpan<byte> source, int size, int stride = 0, int filter = 0, bool khr = false)
+        {
+            if (size <= 0 || size > _remaining) throw new InvalidDataException("Decoded asset budget exceeded");
+            _remaining -= size;
+            byte[] result = new byte[size];
+            fixed (byte* src = source, dst = result)
+                if (dui_decode_v1(kind,src,source.Length,dst,size,stride,filter,khr ? 1 : 0) != 1)
+                    throw new InvalidDataException("Unsupported or malformed compressed asset");
+            return result;
+        }
+
+        void ExpandViews(JsonElement[] buffers)
+        {
+            bool needMesh = Required(Khr) || Required(Ext);
+            for (int i = 0; i < _views.Length; i++)
+            {
+                var view = _views[i];
+                bool khr = Extension(view,Khr,out var options);
+                if (khr && Extension(view,Ext,out _)) throw new InvalidDataException("Ambiguous Meshopt view");
+                if (!khr && !Extension(view,Ext,out options)) continue;
+                int dst = Int(view,"buffer"), src = Int(options,"buffer");
+                int start = Int(options,"byteOffset",0), length = Int(options,"byteLength");
+                int count = Int(options,"count"), stride = Int(options,"byteStride");
+                int offset = Int(view,"byteOffset",0), size = Int(view,"byteLength");
+                if ((uint)src >= _buffers.Count || (uint)dst >= buffers.Length || start < 0 || length <= 0 ||
+                    length > _buffers[src].Length - start || count <= 0 || stride is < 1 or > 256 ||
+                    (long)stride * count != size || Int(view,"byteStride",stride) != stride ||
+                    offset < 0 || offset + (long)size > Int(buffers[dst],"byteLength"))
+                    throw new InvalidDataException("Invalid Meshopt range");
+                if (!needMesh && _buffers[dst].Length >= (long)offset+size) continue;
+                int mode = Str(options,"mode") switch { "ATTRIBUTES"=>1, "TRIANGLES"=>2, "INDICES"=>3,
+                    _=>throw new InvalidDataException("Invalid Meshopt mode") };
+                int filter = Str(options,"filter") switch { null or "NONE"=>0, "OCTAHEDRAL"=>1, "QUATERNION"=>2,
+                    "EXPONENTIAL"=>3,"COLOR" when khr=>4, _=>throw new InvalidDataException("Invalid Meshopt filter") };
+                if (!NativeCodecs.Available) throw new NotSupportedException("Meshopt requires drawnui_codecs native library.");
+                _expanded[i] = Expand(mode,_buffers[src].AsSpan(start,length),size,stride,filter,khr);
+            }
+        }
+
+        // Probe only when compressed data is present. Plain glTF and browser builds need no native dependency.
+        static class NativeCodecs
+        {
+            internal static readonly bool Available = Check();
+            static bool Check()
+            {
+                if (!OperatingSystem.IsWindows() || !NativeLibrary.TryLoad("drawnui_codecs",typeof(Scene3D).Assembly,
+                    DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories,out var lib)) return false;
+                try { return NativeLibrary.TryGetExport(lib,"dui_decode_v1",out _); }
+                finally { NativeLibrary.Free(lib); }
+            }
+        }
+
+        int ImageIndex(JsonElement texture) => Extension(texture,Basis,out var ext) && NativeCodecs.Available
+            ? Int(ext,"source") : Int(texture,"source");
+
+        void SelectImages(int count)
+        {
+            foreach (var texture in _textures)
+            {
+                if (!Extension(texture,Basis,out var ext)) continue;
+                int image=Int(ext,"source"), fallback=Int(texture,"source");
+                if ((uint)image >= count) throw new InvalidDataException("Invalid Basis image");
+                if (NativeCodecs.Available)
+                {
+                    _basisImages.Add(image);
+                    _unused.Add(fallback);
+                }
+                else
+                {
+                    if (Required(Basis) || (uint)fallback >= count) throw new NotSupportedException("KTX2 requires drawnui_codecs or core fallback.");
+                    _unused.Add(image);
+                }
+            }
+            foreach (var texture in _textures) _unused.Remove(ImageIndex(texture));
+        }
+
         public Scene3D Read()
         {
-            foreach (var b in Array("buffers"))
+            var buffers = Array("buffers");
+            foreach (var b in buffers)
             {
                 var uri = Str(b, "uri");
                 if (uri == null)
-                    _buffers.Add(_bin ?? throw new InvalidDataException("no binary chunk"));
+                    _buffers.Add(_buffers.Count == 0 && _bin != null ? _bin :
+                        _views.Any(v=>Int(v,"buffer")==_buffers.Count && (Extension(v,Ext,out _) || Extension(v,Khr,out _)))
+                        ? System.Array.Empty<byte>() : throw new InvalidDataException("no binary chunk"));
                 else
-                    _buffers.Add(DataUri(uri) ?? throw new InvalidDataException($"external buffer {uri} (use a .glb)"));
+                    _buffers.Add(Resource(uri));
             }
 
+            ExpandViews(buffers);
+            var images = Array("images");
+            SelectImages(images.Length);
             var scene = new Scene3D
             {
                 Name = Array("scenes").Select(s => Str(s, "name")).FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? "a glTF model",
-                Images = ReadImages(Array("images")),
+                Images = ReadImages(images),
                 Materials = Array("materials").Select(ReadMaterial).ToArray(),
                 Meshes = Array("meshes").Select(ReadMesh).ToArray(),
                 Skins = Array("skins").Select(ReadSkin).ToArray(),
@@ -117,6 +250,22 @@ internal sealed partial class Scene3D
                 }
             }
 
+            var meshes = Array("meshes");
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                var node = scene.Nodes[i];
+                if (node.Mesh < 0 || node.Mesh >= meshes.Length) continue;
+                var surfaces = scene.Meshes[node.Mesh];
+                int width = surfaces.FirstOrDefault()?.TargetCount ?? 0;
+                if (surfaces.Any(p => p.TargetCount != width)) throw new InvalidDataException("Inconsistent target counts");
+                if (width == 0) continue;
+                scene.HasMorphs = true;
+                var weights = Floats(nodes[i], "weights") ?? Floats(meshes[node.Mesh], "weights");
+                if (weights == null) continue;
+                if (weights.Length != width) throw new InvalidDataException("Invalid morph defaults");
+                weights.AsSpan().CopyTo(node.Rest.Morph);
+            }
+            _scene = scene;
             scene.Animations = Array("animations").Select(ReadAnimation).ToArray();
             scene.Finish();
             return scene;
@@ -126,16 +275,17 @@ internal sealed partial class Scene3D
         Image3D[] ReadImages(JsonElement[] images)
         {
             var read = new Image3D[images.Length];
-            if (OperatingSystem.IsBrowser() || images.Length < 2)
+            if (_resolve != null || _basisImages.Count != 0 || OperatingSystem.IsBrowser() || images.Length < 2)
                 for (var i = 0; i < images.Length; i++)
-                    read[i] = ReadImage(images[i]);
+                    read[i] = ReadImage(images[i], i);
             else
-                Parallel.For(0, images.Length, i => read[i] = ReadImage(images[i]));
+                Parallel.For(0, images.Length, i => read[i] = ReadImage(images[i], i));
             return read;
         }
 
-        Image3D ReadImage(JsonElement image)
+        Image3D ReadImage(JsonElement image, int index)
         {
+            if (_unused.Contains(index)) return new Image3D { Width=1,Height=1,Rgba=[255,255,255,255] };
             byte[] encoded = null;
             var view = Int(image, "bufferView");
             if (view >= 0)
@@ -144,7 +294,14 @@ internal sealed partial class Scene3D
                 encoded = bytes.AsSpan(offset, length).ToArray();
             }
             else if (Str(image, "uri") is { } uri)
-                encoded = DataUri(uri);
+                encoded = _resolve != null ? Resource(uri) : DataUri(uri);
+            if (_basisImages.Contains(index))
+            {
+                if (encoded == null || encoded.Length < 104) throw new InvalidDataException("Invalid KTX2 image");
+                int width=BitConverter.ToInt32(encoded,20), height=BitConverter.ToInt32(encoded,24);
+                if (width is < 4 or > 8192 || height is < 4 or > 8192) throw new InvalidDataException("Invalid KTX2 size");
+                return new Image3D { Width=width, Height=height, Rgba=Expand(0,encoded,width*height*4) };
+            }
             return DecodeImage(encoded) ?? new Image3D { Rgba = new byte[] { 255, 255, 255, 255 }, Width = 1, Height = 1 };
         }
 
@@ -183,6 +340,17 @@ internal sealed partial class Scene3D
             }
             if (m.TryGetProperty("emissiveTexture", out var et))
                 material.EmissiveMap = Source(et);
+            if (Extension(m, "KHR_materials_clearcoat", out var coat))
+                material.Clearcoat = Finish3D.Clamp(new Vector2(Factor(coat,"clearcoatFactor"), Factor(coat,"clearcoatRoughnessFactor")), true);
+            if (Extension(m, "KHR_materials_anisotropy", out var brush))
+                material.Anisotropy = Finish3D.Clamp(new Vector2(Factor(brush,"anisotropyStrength"), Factor(brush,"anisotropyRotation")), false);
+            static float Factor(JsonElement e, string name) => e.TryGetProperty(name, out var v) ? v.GetSingle() : 0;
+            if (Extension(m, "KHR_materials_transmission", out var glass))
+            {
+                float ior = Extension(m, "KHR_materials_ior", out var optics) && optics.TryGetProperty("ior", out var index) ? index.GetSingle() : 1.5f;
+                float depth = Extension(m, "KHR_materials_volume", out var volume) ? Factor(volume,"thicknessFactor") : 0;
+                material.Transmission = Finish3D.Glass(Factor(glass,"transmissionFactor"), ior, depth);
+            }
             material.Unlit = m.TryGetProperty("extensions", out var exts) && exts.ValueKind == JsonValueKind.Object && exts.TryGetProperty("KHR_materials_unlit", out _);
             if (Floats(m, "emissiveFactor") is { Length: 3 } e)
             {
@@ -197,7 +365,68 @@ internal sealed partial class Scene3D
         int Source(JsonElement reference)
         {
             var texture = Int(reference, "index");
-            return texture >= 0 && texture < _textures.Length ? Int(_textures[texture], "source") : -1;
+            return texture >= 0 && texture < _textures.Length ? ImageIndex(_textures[texture]) : -1;
+        }
+
+        int MaterialIndex(JsonElement p)
+        {
+            int index = Int(p, "material");
+            if (!Extension(p, Variants, out var ext)) return index;
+            var seen = new HashSet<int>();
+            foreach (var mapping in ext.GetProperty("mappings").EnumerateArray())
+            {
+                int m = Int(mapping, "material");
+                if ((uint)m >= (uint)_materials.Length) throw new InvalidDataException("Invalid variant material");
+                foreach (var v in mapping.GetProperty("variants").EnumerateArray())
+                {
+                    int id = v.GetInt32();
+                    if ((uint)id >= (uint)_count || !seen.Add(id)) throw new InvalidDataException("Invalid or repeated variant");
+                    if (id == _selected) index = m;
+                }
+            }
+            return index;
+        }
+
+        (int Set, Matrix3x2 Map)[] Mapping(int index)
+        {
+            var result = new (int, Matrix3x2)?[5];
+            if (index >= 0)
+            {
+                var m = _materials[index];
+                if (m.TryGetProperty("pbrMetallicRoughness", out var pbr))
+                {
+                    Read(pbr, "baseColorTexture", 0);
+                    Read(pbr, "metallicRoughnessTexture", 2);
+                }
+                Read(m, "normalTexture", 1);
+                Read(m, "occlusionTexture", 4);
+                Read(m, "emissiveTexture", 3);
+            }
+            var first = result[0] ?? (0, Matrix3x2.Identity);
+            return result.Select(x => x ?? first).ToArray();
+
+            void Read(JsonElement owner, string key, int slot)
+            {
+                if (!owner.TryGetProperty(key, out var info)) return;
+                int set = Int(info, "texCoord", 0);
+                var map = Matrix3x2.Identity;
+                if (Extension(info, "KHR_texture_transform", out var tr))
+                {
+                    set = Int(tr, "texCoord", set);
+                    Vector2 Pair(string name, Vector2 fallback)
+                    {
+                        if (!tr.TryGetProperty(name, out var pair)) return fallback;
+                        if (pair.GetArrayLength() != 2) throw new InvalidDataException("Expected UV pair");
+                        return new Vector2(Number(pair[0]), Number(pair[1]));
+                    }
+                    static float Number(JsonElement v) => float.IsFinite(v.GetSingle()) ? v.GetSingle() : throw new InvalidDataException("Invalid UV component");
+                    float angle = tr.TryGetProperty("rotation", out var r) ? Number(r) : 0;
+                    map = Matrix3x2.CreateScale(Pair("scale", Vector2.One)) * Matrix3x2.CreateRotation(angle)
+                        * Matrix3x2.CreateTranslation(Pair("offset", Vector2.Zero));
+                }
+                if (set < 0) throw new InvalidDataException("Invalid texture coordinate index");
+                result[slot] = (set, map);
+            }
         }
 
         Primitive3D[] ReadMesh(JsonElement mesh)
@@ -215,7 +444,11 @@ internal sealed partial class Scene3D
                 var positions = Vectors3(position);
                 var n = positions.Length;
                 var normal = Int(attributes, "NORMAL");
-                var uv = Int(attributes, "TEXCOORD_0");
+                int selected = MaterialIndex(p);
+                var mappings = Mapping(selected);
+                var (set, map) = mappings[0];
+                var uv = Int(attributes, $"TEXCOORD_{set}");
+                if (uv < 0 && set != 0) throw new InvalidDataException($"Missing TEXCOORD_{set}");
                 var joints = Int(attributes, "JOINTS_0");
                 var weights = Int(attributes, "WEIGHTS_0");
                 var tangent = Int(attributes, "TANGENT");
@@ -223,14 +456,43 @@ internal sealed partial class Scene3D
                 var primitive = new Primitive3D
                 {
                     Positions = positions,
+                    Colors = Colors(Int(attributes, "COLOR_0"), n),
                     Normals = normal >= 0 ? Vectors3(normal) : Enumerable.Repeat(Vector3.UnitY, n).ToArray(),
                     Uvs = uv >= 0 ? Vectors2(uv) : new Vector2[n],
                     Joints = joints >= 0 ? Vectors4(joints) : System.Array.Empty<Vector4>(),
                     Weights = weights >= 0 ? Vectors4(weights) : System.Array.Empty<Vector4>(),
                     Indices = indices >= 0 ? Accessor(indices, 1).Select(x => (uint)x).ToArray() : Enumerable.Range(0, n).Select(x => (uint)x).ToArray(),
-                    Material = Int(p, "material"),
+                    Material = selected,
                     Tangents = tangent >= 0 ? Vectors4(tangent) : System.Array.Empty<Vector4>(),
                 };
+                if (!map.IsIdentity)
+                    for (int j = 0; j < primitive.Uvs.Length; j++)
+                        primitive.Uvs[j] = Vector2.Transform(primitive.Uvs[j], map);
+                if (mappings.Any(t => t != mappings[0]))
+                {
+                    Vector2[] Stream(int slot)
+                    {
+                        if (mappings[slot] == mappings[0]) return primitive.Uvs;
+                        var (index, tr) = mappings[slot];
+                        int source = Int(attributes, $"TEXCOORD_{index}");
+                        if (source < 0) throw new InvalidDataException($"Missing TEXCOORD_{index}");
+                        var values = Vectors2(source);
+                        if (values.Length != n) throw new InvalidDataException("Invalid UV count");
+                        for (int j=0; j<n; j++) values[j] = Vector2.Transform(values[j], tr);
+                        return values;
+                    }
+                    Vector4[] Pair(int slot)
+                    {
+                        var a = Stream(slot);
+                        var b = Stream(slot + 1);
+                        var packed = new Vector4[n];
+                        for (int j=0; j<n; j++) packed[j] = new(a[j], b[j].X, b[j].Y);
+                        return packed;
+                    }
+                    if (primitive.Uvs.Length != n) throw new InvalidDataException("Invalid base UV count");
+                    primitive.NormalMetalUvs = Pair(1);
+                    primitive.EmissionOcclusionUvs = Pair(3);
+                }
                 if (primitive.Tangents.Length != n)
                     primitive.Tangents = System.Array.Empty<Vector4>();
                 if (primitive.Normals.Length != n)
@@ -241,6 +503,30 @@ internal sealed partial class Scene3D
                 {
                     primitive.Joints = System.Array.Empty<Vector4>();
                     primitive.Weights = System.Array.Empty<Vector4>();
+                }
+                if (p.TryGetProperty("targets", out var targets) && targets.GetArrayLength() > 0)
+                {
+                    int count = targets.GetArrayLength();
+                    if (count > 8) throw new NotSupportedException("GL morphs support up to 8 targets.");
+                    int texels = checked(n * count * 3);
+                    if (texels > 2048 * 2048) throw new InvalidDataException("Morph texture exceeds 2048 rows");
+                    primitive.TargetCount = count;
+                    primitive.Deltas = new Vector4[((texels + 2047) / 2048) * 2048];
+                    for (int j = 0; j < count; j++)
+                    {
+                        void Delta(string key, int slot)
+                        {
+                            int id = Int(targets[j], key);
+                            if (id < 0) return;
+                            if (id >= _accessors.Length || Str(_accessors[id], "type") != "VEC3" ||
+                                Int(_accessors[id],"componentType") != 5126 || Int(_accessors[id],"count") != n)
+                                throw new InvalidDataException("Invalid morph delta");
+                            var values = Vectors3(id);
+                            for (int v = 0; v < n; v++)
+                                primitive.Deltas[(v * count + j) * 3 + slot] = new Vector4(values[v], 0);
+                        }
+                        Delta("POSITION", 0); Delta("NORMAL", 1); Delta("TANGENT", 2);
+                    }
                 }
                 result.Add(primitive);
             }
@@ -313,7 +599,15 @@ internal sealed partial class Scene3D
                         case "translation": kind = ChannelPath.Translation; width = 3; break;
                         case "rotation": kind = ChannelPath.Rotation; width = 4; break;
                         case "scale": kind = ChannelPath.Scale; width = 3; break;
-                        default: continue; // morph target weights
+                        case "weights":
+                            kind = ChannelPath.Weights;
+                            if (node >= _scene.Nodes.Length || _scene.Nodes[node].Mesh < 0 ||
+                                _scene.Nodes[node].Mesh >= _scene.Meshes.Length)
+                                throw new InvalidDataException("Missing morph mesh");
+                            width = _scene.Meshes[_scene.Nodes[node].Mesh].FirstOrDefault()?.TargetCount ?? 0;
+                            if (width == 0) throw new InvalidDataException("Missing morph targets");
+                            break;
+                        default: continue;
                     }
                     var input = Int(samplers[sampler], "input");
                     var output = Int(samplers[sampler], "output");
@@ -323,16 +617,14 @@ internal sealed partial class Scene3D
                     var times = Accessor(input, 1);
                     if (times.Length > 0)
                         duration = MathF.Max(duration, times[^1]);
-                    var values = Accessor(output, width);
-                    if (interpolation == "CUBICSPLINE")
-                    {
-                        // Keys hold (in tangent, value, out tangent): keep the values.
-                        var kept = new float[values.Length / 3];
-                        for (var k = 0; (k + 1) * width * 3 <= values.Length; k++)
-                            System.Array.Copy(values, k * width * 3 + width, kept, k * width, width);
-                        values = kept;
-                    }
-                    channels.Add(new Channel3D { Node = node, Path = kind, Step = interpolation == "STEP", Times = times, Values = values });
+                    var values = Accessor(output, kind == ChannelPath.Weights ? 1 : width);
+                    bool cubic = interpolation == "CUBICSPLINE";
+                    if (values.Length != (long)times.Length * width * (cubic ? 3 : 1))
+                        throw new InvalidDataException("Invalid animation output count");
+                    for (int k = 0; k < times.Length; k++)
+                        if (!float.IsFinite(times[k]) || times[k] < 0 || (k > 0 && times[k] <= times[k-1]))
+                            throw new InvalidDataException("Invalid key times");
+                    channels.Add(new Channel3D { Node = node, Path = kind, Width = width, Cubic = cubic, Step = interpolation == "STEP", Times = times, Values = values });
                 }
             }
             return new Animation3D { Name = Str(a, "name") ?? $"Animation {index}", Duration = duration, Channels = channels.ToArray() };
@@ -343,13 +635,14 @@ internal sealed partial class Scene3D
             if (index < 0 || index >= _views.Length)
                 throw new InvalidDataException($"no buffer view {index}");
             var v = _views[index];
+            if (_expanded.TryGetValue(index,out var decoded)) return (decoded,0,decoded.Length,Int(v,"byteStride",0));
             var buffer = Int(v, "buffer", 0);
             if (buffer < 0 || buffer >= _buffers.Count)
                 throw new InvalidDataException($"no buffer {buffer}");
             var bytes = _buffers[buffer];
             var offset = Int(v, "byteOffset", 0);
             var length = Int(v, "byteLength", 0);
-            if (offset < 0 || length < 0 || offset + length > bytes.Length)
+            if (offset < 0 || length < 0 || length > bytes.Length - offset)
                 throw new InvalidDataException($"buffer view {index} out of its buffer");
             return (bytes, offset, length, Int(v, "byteStride", 0));
         }
@@ -376,23 +669,49 @@ internal sealed partial class Scene3D
             var components = Components(Str(a, "type"));
             var kind = Int(a, "componentType", 5126);
             var normalized = a.TryGetProperty("normalized", out var nz) && nz.ValueKind == JsonValueKind.True;
+            if (count < 0 || count > int.MaxValue / width) throw new InvalidDataException("Invalid accessor count");
             var result = new float[count * width];
-            var view = Int(a, "bufferView");
-            if (view < 0)
-                return result; // all zeros (sparse-only accessors are not read)
-            var (bytes, viewOffset, viewLength, stride) = View(view);
-            var size = kind switch { 5120 or 5121 => 1, 5122 or 5123 => 2, _ => 4 };
-            if (stride == 0)
-                stride = size * components;
-            var start = viewOffset + Int(a, "byteOffset", 0);
-            var take = Math.Min(width, components);
-            for (var i = 0; i < count; i++)
+            int size = kind switch { 5120 or 5121 => 1, 5122 or 5123 => 2, 5125 or 5126 => 4,
+                _ => throw new InvalidDataException("Invalid component type") };
+            int take = Math.Min(width, components);
+            (byte[] data, int start, int stride) Range(JsonElement src, int n, int unit, bool packed)
             {
-                var at = start + i * stride;
-                if (at + size * take > viewOffset + viewLength)
-                    throw new InvalidDataException($"accessor {index} out of its buffer view");
-                for (var c = 0; c < take; c++)
-                    result[i * width + c] = Read(bytes, at + c * size, kind, normalized);
+                var (bytes, offset, length, stride) = View(Int(src, "bufferView"));
+                int skip = Int(src, "byteOffset", 0);
+                if (stride == 0) stride = unit;
+                if (skip < 0 || stride < unit || (packed && stride != unit) ||
+                    (n > 0 && skip + (n - 1L) * stride + unit > length))
+                    throw new InvalidDataException($"Accessor {index} exceeds buffer view");
+                return (bytes, offset + skip, stride);
+            }
+            void Copy(byte[] bytes, int at, int row)
+            {
+                for (int c = 0; c < take; c++)
+                    result[row * width + c] = Read(bytes, at + size * c, kind, normalized);
+            }
+            if (Int(a, "bufferView") >= 0)
+            {
+                var (bytes, start, stride) = Range(a, count, size * components, false);
+                for (int i = 0; i < count; i++) Copy(bytes, start + i * stride, i);
+            }
+            if (a.TryGetProperty("sparse", out var sparse))
+            {
+                int n = Int(sparse, "count");
+                if (n <= 0 || n > count || !sparse.TryGetProperty("indices", out var indices) ||
+                    !sparse.TryGetProperty("values", out var values)) throw new InvalidDataException("Invalid sparse accessor");
+                int step = Int(indices, "componentType") switch { 5121 => 1, 5123 => 2, 5125 => 4,
+                    _ => throw new InvalidDataException("Invalid sparse index type") };
+                var (ib, start, _) = Range(indices, n, step, true);
+                var (vb, offset, stride) = Range(values, n, size * components, true);
+                long last = -1;
+                for (int i = 0; i < n; i++)
+                {
+                    int at = start + i * step;
+                    uint row = step switch { 1 => ib[at], 2 => BitConverter.ToUInt16(ib, at), _ => BitConverter.ToUInt32(ib, at) };
+                    if (row >= count || row <= last) throw new InvalidDataException("Invalid sparse index order or range");
+                    Copy(vb, offset + i * stride, (int)row);
+                    last = row;
+                }
             }
             return result;
         }
@@ -406,6 +725,18 @@ internal sealed partial class Scene3D
             5125 => BitConverter.ToUInt32(b, at),
             _ => BitConverter.ToSingle(b, at)
         };
+
+        Vector4[] Colors(int id, int count)
+        {
+            if (id < 0) return null;
+            if (id >= _accessors.Length || Int(_accessors[id], "count") != count ||
+                Str(_accessors[id], "type") is not ("VEC3" or "VEC4"))
+                throw new InvalidDataException("Invalid COLOR_0");
+            var colors = Vectors4(id);
+            if (Str(_accessors[id], "type") == "VEC3")
+                for (int i = 0; i < count; i++) colors[i].W = 1;
+            return colors;
+        }
 
         Vector2[] Vectors2(int accessor)
         {

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <WorldBridge Condition="'$(WorldBridge)'==''">$(MSBuildProjectDirectory)/../../../../../DrawnUi.Rust/target/release/drawnui_add3d.dll</WorldBridge>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
+    <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -8,7 +8,7 @@ public sealed partial class WatchPage
         ("body","body","Case","42 mm"), ("movement","center","Movement","5 wheels"),
         ("hardware","crown1","Crown","30 flutes"), ("hour","hour","Hour hand","Inlaid lume"),
         ("minute","minute","Minute hand","Inlaid lume"), ("second","second","Seconds","60 s per turn"),
-        ("glass","sapphire","Crystal","0.76 mm sapphire"), ("upper","grain","Leather","Rolled edges")
+        ("glass","sapphire","Crystal","0.76 mm sapphire"), ("grain","upper","Leather","Rolled edges")
     ];
     readonly SkiaLabel title=Label("Chronograph",31), subtitle=Label("42 mm    /    Automatic",13);
     readonly SkiaStack controls=new(){Spacing=9,VerticalOptions=LayoutOptions.End,HorizontalOptions=LayoutOptions.Start};
@@ -93,7 +93,9 @@ public sealed partial class WatchPage
         if(inspection<0)scene.DepthOfField=null;
         scene.SetVisible("glass",crystal);
         scene.SetVisible("bracelet",!leather);
-        foreach(string name in new[]{"leather","upper","lower"})scene.SetVisible(name,leather);
+        scene.SetVisible("leather",leather);
+        scene.SetVisible("grain",leather);
+        if(leather && inspection!=9)scene.Hold("grain","Fit");
         scene.PostChain=scan?scanPasses:null;
         var metal=steel?Color.FromRgb(179,194,209):Gold;
         scene.SetMaterialColor("body","body",metal);
@@ -104,28 +106,18 @@ public sealed partial class WatchPage
         }
         for(int i=0;i<30;i++)scene.SetMaterialColor("hardware","flute"+i,metal);
         for(int i=0;i<3;i++)scene.SetMaterialColor("hardware","crown"+i,metal);
-        scene.SetMaterialGlowShader("case","face",lacquer?Lacquer:null);
-        scene.SetMaterialNormalShader("rim","rim",brushed?Brush:null);
-        scene.SetMaterialNormalShader("body","body",brushed?Brush:null);
-        scene.SetMaterialNormalShader("case","face",brushed?Brush:null);
+        (float,float)? coat = lacquer ? (1f,.12f) : null;
+        (float,float)? brush = brushed ? (.8f,0f) : null;
+        foreach (string part in new[]{"face","chapter"})
+            scene.SetMaterialClearcoat("case",part,coat);
+        foreach (string part in new[]{"body","rim"}) {
+            scene.SetMaterialClearcoat(part,part,coat);
+            scene.SetMaterialAnisotropy(part,part,brush);
+        }
+        scene.SetMaterialAnisotropy("case","face",brush);
+        for (int i=0;i<3;i++) scene.SetMaterialAnisotropy("hardware","crown"+i,brush);
+        foreach (int side in new[]{-1,1})
+            for(int j=0;j<7;j++) for(int k=-2;k<=2;k++)
+                scene.SetMaterialAnisotropy("bracelet",$"link{side}/{j}/{k}",brush);
     }
-
-    // Material-slot approximations while C# lacks physical clearcoat and anisotropy.
-    const string Lacquer="""
-uniform float3 iViewDirection;
-uniform float3 iNormal;
-half4 main(float2 fragCoord) {
-    float3 v = reflect(-normalize(iViewDirection), normalize(iNormal));
-    float gloss = pow(max(0.0, dot(v, normalize(float3(-0.72,-0.31,0.84)))), 24.0);
-    return half4(float3(0.09,0.12,0.15)*gloss,1.0);
-}
-""";
-    const string Brush="""
-uniform float2 iResolution;
-half4 main(float2 fragCoord) {
-    float2 uv = fragCoord / iResolution;
-    float band = sin(uv.y*310.0 + sin(uv.y*157.0)*1.2);
-    return half4(0.5, 0.5+band*0.014, 1.0, 1.0);
-}
-""";
 }

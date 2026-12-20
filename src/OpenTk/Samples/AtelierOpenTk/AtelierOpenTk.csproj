@@ -37,4 +37,12 @@
         <Compile Include="../../../Shared/Samples/Atelier/*.cs" />
         <EmbeddedResource Include="../../../Shared/Samples/Atelier/Assets/*" LogicalName="Atelier.%(Filename)%(Extension)" />
     </ItemGroup>
+    <PropertyGroup Condition="'$(CodecBridge)' != ''">
+        <DefineConstants>$(DefineConstants);CODEC_BRIDGE</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(CodecBridge)' != ''">
+        <None Include="$(CodecBridge)" Link="drawnui_codecs.dll" CopyToOutputDirectory="PreserveNewest" />
+        <EmbeddedResource Remove="../../../Shared/Samples/Atelier/Assets/strap.*;../../../Shared/Samples/Atelier/Assets/leather.jpg" />
+        <EmbeddedResource Include="../../../Shared/Samples/Atelier/Compressed/khr.*;../../../Shared/Samples/Atelier/Compressed/leather.ktx2" LogicalName="Atelier.%(Filename)%(Extension)" />
+    </ItemGroup>
 </Project>

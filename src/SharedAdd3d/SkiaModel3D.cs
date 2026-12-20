@@ -1040,7 +1040,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
             return null;
         ComputePose();
         var (from, dir) = Scene3D.Ray(ViewCamera(w, h), x / w, y / h);
-        if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv))
+        if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv, _player.Morph))
             return null;
         return new ModelHit(_scene.Nodes[node].Name, _scene.MaterialOf(node, primitive), from + dir * t) { Normal = normal, Uv = uv };
     }
@@ -1298,7 +1298,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         // Motion blur: where the surfaces were the frame before (none yet = where they are).
         var blur = _surface?.MotionBlur != null;
         style.Before = blur && _before.Pose != null ? _before.ViewProj : null;
-        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Before = blur ? _before.Pose : null, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
+        _items[0] = new RenderItem { Morph = _player.Morph, Scene = _scene, Pose = _pose, Before = blur ? _before.Pose : null, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
         var count = 1;
         if (_particles != null)
         {

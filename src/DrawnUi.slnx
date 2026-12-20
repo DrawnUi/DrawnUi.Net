@@ -46,6 +46,8 @@
   <Folder Name="/Samples/" />
   <Folder Name="/Samples/Blazor/">
     <Project Path="Blazor/Samples/Add3dGallery/Add3dGallery.csproj" />
+    <Project Path="Blazor/Samples/AtelierBlazor/AtelierBlazor.csproj" />
+    <Project Path="Blazor/Samples/IslesBlazor/IslesBlazor.csproj" />
     <Project Path="Blazor/Samples/BlazorSandbox/BlazorSandbox.csproj" />
     <Project Path="Blazor/Samples/BlazorSandboxServer/BlazorSandboxServer/BlazorSandboxServer.csproj" />
   </Folder>

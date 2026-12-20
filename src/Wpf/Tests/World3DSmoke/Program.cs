@@ -1,0 +1,72 @@
+using System.Windows;
+using System.Runtime.InteropServices;
+using System.Numerics;
+using System.Windows.Threading;
+using DrawnUi;
+using DrawnUi.Add3d;
+using DrawnUi.Draw;
+using DrawnUi.Views;
+using DrawnUi.Wpf;
+using SkiaSharp;
+
+class Program
+{
+    [DllImport("av_libglesv2.dll", EntryPoint="glGetError")]
+    static extern uint Error();
+
+    [STAThread]
+    static int Main()
+    {
+        var app = new Application();
+        Super.UseDrawnUi().Build();
+        using var host = new DrawnUiElement { RenderingMode=RenderingModeType.Accelerated };
+        var window = new Window { Content=host, Left=-16000, Top=-16000, ShowActivated=false,
+            ShowInTaskbar=false, Width=460, Height=320 };
+        var scene = new SkiaWorld3D { HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill };
+        scene.Build = w => {
+            w.Add(Mesh3D.Cylinder(.94f,.1f),new(.02f,.045f,.08f),metallic:.32f,coat:.9f);
+            w.Add(Mesh3D.Cuboid(.05f,.09f,.72f),new(.95f,.07f,.01f));
+        };
+        scene.Camera=new(new(.3f,1.8f,2.2f),Vector3.Zero,45,.05f,100);
+        host.Canvas.Content=scene;
+        var ready=scene.WarmUpAsync();
+        int frames=0;
+        float initialWidth=0;
+        scene.Frame=(s,t)=>{
+            s.Transforms[1]=Matrix4x4.CreateTranslation(0,.10f,.34f)*Matrix4x4.CreateRotationY(t);
+            if(ready.IsCompletedSuccessfully && s.World.Stats.Batches>0){
+                if(++frames==1) {
+                    initialWidth=s.DrawingRect.Width;
+                    window.Dispatcher.BeginInvoke(()=>window.Width+=80);
+                }
+                if(frames==8){
+                    try {
+                        // Test only. Never read pixels in normal presentation.
+                        var image=s.World.Render(256,256,s.Camera,s.Transforms);
+                        using var bitmap=new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
+                        if(!image.IsTextureBacked || !image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0))
+                            throw new Exception("GPU readback failed");
+                        var colors=bitmap.Pixels.Distinct().Count();
+                        var error=Error();
+                        Console.WriteLine($"{ready.Result} {s.World.Stats} colors={colors} width={initialWidth}->{s.DrawingRect.Width} GL={error}");
+                        int code=colors>10 && s.DrawingRect.Width>initialWidth && error==0 ? 0 : 1;
+                        window.Dispatcher.BeginInvoke(()=>app.Shutdown(code));
+                    }catch(Exception ex){
+                        Console.Error.WriteLine(ex);
+                        window.Dispatcher.BeginInvoke(()=>app.Shutdown(1));
+                    }
+                }
+            }
+        };
+        var timer=new DispatcherTimer { Interval=TimeSpan.FromMilliseconds(30) };
+        int ticks=0;
+        timer.Tick+=(_,_)=>{
+            if(ready.IsFaulted || ++ticks>160){
+                Console.Error.WriteLine(ready.Exception?.ToString()??$"Timed out after {frames} frames, {ready.Status}, {scene.DrawingRect}, {host.ActualWidth}, {host.Canvas.RenderingMode}");
+                app.Shutdown(1);
+            }else scene.Update();
+        };
+        timer.Start();
+        return app.Run(window);
+    }
+}
