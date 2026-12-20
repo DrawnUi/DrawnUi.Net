@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>World3D for .NET hosts that own a SkiaSharp Metal context on Apple silicon macOS.</Description>
+    <DefineConstants>$(DefineConstants);WORLD3D_METAL;WORLD3D_STANDALONE;DRAWNUI_NET;NET</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../DrawnUi/DrawnUi.Net.csproj" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.148.0" />
+    <Compile Include="../../../SharedAdd3d/World3DGl.cs" />
+    <Compile Include="../../../SharedAdd3d/Add3dTypes.cs" />
+    <Compile Include="../../../SharedAdd3d/Shapes3D.cs" />
+    <Compile Include="../../../SharedAdd3d/Scene3D.cs" />
+    <Compile Include="../../../SharedAdd3d/GltfReader.cs" />
+    <Compile Include="../../../SharedAdd3d/Finishes3D.cs" />
+    <Compile Include="../../../SharedAdd3d/Lod3D.cs" />
+    <Compile Include="../../../SharedAdd3d/Simplify3D.cs" />
+    <Compile Include="../../../SharedAdd3d/RayTree.cs" />
+    <Compile Include="../../../SharedAdd3d/Environment3D.cs" />
+    <Compile Include="../../../SharedAdd3d/Shaders3D.cs" />
+    <Compile Include="../../../SharedAdd3d/PostChain3D.cs" />
+    <Compile Include="../../../SharedAdd3d/Pick3D.cs" />
+    <None Include="$(Add3DWorldOsxArm64)" Condition="'$(Add3DWorldOsxArm64)' != ''"
+          Pack="true" PackagePath="runtimes/osx-arm64/native/libdrawnui_add3d.dylib" />
+  </ItemGroup>
+  <Target Name="RequireMetalBridge" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(Add3DWorldOsxArm64)')" Text="Set Add3DWorldOsxArm64 to the macOS arm64 libdrawnui_add3d.dylib built with net-world." />
+  </Target>
+</Project>

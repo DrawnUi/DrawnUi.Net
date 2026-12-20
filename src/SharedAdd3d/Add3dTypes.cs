@@ -570,6 +570,7 @@ internal struct NodeTransform
     }
 }
 
+#if !WORLD3D_STANDALONE
 /// <summary>Colors and the GL math both engines share.</summary>
 /// <summary>
 /// A pass's frustum (the camera's, or a light's for a shadow map): surfaces whose sphere at rest is outside it are
@@ -690,6 +691,7 @@ internal readonly struct Frustum3D
         return false;
     }
 }
+#endif
 
 internal static class Math3D
 {
@@ -858,7 +860,9 @@ internal static class Math3D
 internal struct RenderItem
 {
     public MorphWeights3D[] Morph;
+#if !WORLD3D_STANDALONE
     public InstancedMesh3D Batch;
+#endif
     public Scene3D Scene;
     public Matrix4x4[] Pose;
     /// <summary>Its pose the frame before, for motion blur (null = it was not there: no blur).</summary>

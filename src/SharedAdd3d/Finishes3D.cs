@@ -11,6 +11,7 @@ internal static class Finish3D
         ? new(Math.Clamp(v.X, 0, 1), coat ? Math.Clamp(v.Y, 0, 1) : v.Y) : default;
 }
 
+#if !WORLD3D_STANDALONE
 public partial class SkiaModel3D
 {
     /// <summary>Resolve external URI references synchronously from caller-approved resources. No implicit file or network access.</summary>
@@ -108,3 +109,4 @@ public partial class SkiaScene3D
         return true;
     }
 }
+#endif
