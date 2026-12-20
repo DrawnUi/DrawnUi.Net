@@ -1328,6 +1328,9 @@ items:
   - uid: DrawnUi.Draw.ViscousFluidInterpolator
     name: ViscousFluidInterpolator
     type: Class
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions
+    name: VisibilityAwareExtensions
+    type: Class
   - uid: DrawnUi.Draw.VisualLayer
     name: VisualLayer
     type: Class

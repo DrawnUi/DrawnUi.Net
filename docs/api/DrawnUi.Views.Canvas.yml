@@ -767,7 +767,7 @@ items:
   source:
     id: OnSizeChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 82
+    startLine: 87
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -791,7 +791,7 @@ items:
   source:
     id: InvalidateMeasure
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 89
+    startLine: 99
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -816,7 +816,7 @@ items:
   source:
     id: AdaptSizeToContentIfNeeded
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 98
+    startLine: 108
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -850,7 +850,7 @@ items:
   source:
     id: ArrangeOverride
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 128
+    startLine: 138
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -885,7 +885,7 @@ items:
   source:
     id: MeasureOverride
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 143
+    startLine: 153
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -923,7 +923,7 @@ items:
   source:
     id: Invalidate
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 206
+    startLine: 216
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -948,7 +948,7 @@ items:
   source:
     id: AdaptWidthContraintToRequest
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 225
+    startLine: 235
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -978,7 +978,7 @@ items:
   source:
     id: AdaptHeightContraintToRequest
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 233
+    startLine: 243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1008,7 +1008,7 @@ items:
   source:
     id: Measure
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 241
+    startLine: 251
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1042,7 +1042,7 @@ items:
   source:
     id: GetMeasuringRectForChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 313
+    startLine: 323
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1082,7 +1082,7 @@ items:
   source:
     id: AdaptWidthContraintToContentRequest
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 328
+    startLine: 338
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1116,7 +1116,7 @@ items:
   source:
     id: AdaptHeightContraintToContentRequest
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 341
+    startLine: 351
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1150,7 +1150,7 @@ items:
   source:
     id: AdaptSizeRequestToContent
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 360
+    startLine: 370
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1187,7 +1187,7 @@ items:
   source:
     id: ContentSize
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 378
+    startLine: 388
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1212,7 +1212,7 @@ items:
   source:
     id: MeasureChild
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 399
+    startLine: 409
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1255,7 +1255,7 @@ items:
   source:
     id: OnHandlerChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 412
+    startLine: 422
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1281,7 +1281,7 @@ items:
   source:
     id: OnHandlerChanging
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 426
+    startLine: 436
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1311,7 +1311,7 @@ items:
   source:
     id: DetachGestures
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 443
+    startLine: 453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1333,7 +1333,7 @@ items:
   source:
     id: OnDestroyingVew
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 450
+    startLine: 460
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1357,7 +1357,7 @@ items:
   source:
     id: OnGesturesAttachChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 457
+    startLine: 467
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1379,7 +1379,7 @@ items:
   source:
     id: AttachedTouchEffect
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 484
+    startLine: 494
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1404,7 +1404,7 @@ items:
   source:
     id: CreateDebugPointer
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 486
+    startLine: 496
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1428,7 +1428,7 @@ items:
   source:
     id: DebugPointer
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 499
+    startLine: 509
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1453,7 +1453,7 @@ items:
   source:
     id: OnDisposing
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 501
+    startLine: 511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1477,7 +1477,7 @@ items:
   source:
     id: Context
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 512
+    startLine: 522
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1500,7 +1500,7 @@ items:
   source:
     id: ReceivedInput
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 517
+    startLine: 527
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1527,7 +1527,7 @@ items:
   source:
     id: HadInput
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 522
+    startLine: 532
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1554,7 +1554,7 @@ items:
   source:
     id: IsSavedGesture
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 529
+    startLine: 539
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1585,7 +1585,7 @@ items:
   source:
     id: OnGestureListenerUnregistered
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 559
+    startLine: 569
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1616,7 +1616,7 @@ items:
   source:
     id: ProcessGestures
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 569
+    startLine: 579
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1641,7 +1641,7 @@ items:
   source:
     id: OnHoverCheck
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 806
+    startLine: 816
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1669,7 +1669,7 @@ items:
   source:
     id: SignalInput
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 814
+    startLine: 824
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1700,7 +1700,7 @@ items:
   source:
     id: Tapped
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 833
+    startLine: 843
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1723,7 +1723,7 @@ items:
   source:
     id: OnGestureEvent
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 850
+    startLine: 860
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1760,7 +1760,7 @@ items:
   source:
     id: BreakLine
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 990
+    startLine: 1000
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1782,7 +1782,7 @@ items:
   source:
     id: LineBreaks
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 995
+    startLine: 1005
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1805,7 +1805,7 @@ items:
   source:
     id: .ctor
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 997
+    startLine: 1007
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1830,7 +1830,7 @@ items:
   source:
     id: PlayRippleAnimation
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1002
+    startLine: 1012
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1864,7 +1864,7 @@ items:
   source:
     id: PlayShimmerAnimation
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1008
+    startLine: 1018
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1900,7 +1900,7 @@ items:
   source:
     id: TimeLastGC
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1021
+    startLine: 1031
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1925,7 +1925,7 @@ items:
   source:
     id: DelayNanosBetweenGC
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1022
+    startLine: 1032
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1950,7 +1950,7 @@ items:
   source:
     id: CollectGarbage
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1024
+    startLine: 1034
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1978,7 +1978,7 @@ items:
   source:
     id: OnPropertyChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1041
+    startLine: 1051
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2010,7 +2010,7 @@ items:
   source:
     id: GesturesDebugColorProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1054
+    startLine: 1064
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2033,7 +2033,7 @@ items:
   source:
     id: GesturesDebugColor
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1060
+    startLine: 1070
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2058,7 +2058,7 @@ items:
   source:
     id: ReserveSpaceAroundProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1066
+    startLine: 1076
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2081,7 +2081,7 @@ items:
   source:
     id: ReserveSpaceAround
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1072
+    startLine: 1082
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2106,7 +2106,7 @@ items:
   source:
     id: GesturesProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1086
+    startLine: 1096
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2129,7 +2129,7 @@ items:
   source:
     id: Gestures
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1092
+    startLine: 1102
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2154,7 +2154,7 @@ items:
   source:
     id: ContentProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1100
+    startLine: 1110
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2177,7 +2177,7 @@ items:
   source:
     id: Content
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1116
+    startLine: 1126
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2202,7 +2202,7 @@ items:
   source:
     id: OnParentChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1126
+    startLine: 1136
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2228,7 +2228,7 @@ items:
   source:
     id: EnableUpdates
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1136
+    startLine: 1146
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2252,7 +2252,7 @@ items:
   source:
     id: DisableUpdates
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1146
+    startLine: 1156
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2276,7 +2276,7 @@ items:
   source:
     id: Draw
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1151
+    startLine: 1161
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2303,7 +2303,7 @@ items:
   source:
     id: GetGesturePositionInsideControl
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1256
+    startLine: 1266
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2346,7 +2346,7 @@ items:
   source:
     id: FindViewCoordinatesRecursive
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1301
+    startLine: 1311
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

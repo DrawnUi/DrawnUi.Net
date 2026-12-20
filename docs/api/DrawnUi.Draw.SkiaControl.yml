@@ -1073,6 +1073,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.WithWidth``1(System.Double)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.ThemeBindings.WithThemeBinding``1(Microsoft.Maui.Controls.BindableProperty,System.Object,System.Object,System.Object)
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.FindMauiContext(System.Boolean)
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.GetParentsPath
@@ -33171,6 +33172,32 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.object
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
 - uid: Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   parent: DrawnUi.Draw.StaticResourcesExtensions
@@ -40439,6 +40466,37 @@ references:
   name: ThemeBindings
   nameWithType: ThemeBindings
   fullName: DrawnUi.Draw.ThemeBindings
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   isExternal: true

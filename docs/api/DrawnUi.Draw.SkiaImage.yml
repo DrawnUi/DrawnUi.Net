@@ -99,6 +99,8 @@ items:
   - DrawnUi.Draw.SkiaImage.RescaleSourceProperty
   - DrawnUi.Draw.SkiaImage.RescalingQuality
   - DrawnUi.Draw.SkiaImage.RescalingQualityProperty
+  - DrawnUi.Draw.SkiaImage.RetryLoading
+  - DrawnUi.Draw.SkiaImage.RetryLoadingProperty
   - DrawnUi.Draw.SkiaImage.Saturation
   - DrawnUi.Draw.SkiaImage.SaturationProperty
   - DrawnUi.Draw.SkiaImage.ScaledSource
@@ -1096,6 +1098,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.BuildDomFromRenderTree(System.Nullable{SkiaSharp.SKPoint})
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - DrawnUi.Draw.SkiaImage.DrawnUi.Draw.FluentExtensions.Adapt``1(System.Action{DrawnUi.Draw.SkiaImage})
   - DrawnUi.Draw.SkiaImage.DrawnUi.Draw.FluentExtensions.AnimateOpacity``1(System.Double,System.Double,System.Double,System.Int32,Microsoft.Maui.Easing,System.Boolean,System.Double)
   - DrawnUi.Draw.SkiaImage.DrawnUi.Draw.FluentExtensions.AnimateRotation``1(System.Double,System.Double,System.Double,System.Int32,Microsoft.Maui.Easing,System.Boolean,System.Double)
@@ -1776,6 +1779,63 @@ items:
       type: DrawnUi.Draw.LoadedImageSource
     content.vb: Public Property ImageBitmap As LoadedImageSource
   overload: DrawnUi.Draw.SkiaImage.ImageBitmap*
+- uid: DrawnUi.Draw.SkiaImage.RetryLoadingProperty
+  commentId: F:DrawnUi.Draw.SkiaImage.RetryLoadingProperty
+  id: RetryLoadingProperty
+  parent: DrawnUi.Draw.SkiaImage
+  langs:
+  - csharp
+  - vb
+  name: RetryLoadingProperty
+  nameWithType: SkiaImage.RetryLoadingProperty
+  fullName: DrawnUi.Draw.SkiaImage.RetryLoadingProperty
+  type: Field
+  source:
+    id: RetryLoadingProperty
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 308
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static readonly BindableProperty RetryLoadingProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly RetryLoadingProperty As BindableProperty
+- uid: DrawnUi.Draw.SkiaImage.RetryLoading
+  commentId: P:DrawnUi.Draw.SkiaImage.RetryLoading
+  id: RetryLoading
+  parent: DrawnUi.Draw.SkiaImage
+  langs:
+  - csharp
+  - vb
+  name: RetryLoading
+  nameWithType: SkiaImage.RetryLoading
+  fullName: DrawnUi.Draw.SkiaImage.RetryLoading
+  type: Property
+  source:
+    id: RetryLoading
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 320
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Tries after a failed load, waiting 1 s, 4 s, 15 s, then 15 s between them: 0 = none, N = up to N tries,
+
+    -1 = until the source changes. Every control showing the same source shares one timer and one request.
+
+    Failed images also load again when the network comes back (<xref href="DrawnUi.Draw.SkiaImageManager.CanReload" data-throw-if-not-resolved="false"></xref>),
+
+    whatever this says. Default is 1.
+  example: []
+  syntax:
+    content: public int RetryLoading { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property RetryLoading As Integer
+  overload: DrawnUi.Draw.SkiaImage.RetryLoading*
 - uid: DrawnUi.Draw.SkiaImage.LoadSourceOnFirstDrawProperty
   commentId: F:DrawnUi.Draw.SkiaImage.LoadSourceOnFirstDrawProperty
   id: LoadSourceOnFirstDrawProperty
@@ -1790,7 +1850,7 @@ items:
   source:
     id: LoadSourceOnFirstDrawProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 308
+    startLine: 326
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1813,7 +1873,7 @@ items:
   source:
     id: LoadSourceOnFirstDraw
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 322
+    startLine: 340
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1849,7 +1909,7 @@ items:
   source:
     id: RescalingQualityProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 328
+    startLine: 346
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1872,7 +1932,7 @@ items:
   source:
     id: RescalingQuality
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 338
+    startLine: 356
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1899,7 +1959,7 @@ items:
   source:
     id: CacheRescaledSourceProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 344
+    startLine: 362
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1922,7 +1982,7 @@ items:
   source:
     id: CacheRescaledSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 353
+    startLine: 371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1949,7 +2009,7 @@ items:
   source:
     id: RescaleSourceProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 359
+    startLine: 377
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1972,7 +2032,7 @@ items:
   source:
     id: RescaleSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 369
+    startLine: 387
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1999,7 +2059,7 @@ items:
   source:
     id: PreviewBase64Property
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 383
+    startLine: 401
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2022,7 +2082,7 @@ items:
   source:
     id: PreviewBase64
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 390
+    startLine: 408
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2049,7 +2109,7 @@ items:
   source:
     id: OnWillDisposeWithChildren
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 396
+    startLine: 414
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2077,7 +2137,7 @@ items:
   source:
     id: SetSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 407
+    startLine: 426
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2105,7 +2165,7 @@ items:
   source:
     id: SetSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 413
+    startLine: 432
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2130,7 +2190,7 @@ items:
   source:
     id: SetSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 423
+    startLine: 442
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2158,7 +2218,7 @@ items:
   source:
     id: SetFromBase64
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 447
+    startLine: 466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2186,7 +2246,7 @@ items:
   source:
     id: ApplyNewSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 469
+    startLine: 488
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2211,7 +2271,7 @@ items:
   source:
     id: SetBitmapInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 488
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2249,7 +2309,7 @@ items:
   source:
     id: SetImageInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 497
+    startLine: 516
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2281,7 +2341,7 @@ items:
   source:
     id: IsLoading
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 508
+    startLine: 527
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2306,7 +2366,7 @@ items:
   source:
     id: LoadSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 521
+    startLine: 540
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2331,7 +2391,7 @@ items:
   source:
     id: StopLoading
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 523
+    startLine: 542
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2353,7 +2413,7 @@ items:
   source:
     id: ReloadSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 529
+    startLine: 548
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2375,7 +2435,7 @@ items:
   source:
     id: Cleared
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 535
+    startLine: 554
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2398,7 +2458,7 @@ items:
   source:
     id: LoadImageManagedAsync
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 537
+    startLine: 556
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2429,7 +2489,7 @@ items:
   source:
     id: LoadLocalFileSync
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 547
+    startLine: 566
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2466,7 +2526,7 @@ items:
   source:
     id: SetImageSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 565
+    startLine: 593
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2491,7 +2551,7 @@ items:
   source:
     id: LastSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 821
+    startLine: 874
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2518,7 +2578,7 @@ items:
   source:
     id: ImageSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 823
+    startLine: 876
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2543,7 +2603,7 @@ items:
   source:
     id: AddEffectProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 843
+    startLine: 896
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2566,7 +2626,7 @@ items:
   source:
     id: AddEffect
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 850
+    startLine: 903
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2591,7 +2651,7 @@ items:
   source:
     id: ColorTintProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 856
+    startLine: 909
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2614,7 +2674,7 @@ items:
   source:
     id: ColorTint
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 863
+    startLine: 916
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2639,7 +2699,7 @@ items:
   source:
     id: ZoomXProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 869
+    startLine: 922
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2662,7 +2722,7 @@ items:
   source:
     id: ZoomX
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 876
+    startLine: 929
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2687,7 +2747,7 @@ items:
   source:
     id: ZoomYProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 882
+    startLine: 935
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2710,7 +2770,7 @@ items:
   source:
     id: ZoomY
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 889
+    startLine: 942
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2735,7 +2795,7 @@ items:
   source:
     id: DarkenProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 895
+    startLine: 948
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2758,7 +2818,7 @@ items:
   source:
     id: Darken
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 902
+    startLine: 955
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2783,7 +2843,7 @@ items:
   source:
     id: LightenProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 908
+    startLine: 961
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2806,7 +2866,7 @@ items:
   source:
     id: Lighten
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 915
+    startLine: 968
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2831,7 +2891,7 @@ items:
   source:
     id: ContrastProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 921
+    startLine: 974
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2854,7 +2914,7 @@ items:
   source:
     id: Contrast
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 928
+    startLine: 981
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2879,7 +2939,7 @@ items:
   source:
     id: BrightnessProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 934
+    startLine: 987
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2902,7 +2962,7 @@ items:
   source:
     id: Brightness
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 941
+    startLine: 994
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2927,7 +2987,7 @@ items:
   source:
     id: GammaProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 947
+    startLine: 1000
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2950,7 +3010,7 @@ items:
   source:
     id: Gamma
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 954
+    startLine: 1007
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2975,7 +3035,7 @@ items:
   source:
     id: BlurProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 960
+    startLine: 1013
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2998,7 +3058,7 @@ items:
   source:
     id: Blur
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 967
+    startLine: 1020
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3023,7 +3083,7 @@ items:
   source:
     id: SaturationProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 973
+    startLine: 1026
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3046,7 +3106,7 @@ items:
   source:
     id: Saturation
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 980
+    startLine: 1033
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3071,7 +3131,7 @@ items:
   source:
     id: InflateAmountProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 986
+    startLine: 1039
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3094,7 +3154,7 @@ items:
   source:
     id: InflateAmount
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 993
+    startLine: 1046
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3119,7 +3179,7 @@ items:
   source:
     id: UseGradientProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 999
+    startLine: 1052
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3142,7 +3202,7 @@ items:
   source:
     id: UseGradient
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1019
+    startLine: 1072
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3172,7 +3232,7 @@ items:
   source:
     id: EraseChangedContentProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1025
+    startLine: 1078
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3195,7 +3255,7 @@ items:
   source:
     id: EraseChangedContent
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1036
+    startLine: 1089
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3222,7 +3282,7 @@ items:
   source:
     id: StartColorProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1042
+    startLine: 1095
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3245,7 +3305,7 @@ items:
   source:
     id: StartColor
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1052
+    startLine: 1105
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3272,7 +3332,7 @@ items:
   source:
     id: EndColorProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1058
+    startLine: 1111
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3295,7 +3355,7 @@ items:
   source:
     id: EndColor
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1068
+    startLine: 1121
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3322,7 +3382,7 @@ items:
   source:
     id: EffectBlendModeProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1074
+    startLine: 1127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3345,7 +3405,7 @@ items:
   source:
     id: EffectBlendMode
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1081
+    startLine: 1134
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3370,7 +3430,7 @@ items:
   source:
     id: HorizontalOffsetProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1087
+    startLine: 1140
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3393,7 +3453,7 @@ items:
   source:
     id: HorizontalOffset
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1094
+    startLine: 1147
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3418,7 +3478,7 @@ items:
   source:
     id: VerticalOffsetProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1100
+    startLine: 1153
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3441,7 +3501,7 @@ items:
   source:
     id: VerticalOffset
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1107
+    startLine: 1160
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3466,7 +3526,7 @@ items:
   source:
     id: DrawWhenEmptyProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1113
+    startLine: 1166
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3489,7 +3549,7 @@ items:
   source:
     id: DrawWhenEmpty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1118
+    startLine: 1171
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3514,7 +3574,7 @@ items:
   source:
     id: SpriteHeightProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1140
+    startLine: 1193
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3537,7 +3597,7 @@ items:
   source:
     id: SpriteHeight
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1151
+    startLine: 1204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3567,7 +3627,7 @@ items:
   source:
     id: SpriteWidthProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1157
+    startLine: 1210
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3590,7 +3650,7 @@ items:
   source:
     id: SpriteWidth
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1167
+    startLine: 1220
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3617,7 +3677,7 @@ items:
   source:
     id: SpriteIndexProperty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1173
+    startLine: 1226
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3640,7 +3700,7 @@ items:
   source:
     id: SpriteIndex
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1185
+    startLine: 1238
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3672,7 +3732,7 @@ items:
   source:
     id: CanDraw
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1193
+    startLine: 1246
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3699,7 +3759,7 @@ items:
   source:
     id: ClearBitmap
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1208
+    startLine: 1261
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3721,7 +3781,7 @@ items:
   source:
     id: OnError
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1214
+    startLine: 1267
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3749,7 +3809,7 @@ items:
   source:
     id: OnSuccess
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1220
+    startLine: 1279
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3777,7 +3837,7 @@ items:
   source:
     id: SubscribeToCanReload
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1226
+    startLine: 1324
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3799,7 +3859,7 @@ items:
   source:
     id: HasError
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1237
+    startLine: 1339
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3824,7 +3884,7 @@ items:
   source:
     id: Error
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1248
+    startLine: 1350
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3847,7 +3907,7 @@ items:
   source:
     id: Success
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1249
+    startLine: 1351
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3870,7 +3930,7 @@ items:
   source:
     id: ImagePaint
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1256
+    startLine: 1358
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3895,7 +3955,7 @@ items:
   source:
     id: PaintImageFilter
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1261
+    startLine: 1363
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3920,7 +3980,7 @@ items:
   source:
     id: PaintColorFilter
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1270
+    startLine: 1372
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3945,7 +4005,7 @@ items:
   source:
     id: NeedInvalidateImageFilter
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1273
+    startLine: 1375
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3970,7 +4030,7 @@ items:
   source:
     id: InvalidateImageFilter
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1275
+    startLine: 1377
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3992,7 +4052,7 @@ items:
   source:
     id: NeedInvalidateColorFilter
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1280
+    startLine: 1382
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4017,7 +4077,7 @@ items:
   source:
     id: InvalidateColorFilter
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1282
+    startLine: 1384
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4039,7 +4099,7 @@ items:
   source:
     id: Paint
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1287
+    startLine: 1389
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4073,7 +4133,7 @@ items:
   source:
     id: ClipSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1413
+    startLine: 1515
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4096,7 +4156,7 @@ items:
   source:
     id: LoadSourceIfNeeded
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1419
+    startLine: 1521
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4118,7 +4178,7 @@ items:
   source:
     id: Invalidate
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1432
+    startLine: 1534
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4143,7 +4203,7 @@ items:
   source:
     id: SwapSources
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1443
+    startLine: 1545
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4176,7 +4236,7 @@ items:
   source:
     id: Draw
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1492
+    startLine: 1594
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4203,7 +4263,7 @@ items:
   source:
     id: OnLayoutChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1504
+    startLine: 1606
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4228,7 +4288,7 @@ items:
   source:
     id: OnDisposing
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1515
+    startLine: 1617
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4253,7 +4313,7 @@ items:
   source:
     id: AspectScale
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1537
+    startLine: 1640
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4278,7 +4338,7 @@ items:
   source:
     id: ScaledSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1539
+    startLine: 1642
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4303,7 +4363,7 @@ items:
   source:
     id: DrawSourceBitmap
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1576
+    startLine: 1679
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4336,7 +4396,7 @@ items:
   source:
     id: DrawSourceImage
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1588
+    startLine: 1691
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4369,7 +4429,7 @@ items:
   source:
     id: DrawSource
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1603
+    startLine: 1706
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4406,7 +4466,7 @@ items:
   source:
     id: GetDrawnSize
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1735
+    startLine: 1838
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4438,7 +4498,7 @@ items:
   source:
     id: DisplayRect
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1904
+    startLine: 2007
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4463,7 +4523,7 @@ items:
   source:
     id: DisplayRectChanged
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1917
+    startLine: 2020
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4486,7 +4546,7 @@ items:
   source:
     id: TextureScale
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1919
+    startLine: 2022
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4511,7 +4571,7 @@ items:
   source:
     id: SourceImageSize
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1920
+    startLine: 2023
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4536,7 +4596,7 @@ items:
   source:
     id: SetAspectScale
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1922
+    startLine: 2025
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4572,7 +4632,7 @@ items:
   source:
     id: SetMeasuredAsEmpty
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1934
+    startLine: 2037
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4604,7 +4664,7 @@ items:
   source:
     id: AvoidRemeasuring
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1955
+    startLine: 2058
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4633,7 +4693,7 @@ items:
   source:
     id: OnMeasuring
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1960
+    startLine: 2063
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4671,7 +4731,7 @@ items:
   source:
     id: InvalidateInternal
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 2081
+    startLine: 2184
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4696,7 +4756,7 @@ items:
   source:
     id: SourceWidth
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 2093
+    startLine: 2196
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4723,7 +4783,7 @@ items:
   source:
     id: SourceHeight
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 2098
+    startLine: 2201
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4750,7 +4810,7 @@ items:
   source:
     id: CalculateDisplayRect
     path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 2100
+    startLine: 2203
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -24813,6 +24873,32 @@ references:
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
 - uid: DrawnUi.Draw.SkiaImage.DrawnUi.Draw.FluentExtensions.Adapt``1(System.Action{DrawnUi.Draw.SkiaImage})
   commentId: M:DrawnUi.Draw.FluentExtensions.Adapt``1(``0,System.Action{``0})
   parent: DrawnUi.Draw.FluentExtensions
@@ -33216,6 +33302,37 @@ references:
   name: StaticResourcesExtensions
   nameWithType: StaticResourcesExtensions
   fullName: DrawnUi.Draw.StaticResourcesExtensions
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.FluentExtensions.Adapt``1(``0,System.Action{``0})
   commentId: M:DrawnUi.Draw.FluentExtensions.Adapt``1(``0,System.Action{``0})
   isExternal: true
@@ -39979,6 +40096,29 @@ references:
   name: ImageBitmap
   nameWithType: SkiaImage.ImageBitmap
   fullName: DrawnUi.Draw.SkiaImage.ImageBitmap
+- uid: DrawnUi.Draw.SkiaImageManager.CanReload
+  commentId: E:DrawnUi.Draw.SkiaImageManager.CanReload
+  href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_CanReload
+  name: CanReload
+  nameWithType: SkiaImageManager.CanReload
+  fullName: DrawnUi.Draw.SkiaImageManager.CanReload
+- uid: DrawnUi.Draw.SkiaImage.RetryLoading*
+  commentId: Overload:DrawnUi.Draw.SkiaImage.RetryLoading
+  href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_RetryLoading
+  name: RetryLoading
+  nameWithType: SkiaImage.RetryLoading
+  fullName: DrawnUi.Draw.SkiaImage.RetryLoading
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
 - uid: DrawnUi.Draw.SkiaImage.LoadSourceOnFirstDraw*
   commentId: Overload:DrawnUi.Draw.SkiaImage.LoadSourceOnFirstDraw
   href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_LoadSourceOnFirstDraw
@@ -40610,17 +40750,6 @@ references:
   name: SpriteIndex
   nameWithType: SkiaImage.SpriteIndex
   fullName: DrawnUi.Draw.SkiaImage.SpriteIndex
-- uid: System.Int32
-  commentId: T:System.Int32
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.int32
-  name: int
-  nameWithType: int
-  fullName: int
-  nameWithType.vb: Integer
-  fullName.vb: Integer
-  name.vb: Integer
 - uid: DrawnUi.Draw.SkiaControl.CanDraw
   commentId: P:DrawnUi.Draw.SkiaControl.CanDraw
   parent: DrawnUi.Draw.SkiaControl

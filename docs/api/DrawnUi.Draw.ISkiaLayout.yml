@@ -99,6 +99,7 @@ items:
   - DrawnUi.Draw.IVisibilityAware.OnAppeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappearing
+  - DrawnUi.Draw.IVisibilityAware.OnRemoved
   - System.IDisposable.Dispose
   extensionMethods:
   - DrawnUi.Draw.IDrawnBase.DrawnUi.Draw.DrawnExtensions.GetVelocityRatioForChild(DrawnUi.Draw.ISkiaControl)
@@ -1562,6 +1563,25 @@ references:
   - uid: DrawnUi.Draw.IVisibilityAware.OnDisappearing
     name: OnDisappearing
     href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnDisappearing
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+  commentId: M:DrawnUi.Draw.IVisibilityAware.OnRemoved
+  parent: DrawnUi.Draw.IVisibilityAware
+  href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  name: OnRemoved()
+  nameWithType: IVisibilityAware.OnRemoved()
+  fullName: DrawnUi.Draw.IVisibilityAware.OnRemoved()
+  spec.csharp:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+    name: OnRemoved
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+    name: OnRemoved
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
   - name: (
   - name: )
 - uid: System.IDisposable.Dispose

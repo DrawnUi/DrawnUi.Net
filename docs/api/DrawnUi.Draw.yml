@@ -362,6 +362,7 @@ items:
   - DrawnUi.Draw.VirtualScroll
   - DrawnUi.Draw.VirtualisationType
   - DrawnUi.Draw.ViscousFluidInterpolator
+  - DrawnUi.Draw.VisibilityAwareExtensions
   - DrawnUi.Draw.VisualLayer
   - DrawnUi.Draw.VisualTreeHandler
   - DrawnUi.Draw.WindowParameters
@@ -2543,6 +2544,13 @@ references:
   name: IVisibilityAware
   nameWithType: IVisibilityAware
   fullName: DrawnUi.Draw.IVisibilityAware
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.IWithContent
   commentId: T:DrawnUi.Draw.IWithContent
   parent: DrawnUi.Draw

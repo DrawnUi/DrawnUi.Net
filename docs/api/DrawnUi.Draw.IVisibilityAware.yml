@@ -9,6 +9,7 @@ items:
   - DrawnUi.Draw.IVisibilityAware.OnAppearing
   - DrawnUi.Draw.IVisibilityAware.OnDisappeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappearing
+  - DrawnUi.Draw.IVisibilityAware.OnRemoved
   langs:
   - csharp
   - vb
@@ -120,6 +121,39 @@ items:
     content: void OnDisappearing()
     content.vb: Sub OnDisappearing()
   overload: DrawnUi.Draw.IVisibilityAware.OnDisappearing*
+- uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+  commentId: M:DrawnUi.Draw.IVisibilityAware.OnRemoved
+  id: OnRemoved
+  parent: DrawnUi.Draw.IVisibilityAware
+  langs:
+  - csharp
+  - vb
+  name: OnRemoved()
+  nameWithType: IVisibilityAware.OnRemoved()
+  fullName: DrawnUi.Draw.IVisibilityAware.OnRemoved()
+  type: Method
+  source:
+    id: OnRemoved
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IVisibilityAware.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Called once each time the view leaves its navigation stack for good: a popped page, a closed modal, popup
+
+    or toast. Comes after the exit animation and before the view is disposed; also for a popped page kept
+
+    alive (preserved), which is not disposed. Never for a view that is only covered or for a tab switch:
+
+    those get <xref href="DrawnUi.Draw.IVisibilityAware.OnDisappeared" data-throw-if-not-resolved="false"></xref>. Release what the view holds outside itself (camera, streams,
+
+    subscriptions) here; pause and resume on <xref href="DrawnUi.Draw.IVisibilityAware.OnDisappeared" data-throw-if-not-resolved="false"></xref> / <xref href="DrawnUi.Draw.IVisibilityAware.OnAppeared" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: void OnRemoved()
+    content.vb: Sub OnRemoved()
+  overload: DrawnUi.Draw.IVisibilityAware.OnRemoved*
 references:
 - uid: DrawnUi.Draw
   commentId: N:DrawnUi.Draw
@@ -257,3 +291,54 @@ references:
   name: OnDisappearing
   nameWithType: IVisibilityAware.OnDisappearing
   fullName: DrawnUi.Draw.IVisibilityAware.OnDisappearing
+- uid: DrawnUi.Draw.IVisibilityAware.OnDisappeared
+  commentId: M:DrawnUi.Draw.IVisibilityAware.OnDisappeared
+  parent: DrawnUi.Draw.IVisibilityAware
+  href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnDisappeared
+  name: OnDisappeared()
+  nameWithType: IVisibilityAware.OnDisappeared()
+  fullName: DrawnUi.Draw.IVisibilityAware.OnDisappeared()
+  spec.csharp:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnDisappeared
+    name: OnDisappeared
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnDisappeared
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnDisappeared
+    name: OnDisappeared
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnDisappeared
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.IVisibilityAware.OnAppeared
+  commentId: M:DrawnUi.Draw.IVisibilityAware.OnAppeared
+  parent: DrawnUi.Draw.IVisibilityAware
+  href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnAppeared
+  name: OnAppeared()
+  nameWithType: IVisibilityAware.OnAppeared()
+  fullName: DrawnUi.Draw.IVisibilityAware.OnAppeared()
+  spec.csharp:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnAppeared
+    name: OnAppeared
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnAppeared
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnAppeared
+    name: OnAppeared
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnAppeared
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.IVisibilityAware.OnRemoved*
+  commentId: Overload:DrawnUi.Draw.IVisibilityAware.OnRemoved
+  href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  name: OnRemoved
+  nameWithType: IVisibilityAware.OnRemoved
+  fullName: DrawnUi.Draw.IVisibilityAware.OnRemoved
+- uid: DrawnUi.Draw.IVisibilityAware
+  commentId: T:DrawnUi.Draw.IVisibilityAware
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.IVisibilityAware.html
+  name: IVisibilityAware
+  nameWithType: IVisibilityAware
+  fullName: DrawnUi.Draw.IVisibilityAware
