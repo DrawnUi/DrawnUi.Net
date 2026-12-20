@@ -11,7 +11,7 @@ A web widget is a DrawnUI app inside any web page, in an iframe, talking with it
 - **Messages in**: page changes a running widget, no reload.
 - **More**: links the page decides on, JSON loading, and a "ready" signal so the page shows the widget only once its first frame is complete.
 
-Same `Fiddle` API in all three engines: DrawnUI for .NET, DrawnUi.React (1.6.0) and DrawnUI for Rust (drawnui 1.8.11). One embedding page works with any of them.
+Same `Fiddle` API in all three engines: in React (drawnui-react 1.6.0) and Rust (drawnui 1.8.11) from the packages in your own app, in C# for widgets made and published with [DrawFiddle](https://drawfiddle.com). One embedding page works with any of them.
 
 ## Page side
 
@@ -68,7 +68,7 @@ Keys match in any case. Read them while building the screen.
 # [.NET](#tab/net)
 
 ```csharp
-Fiddle.Emit("buy", "{\"plan\":\"gold\"}");
+Fiddle.Emit("buy", new { plan = "gold" });
 ```
 
 # [React](#tab/react)
@@ -141,7 +141,7 @@ Fiddle::ready();
 
 ## Load JSON, open links
 
-- `Load(url, json => ..., error => ...)`: https only, answers up to 256 KB. In the browser the page fetches it, so the server must allow the page's origin (CORS).
+- `Load(url, json => ..., error => ...)`: https only, up to 32 loads at once, answers up to 256 KB. In the browser the page fetches it, so the server must allow the page's origin (CORS).
 - `Open(url)`: embedded, the page gets `{ fiddle: "open", url }` and decides; on its own, the app goes there.
 
 # [.NET](#tab/net)
