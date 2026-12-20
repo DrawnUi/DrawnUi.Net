@@ -59,6 +59,7 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 | Standalone Wasm .NET 10 | built | Isles verified from local packages | independent mobile and Safari runs |
 | MAUI Android | built | .NET 9 and 10 arm64 Vulkan on BV8800 | Device loss and p95 investigation |
 | MAUI iOS and Catalyst | Atelier verified on Mac agent | Metal integrated, opt-in Apple package | physical devices and Intel desktop coverage |
+| Standalone Mac arm64 | outside package scope | M1 offscreen package verified | window, control integration and physical display timing |
 | OpenTK Mac and Linux | portable managed assembly | Windows/browser runtime guard | native backend and actual desktop tests, independent of Catalyst |
 | React | SkiaModel3D and SkiaScene3D source | no World3D export found | separate CanvasKit integration decision |
 
@@ -185,7 +186,9 @@ Stationary reprojection bypass keeps heat haze, camera cuts, motion history rese
 
 ### Apple packaging and local release checks
 
-MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Fix 26db21061 isolates Mono/LLVM vector alignment issue behind private by-reference call. Mac agent confirmed all 22 values in Rust and rendered 396 triangles with 10/10 programs, shadows, reflections and probes on both Catalyst and simulator Release. No duplicate native symbols. Simulator reported 2 nonblocking assembly warnings. Physical iPhone unverified. Separate macOS dylib with shared C# sources passed. MAUI NuGet does not cover plain net10.0/osx-arm64.
+MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Fix 26db21061 isolates Mono/LLVM vector alignment issue behind private by-reference call. Mac agent confirmed all 22 values in Rust and rendered 396 triangles with 10/10 programs, shadows, reflections and probes on both Catalyst and simulator Release. No duplicate native symbols. Simulator reported 2 nonblocking assembly warnings. Physical iPhone unverified. Separate macOS dylib with shared C# sources passed.
+
+DrawnUi.Net.World3D.Metal on add3d-alpha supports direct offscreen World3D on net10.0/osx-arm64. Host owns Metal device, queue and presentation. Pack with Add3DWorldOsxArm64 pointing to matching dylib. Keep separate from OpenTK add-on due to duplicate shared types. No SkiaWorld3D control or Model/Scene renderer in this package. See dev/World3D-native.md. Mac agent verified isolated M1 package consumer rendered with MSAA on and off and loaded packaged native binary. No public release.
 
 Run dev/check-maui-add3d-package.ps1 -Package <nupkg> with same optional native path arguments as pack. Validates bundled translator, transitive targets and supplied native inputs. Windows run rejected stale .NET 9 Android library and accepted rebuilt package matching .NET 9/10 ARM64 Android plus both Windows architectures. dev/check-world-bridge.ps1 supports Apple __Internal and Mach-O symbol prefixes. Negative test against translator-only arm64 archive identified all 29 missing World3D exports.
 

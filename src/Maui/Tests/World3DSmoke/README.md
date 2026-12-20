@@ -35,3 +35,5 @@ Counts represent managed updates. Measure presented FPS separately. Smoke does n
 Android Vulkan fallback on add3d-alpha. World3D requires Vulkan. If DrawnView switches to GL after failure, World3D skips drawing, logs once and rejects new WarmUpAsync requests with PlatformNotSupportedException. Provide 2D fallback. No automatic recovery of World3D on GL.
 
 World3DSmoke .NET 10 Release on BV8800 with --ez fallback true calls private host failure handler after 30 frames in test process only. Verified switch to MauiSKGLTextureView, 1 World3D warning, rejected warm-up and 12 subsequent refresh requests without crash. Android logged libEGL call without current context during GL startup. This simulates fallback, not actual GPU loss. Force-stop test process before retesting Vulkan.
+
+Record separate PID-filtered logcat files from cold launches with --ez combined true, --ez lod true and --ez fallback true. Allow at least 2 combined reports and 5 LOD steps. Run `./Check-WorldSmoke.ps1 -Combined combined.log -Lod lod.log -Fallback fallback.log`. Checks expected pass counts, LOD sequence and fallback notification. Pixel comparisons and device loss require separate checks.
