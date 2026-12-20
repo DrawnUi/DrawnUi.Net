@@ -1,0 +1,18 @@
+<Project>
+  <!-- Only the final Apple app links native code. Respect existing manual references. -->
+  <ItemGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst') And '$(OutputType)' == 'Exe'">
+    <NativeReference Include="$(MSBuildThisFileDirectory)native/drawnui_add3d_glsl.xcframework"
+                     Condition="!@(NativeReference->AnyHaveMetadataValue('Filename', 'drawnui_add3d_glsl')) And !@(NativeReference->AnyHaveMetadataValue('Filename', 'libdrawnui_add3d_glsl'))">
+      <Kind>Static</Kind>
+      <ForceLoad>true</ForceLoad>
+      <SmartLink>true</SmartLink>
+    </NativeReference>
+    <NativeReference Include="$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework"
+                     Condition="Exists('$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework/Info.plist') And !@(NativeReference->AnyHaveMetadataValue('Filename', 'drawnui_add3d')) And !@(NativeReference->AnyHaveMetadataValue('Filename', 'libdrawnui_add3d'))">
+      <Kind>Static</Kind>
+      <SmartLink>true</SmartLink>
+      <IsCxx>true</IsCxx>
+      <Frameworks>Metal QuartzCore CoreFoundation CoreGraphics CoreText ImageIO</Frameworks>
+    </NativeReference>
+  </ItemGroup>
+</Project>

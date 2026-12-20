@@ -33,7 +33,7 @@
     </ItemGroup>
 
     <!-- __Internal P/Invokes require native symbols even if an app only uses Model/Scene. -->
-    <PropertyGroup Condition="'$(WorldBridge)' != '' And ($(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst')))">
+    <PropertyGroup Condition="('$(WorldBridge)' != '' Or '$(Add3DWorldApple)' != '') And ($(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst')))">
         <DefineConstants>$(DefineConstants);WORLD3D_METAL</DefineConstants>
     </PropertyGroup>
 
@@ -61,6 +61,27 @@
     <ItemGroup>
         <None Remove="Apple\Native\**" />
     </ItemGroup>
+
+    <!-- A library NativeReference does not reach the final app through NuGet.
+         Ship each XCFramework once and let the Apple SDK choose the correct slice. -->
+    <ItemGroup>
+        <None Include="buildTransitive/DrawnUi.Maui.Add3d.targets" Pack="true" PackagePath="buildTransitive/" />
+        <None Include="Apple/Native/drawnui_add3d_glsl.xcframework/**/*" Pack="true"
+              PackagePath="buildTransitive/native/drawnui_add3d_glsl.xcframework/%(RecursiveDir)%(Filename)%(Extension)" />
+        <None Include="$(Add3DWorldApple)/Info.plist;$(Add3DWorldApple)/**/libdrawnui_add3d.a"
+              Condition="'$(Add3DWorldApple)' != ''" Pack="true"
+              PackagePath="buildTransitive/native/drawnui_add3d.xcframework/%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <Target Name="ValidateAppleWorldPackage" BeforeTargets="GenerateNuspec">
+        <Error Condition="'$(WorldBridge)' != ''"
+               Text="WorldBridge is a single-architecture project reference. For NuGet packing use Add3DWorldApple with a complete XCFramework instead." />
+        <ItemGroup Condition="'$(Add3DWorldApple)' != ''">
+            <_AppleWorldSlice Include="$(Add3DWorldApple)/**/libdrawnui_add3d.a" />
+        </ItemGroup>
+        <Error Condition="'$(Add3DWorldApple)' != '' And (!Exists('$(Add3DWorldApple)/Info.plist') Or '@(_AppleWorldSlice)' == '')"
+               Text="Add3DWorldApple must point to an XCFramework containing Info.plist and libdrawnui_add3d.a." />
+    </Target>
 
     <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
 

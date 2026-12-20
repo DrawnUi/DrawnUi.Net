@@ -13,7 +13,7 @@ namespace DrawnUi.Add3d;
 public class SkiaWorld3D : SkiaControl
 {
     public Action<World3DGl>? Build { get; set; }
-#if ANDROID || (WINDOWS && !OPENTK && !WPF)
+#if ANDROID || IOS || MACCATALYST || (WINDOWS && !OPENTK && !WPF)
     public new Action<SkiaWorld3D, float>? Frame { get; set; }
 #else
     public Action<SkiaWorld3D, float>? Frame { get; set; }
