@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS
+#if OPENTK || BROWSER || WPF || WINDOWS || ANDROID
 #nullable enable
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -66,21 +66,31 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
 
-    /// <summary>Advance shader preparation on current GL context. Call once per paint until complete, before rendering.</summary>
+    /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
     public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false)
     {
         Check();
+#if ANDROID
+        var poses = new Matrix4x4[Count];
+        Array.Fill(poses, Matrix4x4.Identity);
+        return PollShaderWarmup(512,512,new Camera3D(new(0,0,6),Vector3.Zero,50,.05f,500),poses,0,true,screenReflections);
+#else
         uint* p=stackalloc uint[3];
         uint state=dui_world_warmup_v1(_id,screenReflections?2u:0u,p);
         if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GL context and shader log.");
         return new((int)p[0],(int)p[1],p[2]!=0,state==2);
+#endif
     }
 
-    /// <summary>Release pending GL links on owning context. Completed programs remain cached.</summary>
+    /// <summary>Cancel pending preparation on owning render thread. Completed programs remain cached.</summary>
     public void CancelShaderWarmup()
     {
         Check();
+#if ANDROID
+        if(dui_world_cancel_vulkan_v1(_id)==0)throw new InvalidOperationException("World3D Vulkan owner unavailable.");
+#else
         if(dui_world_warmup_v1(_id,1,null)==0)throw new InvalidOperationException("World3D context unavailable.");
+#endif
     }
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
@@ -399,10 +409,67 @@ public sealed unsafe class World3DGl : IDisposable
     readonly int _thread = Environment.CurrentManagedThreadId;
     ulong _id;
     SKImage? _image;
+#if ANDROID
+    ulong _texture;
+#else
     uint _texture;
+#endif
     bool _msaa;
     public int Count { get; private set; }
 
+#if ANDROID
+    readonly DrawnUi.Views.SkiaVulkanTextureView _view;
+    readonly IDisposable _lease;
+    readonly uint _family;
+    readonly IntPtr _device;
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern ulong dui_world_create_vulkan_v1(ulong instance,ulong physical,ulong device,ulong queue,uint family,uint anisotropy);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_cancel_vulkan_v1(ulong id);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_frame_vulkan_v1(ulong id,int width,int height,Matrix4x4* transforms,int count,float* args,uint prepare,ulong* output);
+
+    public World3DGl(DrawnUi.Views.SkiaVulkanTextureView view)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        _context=view.GRContext ?? throw new InvalidOperationException("Vulkan canvas is not ready.");
+        _family=view.VkQueueFamily;
+        _device=view.VkDevice;
+        _view=view;
+        _lease=view.OnVulkanRelease(ReleaseVulkan);
+        _id=dui_world_create_vulkan_v1((ulong)view.VkInstance,(ulong)view.VkPhysicalDevice,
+            (ulong)_device,(ulong)view.VkQueue,_family,view.VkSamplerAnisotropy?1u:0u);
+        if(_id==0){ _lease.Dispose(); throw new InvalidOperationException("Cannot bind World3D to Vulkan canvas."); }
+    }
+    internal bool Owns(DrawnUi.Views.SkiaVulkanTextureView view) =>
+        _id!=0 && view==_view && view.VkDevice==_device && _thread==Environment.CurrentManagedThreadId;
+    void ReleaseVulkan()
+    {
+        if(_id==0)return;
+        if(!_context.IsAbandoned) _context.Flush();
+        _image?.Dispose();
+        _image=null;
+        if(dui_world_free_v1(_id)==0) throw new InvalidOperationException("Vulkan owner thread mismatch.");
+        _id=0;
+    }
+
+    public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
+    {
+        Check();
+        if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+        var eye=camera.Position;
+        var aim=camera.LookAt;
+        float* args=stackalloc float[]{eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,camera.Far,seconds,msaa?1:0,screenReflections?1:0};
+        ulong* p=stackalloc ulong[4];
+        fixed(Matrix4x4* data=transforms)
+        {
+            uint state=dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,1,p);
+            if(state==0) throw new InvalidOperationException("Vulkan shader preparation failed.");
+            return new((int)p[0],(int)p[1],p[2]!=0,state==2);
+        }
+    }
+#else
     public World3DGl(GRContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -418,6 +485,7 @@ public sealed unsafe class World3DGl : IDisposable
         if (_id == 0) throw new InvalidOperationException("No current OpenGL context.");
     }
 
+#endif
     void Check()
     {
         ObjectDisposedException.ThrowIf(_id == 0, this);
@@ -464,6 +532,26 @@ public sealed unsafe class World3DGl : IDisposable
             _image.Dispose();
             _image = null;
         }
+#if ANDROID
+        ulong* info=stackalloc ulong[4];
+        fixed(Matrix4x4* data=transforms)
+            if(dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,0,info)!=2)
+                throw new InvalidOperationException("Vulkan frame failed.");
+        if(_image==null || _texture!=info[0])
+        {
+            _image?.Dispose();
+            var vk = new GRVkImageInfo {
+                Image=info[0], Alloc=new GRVkAlloc {Memory=info[1], Size=info[2]},
+                ImageLayout=5, Format=37, ImageUsageFlags=(uint)info[3],
+                SampleCount=1, LevelCount=1, CurrentQueueFamily=_family
+            };
+            using var backend=new GRBackendTexture(width,height,vk);
+            _image=SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Premul)
+                ?? throw new InvalidOperationException("Cannot wrap Vulkan resolve image.");
+            _texture=info[0];
+            _msaa=msaa;
+        }
+#else
         uint tex;
         try
         {
@@ -481,9 +569,14 @@ public sealed unsafe class World3DGl : IDisposable
             _texture = tex;
             _msaa = msaa;
         }
+#endif
         return _image;
     }
 
+#if ANDROID
+    internal void Abandon() => Dispose();
+    public void Dispose() => _lease.Dispose();
+#else
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_abandon_v1(ulong id);
 
@@ -509,6 +602,7 @@ public sealed unsafe class World3DGl : IDisposable
         _id = 0;
         _context.ResetContext();
     }
+#endif
 }
 
 #endif

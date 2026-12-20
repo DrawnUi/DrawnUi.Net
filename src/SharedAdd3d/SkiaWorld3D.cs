@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS
+#if OPENTK || BROWSER || WPF || WINDOWS || ANDROID
 #nullable enable
 using System.Numerics;
 using System.Threading;
@@ -9,11 +9,11 @@ using SkiaSharp;
 namespace DrawnUi.Add3d;
 
 /// <summary>World3D hosted in accelerated DrawnUI canvas. Link native World3D before use.
-/// Build runs with GL current. Frame updates transforms in registration order before drawing.</summary>
+/// Build runs on canvas render thread. Frame updates transforms in registration order before drawing.</summary>
 public class SkiaWorld3D : SkiaControl
 {
     public Action<World3DGl>? Build { get; set; }
-#if WINDOWS && !OPENTK && !WPF
+#if ANDROID || (WINDOWS && !OPENTK && !WPF)
     public new Action<SkiaWorld3D, float>? Frame { get; set; }
 #else
     public Action<SkiaWorld3D, float>? Frame { get; set; }
@@ -32,7 +32,7 @@ public class SkiaWorld3D : SkiaControl
     CancellationTokenRegistration cancellation;
 
     /// <summary>Call on UI thread before first frame. Keep control visible under splash.
-    /// Each paint pumps compilation on owning GL context. Concurrent calls share first request.</summary>
+    /// Each paint advances preparation on owning renderer. Concurrent calls share first request.</summary>
     public Task<WorldShaderWarmup> WarmUpAsync(IProgress<WorldShaderWarmup>? progress=null, CancellationToken token=default)
     {
         if(token.IsCancellationRequested)return Task.FromCanceled<WorldShaderWarmup>(token);
@@ -61,7 +61,12 @@ public class SkiaWorld3D : SkiaControl
             world.CancelShaderWarmup();
             return true;
         }
+#if ANDROID
+        var (width,height) = Add3dSettings.Scaled((int)MathF.Round(DrawingRect.Width),(int)MathF.Round(DrawingRect.Height));
+        var status=world.PollShaderWarmup(width,height,Camera,Transforms,SimulationTime??0,Msaa,ScreenReflections);
+#else
         var status=world.PollShaderWarmup(ScreenReflections);
+#endif
         observer?.Report(status);
         if(!status.Complete){Update();return false;}
         ClearWarmup();
@@ -86,11 +91,21 @@ public class SkiaWorld3D : SkiaControl
         int w = (int)MathF.Round(d.Width), h = (int)MathF.Round(d.Height);
         var gr = Superview?.GetGRContext();
         if (gr == null || w <= 0 || h <= 0 || Build == null) return;
+#if ANDROID
+        if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not DrawnUi.Views.SkiaVulkanTextureView view)
+            throw new PlatformNotSupportedException("World3D requires accelerated Vulkan canvas on Android.");
+        if (World == null || gr != context || !World.Owns(view))
+#else
         if (World == null || gr != context)
+#endif
         {
             World?.Abandon();
             World = null;
+#if ANDROID
+            var next = new World3DGl(view);
+#else
             var next = new World3DGl(gr);
+#endif
             try
             {
                 Build(next);

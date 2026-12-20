@@ -26,6 +26,7 @@
          translated while the app runs, as in DrawnUI for Rust. -->
     <ItemGroup Condition="$(TargetFramework.Contains('android'))">
         <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidArm64)' != ''" Include="$(Add3DWorldAndroidArm64)" Abi="arm64-v8a" />
         <AndroidNativeLibrary Include="Platforms\Android\Native\arm64-v8a\libdrawnui_add3d_glsl.so" Abi="arm64-v8a" />
         <AndroidNativeLibrary Include="Platforms\Android\Native\x86_64\libdrawnui_add3d_glsl.so" Abi="x86_64" />
         <None Remove="Platforms\Android\Native\**" />
