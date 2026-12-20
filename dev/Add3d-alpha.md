@@ -2,16 +2,42 @@
 
 **Decision — hold cross-platform Alpha.** Windows and web are development previews. Successful compilation does not establish native loading, backend dispatch or feature equivalence.
 
-## Local integration · 2026-12-20
+## Alpha audit · 0 of 5 closed · 5 remaining
 
-Rust branch `add3d-alpha` at `2d4f1fd` combines snapshots `7ce6de3` and `9e6d7d9`. All 8 conflicts resolved. Original working trees remain independent. No release or push.
+**Current work is #4 Android Vulkan. #5 Metal runs in parallel.** Numbers match work order below. Each checkpoint stays open until its remaining checks pass.
+
+| # | Checkpoint | Verified progress | Next check |
+| --- | --- | --- | --- |
+| 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Rebuild from clean checkouts with pinned Skia archives and declared dependencies. |
+| 2 | Windows packages and web linking | Local x64 packages contain tested DLL when configured. | Run clean NuGet consumers, ARM64, MAUI Windows and packaged Wasm. |
+| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. World3D present in 8/14. | Resolve 6 missing MAUI targets and verify feature behavior separately. |
+| **4** | **Android Vulkan** | BV8800 native Rust frame, adaptive run, hot resume and distance fades verified. | Reduce first-use pipeline stalls. Bind MAUI to existing Vulkan device and verify matched C# scene. |
+| **5** | **Metal, desktop and React** | Mac testing reports Coast rendered on M1 after merge. | Exercise C# Metal bridge on hardware. Verify Apple mobile, desktop hosts, React and matched Three.js scenes. |
+
+Assembly counts include separate .NET 9 and 10 targets. Missing World3D targets are Android, iOS and Catalyst on both versions. Presence checks cover names only. They cannot prove GPU output or performance.
+
+## Integration · 2026-12-20
+
+Rust branch `add3d-alpha` at `2d4f1fd` combines snapshots `7ce6de3` and `9e6d7d9`. All 8 conflicts resolved. Original working trees remain independent. Integration branches pushed at Rust `2542426` and .NET `dea5cbf9d`. No package release.
 
 - Windows release tests with `net-world,coast-tuned` passed 146 library, 4 Atelier and 96 Coast tests. Fetch ignored studio.hdr before building Atelier. Rebuilt Windows x64 net-world DLL passed WPF .NET 10 smoke with 1/1 programs, 2 batches, 396 triangles, 218 colors, resize 557 to 657 and GL error 0.
 - BV8800 Mali-G57 MC2, Android ARM64 native Coast with COAST_TRACE=1, isolated app ID net.drawnui.coast.alpha. Confirmed Vulkan 1.1, first submission 22 programs, 106 main, 56 reflection and 0 shadow batches. Cold interval to frame 2 was 3516 ms. Dry midday autopilot frames 121–1524 averaged 38.25 FPS, median 25.26 ms, p95 31.44 ms, worst 489.12 ms. Adaptive internal resolutions 1093×498 and 1202×548. Tunnel subset 287 intervals at 38.58 FPS. CPU frame intervals include presentation waits, no GPU timing. Background and hot resume showed moving frames in same process.
 - Android Skia bindings 0.153.8 used cached native 0.153.7 ARM64 archive locally. Source diff 53f72c4e to 384c7141 contains only version changes in 2 Cargo manifests. Rebuild matching artifact before packaging.
 - Follow-up Vulkan diagnostic on same BV8800 traced 487 ms and 152 ms to 2 first-use constant-alpha pipelines. Over 460–640 m, worst interval dropped from 502.8 ms to 41.3 ms after preparing fade variants, then 36.0 ms on relaunch. Interval to frame 2 changed from 3031 ms to 3754 ms on first run, then 642 ms with saved cache. Adaptive settings, separate autopilot runs, no frame lock. Empty-cache startup still needs work.
-- Final local Rust commit `2542426` passed 147 library tests. BV8800 release with compile diagnostics removed and frame logging enabled, warm cache: 641 ms interval to frame 2, then 38.15 FPS over 1831 intervals from frame 121, median 25.57 ms, p95 31.94 ms, maximum 102.92 ms. Across 460–640 m worst interval was 67.56 ms including partial next lap. No sustained 60 FPS claim.
+- Rust commit `2542426` passed 147 library tests. BV8800 release with compile diagnostics removed and frame logging enabled, warm cache: 641 ms interval to frame 2, then 38.15 FPS over 1831 intervals from frame 121, median 25.57 ms, p95 31.94 ms, maximum 102.92 ms. Across 460–640 m worst interval was 67.56 ms including partial next lap. No sustained 60 FPS claim.
 - Still open on Android: MAUI World3D Vulkan interop, cold-start stall, separate shadow and advanced effects coverage, device loss. This run does not establish full renderer parity.
+
+### Android startup experiment · checkpoint 4
+
+BV8800, fresh app installs with same test package, 1421×647 initial render, 23 programs, 106 main batches and 56 reflection batches. Values measure interval to frame 2, excluding Android process startup. First 4 runs used parallel, serial, serial, parallel order. Separate caches ran last with diagnostic logging. No thermal controls or driver-wide cache reset.
+
+| Pipeline preparation | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Serial | 4.823 s | 4.274 s |
+| 4 workers sharing cache | 4.783 s | 4.152 s |
+| 4 workers with separate caches | 6.402 s | 5.332 s |
+
+Keep serial path and persistent cache. Shared-cache difference fell within run variation. Separate-cache experiment showed no benefit. Next measure staged preparation during loading with visible progress, then defer passes only where first-use deadlines are predictable.
 
 ## Before integration
 
@@ -23,9 +49,9 @@ Rust branch `add3d-alpha` at `2d4f1fd` combines snapshots `7ce6de3` and `9e6d7d9
 
 | Target | Model and Scene | World3D | Evidence still needed |
 | --- | --- | --- | --- |
-| Rust Windows GL and Emscripten | separate model worktree | reference paths, 68 Windows tests, earlier Coast web traces | rerun web after shared edits and merged shaders |
-| Rust Android | existing backend | Vulkan and GLES dispatch, earlier native Coast runs | current device timings, pass-specific comparison |
-| Rust Apple and Linux | audit separately | world module gated out | Metal and desktop dispatch |
+| Rust Windows GL and Emscripten | integrated, 147 library tests | earlier Coast web traces | rerun web after shared edits and merged shaders |
+| Rust Android | existing backend | Vulkan verified on BV8800 | MAUI and pass-specific comparison |
+| Rust Apple and Linux | audit separately | M1 rendered Coast on Mac integration branch | C# Metal bridge, Apple mobile and Linux |
 | OpenTK Windows x64 | built | WGL bridge exercised in .NET 10 suite, 10 tests total | clean consumer and device lifetime |
 | WPF Windows x64 | built | .NET 10 accelerated ANGLE smoke, 1/1 warm-up, 2 batches, 396 triangles, 212 colors, width 557 to 657, GL error 0 | teardown, context recreation, device loss and package install |
 | MAUI Windows | built | ANGLE .NET 9 and 10 compiled | actual WinUI GPU presentation, resume and resize |
