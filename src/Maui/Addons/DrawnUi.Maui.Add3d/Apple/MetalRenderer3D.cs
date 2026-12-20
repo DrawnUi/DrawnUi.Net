@@ -774,8 +774,8 @@ internal sealed unsafe class MetalRenderer3D
                 var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints).Replace("#version 300 es", "#version 300 es\ninvariant gl_Position;"), fs, CacheDir.Value);
                 program.T = t;
                 program.Archive = OpenArchive(t, out program.ArchiveUrl);
-                program.Vs = Function(t.VsMsl, t.VsEntry);
-                program.Fs = Function(t.FsMsl, t.FsEntry);
+                program.Vs = MetalShader3D.Function(_mtl, t.VsMsl, t.VsEntry);
+                program.Fs = MetalShader3D.Function(_mtl, t.FsMsl, t.FsEntry);
                 Find(program);
                 // The pipelines a draw asks for at the app's antialias level, made now.
                 if (prebuild >= 2)
@@ -807,14 +807,6 @@ internal sealed unsafe class MetalRenderer3D
             }
         });
         return program;
-    }
-
-    IMTLFunction Function(string source, string entry)
-    {
-        using var library = _mtl.CreateLibrary(source, new MTLCompileOptions { PreserveInvariance = true }, out var error);
-        if (library == null)
-            throw new InvalidOperationException(error?.LocalizedDescription ?? "the shader does not compile");
-        return library.CreateFunction(entry) ?? throw new InvalidOperationException($"no function {entry}");
     }
 
     static void Find(Program p)
