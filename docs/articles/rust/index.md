@@ -221,15 +221,15 @@ let q = Fiddle::query();
 let city = q.text("city", "Belgrade");   // ?city=London
 let count = q.int("count", 3);
 
-Fiddle::emit("buy", serde_json::json!({ "plan": "gold" }))?;
+Fiddle::emit("buy", drawnui::serde_json::json!({ "plan": "gold" }))?;
 
 Fiddle::on_message(|app: &mut App, cx, name, data| {
     // page: iframe.contentWindow.postMessage({ fiddle: "theme", data: "dark" }, '*')
 });
 
 Fiddle::load("https://example.org/data.json",
-    |app: &mut App, json| { /* serde_json::Value */ },
-    |app: &mut App, error| { /* "HTTP 404", "bad JSON: ..." */ });
+    |app: &mut App, cx, json| { /* serde_json::Value */ },
+    |app: &mut App, cx, error| { /* "HTTP 404", "bad JSON: ..." */ })?;
 ```
 
 - **Query**: `text`, `int`, `double`, `bool`, `csv`, `list`, `has`, `keys`. In the browser it comes from page address; on desktop and phones from launch argument (`"?a=1"` or `--query=a=1`), else from `DRAWNUI_QUERY` variable.
