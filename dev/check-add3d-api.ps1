@@ -10,6 +10,28 @@ $targets=@{
     OpenTk=@('net10.0','net9.0')
     Maui=@('net10.0-windows10.0.19041.0','net10.0-android','net10.0-ios','net10.0-maccatalyst','net9.0-windows10.0.19041.0','net9.0-android','net9.0-ios','net9.0-maccatalyst')
 }
+# Compare public World signatures without loading target assemblies. Native view
+# construction depends on host backend, so exclude only World3DGl constructors.
+function Get-WorldContract([string]$Path) {
+    $ref=[Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($Path)
+    $comp=[Microsoft.CodeAnalysis.CSharp.CSharpCompilation]::Create('Audit').AddReferences([Microsoft.CodeAnalysis.MetadataReference[]]@($ref))
+    $asm=$comp.GetAssemblyOrModuleSymbol($ref)
+    $format=[Microsoft.CodeAnalysis.SymbolDisplayFormat]::CSharpErrorMessageFormat.WithMemberOptions(
+        'IncludeParameters, IncludeType, IncludeContainingType, IncludeRef, IncludeModifiers'
+    ).WithParameterOptions('IncludeType, IncludeName, IncludeParamsRefOut, IncludeDefaultValue')
+    $members=[Microsoft.CodeAnalysis.INamespaceOrTypeSymbol].GetMethod('GetMembers',[type[]]@())
+    $display=[Microsoft.CodeAnalysis.ISymbol].GetMethod('ToDisplayString')
+    foreach($name in 'World3DGl','World3DGl+FrameStats','World3DGl+Map','SkiaWorld3D','WorldShaderWarmup','PointLight3D','Glow3D','VolumetricFog3D','PostProcessing3D','Rain3D','ParticleSystem3D','Camera3D','Texture3D') {
+        $type=$asm.GetTypeByMetadataName("DrawnUi.Add3d.$name")
+        if(!$type){throw "Missing type $name in $Path"}
+        foreach($member in $members.Invoke($type,@())) {
+            if($member.DeclaredAccessibility -ne 'Public'){continue}
+            if($name -eq 'World3DGl' -and $member.Name -eq '.ctor'){continue}
+            $display.Invoke($member,@($format))
+        }
+    }
+}
+$baseline=$null
 $failed=$false
 foreach ($head in $targets.Keys | Sort-Object) {
     foreach ($tfm in $targets[$head]) {
@@ -35,15 +57,29 @@ foreach ($head in $targets.Keys | Sort-Object) {
             }
             $basic=$types.ContainsKey('SkiaModel3D') -and $types.ContainsKey('SkiaScene3D')
             $world=$types.ContainsKey('SkiaWorld3D') -and $types.ContainsKey('World3DGl')
-            $missing=@(foreach($member in 'Add','Render','SetSurface','AddRain','SetWetness','AddParticles','SetProbe','SetPlane','SetPointLights','AddGlow','SetVolumetricFog','SetPostProcessing','SetObjectMotion','PollShaderWarmup') {
+            $missing=@(foreach($member in 'Add','Render','SetSurface','AddRain','SetWetness','AddParticles','SetProbe','SetPlane','SetPointLights','AddGlow','SetVolumetricFog','SetPostProcessing','SetObjectMotion','PollShaderWarmup','SetVisible','SetDistantLod','ClearDistantLod') {
                 if ($types['World3DGl'] -notcontains $member) {$member}
             })
             if ($types['SkiaWorld3D'] -notcontains 'WarmUpAsync') {$missing+='WarmUpAsync'}
-            $expected=$RequireWorld -or $head -ne 'Maui' -or $tfm.Contains('windows')
+            $expected=$RequireWorld -or $head -ne 'Maui' -or $tfm.Contains('windows') -or $tfm.Contains('android')
             if (!$basic -or ($expected -and !$world) -or ($world -and $missing.Count)) {$failed=$true}
+            if($world) {
+                $contract=@(Get-WorldContract $path)
+                if(!$baseline){
+                    $baseline=$contract
+                    $reference="$head $tfm"
+                    "Comparing $($contract.Count) public signatures against $reference"
+                } else {
+                    $delta=Compare-Object $baseline $contract -CaseSensitive
+                    if($delta){
+                        $failed=$true
+                        foreach($row in $delta){Write-Warning "$head $tfm $($row.SideIndicator) $($row.InputObject)"}
+                    }
+                }
+            }
             $status=if(!$world){'absent'}elseif($missing.Count){$missing -join ','}else{'present'}
             "$head $tfm model+scene=$basic World3D=$status"
         } finally { if ($pe) {$pe.Dispose()}; $stream.Dispose() }
     }
 }
-if($failed){throw 'Missing Add3D assemblies or expected public APIs'}
+if($failed){throw 'Missing Add3D assemblies, required members or divergent World signatures'}

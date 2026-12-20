@@ -55,6 +55,7 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
 public sealed unsafe class World3DGl : IDisposable
 {
     const string Dll = "drawnui_add3d";
+#if !ANDROID
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
 #if WPF || (WINDOWS && !OPENTK)
@@ -65,6 +66,7 @@ public sealed unsafe class World3DGl : IDisposable
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
+#endif
 
     /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
     public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false)
@@ -99,9 +101,11 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mesh_v1(ulong id, int n, Vector3* p, Vector3* normals, Vector2* uv,
         uint* indices, int count, float* parameters, int copies);
+#if !ANDROID
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_frame_v1(ulong id, int width, int height, Matrix4x4* transforms, int count, float* frame);
+#endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
@@ -499,6 +503,15 @@ public sealed unsafe class World3DGl : IDisposable
         }
     }
 #else
+    /// <summary>Prepare shaders for next frame. GL and WebGL2 prepare scene variants
+    /// independently of camera and MSAA. Only screen reflections affect program selection.</summary>
+    public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
+    {
+        Check();
+        if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+        return PollShaderWarmup(screenReflections);
+    }
+
     public World3DGl(GRContext context)
     {
         ArgumentNullException.ThrowIfNull(context);

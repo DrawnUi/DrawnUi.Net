@@ -2,19 +2,19 @@
 
 **Decision — hold cross-platform Alpha.** Windows and web are development previews. Successful compilation does not establish native loading, backend dispatch or feature equivalence.
 
-## Alpha audit · 0 of 5 closed · 5 remaining
+## Alpha audit · 1 of 5 closed · 4 remaining
 
-**Current work is #4 Android Vulkan. #5 Metal runs in parallel.** Numbers match work order below. Each checkpoint stays open until its remaining checks pass.
+**Current work is #2 packaging, #3 API parity and #4 Android Vulkan. #5 Metal remains separate.** Numbers match work order below. Each checkpoint stays open until its remaining checks pass.
 
 | # | Checkpoint | Verified progress | Next check |
 | --- | --- | --- | --- |
-| 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Rust clean Windows checkout passed 149 tests. Verify clean .NET checkout using rebuilt bridge. |
-| 2 | Windows packages and web linking | WPF x64 clean NuGet consumer passed. | OpenTK consumer, ARM64, MAUI Windows and packaged Wasm. |
+| 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Closed for Windows integration baseline. Clean Rust 964107c passed 149 tests and clean .NET f7b6f941f ran WPF with rebuilt DLL, 217 colors and GL error 0. Other hosts tracked separately. |
+| 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
 | 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. World3D present in 10/14 including local Android work. | Integrate 4 Apple MAUI targets and verify feature behavior separately. |
-| **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Verify real device loss and sustained thermal behavior. Investigate MAUI p95. |
-| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Integrate Metal changes and verify missing Scan pass. Verify Apple mobile, desktop hosts, React and matched Three.js scenes. |
+| **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Verify real device loss. Investigate MAUI p95 and longer sustained load. |
+| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. | Integrate Metal changes. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
 
-Assembly counts include separate .NET 9 and 10 targets. Missing World3D targets in Windows integration checkout are iOS and Catalyst on both versions. Mac agent has compiled those separately. Presence checks cover names only. They cannot prove GPU output or performance.
+Assembly counts include separate .NET 9 and 10 targets. Missing World3D targets in Windows integration checkout are iOS and Catalyst on both versions. Mac agent has compiled those separately. Type presence checks and World signature comparisons cannot prove GPU output or performance.
 
 ## Integration · 2026-12-20
 
@@ -49,23 +49,23 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 
 | Target | Model and Scene | World3D | Evidence still needed |
 | --- | --- | --- | --- |
-| Rust Windows GL and Emscripten | integrated, 149 library and 96 Coast tests | earlier Coast web traces | rerun web after shared edits and merged shaders |
-| Rust Android | existing backend | Vulkan verified on BV8800 | Thermal soak and device loss |
+| Rust Windows GL and Emscripten | integrated, 149 library and 96 Coast tests | earlier Coast web traces | linked archive verified on both .NET browser hosts |
+| Rust Android | existing backend | Vulkan verified on BV8800 | Long soak and device loss |
 | Rust Apple and Linux | audit separately | M1 rendered Coast on Mac integration branch | C# Metal bridge, Apple mobile and Linux |
-| OpenTK Windows x64 | built | WGL bridge exercised in .NET 10 suite, 10 tests total | clean consumer and device lifetime |
+| OpenTK Windows x64 | built | WGL bridge exercised in .NET 10 suite, 10 tests total | clean .NET 10 package consumer passed including LOD, device lifetime remains open |
 | WPF Windows x64 | built | .NET 10 accelerated ANGLE smoke, 1/1 warm-up, 2 batches, 396 triangles, 212 colors, width 557 to 657, GL error 0 | teardown, context recreation and device loss |
-| MAUI Windows | built | ANGLE .NET 9 and 10 compiled | actual WinUI GPU presentation, resume and resize |
-| Blazor .NET 10 | built | earlier Isles and Christmas playback with linked archive | repeat from packaged archive, mobile and Safari |
-| Standalone Wasm .NET 10 | built | API present | link archive, exercise real app |
-| MAUI Android | built | .NET 9 and 10 arm64 Vulkan on BV8800 | Device loss, thermal and p95 checks |
-| MAUI iOS and Catalyst | built | absent | Metal renderer and binding, device verification |
+| MAUI Windows | built | ANGLE .NET 9 and 10 GPU smoke and control resize | resume and packaged app |
+| Blazor .NET 10 | built | Isles verified from local packages | mobile and Safari |
+| Standalone Wasm .NET 10 | built | Isles verified from local packages | independent mobile and Safari runs |
+| MAUI Android | built | .NET 9 and 10 arm64 Vulkan on BV8800 | Device loss and p95 investigation |
+| MAUI iOS and Catalyst | separate Mac builds reported | missing in Windows checkout | Metal renderer and binding, device verification |
 | OpenTK Mac and Linux | portable managed assembly | Windows/browser runtime guard | native backend and actual desktop tests, independent of Catalyst |
 | React | SkiaModel3D and SkiaScene3D source | no World3D export found | separate CanvasKit integration decision |
 
 ## Work order
 
 1. Reconcile branches and establish repeatable builds. Inspect source and binary API inventories separately. Keep Rust first, C# changes and bridge in same patch. Verify a real host before ticking support.
-2. Finish Windows packaging and web linking. Local x64 WPF, OpenTK and MAUI NuGets contain exact tested DLL when packed with Add3DWorldWinX64. Validate package dependencies, ABI version mismatch diagnostics, stock ANGLE, cold load, recreation, cleanup and ARM64. Browser samples still link local archives. Resolve build warnings before distribution. NU1903 was reported for Microsoft.Extensions.Validation 10.0.7 and 10.0.15 in Blazor, NU1902 for Microsoft.Build.Tasks.Git 8.0.0 in MAUI. SDK flags .NET 9 mobile workloads as unsupported.
+2. Finish Windows packaging and web linking. Local x64 WPF, OpenTK and MAUI NuGets contain exact tested DLL when packed with Add3DWorldWinX64. Validate package dependencies, ABI version mismatch diagnostics, stock ANGLE, cold load, recreation, cleanup and ARM64. Checked both browser package paths in isolated consumers. Repository samples still use manual linking. Resolve build warnings before distribution. NU1903 was reported for Microsoft.Extensions.Validation 10.0.7 and 10.0.15 in Blazor, NU1902 for Microsoft.Build.Tasks.Git 8.0.0 in MAUI. SDK flags .NET 9 mobile workloads as unsupported.
 3. Reconcile public features. C# bridge covers indexed meshes and copies, maps, clear coat, fog, points, glow, probes, wetness, planar and screen reflections, particles, rain, motion, post and warm-up. Audit gaps including Rust group hierarchy, ribbons, scatter, local environment zones and custom material stages. Shared Model/Scene work needs separate clear-coat, glass, animation, pick and codec fixtures across GL, Vulkan and Metal. Windows codec bridge remains optional. Draco pending.
 4. Android Vulkan in progress. Combined run below covers primary passes on Android arm64. Confirm device loss recovery, check cold startup and sustained thermal behavior. Keep GPU presentation separate from callback rates.
 5. Apple Metal and dedicated desktop, followed by independent React web coverage. Require sample output, visual fixtures and performance by backend. Compare identical workloads to Three.js before making performance claims.
@@ -88,7 +88,7 @@ Normal check inspects 14 platform-specific assemblies for public type and select
 - MAUI .NET 9 and 10 Android add-on assemblies built with World3D symbols. Initial run used .NET 10 on BV8800 arm64. See combined check below for .NET 9. WPF and MAUI dial scenes with same geometry and camera, different blue finish, reached 1/1, 2 batches and 396 triangles. WPF x64 209 to 218 colors, width 557 to 657, GL error 0. MAUI used Vulkan canvas device and queue, no pixel readback in bridge. Confirmed moving hand, MSAA off/on, 1080×2145 to 936×1785 and back, hot resume same PID.
 - Fixed-pose C# shadow check at frames 601 and 901 on BV8800 switched 0 to 2 shadow batches. Bridge now scales default bias to shadow texel size. Stripes disappeared on lit face while hand still casts visible shadow. Check contact on larger scenes separately. OpenTK WorldBridgeTests passed 1/1.
 - Build Rust dev/net-world-android.ps1, pass printed property to dotnet build src/Maui/Tests/World3DSmoke -c Release -f net10.0-android. Clean host outputs when switching native binaries. Incremental build once failed at MauiApplication.n_onCreate. No packaged Android support claim.
-- Mac agent reports .NET 9/10 iOS and Catalyst builds, Catalyst ARM64 native bridge, Isles HUD and Atelier exploded and macro views. 135 Add3D tests passed there. Isolated Skia patch needed for Catalyst. No simulator or physical iPhone run and Scan custom post pass missing. Changes remain on Mac.
+- Mac agent reports .NET 9/10 iOS and Catalyst builds, Catalyst ARM64 native bridge, Isles HUD and Atelier exploded and macro views. 135 Add3D tests passed there. Isolated Skia patch needed for Catalyst. Later Mac report below supersedes initial Scan and simulator gaps. Changes remain on Mac.
 
 **Vulkan capability limits on add3d-alpha.** A compiled World3DGl method does not guarantee Vulkan pass execution. Android now schedules shadow, mirror, main, camera motion, heat haze, object blur, dynamic probes, SSR and selective planar passes. GL and WebGL2 use separate pass scheduling. Verify each effect with fixed camera and output comparisons.
 
@@ -124,3 +124,38 @@ First series used cached native Skia 0.153.7 with 0.153.8 bindings. .NET 10, Rus
 - Android MAUI .NET 10 LOD fixture produced 396, 396, 24, 24, 396 triangles with 2 visible instances. WorldCheck and World3DSmoke exercise shared passes. No full-scene parity claim for Coast on Android.
 - Same Skia rebuild with .NET 9 returned 15.40 / 15.38 FPS, median 65.47 ms, p95 87.32 / 87.31 ms, PSS 345359 / 329290 KiB. All 5 LOD steps matched .NET 10.
 - Linked fresh Emscripten static bridge into local Blazor Isles Release. Chrome WebGL2 Intel Arc ANGLE D3D11, 1200×720. 583 animation frames with instanced draws over 9991.5 ms, p95 16.9 ms, 0 readPixels calls during measurement, GL error 0 at end. Source-linked run. No packaged Wasm claim.
+
+World3D Wasm package opt-in on add3d-alpha. Build matching Rust bridge with IslesBlazor/BuildWorld.ps1. Pack DrawnUi.Blazor.Add3d or DrawnUi.Web.Add3d with -p:Add3DWorldWasm=<absolute path to prepared drawnui_add3d.a>. In net10.0 browser executable referencing that package, set `<Add3DEnableWorld>true</Add3DEnableWorld>` and install wasm-tools. Package imports native archive and WebGL2 flags through buildTransitive. Do not also supply NativeFileReference for same archive. Model/Scene users do not need to opt in. Source projects and packages built without archive still require manual linking. Local Alpha only.
+
+Windows packaging on add3d-alpha. Supply -p:Add3DWorldWinX64 and -p:Add3DWorldWinArm64 with absolute paths to matching net-world DLLs for corresponding NuGet runtime folders. ARM64 cross-build and 30 World3D exports verified. WPF and OpenTK package contents checked for both architectures. Runtime verified on Windows x64 only. Blazor and standalone Wasm package-only Isles ran in Chrome with Add3DEnableWorld. Standalone game host should call StartLoop after first draw.
+
+### Browser and Windows packages · local feeds only
+
+Local package inputs included exact byte-matched DLLs or prepared Emscripten archive. No remote publication. WPF and OpenTK ran with package references on .NET 9 and 10. OpenTK exercised LOD, reflection, volume, motion and reset. WPF returned 212 colors on .NET 9 and 217 on .NET 10. ANGLE GL error 0 on resize. Windows ARM64 binary contains same 30 dui_world_ exports as x64. ARM64 execution unverified.
+
+Browser consumers outside checkout used only local DrawnUI NuGets, shared Isles source/assets, wasm-tools and Add3DEnableWorld=true. No explicit NativeFileReference, project references or manual bridge flags. Blazor 576 frames / 9991.5 ms, p95 17.0 ms. Standalone DrawnUi.Web 571 frames / 9991.7 ms, p95 23.9 ms with game loop started after first paint. Desktop Chrome WebGL2, ANGLE Intel Arc D3D11, 1200×720, 0 readPixels during measured range and final GL error 0. Counts use animation callbacks with instanced draw calls, not compositor timestamps. No speed ranking from these isolated runs.
+
+### Windows MAUI and bridge check
+
+Run src/Maui/Tests/World3DWindows with `-p:WorldBridge=<absolute path to DLL>` on matching Windows host. Stock ANGLE x64, MAUI .NET 9 and 10 reached 1/1, 2 batches and 396 triangles. Control width changed from 504 to 456. GPU-backed image readback returned 221 and 219 colors respectively. Smoke uses offscreen window and readback for assertions. Does not test latency to monitor or device loss.
+
+Run `./dev/check-world-bridge.ps1 -Assembly <managed DLL> -Bridge <native DLL, SO or prepared archive>` with LLVM tools. Each of 8 Windows/browser assemblies matched 29 imports. Each Android assembly matched 28 after excluding unused GL declarations. Tool inspects symbols, not struct layout or calling convention. Check-add3d-api.ps1 now requires World3D on Android plus public LOD and visibility methods. 10 local targets pass. Full audit still fails because 4 Apple assemblies built on Windows lack World3D. Mac work needs integration and rerun.
+
+BV8800 extended run at matched size and same settings, approximately 96 seconds per host after warm-up. Rust 1512 intervals at 15.72 FPS, p95 65.56 ms. MAUI .NET 9 1484 intervals at 15.37 FPS, p95 87.30 ms. Android thermal status 0 throughout. Reported GPU temperature stayed exactly 54.494 °C every poll, so temperature trend inconclusive. Window presentation times cannot isolate cause of tail latency. Real device loss and long-duration thermal performance remain open.
+
+### Local package and host checks
+
+MAUI Windows x64 test consumers outside checkout used local DrawnUi.Maui.Add3d NuGet and no manual native references. Both .NET 9 and 10 returned 1/1 ready, 396 triangles, 219 colors and width 504 to 456. Both Windows runtime folders included in package. No Windows ARM64 execution.
+
+BV8800 incremental .NET 10 Release host failed before Vulkan startup. Broken libxamarin-app.so lacked exported MauiApplication_n_1onCreate callback. Clean host rebuild restored it and passed 396 → 396 → 24 → 24 → 396 triangle sequence. Check-Net10Apk.ps1 rejected broken APK and accepted clean APK. Confirms failure mode only. Root cause of incremental packaging remains open. Do not apply static JNI test to .NET 9.
+
+### Mac agent report · separate commits
+
+Mac-only Rust 798557a2f and .NET 7f5fd3d63. Agent reports Catalyst and iOS 26.5 simulator rendering of Atelier Scan, Macro, Inspect and Isles. Simulator needed pipeline archive bypass and 256-byte uniform offsets. Agent reports 132 Rust and 137 .NET tests passed plus Apple builds for .NET 9 and 10. Physical iPhone, merged Windows changes and combined ABI remain unverified. Mesh parent LOD affects own mesh only. Group-level subtree replacement remains open.
+
+### API parity and local NuGet follow-up
+
+- Clean package-only MAUI Android arm64 Release consumers using SDK 10.0.405 on BV8800 passed 396 → 396 → 24 → 24 → 396 with .NET 9 and 10. Both APKs matched Rust bridge hash. SDK 11.0.101 rejected restore of multi-target Android test host due to unsupported net9.0-android. Keep repository SDK pin for comparisons. Do not promise .NET 9 support lifecycle.
+- After package runs, metadata comparison found Android-only frame overload of PollShaderWarmup. Added same managed overload to GL and routed WarmUpAsync through it. Windows MAUI .NET 10 source host passed with 1/1 ready, 223 colors and resize 504 → 456. No native ABI change.
+- check-add3d-api.ps1 compares 382 displayed public signatures on 10 local World targets using PowerShell Roslyn, including named parameters and optional values. Excludes World3DGl constructor because native contexts differ. Does not compare enum values, struct layout or implementation. Run with -RequireWorld to require Apple targets too. Package runtime checks predate overload. Repacked 5 local Alpha packages after overload. Matched 16 managed DLLs (including 2 MAUI base targets outside rendering matrix), both Android arm64 bridges, Windows x64 and ARM64 DLLs and both browser archives byte for byte against local outputs. No publication.
+- Blazor Isles with rebuilt Wasm bridge and shared warm-up call, Chrome 1200×720. 466 instanced draw callbacks in 9991.6 ms, p95 33.5 ms. Sequential repeat 403 in 9974.9 ms vs previous source build 370 in 9941.5 ms, p95 50 ms both. 0 GL errors and 0 render-loop readbacks. Both under earlier rates. No controlled performance conclusion.

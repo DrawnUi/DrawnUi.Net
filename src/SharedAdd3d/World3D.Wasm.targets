@@ -1,0 +1,13 @@
+<Project>
+  <!-- Native linking belongs to final executable. Model and Scene alone do not require this archive. -->
+  <PropertyGroup Condition="'$(Add3DEnableWorld)' == 'true' and '$(OutputType)' == 'Exe'">
+    <_DrawnUiLinkWorld>true</_DrawnUiLinkWorld>
+    <WasmBuildNative>true</WasmBuildNative>
+    <EmccExtraLDFlags>$(EmccExtraLDFlags) -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1</EmccExtraLDFlags>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_DrawnUiLinkWorld)' == 'true'">
+    <NativeFileReference Include="$(MSBuildThisFileDirectory)native/drawnui_add3d.a" />
+    <WasmOptConfigurationFlags Include="--enable-nontrapping-float-to-int" />
+    <TrimmerRootAssembly Include="SkiaSharp" />
+  </ItemGroup>
+</Project>

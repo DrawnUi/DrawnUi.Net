@@ -61,12 +61,8 @@ public class SkiaWorld3D : SkiaControl
             world.CancelShaderWarmup();
             return true;
         }
-#if ANDROID
         var (width,height) = Add3dSettings.Scaled((int)MathF.Round(DrawingRect.Width),(int)MathF.Round(DrawingRect.Height));
         var status=world.PollShaderWarmup(width,height,Camera,Transforms,SimulationTime??0,Msaa,ScreenReflections);
-#else
-        var status=world.PollShaderWarmup(ScreenReflections);
-#endif
         observer?.Report(status);
         if(!status.Complete){Update();return false;}
         ClearWarmup();

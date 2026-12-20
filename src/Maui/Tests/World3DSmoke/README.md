@@ -10,12 +10,13 @@ $project = 'src/Maui/Tests/World3DSmoke'
 dotnet clean $project -c Release -f net10.0-android -p:BuildProjectReferences=false
 dotnet build $project -c Release -f net10.0-android "-p:Add3DWorldAndroidArm64=$bridge"
 $apk = Get-ChildItem "$project/bin/Release/net10.0-android" -Recurse -Filter '*-Signed.apk' | Select-Object -First 1
+& "$project/Check-Net10Apk.ps1" -Apk $apk.FullName -Bridge $bridge
 adb install -r $apk.FullName
 adb shell am start -W -n net.drawnui.worldsmoke/.MainActivity
 adb logcat -s WorldSmoke:I AndroidRuntime:E
 ```
 
-Use ANDROID_SERIAL for device selection when multiple devices are connected. Clean step avoids stale generated Java callbacks after native library changes. This host disables trimming and AOT for diagnosis.
+Use ANDROID_SERIAL for device selection when multiple devices are connected. Check-Net10Apk.ps1 requires LLVM and checks bridge hash and static JNI callback in this .NET 10 Release host only. Skip it on .NET 9 which can register callbacks dynamically. Clean step avoids stale generated Java callbacks after native library changes. This host disables trimming and AOT for diagnosis.
 
 - Check blue dial and orange hand with moving pose. WarmUpAsync should report 1/1 ready, 2 batches and 396 triangles.
 - At frames 90 and 180 MSAA toggles off and back on. At 240 and 420 margins resize and restore control.
