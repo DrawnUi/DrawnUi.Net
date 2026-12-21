@@ -76,7 +76,7 @@ lamp.set_emissive(Vec3::ONE, 0.)?; // off
 
 ---
 
-An emissive map picks which parts of the surface glow. A glowing material does not light what is around it: add bloom for a halo and a lamp for light. For now it works on Windows and Android.
+An emissive map picks which parts of the surface glow. A glowing material does not light what is around it: add bloom for a halo and a lamp for light. Current preview includes native support on Windows x64 and Android ARM64.
 
 ## How far to draw
 
