@@ -90,7 +90,7 @@ public sealed partial class IslesPage
                 aim=eye+new V(-Sin(HullYaw)*13,-1.47f,-Cos(HullYaw)*13);
                 fov=portrait?85:68;break;
         }
-        scene.Camera=new(eye,aim,fov,.15f,260);
+        scene.Camera=new(eye,aim,fov,.15f,500);
     }
 
     static readonly V RainCenter=new(0,0,-9);

@@ -182,6 +182,25 @@ public sealed unsafe class World3DGl : IDisposable
     }
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_visibility_v1(ulong id, float distance);
+    float? _visibilityDistance;
+    /// <summary>Cap view depth for main and reflected scenery. Null restores camera range.</summary>
+    public float? VisibilityDistance
+    {
+        get => _visibilityDistance;
+        set
+        {
+            Check();
+            if (value is float d && (!float.IsFinite(d) || d <= 0))
+                throw new ArgumentOutOfRangeException(nameof(value));
+            if (value == _visibilityDistance) return;
+            if (dui_world_visibility_v1(_id, value ?? 0) == 0)
+                throw new InvalidOperationException("World3D visibility update failed.");
+            _visibilityDistance = value;
+        }
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_points_v1(ulong id, PointLight3D* lights, int count);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_glow_v1(ulong id, int parent, float* settings);

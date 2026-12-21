@@ -67,6 +67,11 @@ foreach ($head in $targets.Keys | Sort-Object) {
                 if ($types['World3DGl'] -notcontains $member) {$member}
             })
             if ($types['SkiaWorld3D'] -notcontains 'WarmUpAsync') {$missing+='WarmUpAsync'}
+            foreach ($type in 'World3DGl','SkiaWorld3D') {
+                foreach ($accessor in 'get_VisibilityDistance','set_VisibilityDistance') {
+                    if ($types[$type] -notcontains $accessor) { $missing += "$type.$accessor" }
+                }
+            }
             $expected=$RequireWorld -or $head -ne 'Maui' -or $tfm.Contains('windows') -or $tfm.Contains('android')
             if (!$basic -or ($expected -and !$world) -or ($world -and $missing.Count)) {$failed=$true}
             if($world) {

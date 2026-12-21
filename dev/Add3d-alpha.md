@@ -1,5 +1,7 @@
 # Add3D Alpha readiness · 2026-12-20
 
+[Feature register](Add3d-features.md) · [Searchable view](Add3d-features.html)
+
 **Decision — hold cross-platform Alpha.** Windows and web are development previews. Successful compilation does not establish native loading, backend dispatch or feature equivalence.
 
 ## Alpha audit · 1 of 5 closed · 4 remaining
@@ -10,7 +12,7 @@
 | --- | --- | --- | --- |
 | 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Closed for Windows integration baseline. Clean Rust 964107c passed 149 tests and clean .NET f7b6f941f ran WPF with rebuilt DLL, 217 colors and GL error 0. Other hosts tracked separately. |
 | 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
-| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 387 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
+| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 393 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
 | **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Simulated fallback passed. Verify real device loss, EGL warning and MAUI presentation p95. |
 | **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. Catalyst and iOS simulator exercised with Metal bridge. | Compare Metal and Vulkan pixels and timings. Verify physical iPhone, desktop hosts, React and matched Three.js scenes. |
 
@@ -252,3 +254,62 @@ Chromium headless, Intel Arc ANGLE D3D11, High Rain, 2560×1440 output. Both 210
 | Fixed 2048×1152 scene | 683 ms | 333 ms | 517 ms | 633 ms |
 
 Fixed replay kept scene viewport through all 2100 frames. Framebuffer checks occurred only at frame 1997. Adaptive changes and timer queries are unnecessary for reproducing these waits. Separate Chromium trace showed GPU process command flushes lasting 496, 378 and 241 ms with 2.5, 1.6 and 5.1 ms thread CPU respectively. No new WebGL links observed. Forced synchronization changed stall locations. Specific driver or rendering cause remains unconfirmed. Keep diagnostic barriers out of production.
+
+### GL vertex layouts and weather diagnostics · local only
+
+World3D GL and WebGL2 retain vertex layouts per mesh, material and depth pass. Buffer storage can grow without changing VAO bindings. Unchanged streams skip ARRAY_BUFFER bind. No changes to public API, shaders, LOD or resolution policy. 151 Windows release tests passed.
+
+Coast on Intel Arc ANGLE D3D11, 420 simulated moving frames per run, 1920×1080 internal at 2560×1440 output. Terminal captures matched exactly in both pairs. GL errors 0.
+
+| High preset | Vertex attribute pointer calls/frame | Buffer binds/frame | Callback median / p95 ms | GPU median ms | FPS |
+| --- | ---: | ---: | --- | --- | --- |
+| Midday Rain | 2321 → 75 | 400 → 247 | 4.40 / 7.14 → 4.10 / 6.44 | 20.97 → 21.25 | 48.6 → 48.6 |
+| Night Snow | 1796 → 75 | 313 → 219 | 4.50 / 8.53 → 4.60 / 7.40 | 28.96 → 29.15 | 35.8 → 35.6 |
+
+Treat results as submission savings only. Long waits persisted. In separate 53 s release baseline before VAO work, 1920×1080 output with adaptive scaling and low competing GPU load, High Rain averaged 55.5 FPS. 12 gaps over 100 ms accounted for about 3.09 s of 3.96 s over 60 Hz budget. Recheck GPU contention before comparing runs.
+
+Rebuilt matching Wasm bridge. .NET 10 Blazor Isles, 1200×720 on Chrome Intel Arc D3D11. Instrumented 10 s runs showed 2450 → 14 vertex attribute calls/frame, 0 readbacks, GL error 0. Candidate p95 reached 33.2–33.4 ms versus 16.9 ms with wrappers installed. Repeated without GL wrappers, 4 runs of 15 s in baseline / cached / cached / baseline order. Browser frame intervals counted 862 / 885 / 885 / 885, p95 16.9 / 16.8 / 16.8 / 16.8 ms, GL error 0. No repeatable throughput difference established.
+
+Separate Coast night GPU experiment with 3dCars. Projected headlight shader using constant lamp indices on top of cached layouts moved Night Snow from 29.15 to 24.82 ms median GPU and 35.6 to 42.2 FPS. Terminal RGB matched. Additional grouped bounds trial took 27.62 ms. Sample shader result only. Steady 60 FPS remains open.
+
+### Instance buffer growth · local Alpha
+
+WebGL2 trace on Intel Arc via ANGLE D3D11 showed long waits after resizing existing instance buffer storage. In 2100-frame diagnostic, 26 of 28 intervals above 100 ms followed growth by 2–4 frames. Same allocation sequence using fresh handles gave 2 such gaps. Diagnostic p95 also worsened from 33.4 to 50 ms under system load, so use compiled replay for conclusions.
+
+GL/WebGL2 renderer now allocates fresh buffer on growth, rebinds all 6 instance attributes on existing VAO, deletes old handle and uploads full active range. Within capacity, changed spans still update in place. No extra capacity reservation or changes to shader, LOD, resolution or MSAA. No public API changes.
+
+Windows Rust release tests passed 151/151. Rebuilt bridge in .NET 10 Blazor Isles. Instrumented 1200×720 run on Chrome, 569 rendered callbacks in 9.99 s, 5 creates, 5 allocations and 5 deletes after warm-up. P95 33.3 ms, GL errors 0, readbacks 0. No Vulkan or Metal code changed.
+
+Compiled comparison, Chromium 151 Intel Arc ANGLE D3D11, 2100 frames, moving High Rain 1920×1080 internal. No forced barriers or GPU queries. Matching seed, 0 GL errors. Final RGB identical.
+
+| Metric | In-place growth | Fresh buffer |
+| --- | ---: | ---: |
+| Intervals above 100 ms | 25 | 2 |
+| Intervals above 250 ms | 14 | 1 |
+| Excess over 16.67 ms on intervals above 100 ms | 6866 ms | 600 ms |
+| p95 / p99 interval | 33.4 / 133.7 ms | 33.4 / 50.0 ms |
+| Longest interval | 650 ms | 416.6 ms |
+| Callback median / p95 | 4.1 / 7 ms | 4.9 / 11.2 ms |
+| FPS | 43.85 | 46.24 |
+
+Remaining pauses near frames 514 and 1172 need independent attribution. Same issue persists in adaptive release under CPU contention. 53 s at 1080p output went from 6 to 3 large gaps and 54.4 to 53.4 FPS. Median scale 65% versus 60%. This run does not support sustained throughput claims.
+
+Installed Chrome 159, headless, Intel Arc ANGLE D3D11, High Rain, 1920×1080 output, 53 s regular adaptive runs. Patched build ran first. Both runs had 60% median scene scale and 0 GL errors. Regular driving does not use fixed seed.
+
+| Metric | Previous | Patched |
+| --- | ---: | ---: |
+| FPS | 56.65 | 56.42 |
+| p95 / p99 ms | 33.0 / 33.6 | 33.1 / 33.7 |
+| Maximum ms | 66.9 | 66.8 |
+| Intervals above 100 ms | 0 | 0 |
+| Intervals above 25 ms | 153 | 166 |
+
+No measurable gain in this Chrome pair. Do not generalize Chromium 151 fixed replay improvement to all hosts. Additional diagnostic reserving each stream’s measured peak in advance also showed 2 long intervals, 117 and 283 ms. Rejected oversized reservations, approximate SSR depth comparisons, transparency bypass and packed asphalt experiments. Stable 60 FPS remains unverified.
+
+### Visibility distance (Add3D Alpha, development only)
+
+Use `world.visibility_distance = Some(300.0)` in Rust or `view.VisibilityDistance = 300f` on C# `SkiaWorld3D` (direct renderer `World3DGl.VisibilityDistance`). Restore with `None` or `null`. Match .NET and native or WASM bridge versions (`dui_world_visibility_v1`). Control overrides direct renderer while set. Unchanged visibility adds no interop. Apps choose distances per mode and device. Example values are not library defaults.
+
+Units measure camera depth along view direction. Use finite positive values above near. Effective far is smaller of cap and camera far. Rust `world.render_camera()` exposes projection settings without mutating configured camera. Main projection, depth reconstruction and sea mirror culling follow this limit. Oblique mirror rejects cullable objects wholly beyond range, so crossing meshes and uncullable backdrops may still draw. Shadows and local probes retain independent ranges. Tune distant fades and sky in app. Check both main and reflected scenery on camera cuts.
+
+Visibility check, 2026-12-20. Rust passed 157 release tests. Managed API check matched 393 signatures in 14 assemblies with Apple Metal enabled for compilation. Blazor Isles projected 260 units with camera far set to 500. Windows WPF culled both objects and restored 2 batches with GL error 0. MAUI Android .NET 10 arm64 on BV8800 (Mali-G57 MC2, Vulkan 1.1) showed 2, 0, 2 visible meshes and 396, 0, 396 triangles before, during and after 0.4-unit override. Android package matched native bridge and startup callback. Native symbol checks matched 29 Android and 30 each for WPF, Blazor and Wasm. Other hosts need runtime checks for this feature, including Metal.

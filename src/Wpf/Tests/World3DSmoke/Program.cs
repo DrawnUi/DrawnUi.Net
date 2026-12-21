@@ -42,6 +42,10 @@ class Program
                 if(frames==8){
                     try {
                         // Test only. Never read pixels in normal presentation.
+                        s.World.VisibilityDistance = .4f;
+                        s.World.Render(256,256,s.Camera,s.Transforms);
+                        if (s.World.Stats.Batches != 0) throw new Exception("Visibility cap did not cull distant meshes");
+                        s.World.VisibilityDistance = null;
                         var image=s.World.Render(256,256,s.Camera,s.Transforms);
                         using var bitmap=new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
                         if(!image.IsTextureBacked || !image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0))

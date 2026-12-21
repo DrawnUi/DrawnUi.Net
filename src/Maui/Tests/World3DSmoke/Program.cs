@@ -15,9 +15,10 @@ namespace WorldSmoke;
     MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
-    internal static bool Reflections, Combined, Lod, Pace, Fallback;
+    internal static bool Reflections, Combined, Lod, Pace, Fallback, Visibility;
     protected override void OnCreate(Android.OS.Bundle state)
     {
+        Visibility=Intent?.GetBooleanExtra("visibility",false)==true;
         Fallback=Intent?.GetBooleanExtra("fallback",false)==true;
         Reflections=Intent?.GetBooleanExtra("reflections",false)==true;
         Lod=Intent?.GetBooleanExtra("lod",false)==true;
@@ -83,6 +84,19 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
         int frames=0;
         var canvas=new Canvas { RenderingMode=RenderingModeType.Accelerated, Content=scene };
         scene.Frame=(s,t)=>{
+            if (MainActivity.Visibility)
+            {
+                if (ready.IsCompletedSuccessfully)
+                {
+                    frames++;
+                    if (frames == 30) s.VisibilityDistance = .4f;
+                    if (frames == 60) s.VisibilityDistance = null;
+                    if (frames is 20 or 50 or 80)
+                        Android.Util.Log.Info("WorldSmoke", $"visibility={frames} cap={s.VisibilityDistance} {s.World!.Stats}");
+                }
+                s.Update();
+                return;
+            }
             if(MainActivity.Fallback && frames==30)
             {
                 MainActivity.Fallback=false;

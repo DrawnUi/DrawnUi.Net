@@ -1,5 +1,7 @@
 # World3D native bridge
 
+Check [feature register](Add3d-features.md) for current Rust and C# coverage and runtime evidence.
+
 ## Shared v1 contract
 
 Keep one scene and one set of mutation, warm-up, stats, free, and abandon exports in Rust `world/gpu/net_world.rs`. The C# entry points are `SharedAdd3d/World3DGl.cs` and `SkiaWorld3D.cs`. Use backend-specific create and frame exports only where the context or output differs. Restrict GL-only branches to Windows and Emscripten when enabling Android.
@@ -8,6 +10,18 @@ Keep one scene and one set of mutation, warm-up, stats, free, and abandon export
 - Share frame validation and updates. Pass `id: u64`, signed 32-bit pixel width and height, a pointer to 16-float System.Numerics matrices in registration order, `count: u32`, and a pointer to 12 floats. The floats are eye XYZ, aim XYZ, vertical FOV in degrees, near, far, seconds, MSAA and screen reflections. Pass positive values for enabled flags.
 - The shared GL and Metal warm-up flags use bit 0 for cancel and bit 1 for screen reflections. On Metal, bit 2 requests a single sample. The frame overload of `PollShaderWarmup` sends that bit when MSAA is disabled. Results are 0 for error, 1 for pending, and 2 for ready. Progress contains three u32 values for ready count, total and parallel mode.
 - Skia owns the canvas context. Rust owns render resources. C# owns the borrowed image wrapper. Submit prior Skia reads before reuse. Rewrap on size, MSAA, or texture change. Dispose the wrapper before freeing a live host. On context loss abandon the old host and rebuild the scene. Never delete stale handles through a replacement context.
+
+### Visibility distance
+
+`SkiaWorld3D.VisibilityDistance` and `World3DGl.VisibilityDistance` share nullable world-unit depth limits across hosts. Prefer control property for hosted scenes. Direct renderers can set their property on render thread. Set either to `null` to restore camera range. Control takes precedence while set and clears renderer override on reset.
+
+```csharp
+view.VisibilityDistance = settings.ViewDistance; // float? in world units
+```
+
+Rust equivalent is `world.visibility_distance = settings.view_distance` with `Option<f32>`. Use positive finite values above near plane. Effective far never exceeds configured camera far. Main camera, depth effects and bounded sea mirror submissions follow this depth. Mirror meshes crossing limit can still draw. Shadow and probe ranges stay independent. Apps own graphics presets, device thresholds, horizon fade and transitions.
+
+Build matching bridge for each target. `dui_world_visibility_v1` receives world handle and float distance, with zero reserved for reset. Unchanged limits add no native calls. Use `dev/check-add3d-api.ps1 -RequireWorld` for managed signatures and `dev/check-world-bridge.ps1` for imports. Exercise reset with WPF or Android World3DSmoke before shipping.
 
 ## Metal
 

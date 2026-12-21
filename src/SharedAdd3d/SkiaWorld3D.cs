@@ -18,6 +18,9 @@ public class SkiaWorld3D : SkiaControl
 #else
     public Action<SkiaWorld3D, float>? Frame { get; set; }
 #endif
+    bool appliedVisibility;
+    /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
+    public float? VisibilityDistance { get; set; }
     public Camera3D Camera { get; set; } = new(new(0,0,6), Vector3.Zero, 50, .05f, 500);
     public Matrix4x4[] Transforms { get; private set; } = [];
     /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
@@ -146,12 +149,18 @@ public class SkiaWorld3D : SkiaControl
             }
             catch { next.Dispose(); throw; }
             World = next;
+            appliedVisibility = false;
             context = gr;
             start = frameTimeNanos;
         }
         float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
         var (rw,rh) = Add3dSettings.Scaled(w,h);
+        if (VisibilityDistance.HasValue || appliedVisibility)
+        {
+            World.VisibilityDistance = VisibilityDistance;
+            appliedVisibility = VisibilityDistance.HasValue;
+        }
         if(!Prepared(World,rw,rh))return null;
         return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
     }

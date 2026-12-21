@@ -1,0 +1,97 @@
+# Add3D feature register
+
+Reviewed 2026-12-21 · Lead3D · Development checkouts
+
+Use this register to answer what exists, where it works and what is missing. For setup and measurements see [Alpha audit](Add3d-alpha.md), [native bridge](World3D-native.md), [model and scene checks](Add3d-parity.md) and Rust drawnui-add3d/WORLD3D.md. Rust and .NET refer to add3d-alpha working trees including local changes. Coast refers to web-seo and local builds. React refers to DrawnUi.React/add3d/src/index.ts. No row certifies package availability. Check exact release tag before writing installation claims.
+
+## Reading the register
+
+- **Core** means established functionality in source. **Alpha** means development implementation. **Local** includes work outside current pushed Alpha snapshot. **Sample** means app code demonstrates a result. **Open** means requested scope remains unverified or incomplete.
+- Rust and C# columns give implementation names or bounds. A dash means no matching entry confirmed in that renderer. Check “Evidence and limits” before marking a case ready. Host checks do not certify every effect.
+- World3D draws custom worlds. Model and Scene target assets and embedded objects. Their passes and depth buffers are separate. React exports Model and Scene. No React World3D export was found. Do not infer React effects from Rust or C#.
+- Update rows in same change as implementation or verification. Record API, renderer, status, host and limit. Run build-add3d-register.py and check-add3d-api.ps1. Notify docs-drawnui and drawnui-demo of changed rows. Reconcile case labels before estimating missing work.
+
+## World3D
+
+| Feature | Stage | Rust | C# | Evidence and limits |
+|---|---|---|---|---|
+| Scene construction | Alpha | World3D, Mesh3D | SkiaWorld3D, World3DGl.Add | Coast and Isles. Upload geometry once and update poses. |
+| Node hierarchy | Alpha | World3D.add with parent | — | Rust scene graph. Full general hierarchy API remains a .NET gap. |
+| Camera | Alpha | Camera3D | SkiaWorld3D.Camera | Perspective on both. Do not assume all Rust projection options are exposed. |
+| Visibility distance | Local | visibility_distance, render_camera | SkiaWorld3D.VisibilityDistance, World3DGl.VisibilityDistance | Main depth and bounded sea mirror culling. None or null resets. No automatic fog, LOD, shadow or probe distance change. WPF, Blazor, MAUI Vulkan and Coast 134 checked. |
+| Distance LOD | Alpha | Node.set_distant_lod | SetDistantLod, ClearDistantLod | Coast vehicles and bridge. Android MAUI Vulkan fixture 396 → 24 → 396 triangles. App chooses meshes and transition distances. |
+| Mesh visibility and copies | Alpha | Node.visible, instanced batches | SetVisible, Add, Transforms | Hidden LOD templates supported. Device budgets depend on content. |
+| Adaptive resolution | Alpha | set_quality, Quality3D | Host controls render size | Rust animated control adapts before target allocation. C# hosts own resolution policy. |
+| Shader preparation | Alpha | warm_up_shaders, shader_warmup | WarmUpAsync, PollShaderWarmup | Coast WebGL2 uses parallel completion where available. Other contexts can block. No guarantee for future variants. |
+| Frame diagnostics | Alpha | Stats | World3DGl.Stats | Visible meshes, batches, triangles and passes. Use separate GPU timers for elapsed cost. |
+| Physical surfaces | Alpha | Material3D | SetSurface, SetMap, SetTint | Metal and roughness maps, normals and material tint. |
+| Layered clear coat | Alpha | set_clearcoat | Add parameters coat, coatRoughness | Coast paint and WPF smoke. Scalar layer. |
+| Environment maps | Alpha | environment_hdr | SetEnvironmentHdr, SetEnvironmentLight | HDR environment separate from moving local reflections. |
+| Local zones and reflected strips | Alpha | set_local_environment, ReflectedStrip | — | Transition and strip controls need C# equivalents. Tunnel geometry belongs to Coast. |
+| Reflection probes | Alpha | set_reflection_probe | SetProbe | Budgeted cube faces. Probe approximation does not guarantee correct per-object reflection. |
+| Planar reflection | Alpha | set_planar_reflection | SetPlane | Selected geometry on horizontal plane. Separate Rust sea mirror uses mirror_y. |
+| Screen-space reflections | Alpha | screen_reflections | ScreenReflections, SetReceiver | Wet road in Coast. Depends on visible depth and screen coverage. No hidden-object guarantee. |
+| Wet materials | Alpha | set_wetness | SetWetness | Wear alpha drives roughness, darkening and normal response. Coast supplies puddle mask. |
+| Sun and shadows | Alpha | shadow, sun_direction | SetLighting | Directional shadow map. Independent shadow frustum. |
+| Point lights and glow | Alpha | set_point_lights, add_glow | SetPointLights, AddGlow, SetGlowTints | Up to 12 points on standard metallic-roughness materials. Glow has separate distance controls. No clustered city scale. |
+| Height haze and shafts | Alpha | Atmosphere | SetLighting, SetEnvironmentLight | Analytical haze and sampled sun shafts. Check shadow availability. |
+| Volumetric fog | Alpha | VolumetricFog3D | SetVolumetricFog | Coast and Isles. Sampled volume, configurable distance and steps. Distinct from screen glow. |
+| Bloom, grading and depth of field | Alpha | PostProcessing3D | SetPostProcessing | Use FocusDistance, FocusRange and BlurPixels for focus. Fixed effects differ from Model/Scene custom pass chain. |
+| Camera and object blur | Alpha | shutter, set_object_motion | SetShutter, SetObjectMotion, ResetMotionHistory | Reset on cuts. Coast passing car verified on WebGL2. Custom wing path excluded in that test. |
+| Rain | Alpha | Rain3D, add_rain | AddRain, SetRainState | Rain field. Road ripples and paint deposits are separate sample effects. |
+| Particle emitters | Alpha | ParticleSystem3D | AddParticles, SetParticleState | Coast spray, sparks and smoke. Isles spray. GPU particles do not imply fluid simulation. |
+| Ribbons and trails | Alpha | World3D.ribbon | — | Tapered world-space strips. Separate from Model/Scene lines. |
+| Terrain scatter | Alpha | Scatter2D | — | Repeatable placement and exclusion filters. App owns terrain and species. |
+| Cutout foliage | Alpha | decode_with_alpha, with_alpha_coverage | — | Coast woodland masks and coverage mipmaps. Check backend shadow quality and wind separately. |
+| Material hooks and UV decals | Alpha | MATERIAL_DECAL, MATERIAL_SURFACE | — | Coast graphics and deposits. Arbitrary projected decals are separate scope. |
+
+## Model and Scene
+
+| Feature | Stage | Rust | C# | Evidence and limits |
+|---|---|---|---|---|
+| Embedded glTF models and scenes | Core | SkiaModel3D, SkiaScene3D | SkiaModel3D, SkiaScene3D | Also exported by React. Includes procedural shapes, model animation and basic picking. |
+| Material images and touch | Core | set_material_image | SetMaterialImage, HitTest | Product screen texture swaps and part interaction. Live UI input forwarding remains separate. |
+| Cross-model attachment | Alpha | attach | SkiaScene3D.Attach | Attach child to named object or node. Product assemblies and keychain links. |
+| World-space instances | Alpha | Scene instances | AddInstances, MeshInstance3D.World | Rigid single-primitive batches. Per-copy selection and glass require different handling. |
+| Clear coat | Alpha | set_material_clearcoat | SetMaterialClearcoat | Product lacquer. Scalar strength and roughness. |
+| Brushed finish | Alpha | set_material_anisotropy | SetMaterialAnisotropy | Scalar strength and rotation. No general direction texture claim. |
+| Thin glass | Alpha | set_material_transmission | SetMaterialTransmission | Screen copy and refraction. No nested glass or water simulation guarantee. |
+| Selection outline | Alpha | set_selection_outline | — | Rust object or part targeting covered by tests. Global outline does not establish C# selected-part support. |
+| Depth of field and custom passes | Alpha | set_depth_of_field, set_post_chain | DepthOfField, PostChain3D | Atelier desktop and web. Check specific pass inputs and backend. |
+| Material shaders | Alpha | set_material_color_shader | SetMaterialColorShader | Shared shader hooks. Verify translation and runtime separately. |
+| Animated shape keys and clip posing | Alpha | glTF morph animation | PoseAt | GL and WebGL2 evidence. Up to 8 morph targets on documented path. |
+| External glTF resources and variants | Alpha | glTF loading | FromGltf, ModelFromGltf, VariantNames | Resolve URIs against explicit asset allowlist. |
+| Meshopt and Basis textures | Alpha | Optional codecs | Optional Windows x64 codec bridge | Verify decoder, formats and target packaging. Draco remains open. |
+
+## Sample effects and open work
+
+| Feature | Stage | Rust | C# | Evidence and limits |
+|---|---|---|---|---|
+| Reflective water | Sample | Coast sea | Isles water | Surface reflection and animated detail. General ocean system remains open. |
+| Wake, foam and spray | Sample | Coast spray | Isles RecordWake, SetParticleState | Authored trail and particle effects. Separate from hydrodynamic interaction. |
+| Weather and night driving | Sample | Coast | Isles conditions | Separate rigs. Snow tracks, beams and car deposits belong to Coast. |
+| Dense vegetation | Sample | Coast woodland | Isles palms | Actual assets, density and performance vary. No mobile guarantee for every scene. |
+| Spectrum ocean and underwater transition | Open | — | — | Shoreline depth foam, physical buoyancy, sloshing, caustics and underwater continuity need separate work. |
+| Continuous world streaming | Open | — | — | Culling and distance LOD do not load or release world chunks. |
+| Clustered lights and dynamic GI | Open | — | — | Bounded local lights and probes cover different use cases. |
+| Gaussian splat viewer and portals | Open | — | — | No verified reusable end-to-end viewer, sorting, portal traversal or streaming. |
+| Live UI on interactive mesh | Open | — | — | Texture replacement and hit testing are building blocks. Verify event mapping and gesture ownership. |
+| Draco import | Open | — | — | Keep separate from Meshopt and Basis. |
+
+## Host evidence
+
+| Feature | Stage | Rust | C# | Evidence and limits |
+|---|---|---|---|---|
+| Browser WebGL2 | Alpha | Coast | Blazor and standalone Wasm | Both browser hosts exercised. Visibility measured in Blazor Isles at 260 with configured far 500. |
+| Windows x64 | Alpha | OpenGL | WPF, MAUI Windows, OpenTK | WPF visibility and reset passed. ARM64 runtime and distribution open. |
+| Android Vulkan | Alpha | WorldCheck | MAUI 9 and 10 | BV8800. Visibility verified on .NET 10. Real device loss and frame pacing remain open. |
+| Apple Metal | Alpha | M1 Coast reported | Atelier, iOS simulator and Catalyst reported | Earlier Mac evidence. Latest visibility build only checked for managed API. Physical iPhone pending. |
+| Linux and desktop host coverage | Open | Audit pending | OpenTK native integration pending | Managed assembly availability alone does not establish World3D rendering. |
+| React World3D | Open | — | — | React exports SkiaModel3D and SkiaScene3D. No World3D export found in reviewed index. |
+
+## Evidence map
+
+- World3D API · Rust drawnui-add3d/src/world.rs and src/world modules. C# [World3DGl.cs](../src/SharedAdd3d/World3DGl.cs) and [SkiaWorld3D.cs](../src/SharedAdd3d/SkiaWorld3D.cs).
+- Model and Scene · Rust src/layer.rs and src/render. C# [Finishes3D](../src/SharedAdd3d/Finishes3D.cs), [PostChain3D](../src/SharedAdd3d/PostChain3D.cs) and [scene composition](../src/SharedAdd3d/SkiaScene3D.Spatial.cs).
+- Examples · Rust drawnui-add3d/examples/coast. C# [Isles](../src/Shared/Samples/Isles). Review actual sample code before promoting effects to library features.
+- Checks · 157 Rust tests passed. 393 public World3D signatures matched in 14 managed builds with Apple feature enabled. These counts cover API shape and selected tests, not full runtime parity.
