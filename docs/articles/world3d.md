@@ -122,17 +122,31 @@ r.density = Some(Density3D { pixels_per_point: 1.65, pixel_budget: 1_300_000 });
 
 These numbers are an example, not a recommendation; pick yours for your scene. Setting it to `null` / `None` turns it off.
 
-### A quality slider players understand
+### Min and Max resolution controls
 
-Our samples give players one range slider, Min and Max, and nothing else:
+Use one range slider for scene resolution. Keep HUD at native resolution. Apply edits immediately and preserve other preset settings. Your app synchronizes controls and renderer settings. World3D does not move sliders for you.
 
-- Min at 100% means full resolution, adaptive off. Max follows it to 100%.
-- Min below Max lets the picture adapt between the two.
-- Min equal to Max below 100% holds a fixed resolution, for example 70%.
-- Dragging one end past the other moves the other end along.
-- Each quality preset remembers its own range.
+| Player action | What your app does |
+| --- | --- |
+| Set Min to 100% or switch Adaptive off | Remember last adaptive range for this preset. Set both bounds to 100% and render at native resolution. |
+| Lower Min from 100% | Leave Max at 100%. Resume adaptation as soon as Min falls below Max. |
+| Drag either bound past its partner | Last edit wins. Move opposite bound to match and clamp current scale immediately. |
+| Set both bounds to 70% | Show **Fixed 70%**. Equal bounds below 100% pin scene scale. Only 100/100 means native **Off**. |
+| Reopen range | Resume previous Auto or manual FPS target. |
 
-The slider is your app's UI: the library doesn't keep these values in sync for you. When it means "full resolution", make sure the engine really draws at full size. In .NET set `AdaptiveResolution = false` and keep the global `RenderScale` at 1. In Rust clear the frame-time target and set the scale back to 1.
+An Adaptive toggle is optional. If provided, switching it on restores last non-pinned range for current preset, falling back to preset adaptive defaults. Ultra starts at 100/100. Lower Min to unlock it. Keep current bounds, last non-pinned range and FPS choice separately for each preset.
+
+Use `Density3D` only when Min is below Max.
+
+# [.NET](#tab/net)
+
+For native **Off**, set `AdaptiveResolution = false` and global `RenderScale = 1`. Set both sliders to 100% yourself. Disabling adaptive resolution bypasses `MinimumScale` and `MaximumScale`. For **Fixed 70%**, keep `AdaptiveResolution = true`, set both bounds to `0.70f` and clear `Density`. Restore preset density when range opens again.
+
+# [Rust](#tab/rust)
+
+For native **Off**, set `world.resolution.target_ms = None` and `world.resolution.scale = 1.0`. Clearing target alone freezes current scale, which may still be below native resolution.
+
+---
 
 ## Where it runs
 
