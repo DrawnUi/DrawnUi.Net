@@ -122,6 +122,18 @@ r.density = Some(Density3D { pixels_per_point: 1.65, pixel_budget: 1_300_000 });
 
 These numbers are an example, not a recommendation; pick yours for your scene. Setting it to `null` / `None` turns it off.
 
+### A quality slider players understand
+
+Our samples give players one range slider, Min and Max, and nothing else:
+
+- Min at 100% means full resolution, adaptive off. Max follows it to 100%.
+- Min below Max lets the picture adapt between the two.
+- Min equal to Max below 100% holds a fixed resolution, for example 70%.
+- Dragging one end past the other moves the other end along.
+- Each quality preset remembers its own range.
+
+The slider is your app's UI: the library doesn't keep these values in sync for you. When it means "full resolution", make sure the engine really draws at full size. In .NET set `AdaptiveResolution = false` and keep the global `RenderScale` at 1. In Rust clear the frame-time target and set the scale back to 1.
+
 ## Where it runs
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
