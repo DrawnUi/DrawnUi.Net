@@ -11,6 +11,8 @@
     <link rel="icon" href="favicon.ico" />
     <meta name="theme-color" content="#0E1018" />
     <style>
+        html,body,canvas,.loader,.loader * { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+
         /* The canvas fills the window: every wrapper down to the canvas gets the full height. */
         html, body { margin: 0; height: 100%; overflow: hidden; background: #0E1018; }
         #app, .drawn-host { height: 100%; display: flex; flex-direction: column; }

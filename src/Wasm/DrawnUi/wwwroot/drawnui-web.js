@@ -462,6 +462,7 @@ export function applyGestureStyle(elementId, lock) {
         return;
     }
 
+    Object.assign(el.style, { userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none', webkitTapHighlightColor: 'transparent' });
     _shareInput = !lock;
     detachTouchSharing();
     if (lock) {
@@ -478,8 +479,6 @@ export function applyGestureStyle(elementId, lock) {
     }
 
     if (lock) {
-        el.style.userSelect = 'none';
-        el.style.webkitUserSelect = 'none';
         document.documentElement.style.overscrollBehavior = 'none';
         document.body.style.overscrollBehavior = 'none';
 
@@ -488,8 +487,6 @@ export function applyGestureStyle(elementId, lock) {
         _gestureGuardHandler = e => e.preventDefault();
         el.addEventListener('touchmove', _gestureGuardHandler, { passive: false });
     } else {
-        el.style.userSelect = '';
-        el.style.webkitUserSelect = '';
         document.documentElement.style.overscrollBehavior = '';
         document.body.style.overscrollBehavior = '';
         detachGestureGuard();
