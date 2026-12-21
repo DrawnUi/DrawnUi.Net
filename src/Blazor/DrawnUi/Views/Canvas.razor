@@ -116,8 +116,8 @@
         outline: none;
     }
 
-    /* the keyboard focus ring of controls */
-    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):focus-visible {
+    /* the keyboard focus ring of controls; a control focused by a tap or a click shows no ring until a key is pressed */
+    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):not([data-pointer-focus]):focus-visible {
         outline: 3px solid rgba(0, 103, 244, 0.85);
         outline-offset: 1px;
         border-radius: 3px;
@@ -176,6 +176,7 @@
                 <div @key="node.Id"
                      @ref="_a11yElements[node.Id]"
                      data-a11y-id="@node.Id"
+                     data-pointer-focus="@(ReferenceEquals(node.Source, _pointerFocus) ? "true" : null)"
                      role="@node.Role"
                      aria-label="@node.Label"
                      title="@node.Hint"
@@ -1102,6 +1103,12 @@
     // (ArrowsStartKeyboardNavigation); the overlay then moves the browser focus to that node
     private void OnArrowStartsNavigation(object? sender, InputKey key)
     {
+        // a key: the keyboard drives now, the control a tap focused shows its ring again
+        if (_pointerFocus != null)
+        {
+            _pointerFocus = null;
+            _ = InvokeAsync(StateHasChanged);
+        }
         if (!KeyboardManager.IsKeyForOtherElement && HasNoKeyboardFocus && ArrowStartsNavigation(key) is { } forward)
             AccessibilityManager.FocusFirstTabStop(forward, (float)RenderingScale);
     }
@@ -1210,10 +1217,13 @@
         await Task.Delay(1);
         if (!ReferenceEquals(FocusedChild, node) || ReferenceEquals(_a11yDomFocus, node))
             return;
+        _pointerFocus = node;
         _pendingA11yFocusId = node.AccessibilityId;
         _accessibilityNodes = AccessibilityManager.Snapshot;
         await InvokeAsync(StateHasChanged);
     }
+
+    private ISkiaAccessibilityNode? _pointerFocus; // focused by a tap or click: no focus ring until a key is pressed
 
     // the focused overlay element is the canvas keyboard focus: scroll bars around it stay visible
     private void OnA11yFocus(AccessibilityNode node)
