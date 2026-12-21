@@ -241,8 +241,9 @@ public class SkiaWorld3D : SkiaControl
                 ? World.SampleDensityResolution(hz, ms, rw, rh, (float)Math.Max(.01, RenderingScale) * rw / w,
                     density, MinimumScale, MaximumScale)
                 : World.SampleResolution(hz, ms, MinimumScale, MaximumScale);
-            rw = Math.Max(1,(int)MathF.Round(rw*CurrentScale));
-            rh = Math.Max(1,(int)MathF.Round(rh*CurrentScale));
+            // Match Rust f32::round for half-pixel dimensions (2622 × .75 → 1967).
+            rw = Math.Max(1,(int)MathF.Round(rw*CurrentScale, MidpointRounding.AwayFromZero));
+            rh = Math.Max(1,(int)MathF.Round(rh*CurrentScale, MidpointRounding.AwayFromZero));
         }
         else { CurrentScale = 1; lastSample = 0; }
         return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);

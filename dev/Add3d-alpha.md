@@ -2,7 +2,9 @@
 
 [Feature register](Add3d-features.md) · [Searchable view](Add3d-features.html)
 
-2026-12-21 · Checkpoint 3. Density3D opt-in. Windows bridge checked 1×, 3× and 3.5× inputs. Blazor Isles initial scene viewports were 1280×720 on 1280×720, 1520×855 on 1920×1080, and 1442×663 on 2622×1206 (Chrome forced 3× device scale). GL errors 0. Android ARM64 bridge built. Physical Android and Apple checks for density remain open.
+2026-12-21 · Checkpoint 3. Density3D opt-in. Windows bridge checked 1×, 3× and 3.5× inputs. Blazor Isles initial scene viewports were 1280×720 on 1280×720, 1520×855 on 1920×1080, and 1442×663 on 2622×1206 (Chrome forced 3× device scale). GL errors 0. Android ARM64 bridge built. Physical Android and C# iPhone density checks remain open.
+
+2026-12-21 · Checkpoint 5. Native Mac Coast and C# Isles rendered 1520×855 on 2304×1296 Retina. Mac hosted C# at simulated 2622×1206, 3× scale started at 1442×663 and recovered to 1681×773. Global RenderScale 0.8 preserved initial size. At 75% pin, rounding half pixels away from zero gives 1967×905 to match Rust. Blazor regression check on 2670×1230 canvas changed 1468×676 to 1469×677 at 55%. Physical iPhone Rust Coast started at 1442×663 on 2622×1206 with 25–100% bounds. No sustained performance claim during thermal throttling.
 
 2026-12-21 · Checkpoint 3. Auto targets half host refresh. WPF smoke exercised Rust controller through C# bridge at simulated 60/90/120/144 Hz, including recovery. Blazor Isles under injected delay stepped 3D viewport from 1200×720 through 1080×648 and 960×576 to 840×504, keeping canvas size and GL error 0. Android and Apple device checks for this change remain open.
 
