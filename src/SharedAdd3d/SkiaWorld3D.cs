@@ -5,8 +5,57 @@ using System.Threading;
 using System.Threading.Tasks;
 using DrawnUi.Draw;
 using SkiaSharp;
+#if BROWSER
+using System.Runtime.InteropServices.JavaScript;
+#endif
 
 namespace DrawnUi.Add3d;
+
+#if BROWSER
+// Observe display callbacks independently of scene updates, as in Rust web host.
+internal static partial class WorldDisplay
+{
+    [JSImport("globalThis.requestAnimationFrame")]
+    private static partial double Next([JSMarshalAs<JSType.Function<JSType.Number>>] Action<double> callback);
+    static readonly double[] intervals = new double[30];
+    static readonly Action<double> callback = Tick;
+    static int count;
+    static double previous = -1;
+    internal static float Hz { get; private set; } = 60;
+    static WorldDisplay() => Next(callback);
+    static void Tick(double time)
+    {
+        if (previous >= 0) intervals[count++] = time - previous;
+        previous = time;
+        if (count < intervals.Length) { Next(callback); return; }
+        Array.Sort(intervals);
+        double hz = 1000 / intervals[count / 2];
+        if (hz is >= 20 and <= 1000) Hz = (float)hz;
+    }
+}
+#elif WPF
+internal static class WorldDisplay
+{
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern IntPtr GetDC(IntPtr hwnd);
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern int ReleaseDC(IntPtr hwnd, IntPtr dc);
+    [System.Runtime.InteropServices.DllImport("gdi32.dll")]
+    static extern int GetDeviceCaps(IntPtr dc, int index);
+    internal static readonly float Hz = PrimaryRefresh();
+    static float PrimaryRefresh()
+    {
+        var dc = GetDC(IntPtr.Zero);
+        if (dc == IntPtr.Zero) return 60;
+        try
+        {
+            int hz = GetDeviceCaps(dc, 116); // VREFRESH
+            return hz > 1 ? hz : 60;
+        }
+        finally { ReleaseDC(IntPtr.Zero, dc); }
+    }
+}
+#endif
 
 /// <summary>World3D hosted in accelerated DrawnUI canvas. Link native World3D before use.
 /// Build runs on canvas render thread. Frame updates transforms in registration order before drawing.</summary>
@@ -18,6 +67,23 @@ public class SkiaWorld3D : SkiaControl
 #else
     public Action<SkiaWorld3D, float>? Frame { get; set; }
 #endif
+    /// <summary>Scale 3D only. Auto targets half display refresh, without limiting presentation.</summary>
+    public bool AdaptiveResolution { get; set; }
+    /// <summary>Override when host knows current monitor or measured browser refresh.</summary>
+    public float? DisplayRefreshHz { get; set; }
+    public float MinimumScale { get; set; } = .55f;
+    public float MaximumScale { get; set; } = 1f;
+    public float CurrentScale { get; private set; } = 1f;
+    long lastSample;
+    static float HostRefreshHz()
+    {
+#if WPF || BROWSER
+        return WorldDisplay.Hz;
+#else
+        float hz = Super.RefreshRate;
+        return float.IsFinite(hz) && hz > 0 ? hz : 60;
+#endif
+    }
     bool appliedVisibility;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
     public float? VisibilityDistance { get; set; }
@@ -152,6 +218,7 @@ public class SkiaWorld3D : SkiaControl
             appliedVisibility = false;
             context = gr;
             start = frameTimeNanos;
+            lastSample = 0;
         }
         float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
@@ -161,7 +228,16 @@ public class SkiaWorld3D : SkiaControl
             World.VisibilityDistance = VisibilityDistance;
             appliedVisibility = VisibilityDistance.HasValue;
         }
-        if(!Prepared(World,rw,rh))return null;
+        if(!Prepared(World,rw,rh)) { lastSample = 0; return null; }
+        if (AdaptiveResolution)
+        {
+            float ms = lastSample > 0 && frameTimeNanos > lastSample ? (frameTimeNanos-lastSample)*1e-6f : 0;
+            lastSample = frameTimeNanos;
+            CurrentScale = World.SampleResolution(DisplayRefreshHz ?? HostRefreshHz(), ms, MinimumScale, MaximumScale);
+            rw = Math.Max(1,(int)MathF.Round(rw*CurrentScale));
+            rh = Math.Max(1,(int)MathF.Round(rh*CurrentScale));
+        }
+        else { CurrentScale = 1; lastSample = 0; }
         return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
     }
 

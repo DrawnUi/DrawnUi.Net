@@ -182,6 +182,23 @@ public sealed unsafe class World3DGl : IDisposable
     }
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_adaptive_v1(ulong id,float hz,float milliseconds,float minimum,float maximum);
+
+    /// <summary>Feed one frame interval to Rust Auto. Zero resets to maximum.
+    /// Multiply render dimensions by returned scale once. Target is half display Hz.</summary>
+    public float SampleResolution(float refreshHz, float frameMilliseconds, float minimum = .55f, float maximum = 1f)
+    {
+        Check();
+        if (!float.IsFinite(refreshHz) || refreshHz <= 0) throw new ArgumentOutOfRangeException(nameof(refreshHz));
+        if (!float.IsFinite(frameMilliseconds) || frameMilliseconds < 0) throw new ArgumentOutOfRangeException(nameof(frameMilliseconds));
+        if (!(minimum >= .25f && minimum <= 1)) throw new ArgumentOutOfRangeException(nameof(minimum));
+        if (!(maximum >= minimum && maximum <= 1)) throw new ArgumentOutOfRangeException(nameof(maximum));
+        uint result = dui_world_adaptive_v1(_id,refreshHz,frameMilliseconds,minimum,maximum);
+        if (result == 0) throw new InvalidOperationException("World3D adaptive controller unavailable.");
+        return BitConverter.UInt32BitsToSingle(result);
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_visibility_v1(ulong id, float distance);
     float? _visibilityDistance;
     /// <summary>Cap view depth for main and reflected scenery. Null restores camera range.</summary>

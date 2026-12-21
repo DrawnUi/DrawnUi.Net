@@ -15,9 +15,10 @@ namespace WorldSmoke;
     MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
-    internal static bool Reflections, Combined, Lod, Pace, Fallback, Visibility;
+    internal static bool Reflections, Combined, Lod, Pace, Fallback, Visibility, Adaptive;
     protected override void OnCreate(Android.OS.Bundle state)
     {
+        Adaptive=Intent?.GetBooleanExtra("adaptive",false)==true;
         Visibility=Intent?.GetBooleanExtra("visibility",false)==true;
         Fallback=Intent?.GetBooleanExtra("fallback",false)==true;
         Reflections=Intent?.GetBooleanExtra("reflections",false)==true;
@@ -76,6 +77,7 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
                 }
             }
         };
+        scene.AdaptiveResolution=MainActivity.Adaptive;
         var ready=scene.WarmUpAsync();
         // Capture render-thread callback intervals separately from SurfaceFlinger.
         // Record timestamps only during measurement. Sort and log after last sample.
@@ -84,6 +86,13 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
         int frames=0;
         var canvas=new Canvas { RenderingMode=RenderingModeType.Accelerated, Content=scene };
         scene.Frame=(s,t)=>{
+            if (MainActivity.Adaptive)
+            {
+                if (ready.IsCompletedSuccessfully && ++frames is 20 or 60 or 120)
+                    Android.Util.Log.Info("WorldSmoke", $"adaptive={frames} Hz={Super.RefreshRate} scale={s.CurrentScale} {s.World!.Stats}");
+                s.Update();
+                return;
+            }
             if (MainActivity.Visibility)
             {
                 if (ready.IsCompletedSuccessfully)

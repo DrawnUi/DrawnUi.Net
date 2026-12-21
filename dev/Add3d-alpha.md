@@ -1,6 +1,8 @@
-# Add3D Alpha readiness · 2026-12-20
+# Add3D Alpha readiness · 2026-12-21
 
 [Feature register](Add3d-features.md) · [Searchable view](Add3d-features.html)
+
+2026-12-21 · Checkpoint 3. Auto targets half host refresh. WPF smoke exercised Rust controller through C# bridge at simulated 60/90/120/144 Hz, including recovery. Blazor Isles under injected delay stepped 3D viewport from 1200×720 through 1080×648 and 960×576 to 840×504, keeping canvas size and GL error 0. Android and Apple device checks for this change remain open.
 
 **Decision — hold cross-platform Alpha.** Windows and web are development previews. Successful compilation does not establish native loading, backend dispatch or feature equivalence.
 
@@ -12,7 +14,7 @@
 | --- | --- | --- | --- |
 | 1 | Branches and repeatable builds | 8 conflicts resolved. [Rust](https://github.com/DrawnUi/DrawnUi.Rust/tree/add3d-alpha) and [.NET](https://github.com/DrawnUi/DrawnUi.Net/tree/add3d-alpha) fetched and integrated on Mac. Windows WPF smoke passed. | Closed for Windows integration baseline. Clean Rust 964107c passed 149 tests and clean .NET f7b6f941f ran WPF with rebuilt DLL, 217 colors and GL error 0. Other hosts tracked separately. |
 | 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
-| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 394 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
+| 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 409 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
 | **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Simulated fallback passed. Verify real device loss, EGL warning and MAUI presentation p95. |
 | **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. Visibility and parenting verified on M1 AppKit, Catalyst, iOS Simulator and iPhone 16 Pro. | Compare Metal and Vulkan pixels and timings. Verify Intel Mac, resizable desktop hosts, React and matched Three.js scenes. |
 

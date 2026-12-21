@@ -42,6 +42,17 @@ class Program
                 if(frames==8){
                     try {
                         // Test only. Never read pixels in normal presentation.
+                        foreach (float hz in new[]{60f,90f,120f,144f})
+                        {
+                            float scale = s.World.SampleResolution(hz,0);
+                            for(int i=0;i<16;i++) scale=s.World.SampleResolution(hz,2000f/hz);
+                            if(scale!=1) throw new Exception("Unexpected Auto downshift at target");
+                            for(int i=0;i<16;i++) scale=s.World.SampleResolution(hz,2800f/hz);
+                            if(scale>=1) throw new Exception("Missing Auto downshift");
+                            for(int i=0;i<192;i++) scale=s.World.SampleResolution(hz,1000f/hz);
+                            if(scale!=1) throw new Exception("Missing Auto recovery");
+                            Console.WriteLine($"Auto {hz}Hz: target {hz*.5f}, downshift and recovery passed");
+                        }
                         s.World.SetParent(1,0);
                         s.World.SetVisible(0,false);
                         s.World.Render(256,256,s.Camera,s.Transforms);
