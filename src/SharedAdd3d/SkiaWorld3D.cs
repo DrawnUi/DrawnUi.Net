@@ -71,6 +71,8 @@ public class SkiaWorld3D : SkiaControl
     public bool AdaptiveResolution { get; set; }
     /// <summary>Override when host knows current monitor or measured browser refresh.</summary>
     public float? DisplayRefreshHz { get; set; }
+    /// <summary>Opt into density-aware sizing while AdaptiveResolution is enabled.</summary>
+    public Density3D? Density { get; set; }
     public float MinimumScale { get; set; } = .55f;
     public float MaximumScale { get; set; } = 1f;
     public float CurrentScale { get; private set; } = 1f;
@@ -233,7 +235,12 @@ public class SkiaWorld3D : SkiaControl
         {
             float ms = lastSample > 0 && frameTimeNanos > lastSample ? (frameTimeNanos-lastSample)*1e-6f : 0;
             lastSample = frameTimeNanos;
-            CurrentScale = World.SampleResolution(DisplayRefreshHz ?? HostRefreshHz(), ms, MinimumScale, MaximumScale);
+            float hz = DisplayRefreshHz ?? HostRefreshHz();
+            // Global RenderScale already reduced rw/rh. Use matching point density.
+            CurrentScale = Density is { } density
+                ? World.SampleDensityResolution(hz, ms, rw, rh, (float)Math.Max(.01, RenderingScale) * rw / w,
+                    density, MinimumScale, MaximumScale)
+                : World.SampleResolution(hz, ms, MinimumScale, MaximumScale);
             rw = Math.Max(1,(int)MathF.Round(rw*CurrentScale));
             rh = Math.Max(1,(int)MathF.Round(rh*CurrentScale));
         }

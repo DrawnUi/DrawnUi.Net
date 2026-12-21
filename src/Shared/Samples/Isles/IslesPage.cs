@@ -14,7 +14,7 @@ public sealed partial class IslesPage : DrawnGame
 
 {
 
-    readonly SkiaWorld3D view = new() { AdaptiveResolution=true, VisibilityDistance=260, HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill,
+    readonly SkiaWorld3D view = new() { AdaptiveResolution=true, Density=new Density3D(1.65f, 1_300_000), MinimumScale=.25f, VisibilityDistance=260, HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill,
 
         Msaa=true, ScreenReflections=true, AccessibilityLabel="Island slalom. Steer with arrow keys or tap sides." };
 

@@ -9,6 +9,9 @@ using SkiaSharp;
 
 namespace DrawnUi.Add3d;
 
+/// <summary>Initial 3D pixels per logical point and adaptive recovery budget in scene pixels.</summary>
+public readonly record struct Density3D(float PixelsPerPoint, int PixelBudget);
+
 /// <summary>World3D programs only. Texture upload and host composition can still require first draw.</summary>
 public readonly record struct WorldShaderWarmup(int Ready,int Total,bool Parallel,bool Complete);
 
@@ -182,17 +185,44 @@ public sealed unsafe class World3DGl : IDisposable
     }
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_density_v1(ulong id, float hz, float milliseconds, float minimum, float maximum,
+        int width, int height, float renderingScale, float pixelsPerPoint, int pixelBudget);
+
+    /// <summary>Pass physical viewport size before adaptation. Zero ms reseeds from density.
+    /// Scale both dimensions once. Minimum wins if budget cannot accommodate it.</summary>
+    public float SampleDensityResolution(float refreshHz, float frameMilliseconds, int width, int height,
+        float renderingScale, Density3D density, float minimum = .25f, float maximum = 1f)
+    {
+        Check();
+        if (width <= 0) throw new ArgumentOutOfRangeException(nameof(width));
+        if (height <= 0) throw new ArgumentOutOfRangeException(nameof(height));
+        if (!float.IsFinite(renderingScale) || renderingScale <= 0) throw new ArgumentOutOfRangeException(nameof(renderingScale));
+        if (!float.IsFinite(density.PixelsPerPoint) || density.PixelsPerPoint <= 0 || density.PixelBudget <= 0)
+            throw new ArgumentOutOfRangeException(nameof(density));
+        ValidateSampling(refreshHz, frameMilliseconds, minimum, maximum);
+        uint result = dui_world_density_v1(_id, refreshHz, frameMilliseconds, minimum, maximum, width, height,
+            renderingScale, density.PixelsPerPoint, density.PixelBudget);
+        if (result == 0) throw new InvalidOperationException("World3D density controller unavailable.");
+        return BitConverter.UInt32BitsToSingle(result);
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_adaptive_v1(ulong id,float hz,float milliseconds,float minimum,float maximum);
+
+    static void ValidateSampling(float refreshHz, float frameMilliseconds, float minimum, float maximum)
+    {
+        if (!float.IsFinite(refreshHz) || refreshHz <= 0) throw new ArgumentOutOfRangeException(nameof(refreshHz));
+        if (!float.IsFinite(frameMilliseconds) || frameMilliseconds < 0) throw new ArgumentOutOfRangeException(nameof(frameMilliseconds));
+        if (!(minimum >= .25f && minimum <= 1)) throw new ArgumentOutOfRangeException(nameof(minimum));
+        if (!(maximum >= minimum && maximum <= 1)) throw new ArgumentOutOfRangeException(nameof(maximum));
+    }
 
     /// <summary>Feed one frame interval to Rust Auto. Zero resets to maximum.
     /// Multiply render dimensions by returned scale once. Target is half display Hz.</summary>
     public float SampleResolution(float refreshHz, float frameMilliseconds, float minimum = .55f, float maximum = 1f)
     {
         Check();
-        if (!float.IsFinite(refreshHz) || refreshHz <= 0) throw new ArgumentOutOfRangeException(nameof(refreshHz));
-        if (!float.IsFinite(frameMilliseconds) || frameMilliseconds < 0) throw new ArgumentOutOfRangeException(nameof(frameMilliseconds));
-        if (!(minimum >= .25f && minimum <= 1)) throw new ArgumentOutOfRangeException(nameof(minimum));
-        if (!(maximum >= minimum && maximum <= 1)) throw new ArgumentOutOfRangeException(nameof(maximum));
+        ValidateSampling(refreshHz, frameMilliseconds, minimum, maximum);
         uint result = dui_world_adaptive_v1(_id,refreshHz,frameMilliseconds,minimum,maximum);
         if (result == 0) throw new InvalidOperationException("World3D adaptive controller unavailable.");
         return BitConverter.UInt32BitsToSingle(result);

@@ -42,6 +42,14 @@ class Program
                 if(frames==8){
                     try {
                         // Test only. Never read pixels in normal presentation.
+                        var policy = new Density3D(1.65f, 1_300_000);
+                        foreach (var (width,height,dpr,expected) in new[]{
+                            (1280,720,1f,1f), (1920,1080,1f,.7918f), (2622,1206,3f,.55f), (2800,1260,3.5f,.47143f)})
+                        {
+                            float start = s.World.SampleDensityResolution(120,0,width,height,dpr,policy);
+                            if(Math.Abs(start-expected)>.001f) throw new Exception($"Incorrect density scale {start}");
+                            Console.WriteLine($"Density {width}x{height} at {dpr} => {start}");
+                        }
                         foreach (float hz in new[]{60f,90f,120f,144f})
                         {
                             float scale = s.World.SampleResolution(hz,0);

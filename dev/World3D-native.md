@@ -129,3 +129,27 @@ Register parent first. In Rust use `world.set_parent(child, Some(root))` or pass
 ### Adaptive target
 
 World3D adaptive resolution (add3d-alpha, matching bridge export `dui_world_adaptive_v1`). Auto targets 0.5 × host refresh across adaptive presets. 60/90/120 Hz give 30/45/60 FPS. Target guides internal 3D scaling without capping presentation. Keep app scale limits and fixed modes separate. Browser uses measured animation callbacks, so reported rate may differ from panel maximum. Unknown refresh defaults to 60 Hz. Rust `Resolution::auto_target_fps(hz)` gives target. Use `world.set_quality(Quality3D::default())` once for automatic quality, `Quality3D::Full` for fixed. Native iOS including iPad defaults to mobile, Mac Catalyst to desktop. C# hosted controls opt in with `view.AdaptiveResolution = true`, optional `view.DisplayRefreshHz` override (null restores host detection, WPF reads primary display at startup), `MinimumScale` / `MaximumScale` default 0.55 / 1. Read `CurrentScale` for diagnostics. Direct C# rendering calls `world.SampleResolution(refreshHz, frameMilliseconds, minimum, maximum)` once per rendered frame and multiplies both render dimensions by returned scale once. Pass 0 ms to reset to maximum. Bounds satisfy 0.25 ≤ minimum ≤ maximum ≤ 1. Avoid double scaling or sampling during shader preparation.
+
+
+### Density-aware resolution (Add3D Alpha)
+
+Opt in per adaptive preset. Example values below illustrate policy and do not set universal quality defaults.
+
+```rust
+use drawnui_add3d::world::Density3D;
+let r = &mut world.resolution;
+r.minimum = 0.25;
+r.maximum = 1.0;
+r.density = Some(Density3D { pixels_per_point: 1.65, pixel_budget: 1_300_000 });
+```
+
+```csharp
+view.AdaptiveResolution = true;
+view.MinimumScale = .25f;
+view.MaximumScale = 1f;
+view.Density = new Density3D(1.65f, 1_300_000);
+```
+
+Use physical 3D viewport dimensions before adaptation. Initial scale is min(1, target pixels per point / rendering scale, sqrt(pixel budget / viewport area)), within manual limits. Auto can recover above starting density up to pixel budget and Max. Min wins if it exceeds budget. Equal bounds pin scale. Changes in area, density or limits reseed sizing. No HUD scaling. Rust density replaces legacy reference and minimum pixel settings while active. Set after set_quality. Fixed modes ignore policy. Clear with None or null.
+
+Hosted controls read rendering scale. Direct Rust callers use r.update_viewport(width, height, rendering_scale) before r.sample(ms). Direct C# uses world.SampleDensityResolution(hz, ms, width, height, renderingScale, policy, minimum, maximum) with matching dui_world_density_v1 bridge. Use 0 ms to restart and multiply dimensions by returned scale once. With global RenderScale below 1, pass already scaled dimensions and matching pixels per point. Automatic GPU budget calibration remains separate.
