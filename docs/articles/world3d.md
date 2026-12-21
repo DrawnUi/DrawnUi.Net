@@ -79,7 +79,7 @@ The camera keeps its own far setting, and the shorter of the two wins.
 
 ## Where it runs
 
-In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, and on a Mac and the iPhone simulator.
+In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
 
 On Android, World3D needs a Vulkan canvas (`UseVulkan = true`). Plan a 2D screen for phones that don't have one.
 
