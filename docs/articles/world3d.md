@@ -77,6 +77,26 @@ world.visibility_distance = None; // later: back to the camera's own range
 
 The camera keeps its own far setting, and the shorter of the two wins.
 
+## Steady on any screen
+
+A detailed world can be too much for a phone at full resolution. World3D can lower the resolution of the 3D picture, only as much as needed, to keep the motion steady. Your DrawnUI controls on top stay sharp. It aims at half the screen's refresh rate: 30 frames per second on a 60 Hz screen, 60 on a 120 Hz one.
+
+# [.NET](#tab/net)
+
+```csharp
+var view = new SkiaWorld3D { AdaptiveResolution = true };
+```
+
+# [Rust](#tab/rust)
+
+```rust
+world.set_quality(Quality3D::default());   // Quality3D::Full keeps full resolution
+```
+
+---
+
+In .NET, `MinimumScale` and `MaximumScale` (0.55 and 1 by default) set how far it may go, and `CurrentScale` tells you where it is now. Apps that draw World3D themselves call `world.SampleResolution(refreshHz, frameMilliseconds, minimum, maximum)` once per frame and scale their render size by the result, once.
+
 ## Where it runs
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
