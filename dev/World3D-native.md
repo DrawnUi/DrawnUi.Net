@@ -77,7 +77,7 @@ For a distribution smoke test, run the combined World3D scene in a package-only 
 
 For a plain `net10.0` app targeting `osx-arm64`, reference **DrawnUi.Net.World3D.Metal**. The package depends on DrawnUi.Net and SkiaSharp.NativeAssets.macOS. It carries the Rust bridge at `runtimes/osx-arm64/native/libdrawnui_add3d.dylib`. No Apple workload, Catalyst slice, manual native copy or rendering define is needed by the app.
 
-The host supplies a Metal-backed SkiaSharp `GRContext` and the same device and command queue to `new World3DGl(gr, device, queue)`. Keep them alive through world disposal. Render and dispose on the creating thread. Consume the borrowed GPU image before another render or disposal. The host owns window presentation. See `src/Net/Tests/World3DMetalSmoke/Program.cs` for context setup, warm-up, drawing and readback.
+The host supplies a Metal-backed SkiaSharp `GRContext` and the same device and command queue to `new World3DGl(gr, device, queue)`. Keep them alive through world disposal. Render and dispose on the creating thread. Consume the borrowed GPU image before another render or disposal. The host owns window presentation. See `src/Net/Tests/World3DMetalSmoke/Program.cs` for context setup, warm-up, drawing and readback. The accompanying `MetalWindow.cs` presents the borrowed image through an AppKit window and a CAMetalLayer on the same queue.
 
 This package covers the direct World3D API. The OpenTK window uses OpenGL. Keep the OpenTK add-on separate because both assemblies define shared 3D types. The desktop package supplies no OpenTK window adapter, SkiaWorld3D control or Model/Scene renderer. The source smoke host adds the control and Isles through shared sources.
 
@@ -105,14 +105,17 @@ dotnet pack src/Net/DrawnUi/DrawnUi.Net.csproj -c Release -o "$FEED" -p:Version=
 dotnet pack src/Net/Addons/DrawnUi.Net.World3D.Metal -c Release -o "$FEED" \
   -p:Version="$VERSION" -p:Add3DWorldOsxArm64="$BRIDGE"
 APP="$(mktemp -d)"
-cp src/Net/Tests/World3DMetalSmoke/*.csproj src/Net/Tests/World3DMetalSmoke/Program.cs "$APP/"
+cp src/Net/Tests/World3DMetalSmoke/*.csproj src/Net/Tests/World3DMetalSmoke/*.cs "$APP/"
 cd "$APP"
 dotnet build -c Release -r osx-arm64 -p:WorldMetalPackageVersion="$VERSION" \
   -p:NuGetAudit=false --source "$FEED" --source "$DEPS" --packages "$APP/packages"
 MTL_DEBUG_LAYER=1 ./bin/Release/net10.0/osx-arm64/World3DMetalSmoke "$APP/frame.png"
+MTL_DEBUG_LAYER=1 ./bin/Release/net10.0/osx-arm64/World3DMetalSmoke --window
 ```
 
-Verified on Apple M1 with macOS 27.2.1, macOS SDK 26.5, rustc 1.94.1, .NET SDK 10.0.404, C# compiler 5.9.0-1.26529.119 and CoreCLR 10.0.15. The 480×320 combined test reads back six frames each with MSAA enabled and disabled. Both modes reported 10/10 shaders ready, 396 triangles, two shadow batches, one screen batch and two planar batches. The test also checks cubemap coverage, pass reset and the 384-to-12 triangle LOD transition with hysteresis and clear. This is offscreen validation on arm64 only.
+Verified on Apple M1 with macOS 27.2.1, macOS SDK 26.5, rustc 1.94.1, .NET SDK 10.0.404, C# compiler 5.9.0-1.26529.119 and CoreCLR 10.0.15. The 480×320 combined test reads back six frames each with MSAA enabled and disabled. Both modes reported 10/10 shaders ready, 396 triangles, two shadow batches, one screen batch and two planar batches. The test also checks cubemap coverage, pass reset and the 384-to-12 triangle LOD transition with hysteresis and clear. The combined workload and LOD checks run offscreen.
+
+The separate `--window` check uses a 640×400 point AppKit window on macOS arm64. It shows a near and far cube, caps visibility at 5 world units, then resets the cap to `null`. The orange cube should disappear and return while the green cube stays visible. Each stage lasts four seconds. The host checks for 2, 1 and 2 visible draws with `Camera.Far` fixed at 100. The offscreen check also samples the corresponding pixels.
 
 ## Android Vulkan
 

@@ -30,6 +30,9 @@ public sealed partial class IslesPage
             if (queue == 0) throw new InvalidOperationException("No Metal queue.");
             using var backend = new GRMtlBackendContext { DeviceHandle = device, QueueHandle = queue };
             using var gr = GRContext.CreateMetal(backend) ?? throw new InvalidOperationException("No Skia Metal context.");
+            bool windowed = args.Contains("--window");
+            CheckVisibility(gr, device, queue, windowed);
+            if (windowed) return;
             CheckLod(gr, device, queue);
             CheckCombined(gr, device, queue, args.FirstOrDefault());
 #if !WORLD3D_PACKAGE_TEST
@@ -43,6 +46,65 @@ public sealed partial class IslesPage
             Release(queue, sel_registerName("release"));
             Release(device, sel_registerName("release"));
             objc_autoreleasePoolPop(pool);
+        }
+    }
+
+    // Two equal screen-size cubes at depths 3 and 9. Only the far cube should disappear.
+    static void CheckVisibility(GRContext gr, nint device, nint queue, bool windowed)
+    {
+        using var world = new World3DGl(gr, device, queue);
+        var camera = new Camera3D(Vector3.Zero, -Vector3.UnitZ, 50, .05f, 100);
+        world.Add(Mesh3D.Cuboid(.6f,.6f,.6f), new(.05f,.75f,.35f));
+        world.Add(Mesh3D.Cuboid(1.8f,1.8f,1.8f), new(.95f,.16f,.03f));
+        world.SetLighting(new(-1,.8f,1), new(3f), new(.3f), new(.2f), new(.03f,.05f,.10f));
+        Matrix4x4[] poses = [Matrix4x4.CreateTranslation(-.34f,0,-3), Matrix4x4.CreateTranslation(1.02f,0,-9)];
+        int last = -1;
+        SKImage Draw(int step, int width, int height)
+        {
+            world.VisibilityDistance = step == 1 ? 5f : null;
+            var image = world.Render(width, height, camera, poses);
+            var stats = world.Stats;
+            ulong expected = step == 1 ? 1UL : 2UL;
+            if (!image.IsTextureBacked || camera.Far != 100 || stats.Visible != expected ||
+                stats.Batches != expected || stats.Triangles != 12 * expected)
+                throw new InvalidOperationException($"Visibility step {step} far={camera.Far} {stats}");
+            if (last != step)
+                Console.WriteLine($"Visibility step {step} far={camera.Far} {width}x{height} {stats}");
+            last = step;
+            return image;
+        }
+
+        if (windowed)
+        {
+            using var host = new MetalWindow(device);
+            var timer = new System.Diagnostics.Stopwatch();
+            int phase = 0;
+            host.Run(gr, queue, (width, height) =>
+            {
+                if (timer.Elapsed.TotalSeconds >= 4)
+                {
+                    phase++;
+                    timer.Reset();
+                }
+                if (phase == 3) return null;
+                var image = Draw(phase, width, height);
+                timer.Start();
+                return image;
+            });
+            if (last != 2) throw new InvalidOperationException("Window closed before reset.");
+            return;
+        }
+
+        SKColor far = default;
+        for (int step = 0; step < 3; step++)
+        {
+            using var raster = Draw(step, 640, 400).ToRasterImage();
+            using var pixels = raster.PeekPixels();
+            var bg = pixels.GetPixelColor(0, 0);
+            var right = pixels.GetPixelColor(369, 200);
+            if (step == 0) far = right;
+            if (far == bg || pixels.GetPixelColor(271, 200) == bg || right != (step == 1 ? bg : far))
+                throw new InvalidOperationException($"Unexpected visibility pixels at step {step}.");
         }
     }
 
