@@ -283,6 +283,21 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_visible_v1(ulong id,int index,uint enabled);
 
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_parent_v1(ulong id,int index,int parent);
+
+    /// <summary>Attach copy to an earlier copy, or pass null to detach. Child keeps its
+    /// local matrix and inherits parent transform and visibility. Call on render thread.</summary>
+    public void SetParent(int index,int? parent)
+    {
+        Check();
+        if((uint)index >= (uint)Count) throw new ArgumentOutOfRangeException(nameof(index));
+        if(parent.HasValue && (uint)parent.Value >= (uint)index)
+            throw new ArgumentOutOfRangeException(nameof(parent),"Register parent before child.");
+        if(dui_world_parent_v1(_id,index,parent??-1)==0)
+            throw new InvalidOperationException("World3D rejected parent change.");
+    }
+
     /// <summary>Hide or show one registered copy without changing its transform slot.</summary>
     public void SetVisible(int index,bool visible)
     {

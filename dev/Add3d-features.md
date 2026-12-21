@@ -16,9 +16,9 @@ Use this register to answer what exists, where it works and what is missing. For
 | Feature | Stage | Rust | C# | Evidence and limits |
 |---|---|---|---|---|
 | Scene construction | Alpha | World3D, Mesh3D | SkiaWorld3D, World3DGl.Add | Coast and Isles. Upload geometry once and update poses. |
-| Node hierarchy | Alpha | World3D.add with parent | — | Rust scene graph. Full general hierarchy API remains a .NET gap. |
+| Node hierarchy | Alpha | World3D.add, group, set_parent | World3DGl.SetParent | Register parent first. Isles hull carries child meshes. Transform-only groups still Rust-only. |
 | Camera | Alpha | Camera3D | SkiaWorld3D.Camera | Perspective on both. Do not assume all Rust projection options are exposed. |
-| Visibility distance | Local | visibility_distance, render_camera | SkiaWorld3D.VisibilityDistance, World3DGl.VisibilityDistance | Main depth and bounded sea mirror culling. None or null resets. No automatic fog, LOD, shadow or probe distance change. WPF, Blazor, MAUI Vulkan and Coast 134 checked. |
+| Visibility distance | Alpha | visibility_distance, render_camera | SkiaWorld3D.VisibilityDistance, World3DGl.VisibilityDistance | Main depth and bounded sea mirror culling. None or null resets. No automatic fog, LOD, shadow or probe distance change. WPF, Blazor, MAUI Vulkan, M1 desktop, Catalyst, iOS Simulator and Coast 134 checked. |
 | Distance LOD | Alpha | Node.set_distant_lod | SetDistantLod, ClearDistantLod | Coast vehicles and bridge. Android MAUI Vulkan fixture 396 → 24 → 396 triangles. App chooses meshes and transition distances. |
 | Mesh visibility and copies | Alpha | Node.visible, instanced batches | SetVisible, Add, Transforms | Hidden LOD templates supported. Device budgets depend on content. |
 | Adaptive resolution | Alpha | set_quality, Quality3D | Host controls render size | Rust animated control adapts before target allocation. C# hosts own resolution policy. |
@@ -85,7 +85,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Browser WebGL2 | Alpha | Coast | Blazor and standalone Wasm | Both browser hosts exercised. Visibility measured in Blazor Isles at 260 with configured far 500. |
 | Windows x64 | Alpha | OpenGL | WPF, MAUI Windows, OpenTK | WPF visibility and reset passed. ARM64 runtime and distribution open. |
 | Android Vulkan | Alpha | WorldCheck | MAUI 9 and 10 | BV8800. Visibility verified on .NET 10. Real device loss and frame pacing remain open. |
-| Apple Metal | Alpha | M1 Coast reported | Atelier, iOS simulator and Catalyst reported | Earlier Mac evidence. Latest visibility build only checked for managed API. Physical iPhone pending. |
+| Apple Metal | Alpha | M1 Coast reported | AppKit, Catalyst, iOS Simulator | Visibility draws 2 → 1 → 2 on all 3. Fixed-size AppKit window presented on M1. Physical iPhone and Intel Mac pending. |
 | Linux and desktop host coverage | Open | Audit pending | OpenTK native integration pending | Managed assembly availability alone does not establish World3D rendering. |
 | React World3D | Open | — | — | React exports SkiaModel3D and SkiaScene3D. No World3D export found in reviewed index. |
 
@@ -94,4 +94,4 @@ Use this register to answer what exists, where it works and what is missing. For
 - World3D API · Rust drawnui-add3d/src/world.rs and src/world modules. C# [World3DGl.cs](../src/SharedAdd3d/World3DGl.cs) and [SkiaWorld3D.cs](../src/SharedAdd3d/SkiaWorld3D.cs).
 - Model and Scene · Rust src/layer.rs and src/render. C# [Finishes3D](../src/SharedAdd3d/Finishes3D.cs), [PostChain3D](../src/SharedAdd3d/PostChain3D.cs) and [scene composition](../src/SharedAdd3d/SkiaScene3D.Spatial.cs).
 - Examples · Rust drawnui-add3d/examples/coast. C# [Isles](../src/Shared/Samples/Isles). Review actual sample code before promoting effects to library features.
-- Checks · 157 Rust tests passed. 393 public World3D signatures matched in 14 managed builds with Apple feature enabled. These counts cover API shape and selected tests, not full runtime parity.
+- Checks · 158 Rust tests passed. 394 public World3D signatures matched in 14 managed builds with Apple feature enabled. These counts cover API shape and selected tests, not full runtime parity.

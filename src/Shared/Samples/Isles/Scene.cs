@@ -32,6 +32,8 @@ public sealed partial class IslesPage
         boat=w.Count;
         Runabout(w);
         marker=w.Count;
+        // First hull panel carries boat pose. Other parts stay in hull-local space.
+        for(int i=boat+1;i<marker;i++)w.SetParent(i,boat);
         w.Add(Mesh3D.LatheSmooth([(0f,-.78f),(.37f,-.78f),(.39f,-.5f),(.32f,-.33f),(.155f,.49f),(.15f,.69f),(.12f,.73f),(0f,.73f)],40),new(.82f,.047f,.006f),12,roughness:.37f,coat:.46f);
         w.Add(Mesh3D.LatheSmooth([(.262f,-.12f),(.209f,.12f)],40),Cream,12);
         w.Add(Mesh3D.LatheSmooth([(.31f,-.115f),(.424f,-.09f),(.434f,.08f),(.32f,.11f)],40),Dark,12);
@@ -114,7 +116,8 @@ public sealed partial class IslesPage
         m[water]=At(0,0,(distance+time*.42f)%10);
         var hull=M.CreateRotationZ(-steer*.16f+bank)*M.CreateRotationX(.022f+.014f*Sin(3*time))*
             M.CreateRotationY(HullYaw)*M.CreateTranslation(x,.035f*Sin(4*time),0);
-        for(int i=boat;i<marker;i++)m[i]=local[i]*hull;
+        m[boat]=hull;
+        for(int i=boat+1;i<marker;i++)m[i]=local[i];
         for(int i=0;i<6;i++){
             int g=Math.Max(0,gate-1)+i;
             for(int j=0;j<2;j++){

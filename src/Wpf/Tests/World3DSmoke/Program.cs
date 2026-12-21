@@ -42,6 +42,15 @@ class Program
                 if(frames==8){
                     try {
                         // Test only. Never read pixels in normal presentation.
+                        s.World.SetParent(1,0);
+                        s.World.SetVisible(0,false);
+                        s.World.Render(256,256,s.Camera,s.Transforms);
+                        if(s.World.Stats.Visible!=0) throw new Exception("Child ignored hidden parent");
+                        s.World.SetParent(1,null);
+                        s.World.Render(256,256,s.Camera,s.Transforms);
+                        if(s.World.Stats.Visible!=1) throw new Exception("Detached child still hidden");
+                        s.World.SetVisible(0,true);
+                        Console.WriteLine("Parent hidden 0, detached 1");
                         s.World.VisibilityDistance = .4f;
                         s.World.Render(256,256,s.Camera,s.Transforms);
                         if (s.World.Stats.Batches != 0) throw new Exception("Visibility cap did not cull distant meshes");
