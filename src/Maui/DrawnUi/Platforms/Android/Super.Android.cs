@@ -88,7 +88,6 @@ public partial class Super
         var ret = fallback;
         try
         {
-            RefreshRate = 60;
 
             if (Platform.CurrentActivity?.WindowManager?.DefaultDisplay != null)
             {
