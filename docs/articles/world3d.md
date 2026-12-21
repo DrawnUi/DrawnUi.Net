@@ -97,6 +97,31 @@ world.set_quality(Quality3D::default());   // Quality3D::Full keeps full resolut
 
 In .NET, `MinimumScale` and `MaximumScale` (0.55 and 1 by default) set how far it may go, and `CurrentScale` tells you where it is now. Apps that draw World3D themselves call `world.SampleResolution(refreshHz, frameMilliseconds, minimum, maximum)` once per frame and scale their render size by the result, once.
 
+Big tablets and 4K monitors have many more pixels than a phone, and drawing all of them costs the same GPU time whether anyone notices or not. You can tell World3D how sharp the picture needs to be and how many pixels it may draw at most. It then starts at the right size for that screen, before the first frame:
+
+# [.NET](#tab/net)
+
+```csharp
+view.AdaptiveResolution = true;
+view.MinimumScale = .25f;
+view.MaximumScale = 1f;
+view.Density = new Density3D(1.65f, 1_300_000); // pixels per point, pixel budget
+```
+
+# [Rust](#tab/rust)
+
+```rust
+use drawnui_add3d::world::Density3D;
+let r = &mut world.resolution;
+r.minimum = 0.25;
+r.maximum = 1.0;
+r.density = Some(Density3D { pixels_per_point: 1.65, pixel_budget: 1_300_000 });
+```
+
+---
+
+These numbers are an example, not a recommendation; pick yours for your scene. Setting it to `null` / `None` turns it off.
+
 ## Where it runs
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
