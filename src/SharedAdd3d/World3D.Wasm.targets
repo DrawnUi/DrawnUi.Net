@@ -4,6 +4,9 @@
     <_DrawnUiWorldArchive>$(MSBuildThisFileDirectory)native/drawnui_add3d.a</_DrawnUiWorldArchive>
     <_DrawnUiWorldArchive Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0')) and Exists('$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a')">$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a</_DrawnUiWorldArchive>
     <_DrawnUiLinkWorld>true</_DrawnUiLinkWorld>
+    <!-- This archive also carries the GLSL translator and the DrawnUi.Audio decoders on one Rust std;
+         DrawnUi.Audio then skips its own archive (two Rust static libraries collide in one app). -->
+    <DrawnUiRustNativeLinked>true</DrawnUiRustNativeLinked>
     <WasmBuildNative>true</WasmBuildNative>
     <EmccExtraLDFlags>$(EmccExtraLDFlags) -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1</EmccExtraLDFlags>
   </PropertyGroup>
