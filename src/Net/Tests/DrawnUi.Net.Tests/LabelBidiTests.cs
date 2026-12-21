@@ -151,4 +151,26 @@ public class LabelBidiTests
 
         Assert.Equal(expected, string.Concat(levels.Select(l => (char)('0' + l))));
     }
+
+    [Theory]
+    [InlineData(DrawTextAlignment.Start)]
+    [InlineData(DrawTextAlignment.Center)]
+    [InlineData(DrawTextAlignment.End)]
+    public void OverflowingLine_StartsWhereItsParagraphStarts(DrawTextAlignment alignment)
+    {
+        SkiaLabel Long(string text) => Render(new SkiaLabel(text)
+        {
+            WidthRequest = 80, LineBreakMode = LineBreakMode.NoWrap, MaxLines = 1, HorizontalTextAlignment = alignment
+        });
+
+        var ltr = Long("Hello wonderful world of text");
+        var ltrLine = Assert.Single(ltr.Lines);
+        Assert.True(ltrLine.Width > 80);
+        Assert.Equal(ltr.DrawingRect.Left, ltrLine.Bounds.Left, 1);
+
+        var rtl = Long("שלום עולם נפלא של טקסט ארוך");
+        var rtlLine = Assert.Single(rtl.Lines);
+        Assert.True(rtlLine.Width > 80);
+        Assert.Equal(rtl.DrawingRect.Left + 80 * rtl.RenderingScale, rtlLine.Bounds.Right, 1);
+    }
 }

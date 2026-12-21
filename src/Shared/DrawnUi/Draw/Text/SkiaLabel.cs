@@ -736,7 +736,11 @@ namespace DrawnUi.Draw
                         }
                     }
 
-                    if (alignedLineDrawingStartX < rectDraw.Left)
+                    // a line wider than the label starts where its paragraph starts, whatever the alignment: the left
+                    // edge, the right edge for a right-to-left paragraph; it is cut at its end
+                    if (line.IsRightToLeft && line.Carets != null && alignWidth > 0 && line.Width > alignWidth)
+                        alignedLineDrawingStartX = rectDraw.Left + strokeOffset + alignWidth - line.Width;
+                    else if (alignedLineDrawingStartX < rectDraw.Left)
                         alignedLineDrawingStartX = rectDraw.Left;
 
                     line.Bounds = new SKRect(
