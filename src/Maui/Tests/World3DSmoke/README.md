@@ -18,7 +18,7 @@ adb logcat -s WorldSmoke:I AndroidRuntime:E
 
 Use ANDROID_SERIAL for device selection when multiple devices are connected. Check-Net10Apk.ps1 requires LLVM and checks bridge hash and static JNI callback in this .NET 10 Release host only. Skip it on .NET 9 which can register callbacks dynamically. Clean step avoids stale generated Java callbacks after native library changes. This host disables trimming and AOT for diagnosis.
 
-Run visibility check separately with `adb shell am start -S -W -n net.drawnui.worldsmoke/.MainActivity --ez visibility true`. In WorldSmoke logs expect 2 visible meshes at frame 20, 0 at frame 50 with 0.4 depth cap and 2 at frame 80 after reset. No change to camera far or mesh data.
+Run visibility check separately with `adb shell am start -S -W -n net.drawnui.worldsmoke/.MainActivity --ez visibility true`. In WorldSmoke logs expect 2 visible meshes at frame 20, 0 at frame 50 with 0.4 depth cap and 2 at frame 80 after reset. No change to camera far or mesh data. Keep running to frame 170. Expect 0 visible at frame 110 after hiding parent, 1 at frame 140 after detaching child, and 2 at frame 170 after restoring parent.
 
 - Check blue dial and orange hand with moving pose. WarmUpAsync should report 1/1 ready, 2 batches and 396 triangles.
 - At frames 90 and 180 MSAA toggles off and back on. At 240 and 420 margins resize and restore control.

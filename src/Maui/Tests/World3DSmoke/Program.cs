@@ -91,6 +91,15 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
                     frames++;
                     if (frames == 30) s.VisibilityDistance = .4f;
                     if (frames == 60) s.VisibilityDistance = null;
+                    if (frames == 90)
+                    {
+                        s.World!.SetParent(1,0);
+                        s.World.SetVisible(0,false);
+                    }
+                    if (frames == 120) s.World!.SetParent(1,null);
+                    if (frames == 150) s.World!.SetVisible(0,true);
+                    if (frames is 110 or 140 or 170)
+                        Android.Util.Log.Info("WorldSmoke", $"parent={frames} {s.World!.Stats}");
                     if (frames is 20 or 50 or 80)
                         Android.Util.Log.Info("WorldSmoke", $"visibility={frames} cap={s.VisibilityDistance} {s.World!.Stats}");
                 }

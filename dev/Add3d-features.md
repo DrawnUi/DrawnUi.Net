@@ -16,7 +16,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Feature | Stage | Rust | C# | Evidence and limits |
 |---|---|---|---|---|
 | Scene construction | Alpha | World3D, Mesh3D | SkiaWorld3D, World3DGl.Add | Coast and Isles. Upload geometry once and update poses. |
-| Node hierarchy | Alpha | World3D.add, group, set_parent | World3DGl.SetParent | Register parent first. Isles hull carries child meshes. Transform-only groups still Rust-only. |
+| Node hierarchy | Alpha | World3D.add, group, set_parent | World3DGl.SetParent | Register parent first. Isles hull carries child meshes. Checked on WPF, Blazor, BV8800 Vulkan, M1, Catalyst and iOS Simulator. Transform-only groups still Rust-only. |
 | Camera | Alpha | Camera3D | SkiaWorld3D.Camera | Perspective on both. Do not assume all Rust projection options are exposed. |
 | Visibility distance | Alpha | visibility_distance, render_camera | SkiaWorld3D.VisibilityDistance, World3DGl.VisibilityDistance | Main depth and bounded sea mirror culling. None or null resets. No automatic fog, LOD, shadow or probe distance change. WPF, Blazor, MAUI Vulkan, M1 desktop, Catalyst, iOS Simulator and Coast 134 checked. |
 | Distance LOD | Alpha | Node.set_distant_lod | SetDistantLod, ClearDistantLod | Coast vehicles and bridge. Android MAUI Vulkan fixture 396 → 24 → 396 triangles. App chooses meshes and transition distances. |
