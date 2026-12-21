@@ -55,6 +55,29 @@ world.set_parent(deck, None); // detach again
 
 Each part keeps its own position relative to its parent. The parent has to be added to the world before its parts.
 
+## Light up a material
+
+Navigation lights, screens and neon signs shine by themselves. Give their material a color and a strength, and it glows even in the dark. Every copy that shares the material lights up together.
+
+# [.NET](#tab/net)
+
+```csharp
+world.SetEmissive(lamp, new Vector3(1f, .6f, .2f), strength: 5f);
+world.SetEmissive(lamp, Vector3.One, strength: 0f); // off
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let lamp = world.material_mut(material_id);
+lamp.set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
+lamp.set_emissive(Vec3::ONE, 0.)?; // off
+```
+
+---
+
+An emissive map picks which parts of the surface glow. A glowing material does not light what is around it: add bloom for a halo and a lamp for light. For now it works on Windows and Android.
+
 ## How far to draw
 
 A big world needs a limit. Past some distance there is nothing worth drawing, and the phone still pays for it. Set that distance yourself and hide the edge with fog:
