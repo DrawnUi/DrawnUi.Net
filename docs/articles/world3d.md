@@ -33,6 +33,28 @@ world.volumetric_fog = Some(VolumetricFog3D { density: 0.036, distance: 135., ..
 
 Rain, lamps, reflections and the rest work the same way. You switch them on and give a few numbers, and the engine does the drawing.
 
+## Parts that move together
+
+A boat is made of a hull, a deck, a mast. Hang the parts on one of them, and moving the hull moves the whole boat. Hiding it hides them all.
+
+# [.NET](#tab/net)
+
+```csharp
+world.SetParent(deck, hull);
+world.SetParent(deck, null); // detach again
+```
+
+# [Rust](#tab/rust)
+
+```rust
+world.set_parent(deck, Some(hull));
+world.set_parent(deck, None); // detach again
+```
+
+---
+
+Each part keeps its own position relative to its parent. The parent has to be added to the world before its parts.
+
 ## How far to draw
 
 A big world needs a limit. Past some distance there is nothing worth drawing, and the phone still pays for it. Set that distance yourself and hide the edge with fog:
