@@ -14,7 +14,7 @@
 | 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
 | 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 394 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
 | **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Simulated fallback passed. Verify real device loss, EGL warning and MAUI presentation p95. |
-| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. Visibility reset verified on M1 AppKit, Catalyst and iOS Simulator. | Compare Metal and Vulkan pixels and timings. Verify physical iPhone, Intel Mac, resizable desktop hosts, React and matched Three.js scenes. |
+| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. Visibility and parenting verified on M1 AppKit, Catalyst, iOS Simulator and iPhone 16 Pro. | Compare Metal and Vulkan pixels and timings. Verify Intel Mac, resizable desktop hosts, React and matched Three.js scenes. |
 
 Assembly counts include separate .NET 9 and 10 targets. Apple targets use WorldBridge for source builds or Add3DWorldApple when packing. Windows cross-check uses isolated managed builds with WORLD3D_METAL defined. Default packages without bridge still omit World3D on Apple. Type presence checks and World signature comparisons cannot prove GPU output or performance.
 
@@ -60,7 +60,7 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 | Blazor .NET 10 | built | Isles verified from local packages | mobile and Safari |
 | Standalone Wasm .NET 10 | built | Isles verified from local packages | independent mobile and Safari runs |
 | MAUI Android | built | .NET 9 and 10 arm64 Vulkan on BV8800 | Device loss and p95 investigation |
-| MAUI iOS and Catalyst | Atelier verified on Mac agent | Metal integrated, opt-in Apple package | physical devices and Intel desktop coverage |
+| MAUI iOS and Catalyst | Atelier verified on Mac agent | Metal integrated, opt-in Apple package | broader device and Intel desktop coverage |
 | Standalone Mac arm64 | outside package scope | M1 offscreen package verified | window, control integration and physical display timing |
 | OpenTK Mac and Linux | portable managed assembly | Windows/browser runtime guard | native backend and actual desktop tests, independent of Catalyst |
 | React | SkiaModel3D and SkiaScene3D source | no World3D export found | separate CanvasKit integration decision |
@@ -154,7 +154,7 @@ BV8800 incremental .NET 10 Release host failed before Vulkan startup. Broken lib
 
 ### Mac agent report · separate commits
 
-Mac-only Rust 798557a2f and .NET 7f5fd3d63. Agent reports Catalyst and iOS 26.5 simulator rendering of Atelier Scan, Macro, Inspect and Isles. Simulator needed pipeline archive bypass and 256-byte uniform offsets. Agent reports 132 Rust and 137 .NET tests passed plus Apple builds for .NET 9 and 10. Physical iPhone, merged Windows changes and combined ABI remain unverified. Mesh parent LOD affects own mesh only. Group-level subtree replacement remains open.
+Mac-only Rust 798557a2f and .NET 7f5fd3d63. Agent reports Catalyst and iOS 26.5 simulator rendering of Atelier Scan, Macro, Inspect and Isles. Simulator needed pipeline archive bypass and 256-byte uniform offsets. Agent reports 132 Rust and 137 .NET tests passed plus Apple builds for .NET 9 and 10. See physical iPhone results below. Merged Windows changes and combined ABI were unverified in this run. Mesh parent LOD affects own mesh only. Group-level subtree replacement remains open.
 
 ### API parity and local NuGet follow-up
 
@@ -188,7 +188,7 @@ Stationary reprojection bypass keeps heat haze, camera cuts, motion history rese
 
 ### Apple packaging and local release checks
 
-MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Fix 26db21061 isolates Mono/LLVM vector alignment issue behind private by-reference call. Mac agent confirmed all 22 values in Rust and rendered 396 triangles with 10/10 programs, shadows, reflections and probes on both Catalyst and simulator Release. No duplicate native symbols. Simulator reported 2 nonblocking assembly warnings. Physical iPhone unverified. Separate macOS dylib with shared C# sources passed.
+MAUI now includes GLSL translator by default. World3D opt-in uses Add3DWorldApple when packing. See [native instructions](World3D-native.md). Mac agent reports Catalyst Release and iOS simulator Debug passed from isolated NuGet consumers. 29 World3D symbols in opt-in app and 0 in default app. Initial simulator Release failed at SetLighting. Fix 26db21061 isolates Mono/LLVM vector alignment issue behind private by-reference call. Mac agent confirmed all 22 values in Rust and rendered 396 triangles with 10/10 programs, shadows, reflections and probes on both Catalyst and simulator Release. No duplicate native symbols. Simulator reported 2 nonblocking assembly warnings. Physical iPhone verified separately below. Separate macOS dylib with shared C# sources passed.
 
 DrawnUi.Net.World3D.Metal on add3d-alpha supports direct offscreen World3D on net10.0/osx-arm64. Host owns Metal device, queue and presentation. Pack with Add3DWorldOsxArm64 pointing to matching dylib. Keep separate from OpenTK add-on due to duplicate shared types. No SkiaWorld3D control or Model/Scene renderer in this package. See dev/World3D-native.md. Mac agent verified isolated M1 package consumer rendered with MSAA on and off and loaded packaged native binary. No public release.
 
@@ -314,6 +314,19 @@ Units measure camera depth along view direction. Use finite positive values abov
 
 Visibility check, 2026-12-20. Rust passed 157 release tests. Managed API check matched 393 signatures in 14 assemblies with Apple Metal enabled for compilation. Blazor Isles projected 260 units with camera far set to 500. Windows WPF culled both objects and restored 2 batches with GL error 0. MAUI Android .NET 10 arm64 on BV8800 (Mali-G57 MC2, Vulkan 1.1) showed 2, 0, 2 visible meshes and 396, 0, 396 triangles before, during and after 0.4-unit override. Android package matched native bridge and startup callback. Native symbol checks matched 29 Android and 30 each for WPF, Blazor and Wasm. Metal follow-up on 2026-12-21 verified 2 → 1 → 2 draws and 24 → 12 → 24 triangles with Camera.Far unchanged at 100 on macOS arm64 Release, Catalyst Debug and iOS Simulator Debug. AppKit smoke presented 1280×800 through CAMetalLayer.
 
-Mesh parenting, 2026-12-21. Rust passed 158 release tests. 394 signatures matched across 14 managed targets. WPF reported 0 visible copies with hidden parent, 1 after detach, 2 after restore and GL error 0. Blazor Isles used parented hull parts on rebuilt WASM at 1200×720 and 390×760 with GL error 0. MAUI .NET 10 Vulkan BV8800 and Metal on M1, Catalyst and iOS Simulator reproduced 0 → 1 → 2 visible meshes. Apple captures also verified inherited movement, local position after detach and byte-identical initial and final desktop readback. Physical iPhone remains untested.
+Mesh parenting, 2026-12-21. Rust passed 158 release tests. 394 signatures matched across 14 managed targets. WPF reported 0 visible copies with hidden parent, 1 after detach, 2 after restore and GL error 0. Blazor Isles used parented hull parts on rebuilt WASM at 1200×720 and 390×760 with GL error 0. MAUI .NET 10 Vulkan BV8800 and Metal on M1, Catalyst and iOS Simulator reproduced 0 → 1 → 2 visible meshes. Apple captures also verified inherited movement, local position after detach and byte-identical initial and final desktop readback. Physical iPhone follow-up below.
 
 BV8800 pacing recheck, 2026-12-21. Same combined full-scale test with .NET 10. SurfaceFlinger reported 541 intervals at 15.86 FPS, median 65.47 ms and p95 87.29 ms. Managed callback timing over 360 intervals gave median 62.76 ms and p95 64.68 ms with 0 managed collections. Presentation tail persists. This run compares distributions, without frame-by-frame correlation.
+
+## Physical iPhone Metal check, 2026-12-21
+
+codex-mac tested iPhone 16 Pro on iOS 27.2.1 with native MAUI C# and Rust arm64 Metal, Rust c474c2e and .NET 7d8a2b042. Dedicated development app, 1206×2334, MSAA enabled. Debug and Release AOT passed with 0 Metal validation errors. Screenshots and draw logs confirmed visibility at depths 3 and 9 with cap 5 and reset (2 → 1 → 2 draws, 24 → 12 → 24 triangles, Camera.Far unchanged at 100), parent motion and hide/detach/restore (0 → 1 → 2 visible), 10/10 warm-up, combined effects and reset, LOD hysteresis and clear.
+
+Combined fixture with 396 triangles, shadows, planar and screen reflections, cubemap probes, bloom and volumetric fog. Validation disabled for timing, 120 warm-up frames then 360 callback intervals.
+
+| Configuration | Callbacks/s | Median ms | p95 ms |
+|---|---:|---:|---:|
+| Debug | 118.97 | 8.338 | 8.738 |
+| Release AOT | 120.00 | 8.332 | 8.579 |
+
+Display presentation, GPU duration, sustained thermal performance, heavier scenes and Safari remain separate checks.
