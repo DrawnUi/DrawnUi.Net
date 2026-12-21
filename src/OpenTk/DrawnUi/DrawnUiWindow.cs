@@ -522,10 +522,11 @@ public class DrawnUiWindow : GameWindow
         MainThread.Reset();
         if (Current == this)
             Current = null;
+        // the canvas first: its GPU caches and surfaces are freed while the Skia context they belong to is alive
+        _canvas.Dispose();
         _surface?.Dispose();
         _renderTarget?.Dispose();
         _grContext?.Dispose();
-        _canvas.Dispose();
         base.OnUnload();
     }
 
