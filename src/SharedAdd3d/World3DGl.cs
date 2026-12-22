@@ -306,6 +306,8 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_visibility_v1(ulong id, float distance);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_smaa_v1(ulong id, uint on);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_disabled_features_v1(ulong id, uint mask);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_v1(ulong id, uint enabled, float height);
@@ -360,6 +362,22 @@ public sealed unsafe class World3DGl : IDisposable
             if (dui_world_disabled_features_v1(_id, (uint)value) == 0)
                 throw new InvalidOperationException("World3D effect selection failed.");
             _disabledFeatures = value;
+        }
+    }
+
+    bool _smaa;
+    /// <summary>SMAA edge antialiasing on the finished image, after post-processing. Combines with MSAA and also works
+    /// without it. Off by default. OpenGL and WebGL2; Vulkan and Metal draw without it.</summary>
+    public bool Smaa
+    {
+        get => _smaa;
+        set
+        {
+            Check();
+            if (value == _smaa) return;
+            if (dui_world_smaa_v1(_id, value ? 1u : 0u) == 0)
+                throw new InvalidOperationException("World3D SMAA update failed.");
+            _smaa = value;
         }
     }
 

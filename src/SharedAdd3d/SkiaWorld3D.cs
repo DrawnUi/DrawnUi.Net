@@ -105,6 +105,8 @@ public class SkiaWorld3D : SkiaControl
     /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
     public float? SimulationTime { get; set; }
     public bool Msaa { get; set; } = true;
+    /// <summary>SMAA edge antialiasing on the finished image (OpenGL / WebGL2), with or without MSAA. Off by default.</summary>
+    public bool Smaa { get; set; }
     int msaaSamples = 4;
     /// <summary>Main pass MSAA ceiling (2 or 4). Unsupported 2x falls back to 1x. Msaa off always wins.</summary>
     public int MsaaSamples
@@ -259,6 +261,10 @@ public class SkiaWorld3D : SkiaControl
             appliedVisibility = VisibilityDistance.HasValue;
         }
         World.MsaaSamples = MsaaSamples;
+#if !ANDROID && !WORLD3D_METAL
+        if (Smaa || World.Smaa)
+            World.Smaa = Smaa;
+#endif
         if(!Prepared(World,rw,rh)) { lastSample = 0; return null; }
         if (AdaptiveResolution)
         {
