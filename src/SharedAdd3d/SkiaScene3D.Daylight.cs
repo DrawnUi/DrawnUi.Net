@@ -150,6 +150,29 @@ public partial class SkiaScene3D
         Update();
     }
 
+    (Object3D Object, int Node, float Width, Color Color)? _selection;
+
+    /// <summary>Outline only one object, or one named mesh node of it, with this width (points) and color.
+    /// A null object name clears it and restores the layer's outline. False, selection kept, for an unknown
+    /// object or node or a width not above 0. Removing or replacing the object clears it. Opaque surfaces only.</summary>
+    public bool SetSelectionOutline(string objectName, string nodeName, float width, Color color)
+    {
+        if (objectName == null)
+        {
+            _selection = null;
+            Update();
+            return true;
+        }
+        if (!(width > 0 && float.IsFinite(width)) || !_byName.TryGetValue(objectName, out var o))
+            return false;
+        var node = -1;
+        if (nodeName != null && (node = Array.FindIndex(o.Model.Scene.Nodes, n => n.Name == nodeName && n.Mesh >= 0)) < 0)
+            return false;
+        _selection = (o, node, width, color ?? Colors.Black);
+        Update();
+        return true;
+    }
+
     public bool SetMaterialGlowShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Glow, sksl);
     public bool SetMaterialColorShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Color, sksl);
     public bool SetMaterialNormalShader(string name, string material, string sksl) => SetMaterialShader(name, material, Slot.Normal, sksl);

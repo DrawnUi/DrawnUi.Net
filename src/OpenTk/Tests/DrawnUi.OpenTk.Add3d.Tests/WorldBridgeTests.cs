@@ -196,5 +196,65 @@ public class WorldBridgeTests
         world.Dispose();
         Assert.Throws<ObjectDisposedException>(()=>world.Render(256,256,camera,transforms));
     }
+    [Fact]
+    public void World_groups_ribbons_and_local_environment()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(256,256),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        var camera = new Camera3D(new Vector3(0,2.5f,4),Vector3.Zero,45,.05f,100);
+        int floor = world.Add(Mesh3D.Cuboid(6,.1f,6),new(.3f),metallic:1,roughness:.1f);
+        world.SetSurface(floor,reflection:1);
+        int group = world.AddGroup();
+        int box = world.Add(Mesh3D.Cuboid(.5f,.5f,.5f),new(.9f,.2f,.1f));
+        world.SetParent(box,group);
+        int trail = world.AddRibbon(16,new(.1f,.6f,1));
+        Assert.Equal((0,1,2,3),(floor,group,box,trail));
+        var transforms = new[] { Matrix4x4.Identity, Matrix4x4.Identity, Matrix4x4.CreateTranslation(0,.3f,0), Matrix4x4.Identity };
+        byte[] Read()
+        {
+            var image = world.Render(128,128,camera,transforms,msaa:false);
+            using var bitmap = new SKBitmap(128,128,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0));
+            return bitmap.Bytes;
+        }
+        var plain = Read();
+        Assert.Equal(2UL, world.Stats.Visible);
+
+        // Group moves and hides its children.
+        transforms[1] = Matrix4x4.CreateTranslation(1,0,0);
+        Assert.False(plain.SequenceEqual(Read()));
+        world.SetVisible(group,false);
+        Read();
+        Assert.Equal(1UL, world.Stats.Visible);
+        world.SetVisible(group,true);
+        transforms[1] = Matrix4x4.Identity;
+        Assert.True(plain.SequenceEqual(Read()));
+
+        // Ribbon: 4 distinct points = 3 segments = 6 triangles; empty hides it again.
+        world.UpdateRibbon(trail,[new(-1,.1f,1),new(-.5f,.1f,.5f),new(0,.1f,0),new(.5f,.1f,-.5f)],Vector3.UnitY,.05f,.3f);
+        var lined = Read();
+        Assert.Equal(3UL, world.Stats.Visible);
+        Assert.False(plain.SequenceEqual(lined));
+        Assert.Throws<ArgumentException>(()=>world.UpdateRibbon(box,[Vector3.Zero,Vector3.One],Vector3.UnitY,1,1));
+        Assert.Throws<ArgumentException>(()=>world.UpdateRibbon(trail,[Vector3.Zero,Vector3.One],Vector3.Zero,1,1));
+        world.UpdateRibbon(trail,[],Vector3.UnitY,1,1);
+        Assert.True(plain.SequenceEqual(Read()));
+
+        // Local zone with a bright strip changes the polished floor; null restores the original look.
+        var zone = new LocalEnvironment3D(Vector3.Zero,new(4,3,4),1,new(.02f),new(.3f),
+            new ReflectedStrip3D(new(0,2.5f,0),new(2,0,0),new(0,0,.3f),new(6)));
+        world.SetLocalEnvironment(zone);
+        Assert.False(plain.SequenceEqual(Read()));
+        Assert.Throws<ArgumentException>(()=>world.SetLocalEnvironment(zone with { Fade = 5 }));
+        Assert.Throws<ArgumentException>(()=>world.SetLocalEnvironment(zone with {
+            Strip1 = new ReflectedStrip3D(Vector3.Zero,Vector3.UnitX,Vector3.UnitX,Vector3.One) }));
+        world.SetLocalEnvironment(null);
+        Assert.True(plain.SequenceEqual(Read()));
+    }
 }
 #endif

@@ -750,7 +750,13 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         }
         scale = MathF.Max(scale, 0.1f);
         var viewProj = ViewProjection(w / scale, h / scale);
-        var style = DaylightStyle(_outlineWidth * scale, count, w, h, viewProj);
+        var selected = _selection is { } sel ? _objects.IndexOf(sel.Object) : -1;
+        var style = DaylightStyle((selected >= 0 ? _selection.Value.Width : _outlineWidth) * scale, count, w, h, viewProj);
+        if (selected >= 0)
+        {
+            style.OutlineColor = Math3D.Srgb(_selection.Value.Color);
+            style.OutlineTarget = (selected, _selection.Value.Node);
+        }
         style.DisableAutoInstance = !_autoInstance;
         // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
         var pick = _picks.Next(w, h);

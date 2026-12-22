@@ -2167,7 +2167,7 @@ internal sealed unsafe class MetalRenderer3D
         for (var i = 0; i < nodes.Length; i++)
         {
             var node = nodes[i];
-            if (node.Mesh < 0 || node.Mesh >= gpu.Offsets.Length || item.Hidden[i])
+            if (node.Mesh < 0 || node.Mesh >= gpu.Offsets.Length || item.Hidden[i] || view.Outline && !style.Outlines(item.Key, i))
                 continue;
             var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
             var primitives = scene.Meshes[node.Mesh];
