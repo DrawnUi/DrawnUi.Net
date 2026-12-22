@@ -401,6 +401,33 @@ public static class Add3dSettings
     /// <summary>Samples a pixel at most while drawing with bloom.</summary>
     internal static int HdrSamples => _hdrAntialias switch { Antialias3D.Off => 0, Antialias3D.X2 => 2, _ => 4 };
 
+    static int? _shadowSamples;
+
+    /// <summary>
+    /// Shadow-map samples per pixel for every 3D control that does not set its own <c>ShadowSamples</c>: 1 (hard
+    /// edges), 4, 9 or 16 (softest); other values snap to the nearest. Null (the default) keeps each control's own
+    /// default. More samples give softer shadow edges and cost more on every shaded pixel. Setting it redraws every 3D
+    /// control; setting the same value again does nothing, so a slider can set it on every move.
+    /// </summary>
+    public static int? ShadowSamples
+    {
+        get => _shadowSamples;
+        set
+        {
+            var snapped = value is int n ? World3DGl.SnapShadowSamples(n) : (int?)null;
+            if (_shadowSamples == snapped)
+                return;
+            _shadowSamples = snapped;
+            lock (Smoothed)
+            {
+                Smoothed.RemoveAll(w => !w.TryGetTarget(out _));
+                foreach (var w in Smoothed)
+                    if (w.TryGetTarget(out var control))
+                        control.Update();
+            }
+        }
+    }
+
     /// <summary>A 3D control follows the level (redrawn when it changes).</summary>
     internal static void Follow(SkiaControl control)
     {

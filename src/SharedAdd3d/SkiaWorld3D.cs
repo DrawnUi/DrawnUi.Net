@@ -100,8 +100,17 @@ public class SkiaWorld3D : SkiaControl
     bool appliedVisibility, appliedFeatures, appliedMirror;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
     public float? VisibilityDistance { get; set; }
-    /// <summary>Compared shadow-map taps per pixel: 1, 4, 9 or 16 (see <see cref="World3DGl.ShadowSamples"/>). Null keeps the default, 4.</summary>
+    /// <summary>
+    /// Shadow-map samples per pixel for this world: 1, 4, 9 or 16 (see <see cref="World3DGl.ShadowSamples"/>). Null
+    /// follows <see cref="Add3dSettings.ShadowSamples"/>, then the default, 4.
+    /// </summary>
     public int? ShadowSamples { get; set; }
+
+    public SkiaWorld3D()
+    {
+        Add3dSettings.Follow(this);
+    }
+
     public Camera3D Camera { get; set; } = new(new(0,0,6), Vector3.Zero, 50, .05f, 500);
     public Matrix4x4[] Transforms { get; private set; } = [];
     /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
@@ -262,8 +271,9 @@ public class SkiaWorld3D : SkiaControl
             World.VisibilityDistance = VisibilityDistance;
             appliedVisibility = VisibilityDistance.HasValue;
         }
-        if (ShadowSamples.HasValue || World.ShadowSamples.HasValue)
-            World.ShadowSamples = ShadowSamples;
+        var shadowSamples = ShadowSamples ?? Add3dSettings.ShadowSamples;
+        if (shadowSamples.HasValue || World.ShadowSamples.HasValue)
+            World.ShadowSamples = shadowSamples;
         World.MsaaSamples = MsaaSamples;
 #if !ANDROID && !WORLD3D_METAL
         if (Smaa || World.Smaa)
