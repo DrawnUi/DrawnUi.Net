@@ -14,6 +14,41 @@ public class WorldBridgeTests
     static extern void glFinish();
 
     [Fact]
+    public void CanvasHost_releases_world_before_disposing_Skia_context()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(128,128),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        var scene = new SkiaWorld3D {
+            WidthRequest = 128, HeightRequest = 128,
+            Build = world => world.Add(Mesh3D.Cuboid(1,1,1), Vector3.One)
+        };
+        var canvas = new DrawnUi.Views.Canvas { Content = scene };
+        using (var host = new DrawnUi.OpenTk.CanvasHost(canvas))
+        {
+            host.Initialize();
+            host.Resize(128,128);
+            Assert.True(host.Render());
+            Assert.NotNull(scene.World);
+            scene.MirrorY = -0.25f;
+            scene.DisabledFeatures = WorldFeatures3D.Rain | WorldFeatures3D.Glow;
+            scene.Update();
+            host.Render();
+            Assert.Equal(scene.DisabledFeatures, scene.World.DisabledFeatures);
+            Assert.Equal(scene.MirrorY, scene.World.MirrorY);
+            scene.MirrorY = null;
+            scene.DisabledFeatures = WorldFeatures3D.None;
+            scene.Update();
+            host.Render();
+            Assert.Equal(WorldFeatures3D.None, scene.World.DisabledFeatures);
+            Assert.Null(scene.World.MirrorY);
+        }
+        Assert.Null(scene.World);
+    }
+
+    [Fact]
     public void World_draws_instanced_bezel_and_survives_resize()
     {
         GLFWProvider.CheckForMainThread = false;
@@ -104,6 +139,26 @@ public class WorldBridgeTests
             scene[13]=transforms[13]*Matrix4x4.CreateRotationY(i*.08f);
             Assert.True(world.Render(480,320,camera,scene,i/60f,true,true).IsTextureBacked);
         }
+        Assert.Equal(WorldFeatures3D.None, world.DisabledFeatures);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.DisabledFeatures = (WorldFeatures3D)(1u << 31));
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorY = float.NaN);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.SetReflected(1000));
+        world.MirrorY = -.25f;
+        world.SetReflected(0);
+        foreach (var mask in new[] { WorldFeatures3D.None, WorldFeatures3D.SeaMirror, (WorldFeatures3D)262143, WorldFeatures3D.Planar, WorldFeatures3D.Probes, WorldFeatures3D.Ssr,
+            WorldFeatures3D.All, WorldFeatures3D.None })
+        {
+            world.DisabledFeatures = mask;
+            world.Render(480,320,camera,scene,screenReflections:true);
+            var result = world.Stats;
+            Assert.Equal(-.25f, world.MirrorY);
+            Assert.Equal(!mask.HasFlag(WorldFeatures3D.SeaMirror), world.MirrorBatches > 0);
+            Assert.True(result.ShadowBatches > 0);
+            Assert.Equal(!mask.HasFlag(WorldFeatures3D.Ssr), result.ScreenBatches > 0);
+            Assert.Equal((mask & (WorldFeatures3D.Planar | WorldFeatures3D.Ssr)) == 0, result.PlanarBatches > 0);
+            Assert.Equal(!mask.HasFlag(WorldFeatures3D.Probes), result.ProbeFaces > 0);
+        }
+        world.MirrorY = null;
         world.ResetMotionHistory();
         world.SetShutter(0);
         world.SetObjectMotion(13,false);

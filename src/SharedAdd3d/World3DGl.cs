@@ -9,6 +9,46 @@ using SkiaSharp;
 
 namespace DrawnUi.Add3d;
 
+/// <summary>World3D render exclusions. Combine flags with |. None preserves configured effects.</summary>
+[System.Flags]
+public enum WorldFeatures3D : uint
+{
+    None = 0,
+    Atmosphere = 1u << 0,
+    Shafts = 1u << 1,
+    VolumetricFog = 1u << 2,
+    Clearcoat = 1u << 3,
+    Ssr = 1u << 4,
+    Planar = 1u << 5,
+    Probes = 1u << 6,
+    ObjectMotion = 1u << 7,
+    PostProcessing = 1u << 8,
+    Bloom = 1u << 9,
+    DepthOfField = 1u << 10,
+    Grading = 1u << 11,
+    PointLights = 1u << 12,
+    Glow = 1u << 13,
+    Particles = 1u << 14,
+    Rain = 1u << 15,
+    Wetness = 1u << 16,
+    Smaa = 1u << 17,
+    SeaMirror = 1u << 18,
+    All = (1u << 19) - 1
+}
+
+/// <summary>Continuous pressure and recovery delays in milliseconds. Both must be finite and positive.</summary>
+public readonly record struct AdaptiveTiming3D(float DownshiftMs, float UpshiftMs)
+{
+    public AdaptiveTiming3D() : this(250f, 6000f) { }
+    internal void Validate()
+    {
+        if (!float.IsFinite(DownshiftMs) || DownshiftMs <= 0)
+            throw new ArgumentOutOfRangeException(nameof(DownshiftMs));
+        if (!float.IsFinite(UpshiftMs) || UpshiftMs <= 0)
+            throw new ArgumentOutOfRangeException(nameof(UpshiftMs));
+    }
+}
+
 /// <summary>Initial 3D pixels per logical point and adaptive recovery budget in scene pixels.</summary>
 public readonly record struct Density3D(float PixelsPerPoint, int PixelBudget);
 
@@ -89,7 +129,7 @@ public sealed unsafe class World3DGl : IDisposable
         Array.Fill(poses, Matrix4x4.Identity);
         return PollShaderWarmup(512,512,new Camera3D(new(0,0,6),Vector3.Zero,50,.05f,500),poses,0,true,screenReflections);
 #else
-        return PollPrograms(screenReflections?2u:0u);
+        return PollPrograms((screenReflections?2u:0u) | (MsaaSamples==2?8u:0u));
 #endif
     }
 
@@ -207,6 +247,25 @@ public sealed unsafe class World3DGl : IDisposable
     }
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_adaptive_timing_v1(ulong id, float downshiftMs, float upshiftMs);
+    AdaptiveTiming3D _adaptiveTiming = new();
+
+    /// <summary>Use on render thread. Changing delays clears timing history while preserving scale.</summary>
+    public AdaptiveTiming3D AdaptiveTiming
+    {
+        get => _adaptiveTiming;
+        set
+        {
+            Check();
+            value.Validate();
+            if (_adaptiveTiming == value) return;
+            if (dui_world_adaptive_timing_v1(_id, value.DownshiftMs, value.UpshiftMs) == 0)
+                throw new InvalidOperationException("World3D adaptive timing update failed.");
+            _adaptiveTiming = value;
+        }
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_adaptive_v1(ulong id,float hz,float milliseconds,float minimum,float maximum);
 
     static void ValidateSampling(float refreshHz, float frameMilliseconds, float minimum, float maximum)
@@ -230,6 +289,64 @@ public sealed unsafe class World3DGl : IDisposable
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_visibility_v1(ulong id, float distance);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_disabled_features_v1(ulong id, uint mask);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_mirror_v1(ulong id, uint enabled, float height);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_reflected_v1(ulong id, nuint index, uint reflected);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_mirror_batches_v1(ulong id);
+
+    float? _mirrorY;
+    /// <summary>World-space horizontal capture plane. Null removes it. Use SeaMirror exclusion for temporary occlusion.</summary>
+    public float? MirrorY
+    {
+        get => _mirrorY;
+        set
+        {
+            Check();
+            if (value is float height && !float.IsFinite(height))
+                throw new ArgumentOutOfRangeException(nameof(value));
+            if (_mirrorY == value) return;
+            if (dui_world_mirror_v1(_id, value.HasValue ? 1u : 0u, value ?? 0) == 0)
+                throw new InvalidOperationException("World3D mirror update failed.");
+            _mirrorY = value;
+        }
+    }
+
+    /// <summary>Include opaque material in horizontal capture. Applies to all instances sharing it.</summary>
+    public void SetReflected(int index, bool reflected = true)
+    {
+        Check();
+        if (index < 0 || dui_world_reflected_v1(_id, (nuint)index, reflected ? 1u : 0u) == 0)
+            throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    /// <summary>Horizontal mirror batches submitted last frame, excluding selective planar and probe passes.</summary>
+    public uint MirrorBatches
+    {
+        get { Check(); return dui_world_mirror_batches_v1(_id); }
+    }
+
+    WorldFeatures3D _disabledFeatures;
+
+    /// <summary>Exclude effects on render thread without rewriting scene or material settings.</summary>
+    public WorldFeatures3D DisabledFeatures
+    {
+        get => _disabledFeatures;
+        set
+        {
+            Check();
+            if ((value & ~WorldFeatures3D.All) != 0)
+                throw new ArgumentOutOfRangeException(nameof(value));
+            if (_disabledFeatures == value) return;
+            if (dui_world_disabled_features_v1(_id, (uint)value) == 0)
+                throw new InvalidOperationException("World3D effect selection failed.");
+            _disabledFeatures = value;
+        }
+    }
+
     float? _visibilityDistance;
     /// <summary>Cap view depth for main and reflected scenery. Null restores camera range.</summary>
     public float? VisibilityDistance
@@ -460,6 +577,25 @@ public sealed unsafe class World3DGl : IDisposable
                 throw new ArgumentException("Invalid glow range or non-finite or negative tint.");
     }
 
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_emissive_v1(ulong id, nuint index, float r, float g, float b, float strength);
+
+    /// <summary>Replace linear RGB emission for all instances sharing this material.
+    /// Optional emissive map multiplies emission. Strength may exceed 1. Zero turns emission off.</summary>
+    public void SetEmissive(int index, Vector3 color, float strength = 1f)
+    {
+        Check();
+        if (index < 0 || index >= Count) throw new ArgumentOutOfRangeException(nameof(index));
+        if (!float.IsFinite(color.X) || !float.IsFinite(color.Y) || !float.IsFinite(color.Z)
+            || color.X < 0 || color.Y < 0 || color.Z < 0)
+            throw new ArgumentOutOfRangeException(nameof(color));
+        if (!float.IsFinite(strength) || strength < 0
+            || !float.IsFinite(MathF.Max(color.X, MathF.Max(color.Y, color.Z)) * strength))
+            throw new ArgumentOutOfRangeException(nameof(strength));
+        if (dui_world_emissive_v1(_id, (nuint)index, color.X, color.Y, color.Z, strength) == 0)
+            throw new ArgumentException("Expected a renderable material group.", nameof(index));
+    }
+
     public enum Map { Base, Normal, MetalRoughness, AmbientOcclusion, Emissive, Wear }
 
     /// <summary>Copy RGBA once per material group. Replacements must preserve dimensions and wrapping.</summary>
@@ -559,7 +695,16 @@ public sealed unsafe class World3DGl : IDisposable
 #else
     nuint _texture;
 #endif
-    bool _msaa;
+    int msaaSamples = 4;
+    /// <summary>Main pass MSAA ceiling (2 or 4). Unsupported 2x falls back to 1x. Msaa off always wins.</summary>
+    public int MsaaSamples
+    {
+        get => msaaSamples;
+        set => msaaSamples = value is 2 or 4 ? value : throw new ArgumentOutOfRangeException(nameof(value));
+    }
+    int _lastSamples;
+    // Frame ABI keeps legacy values 0 (off) and 1 (up to 4x).
+    int FrameSamples(bool enabled) => !enabled ? 0 : MsaaSamples == 2 ? 2 : 1;
     public int Count { get; private set; }
 
 #if ANDROID
@@ -605,7 +750,7 @@ public sealed unsafe class World3DGl : IDisposable
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
         var eye=camera.Position;
         var aim=camera.LookAt;
-        float* args=stackalloc float[]{eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,camera.Far,seconds,msaa?1:0,screenReflections?1:0};
+        float* args=stackalloc float[]{eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,camera.Far,seconds,FrameSamples(msaa),screenReflections?1:0};
         ulong* p=stackalloc ulong[4];
         fixed(Matrix4x4* data=transforms)
         {
@@ -622,7 +767,7 @@ public sealed unsafe class World3DGl : IDisposable
         Check();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
 #if WORLD_METAL
-        return PollPrograms((screenReflections?2u:0u) | (msaa?0u:4u));
+        return PollPrograms((screenReflections?2u:0u) | (!msaa?4u:MsaaSamples==2?8u:0u));
 #else
         return PollShaderWarmup(screenReflections);
 #endif
@@ -697,9 +842,9 @@ public sealed unsafe class World3DGl : IDisposable
         var eye = camera.Position;
         var aim = camera.LookAt;
         float* args = stackalloc float[] {eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,
-            camera.Far,seconds,msaa ? 1 : 0,screenReflections ? 1 : 0};
+            camera.Far,seconds,FrameSamples(msaa),screenReflections ? 1 : 0};
         _context.Flush();
-        if (_image != null && (_image.Width != width || _image.Height != height || msaa != _msaa))
+        if (_image != null && (_image.Width != width || _image.Height != height || FrameSamples(msaa) != _lastSamples))
         {
             _image.Dispose();
             _image = null;
@@ -721,7 +866,7 @@ public sealed unsafe class World3DGl : IDisposable
             _image=SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Premul)
                 ?? throw new InvalidOperationException("Cannot wrap Vulkan resolve image.");
             _texture=info[0];
-            _msaa=msaa;
+            _lastSamples=FrameSamples(msaa);
         }
 #else
 #if WORLD_METAL
@@ -749,7 +894,7 @@ public sealed unsafe class World3DGl : IDisposable
             _image = SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Opaque)
                 ?? throw new InvalidOperationException("Cannot wrap World3D texture.");
             _texture = tex;
-            _msaa = msaa;
+            _lastSamples = FrameSamples(msaa);
         }
 #endif
         return _image;

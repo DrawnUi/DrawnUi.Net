@@ -510,13 +510,22 @@ public class DrawnUiWindow : GameWindow
             _atSpiProvider = null;
         }
 
-        MainThread.Reset();
-        if (Current == this)
-            Current = null;
-        _surface?.Dispose();
-        _renderTarget?.Dispose();
-        _grContext?.Dispose();
-        _canvas.Dispose();
+        // Children release GPU resources synchronously on this window's GL thread.
+        if (!Context.IsCurrent)
+            MakeCurrent();
+        try
+        {
+            _canvas.Dispose();
+        }
+        finally
+        {
+            MainThread.Reset();
+            if (Current == this)
+                Current = null;
+            _surface?.Dispose();
+            _renderTarget?.Dispose();
+            _grContext?.Dispose();
+        }
         base.OnUnload();
     }
 

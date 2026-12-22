@@ -48,6 +48,7 @@
   </ItemGroup>
   <!-- Only ship matching native archives when supplied by package build. -->
   <ItemGroup Condition="'$(Add3DWorldWasm)' != '' and ('$(MSBuildProjectName)' == 'DrawnUi.Blazor.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Wasm.Add3d')">
+    <None Include="$(Add3DWorldWasmNet11)" Condition="'$(Add3DWorldWasmNet11)' != ''" Pack="true" PackagePath="buildTransitive/native/net11.0/drawnui_add3d.a" Visible="false" />
     <None Include="$(Add3DWorldWasm)" Pack="true" PackagePath="buildTransitive/native/drawnui_add3d.a" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)World3D.Wasm.targets" Pack="true" PackagePath="buildTransitive/$(PackageId).targets" Visible="false" />
   </ItemGroup>

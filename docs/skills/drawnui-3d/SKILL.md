@@ -7,6 +7,10 @@ tags: [drawnui, 3d, gltf, dotnet, react, rust]
 
 # DrawnUI 3D
 
+## World3D effect switches (local Alpha)
+
+Use `world.set_disabled_features(WorldFeatures3D::PROBES | WorldFeatures3D::BLOOM)` or `view.DisabledFeatures = WorldFeatures3D.Probes | WorldFeatures3D.Bloom;` on SkiaWorld3D or direct World3DGl (render thread). Set before warm-up. ALL/All disables listed additions only. NONE/None restores authored settings. Match bridge export `dui_world_disabled_features_v1`. SSR owns selective planar composition. Exclude `SEA_MIRROR` / `SeaMirror` during occlusion. Keeps configured mirror target resident, skips capture and sampling. Set `mirror_y` / `MirrorY`, mark opaque subjects via `reflected` / `SetReflected`, check `reflection_batches` / `MirrorBatches`. Historical 262143 preserves mirror. All 524287 includes it. Shadows, camera blur, MSAA, resolution, app simulation and custom shaders stay independent. SMAA bit is preview-only. See WORLD3D.md or dev/World3D-native.md for full list.
+
 Works with: DrawnUI for Rust 1.8.4 with `drawnui-add3d` 1.0.1, DrawnUI for .NET 1.11.0.8 (`DrawnUi.*.Add3d`), DrawnUi.React 1.4.2 with `drawnui-react-add3d` 1.0.2.
 
 The 3D add-on draws real 3D (depth buffer, textures, a light, skeletal animation) through the GPU
@@ -799,6 +803,67 @@ Register parent first. In Rust use `world.set_parent(child, Some(root))` or pass
 ### Adaptive target
 
 World3D adaptive resolution (add3d-alpha, matching bridge export `dui_world_adaptive_v1`). Auto targets 0.5 × host refresh across adaptive presets. 60/90/120 Hz give 30/45/60 FPS. Target guides internal 3D scaling without capping presentation. Keep app scale limits and fixed modes separate. Browser uses measured animation callbacks, so reported rate may differ from panel maximum. Unknown refresh defaults to 60 Hz. Rust `Resolution::auto_target_fps(hz)` gives target. Use `world.set_quality(Quality3D::default())` once for automatic quality, `Quality3D::Full` for fixed. Native iOS including iPad defaults to mobile, Mac Catalyst to desktop. C# hosted controls opt in with `view.AdaptiveResolution = true`, optional `view.DisplayRefreshHz` override (null restores host detection, WPF reads primary display at startup), `MinimumScale` / `MaximumScale` default 0.55 / 1. Read `CurrentScale` for diagnostics. Direct C# rendering calls `world.SampleResolution(refreshHz, frameMilliseconds, minimum, maximum)` once per rendered frame and multiplies both render dimensions by returned scale once. Pass 0 ms to reset to maximum. Bounds satisfy 0.25 ≤ minimum ≤ maximum ≤ 1. Avoid double scaling or sampling during shader preparation.
+
+### World3D sample count
+
+Local Alpha source after pre3. Use matching native bridge. Earlier bridges treat 2 as legacy on and may allocate 4×. Keep resolution controls independent.
+
+```csharp
+scene.Msaa = true;
+scene.MsaaSamples = 2; // SkiaWorld3D, set before warm-up
+// Direct rendering instead of hosted control
+world.MsaaSamples = 2; // World3DGl, render thread, pass msaa: true
+```
+
+```rust
+world.msaa = true;
+world.msaa_samples = 2;
+```
+
+Default ceiling is 4. C# accepts 2 or 4. Turning MSAA off forces single sampling and preserves configured ceiling. If exact 2× is unavailable, use 1×. Never round 2× up to 4×. Requested count does not report actual hardware sample count. Applies only to main pass. BV8800 Vulkan reports color and depth mask 13 (1×, 4×, 8×), so 2× falls back to 1×.
+
+### World3D material emission
+
+**Local test packages 1.11.0.10-pre3.msaa.2** bundle both MSAA and emission bridges for Windows x64/ARM64, Android ARM64, iOS device and simulator ARM64, Mac Catalyst ARM64, and .NET 10/11 browser targets. Use matching Add3d package on every head. Keep base packages at pre3. No manual native copy. WPF x64 and Blazor .NET 10 passed runtime checks. Other targets verified at package level only.
+
+**Local NuGet 1.11.0.10-pre3** exposes this method wherever `World3DGl` exists. Only Android ARM64 and Windows x64 include matching native symbol `dui_world_emissive_v1`. Skip setter on Windows ARM64, iOS, Mac Catalyst, Blazor and Web until matching bridges ship. Guard calls at compile time for older packages. An emissive map alone leaves default emission at zero.
+
+Use linear RGB and nonnegative strength. Standard shader adds RGB × strength × emissive texture RGB before exposure and tone mapping. Without texture, full surface emits. Strength above 1 is valid. Zero turns emission off without removing texture. Values replace previous emission. All copies sharing material change together. Use separate materials for independently controlled lights. Emission alone does not create bloom or light nearby objects.
+
+```csharp
+// World3DGl on render thread, including SkiaWorld3D.Build callback.
+// Optional texture, with white multiplier for original colors
+world.SetMap(index, World3DGl.Map.Emissive, texture, repeat: false);
+world.SetEmissive(index, Vector3.One, strength: 1.5f);
+// Replace multiplier with warm tint
+world.SetEmissive(index, new Vector3(1f, .6f, .2f), strength: 5f);
+world.SetEmissive(index, Vector3.One, strength: 0f); // off
+```
+
+```rust
+world.material_mut(material_id).set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
+```
+
+C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` with `SetMap` and use `Vector3.One` for untinted texture. Default emission is zero. Negative or nonfinite inputs and overflowing products are rejected without changing material.
+
+### Adaptive timing
+
+Local Alpha requires matching bridge with `dui_world_adaptive_timing_v1`. Downshift after 250 ms of sustained overload. Increase by 5 percentage points after 6,000 ms of consecutive recovery windows. Each increase starts fresh. No frame-count thresholds or separate retry timer. Slow, neutral or interrupted timing breaks recovery. Ignore pauses over 250 ms and reset accumulated timing. Auto FPS target and scale limits are unchanged.
+
+```csharp
+// Hosted SkiaWorld3D. Use same property on direct World3DGl on render thread.
+view.AdaptiveTiming = new AdaptiveTiming3D(DownshiftMs: 250f, UpshiftMs: 6000f);
+view.AdaptiveTiming = new AdaptiveTiming3D(); // restore defaults
+```
+
+```rust
+use drawnui_add3d::world::AdaptiveTiming3D;
+world.resolution.set_adaptive_timing(AdaptiveTiming3D {
+    downshift_ms: 250., upshift_ms: 6000.,
+})?;
+```
+
+Both values must be finite positive milliseconds. Changing delays clears timing history and preserves current scale. Same delays apply with density-aware sizing. Keep feeding actual elapsed intervals to controller. Fixed rendering skips adaptation.
 
 
 ### Density-aware resolution (Add3D Alpha)

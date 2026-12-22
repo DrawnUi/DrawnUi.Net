@@ -29,6 +29,7 @@ class Program
         };
         scene.Camera=new(new(.3f,1.8f,2.2f),Vector3.Zero,45,.05f,100);
         host.Canvas.Content=scene;
+        scene.MsaaSamples=2;
         var ready=scene.WarmUpAsync();
         int frames=0;
         float initialWidth=0;
@@ -36,6 +37,7 @@ class Program
             s.Transforms[1]=Matrix4x4.CreateTranslation(0,.10f,.34f)*Matrix4x4.CreateRotationY(t);
             if(ready.IsCompletedSuccessfully && s.World.Stats.Batches>0){
                 if(++frames==1) {
+                    if(s.World.MsaaSamples!=2) throw new Exception("MSAA setting not forwarded");
                     initialWidth=s.DrawingRect.Width;
                     window.Dispatcher.BeginInvoke(()=>window.Width+=80);
                 }
@@ -55,9 +57,9 @@ class Program
                             float scale = s.World.SampleResolution(hz,0);
                             for(int i=0;i<16;i++) scale=s.World.SampleResolution(hz,2000f/hz);
                             if(scale!=1) throw new Exception("Unexpected Auto downshift at target");
-                            for(int i=0;i<16;i++) scale=s.World.SampleResolution(hz,2800f/hz);
+                            for(int i=0;i<Math.Ceiling(hz/2f);i++) scale=s.World.SampleResolution(hz,2800f/hz);
                             if(scale>=1) throw new Exception("Missing Auto downshift");
-                            for(int i=0;i<192;i++) scale=s.World.SampleResolution(hz,1000f/hz);
+                            for(int i=0;i<Math.Ceiling(hz*61f);i++) scale=s.World.SampleResolution(hz,1000f/hz);
                             if(scale!=1) throw new Exception("Missing Auto recovery");
                             Console.WriteLine($"Auto {hz}Hz: target {hz*.5f}, downshift and recovery passed");
                         }
@@ -74,6 +76,10 @@ class Program
                         s.World.Render(256,256,s.Camera,s.Transforms);
                         if (s.World.Stats.Batches != 0) throw new Exception("Visibility cap did not cull distant meshes");
                         s.World.VisibilityDistance = null;
+                        s.World.MsaaSamples=4;
+                        s.World.Render(256,256,s.Camera,s.Transforms);
+                        s.World.MsaaSamples=2;
+                        s.World.Render(256,256,s.Camera,s.Transforms,msaa:false);
                         var image=s.World.Render(256,256,s.Camera,s.Transforms);
                         using var bitmap=new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
                         if(!image.IsTextureBacked || !image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0))

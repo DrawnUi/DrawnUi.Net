@@ -69,6 +69,13 @@ public class SkiaWorld3D : SkiaControl
 #endif
     /// <summary>Scale 3D only. Auto targets half display refresh, without limiting presentation.</summary>
     public bool AdaptiveResolution { get; set; }
+    AdaptiveTiming3D adaptiveTiming = new();
+    /// <summary>Downshift and upshift delays. Defaults to 250 ms and 6000 ms for both adaptive modes.</summary>
+    public AdaptiveTiming3D AdaptiveTiming
+    {
+        get => adaptiveTiming;
+        set { value.Validate(); adaptiveTiming = value; }
+    }
     /// <summary>Override when host knows current monitor or measured browser refresh.</summary>
     public float? DisplayRefreshHz { get; set; }
     /// <summary>Opt into density-aware sizing while AdaptiveResolution is enabled.</summary>
@@ -86,7 +93,11 @@ public class SkiaWorld3D : SkiaControl
         return float.IsFinite(hz) && hz > 0 ? hz : 60;
 #endif
     }
-    bool appliedVisibility;
+    /// <summary>Render exclusions applied after Frame, before warm-up and drawing. None restores configured effects.</summary>
+    public WorldFeatures3D DisabledFeatures { get; set; }
+    /// <summary>Horizontal capture height. Exclude SeaMirror to hide temporarily without losing configured height.</summary>
+    public float? MirrorY { get; set; }
+    bool appliedVisibility, appliedFeatures, appliedMirror;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
     public float? VisibilityDistance { get; set; }
     public Camera3D Camera { get; set; } = new(new(0,0,6), Vector3.Zero, 50, .05f, 500);
@@ -94,6 +105,13 @@ public class SkiaWorld3D : SkiaControl
     /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
     public float? SimulationTime { get; set; }
     public bool Msaa { get; set; } = true;
+    int msaaSamples = 4;
+    /// <summary>Main pass MSAA ceiling (2 or 4). Unsupported 2x falls back to 1x. Msaa off always wins.</summary>
+    public int MsaaSamples
+    {
+        get => msaaSamples;
+        set => msaaSamples = value is 2 or 4 ? value : throw new ArgumentOutOfRangeException(nameof(value));
+    }
     public bool ScreenReflections { get; set; }
     public World3DGl? World { get; private set; }
 #if WORLD3D_METAL && !IOS && !MACCATALYST
@@ -217,7 +235,7 @@ public class SkiaWorld3D : SkiaControl
             }
             catch { next.Dispose(); throw; }
             World = next;
-            appliedVisibility = false;
+            appliedVisibility = appliedFeatures = appliedMirror = false;
             context = gr;
             start = frameTimeNanos;
             lastSample = 0;
@@ -225,14 +243,27 @@ public class SkiaWorld3D : SkiaControl
         float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
         var (rw,rh) = Add3dSettings.Scaled(w,h);
+        if (DisabledFeatures != WorldFeatures3D.None || appliedFeatures)
+        {
+            World.DisabledFeatures = DisabledFeatures;
+            appliedFeatures = DisabledFeatures != WorldFeatures3D.None;
+        }
+        if (MirrorY.HasValue || appliedMirror)
+        {
+            World.MirrorY = MirrorY;
+            appliedMirror = MirrorY.HasValue;
+        }
         if (VisibilityDistance.HasValue || appliedVisibility)
         {
             World.VisibilityDistance = VisibilityDistance;
             appliedVisibility = VisibilityDistance.HasValue;
         }
+        World.MsaaSamples = MsaaSamples;
         if(!Prepared(World,rw,rh)) { lastSample = 0; return null; }
         if (AdaptiveResolution)
         {
+            if (World.AdaptiveTiming != AdaptiveTiming)
+                World.AdaptiveTiming = AdaptiveTiming;
             float ms = lastSample > 0 && frameTimeNanos > lastSample ? (frameTimeNanos-lastSample)*1e-6f : 0;
             lastSample = frameTimeNanos;
             float hz = DisplayRefreshHz ?? HostRefreshHz();

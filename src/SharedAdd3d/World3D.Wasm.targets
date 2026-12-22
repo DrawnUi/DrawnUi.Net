@@ -1,13 +1,17 @@
 <Project>
   <!-- Native linking belongs to final executable. Model and Scene alone do not require this archive. -->
   <PropertyGroup Condition="'$(Add3DEnableWorld)' == 'true' and '$(OutputType)' == 'Exe'">
+    <_DrawnUiWorldArchive>$(MSBuildThisFileDirectory)native/drawnui_add3d.a</_DrawnUiWorldArchive>
+    <_DrawnUiWorldArchive Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0')) and Exists('$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a')">$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a</_DrawnUiWorldArchive>
     <_DrawnUiLinkWorld>true</_DrawnUiLinkWorld>
     <WasmBuildNative>true</WasmBuildNative>
     <EmccExtraLDFlags>$(EmccExtraLDFlags) -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1</EmccExtraLDFlags>
   </PropertyGroup>
   <ItemGroup Condition="'$(_DrawnUiLinkWorld)' == 'true'">
-    <NativeFileReference Include="$(MSBuildThisFileDirectory)native/drawnui_add3d.a" />
+    <NativeFileReference Include="$(_DrawnUiWorldArchive)" />
     <WasmOptConfigurationFlags Include="--enable-nontrapping-float-to-int" />
+    <!-- Rust compiler helpers may still contain legacy try instructions alongside .NET 11 try_table. -->
+    <WasmOptConfigurationFlags Include="--translate-to-exnref;--emit-exnref" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))" />
     <TrimmerRootAssembly Include="SkiaSharp" />
   </ItemGroup>
 </Project>

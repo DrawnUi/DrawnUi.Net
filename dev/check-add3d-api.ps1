@@ -63,12 +63,12 @@ foreach ($head in $targets.Keys | Sort-Object) {
             }
             $basic=$types.ContainsKey('SkiaModel3D') -and $types.ContainsKey('SkiaScene3D')
             $world=$types.ContainsKey('SkiaWorld3D') -and $types.ContainsKey('World3DGl')
-            $missing=@(foreach($member in 'Add','Render','SetSurface','AddRain','SetWetness','AddParticles','SetProbe','SetPlane','SetPointLights','AddGlow','SetVolumetricFog','SetPostProcessing','SetObjectMotion','PollShaderWarmup','SetVisible','SetDistantLod','ClearDistantLod') {
+            $missing=@(foreach($member in 'Add','Render','SetSurface','AddRain','SetEmissive','SetWetness','AddParticles','SetProbe','SetPlane','SetReflected','get_MirrorBatches','SetPointLights','AddGlow','SetVolumetricFog','SetPostProcessing','SetObjectMotion','PollShaderWarmup','SetVisible','SetDistantLod','ClearDistantLod') {
                 if ($types['World3DGl'] -notcontains $member) {$member}
             })
             if ($types['SkiaWorld3D'] -notcontains 'WarmUpAsync') {$missing+='WarmUpAsync'}
             foreach ($type in 'World3DGl','SkiaWorld3D') {
-                foreach ($accessor in 'get_VisibilityDistance','set_VisibilityDistance') {
+                foreach ($accessor in 'get_MsaaSamples','set_MsaaSamples','get_VisibilityDistance','set_VisibilityDistance','get_DisabledFeatures','set_DisabledFeatures','get_MirrorY','set_MirrorY','get_AdaptiveTiming','set_AdaptiveTiming') {
                     if ($types[$type] -notcontains $accessor) { $missing += "$type.$accessor" }
                 }
             }
