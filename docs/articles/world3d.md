@@ -171,6 +171,148 @@ For native **Off**, set `world.resolution.target_ms = None` and `world.resolutio
 
 ---
 
+## Coming next (development preview)
+
+These pieces are in development preview, in both .NET and Rust.
+
+### Groups without a model
+
+Sometimes you want a handle and nothing to draw: a turret that turns, a flock that flies together. A group is an empty point in the world. Hang objects on it, then move, turn or hide the group.
+
+# [.NET](#tab/net)
+
+```csharp
+var flock = world.AddGroup();
+world.SetParent(bird, flock);
+world.SetVisible(flock, false); // hides every bird
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let flock = world.group();
+world.set_parent(bird, Some(flock));
+```
+
+---
+
+### Trails and tire marks
+
+A ribbon is a strip that follows a path: skid marks behind a car, a wake behind a boat, a trail behind a spell. Each frame you hand it the points from tail to head, and it draws a smooth strip that gets wider toward the head.
+
+# [.NET](#tab/net)
+
+```csharp
+var marks = world.AddRibbon(capacity: 64, linearRgb: new Vector3(.05f, .05f, .05f));
+world.UpdateRibbon(marks, points, normal: Vector3.UnitY, tailWidth: .1f, headWidth: .3f);
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let mut strip = world.ribbon(64);
+strip.update(&points, Vec3::Y, 0.1, 0.3);
+```
+
+---
+
+For marks on the ground, pass the ground's normal. For a line that always faces the camera, pass the direction from the target to the eye.
+
+### Local light and reflections
+
+Inside a garage or under a bridge the light is different from the open sky. A local zone gives a box of the world its own ground and sky light, fading at the edges, and can add a bright strip that shows in reflections, like a row of ceiling lamps on a car's paint. Runs on OpenGL and WebGL2.
+
+# [.NET](#tab/net)
+
+```csharp
+world.SetLocalEnvironment(new LocalEnvironment3D(center, halfSize, fade, ground, sky,
+    Strip0: new ReflectedStrip3D(stripCenter, halfU, halfV, radiance), Strip1: null));
+world.SetLocalEnvironment(null); // back to the open sky
+```
+
+# [Rust](#tab/rust)
+
+```rust
+world.set_local_environment(Some(LocalEnvironment { /* center, size, fade, ground, sky, strips */ ..zone }));
+```
+
+---
+
+### Outline the selected part
+
+Show what the player picked: an outline around a whole object or around one of its parts.
+
+# [.NET](#tab/net)
+
+```csharp
+scene.SetSelectionOutline("car", "door_left", width: 3, Colors.Orange);
+scene.SetSelectionOutline(null, null, 0, Colors.Transparent); // back to the layer's own outline
+```
+
+# [Rust](#tab/rust)
+
+```rust
+scene.set_selection_outline(Some((car, Some(door_left))), 3.0, Color::ORANGE);
+```
+
+---
+
+Pass no part name to outline the whole object. Removing the object clears its outline.
+
+### Stickers and custom surfaces
+
+Numbers on a race car, a logo on a crate, wear on old paint. A material hook is a short piece of shader code that runs on one material: a decal function places an image on the model's surface, a surface function changes its color or normal. Feed it your own values as uniforms.
+
+# [.NET](#tab/net)
+
+```csharp
+world.SetMap(paint, World3DGl.Map.Decal, numberTexture);
+world.SetMaterialHooks(paint, """
+    #define MATERIAL_DECAL
+    vec4 materialDecal(vec2 uv, vec4 filtered) { return filtered * uFade; }
+    """);
+world.SetUniform(paint, "uFade", .8f);
+```
+
+---
+
+Pass `null` to bring the standard shader back.
+
+### Leaves and grass
+
+Foliage is mostly flat cards with a leaf picture on them. Give the picture a mask, and the empty parts of the card disappear. Leaves stay full when seen from far away.
+
+# [.NET](#tab/net)
+
+```csharp
+var leaves = Texture3D.DecodeWithAlpha(colorBytes, maskBytes); // mask red = opacity
+world.SetSurface(leafMaterial, alphaCutoff: .39f);
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let leaves = decode_with_alpha(&color_bytes, &mask_bytes)?;
+// material: .with_alpha_coverage(0.39)
+```
+
+---
+
+### Scatter rocks and trees
+
+Place trees, rocks or grass so they look natural: never too close together, never in a grid. Tell it where things may go, and the same seed gives the same layout every time, in .NET and in Rust alike.
+
+# [.NET](#tab/net)
+
+```csharp
+var points = new Scatter2D(seed: 7, min, max, minSpacing: 2f)
+    .Generate(attempts: 500, p => !IsOnRoad(p));
+```
+
+---
+
+Each point carries its position and a few random values of its own, handy for size and rotation.
+
 ## Where it runs
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
