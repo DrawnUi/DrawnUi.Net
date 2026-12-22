@@ -16,6 +16,7 @@
     <Compile Include="../../../SharedAdd3d/GltfReader.cs" />
     <Compile Include="../../../SharedAdd3d/Finishes3D.cs" />
     <Compile Include="../../../SharedAdd3d/Lod3D.cs" />
+    <Compile Include="../../../SharedAdd3d/Scatter2D.cs" />
     <Compile Include="../../../SharedAdd3d/Simplify3D.cs" />
     <Compile Include="../../../SharedAdd3d/RayTree.cs" />
     <Compile Include="../../../SharedAdd3d/Environment3D.cs" />
