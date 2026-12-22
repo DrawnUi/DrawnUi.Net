@@ -1983,7 +1983,7 @@ internal sealed unsafe partial class Renderer3D
                     Gl.glDepthMask(0);
                 }
                 // Equal surfaces of several objects: one instanced draw, led by the first of them.
-                _batched = !NoInstancing && !_style.DisableAutoInstance && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
+                _batched = !NoInstancing && !_style.DisableAutoInstance && !(_outlinePass && _style.OutlineTarget != null) && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
                 for (var o = 0; o < count; o++)
                     // Snow and rain are never picked (a tap goes through them) and cast no shadow.
                     if ((!_batched || !_r._followers[o]) && (Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
@@ -2241,7 +2241,7 @@ internal sealed unsafe partial class Renderer3D
             for (var i = 0; i < nodes.Length; i++)
             {
                 var node = nodes[i];
-                if (node.Mesh < 0 || node.Mesh >= gpu.Vaos.Length || item.Hidden[i])
+                if (node.Mesh < 0 || node.Mesh >= gpu.Vaos.Length || item.Hidden[i] || _outlinePass && !_style.Outlines(item.Key, i))
                     continue;
                 var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
                 var primitives = scene.Meshes[node.Mesh];

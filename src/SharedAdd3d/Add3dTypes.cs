@@ -1156,6 +1156,9 @@ internal struct RenderStyle
     public float Outline;
     /// <summary>Outline color, sRGB, premultiplied by the shader.</summary>
     public Vector4 OutlineColor;
+    /// <summary>Only this object (item Key) is outlined, and only its node Node (-1 = every node); null = every shape.</summary>
+    public (int Object, int Node)? OutlineTarget;
+    public readonly bool Outlines(int key, int node) => OutlineTarget is not { } t || t.Object == key && (t.Node < 0 || t.Node == node);
     /// <summary>Samples per pixel asked for (smooth edges); 1 or 0 = none. The renderer uses at most what the GPU offers.</summary>
     public int Samples;
     /// <summary>Tone mapping and exposure (1 = as lit).</summary>

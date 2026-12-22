@@ -96,6 +96,16 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
     Vector3 Acceleration,float Lifetime,float StartSize,float EndSize,Vector4 Color,
     float Aspect=1,uint Seed=1,bool Additive=false);
 
+/// <summary>Two-sided luminous rectangle seen only in reflections. HalfU and HalfV run from center to edge midpoints,
+/// perpendicular and nonzero. Radiance is linear RGB and may exceed 1.</summary>
+public readonly record struct ReflectedStrip3D(Vector3 Center, Vector3 HalfU, Vector3 HalfV, Vector3 Radiance);
+
+/// <summary>Axis-aligned reflection zone for built-in metallic-roughness materials with reflectivity above zero.
+/// Fade is world units inside each face, positive and no larger than the smallest half size. Ground and Sky are
+/// linear reflected radiances. Analytic only: no diffuse light, occlusion or captured objects.</summary>
+public readonly record struct LocalEnvironment3D(Vector3 Center, Vector3 HalfSize, float Fade, Vector3 Ground,
+    Vector3 Sky, ReflectedStrip3D? Strip0=null, ReflectedStrip3D? Strip1=null);
+
 /// <summary>World3D bridge for OpenGL, WebGL2, Vulkan and Metal. Create, draw and dispose on the render thread
 /// with same context current. Dispose before tearing down context. Requires native World3D v1.</summary>
 public sealed unsafe class World3DGl : IDisposable
@@ -460,6 +470,79 @@ public sealed unsafe class World3DGl : IDisposable
             throw new ArgumentOutOfRangeException(nameof(parent),"Register parent before child.");
         if(dui_world_parent_v1(_id,index,parent??-1)==0)
             throw new InvalidOperationException("World3D rejected parent change.");
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_group_v1(ulong id);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_ribbon_v1(ulong id,int capacity,float* parameters);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_ribbon_update_v1(ulong id,int index,Vector3* points,int count,float* args);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_local_environment_v1(ulong id,float* zone,float* strips,uint mask);
+
+    /// <summary>Add a transform-only node with its own matrix slot. Parent copies to it with SetParent
+    /// to move, turn or hide them together. Returns its index.</summary>
+    public int AddGroup()
+    {
+        Check();
+        if (Count >= 1_000_000) throw new InvalidOperationException("Too many copies.");
+        if (dui_world_group_v1(_id)==0) throw new InvalidOperationException("World3D rejected group.");
+        return Count++;
+    }
+
+    /// <summary>Add a dynamic strip for trails and thick lines, double-sided, holding up to capacity points.
+    /// Its matrix slot places the strip. Feed points with UpdateRibbon. Returns its index.</summary>
+    public int AddRibbon(int capacity, Vector3 linearRgb, float metallic = 0, float roughness = .5f,
+        float coat = 0, float coatRoughness = .1f, float reflection = 0)
+    {
+        Check();
+        if (capacity < 2 || capacity > 1_000_000) throw new ArgumentOutOfRangeException(nameof(capacity));
+        if (Count >= 1_000_000) throw new InvalidOperationException("Too many copies.");
+        float* args = stackalloc float[] {linearRgb.X,linearRgb.Y,linearRgb.Z,metallic,roughness,coat,coatRoughness,reflection};
+        if (dui_world_ribbon_v1(_id,capacity,args)==0) throw new ArgumentException("Invalid ribbon material.");
+        return Count++;
+    }
+
+    /// <summary>Rebuild a ribbon from local points, tail to head. Normal is the strip's facing: ground normal
+    /// for tire marks, eye minus target in local space for camera-facing lines. Widths are full local widths,
+    /// interpolated along length. Excess oldest points drop; fewer than 2 distinct points hide it.</summary>
+    public void UpdateRibbon(int index, ReadOnlySpan<Vector3> points, Vector3 normal, float tailWidth, float headWidth)
+    {
+        Check();
+        if (!(tailWidth >= 0 && headWidth >= 0 && float.IsFinite(tailWidth) && float.IsFinite(headWidth)))
+            throw new ArgumentOutOfRangeException(nameof(tailWidth));
+        float* args = stackalloc float[] {normal.X,normal.Y,normal.Z,tailWidth,headWidth};
+        fixed (Vector3* data=points)
+            if (dui_world_ribbon_update_v1(_id,index,data,points.Length,args)==0)
+                throw new ArgumentException("Not a ribbon, or non-finite points or zero normal.");
+    }
+
+    /// <summary>Enable a local reflection zone, or null to restore the original shader. GL and WebGL2.</summary>
+    public void SetLocalEnvironment(LocalEnvironment3D? environment)
+    {
+        Check();
+        if (environment is not { } e)
+        {
+            dui_world_local_environment_v1(_id,null,null,0);
+            return;
+        }
+        float* zone = stackalloc float[] {e.Center.X,e.Center.Y,e.Center.Z,e.HalfSize.X,e.HalfSize.Y,e.HalfSize.Z,e.Fade,
+            e.Ground.X,e.Ground.Y,e.Ground.Z,e.Sky.X,e.Sky.Y,e.Sky.Z};
+        float* strips = stackalloc float[24];
+        uint mask = 0;
+        void Put(ReflectedStrip3D? strip, int i)
+        {
+            if (strip is not { } s) return;
+            mask |= 1u << i;
+            var o = strips + i * 12;
+            o[0]=s.Center.X; o[1]=s.Center.Y; o[2]=s.Center.Z; o[3]=s.HalfU.X; o[4]=s.HalfU.Y; o[5]=s.HalfU.Z;
+            o[6]=s.HalfV.X; o[7]=s.HalfV.Y; o[8]=s.HalfV.Z; o[9]=s.Radiance.X; o[10]=s.Radiance.Y; o[11]=s.Radiance.Z;
+        }
+        Put(e.Strip0,0);
+        Put(e.Strip1,1);
+        if (dui_world_local_environment_v1(_id,zone,strips,mask)==0)
+            throw new ArgumentException("Expected positive fade within the box, nonnegative radiance and perpendicular strip axes.");
     }
 
     /// <summary>Hide or show one registered copy without changing its transform slot.</summary>

@@ -54,4 +54,59 @@ public class SceneCompositionGpuTests
         var right = RedX();
         Assert.True(left < 64 && right > 64, $"strap at x={left} then x={right}");
     }
+    [Fact]
+    public void Selection_outline_limits_outline_to_one_object_or_node()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(128, 128),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3, 3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        var layer = new SkiaScene3D()
+            .Model("pair", new Model3D()
+                .Part("body", Mesh3D.Sphere(0.5f), Colors.White)
+                .Part("knob", Mesh3D.Sphere(0.3f), Colors.White).At(0, 0.8f, 0));
+        layer.Camera = new Camera3D(new Vector3(0, 0, 9), Vector3.Zero, 40, 0.1f, 100);
+        layer.OutlineWidth = 3;
+        layer.OutlineColor = Colors.Lime;
+        Assert.True(layer.AddXyz("left", "pair", new Vector3(-1.5f, 0, 0)));
+        Assert.True(layer.AddXyz("right", "pair", new Vector3(1.5f, 0, 0)));
+        var render = typeof(SkiaScene3D).GetMethod("Render", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        (int Left, int Right) Green()
+        {
+            var image = (SKImage)render.Invoke(layer, new object[] { gr, 128, 128, 1f })!;
+            gr.ResetContext();
+            using var bitmap = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            int l = 0, r = 0;
+            for (var y = 0; y < 128; y++)
+                for (var x = 0; x < 128; x++)
+                {
+                    var c = bitmap.GetPixel(x, y);
+                    if (c.Green > 150 && c.Red < 90 && c.Blue < 90) { if (x < 64) l++; else r++; }
+                }
+            return (l, r);
+        }
+        var all = Green();
+        Assert.True(all.Left > 20 && all.Right > 20, $"global outline {all}");
+        Assert.True(layer.SetSelectionOutline("right", null, 3, Colors.Lime));
+        var whole = Green();
+        Assert.True(whole.Left == 0 && whole.Right > 20, $"selected object {whole}");
+        Assert.True(layer.SetSelectionOutline("right", "knob", 3, Colors.Lime));
+        var knob = Green();
+        Assert.True(knob.Left == 0 && knob.Right > 5 && knob.Right < whole.Right, $"selected node {knob} vs {whole}");
+        Assert.False(layer.SetSelectionOutline("right", "missing", 3, Colors.Lime));
+        Assert.False(layer.SetSelectionOutline("nobody", null, 3, Colors.Lime));
+        Assert.False(layer.SetSelectionOutline("right", null, 0, Colors.Lime));
+        Assert.Equal(knob, Green());
+        Assert.True(layer.Remove("right"));
+        var restored = Green();
+        Assert.True(restored.Left > 20 && restored.Right == 0, $"after removal {restored}");
+        Assert.True(layer.AddXyz("right", "pair", new Vector3(1.5f, 0, 0)));
+        Assert.True(layer.SetSelectionOutline("left", null, 3, Colors.Lime));
+        Assert.True(layer.SetSelectionOutline(null, null, 0, null));
+        var back = Green();
+        Assert.True(Math.Abs(back.Left - all.Left) < 20 && Math.Abs(back.Right - all.Right) < 20, $"cleared {back} vs {all}");
+    }
 }

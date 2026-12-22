@@ -2816,7 +2816,7 @@ internal sealed unsafe class VulkanRenderer3D
         for (var i = 0; i < nodes.Length; i++)
         {
             var node = nodes[i];
-            if (node.Mesh < 0 || node.Mesh >= gpu.Offsets.Length || item.Hidden[i])
+            if (node.Mesh < 0 || node.Mesh >= gpu.Offsets.Length || item.Hidden[i] || view.Outline && !style.Outlines(item.Key, i))
                 continue;
             var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
             var primitives = scene.Meshes[node.Mesh];
@@ -2853,7 +2853,7 @@ internal sealed unsafe class VulkanRenderer3D
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
                 // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !style.DisableAutoInstance && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                var instanced = !NoInstancing && !style.DisableAutoInstance && !(view.Outline && style.OutlineTarget != null) && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 List<float> rows = null;
                 if (item.Batch != null)
                 {
