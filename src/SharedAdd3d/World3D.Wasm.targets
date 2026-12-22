@@ -10,6 +10,11 @@
     <WasmBuildNative>true</WasmBuildNative>
     <EmccExtraLDFlags>$(EmccExtraLDFlags) -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1</EmccExtraLDFlags>
   </PropertyGroup>
+  <!-- .NET 11: the exception-handling translation below runs in wasm-opt, which the SDK skips for
+       unstripped (Debug) native builds; without it browsers refuse the module. -->
+  <PropertyGroup Condition="'$(_DrawnUiLinkWorld)' == 'true' and '$(WasmRunWasmOpt)' == '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <WasmRunWasmOpt>true</WasmRunWasmOpt>
+  </PropertyGroup>
   <ItemGroup Condition="'$(_DrawnUiLinkWorld)' == 'true'">
     <NativeFileReference Include="$(_DrawnUiWorldArchive)" />
     <WasmOptConfigurationFlags Include="--enable-nontrapping-float-to-int" />
