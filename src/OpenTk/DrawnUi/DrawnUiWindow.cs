@@ -53,12 +53,9 @@ public class DrawnUiWindow : GameWindow
     /// Screen sync in <see cref="UpdateModeType.Constant"/>, read when the window loads. On (default): every frame waits
     /// for the refresh, so a frame slower than one refresh waits for the next one (59 Hz: 45 fps for 14.5 ms frames).
     /// Adaptive: a frame on time waits, a late one is shown at once (no halving; a rare tear line on late frames),
-    /// done by the window itself, on every driver. Off: no waiting, frames as fast as the GPU goes, with tearing.
+    /// falls back to On where the driver has no adaptive sync. Off: no waiting, frames as fast as the GPU goes, with tearing.
     /// </summary>
     public VSyncMode ConstantVSync { get; set; } = VSyncMode.On;
-
-    private long _adaptivePeriod, _lastSwap;
-    private bool _swapNoWait;
 
     public DrawnUiWindow(GameWindowSettings gameSettings, NativeWindowSettings nativeSettings, Canvas canvas)
         : base(gameSettings, HideUntilCentered(nativeSettings))
@@ -179,11 +176,7 @@ public class DrawnUiWindow : GameWindow
         if (UpdateMode == UpdateModeType.Constant)
         {
             // VSync paces the frames; where the driver ignores it (WSLg's software GL) the window paces them itself.
-            // Adaptive is done here, not by the driver: WGL_EXT_swap_control_tear is missing on many drivers (Intel Arc),
-            // where interval -1 silently becomes 0 and every frame tears.
-            VSync = ConstantVSync == VSyncMode.Off ? VSyncMode.Off : VSyncMode.On;
-            if (ConstantVSync == VSyncMode.Adaptive)
-                _adaptivePeriod = (long)(Stopwatch.Frequency / Math.Max(20.0, refreshRate));
+            VSync = ConstantVSync;
             // Off: frames as fast as the GPU goes, no pacing (it would hold them on the refresh grid again).
             _pacing = ConstantVSync == VSyncMode.Off ? null : new FramePacing(refreshRate, alwaysOn: false);
             Super.EnsureFrameLoopStarted(); // Super.OnFrame ticks every frame, as on every head
@@ -462,20 +455,7 @@ public class DrawnUiWindow : GameWindow
         _surface!.Canvas.Flush();
         _grContext!.Flush();
 
-        if (_adaptivePeriod > 0)
-        {
-            // a frame that took longer than one refresh is shown at once instead of waiting for the next one
-            var now = Stopwatch.GetTimestamp();
-            var late = _lastSwap != 0 && now - _lastSwap > _adaptivePeriod;
-            if (late != _swapNoWait)
-            {
-                GLFW.SwapInterval(late ? 0 : 1);
-                _swapNoWait = late;
-            }
-        }
-
         SwapBuffers();
-        _lastSwap = Stopwatch.GetTimestamp();
 
         if (!_firstFrameDone)
         {
