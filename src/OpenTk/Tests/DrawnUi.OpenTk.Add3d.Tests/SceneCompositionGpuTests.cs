@@ -53,6 +53,11 @@ public class SceneCompositionGpuTests
         Assert.True(layer.SetTransform("w", new Vector3(1.5f, 0, 0), Vector3.Zero, Vector3.One));
         var right = RedX();
         Assert.True(left < 64 && right > 64, $"strap at x={left} then x={right}");
+        // A hidden parent hides what is attached to it; showing it brings the child back.
+        Assert.True(layer.SetVisible("w", false));
+        Assert.Throws<Xunit.Sdk.TrueException>(() => RedX());
+        Assert.True(layer.SetVisible("w", true));
+        Assert.True(RedX() > 64);
     }
     [Fact]
     public void Selection_outline_limits_outline_to_one_object_or_node()

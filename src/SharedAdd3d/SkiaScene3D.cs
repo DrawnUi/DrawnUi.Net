@@ -516,7 +516,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             if (!_playing)
                 return false;
             foreach (var o in _objects)
-                if (o.Visible && o.Player.Busy)
+                if (Shown(o) && o.Player.Busy)
                     return true;
             return false;
         }
@@ -658,7 +658,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var bestDistance = float.MaxValue;
         foreach (var o in _objects)
         {
-            if (!o.Visible)
+            if (!Shown(o))
                 continue;
             if (o.Batch != null)
                 continue;
@@ -738,7 +738,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         for (var k = 0; k < _objects.Count; k++)
         {
             var o = _objects[k];
-            if (!o.Visible)
+            if (!Shown(o))
                 continue;
             if (o.Batch != null)
                 PrepareInstances(o);
@@ -787,7 +787,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         _beforeCamera = blur ? viewProj : null;
         foreach (var o in _objects)
         {
-            if (!blur || !o.Visible)
+            if (!blur || !Shown(o))
             {
                 o.Before = null;
                 continue;

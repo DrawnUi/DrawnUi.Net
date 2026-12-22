@@ -312,7 +312,7 @@ public partial class SkiaScene3D
     };
 
     /// <summary>Which visible objects get a blob shadow, in order (tests).</summary>
-    internal bool[] BlobbedObjects() => _objects.Where(o => o.Visible).Select(Blobbed).ToArray();
+    internal bool[] BlobbedObjects() => _objects.Where(o => Shown(o)).Select(Blobbed).ToArray();
 
     /// <summary>
     /// The blob shadows of the visible blob objects, on the ground the lowest object stands on: a disc as wide as an
@@ -328,7 +328,7 @@ public partial class SkiaScene3D
         var any = false;
         foreach (var o in _objects)
         {
-            if (!o.Visible)
+            if (!Shown(o))
                 continue;
             any |= Blobbed(o);
             z = MathF.Min(z, BoxOf(o).Lo.Z);
@@ -342,7 +342,7 @@ public partial class SkiaScene3D
         _blobs.GroundToWorld = groundToWorld;
         foreach (var o in _objects)
         {
-            if (!o.Visible || !Blobbed(o))
+            if (!Shown(o) || !Blobbed(o))
                 continue;
             var (lo, hi) = BoxOf(o);
             // The footprint's width across (field y also holds the height an object leans toward the viewer).
@@ -369,7 +369,7 @@ public partial class SkiaScene3D
         Object3D first = null;
         foreach (var o in _objects)
         {
-            if (!o.Visible)
+            if (!Shown(o))
                 continue;
             first ??= o;
             var (a, b) = BoxOf(o);
@@ -387,7 +387,7 @@ public partial class SkiaScene3D
     Shadows3D ShadowsOf(int count, int w, int h, in Matrix4x4 viewProj)
     {
         // Blob objects draw nothing into the maps: without any other caster there are none.
-        if (Quality != ShadowQuality3D.Maps || _objects.All(o => !o.Visible || Blobbed(o)) || GroundBounds() is not { } box)
+        if (Quality != ShadowQuality3D.Maps || _objects.All(o => !Shown(o) || Blobbed(o)) || GroundBounds() is not { } box)
             return null;
         // A ground point (x, y) is where an object standing there has its foot: the world point (x, -y, y); height
         // goes along an object's tilted up.
@@ -485,7 +485,7 @@ public partial class SkiaScene3D
             return true;
         // Asked every frame for every object: only their own material slots, the control's are read above.
         foreach (var o in _objects)
-            if (o.Visible && o.Materials != null)
+            if (Shown(o) && o.Materials != null)
                 foreach (var m in o.Materials)
                     if (m.Shaders != null && m.Shaders.Reads("iTime"))
                         return true;
