@@ -356,6 +356,11 @@ public partial class SkiaImageManager : IDisposable
         /// </summary>
         internal bool Shared { get; init; }
 
+        /// <summary>
+        /// The shared load's urgency: raised by a more urgent request for the same picture, it moves the load forward.
+        /// </summary>
+        internal LoadUrgency Urgency { get; init; }
+
         public void Dispose()
         {
             if (_ownsCancel)
@@ -478,20 +483,31 @@ public partial class SkiaImageManager : IDisposable
             {
                 // one load per picture, shared by every request for it: aborted only when the last one lets it go
                 var wanted = token?.Token ?? CancellationToken.None;
-                return SharedLoadCopy(token, _sharedLoads.Join(uri, abort =>
+                return SharedLoadCopy(token, _sharedLoads.Join(uri, (abort, urgency) =>
                 {
                     var load = new TaskCompletionSource<SKBitmap>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    var item = new QueueItem(source, abort, load) { Priority = priority, Shared = true, Urgency = urgency };
                     lock (lockObject)
                     {
-                        _queue.Enqueue(new QueueItem(source, abort, load) { Priority = priority, Shared = true }, priority);
+                        _queue.Enqueue(item, urgency.Follow(raised => Requeue(item, raised)));
                     }
                     TraceLog($"ImageLoadManager: Enqueued {uri} (queue {_queue.Count})");
                     return load.Task;
-                }, wanted, keep));
+                }, wanted, keep, priority));
             }
         }
 
         return tcs.Task;
+    }
+
+    // a load raised while still in the queue takes its new place; once dequeued it waits for a slot at its urgency
+    void Requeue(QueueItem item, LoadPriority priority)
+    {
+        lock (lockObject)
+        {
+            if (_queue.Remove(item, out _, out _, ReferenceEqualityComparer.Instance))
+                _queue.Enqueue(item, priority);
+        }
     }
 
     // the shared load hands one bitmap to every request: each gets its own copy unless bitmaps are reused
@@ -548,7 +564,10 @@ public partial class SkiaImageManager : IDisposable
                 if (useSemaphore)
                 {
                     // a load let go while waiting leaves the line at once
-                    await semaphoreLoad.WaitAsync(queueItem.Priority, cancel);
+                    if (queueItem.Urgency != null)
+                        await semaphoreLoad.WaitAsync(queueItem.Urgency, cancel);
+                    else
+                        await semaphoreLoad.WaitAsync(queueItem.Priority, cancel);
                     slotTaken = true;
                 }
 

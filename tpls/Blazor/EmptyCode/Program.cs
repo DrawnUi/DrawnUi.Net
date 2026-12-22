@@ -1,6 +1,13 @@
 using EmptyCode;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
+// Reload A: a new deploy reloads once, before anything starts.
+if (AppHost.ReloadIfVersionChanged())
+    return;
+
+// Reload B: offer newer published versions (version.json is written at publish).
+_ = AppHost.WatchForUpdatesAsync();
+
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 
@@ -13,6 +20,14 @@ await Super.UseDrawnUi(builder)
         ApplyToDerivedTypes = true,
         TargetType = typeof(SkiaLabel),
         Setters = { new Setter { Property = SkiaLabel.FontFamilyProperty, Value = "FontText" } },
+    })
+    // Button captions too: a SkiaButton hands its own FontFamily (empty by default) to its caption,
+    // so the label style alone leaves them in the browser's fallback font.
+    .AddStyle(new Style
+    {
+        ApplyToDerivedTypes = true,
+        TargetType = typeof(SkiaButton),
+        Setters = { new Setter { Property = SkiaButton.FontFamilyProperty, Value = "FontText" } },
     }))
     .ConfigureFonts(fonts =>
     {

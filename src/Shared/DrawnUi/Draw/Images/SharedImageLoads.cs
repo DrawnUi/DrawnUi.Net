@@ -18,6 +18,7 @@ internal sealed class SharedImageLoads
         public readonly TaskCompletionSource<SKBitmap> Result = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public int Waiting;
         public bool Kept;
+        public LoadUrgency Urgency;
     }
 
     readonly Dictionary<string, Load> _loads = new(StringComparer.OrdinalIgnoreCase);
@@ -25,10 +26,12 @@ internal sealed class SharedImageLoads
 
     /// <summary>
     /// Waits for the picture under <paramref name="key"/>, starting its load with <paramref name="start"/> when none
-    /// runs. <paramref name="start"/> receives the load's own token and must not cache a result after it was cancelled.
+    /// runs. <paramref name="start"/> receives the load's own token and must not cache a result after it was cancelled,
+    /// and the load's urgency: a request joining with a higher <paramref name="priority"/> raises it, so the load moves
+    /// forward in the line it waits in.
     /// </summary>
-    public async Task<SKBitmap> Join(string key, Func<CancellationTokenSource, Task<SKBitmap>> start,
-        CancellationToken wanted, bool keep)
+    public async Task<SKBitmap> Join(string key, Func<CancellationTokenSource, LoadUrgency, Task<SKBitmap>> start,
+        CancellationToken wanted, bool keep, LoadPriority priority)
     {
         Load load;
         bool created = false;
@@ -36,7 +39,7 @@ internal sealed class SharedImageLoads
         {
             if (!_loads.TryGetValue(key, out load))
             {
-                load = new Load();
+                load = new Load { Urgency = new LoadUrgency(priority) };
                 _loads[key] = load;
                 created = true;
             }
@@ -48,6 +51,8 @@ internal sealed class SharedImageLoads
 
         if (created)
             _ = Run(key, load, start);
+        else
+            load.Urgency.Raise(priority); // outside the gate: moving the load takes the queues' locks
 
         try
         {
@@ -67,11 +72,11 @@ internal sealed class SharedImageLoads
             _loads.Clear();
     }
 
-    async Task Run(string key, Load load, Func<CancellationTokenSource, Task<SKBitmap>> start)
+    async Task Run(string key, Load load, Func<CancellationTokenSource, LoadUrgency, Task<SKBitmap>> start)
     {
         try
         {
-            var bitmap = await start(load.Abort);
+            var bitmap = await start(load.Abort, load.Urgency);
             if (load.Abort.IsCancellationRequested)
                 load.Result.TrySetCanceled();
             else

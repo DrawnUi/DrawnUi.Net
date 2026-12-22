@@ -1,3 +1,7 @@
+---
+description: "Build game UIs and 2D games in .NET with DrawnUI: game loop, sprites, real-time animation and input on a Skia canvas, from arcade games to dashboards."
+---
+
 # Building Game UIs and Interactive Games with DrawnUI
 
 DrawnUi is not just for business apps — with direct SkiaSharp rendering, real-time animation, and flexible input handling, you can create everything from simple arcade games to rich, animated dashboards.
@@ -23,7 +27,7 @@ Play [Parallax](https://drawnui.net/sandbox/parallax-gameloop) in your browser: 
 - **Easy integration**  
     with other .NET MAUI native controls and layouts to use-platform-specific features.
 
-## Try it live
+## Try in browser
 
 <div data-drawfiddle="z0BSodtF" data-lang="csharp" data-title="Breakout with power-ups" data-height="560" data-autoplay="false"></div>
 

@@ -14,13 +14,9 @@ items:
   fullName: DrawnUi.Draw.MeasuredListCells
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasuredListCells
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 5487
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 5491
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -69,13 +65,9 @@ items:
   fullName: DrawnUi.Draw.MeasuredListCells.MeasuredListCells(System.Collections.Generic.IList<DrawnUi.Draw.MeasuredListCell>)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 5489
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 5493
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

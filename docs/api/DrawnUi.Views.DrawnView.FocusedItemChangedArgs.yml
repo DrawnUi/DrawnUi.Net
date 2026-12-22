@@ -16,13 +16,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.FocusedItemChangedArgs
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FocusedItemChangedArgs
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 3292
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3295
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -55,13 +51,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.FocusedItemChangedArgs.FocusedItemChangedArgs(DrawnUi.Draw.SkiaControl, bool)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 3294
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3297
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -89,13 +81,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.FocusedItemChangedArgs.IsFocused
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsFocused
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 3300
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3303
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -118,13 +106,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.FocusedItemChangedArgs.Item
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Item
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 3301
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3304
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

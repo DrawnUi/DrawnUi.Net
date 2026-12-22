@@ -174,6 +174,13 @@ public partial class SkiaScroll
 
         ContentOffsetBounds = GetContentOffsetBounds();
 
+        // the page asked by LoadMore landed: its trip time sizes how far ahead the next fling asks
+        if (_loadMoreAskedTicks != 0 && ContentOffsetBounds != _lastContentBounds)
+        {
+            _loadMorePageMs = (float)Stopwatch.GetElapsedTime(_loadMoreAskedTicks).TotalMilliseconds;
+            _loadMoreAskedTicks = 0;
+        }
+
         HasContentToScroll = ptsContentHeight > Viewport.Units.Height || ptsContentWidth > Viewport.Units.Width;
 
         // "Nothing to scroll" is NOT decided here. This runs from the measure pass, and a parent may

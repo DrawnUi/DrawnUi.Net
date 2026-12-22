@@ -13,12 +13,8 @@ items:
   fullName: DrawnUi.Controls.MauiEditorHandler
   type: Class
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/EditText/MauiEditorHandler.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MauiEditorHandler
-    path: ../src/Maui/DrawnUi/Controls/EditText/MauiEditorHandler.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\EditText\MauiEditorHandler.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

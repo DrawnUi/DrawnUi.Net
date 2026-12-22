@@ -1,3 +1,7 @@
+---
+description: "Frequently asked questions about DrawnUI: what it is, where it runs, how it works with your framework, and how to get the best performance."
+---
+
 # Frequently Asked Questions
 
 If you are using DrawnUI in the browser or inside a Blazor app, also see the dedicated [Blazor FAQ](blazor/faq.md).

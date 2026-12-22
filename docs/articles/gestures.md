@@ -1,3 +1,7 @@
+---
+description: "Gestures in DrawnUI: tap, pan, swipe, pinch, long press and hover on drawn controls, and how to handle them in your own controls."
+---
+
 # Handling Gestures in DrawnUI
 
 DrawnUI gesture docs have two layers:

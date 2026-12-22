@@ -1,3 +1,7 @@
+---
+description: "Sample apps built with DrawnUI: real apps and demos for .NET MAUI, Blazor, WPF, OpenTK, React and Rust, with source and live links."
+---
+
 # Sample Apps
 
 Explore real-world applications and demo projects built with DrawnUI to see the framework in action.
@@ -6,45 +10,19 @@ Explore real-world applications and demo projects built with DrawnUI to see the 
 
 DrawnUI draws every pixel of the UI itself, so an app looks and behaves the same wherever it runs. Two showcase apps are built screen for screen in **DrawnUI for .NET**, **DrawnUI for Rust** and **DrawnUi.React**, with the same controls and the same property names.
 
-### Dungeon Run
-
-_A 3D dungeon runner: one SKMesh corridor, SkSL shaders, a HUD and drawn dialogs. The same game in every engine._
-
-| Framework | Heads | Play it live | Source |
-|---|---|---|---|
-| DrawnUI for .NET | Web (pure WebAssembly), Blazor WebAssembly, .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | [dungeonnet.drawnui.net](https://dungeonnet.drawnui.net), [dungeonblazor.drawnui.net](https://dungeonblazor.drawnui.net) | [DrawnUi.Dungeon.Net](https://github.com/DrawnUi/DrawnUi.Dungeon.Net) |
-| DrawnUI for Rust | Web (WebAssembly), Windows, Linux, macOS, Android, iOS | [run.drawnui.net](https://run.drawnui.net) | [examples/dungeon](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/dungeon) |
-| DrawnUi.React | Web | [dungeonreact.drawnui.net](https://dungeonreact.drawnui.net) | [samples/dungeon](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/dungeon) |
-
-The same start screen in four browser tabs: .NET WebAssembly, Blazor, Rust and React.
-
-<div style="display:flex; flex-wrap:wrap; gap:8px;">
-  <a href="https://dungeonnet.drawnui.net"><img src="../images/samples/dungeon-net.jpg" alt="Dungeon Run, DrawnUI for .NET, pure WebAssembly" width="300" /></a>
-  <a href="https://dungeonblazor.drawnui.net"><img src="../images/samples/dungeon-blazor.jpg" alt="Dungeon Run, DrawnUI for .NET, Blazor WebAssembly" width="300" /></a>
-  <a href="https://run.drawnui.net"><img src="../images/samples/dungeon-rust.jpg" alt="Dungeon Run, DrawnUI for Rust, WebAssembly" width="300" /></a>
-  <a href="https://dungeonreact.drawnui.net"><img src="../images/samples/dungeon-react.jpg" alt="Dungeon Run, DrawnUi.React" width="300" /></a>
-</div>
-
 ### Hello App
 
 _The same 20-screen catalog in every framework: layouts, text, images, shapes, shaders, gestures, shell, editor, accessibility, Pong and more._
 
-| Framework | Heads | Try it | Source |
+| Framework | Heads | Try in browser | Source |
 |---|---|---|---|
-| DrawnUI for .NET | .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | run the sample on desktop or a phone | [HelloMaui](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Maui/Samples/HelloMaui), [HelloWpf](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/HelloWpf), [HelloOpenTk](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/HelloOpenTk) |
+| DrawnUI for .NET | Blazor WebAssembly, .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | [helloblazor.drawnui.net](https://helloblazor.drawnui.net) | [HelloBlazor](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/HelloBlazor), [HelloMaui](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Maui/Samples/HelloMaui), [HelloWpf](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/HelloWpf), [HelloOpenTk](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/HelloOpenTk) |
 | DrawnUI for Rust | Web (WebAssembly), Windows, Linux, macOS, Android, iOS | [hellorust.drawnui.net](https://hellorust.drawnui.net) | [examples/hellorust](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/hellorust) |
 | DrawnUi.React | Web | [helloreact.drawnui.net](https://helloreact.drawnui.net) | [samples/demo](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/demo) |
 
-.NET in the browser has its own showcase, the [Blazor Sandbox](https://drawnui.net/sandbox/) (see below).
+<a href="https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/HelloWpf"><img src="../images/samples/hello-wpf.jpg" alt="Hello app home screen, DrawnUI for .NET in a WPF window" width="400" /></a>
 
-The SVG screen on React and on Rust, side by side:
-
-<div style="display:flex; flex-wrap:wrap; gap:8px;">
-  <a href="https://helloreact.drawnui.net/#/svg"><img src="../images/samples/hello-react-svg.jpg" alt="Hello app SVG screen, DrawnUi.React" width="300" /></a>
-  <a href="https://hellorust.drawnui.net/#/svg"><img src="../images/samples/hello-rust-svg.jpg" alt="Hello app SVG screen, DrawnUI for Rust" width="300" /></a>
-</div>
-
-And the code of its "TintColor" row, the same four tinted logos in each framework:
+Code of the SVG screen's "TintColor" row, same four tinted logos in each framework:
 
 # [C#](#tab/csharp)
 
@@ -94,6 +72,18 @@ SkiaWrap::new().spacing(24).horizontal_options(LayoutOptions::Center).children(
 ```
 
 ---
+
+### Dungeon Run
+
+_A 3D dungeon runner: one SKMesh corridor, SkSL shaders, a HUD and drawn dialogs. The same game in every engine._
+
+| Framework | Heads | Play it live | Source |
+|---|---|---|---|
+| DrawnUI for .NET | Web (pure WebAssembly), Blazor WebAssembly, .NET MAUI (Android, iOS, Mac Catalyst, Windows), WPF, OpenTK (Windows, Linux) | [dungeonnet.drawnui.net](https://dungeonnet.drawnui.net), [dungeonblazor.drawnui.net](https://dungeonblazor.drawnui.net) | [DrawnUi.Dungeon.Net](https://github.com/DrawnUi/DrawnUi.Dungeon.Net) |
+| DrawnUI for Rust | Web (WebAssembly), Windows, Linux, macOS, Android, iOS | [run.drawnui.net](https://run.drawnui.net) | [examples/dungeon](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/dungeon) |
+| DrawnUi.React | Web | [dungeonreact.drawnui.net](https://dungeonreact.drawnui.net) | [samples/dungeon](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/dungeon) |
+
+<a href="https://dungeonblazor.drawnui.net"><img src="../images/samples/dungeon-blazor.jpg" alt="Dungeon Run, DrawnUI for .NET, Blazor WebAssembly" width="300" /></a>
 
 ## ▶️ Live Examples
 
@@ -195,7 +185,7 @@ _VLESS + REALITY client, built with DrawnUI for Rust_
 ### DrawnCPC
 _Amstrad CPC 6128 emulator with catalogue of CPC games, demos and music, built with DrawnUI for Rust_
 - **Browse Code**: [Github repository](https://github.com/taublast/DrawnCPC)
-- **Try it**: [cpc.drawnui.net](https://cpc.drawnui.net) in your browser
+- **Try in browser**: [cpc.drawnui.net](https://cpc.drawnui.net)
 - **Architecture**: One Rust source drawn by DrawnUI for Rust, on desktop and web
 - **Features**: Desktop menu bar with keyboard navigation, popup windows, settings kept on desktop and web, tool screens (debugger, hex editor, selectable text), on-screen keyboard with phone layout, sound through drawnui-audio, accessibility throughout
 

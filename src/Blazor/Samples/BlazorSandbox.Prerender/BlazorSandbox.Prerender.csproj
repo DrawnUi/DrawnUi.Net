@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../BlazorSandbox/BlazorSandbox.csproj" />
+    <PackageReference Include="DrawnUi.Net" Version="1.11.0.8" Aliases="Engine" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.2" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0-rc.1.26567.13" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="15.0.0.100-rc.1.26567.13" />
+  </ItemGroup>
+</Project>

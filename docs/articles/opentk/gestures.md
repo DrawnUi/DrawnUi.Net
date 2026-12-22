@@ -1,3 +1,7 @@
+---
+description: "Input and window features for DrawnUI on OpenTK: keyboard, mouse and gestures, and routing key events to drawn controls and games."
+---
+
 # OpenTK Input and Window Features
 
 ---
@@ -41,6 +45,8 @@ To toggle programmatically:
 ```csharp
 window.ToggleFullscreen();
 ```
+
+The same call on every desktop and web host is `Super.SetFullscreen(...)`, see [Fullscreen](../advanced/fullscreen.md).
 
 ---
 

@@ -4,13 +4,30 @@ public static partial class Program
 {
     /// <summary>Called by wwwroot/main.js once the .NET runtime is up.</summary>
     [JSExport]
-    public static Task Main() => Super.UseDrawnUi()
+    public static Task Main()
+    {
+        // Reload A: a new deploy reloads once, before anything starts.
+        if (AppHost.ReloadIfVersionChanged())
+            return Task.CompletedTask;
+
+        // Reload B: offer newer published versions (version.json is written at publish).
+        _ = AppHost.WatchForUpdatesAsync();
+
+        return Super.UseDrawnUi()
         // Same default as the DrawnUI Fiddle: labels without a FontFamily draw in FontText.
         .ConfigureStyles(styles => styles.AddStyle(new Style
         {
             ApplyToDerivedTypes = true,
             TargetType = typeof(SkiaLabel),
             Setters = { new Setter { Property = SkiaLabel.FontFamilyProperty, Value = "FontText" } },
+        })
+        // Button captions too: a SkiaButton hands its own FontFamily (empty by default) to its caption,
+        // so the label style alone leaves them in the browser's fallback font.
+        .AddStyle(new Style
+        {
+            ApplyToDerivedTypes = true,
+            TargetType = typeof(SkiaButton),
+            Setters = { new Setter { Property = SkiaButton.FontFamilyProperty, Value = "FontText" } },
         }))
         .ConfigureFonts(fonts =>
         {
@@ -24,4 +41,5 @@ public static partial class Program
         })
         // The factory runs again on every hot reload (dotnet watch), so it builds a fresh tree each time.
         .RunAsync("drawnui-canvas", MainPage.CreateCanvas);
+    }
 }

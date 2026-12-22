@@ -1,5 +1,6 @@
-﻿@using BlazorSandbox.Helpers
+@using BlazorSandbox.Helpers
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFound)">
     <Found Context="routeData">
@@ -9,6 +10,12 @@
 </Router>
 
 @code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await JS.InvokeVoidAsync("blazorSandboxReady");
+    }
+
     protected override void OnInitialized()
     {
         var lastSeenVersion = AppSettings.Get(AppConstants.LastSeenVersionKey, string.Empty);

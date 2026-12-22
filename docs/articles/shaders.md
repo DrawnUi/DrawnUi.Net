@@ -1,3 +1,8 @@
+---
+title: "SkSL Shaders for SkiaSharp Controls"
+description: "SkSL shaders on any DrawnUI control: SkiaSharp runtime effects drawn every frame at 60+ FPS, custom uniforms and live examples in your browser."
+---
+
 # Shaders
 
 DrawnUI ships with a thin, reusable SKSL shader layer on top of SkiaSharp's

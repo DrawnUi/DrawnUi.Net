@@ -28,13 +28,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SkiaDrawingContext
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 174
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -67,13 +63,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Canvas
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Canvas
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 176
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 206
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -96,13 +88,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Surface
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Surface
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 177
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 207
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -125,13 +113,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Width
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Width
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 178
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 208
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -154,13 +138,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Height
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Height
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 179
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 209
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -183,13 +163,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.FrameTimeNanos
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FrameTimeNanos
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 180
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 210
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -212,13 +188,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Superview
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Superview
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 181
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -241,13 +213,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.IsVirtual
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsVirtual
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 186
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 216
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -272,13 +240,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.IsRecycled
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsRecycled
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 191
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 221
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -303,13 +267,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.PlaybackDistorted
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PlaybackDistorted
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 197
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -337,13 +297,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.HasImageBlits
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HasImageBlits
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 203
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -371,13 +327,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Clone()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Clone
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 205
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 235
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -399,13 +351,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.CreateForRecordingImage(SkiaSharp.SKSurface, SkiaSharp.SKSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateForRecordingImage
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 219
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 249
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -432,13 +380,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.CreateForRecordingOperations(SkiaSharp.SKPictureRecorder, SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateForRecordingOperations
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 233
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 263
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -465,13 +409,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.DeviceDensity
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DeviceDensity
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 247
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 277
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -494,13 +434,9 @@ items:
   fullName: DrawnUi.Draw.SkiaDrawingContext.Services
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Services
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 255
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 285
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

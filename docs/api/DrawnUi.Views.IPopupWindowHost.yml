@@ -16,13 +16,9 @@ items:
   fullName: DrawnUi.Views.IPopupWindowHost
   type: Interface
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IPopupWindowHost
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 186
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 198
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -50,13 +46,9 @@ items:
   fullName: DrawnUi.Views.IPopupWindowHost.ScreenBounds()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ScreenBounds
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 189
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 201
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -80,13 +72,9 @@ items:
   fullName: DrawnUi.Views.IPopupWindowHost.ShowPopup(DrawnUi.Views.PopupId, SkiaSharp.SKImage, SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShowPopup
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 192
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -115,13 +103,9 @@ items:
   fullName: DrawnUi.Views.IPopupWindowHost.HidePopup(DrawnUi.Views.PopupId)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HidePopup
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 195
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 207
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

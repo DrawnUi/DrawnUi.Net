@@ -48,7 +48,7 @@ namespace DrawnUi.Draw
             {
                 Repaint();
             }
-            else if (propertyName.IsEither(nameof(BackgroundColor),
+            else if (propertyName.IsEither(nameof(BackgroundColor), nameof(Background),
                          nameof(IsClippedToBounds)
                      ))
             {

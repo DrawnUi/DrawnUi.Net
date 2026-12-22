@@ -251,6 +251,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
                     }
                 });
             WpfStartup.ApplyToWindow(window); // DesktopWindow size + window-level keyboard, first window only
+            WpfFullscreen.Attach(window); // Super.SetFullscreen, first window only
         }
 
         if (_gpuView == null)

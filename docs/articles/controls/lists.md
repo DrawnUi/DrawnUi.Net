@@ -11,6 +11,9 @@ Lists are where drawn UI pays off the most: instead of hundreds of native views,
 
 This is the general guide: how the pieces fit, which setup matches your content, and how lists behave with big data sources.
 
+> [!TIP]
+> Want the smoothest list right away? [Smooth Recycled Lists](smooth-lists.md) has the setup and code for contacts, feeds and endless feeds.
+
 ## Anatomy
 
 ```xml
@@ -84,11 +87,11 @@ The window serves vertical lists: a templated `SkiaStack` (one column or a `Spli
 
 `LoadMoreCommand` keeps its meaning: it fires only when the user reaches the true end of your source data — "paging within already-available data" is internal, "fetch more from the API" is yours.
 
-## Try it live
+## Try in browser
 
 The same list of 100 000 recycled rows in C#, React and Rust. Only the visible cells exist; scroll fast.
 
-<div data-drawfiddle="G3c09Jl8" data-lang="csharp" data-title="Recycled cells: 100 000 rows (C#)" data-height="460"></div>
+<div data-drawfiddle="L7T2YmlK" data-lang="csharp" data-title="Recycled cells: 100 000 rows (C#)" data-height="460"></div>
 
 <div data-drawfiddle="ryQqbPbc0" data-lang="tsx" data-title="Recycled cells: 100 000 rows (React)" data-height="460"></div>
 

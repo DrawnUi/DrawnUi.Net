@@ -1,3 +1,7 @@
+---
+description: "Four WPF sample projects for DrawnUI: clone the repository and run each with dotnet run."
+---
+
 # WPF Samples
 
 Four sample projects live in the repository under [src/Wpf/Samples](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples). Clone the repo and open the one you need; each is a plain `dotnet run`.

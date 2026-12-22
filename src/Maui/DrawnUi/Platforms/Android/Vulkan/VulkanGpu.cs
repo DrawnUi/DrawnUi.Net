@@ -206,6 +206,19 @@ internal sealed unsafe class VulkanGpu : IDisposable
         Parked.Add(this);
     }
 
+    // Devices a Skia context was made on that can no longer be used: never reused and never destroyed, as Skia
+    // objects made on them can still be freed later, also by the finalizer, through the device.
+    private static readonly System.Collections.Concurrent.ConcurrentBag<VulkanGpu> Quarantined = new();
+
+    /// <summary>Lets go of this device after a failure: the context is abandoned with its resources, the device kept alive.</summary>
+    public void Quarantine()
+    {
+        Context?.AbandonContext(true);
+        Context?.Dispose();
+        Context = null;
+        Quarantined.Add(this);
+    }
+
     public static VulkanGpu Create()
     {
         if (!IsAvailable)
@@ -219,7 +232,7 @@ internal sealed unsafe class VulkanGpu : IDisposable
                 parked.Context?.SetResourceCacheLimit(gpuBudget);
             if (parked.Context != null)
                 return parked;
-            parked.Dispose();
+            parked.Quarantine(); // its old context was exposed: keep the device alive
         }
 
         var gpu = new VulkanGpu();

@@ -1,3 +1,7 @@
+---
+description: "Gradients in DrawnUI for shapes, text and SVG icons: gradient types, how to apply them, and ready examples for common UI designs."
+---
+
 # Using Gradients in DrawnUi
 
 DrawnUi provides gradient support for shapes, text, and SVG icons, enabling visually rich and modern UI designs. This article covers the types of gradients available, how to apply them, and practical examples for common scenarios.
@@ -224,7 +228,7 @@ control.FillGradient = gradient;
 - Gradients can be animated by changing their properties 
 - Combine gradients with shadows for modern card and button designs.
 
-## Try it live
+## Try in browser
 
 <div data-drawfiddle="ac9waeS1" data-lang="csharp" data-title="A card with an animated gradient border" data-height="460"></div>
 

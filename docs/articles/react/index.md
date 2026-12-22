@@ -1,4 +1,12 @@
+---
+ogImage: "https://drawnui.net/images/react-banner.jpg"
+description: "DrawnUI for React draws your React UI on a canvas with Skia (CanvasKit): layouts, lists, gestures, animations and shaders, composed in JSX."
+title: "React Canvas UI with Skia and CanvasKit"
+---
+
 # DrawnUI for React
+
+![DrawnUI for React: Hello app in desktop browsers, on iPhone and on Android](../../images/react-banner.jpg)
 
 DrawnUI for React is the DrawnUI engine in TypeScript, running on [CanvasKit](https://skia.org/docs/user/modules/canvaskit/) (Skia compiled to WebAssembly) in the browser. React composes the control tree through a custom `react-reconciler` renderer. React never touches the canvas: it creates, updates and removes engine controls, and the engine measures, arranges and paints them.
 
@@ -6,7 +14,7 @@ The package is stable since version 1.0, on [npm](https://www.npmjs.com/package/
 
 - Source: [github.com/DrawnUi/DrawnUi.React](https://github.com/DrawnUi/DrawnUi.React)
 - Live demo: [helloreact.drawnui.net](https://helloreact.drawnui.net)
-- Agent skill: [drawnui-react/SKILL.md](https://helloreact.drawnui.net/skills/drawnui-react/SKILL.md)
+- Agent skill: [drawnui-react/SKILL.md](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Skills/main/skills/drawnui-react/SKILL.md)
 
 ## Install
 
@@ -103,6 +111,113 @@ The same app, with the same pages, the same look and the same structure (a catal
 You can write games with DrawnUI for React the same way you would in .NET. DrawnUI gives you a convenient base for it, `DrawnGame`: a layout that runs your game loop, calls your code once per frame with the time that passed since the previous frame, and hands you the keys the player presses. You create your sprites once, move them on every frame, and the engine takes care of drawing, caching and input.
 
 Want to see it in action? The demo includes Pong, ported line by line from the .NET sample. [Play it here](https://helloreact.drawnui.net/#/pong), then open [the game's code](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/demo/pages/pong) and [the page that puts it on screen](https://github.com/DrawnUi/DrawnUi.React/blob/master/samples/demo/pages/PongPage.tsx). The engine side is [`DrawnGame.ts`](https://github.com/DrawnUi/DrawnUi.React/blob/master/src/controls/DrawnGame.ts).
+
+## SEO Pre-render
+
+> **Since drawnui-react 1.5.0.**
+
+Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each exported `SkiaShell` screen at build time: its text, title, description, canonical, link preview tags, links to other pages, `sitemap.xml` and `robots.txt`. Full rules: [Make web app content discoverable by search engines](../web-search-engines.md).
+
+1. **Page data on shell** (all optional; names match .NET and Rust):
+
+```tsx
+<SkiaShell Routes={ROUTES} Titles={TITLES} PageMeta={{
+  "": { Title: "Canvas UI demo" },
+  pong: { Address: "react-pong-game", Title: "Pong game in React", Image: "og/pong.jpg",
+          ImageAlt: "Pong on a canvas", Description: "..." },
+  item: { Export: false },
+}}>
+```
+
+Add `AppTitle="My app"` on `SkiaShell` so browser tab title follows screen. Address defaults to nav title as ASCII words joined by `-`. `Export: false` for private, onboarding and screens that need arguments.
+
+2. **Startup and content in module without DOM code** (`app.tsx`: `export async function Startup()`, `export function AppContent()`); `main.tsx` mounts `<Canvas><AppContent /></Canvas>`. Components the run draws guard `document` / `window` (`typeof document !== "undefined"`).
+
+3. **`prerender.tsx`**:
+
+```tsx
+import { RunPrerenderIfRequested } from "drawnui-react/prerender";
+import { AppContent, Startup } from "./app";
+
+await Startup();
+await RunPrerenderIfRequested("My app", () => <AppContent />);
+```
+
+4. **`vite.config.ts`**:
+
+```ts
+import { drawnUiPrerender } from "drawnui-react/vite";
+
+plugins: [react(), drawnUiPrerender("prerender.tsx")]
+```
+
+5. **Build**:
+
+```bash
+DRAWNUI_PRERENDER=dist DRAWNUI_SITE_URL=https://example.com/ npx vite build
+```
+
+Without `DRAWNUI_PRERENDER` build is unchanged. Site in folder (`https://example.com/app/`) sets Vite `base: "/app/"` (trailing slash, same origin), otherwise run stops with error saying so. Run happens in Node with CanvasKit, no browser; app files (fonts, images) are read from built folder, remote ones arrive empty.
+
+Route whose page throws while built, or that never opens within 300 frames, stops run before writing (`route "x" did not open: <error>`). Same HTML, checks (exit code 1 before writing anything), robots and sitemap rules and clean-address history as .NET and Rust. In code: `RunPrerender({ title, content, out, siteUrl, width, height })` returns one `PrerenderPage` per page and throws `PrerenderError`. Single-page apps without shell keep using `drawnUiStatic` plugin.
+
+Example: [Pong in HelloReact](https://helloreact.drawnui.net/react-pong-game/). Share cards: [Share cards for web apps](../web-share-cards.md).
+
+## Page lifecycle
+
+Since drawnui-react 1.6.0, SkiaShell pages, popups, modals and toasts get `OnAppearing`, `OnAppeared`, `OnDisappearing`, `OnDisappeared` and `OnRemoved`, same calls as DrawnUI for .NET (`IVisibilityAware`). In JSX content:
+
+```tsx
+function Player() {
+  useShellLifecycle({
+    OnAppeared: () => video.play(),
+    OnDisappeared: () => video.pause(),
+    OnRemoved: () => stream.close(),
+  });
+  // ...
+}
+```
+
+Engine controls (`drawnui-react/core`) implement the same methods.
+
+- `OnRemoved` comes once, when the view leaves its stack for good: a popped page (also `PopToRoot` / `PopTabToRoot`), a closed popup, modal (also dragged down) or toast. It comes after the exit animation and `OnDisappearing`, before disposal.
+- A page that is only covered, or a tab switch, gets `OnDisappeared`, never `OnRemoved`.
+- A handler that throws is logged, and navigation goes on.
+
+More: [Page lifecycle](../page-lifecycle.md).
+
+## Images that load again
+
+Since drawnui-react 1.7.0, a picture that fails to load is tried again by itself:
+
+```tsx
+<SkiaImage Source={url} RetryLoading={3} />
+```
+
+- Up to 3 more tries, waiting 1 s, 4 s, then 15 s after each failure. Default 1; 0 turns it off; -1 keeps trying until the source changes.
+- Every control showing the same source shares one timer and one request. A waiting image shows its picture as soon as any other image loads the same source.
+- `Error` runs once per failed try, `HasError` gives the state.
+- When the browser comes back online, every failed picture loads again, whatever the value.
+
+Same rules in .NET and Rust: [Image loading and retry](../images-retry.md).
+
+## Talking to the page (Fiddle API)
+
+Since drawnui-react 1.6.0, `import { Fiddle } from "drawnui-react"` gives the same embed API as DrawnUI for .NET and Rust, so one embedding page serves every engine.
+
+```tsx
+const count = Fiddle.Query.Int("count", 5);       // ?count=8
+Fiddle.Emit("buy", { plan: "premium" });
+const off = Fiddle.OnMessage((name, data) => { /* from the page */ });
+Fiddle.Load("https://example.org/data.json", json => { /* ... */ }, err => { /* ... */ });
+```
+
+- **Query**: `Text`, `Int`, `Double`, `Bool`, `Csv`, `List`; URL parameters, any case.
+- **Events out**: `Emit` posts `{ fiddle, app, data }` to the embedding page (JSON up to 4 KB) and raises a `fiddle` CustomEvent on `window`.
+- **Messages in**: `OnMessage` receives `iframe.contentWindow.postMessage({ fiddle: name, data }, "*")` from the parent page without a reload; `ready` and `open` are the host's own names and are not delivered. It returns an unsubscribe function.
+- **Loads**: `Load` takes https only, answers up to 256 KB.
+- **Links**: `Open(url)`: embedded, the page gets `{ fiddle: "open", url }`; on its own, the app navigates.
+- **Ready**: `{ fiddle: "ready" }` goes once after the first complete frame; `HoldReady()` / `Ready()` delay it.
 
 ## Still in progress
 

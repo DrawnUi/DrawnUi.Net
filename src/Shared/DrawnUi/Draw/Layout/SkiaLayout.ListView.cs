@@ -891,12 +891,13 @@ public partial class SkiaLayout
         if (view == null)
             return;
 
-        if (bakeAhead && (!fromPool || !view.CanBakeAhead))
+        if (bakeAhead && (!fromPool || !(view.CanBakeAhead || view.PreparesAheadWithoutBake)))
         {
-            // bake-ahead prepares pool cells only (a row on screen belongs to the render thread)
+            // bake-ahead prepares pool cells only (a row on screen belongs to the render thread); a GPU-cached cell is
+            // bound and measured ahead without a bake (needsBitmap below stays false for it)
             if (fromPool)
             {
-                _bakeAheadUseless = !view.CanBakeAhead;
+                _bakeAheadUseless = true;
                 adapter.ReleaseMeasuringView(view);
             }
             return;
@@ -958,7 +959,8 @@ public partial class SkiaLayout
                 var doubleBuffered = view.UsesCacheDoubleBuffering;
                 var needsBitmap = doubleBuffered
                     ? !view.OffscreenBakeBusy && (view.RenderObject == null || view.PixelsForeign)
-                    : fromPool && view.CanBakeAhead && (view.RenderObject == null || view.RenderObjectNeedsUpdate);
+                    : fromPool && (view.CanBakeAhead || view.PreparesAheadWithoutBake && !view.HasPreparedGpuPicture)
+                               && (view.RenderObject == null || view.RenderObjectNeedsUpdate);
                 if (needsBitmap && latest is { } frame)
                 {
                     var slot = Type == LayoutType.Row
@@ -970,6 +972,8 @@ public partial class SkiaLayout
                     {
                         if (doubleBuffered)
                             view.QueueBakeForPreparedCell(frame.WithDestination(area), area);
+                        else if (view.PreparesAheadWithoutBake)
+                            view.RecordPictureForPreparedGpuCell(frame.WithDestination(area), area);
                         else
                             view.RecordCacheForPreparedCell(frame.WithDestination(area), area);
                     }

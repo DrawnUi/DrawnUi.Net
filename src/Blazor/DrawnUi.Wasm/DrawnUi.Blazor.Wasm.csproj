@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <!-- the .NET 11 SDK (packing uses it, see nugets/global.json) adds the .NET 11 target -->
+    <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -16,6 +18,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DrawnUi\DrawnUi.Blazor.csproj" />
+  </ItemGroup>
+
+  <!-- MSBuild for apps that reference this package: AOT on .NET 11 keeps SkiaSharp interpreted (see the file) -->
+  <ItemGroup>
+    <None Include="buildTransitive\DrawnUi.Blazor.Wasm.targets" Pack="true" PackagePath="buildTransitive\DrawnUi.Blazor.Wasm.targets" />
   </ItemGroup>
 
 </Project>

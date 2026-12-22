@@ -350,3 +350,15 @@ img[src*="shields.io"], img[src*="badge"] {
         margin: 1rem 0;
     }
 }
+
+/* "Try in browser" cards: picture, title, one line; the whole card is the link */
+.try-cards { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0 8px; }
+.try-cards a { flex: 1 1 260px; max-width: 380px; display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid rgba(128,128,128,.35); border-radius: 12px; color: inherit; text-decoration: none;
+    transition: border-color .15s, transform .15s; }
+.try-cards a:hover, .try-cards a:focus-visible { border-color: #4299e1; transform: translateY(-2px); }
+.try-cards a.external::after { display: none; }
+.try-cards img { width: 100%; height: auto; display: block; margin: 0 !important; }
+.try-cards span { padding: 10px 14px 12px; line-height: 1.4; }
+.try-cards b { font-size: 1.05rem; }
+.try-cards small { opacity: .8; }

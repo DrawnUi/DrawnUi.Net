@@ -1,3 +1,7 @@
+---
+description: "Build your first DrawnUI app in pure C# with fluent syntax, no XAML: the same UI as the XAML tutorial, step by step, with hot reload."
+---
+
 # Your First DrawnUI App: C# Fluent Syntax
 
 Learn how to build your first DrawnUI app using **pure C# with fluent syntax** - no XAML required! This tutorial shows you how to create the same beautiful UI from the [XAML version](first-app.md) but using DrawnUI's powerful fluent API with hot reload support.

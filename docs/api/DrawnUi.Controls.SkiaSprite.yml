@@ -74,12 +74,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SkiaSprite
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -196,12 +192,15 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
   - DrawnUi.Draw.SkiaControl.OnCacheCreated
   - DrawnUi.Draw.SkiaControl.OnCacheDestroyed
   - DrawnUi.Draw.SkiaControl.CreatedCache
+  - DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
   - DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   - DrawnUi.Draw.SkiaControl.DrawRenderObject(DrawnUi.Draw.DrawingContext,System.Single,System.Single,DrawnUi.Draw.CachedObject)
   - DrawnUi.Draw.SkiaControl.IsRenderObjectValid(SkiaSharp.SKSize,DrawnUi.Draw.CachedObject)
@@ -219,6 +218,7 @@ items:
   - DrawnUi.Draw.SkiaControl.IsCacheOperations
   - DrawnUi.Draw.SkiaControl.DoubleBufferedCacheIsStale
   - DrawnUi.Draw.SkiaControl.UseRenderingObject(DrawnUi.Draw.DrawingContext,SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.CacheValidity
   - DrawnUi.Draw.SkiaControl.GetOffscreenRenderingAction
@@ -281,6 +281,7 @@ items:
   - DrawnUi.Draw.SkiaControl.OnLayoutPositionChanged
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect,SkiaSharp.SKShader@,System.Int32@,SkiaSharp.SKRect@,DrawnUi.Draw.SkiaGradient@)
+  - DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
   - DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   - DrawnUi.Draw.SkiaControl.UpdatePlatformShadow
   - DrawnUi.Draw.SkiaControl.PlatformShadow
@@ -709,6 +710,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -929,6 +934,7 @@ items:
   - Microsoft.Maui.Controls.VisualElement.OnMeasure(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.OnSizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.SizeAllocated(System.Double,System.Double)
+  - Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   - Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   - Microsoft.Maui.Controls.VisualElement.RefreshIsEnabledProperty
   - Microsoft.Maui.Controls.VisualElement.Arrange(Microsoft.Maui.Graphics.Rect)
@@ -1141,6 +1147,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.BuildDomFromRenderTree(System.Nullable{SkiaSharp.SKPoint})
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.FindMauiContext(System.Boolean)
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.GetParentsPath
@@ -1159,12 +1166,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.CachedSpriteSheets
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CachedSpriteSheets
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1188,12 +1191,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Display
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Display
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1219,12 +1218,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.SkiaSprite()
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1250,12 +1245,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Paint(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Paint
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1288,12 +1279,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.CreateAnimationSequence(string, int[])
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateAnimationSequence
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -1329,12 +1316,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RegisteredAnimations
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RegisteredAnimations
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1358,12 +1341,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.SkiaSprite(DrawnUi.Draw.SkiaImage)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -1393,12 +1372,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderWidthUnits
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderWidthUnits
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1422,12 +1397,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderHeightUnits
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderHeightUnits
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -1451,12 +1422,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderUnitsPerPixel
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderUnitsPerPixel
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 114
   assemblies:
   - DrawnUi.Maui
@@ -1480,12 +1447,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderAnchorX
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderAnchorX
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1509,12 +1472,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderAnchorY
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderAnchorY
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1538,12 +1497,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderOffsetXUnits
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderOffsetXUnits
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -1567,12 +1522,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderOffsetYUnits
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderOffsetYUnits
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -1596,12 +1547,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.ApplyPlacementConfig(DrawnUi.Controls.SpritePlacementConfig)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyPlacementConfig
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1625,12 +1572,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.LayoutDisplay()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LayoutDisplay
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -1653,12 +1596,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.InvalidateMeasure()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidateMeasure
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -1682,12 +1621,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.GetAnimatorParent()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetAnimatorParent
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 190
   assemblies:
   - DrawnUi.Maui
@@ -1714,12 +1649,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RenderFrame(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderFrame
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -1747,12 +1678,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.OnAnimatorUpdated(double)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnAnimatorUpdated
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 213
   assemblies:
   - DrawnUi.Maui
@@ -1783,12 +1710,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.OnAnimatorSeeking(double)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnAnimatorSeeking
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 224
   assemblies:
   - DrawnUi.Maui
@@ -1819,12 +1742,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.GetFrameNumberFromTime(double)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetFrameNumberFromTime
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1857,12 +1776,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.OnAnimatorInitializing()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnAnimatorInitializing
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui
@@ -1886,12 +1801,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.ApplySpeed()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplySpeed
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 277
   assemblies:
   - DrawnUi.Maui
@@ -1915,12 +1826,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.ApplyDefaultFrame()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyDefaultFrame
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 288
   assemblies:
   - DrawnUi.Maui
@@ -1944,12 +1851,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.CheckCanStartAnimator()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CheckCanStartAnimator
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 300
   assemblies:
   - DrawnUi.Maui
@@ -1976,12 +1879,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Start(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Start
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui
@@ -2012,12 +1911,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.ReloadSource()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReloadSource
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 360
   assemblies:
   - DrawnUi.Maui
@@ -2040,12 +1935,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Success
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Success
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 395
   assemblies:
   - DrawnUi.Maui
@@ -2069,12 +1960,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Error
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Error
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 400
   assemblies:
   - DrawnUi.Maui
@@ -2098,12 +1985,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.LoadSourceAsync(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LoadSourceAsync
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 407
   assemblies:
   - DrawnUi.Maui
@@ -2136,12 +2019,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.LoadLocalImageAsync(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LoadLocalImageAsync
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 468
   assemblies:
   - DrawnUi.Maui
@@ -2174,12 +2053,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.SetSpriteSheet(SkiaSharp.SKBitmap, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetSpriteSheet
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 478
   assemblies:
   - DrawnUi.Maui
@@ -2212,12 +2087,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RecalculateFrames()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RecalculateFrames
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 537
   assemblies:
   - DrawnUi.Maui
@@ -2240,12 +2111,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.SetCurrentFrame(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetCurrentFrame
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 587
   assemblies:
   - DrawnUi.Maui
@@ -2275,12 +2142,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Update()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Update
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 727
   assemblies:
   - DrawnUi.Maui
@@ -2304,12 +2167,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.SpriteSheet
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SpriteSheet
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 743
   assemblies:
   - DrawnUi.Maui
@@ -2335,12 +2194,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.ClearCache()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ClearCache
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 760
   assemblies:
   - DrawnUi.Maui
@@ -2363,12 +2218,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RemoveFromCache(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RemoveFromCache
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 774
   assemblies:
   - DrawnUi.Maui
@@ -2398,12 +2249,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.OnDisposing()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnDisposing
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 785
   assemblies:
   - DrawnUi.Maui
@@ -2427,12 +2274,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FrameSequenceProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FrameSequenceProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 808
   assemblies:
   - DrawnUi.Maui
@@ -2456,12 +2299,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.AnimationNameProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AnimationNameProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 818
   assemblies:
   - DrawnUi.Maui
@@ -2485,12 +2324,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FrameSequence
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FrameSequence
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 829
   assemblies:
   - DrawnUi.Maui
@@ -2519,12 +2354,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.AnimationName
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AnimationName
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 838
   assemblies:
   - DrawnUi.Maui
@@ -2550,12 +2381,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.SourceProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SourceProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 847
   assemblies:
   - DrawnUi.Maui
@@ -2579,12 +2406,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Source
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Source
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 857
   assemblies:
   - DrawnUi.Maui
@@ -2610,12 +2433,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.ColumnsProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ColumnsProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 866
   assemblies:
   - DrawnUi.Maui
@@ -2639,12 +2458,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Columns
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Columns
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 876
   assemblies:
   - DrawnUi.Maui
@@ -2670,12 +2485,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.RowsProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RowsProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 885
   assemblies:
   - DrawnUi.Maui
@@ -2699,12 +2510,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.Rows
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Rows
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 895
   assemblies:
   - DrawnUi.Maui
@@ -2730,12 +2537,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.MaxFramesProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MaxFramesProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 904
   assemblies:
   - DrawnUi.Maui
@@ -2759,12 +2562,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.MaxFrames
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MaxFrames
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 914
   assemblies:
   - DrawnUi.Maui
@@ -2790,12 +2589,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FramesPerSecondProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FramesPerSecondProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 923
   assemblies:
   - DrawnUi.Maui
@@ -2819,12 +2614,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FramesPerSecond
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FramesPerSecond
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 933
   assemblies:
   - DrawnUi.Maui
@@ -2850,12 +2641,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.CurrentFrameProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CurrentFrameProperty
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 942
   assemblies:
   - DrawnUi.Maui
@@ -2879,12 +2666,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.CurrentFrame
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CurrentFrame
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 958
   assemblies:
   - DrawnUi.Maui
@@ -2913,12 +2696,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FrameWidth
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FrameWidth
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 967
   assemblies:
   - DrawnUi.Maui
@@ -2944,12 +2723,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FrameHeight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FrameHeight
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 972
   assemblies:
   - DrawnUi.Maui
@@ -2975,12 +2750,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.TotalFrames
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TotalFrames
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 977
   assemblies:
   - DrawnUi.Maui
@@ -3006,12 +2777,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.DurationMs
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DurationMs
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 982
   assemblies:
   - DrawnUi.Maui
@@ -3037,12 +2804,8 @@ items:
   fullName: DrawnUi.Controls.SkiaSprite.FrameDurationMs
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FrameDurationMs
-    path: ../src/Shared/DrawnUi/Controls/PlayFrames/SkiaSprite.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 987
   assemblies:
   - DrawnUi.Maui
@@ -4564,6 +4327,44 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GpuTextureLimit
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -4699,6 +4500,13 @@ references:
   name: CreatedCache
   nameWithType: SkiaControl.CreatedCache
   fullName: DrawnUi.Draw.SkiaControl.CreatedCache
+- uid: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  commentId: F:DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CountGpuCachesFromPreparedPicture
+  name: CountGpuCachesFromPreparedPicture
+  nameWithType: SkiaControl.CountGpuCachesFromPreparedPicture
+  fullName: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
 - uid: DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   commentId: M:DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   parent: DrawnUi.Draw.SkiaControl
@@ -5158,6 +4966,31 @@ references:
     name: SKRect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  name: DrawPlaceholderAsControl(DrawingContext)
+  nameWithType: SkiaControl.DrawPlaceholderAsControl(DrawingContext)
+  fullName: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
@@ -6446,6 +6279,31 @@ references:
   - uid: DrawnUi.Draw.SkiaGradient
     name: SkiaGradient
     href: DrawnUi.Draw.SkiaGradient.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  name: GetShadowColor(SkiaShadow)
+  nameWithType: SkiaControl.GetShadowColor(SkiaShadow)
+  fullName: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
@@ -15566,6 +15424,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl
@@ -20978,6 +20920,36 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  name: ComputeConstraintForView(View)
+  nameWithType: VisualElement.ComputeConstraintForView(View)
+  fullName: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
   - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   commentId: M:Microsoft.Maui.Controls.VisualElement.ChangeVisualState
@@ -30675,6 +30647,32 @@ references:
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
 - uid: Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   parent: DrawnUi.Draw.StaticResourcesExtensions
@@ -38073,6 +38071,37 @@ references:
   name: StaticResourcesExtensions
   nameWithType: StaticResourcesExtensions
   fullName: DrawnUi.Draw.StaticResourcesExtensions
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   isExternal: true

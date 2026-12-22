@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DrawnUI for WebAssembly</title>
+    <meta name="description" content="DrawnUI on pure .NET WebAssembly: a UI rendering engine on top of SkiaSharp. Layouts, controls, gestures, effects and animations, the same 20 screens as on Blazor, .NET MAUI, WPF, React and Rust." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DrawnUI" />
+    <meta property="og:title" content="DrawnUI for WebAssembly" />
+    <meta property="og:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <base href="/" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#212529" />
+    <style>
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #212529; }
+        #drawnui-canvas { width: 100vw; height: 100%; display: block; }
+    </style>
+</head>
+
+<body>
+    <canvas id="drawnui-canvas"></canvas>
+    <!-- filled at build with each script's fingerprinted name: a deploy never runs an old cached copy -->
+    <script type="importmap"></script>
+    <script type="module">import "./main.js";</script>
+</body>
+
+</html>

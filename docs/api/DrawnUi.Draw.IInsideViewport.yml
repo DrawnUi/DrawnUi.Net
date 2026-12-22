@@ -18,12 +18,8 @@ items:
   fullName: DrawnUi.Draw.IInsideViewport
   type: Interface
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IInsideViewport
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -36,6 +32,7 @@ items:
   - DrawnUi.Draw.IVisibilityAware.OnAppeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappearing
+  - DrawnUi.Draw.IVisibilityAware.OnRemoved
   - System.IDisposable.Dispose
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
@@ -51,12 +48,8 @@ items:
   fullName: DrawnUi.Draw.IInsideViewport.OnViewportWasChanged(DrawnUi.Draw.ScaledRect, DrawnUi.Draw.ScaledPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnViewportWasChanged
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -86,12 +79,8 @@ items:
   fullName: DrawnUi.Draw.IInsideViewport.OnLoaded()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLoaded
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -114,12 +103,8 @@ items:
   fullName: DrawnUi.Draw.IInsideViewport.ShouldTriggerLoadMore(DrawnUi.Draw.ScaledRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShouldTriggerLoadMore
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -152,12 +137,8 @@ items:
   fullName: DrawnUi.Draw.IInsideViewport.ShouldTriggerLoadMore(DrawnUi.Draw.ScaledRect, DrawnUi.Draw.LoadMoreDirection)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShouldTriggerLoadMore
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -193,12 +174,8 @@ items:
   fullName: DrawnUi.Draw.IInsideViewport.LimitScrollBounds(float, float, SkiaSharp.SKRect, Microsoft.Maui.ScrollOrientation)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LimitScrollBounds
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/IInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\IInsideViewport.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -327,6 +304,25 @@ references:
   - uid: DrawnUi.Draw.IVisibilityAware.OnDisappearing
     name: OnDisappearing
     href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnDisappearing
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+  commentId: M:DrawnUi.Draw.IVisibilityAware.OnRemoved
+  parent: DrawnUi.Draw.IVisibilityAware
+  href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  name: OnRemoved()
+  nameWithType: IVisibilityAware.OnRemoved()
+  fullName: DrawnUi.Draw.IVisibilityAware.OnRemoved()
+  spec.csharp:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+    name: OnRemoved
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+    name: OnRemoved
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
   - name: (
   - name: )
 - uid: System.IDisposable.Dispose

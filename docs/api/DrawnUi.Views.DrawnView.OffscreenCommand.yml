@@ -16,13 +16,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.OffscreenCommand
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OffscreenCommand
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2474
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2477
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -55,13 +51,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.OffscreenCommand.OffscreenCommand(DrawnUi.Draw.SkiaControl, System.Threading.CancellationToken)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2474
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2477
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -89,13 +81,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.OffscreenCommand.Control
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Control
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2474
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2477
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -118,13 +106,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.OffscreenCommand.Cancel
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Cancel
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2474
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2477
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

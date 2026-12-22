@@ -486,11 +486,37 @@ public partial class SkiaControl
         }
     }
 
+    /// <summary>
+    /// The side of the surface an Image or GPU cache of <paramref name="pixels"/> is drawn into: rounded up to a step,
+    /// so caches of nearby sizes (list rows of different heights) take the textures and pooled surfaces others left,
+    /// instead of a new one each. The cache still draws only its own pixels.
+    /// </summary>
+    public static int CacheSurfaceSize(int pixels)
+    {
+        var step = pixels <= 256 ? 32 : pixels <= 1024 ? 64 : 128;
+        return (pixels + step - 1) / step * step;
+    }
+
+    /// <summary>
+    /// Largest texture side many phone GPUs accept. A cache bigger than this can cost a whole frame
+    /// to draw on an accelerated canvas (measured: a 11392 px tall Image cache scrolled at 59 fps on a 90 Hz phone).
+    /// </summary>
+    public const int GpuTextureLimit = 8192;
+
+    private bool _warnedTextureLimit;
+
     public SKSurface CreateSurface(int width, int height, bool isGpu)
     {
         SKSurface surface = null;
         if (Superview is DrawnView view)
         {
+            if (!_warnedTextureLimit && view.IsUsingHardwareAcceleration
+                && (width > GpuTextureLimit || height > GpuTextureLimit))
+            {
+                _warnedTextureLimit = true;
+                Super.Log($"[Cache] {GetType().Name} {Tag} caches {width}x{height} px, past the {GpuTextureLimit} px GPU texture limit of many phones, which can cost a whole frame to draw. For tall scroll content use UseCache = Operations.");
+            }
+
             surface = view.CreateSurface(width, height, isGpu);
         }
 
@@ -646,6 +672,11 @@ public partial class SkiaControl
 
     public event EventHandler<CachedObject> CreatedCache;
 
+    /// <summary>
+    /// Diagnostics: GPU caches made by playing a picture the preparation worker recorded ahead.
+    /// </summary>
+    public static long CountGpuCachesFromPreparedPicture;
+
     public void DestroyRenderingObject()
     {
         RenderObject = null;
@@ -752,6 +783,13 @@ public partial class SkiaControl
             // a picture replays the images blitted into it with the sampling chosen when it was recorded: smooth only
             // if it was going to be drawn distorted. Recorded again when that changed (a card with a cached child starts
             // to turn), else the turned child stayed pixel-sampled and jagged.
+            // a picture holds the opacity folded into it (FoldsOpacity): recorded again when that changed (a fade)
+            if (cache.Picture != null && Math.Abs(cache.RecordedAlpha - DrawingAlpha) > 0.001f)
+            {
+                CacheValidity = CacheValidityType.OpacityMismatch;
+                return false;
+            }
+
             if (cache.Picture != null && cache.HasImageBlits && cache.PlaybackDistorted != WillDrawDistorted(context))
             {
                 CacheValidity = CacheValidityType.SamplingMismatch;
@@ -760,12 +798,12 @@ public partial class SkiaControl
 
             //check hardware context maybe changed
             if (IsCacheGPU && cache.Surface != null &&
-                cache.Surface.Context != null &&
+                cache.GpuContextHandle != IntPtr.Zero &&
                 context.Superview != null)
             {
                 //hardware context might change if we returned from background or the WebGL context was restored..
                 var gpu = context.Superview.GetGRContext();
-                if (gpu == null || gpu.Handle != cache.Surface.Context.Handle)
+                if (gpu == null || gpu.Handle != cache.GpuContextHandle)
                 {
                     CacheValidity = CacheValidityType.GraphicContextMismatch;
                     return false;
@@ -940,7 +978,8 @@ public partial class SkiaControl
                     {
                         DataContext = this.ContextIndex,
                         PlaybackDistorted = playbackDistorted,
-                        HasImageBlits = recordingContext.Context.HasImageBlits
+                        HasImageBlits = recordingContext.Context.HasImageBlits,
+                        RecordedAlpha = recordingContext.Alpha
                     };
                 }
                 finally
@@ -970,12 +1009,23 @@ public partial class SkiaControl
 
                     reuseSurfaceFrom.PreserveSourceFromDispose = true; //we will dispose that source in this new object
 
+                    // a composite's old snapshot goes first: a surface drawn on while a snapshot of it lives copies its
+                    // pixels (a raster one keeps both copies until it is disposed); the surface keeps its pixels for the
+                    // composite. Other reused surfaces may still be on screen through that snapshot (double buffering).
+                    if (IsCacheComposite)
+                    {
+                        reuseSurfaceFrom.Image?.Dispose();
+                        reuseSurfaceFrom.Image = null;
+                    }
+
                     if (!IsCacheComposite)
                         surface.Canvas.Clear();
                 }
                 else
                 {
-                    surface = CreateSurface(width, height, IsCacheGPU);
+                    surface = IsCacheComposite
+                        ? CreateSurface(width, height, IsCacheGPU)
+                        : CreateSurface(CacheSurfaceSize(width), CacheSurfaceSize(height), IsCacheGPU);
 
                     // a new size needs the layout again; a new effects margin alone does not
                     if (IsCacheComposite && RenderObjectPrevious != null && CacheValidity != CacheValidityType.EffectsMarginMismatch)
@@ -1003,15 +1053,36 @@ public partial class SkiaControl
                     VisualLayer = VisualLayer.CreateEmpty();
                 }
 
-                // Perform the drawing action
-                action(recordingContext);
+                // Perform the drawing action, or play the drawing the preparation worker recorded ahead for a GPU cache
+                var preparedPicture = usingCacheType == SkiaCacheType.GPU && _preparedGpuPicture != null
+                    ? TakePreparedGpuPicture(recordingArea)
+                    : null;
+                if (preparedPicture != null)
+                {
+                    var canvas = recordingContext.Context.Canvas;
+                    canvas.Save();
+                    canvas.Translate(recordingArea.Left - preparedPicture.RecordingArea.Left,
+                        recordingArea.Top - preparedPicture.RecordingArea.Top);
+                    canvas.DrawPicture(preparedPicture.Picture);
+                    canvas.Restore();
+                    preparedPicture.Dispose();
+                    Interlocked.Increment(ref CountGpuCachesFromPreparedPicture);
+                }
+                else
+                {
+                    action(recordingContext);
+                }
 
                 //surface.Canvas.Flush();
 
                 recordingContext.Context.Canvas.Translate(recordArea.Left, recordArea.Top);
-                recordingContext.Context.Canvas.Flush();
+                // a GPU cache is drawn on the same GPU context later in the frame, which flushes once at its end (Skia
+                // flushes by itself whenever GPU pixels are read back): a flush per recorded cache made every new
+                // GPU-cached row a separate submit, costly on mobile GPUs
+                if (surface.Context == null)
+                    recordingContext.Context.Canvas.Flush();
 
-                renderObject = new(usingCacheType, surface, recordArea, recordingArea)
+                renderObject = new(usingCacheType, surface, recordArea, recordingArea, new SKSizeI(width, height))
                 {
                     SurfaceIsRecycled = recordingContext.Context.IsRecycled, DataContext = this.ContextIndex
                 };
@@ -1019,9 +1090,9 @@ public partial class SkiaControl
                 // An unchanged surface gives the same snapshot again, and SkiaSharp hands out the same SKImage for it:
                 // the new cache owns it now, or disposing the cache it came from would dispose the image drawn from here
                 // (an ImageComposite with nothing redrawn since, e.g. while a shader effect drew it, went blank).
-                if (reuseSurfaceFrom != null && ReferenceEquals(reuseSurfaceFrom.Image, renderObject.Image))
+                if (reuseSurfaceFrom != null)
                 {
-                    reuseSurfaceFrom.Image = null;
+                    reuseSurfaceFrom.ForgetSnapshotOf(renderObject);
                 }
 
                 if (Super.UseFrozenVisualLayers && VisualLayer != null)
@@ -1121,7 +1192,8 @@ public partial class SkiaControl
     [ThreadStatic] private static SkiaDrawingContext _offscreenBakeFrameContext;
     [ThreadStatic] private static bool _offscreenBakeDistorted;
 
-    CachedObject RecordOffscreenBake(DrawingContext clone, SKRect recordArea, SKRect paintDestination, bool distorted)
+    CachedObject RecordOffscreenBake(DrawingContext clone, SKRect recordArea, SKRect paintDestination, bool distorted,
+        SkiaCacheType? cacheType = null)
     {
         var was = _recordingOffscreenBake;
         var wasFrameContext = _offscreenBakeFrameContext;
@@ -1133,7 +1205,7 @@ public partial class SkiaControl
         canvas?.OffscreenBakeStarted();
         try
         {
-            return CreateRenderingObject(clone, recordArea, RenderObjectPreparing, UsingCacheType,
+            return CreateRenderingObject(clone, recordArea, RenderObjectPreparing, cacheType ?? UsingCacheType,
                 (ctx) => { PaintWithEffects(ctx.WithDestination(paintDestination)); });
         }
         finally
@@ -1435,7 +1507,10 @@ public partial class SkiaControl
         /// A picture holding image blits was recorded for a straight (or a distorted) playback and is now drawn the
         /// other way: the images in it need the other sampling.
         /// </summary>
-        SamplingMismatch
+        SamplingMismatch,
+
+        /// <summary>A picture was recorded with another folded opacity (see <see cref="SkiaControl.FoldsOpacity"/>).</summary>
+        OpacityMismatch
     }
 
     public Action GetOffscreenRenderingAction()
@@ -1720,6 +1795,8 @@ public partial class SkiaControl
 
         set
         {
+            if (value)
+                _cacheInvalidations++; // only compared for a change: a lost concurrent increment still changes it
             if (_renderObjectNeedsUpdate != value)
             {
                 _renderObjectNeedsUpdate = value;
@@ -1728,6 +1805,7 @@ public partial class SkiaControl
     }
 
     bool _renderObjectNeedsUpdate = true;
+    long _cacheInvalidations;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public virtual void InvalidateCache()
@@ -1863,6 +1941,23 @@ public partial class SkiaControl
     }
 
     /// <summary>
+    /// A GPU-cached cell: the preparation worker binds and measures it ahead of the viewport like a <see cref="CanBakeAhead"/>
+    /// cell, and its cache is recorded at its first draw (a GPU surface belongs to the render thread). Not on
+    /// single-threaded WebAssembly, where preparation runs inside the frame.
+    /// </summary>
+    internal bool PreparesAheadWithoutBake
+    {
+        get
+        {
+#if BROWSER || WEB
+            return false;
+#else
+            return UsingCacheType == SkiaCacheType.GPU;
+#endif
+        }
+    }
+
+    /// <summary>
     /// Records the plain CPU-bitmap cache of a pooled cell the preparation worker has just bound and measured, on that
     /// thread, so the cell is drawn from its bitmap when it scrolls in instead of rasterizing in that frame. Child GPU
     /// caches paint live into it, as in a background bake.
@@ -1886,6 +1981,78 @@ public partial class SkiaControl
             CacheMadeAheadForAttach = true;
         }
     }
+
+    // a GPU-cached pool cell's drawing, recorded ahead by the preparation worker for its current content, and the
+    // invalidation count it was recorded at: the render thread plays it into the cell's new GPU surface instead of
+    // painting the cell there (see PreparesAheadWithoutBake)
+    CachedObject _preparedGpuPicture;
+    long _preparedGpuPictureStamp;
+
+    internal bool HasPreparedGpuPicture => _preparedGpuPicture != null && _preparedGpuPictureStamp == _cacheInvalidations;
+
+    /// <summary>
+    /// Records the drawing of a GPU-cached pooled cell the preparation worker has just bound and measured, on that thread:
+    /// at its first draw the render thread only plays it into the new GPU surface (a GPU surface belongs to the render
+    /// thread) instead of going through the cell's controls in that frame.
+    /// </summary>
+    internal void RecordPictureForPreparedGpuCell(DrawingContext clone, SKRect recordArea)
+    {
+        long stamp;
+        lock (LockDraw)
+        {
+            RenderObjectNeedsUpdate = true; // the GPU cache is made from the picture at the first draw
+            stamp = _cacheInvalidations;
+        }
+
+        var created = RecordOffscreenBake(clone, recordArea, recordArea, false, SkiaCacheType.Operations);
+        if (created?.Picture == null)
+        {
+            created?.Dispose();
+            return;
+        }
+
+        lock (LockDraw)
+        {
+            if (stamp != _cacheInvalidations || IsDisposed)
+            {
+                created.Dispose();
+                return;
+            }
+
+            _preparedGpuPicture?.Dispose();
+            _preparedGpuPicture = created;
+            _preparedGpuPictureStamp = stamp;
+            CacheMadeAheadForAttach = true;
+        }
+    }
+
+    /// <summary>
+    /// The picture recorded ahead for this content at this size, or null; the caller owns it.
+    /// </summary>
+    CachedObject TakePreparedGpuPicture(SKRect recordingArea)
+    {
+        CachedObject prepared;
+        long stamp;
+        lock (LockDraw)
+        {
+            prepared = _preparedGpuPicture;
+            stamp = _preparedGpuPictureStamp;
+            _preparedGpuPicture = null;
+        }
+
+        if (prepared == null)
+            return null;
+
+        if (stamp == _cacheInvalidations && IsPreparedPictureCurrent(prepared, recordingArea))
+            return prepared;
+
+        prepared.Dispose();
+        return null;
+    }
+
+    bool IsPreparedPictureCurrent(CachedObject prepared, SKRect recordingArea)
+        => Math.Abs(prepared.RecordingArea.Width - recordingArea.Width) < 0.5f
+           && Math.Abs(prepared.RecordingArea.Height - recordingArea.Height) < 0.5f;
 
     internal void QueueBakeForPreparedCell(DrawingContext clone, SKRect recordArea)
     {

@@ -48,6 +48,75 @@ public class ImageLoadQueueTests
     }
 
     /// <summary>
+    /// A visible picture whose url is already being preloaded at Low priority waits for the next free slot, not for
+    /// every Low preload queued before it.
+    /// </summary>
+    [Fact]
+    public async Task VisibleRequest_JoiningAPreload_GetsTheNextSlot()
+    {
+        var port = Random.Shared.Next(41000, 49000);
+        using var server = new HttpListener();
+        server.Prefixes.Add($"http://localhost:{port}/");
+        server.Start();
+        var png = SkiaPng();
+        _ = Task.Run(async () =>
+        {
+            while (server.IsListening)
+            {
+                HttpListenerContext ctx;
+                try { ctx = await server.GetContextAsync(); }
+                catch { return; }
+                _ = Task.Run(async () =>
+                {
+                    await Task.Delay(200);
+                    ctx.Response.ContentType = "image/png";
+                    await ctx.Response.OutputStream.WriteAsync(png);
+                    ctx.Response.Close();
+                });
+            }
+        });
+
+        var manager = SkiaImageManager.Instance;
+        var previous = SkiaImageManager.MaxParallelLoads;
+        SkiaImageManager.MaxParallelLoads = 1;
+        var id = Guid.NewGuid().ToString("N");
+        var urls = Enumerable.Range(0, 6).Select(i => $"http://localhost:{port}/raise-{id}.png?n={i}").ToList();
+        try
+        {
+            var done = new List<string>();
+            var preload = manager.PreloadImages(urls, LoadPriority.Low);
+            for (var wait = 0; wait < 200 && manager.RunningCount + manager.QueuedCount < urls.Count; wait++)
+                await Task.Delay(5);
+
+            var visible = manager.LoadImageManagedAsync(new UriImageSource { Uri = new Uri(urls[^1]) }, new CancellationTokenSource());
+            var others = urls.Take(urls.Count - 1).Select(url => Task.Run(async () =>
+            {
+                while (manager.GetFromCache(url) == null)
+                    await Task.Delay(5);
+                lock (done)
+                    done.Add(url);
+            })).ToList();
+
+            Assert.NotNull(await visible);
+            int loadedBefore;
+            lock (done)
+                loadedBefore = done.Count;
+            // only the preload that already held the slot may finish first
+            Assert.True(loadedBefore <= 1, $"{loadedBefore} preloads finished before the visible picture");
+
+            await preload;
+            await Task.WhenAll(others);
+        }
+        finally
+        {
+            SkiaImageManager.MaxParallelLoads = previous;
+            foreach (var url in urls)
+                manager.RemoveFromCache(url);
+            server.Stop();
+        }
+    }
+
+    /// <summary>
     /// CancelAll cancels the network loads still waiting for a slot, as on MAUI: their callers see a cancel (their
     /// token source is cancelled, so SkiaImage raises no Error); a load already running finishes.
     /// </summary>

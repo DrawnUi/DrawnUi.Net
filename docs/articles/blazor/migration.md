@@ -1,3 +1,7 @@
+---
+description: "Adopt DrawnUI in an existing Blazor app step by step: add drawn canvas screens where they help and keep the rest of your app as it is."
+---
+
 # Blazor Migration
 
 This page is about adopting DrawnUI in an existing Blazor codebase without forcing the whole app into a new rendering model on day one.

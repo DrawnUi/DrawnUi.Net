@@ -43,6 +43,13 @@ jobs:
           # API reference: docs/api/*.yml are generated locally (docs/build.ps1 -NoServe) and committed;
           # docfx metadata cannot compile the MAUI projects on this runner (missing workloads).
           docfx build ./docfx.json
+          # our own CSS/JS get a per-publish URL, so browsers and the CDN never pair new pages with an old main.css
+          $v = "$env:GITHUB_SHA".Substring(0, 8)
+          Get-ChildItem ./_site -Recurse -Filter *.html | ForEach-Object {
+              $html = [IO.File]::ReadAllText($_.FullName)
+              $new = $html -replace 'public/main\.(css|js)"', "public/main.`$1?v=$v`""
+              if ($new -ne $html) { [IO.File]::WriteAllText($_.FullName, $new) }
+          }
 
       - name: Restore cached WASM samples
         uses: actions/cache@v4

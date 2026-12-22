@@ -1,3 +1,7 @@
+---
+description: "Switches and checkboxes in DrawnUI with platform-specific looks for iOS, Android and Windows."
+---
+
 # Switches and Toggles
 
 DrawnUi provides toggle controls with platform-specific styling, including switches and checkboxes.

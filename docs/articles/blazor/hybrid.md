@@ -1,3 +1,7 @@
+---
+description: "Host server-rendered and WebAssembly DrawnUI in one Blazor Web App: how the hybrid setup splits work between server and browser."
+---
+
 # Blazor Hybrid Web App
 
 This page covers the mixed Blazor Web App scenario where one app hosts both server-rendered DrawnUI and browser/WASM DrawnUI.

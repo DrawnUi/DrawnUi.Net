@@ -16,13 +16,9 @@ items:
   fullName: DrawnUi.Draw.SkiaControl.ParentMeasureRequest
   type: Struct
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ParentMeasureRequest
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 6433
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 6447
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -50,13 +46,9 @@ items:
   fullName: DrawnUi.Draw.SkiaControl.ParentMeasureRequest.Parent
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Parent
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 6435
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 6449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -79,13 +71,9 @@ items:
   fullName: DrawnUi.Draw.SkiaControl.ParentMeasureRequest.WidthRequest
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WidthRequest
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 6436
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 6450
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -108,13 +96,9 @@ items:
   fullName: DrawnUi.Draw.SkiaControl.ParentMeasureRequest.HeightRequest
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HeightRequest
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 6437
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 6451
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

@@ -1,3 +1,7 @@
+---
+description: "DrawnUiStartupSettings: configure logging, desktop window size, keyboard handling and startup callbacks when you call UseDrawnUi."
+---
+
 # Startup Settings
 
 DrawnUI exposes a simple configuration object, `DrawnUiStartupSettings`, that you pass to `UseDrawnUi` during app startup. It controls optional behaviors like logging, desktop window sizing, keyboard handling, and a post-initialization callback.

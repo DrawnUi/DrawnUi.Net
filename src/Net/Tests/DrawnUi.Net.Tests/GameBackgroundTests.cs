@@ -17,10 +17,24 @@ public class GameBackgroundTests
     {
         public int Ticks;
         public float Seconds;
+        private long _lastTickAt;
+        private readonly object _lock = new();
+
         public override void GameLoop(float deltaSeconds)
         {
-            Interlocked.Increment(ref Ticks);
-            Seconds += deltaSeconds;
+            lock (_lock)
+            {
+                Ticks++;
+                Seconds += deltaSeconds;
+                _lastTickAt = System.Diagnostics.Stopwatch.GetTimestamp();
+            }
+        }
+
+        /// <summary>Game time so far and the real moment of the tick that brought it.</summary>
+        public (float Seconds, long LastTickAt) Read()
+        {
+            lock (_lock)
+                return (Seconds, _lastTickAt);
         }
     }
 
@@ -47,12 +61,14 @@ public class GameBackgroundTests
 
         // hidden: no frames for a second
         int loopBefore = loop.Ticks, noneBefore = none.Ticks;
-        var secondsBefore = loop.Seconds;
-        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var before = loop.Read();
         Thread.Sleep(1000);
         var hiddenTicks = loop.Ticks - loopBefore;
-        var gameSeconds = loop.Seconds - secondsBefore;
-        var realSeconds = clock.Elapsed.TotalSeconds;
+        var after = loop.Read();
+        // game time against the real time between the same two ticks, so a busy machine
+        // that runs this thread late cannot make them differ
+        var gameSeconds = after.Seconds - before.Seconds;
+        var realSeconds = (after.LastTickAt - before.LastTickAt) / (double)System.Diagnostics.Stopwatch.Frequency;
         Assert.Equal(noneBefore, none.Ticks);
         Assert.InRange(hiddenTicks, 30, 70);
         Assert.InRange(gameSeconds, realSeconds - 0.1, realSeconds + 0.1); // real time passes in the game too

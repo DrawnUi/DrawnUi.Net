@@ -1,3 +1,7 @@
+---
+description: "Overview of DrawnUI controls: drawn building blocks for text, images, shapes, layouts, lists, input and navigation, ready to compose into your own controls."
+---
+
 # Controls Overview
 
 DrawnUi positions itself as an engine providing a toolset to create and use custom drawn controls. Out of the box it provides you with base controls that can be used as lego bricks to composite custom controls, and proposes some useful pre-made custom controls.

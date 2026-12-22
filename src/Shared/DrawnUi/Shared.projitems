@@ -88,6 +88,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.Budget.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.DiskCache.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SharedImageLoads.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\LoadUrgency.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageTiles.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Svg\SkiaSvg.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Layout\BuildRowLayout.cs" />
@@ -135,6 +136,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)EditText\SkiaEditorSelection.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)EditText\SkiaRichEditor.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Meshes\SKMesh.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Features\Meshes\SKMesh.Native.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Meshes\SKMeshSpecification.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Effects\AnimatedShaderEffect.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Effects\ChainDropShadowsEffect.cs" />

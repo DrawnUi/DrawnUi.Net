@@ -3,7 +3,7 @@
 
 dotnet pack  ..\src\Net\DrawnUi\DrawnUi.Net.csproj -c Release
 dotnet pack  ..\src\OpenTk\DrawnUi\DrawnUi.OpenTk.csproj -c Release
-dotnet pack  ..\src\Maui\DrawnUi\DrawnUi.Maui.csproj -c Release
+dotnet pack ..\src\Maui\DrawnUi\DrawnUi.Maui.csproj -c Release
 dotnet pack  ..\src\Blazor\DrawnUi\DrawnUi.Blazor.csproj -c Release
 dotnet pack  ..\src\Blazor\DrawnUi.Server\DrawnUi.Blazor.Server.csproj -c Release
 dotnet pack  ..\src\Blazor\DrawnUi.Wasm\DrawnUi.Blazor.Wasm.csproj -c Release

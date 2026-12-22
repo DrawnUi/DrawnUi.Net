@@ -1,3 +1,7 @@
+---
+description: ".NET MAUI tutorials for DrawnUI: first app, custom drawn controls, interactive cards and a news feed, step by step."
+---
+
 # MAUI Tutorials
 
 These tutorials are the .NET MAUI tutorial lane for DrawnUI.

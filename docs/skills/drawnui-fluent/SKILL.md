@@ -4,8 +4,12 @@ description: "Use when writing DrawnUI C# code-behind with fluent extensions. Co
 version: 1.3.1
 tags: [drawnui, csharp, fluent, code-behind, maui, blazor]
 ---
+<!-- Copy of skills/drawnui-fluent in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI Fluent Extensions — C# Code-Behind
+
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 ## Containers — use semantic aliases
 
@@ -162,6 +166,7 @@ Always use fluent extension methods — never `+=` events or commands wired outs
 | Context menu (right click / long press / Menu key on the web heads) | `.OnContextMenu((me, e) => true)` — `true` = handled (browser menu suppressed), `false` = browser menu shows |
 | Editor text changed (`SkiaEditor`) | `.OnTextChanged(text => { ... })` |
 | Editor focus (`SkiaEditor`) | `.OnFocusChanged((me, focused) => { ... })` |
+| Editor on a dark design (`SkiaEditor`) | `BackgroundColor = Colors.Transparent` or the field color: the default look fills the field light gray |
 | Label text + sender | `.OnTextChanged((lbl, text) => { ... })` |
 | Arbitrary setup | `.Adapt(me => { me.X = ...; })` |
 | Post-build wiring (touching Assign'd refs) | `.Initialize(me => { ... })` |

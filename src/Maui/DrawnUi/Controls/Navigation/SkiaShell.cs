@@ -1142,12 +1142,16 @@ namespace DrawnUi.Controls
                     OnLayersChanged(control);
 
                     control.SetParent(null); //unregister gestures etc
+
+                    var content = (control as ModalWrapper)?.Drawer?.Content ?? control;
+                    content.SendOnRemoved();
+
                     Tasks.StartDelayed(TimeSpan.FromMilliseconds(1500), () =>
                     {
                         ShellLayout?.DisposeObject(control);
                     });
 
-                    OnModalRemoved((control as ModalWrapper)?.Drawer?.Content ?? control);
+                    OnModalRemoved(content);
                 }
             }
             catch (Exception e)
@@ -1691,16 +1695,7 @@ namespace DrawnUi.Controls
                             }
                         }
                         */
-                        taskCompletionSource.SetResult(popup);
-
-                        if (popup is PopupWrapper wrapper)
-                        {
-                            OnNavigated(new(wrapper.Content, CurrentRouteAuto, NavigationSource.Push));
-                        }
-                        else
-                        {
-                            OnNavigated(new(popup, CurrentRouteAuto, NavigationSource.Push));
-                        }
+                        taskCompletionSource.TrySetResult(popup);
                     }
                     catch (Exception e)
                     {
@@ -1730,24 +1725,22 @@ namespace DrawnUi.Controls
                     var completedTask = await Task.WhenAny(taskCompletionSource.Task,
                         Task.Delay(PopupsCancelAnimationsAfterMs));
 
-                    if (completedTask == taskCompletionSource.Task)
-                    {
-                        return await taskCompletionSource.Task;
-                    }
-                    else
+                    if (completedTask != taskCompletionSource.Task)
                     {
                         //timed out
-                        taskCompletionSource.SetResult(popup);
-                        return await taskCompletionSource.Task;
+                        taskCompletionSource.TrySetResult(popup);
                     }
                 }
                 else
                 {
                     // If not animated, set the result immediately.
-                    taskCompletionSource.SetResult(popup);
-
-                    return await taskCompletionSource.Task;
+                    taskCompletionSource.TrySetResult(popup);
                 }
+
+                // the popup is open: reported once, whether its first layout came, comes later or never
+                var opened = await taskCompletionSource.Task;
+                OnNavigated(new(content, CurrentRouteAuto, NavigationSource.Push));
+                return opened;
             }
             finally
             {
@@ -1820,6 +1813,7 @@ namespace DrawnUi.Controls
                                 sender.FadeToAsync(0, 250));
                             //disposed inside
                             await Toasts.Close(sender, true);
+                            content.SendOnRemoved();
                             OnToastsStackChanged(Toasts.NavigationStack.Count);
                         });
                     };
@@ -2278,7 +2272,29 @@ namespace DrawnUi.Controls
 
         public async Task PopToRootAsync()
         {
-            NavigationLayout.PopAllTabsToRoot();
+            await AwaitNavigationLock();
+
+            try
+            {
+                NavigationLayout.PopAllTabsToRoot();
+
+                // the screens it took off leave the stack and the route too, as PopAsync does for one: CurrentRouteAuto,
+                // RouteChanged and Navigated report the root, and a later PopAsync never pops a page already gone
+                var removed = NavigationStackScreens.LastOrDefault();
+                while (NavigationStackScreens.Count > 0)
+                {
+                    var inStack = NavigationStackScreens.Last.Value;
+                    NavigationStackScreens.RemoveLast();
+                    RemoveFromCurrentRouteNodes(inStack.Page as SkiaControl);
+                }
+
+                if (removed != null)
+                    OnNavigated(new(removed.Page as SkiaControl, CurrentRouteAuto, NavigationSource.Pop));
+            }
+            finally
+            {
+                UnlockNavigation();
+            }
         }
 
         public IReadOnlyList<Page> ModalStack

@@ -16,13 +16,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ParsedRoute
   type: Class
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ParsedRoute
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2427
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -55,13 +51,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ParsedRoute.Original
   type: Property
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Original
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2429
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2451
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -84,13 +76,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ParsedRoute.Parts
   type: Property
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Parts
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2430
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -113,13 +101,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ParsedRoute.Arguments
   type: Property
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Arguments
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2431
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

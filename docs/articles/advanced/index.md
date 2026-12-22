@@ -1,3 +1,7 @@
+---
+description: "Advanced DrawnUI topics: caching, layout internals, gestures, recycled cells, on-screen keyboard, platform styling and game UI."
+---
+
 # Advanced Topics
 
 This section covers advanced features and concepts for DrawnUi development.

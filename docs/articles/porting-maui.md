@@ -1,3 +1,7 @@
+---
+description: "Port parts of a .NET MAUI app to drawn UI with DrawnUI: keep your app and draw the screens that need more than native controls give."
+---
+
 # Porting Native to Drawn with DrawnUI
 
 There may come a time when you feel that some complex parts of your app are not rendering the way you wish, or you cannot implement certain UI elements with out-of-the-box native controls. At the same time, you want to stay with MAUI and not rewrite the app in something else.  

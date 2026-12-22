@@ -1,3 +1,7 @@
+---
+description: "Input controls in DrawnUI: sliders, progress indicators and pickers, drawn with Skia and styled your way."
+---
+
 # Input Controls
 
 DrawnUI provides various input controls for user interaction, including sliders, progress indicators, and specialized picker controls.

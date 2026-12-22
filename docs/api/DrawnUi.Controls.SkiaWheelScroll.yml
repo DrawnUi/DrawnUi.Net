@@ -68,12 +68,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SkiaWheelScroll
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -224,6 +220,7 @@ items:
   - DrawnUi.Draw.SkiaScroll._scrollMaxX
   - DrawnUi.Draw.SkiaScroll._scrollMaxY
   - DrawnUi.Draw.SkiaScroll.StopScrolling
+  - DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
   - DrawnUi.Draw.SkiaScroll._minVelocitySnap
   - DrawnUi.Draw.SkiaScroll.snapMinimumVelocity
   - DrawnUi.Draw.SkiaScroll.BouncesProperty
@@ -278,6 +275,8 @@ items:
   - DrawnUi.Draw.SkiaScroll.LoadMoreOffset
   - DrawnUi.Draw.SkiaScroll.LoadMoreTopOffsetProperty
   - DrawnUi.Draw.SkiaScroll.LoadMoreTopOffset
+  - DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMsProperty
+  - DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMs
   - DrawnUi.Draw.SkiaScroll.LastContentSizePixels
   - DrawnUi.Draw.SkiaScroll.LastMeasuredSizePixels
   - DrawnUi.Draw.SkiaScroll.ApplyContentSize(System.Boolean)
@@ -379,6 +378,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.OffsetVisibleAnchorY(System.Single)
   - DrawnUi.Draw.SkiaScroll._replanFlingY
   - DrawnUi.Draw.SkiaScroll._replanVelocityY
+  - DrawnUi.Draw.SkiaScroll._flingCutEdgeY
   - DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   - DrawnUi.Draw.SkiaScroll._viewportOffsetY
   - DrawnUi.Draw.SkiaScroll.ViewportOffsetX
@@ -430,6 +430,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.ExecuteScrollToIndexOrder
   - DrawnUi.Draw.SkiaScroll.ResetPosition
   - DrawnUi.Draw.SkiaScroll.SetContentOffset(System.Numerics.Vector2,System.Boolean,System.Boolean)
+  - DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
   - DrawnUi.Draw.SkiaScroll.ScrollTo(System.Single,System.Single,System.Single,System.Boolean)
   - DrawnUi.Draw.SkiaScroll.AccessibilityPage(System.Boolean,System.Boolean,System.Boolean)
   - DrawnUi.Draw.SkiaScroll.EnsureVisible(DrawnUi.Draw.SkiaControl,System.Single,System.Single)
@@ -478,12 +479,15 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
   - DrawnUi.Draw.SkiaControl.OnCacheCreated
   - DrawnUi.Draw.SkiaControl.OnCacheDestroyed
   - DrawnUi.Draw.SkiaControl.CreatedCache
+  - DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
   - DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   - DrawnUi.Draw.SkiaControl.DrawRenderObject(DrawnUi.Draw.DrawingContext,System.Single,System.Single,DrawnUi.Draw.CachedObject)
   - DrawnUi.Draw.SkiaControl.IsRenderObjectValid(SkiaSharp.SKSize,DrawnUi.Draw.CachedObject)
@@ -501,6 +505,7 @@ items:
   - DrawnUi.Draw.SkiaControl.IsCacheOperations
   - DrawnUi.Draw.SkiaControl.DoubleBufferedCacheIsStale
   - DrawnUi.Draw.SkiaControl.UseRenderingObject(DrawnUi.Draw.DrawingContext,SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.CacheValidity
   - DrawnUi.Draw.SkiaControl.GetOffscreenRenderingAction
@@ -561,6 +566,7 @@ items:
   - DrawnUi.Draw.SkiaControl.RemoveSubView(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect,SkiaSharp.SKShader@,System.Int32@,SkiaSharp.SKRect@,DrawnUi.Draw.SkiaGradient@)
+  - DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
   - DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   - DrawnUi.Draw.SkiaControl.UpdatePlatformShadow
   - DrawnUi.Draw.SkiaControl.PlatformShadow
@@ -976,6 +982,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1194,6 +1204,7 @@ items:
   - Microsoft.Maui.Controls.VisualElement.OnMeasure(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.OnSizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.SizeAllocated(System.Double,System.Double)
+  - Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   - Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   - Microsoft.Maui.Controls.VisualElement.RefreshIsEnabledProperty
   - Microsoft.Maui.Controls.VisualElement.Arrange(Microsoft.Maui.Graphics.Rect)
@@ -1407,6 +1418,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.BuildDomFromRenderTree(System.Nullable{SkiaSharp.SKPoint})
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.FindMauiContext(System.Boolean)
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.GetParentsPath
@@ -1425,12 +1437,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.AvoidRemeasuring(DrawnUi.Draw.MeasureRequest)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AvoidRemeasuring
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1458,12 +1466,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ReceivesHoverByDefault
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReceivesHoverByDefault
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1490,12 +1494,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters, DrawnUi.Draw.GestureEventProcessingInfo)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ProcessGestures
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1525,12 +1525,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.DebugWheel
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugWheel
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1554,12 +1550,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.Helper3dChildren
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Helper3dChildren
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1581,12 +1573,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.CellsPool
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CellsPool
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1610,12 +1598,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.DataSource
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DataSource
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1637,12 +1621,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ItemsWrapper
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemsWrapper
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1664,12 +1644,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.SelectedIndexChanged
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectedIndexChanged
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1693,12 +1669,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.OnSelectedIndexChanged(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnSelectedIndexChanged
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1727,12 +1699,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.HorizontalChildAlignement
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HorizontalChildAlignement
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -1756,12 +1724,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.Use3d
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Use3d
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1785,12 +1749,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.HapticEnabledProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HapticEnabledProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1812,12 +1772,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.HapticEnabled
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HapticEnabled
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1841,12 +1797,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.FadeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FadeProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1868,12 +1820,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.Fade
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Fade
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1897,12 +1845,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.IsLoopedProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsLoopedProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1924,12 +1868,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.IsLooped
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsLooped
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1953,12 +1893,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.LinesColorProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LinesColorProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1980,12 +1916,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.LinesColor
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LinesColor
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -2009,12 +1941,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.FadeStrengthProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FadeStrengthProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -2036,12 +1964,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.FadeStrength
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FadeStrength
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -2067,12 +1991,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.FadeMinProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FadeMinProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -2094,12 +2014,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.FadeMin
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FadeMin
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -2125,12 +2041,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.WheelScrollingOffset
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WheelScrollingOffset
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -2154,12 +2066,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ItemHeight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemHeight
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -2183,12 +2091,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.SelectedIndexProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectedIndexProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -2210,12 +2114,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.SelectedIndex
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectedIndex
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -2241,12 +2141,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.VisibleItemCountProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: VisibleItemCountProperty
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -2268,12 +2164,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.VisibleItemCount
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: VisibleItemCount
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -2297,12 +2189,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.CreateDefaultContent()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateDefaultContent
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 264
   assemblies:
   - DrawnUi.Maui
@@ -2335,12 +2223,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.MeasureContent(float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureContent
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 271
   assemblies:
   - DrawnUi.Maui
@@ -2380,12 +2264,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.SetContentSize()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetContentSize
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 278
   assemblies:
   - DrawnUi.Maui
@@ -2408,12 +2288,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.OnLayoutPositionChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLayoutPositionChanged
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -2437,12 +2313,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.OnLayoutChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLayoutChanged
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 304
   assemblies:
   - DrawnUi.Maui
@@ -2466,12 +2338,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.DrawVirtual(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawVirtual
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 317
   assemblies:
   - DrawnUi.Maui
@@ -2501,12 +2369,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ApplyVisibleItemCount()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyVisibleItemCount
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 380
   assemblies:
   - DrawnUi.Maui
@@ -2527,12 +2391,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.PaintSelectionIndicator(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PaintSelectionIndicator
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 623
   assemblies:
   - DrawnUi.Maui
@@ -2559,12 +2419,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.StartToFlingFrom(DrawnUi.Draw.ScrollFlingAnimator, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StartToFlingFrom
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 657
   assemblies:
   - DrawnUi.Maui
@@ -2600,12 +2456,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.PositionViewport(SkiaSharp.SKRect, SkiaSharp.SKPoint, float, float, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PositionViewport
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 698
   assemblies:
   - DrawnUi.Maui
@@ -2657,12 +2509,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.CheckNeedToSnap()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CheckNeedToSnap
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 727
   assemblies:
   - DrawnUi.Maui
@@ -2687,12 +2535,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.Snap(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Snap
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 737
   assemblies:
   - DrawnUi.Maui
@@ -2721,12 +2565,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.OnScrollCompleted()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnScrollCompleted
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 763
   assemblies:
   - DrawnUi.Maui
@@ -2750,12 +2590,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ActualizeSelectedIndex()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ActualizeSelectedIndex
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 775
   assemblies:
   - DrawnUi.Maui
@@ -2778,12 +2614,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ClampOffset(float, float, SkiaSharp.SKRect, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ClampOffset
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 870
   assemblies:
   - DrawnUi.Maui
@@ -2820,12 +2652,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ScrollToIndex(int, bool, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ScrollToIndex
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 921
   assemblies:
   - DrawnUi.Maui
@@ -2856,12 +2684,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.CellsCount
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CellsCount
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 969
   assemblies:
   - DrawnUi.Maui
@@ -2885,12 +2709,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.VisibleCellsCountHalf
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: VisibleCellsCountHalf
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 970
   assemblies:
   - DrawnUi.Maui
@@ -2914,12 +2734,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.WheelHalfHeight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WheelHalfHeight
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 971
   assemblies:
   - DrawnUi.Maui
@@ -2943,12 +2759,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.WheelVerticalCenter
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WheelVerticalCenter
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 972
   assemblies:
   - DrawnUi.Maui
@@ -2972,12 +2784,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.UseSpacing
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UseSpacing
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 974
   assemblies:
   - DrawnUi.Maui
@@ -3001,12 +2809,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.IsIndexValid(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsIndexValid
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 988
   assemblies:
   - DrawnUi.Maui
@@ -3035,12 +2839,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.ItemsSourceCount
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemsSourceCount
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1001
   assemblies:
   - DrawnUi.Maui
@@ -3064,12 +2864,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.GetCellPositionForIndex(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetCellPositionForIndex
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1050
   assemblies:
   - DrawnUi.Maui
@@ -3098,12 +2894,8 @@ items:
   fullName: DrawnUi.Controls.SkiaWheelScroll.GetIndexAtCellPosition(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetIndexAtCellPosition
-    path: ../src/Shared/DrawnUi/Controls/Pickers/Wheels/SkiaWheelScroll.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1065
   assemblies:
   - DrawnUi.Maui
@@ -4627,6 +4419,13 @@ references:
     href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_StopScrolling
   - name: (
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
+  commentId: F:DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_WheelHoldWindowMs
+  name: WheelHoldWindowMs
+  nameWithType: SkiaScroll.WheelHoldWindowMs
+  fullName: DrawnUi.Draw.SkiaScroll.WheelHoldWindowMs
 - uid: DrawnUi.Draw.SkiaScroll._minVelocitySnap
   commentId: F:DrawnUi.Draw.SkiaScroll._minVelocitySnap
   parent: DrawnUi.Draw.SkiaScroll
@@ -5192,6 +4991,20 @@ references:
   name: LoadMoreTopOffset
   nameWithType: SkiaScroll.LoadMoreTopOffset
   fullName: DrawnUi.Draw.SkiaScroll.LoadMoreTopOffset
+- uid: DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMsProperty
+  commentId: F:DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMsProperty
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_LoadMoreLatencyMsProperty
+  name: LoadMoreLatencyMsProperty
+  nameWithType: SkiaScroll.LoadMoreLatencyMsProperty
+  fullName: DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMsProperty
+- uid: DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMs
+  commentId: P:DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMs
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_LoadMoreLatencyMs
+  name: LoadMoreLatencyMs
+  nameWithType: SkiaScroll.LoadMoreLatencyMs
+  fullName: DrawnUi.Draw.SkiaScroll.LoadMoreLatencyMs
 - uid: DrawnUi.Draw.SkiaScroll.LastContentSizePixels
   commentId: F:DrawnUi.Draw.SkiaScroll.LastContentSizePixels
   parent: DrawnUi.Draw.SkiaScroll
@@ -6818,6 +6631,13 @@ references:
   name: _replanVelocityY
   nameWithType: SkiaScroll._replanVelocityY
   fullName: DrawnUi.Draw.SkiaScroll._replanVelocityY
+- uid: DrawnUi.Draw.SkiaScroll._flingCutEdgeY
+  commentId: F:DrawnUi.Draw.SkiaScroll._flingCutEdgeY
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll__flingCutEdgeY
+  name: _flingCutEdgeY
+  nameWithType: SkiaScroll._flingCutEdgeY
+  fullName: DrawnUi.Draw.SkiaScroll._flingCutEdgeY
 - uid: DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   commentId: P:DrawnUi.Draw.SkiaScroll.ViewportOffsetY
   parent: DrawnUi.Draw.SkiaScroll
@@ -7992,6 +7812,49 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+  commentId: M:DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+  parent: DrawnUi.Draw.SkiaScroll
+  isExternal: true
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ScrollBy_System_Single_System_Single_
+  name: ScrollBy(float, float)
+  nameWithType: SkiaScroll.ScrollBy(float, float)
+  fullName: DrawnUi.Draw.SkiaScroll.ScrollBy(float, float)
+  nameWithType.vb: SkiaScroll.ScrollBy(Single, Single)
+  fullName.vb: DrawnUi.Draw.SkiaScroll.ScrollBy(Single, Single)
+  name.vb: ScrollBy(Single, Single)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+    name: ScrollBy
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ScrollBy_System_Single_System_Single_
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaScroll.ScrollBy(System.Single,System.Single)
+    name: ScrollBy
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ScrollBy_System_Single_System_Single_
+  - name: (
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
 - uid: DrawnUi.Draw.SkiaScroll.ScrollTo(System.Single,System.Single,System.Single,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaScroll.ScrollTo(System.Single,System.Single,System.Single,System.Boolean)
   parent: DrawnUi.Draw.SkiaScroll
@@ -8928,6 +8791,44 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GpuTextureLimit
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -9063,6 +8964,13 @@ references:
   name: CreatedCache
   nameWithType: SkiaControl.CreatedCache
   fullName: DrawnUi.Draw.SkiaControl.CreatedCache
+- uid: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  commentId: F:DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CountGpuCachesFromPreparedPicture
+  name: CountGpuCachesFromPreparedPicture
+  nameWithType: SkiaControl.CountGpuCachesFromPreparedPicture
+  fullName: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
 - uid: DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   commentId: M:DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   parent: DrawnUi.Draw.SkiaControl
@@ -9522,6 +9430,31 @@ references:
     name: SKRect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  name: DrawPlaceholderAsControl(DrawingContext)
+  nameWithType: SkiaControl.DrawPlaceholderAsControl(DrawingContext)
+  fullName: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
@@ -10772,6 +10705,31 @@ references:
   - uid: DrawnUi.Draw.SkiaGradient
     name: SkiaGradient
     href: DrawnUi.Draw.SkiaGradient.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  name: GetShadowColor(SkiaShadow)
+  nameWithType: SkiaControl.GetShadowColor(SkiaShadow)
+  fullName: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
@@ -19481,6 +19439,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl
@@ -24800,6 +24842,36 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  name: ComputeConstraintForView(View)
+  nameWithType: VisualElement.ComputeConstraintForView(View)
+  fullName: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
   - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   commentId: M:Microsoft.Maui.Controls.VisualElement.ChangeVisualState
@@ -34548,6 +34620,32 @@ references:
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
 - uid: Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   parent: DrawnUi.Draw.StaticResourcesExtensions
@@ -41987,6 +42085,37 @@ references:
   name: StaticResourcesExtensions
   nameWithType: StaticResourcesExtensions
   fullName: DrawnUi.Draw.StaticResourcesExtensions
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   isExternal: true

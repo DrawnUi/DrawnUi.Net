@@ -146,6 +146,9 @@ internal class GlesContext : IDisposable
 		}
 	}
 
+	public bool ReleaseCurrent() =>
+		Egl.eglMakeCurrent(eglDisplay, Egl.EGL_NO_SURFACE, Egl.EGL_NO_SURFACE, Egl.EGL_NO_CONTEXT) == 1;
+
 	public void MakeCurrent()
 	{
 		if (Egl.eglMakeCurrent(eglDisplay, eglSurface, eglSurface, eglContext) == 0)

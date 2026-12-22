@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+    <!-- The Hello app on pure WebAssembly (DrawnUi.Web, no Blazor): the shared Hello pages and HelloBlazor's app content. -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>HelloWeb</RootNamespace>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+        <WasmBuildNative>true</WasmBuildNative>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <DefineConstants>$(DefineConstants);DRAWNUI_NET;WEB;NET;NET10;BROWSER</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
+        <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="$(DrawnUiHarfBuzzSharpVersion)" />
+        <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="$(DrawnUiSkiaSharpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Addons\DrawnUi.Wasm.Game\DrawnUi.Wasm.Game.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\DrawnUi\buildTransitive\DrawnUi.Wasm.props" />
+
+    <ItemGroup>
+        <WasmExtraConfig Include="emcc_flags">
+            <Value>-s ERROR_ON_UNDEFINED_SYMBOLS=0 -s ALLOW_MEMORY_GROWTH=1</Value>
+        </WasmExtraConfig>
+        <TrimmerRootAssembly Include="SkiaSharp" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\..\..\Blazor\Samples\HelloBlazor\HelloApp.cs" Link="HelloApp.cs" />
+        <Compile Include="..\..\..\Blazor\Samples\HelloBlazor\GlobalUsings.cs" Link="GlobalUsings.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+    <!-- The Hello app's assets, as in HelloBlazor: linked from HelloWpf, copied into wwwroot for the dev server (git-ignored). -->
+    <PropertyGroup>
+        <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
+    </PropertyGroup>
+    <ItemGroup>
+        <HelloAsset Include="$(HelloAssets)fonts\OpenSans-*.ttf;$(HelloAssets)fonts\Orbitron-*.ttf;$(HelloAssets)fonts\NotoSansArabic-Subset.ttf" Dir="fonts\" />
+        <HelloAsset Include="..\..\..\Blazor\Samples\HelloBlazor\fonts\NotoColorEmoji-Hello.ttf" Dir="fonts\" />
+        <HelloAsset Include="$(HelloAssets)images\**\*.*" Dir="images\%(RecursiveDir)" />
+        <HelloAsset Include="$(HelloAssets)shaders\**\*.*" Dir="shaders\%(RecursiveDir)" />
+        <HelloAsset Include="$(HelloAssets)anims\**\*.*" Dir="anims\%(RecursiveDir)" />
+        <HelloAsset Include="$(HelloAssets)lottie\**\*.*" Dir="lottie\%(RecursiveDir)" />
+        <Content Remove="wwwroot\fonts\**;wwwroot\images\**;wwwroot\shaders\**;wwwroot\anims\**;wwwroot\lottie\**" />
+        <Content Include="@(HelloAsset)" Link="wwwroot\%(Dir)%(Filename)%(Extension)" />
+    </ItemGroup>
+    <Target Name="CopyHelloAssets" BeforeTargets="Build">
+        <Copy SourceFiles="@(HelloAsset)" DestinationFiles="@(HelloAsset->'wwwroot\%(Dir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    </Target>
+
+</Project>

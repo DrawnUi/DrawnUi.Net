@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        HelloWeb's console twin for SEO Pre-render: the same app content drawn headless once per page, written into the
+        published site with DRAWNUI_PRERENDER=<published wwwroot> and DRAWNUI_SITE_URL=<site address>.
+    -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>HelloWeb</RootNamespace>
+        <InvariantGlobalization>true</InvariantGlobalization>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Net\Addons\DrawnUi.Net.Game\DrawnUi.Net.Game.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\..\..\Blazor\Samples\HelloBlazor\HelloApp.cs" Link="HelloApp.cs" />
+        <Compile Include="..\..\..\Blazor\Samples\HelloBlazor\GlobalUsings.cs" Link="GlobalUsings.cs" />
+        <Compile Include="..\HelloWeb\HelloHead.cs" Link="HelloHead.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+</Project>

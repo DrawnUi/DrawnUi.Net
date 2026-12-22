@@ -22,13 +22,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor
   type: Struct
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PopupAnchor
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 202
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 214
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -58,13 +54,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.Rect
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Rect
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 212
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 224
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -89,13 +81,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.IsPoint
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsPoint
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 215
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -120,13 +108,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.Control
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Control
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 218
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 230
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -151,13 +135,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.AtPoint(SkiaSharp.SKPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AtPoint
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 221
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -184,13 +164,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.AtRect(SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AtRect
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 224
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 236
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -217,13 +193,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.AtControl(DrawnUi.Draw.SkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AtControl
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 227
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 239
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -250,13 +222,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.implicit operator DrawnUi.Views.PopupAnchor(SkiaSharp.SKPoint)
   type: Operator
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: op_Implicit
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 229
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 241
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -284,13 +252,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.implicit operator DrawnUi.Views.PopupAnchor(SkiaSharp.SKRect)
   type: Operator
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: op_Implicit
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 230
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 242
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -318,13 +282,9 @@ items:
   fullName: DrawnUi.Views.PopupAnchor.implicit operator DrawnUi.Views.PopupAnchor(DrawnUi.Draw.SkiaControl)
   type: Operator
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: op_Implicit
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 231
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

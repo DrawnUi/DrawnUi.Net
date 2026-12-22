@@ -4,10 +4,16 @@ description: Scaffold a DrawnUi.Web app — pure WebAssembly (no Blazor) DrawnUI
 version: 1.1.0
 tags: [drawnui, web, webassembly, wasm, shared-project, scaffolding]
 ---
+<!-- Copy of skills/drawnui-web-app in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUi.Web App Scaffolding
 
+Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+
 Create or extend a **pure-WebAssembly DrawnUI app** (`DrawnUi.Web` package — NO Blazor, NO Razor, only `[JSImport]`/`[JSExport]`). Built on the `DRAWNUI_NET` base (SharedNet + Net shims), same base as OpenTK.
+
+**Start every new web app from the DrawnUI starter project (`tpls/Wasm/EmptyCode` or `tpls/Blazor/EmptyCode` in the DrawnUi repo, copied and renamed) and load `drawnui-web-tweaks` before writing code: its rules (gestures mode, page sizing, text input, keys, audio, deploy cache-busting, version gate, storage bridge, release test on a real iPhone) are part of the scaffold, not later fixes.**
 
 Load the **`drawnui`** skill for control/layout/caching rules and **`drawnui-fluent`** for code-behind composition. This skill covers ONLY the project plumbing.
 
@@ -55,7 +61,7 @@ Put in shared: scenes, controls, game logic, view models, the `Canvas`/scene fac
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DrawnUi.Web" Version="1.11.0.4" />
+    <PackageReference Include="DrawnUi.Web" Version="1.11.0.8" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
     <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.148.0" />
@@ -92,8 +98,8 @@ One `<canvas id>` + the loader module. Set `touch-action:none` on the canvas as 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My DrawnUI Web App</title>
   <style>
-    body { margin:0; padding:0; overflow:hidden; }
-    #drawnui-canvas { width:100vw; height:100vh; display:block; touch-action:none; }
+    html, body { margin:0; padding:0; height:100%; overflow:hidden; }
+    #drawnui-canvas { width:100%; height:100%; display:block; touch-action:none; }
   </style>
 </head>
 <body>
@@ -348,6 +354,18 @@ await session.send('Emulation.setCPUThrottlingRate', { rate: 2 });
 - Release publish drops `#if DEBUG` dev screens; temporary csproj `<DefineConstants>$(DefineConstants);DEBUG;</DefineConstants>` re-enables (REMOVE after).
 - Cleanup before finishing: all probes out (grep `ProbeLog|_probe`), temp defines out, everything rebuilds clean.
 
-## SEO: crawlers must not download the WASM payload
+## SEO Pre-render (DrawnUI for .NET 1.11.0.8)
 
-For any public DrawnUi.Web/WASM site: static `<h1>`+prose SEO footer outside the app mount (below fold via `#app{min-height:100vh}`, never display:none), robots.txt `Disallow` on the runtime/payload dirs (with favicon Allow exceptions), favicon >=48x48 for Google. Full recipe: see `drawnui-blazor` skill "SEO for Blazor WASM sites".
+An app on `SkiaShell` gets a static page per screen from a console twin, as on Blazor (`drawnui-blazor` skill, "SEO
+Pre-render"). The DrawnUi.Web host part is one call after the first frame:
+`canvas.WasDrawn += ... BrowserHost.FollowRoutes(shell, "Site name")` (the shell the content built, e.g. kept in a
+static; the title is the same one the console twin passes to `ShellPrerender.RunIfRequested`). It opens
+the page's route, writes clean addresses for pre-rendered screens and `#/route` for others, Back closes a popup
+first, and the tab shows each screen's title (`SkiaShell.PageTitle`). drawnui-web.js removes `#dui-static` with the first accessibility snapshot that has nodes: an app without
+accessibility nodes keeps the static copy behind its canvas. Reference: `src/Wasm/Samples/HelloWeb` + `HelloWeb.Prerender`.
+A site in a folder publishes with `<base href="/app/">` (trailing slash, same origin as `DRAWNUI_SITE_URL`); robots,
+sitemaps and the rest of the contract: `drawnui-blazor` skill, "SEO Pre-render". Check a published site with SiteCheck.
+
+## SEO for an app without SEO Pre-render (older apps)
+
+For a public DrawnUi.Web/WASM site that does not use SEO Pre-render: static `<h1>`+prose SEO footer outside the app mount (below fold via `#app{min-height:100vh}`, never display:none), robots.txt `Disallow` on the runtime/payload dirs (with favicon Allow exceptions), favicon >=48x48 for Google. Full recipe: see `drawnui-blazor` skill "SEO for Blazor WASM sites".

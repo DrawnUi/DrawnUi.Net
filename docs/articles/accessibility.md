@@ -1,3 +1,7 @@
+---
+description: "Screen readers and keyboard navigation for drawn UI: how every DrawnUI framework describes its Skia-drawn controls to the platform, on desktop, mobile and web."
+---
+
 # Accessibility in DrawnUI
 
 DrawnUI draws every control itself, on a Skia canvas. A drawn UI still has to work for people who use a screen reader or a keyboard, so every DrawnUI framework keeps a description of what is on screen and hands it to the platform's own accessibility system. Screen readers read your drawn controls, and Tab, Enter and the arrow keys move through them like through native ones.

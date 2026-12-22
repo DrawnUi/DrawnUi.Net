@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DrawnUI for Blazor</title>
+    <meta name="description" content="DrawnUI for Blazor: a UI rendering engine on top of SkiaSharp. Layouts, controls, gestures, effects and animations, the same 20 screens as on .NET MAUI, WPF, React and Rust." />
+    <link rel="canonical" href="https://helloblazor.drawnui.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DrawnUI" />
+    <meta property="og:url" content="https://helloblazor.drawnui.net/" />
+    <meta property="og:title" content="DrawnUI for Blazor" />
+    <meta property="og:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://helloblazor.drawnui.net/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DrawnUI for Blazor: the demo app in the browser" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://helloblazor.drawnui.net/og.jpg" />
+    <meta name="twitter:title" content="DrawnUI for Blazor" />
+    <meta name="twitter:description" content="Layouts, controls, gestures, effects and animations drawn with SkiaSharp, in .NET in your browser." />
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"DrawnUI for Blazor","url":"https://helloblazor.drawnui.net/",
+     "description":"Demo of DrawnUI for Blazor: layouts, controls, gestures, effects and animations drawn with SkiaSharp in .NET WebAssembly.",
+     "applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","inLanguage":"en",
+     "image":"https://helloblazor.drawnui.net/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+     "author":{"@type":"Organization","name":"DrawnUI","url":"https://drawnui.net"}}
+    </script>
+    <meta name="theme-color" content="#212529" />
+    <style>
+        /* The canvas fills the window: every wrapper down to the canvas gets the full height. */
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #212529; }
+        #app, .drawn-host { height: 100%; display: flex; flex-direction: column; }
+        .drawn-host > * { flex: 1 1 auto; min-height: 0; }
+        /* The loading screen: the grey DrawnUI mark with a thin grey progress line as wide as the mark, quiet so it never draws the eye;
+           gone with the app's first drawn frame. */
+        .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+                  justify-content: center; gap: 4px; background: #212529; }
+        .loader-logo { width: 102px; height: 102px; opacity: 0.75; }
+        .loader-bar { position: relative; width: 102px; height: 4px; border-radius: 2px; overflow: hidden; background: #2B3035; }
+        .loader-fill { height: 100%; width: var(--blazor-load-percentage, 0%); transition: width 0.25s ease-out; border-radius: 2px;
+                       /* grey, its leading end in the logo's violet */
+                       background: linear-gradient(90deg, #6C757D calc(100% - 16px), #78549e); }
+        /* a soft light passing along the line while it loads (transform only: no repaint) */
+        .loader-bar::after { content: ""; position: absolute; inset: 0; width: 40%;
+                             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+                             animation: loader-sheen 1.6s ease-in-out infinite; }
+        @keyframes loader-sheen { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+        @media (prefers-reduced-motion: reduce) { .loader-bar::after { animation: none; display: none; } }
+    </style>
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app"></div>
+    <div class="loader" role="progressbar" aria-label="Loading DrawnUI for Blazor" aria-valuemin="0" aria-valuemax="100">
+        <img class="loader-logo" src="drawnui_gray.svg" alt="" />
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+    <script src="pages.js"></script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+
+</html>

@@ -37,12 +37,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ScaledSize
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -80,12 +76,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.ScaledSize()
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -109,12 +101,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.WithCut(bool, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithCut
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -145,12 +133,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Default
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Default
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -176,12 +160,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Scale
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Scale
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -205,12 +185,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Units
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Units
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -234,12 +210,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Pixels
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Pixels
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -263,12 +235,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.WidthCut
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WidthCut
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -292,12 +260,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.HeightCut
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HeightCut
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -321,12 +285,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.CompareTo(object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CompareTo
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -368,12 +328,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.CompareTo(DrawnUi.Draw.ScaledSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CompareTo
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -389,7 +345,7 @@ items:
     return:
       type: System.Int32
       description: >-
-        A value that indicates the relative order of the objects being compared. The return value has these meanings:  
+        A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     content.vb: Public Function CompareTo(other As ScaledSize) As Integer
@@ -408,12 +364,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Equals(DrawnUi.Draw.ScaledSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Equals
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -445,12 +397,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Equals(object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Equals
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui
@@ -484,12 +432,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.GetHashCode()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetHashCode
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -516,12 +460,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.operator ==(DrawnUi.Draw.ScaledSize, DrawnUi.Draw.ScaledSize)
   type: Operator
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: op_Equality
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -552,12 +492,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.operator !=(DrawnUi.Draw.ScaledSize, DrawnUi.Draw.ScaledSize)
   type: Operator
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: op_Inequality
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -588,12 +524,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.Clone()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Clone
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -618,12 +550,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.CreateEmpty(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateEmpty
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -652,12 +580,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.IsEmpty
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsEmpty
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -681,12 +605,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.ToString()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ToString
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -713,12 +633,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.SnapToPixel(double, double)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SnapToPixel
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -749,12 +665,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.FromUnits(float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FromUnits
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -787,12 +699,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.FromPixels(SkiaSharp.SKSize, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FromPixels
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -823,12 +731,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.FromPixels(float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FromPixels
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -861,12 +765,8 @@ items:
   fullName: DrawnUi.Draw.ScaledSize.FromPixels(float, float, bool, bool, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FromPixels
-    path: ../src/Shared/DrawnUi/Internals/Models/ScaledSize.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\ScaledSize.cs
     startLine: 163
   assemblies:
   - DrawnUi.Maui

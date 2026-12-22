@@ -1,3 +1,7 @@
+---
+description: "What DrawnUI does in Blazor today: where Blazor WebAssembly and Blazor Server each fit, and which scenarios suit a drawn canvas UI."
+---
+
 # Blazor Capabilities
 
 This page summarizes what the current Blazor slice does well, where each runtime fits, and which scenarios are not solved well yet.

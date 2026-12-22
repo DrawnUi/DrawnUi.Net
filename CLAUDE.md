@@ -24,7 +24,7 @@ Skills live in-repo at `docs/skills/<name>/SKILL.md` and are published to `https
 | OpenTK desktop apps, GL overlays, window chrome | + `drawnui-opentk` |
 | Headless testing/repros (no device/GPU) | + `drawnui-net-harness` |
 | Writing or porting shaders (SkSL, GLSL, Shadertoy) | + `drawnui-shaders` |
-| SkiaSharp SKMesh / SkSL mesh drawing | + `skmech` |
+| SkiaSharp SKMesh / SkSL mesh drawing | + `drawnui-skmesh` |
 
 ---
 

@@ -1,3 +1,7 @@
+---
+redirect_url: net/index.html
+---
+
 # DrawnUi.Net moved
 
 <script>

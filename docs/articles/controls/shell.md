@@ -1,3 +1,7 @@
+---
+description: "SkiaShell, navigation for DrawnUI apps: pages, tabs, popups, modals and toasts, like .NET MAUI Shell with drawn transitions."
+---
+
 # SkiaShell
 
 SkiaShell is a powerful navigation framework for DrawnUi applications that provides full navigation capabilities similar to MAUI's Shell, but with the performance and customization benefits of direct SkiaSharp rendering.
@@ -6,7 +10,7 @@ SkiaShell is a powerful navigation framework for DrawnUi applications that provi
 
 SkiaShell acts as a replacement for the standard MAUI Shell, allowing for fully drawn UI with SkiaSharp while maintaining compatibility with MAUI's routing capabilities. It provides complete navigation stack management, modal presentations, popups, and toast notifications. On MAUI the shell is a page: it derives from `DrawnUiBasePage` and hosts a DrawnUI `Canvas`.
 
-On WPF and OpenTK, `SkiaShell` is a drawn control (a `SkiaLayer`) that goes inside any canvas. It has the same verbs (routes, `GoToAsync`, popups, modals, toasts and tabs) with its own API, see the `HelloWpf` and `HelloOpenTk` samples. The rest of this page shows the MAUI shell.
+On WPF, OpenTK, Blazor and Web (DrawnUi.Wasm), `SkiaShell` is a drawn control (a `SkiaLayer`) that goes inside any canvas. It has the same verbs (routes, `GoToAsync`, popups, modals, toasts and tabs) with its own API, see the `HelloWpf` and `HelloOpenTk` samples. The rest of this page shows the MAUI shell.
 
 ### Key Features
 
@@ -212,6 +216,8 @@ await Shell.OpenPopupAsync(
 await Shell.ClosePopupAsync(animated: true);
 ```
 
+With `showOverlay`, the page behind the popup is blurred (`SkiaShell.PopupsBackgroundBlur`, 6 by default) and dimmed with `SkiaShell.PopupBackgroundColor`. The page is frozen once when the popup opens, so an open popup costs no extra drawing.
+
 ### Toast Notifications
 
 ```csharp
@@ -233,10 +239,79 @@ Shell.ShowToast(new SkiaRichLabel
 ```csharp
 // Set global appearance properties
 SkiaShell.PopupBackgroundColor = Color.FromArgb("#80000000"); // 50% transparent black
-SkiaShell.PopupsBackgroundBlur = 10; // Blur amount
+SkiaShell.PopupsBackgroundBlur = 10; // Blur amount (6 by default)
 SkiaShell.PopupsAnimationSpeed = 350; // Animation duration in ms
 SkiaShell.ToastBackgroundColor = Color.FromArgb("#E6323232");
 SkiaShell.ToastTextColor = Colors.White;
+```
+
+### Your own bars
+
+On WPF, OpenTK, Blazor and Web the shell draws a nav bar on pushed pages and a tab bar under tabs (the MAUI shell has no built-in bars: its pages draw their own header). Both are built in and highlight under the mouse (`SkiaShell.NavButtonHoverColor`, `SkiaShell.TabHoverColor`). The built-in nav bar's captions come from `BackText` (default `‹  Back`, screen readers get it without the arrow) and `HomeText` (default `Home`). They are read when a page is pushed, so set them in the app's language:
+
+```csharp
+var shell = new SkiaShell
+{
+    BackText = "‹  Retour",
+    HomeText = "Accueil",
+};
+```
+
+To draw your own bars instead:
+
+- `NavBarTemplate` builds the bar for each pushed page. It gets a `ShellNavBarInfo`: `Route`, `Title` (from `Titles`, else the route name), `CanGoBack` and `IsRoot` (the only page on its stack, so Back and Home lead to the same root). The bar sits at the top, `NavBarHeight` tall; its buttons call `GoBackAsync()` / `PopToRootAsync()`.
+- `TabBarTemplate` builds the tab bar once. It gets a `ShellTabBarInfo`: `Tabs` and `SelectedTab`. The bar sits at the bottom, `TabBarHeight` tall; it calls `SelectTabAsync(index)` and follows the `TabSelected` event to show the selection.
+- `ShowNavBar = false` or `ShowTabBar = false` removes a bar: page content starts at the top, or fills to the bottom. The page then draws its own header, or the app switches tabs with `SelectTabAsync`.
+
+```csharp
+var tabLabels = new List<SkiaLabel>();
+SkiaShell shell = null;
+shell = new SkiaShell
+{
+    Tabs = new List<ShellTab> { new("home", "Home"), new("settings", "Settings") },
+    Routes =
+    {
+        ["home"] = _ => new HomePage(),
+        ["settings"] = _ => new SettingsPage(),
+        ["details"] = _ => new DetailsPage(),
+    },
+    Titles = { ["details"] = "Details" },
+
+    NavBarTemplate = info => new SkiaRow
+    {
+        HorizontalOptions = LayoutOptions.Fill,
+        VerticalOptions = LayoutOptions.Fill,
+        Padding = new Thickness(8, 0),
+        Spacing = 8,
+        BackgroundColor = Color.Parse("#1E2A38"),
+        Children = new List<SkiaControl>
+        {
+            new SkiaButton("Back").CenterY().WithVisibility(info.CanGoBack)
+                .OnTapped(me => _ = shell.GoBackAsync()),
+            new SkiaLabel(info.Title).CenterY().WithFontSize(18).WithTextColor(Colors.White),
+        }
+    },
+
+    TabBarTemplate = info => new SkiaGrid
+    {
+        BackgroundColor = Color.Parse("#1E2A38"),
+        Children = info.Tabs.Select((tab, i) => (SkiaControl)new SkiaLabel(tab.Title)
+        {
+            TextColor = i == info.SelectedTab ? Colors.White : Colors.Gray,
+        }
+        .Center()
+        .SetGrid(i, 0)
+        .Adapt(me => tabLabels.Add(me))
+        .OnTapped(me => _ = shell.SelectTabAsync(i))).ToList(),
+    }
+    .WithColumnDefinitions(string.Join(",", info.Tabs.Select(_ => "*"))),
+};
+
+shell.TabSelected += (_, index) =>
+{
+    for (var i = 0; i < tabLabels.Count; i++)
+        tabLabels[i].TextColor = i == index ? Colors.White : Colors.Gray;
+};
 ```
 
 ### Animation Control
@@ -363,7 +438,7 @@ public class CustomShell : SkiaShell
 
 ### Handling Page Lifecycle
 
-Implement `IVisibilityAware` on a page: the `SkiaViewSwitcher` calls it when the page shows and hides. `SkiaLayout` already has the four methods as virtual ones:
+Implement `IVisibilityAware` on a page: the shell calls it when the page shows, hides and leaves its stack for good (`OnRemoved`), also for popups, modals and toasts. `SkiaLayout` already has the show and hide methods as virtual ones. Full rules: [Page lifecycle](../page-lifecycle.md).
 
 ```csharp
 public class MyPage : SkiaLayout, IVisibilityAware

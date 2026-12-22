@@ -1,3 +1,7 @@
+---
+description: "Add DrawnUI to your .NET MAUI app: install the NuGet package, initialize it at startup and draw your first canvas."
+---
+
 # Getting Started with DrawnUI
 
 This guide will help you get started with DrawnUI in your .NET MAUI application.
@@ -10,7 +14,7 @@ See also [MAUI Tutorials](tutorials.md).
 
 ### Prerequisites
 
-Target .NET 9 or .NET 10.
+Target .NET 10 or .NET 11. .NET 9 apps use the DrawnUI 1.10.9.x packages.
 
 To make everything compile from first attempt You might also need at least the following MAUI setup inside your csproj:
 
@@ -23,7 +27,7 @@ To make everything compile from first attempt You might also need at least the f
         <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
-    <!-- .NET 10: 10.0.80 or later, .NET 9: 9.0.120 or later -->
+    <!-- .NET 10: 10.0.80 or later; on .NET 11 see Moving to .NET 11 (maui/net11.md) -->
     <ItemGroup>
         <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
         <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.80" />
@@ -48,7 +52,7 @@ Alternatively, you can fork the DrawnUi repo and _reference the main project dir
 There are additional packages supporting optional features:
 - **DrawnUi.Maui.Camera** - Camera implementations for all platforms
 - **DrawnUi.Maui.Game** - Gaming helpers and frame time interpolators
-- **DrawnUi.Maui.MapsUi** - Integration with MapsUi
+- **DrawnUi.Maui.MapsUi** - Maps with OpenStreetMap tiles, see [Maps](../maps.md)
 - **DrawnUi.MauiGraphics** - Integration with Maui.Graphics
 
 These must be referenced separately if needed.

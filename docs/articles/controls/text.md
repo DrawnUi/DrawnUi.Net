@@ -1,3 +1,7 @@
+---
+description: "Text in DrawnUI: SkiaLabel and rich text with spans, wrapping, max lines and formatting, rendered the same on every platform."
+---
+
 # Text Controls
 
 DrawnUI offers text rendering capabilities through its specialized text controls. These controls provide text rendering with advanced formatting options while maintaining consistent appearance across all platforms.

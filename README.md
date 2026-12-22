@@ -10,7 +10,21 @@ Build rich, fluid UI by drawing it. Every control is painted on one hardware-acc
 rendering engine on [SkiaSharp](https://github.com/mono/SkiaSharp) that works along your framework: .NET MAUI,
 Blazor, WebAssembly, WPF and OpenTK. Compose it in C# code, XAML or Razor, the way you already work.
 
-Docs: [drawnui.net](https://drawnui.net) · Playground: [drawfiddle.com](https://drawfiddle.com) · Blazor demo: [drawnui.net/sandbox](https://drawnui.net/sandbox/)
+**.NET 9 apps:** use the 1.10.9.x packages, which target .NET 9 and .NET 10. Version 1.11 and later target .NET 10 and .NET 11.
+
+**Try in browser:**
+
+<table>
+<tr>
+<td align="center"><a href="https://helloblazor.drawnui.net"><img src=".github/images/try-hello.jpg" width="260" alt="Hello app in DrawnUI for Blazor"></a><br><a href="https://helloblazor.drawnui.net"><b>Hello app</b></a><br><sub>Blazor sample, same app available for other frameworks</sub></td>
+<td align="center"><a href="https://dungeonblazor.drawnui.net"><img src=".github/images/try-dungeon.jpg" width="260" alt="Dungeon Run game in DrawnUI for Blazor"></a><br><a href="https://dungeonblazor.drawnui.net"><b>Game proto</b></a><br><sub>Blazor pseudo-3D runner</sub></td>
+<td align="center"><a href="https://drawfiddle.com"><img src=".github/images/try-fiddle.jpg" width="260" alt="DrawFiddle playground"></a><br><a href="https://drawfiddle.com"><b>Playground</b></a><br><sub>Write C#, TSX or Rust and run it</sub></td>
+</tr>
+</table>
+
+More samples for .NET, React and Rust, in the browser and on devices: [Sample apps](https://drawnui.net/articles/sample-apps.html)
+
+Docs: [drawnui.net](https://drawnui.net)
 
 ```csharp
 Content = new Canvas
@@ -76,10 +90,18 @@ Please star ⭐ if you like it!
 * Create games: `DrawnUi.Maui.Game`, `DrawnUi.Blazor.Game`, `DrawnUi.Web.Game`, `DrawnUi.OpenTk.Game`, `DrawnUi.Wpf.Game`.
 * Real 3D models inside your screens: `DrawnUi.Maui.Add3d`, `DrawnUi.Blazor.Add3d`, `DrawnUi.Web.Add3d`, `DrawnUi.Wpf.Add3d`, `DrawnUi.OpenTk.Add3d` - see [3D](https://drawnui.net/articles/add3d.html).
 * .NET MAUI only: `DrawnUi.MauiGraphics`
-* .NET MAUI only: `DrawnUi.Maui.MapsUi`
+* .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
 * .NET MAUI only: `DrawnUi.Maui.Camera` - [Separate repo](https://github.com/taublast/DrawnUi.Maui.Camera).
 
 ---
+
+## Quick start
+
+1. You need an AI coding agent (Claude Code, Codex, Cursor) and Node.js.
+2. Add the skills: `npx skills add DrawnUi/DrawnUi.Skills`
+3. In an empty folder, ask your agent: "build me a habit tracker for desktop, phone and web"
+
+It checks your machine, builds the app in Rust (or C# or React, if you ask for it) and runs it on desktop, in the browser and on your phone.
 
 ## Resources
 
@@ -88,8 +110,41 @@ Please star ⭐ if you like it!
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.11
+## What's New 1.11.0.9
 
+  * Shell: pages, popups and modals get OnAppearing, OnAppeared, OnDisappearing, OnDisappeared and OnRemoved; quick tab changes always end on the tab you picked. See [Page lifecycle](https://drawnui.net/articles/page-lifecycle.html)
+  * Images: a failed load is tried again with RetryLoading (default 1; 0 turns it off; -1 keeps trying until the source changes), waiting 1 s, 4 s, then 15 s. Images showing the same address share one timer, and on MAUI apps, failed images load again when the network comes back. See [Image loading and retry](https://drawnui.net/articles/images-retry.html)
+  * Maps: OpenStreetMap tiles in one line with CustomizeDownloadedTiles.CreateOpenStreetMapLayer("MyApp/1.2 (+https://myapp.com)"), with your app's User-Agent and tiles cached on disk. See [Maps](https://drawnui.net/articles/maps.html)
+  * Browser: a long press on the canvas never selects page text or opens the browser callout, in every gesture mode
+  * Windows: full-page accelerated canvases stay steady while you resize the window
+
+### 1.11.0.8
+
+  * Static search-engine pages for Blazor and WebAssembly apps: each screen gets its own page with its own title, description and share picture (ShellPrerender, PageMeta)
+  * Clean addresses for every screen, like /pong-game/, that reload and share with that screen's card
+  * Sites in a folder (example.org/app/) work as well as sites at the root
+  * The browser tab shows the title of the screen on display (BrowserHost.FollowRoutes(shell, appTitle))
+  * Android (Vulkan): up to 24% more frames per second on GPU-heavy screens
+  * Shader effects on uncached controls draw over the control's own area, the same as on cached ones
+  * ShaderDoubleTexturesEffect reads the image from PrimarySource on every frame
+  * A cache too big for the phone's GPU is named in the log once, with the setting that keeps scrolling at full speed (UseCache = Operations for tall scroll content)
+  * Blazor and WebAssembly starter projects (tpls/Blazor, tpls/Wasm in the repo): users get your new version without clearing the cache. The app reloads once after a deploy, or shows a "New version available" bar with Reload. Settings saved in the app survive reloads
+  * WebAssembly app template: the page fits the phone screen, above the browser's bottom bar
+  * Lists load the next page earlier during a fast scroll, so new items are ready when the scroll stops.
+  * New LoadMoreLatencyMs: tell the list how long a page takes to arrive, and it asks for it in time. Without it, the list measures that time itself.
+  * Faster drawing of see-through text, shapes and cached rows: more frames and smoother scrolling in lists with translucent content.
+  * Fullscreen from the app: Super.SetFullscreen, IsFullscreen and FullscreenChanged on Windows, Mac and in the browser.
+  * SkiaShell BackText and HomeText: the nav bar's Back and Home buttons in your app's language.
+  * .NET 11 packages use MAUI 11.0.10.
+  * Smoother recycled lists: drawing keeps full speed while rows are prepared ahead, also as the list grows (long list on a mid-range phone: 9% more frames drawn, slowest frame twice as fast)
+  * Smoother scrolling of lists with rows of different heights: saved row images reuse GPU memory
+  * Text labels drawn on different threads now work in parallel
+  * Android: GPU cache sized to 12 screens by default, so more images stay on the GPU and image-heavy pages draw faster (Super.GpuResourceCacheBytes)
+  * Shell: Back, Home and tabs show a tint under the mouse (SkiaShell.NavButtonHoverColor, TabHoverColor)
+  * Shell: build your own nav bar and tab bar, or switch them off (NavBarTemplate, TabBarTemplate, ShowNavBar, ShowTabBar, TabSelected)
+  * A new Background brush set while the app runs redraws the control at once
+  * Pictures on screen load first: a visible image already being preloaded takes the next free network slot
+  * DrawnUi.Maui works with .NET MAUI 11.0.0 and newer
   * Lists use same speed for fling
   * A fling keeps going when LoadMore adds rows during it
   * Long feeds keep the rows on screen in place while new pages load
@@ -97,46 +152,60 @@ Please star ⭐ if you like it!
   * Downloaded images can be kept in a disk cache: SkiaImageManager.UseDiskCache, DiskCacheMaxBytes, DiskCacheFolder, ClearDiskCache(); on by default on Android, where web images now load through SkiaImageManager
   * Picture loading follows the scroll: an image nobody shows any more frees its slot at once, and fast flings, wheel and touchpad scrolls wait to start new loads until the list slows down
   * Idle windows use almost no CPU on Windows: WPF, MAUI Windows and minimized OpenTK windows
-  * Smoother list scrolling on phones:
+  * Smoother list scrolling on phones ([setup guide](https://drawnui.net/articles/controls/smooth-lists.html)):
     * Lists create fewer temporary objects while scrolling, so memory cleanup pauses come less often.
+    * Recycled lists with GPU-cached rows prepare each row's drawing ahead, off the render thread.
     * Faster drawing of SkiaLabel, SkiaSvg and every control with the Operations cache: less GPU and CPU work per frame.
+    * GPU caches do less work per frame: one flush less per cache, and their GPU context is read once.
+    * A moving control with a plain rectangle clip uses a fast rectangle clip.
+    * ImageComposite caches redraw their changed parts without copying the whole picture.
   * Faster shadows: SkiaShape with a solid fill draws its shadows many times faster, with the same look.
   * New `SkiaScroll.ScrollBy(dx, dy)`: scroll from code by a distance, with the same smooth path as a fling when called every frame.
   * Fixed a crash when a list's ItemsSource changes while the list loads more items or refreshes.
   * Android: a backgrounded app runs no frame loop and no orientation sensor; its CPU use matches plain SkiaSharp.
+  * Fonts: a font added without a weight is its family's Regular face, so plain text and spans use Regular.
+  * Popup menus: a click outside that closes a menu taps nothing under it, and the mouse wheel works right after.
   * Operations-cached controls draw content that reaches past their bounds, like uncached controls.
   * CustomizeLayerPaint applies once to a control's layer, whatever its cache type.
   * The placeholder an ImageDoubleBuffered control shows before its first image follows the control's Opacity, transforms and clip.
   * Blazor and Wasm:
+    * Keys DrawnUI uses (menu arrows, Alt) stay with the app; the browser does not act on them too. Your own key handlers can claim a key with `KeyboardManager.MarkKeyHandled`.
+    * Menu lines show the keyboard position with their highlight, without the browser's focus ring.
+    * Apps on .NET 11 can be compiled ahead of time (`RunAOTCompilation`).
     * `AddEmojis()` covers common symbol emoji too.
   * Right-to-left text has its own section in the Text docs: https://drawnui.net/articles/controls/text.html
-  * 1.10.9.x is the line for .NET 9 and .NET 10. DrawnUI continues with 1.11 for .NET 10 and .NET 11, on the main branch: [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
+  * Mac: a two-finger trackpad swipe glides on with macOS's own momentum, as in every Mac app, and a tap or click on the trackpad stops it on the first try. That tap only stops the list, the next one taps a row (AppoMobi.Maui.Gestures 3.11.12).
+  * .NET MAUI: after `SkiaShell.PopToRootAsync` the shell reports the root: `CurrentRouteAuto`, `RouteChanged` and `Navigated` name it, and the navigation stack holds no screens.
+  * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` lays out on Apple Silicon Macs and iPhones from the first measure, also before the window has a size.
+  * .NET 11: DrawnUi.Maui and its add-ons target net11.0 for Android, iOS, Mac Catalyst and Windows, with no MAUI Compatibility package needed, and DrawnUi.Net, DrawnUi.OpenTk, DrawnUi.Wpf and their add-ons target net11.0 too. See [Moving to .NET 11](https://drawnui.net/articles/maui/net11.html).
+  * The packages target .NET 10 and .NET 11, and the main branch is now this line. .NET 9 apps stay on the 1.10.9.x packages (.NET 9 and .NET 10); new features come in 1.11.
   * Icons showing the same SVG share one parsed picture, so pages with many icons open faster and scroll smoother.
-  * SkiaMasonry with `Split = 0` and `MinimumColumnWidth` fits as many columns as the width allows and recounts them on resize: one column on a phone, more on a desktop.
-  * Split columns (Column, Wrap, Masonry) always fit inside their layout.
+  * SkiaMasonry with `Split = 0` fits as many columns as its `MinimumColumnWidth` allows and recomputes them on resize: one column on a phone, more on a desktop.
+  * A menu line that puts the keyboard on another control leaves it there when the menu closes.
+  * .NET MAUI: popups with an overlay blur the page behind them (`SkiaShell.PopupsBackgroundBlur`).
   * Changing `Split` lays out a layout with plain children again.
+  * Split columns (Column, Wrap, Masonry) always fit inside their layout.
   * Lists answer like phone lists: a swipe never taps the row under it, and a press on a list that is still flinging no longer taps the row under it.
   * WPF and OpenTK: a click whose mouse moves a pixel or two stays a click.
-  * .NET MAUI: popups with an overlay blur the page behind them (`SkiaShell.PopupsBackgroundBlur`).
   * Desktop: menus and tooltips close when the window is moved, resized or its title bar is pressed (WPF, OpenTK, MAUI Windows).
-  * Menu lines show the keyboard position with their highlight, without a focus ring; a menu line that moves the keyboard to another control leaves it there.
-  * MAUI views inside SkiaMauiElement show on Android also when MAUI wraps them in a container (a view with a shadow or clip).
-  * MAUI views inside SkiaMauiElement are measured at the size they are given on Android, so their text wraps at words.
-  * Keyboard size on Android is 0 when the keyboard is hidden, also with gesture navigation.
+  * Menu lines show the keyboard position with their highlight, without a focus ring.
   * Faster recycled lists: rows with an Image cache are drawn ahead of time, so scrolling stays smooth on slow phones.
   * Endless feeds keep loading for as long as you scroll, also in very long lists.
   * Lower memory use while scrolling.
+  * MAUI views inside SkiaMauiElement show on Android also when MAUI wraps them in a container (a WebView, a view with a shadow or clip).
+  * MAUI views inside SkiaMauiElement are measured at the size they are given on Android, so their text wraps at words.
+  * Keyboard size on Android is 0 when the keyboard is hidden, also with gesture navigation.
   * Fixed a crash on Android when a page with a CPU-rendered canvas closed right after a tap on it.
-  * Fixed a crash on Windows when a tap opens another page.
-  * Pages opened quickly one after another lay out correctly every time.
-  * Keyboard works in Blazor apps that mix Server and WebAssembly on one page (Auto render mode).
-  * Apps that build DrawnUI from source can be packaged as MSIX: import `src/Maui/DrawnUi/DrawnUi.Maui.Source.targets`.
   * New: `native://` loads the images your app framework keeps for you. .NET MAUI: the app's `Resources/Images` on Android, iOS, Mac Catalyst and Windows, `Source="native://logo.png"` (or `native://logo.svg`), the same file MAUI's `Image` uses, in the version made for the screen. WPF: images with build action Resource, `native://Images/logo.png` (or `pack://application:,,,/Images/logo.png`). OpenTK, DrawnUi.Net and the web: the file a plain name loads, so code written with `native://` works on every head. See [Images](https://drawnui.net/articles/controls/images.html).
   * An image that cannot load raises `Error`, so a missing picture is reported instead of leaving an empty box.
   * `resource://` images set from C# code load on .NET MAUI.
   * Android: images from a full file path, such as the app's cache folder, load.
   * iOS and Mac: images from streams and embedded resources load.
   * Fixed a crash on iOS when a page with a list closes while the app is in the background.
+  * Fixed a crash on Windows when a tap opens another page.
+  * Pages opened quickly one after another lay out correctly every time.
+  * Keyboard works in Blazor apps that mix Server and WebAssembly on one page (Auto render mode).
+  * Apps that build DrawnUI from source can be packaged as MSIX: import `src/Maui/DrawnUi/DrawnUi.Maui.Source.targets`.
   * Timers, tooltips and double-click detection keep working after the computer wakes from sleep.
   * SkiaEditor on iOS: number, decimal and phone keyboards open without an extra toolbar.
   * Shader effects on images stay correct after the image changes size.

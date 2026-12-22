@@ -7,14 +7,29 @@
     <link rel="icon" href="favicon.ico">
     <meta name="theme-color" content="#0B0E14">
     <style>
-        body { margin: 0; overflow: hidden; background: #0B0E14; }
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #0B0E14; }
         /* touch-action: none until DrawnUI boots and sets what the canvas gestures need. */
-        #drawnui-canvas { width: 100vw; height: 100vh; display: block; touch-action: none; }
+        #drawnui-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
     </style>
 </head>
 <body>
     <canvas id="drawnui-canvas"></canvas>
     <!-- filled at build with each script's fingerprinted name: a deploy never runs an old cached copy (main.js included) -->
+    <script>
+        // Storage and reload helpers for AppHost.cs. Inline on purpose: index.html is served
+        // no-cache, so this code is never older than the build it belongs to.
+        globalThis.drawnApp = {
+            get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+            set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { } },
+            sessionGet(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+            sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch { } },
+            reload() { location.reload(); },
+            async fetchText(url) {
+                try { const r = await fetch(url, { cache: 'no-store' }); return r.ok ? await r.text() : null; }
+                catch { return null; }
+            },
+        };
+    </script>
     <script type="importmap"></script>
     <script type="module">import "./main.js";</script>
 </body>

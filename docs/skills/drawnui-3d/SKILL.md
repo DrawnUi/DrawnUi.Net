@@ -4,6 +4,8 @@ description: Load before changing Add3D rendering, SkiaWorld3D, shared GPU backe
 version: 1.0.0
 tags: [drawnui, 3d, gltf, dotnet, react, rust]
 ---
+<!-- Copy of skills/drawnui-3d in https://github.com/DrawnUi/DrawnUi.Skills: edit it there, this file is overwritten. -->
+
 
 # DrawnUI 3D
 

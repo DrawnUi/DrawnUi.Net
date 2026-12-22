@@ -15,12 +15,8 @@ items:
   fullName: DrawnUi.Draw.ILayoutInsideViewport
   type: Interface
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/ILayoutInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ILayoutInsideViewport
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/ILayoutInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\ILayoutInsideViewport.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -38,6 +34,7 @@ items:
   - DrawnUi.Draw.IVisibilityAware.OnAppeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappeared
   - DrawnUi.Draw.IVisibilityAware.OnDisappearing
+  - DrawnUi.Draw.IVisibilityAware.OnRemoved
   - System.IDisposable.Dispose
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
@@ -53,12 +50,8 @@ items:
   fullName: DrawnUi.Draw.ILayoutInsideViewport.GetVisibleChildIndexAt(SkiaSharp.SKPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/ILayoutInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetVisibleChildIndexAt
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/ILayoutInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\ILayoutInsideViewport.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -88,12 +81,8 @@ items:
   fullName: DrawnUi.Draw.ILayoutInsideViewport.GetChildIndexAt(SkiaSharp.SKPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Interfaces/ILayoutInsideViewport.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetChildIndexAt
-    path: ../src/Shared/DrawnUi/Internals/Interfaces/ILayoutInsideViewport.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Interfaces\ILayoutInsideViewport.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -389,6 +378,25 @@ references:
   - uid: DrawnUi.Draw.IVisibilityAware.OnDisappearing
     name: OnDisappearing
     href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnDisappearing
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+  commentId: M:DrawnUi.Draw.IVisibilityAware.OnRemoved
+  parent: DrawnUi.Draw.IVisibilityAware
+  href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  name: OnRemoved()
+  nameWithType: IVisibilityAware.OnRemoved()
+  fullName: DrawnUi.Draw.IVisibilityAware.OnRemoved()
+  spec.csharp:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+    name: OnRemoved
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.IVisibilityAware.OnRemoved
+    name: OnRemoved
+    href: DrawnUi.Draw.IVisibilityAware.html#DrawnUi_Draw_IVisibilityAware_OnRemoved
   - name: (
   - name: )
 - uid: System.IDisposable.Dispose

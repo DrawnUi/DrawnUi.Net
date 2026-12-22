@@ -53,6 +53,7 @@ items:
   - DrawnUi.Draw.SkiaLabel.DropShadowSizeProperty
   - DrawnUi.Draw.SkiaLabel.FallbackCharacter
   - DrawnUi.Draw.SkiaLabel.FallbackCharacterProperty
+  - DrawnUi.Draw.SkiaLabel.FoldsOpacity
   - DrawnUi.Draw.SkiaLabel.Font
   - DrawnUi.Draw.SkiaLabel.FontAttributes
   - DrawnUi.Draw.SkiaLabel.FontAttributesProperty
@@ -199,12 +200,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.Line.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SkiaLabel
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -327,12 +324,15 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
   - DrawnUi.Draw.SkiaControl.OnCacheCreated
   - DrawnUi.Draw.SkiaControl.OnCacheDestroyed
   - DrawnUi.Draw.SkiaControl.CreatedCache
+  - DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
   - DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   - DrawnUi.Draw.SkiaControl.DrawRenderObject(DrawnUi.Draw.DrawingContext,System.Single,System.Single,DrawnUi.Draw.CachedObject)
   - DrawnUi.Draw.SkiaControl.IsRenderObjectValid(SkiaSharp.SKSize,DrawnUi.Draw.CachedObject)
@@ -350,6 +350,7 @@ items:
   - DrawnUi.Draw.SkiaControl.IsCacheOperations
   - DrawnUi.Draw.SkiaControl.DoubleBufferedCacheIsStale
   - DrawnUi.Draw.SkiaControl.UseRenderingObject(DrawnUi.Draw.DrawingContext,SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.CacheValidity
   - DrawnUi.Draw.SkiaControl.GetOffscreenRenderingAction
@@ -411,6 +412,7 @@ items:
   - DrawnUi.Draw.SkiaControl.OnLayoutPositionChanged
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect,SkiaSharp.SKShader@,System.Int32@,SkiaSharp.SKRect@,DrawnUi.Draw.SkiaGradient@)
+  - DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
   - DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   - DrawnUi.Draw.SkiaControl.UpdatePlatformShadow
   - DrawnUi.Draw.SkiaControl.PlatformShadow
@@ -831,6 +833,9 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1051,6 +1056,7 @@ items:
   - Microsoft.Maui.Controls.VisualElement.OnMeasure(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.OnSizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.SizeAllocated(System.Double,System.Double)
+  - Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   - Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   - Microsoft.Maui.Controls.VisualElement.RefreshIsEnabledProperty
   - Microsoft.Maui.Controls.VisualElement.Arrange(Microsoft.Maui.Graphics.Rect)
@@ -1171,6 +1177,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.BuildDomFromRenderTree(System.Nullable{SkiaSharp.SKPoint})
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - DrawnUi.Draw.SkiaLabel.DrawnUi.Draw.DrawnExtensions.TextColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaLabel.DrawnUi.Draw.FluentExtensions.Adapt``1(System.Action{DrawnUi.Draw.SkiaLabel})
   - DrawnUi.Draw.SkiaLabel.DrawnUi.Draw.FluentExtensions.AnimateOpacity``1(System.Double,System.Double,System.Double,System.Int32,Microsoft.Maui.Easing,System.Boolean,System.Double)
@@ -1296,12 +1303,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FormattedTextProperty
   type: Field
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Text/SkiaLabel.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FormattedTextProperty
-    path: ../src/Maui/DrawnUi/Draw/Text/SkiaLabel.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Text\SkiaLabel.Maui.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1323,12 +1326,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FormattedText
   type: Property
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Text/SkiaLabel.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FormattedText
-    path: ../src/Maui/DrawnUi/Draw/Text/SkiaLabel.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Text\SkiaLabel.Maui.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1352,12 +1351,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontRegistrar
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontRegistrar
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1381,12 +1376,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ReplaceSpans(System.Collections.Generic.IEnumerable<DrawnUi.Draw.TextSpan>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReplaceSpans
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1416,12 +1407,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnDisposing()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnDisposing
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1445,12 +1432,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Font
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Font
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1478,12 +1461,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DebugColor
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugColor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -1505,12 +1484,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DebugSpans
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugSpans
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -1532,12 +1507,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SkiaLabel()
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1561,12 +1532,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SkiaLabel(string)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -1593,12 +1560,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Invalidate()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Invalidate
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1622,12 +1585,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CalculateMargins()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CalculateMargins
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1651,12 +1610,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnLayoutReady()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLayoutReady
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -1680,12 +1635,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnScaleChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnScaleChanged
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1708,12 +1659,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CanDraw
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CanDraw
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1741,12 +1688,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ApplyBindingContext()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyBindingContext
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1770,12 +1713,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnPropertyChanged(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnPropertyChanged
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -1806,12 +1745,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ToString()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ToString
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1838,12 +1773,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Spans
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Spans
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 262
   assemblies:
   - DrawnUi.Maui
@@ -1905,12 +1836,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel._spans
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: _spans
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui
@@ -1932,12 +1859,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SpansCollectionChanged
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SpansCollectionChanged
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 311
   assemblies:
   - DrawnUi.Maui
@@ -1959,12 +1882,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnWillDisposeWithChildren()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnWillDisposeWithChildren
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 332
   assemblies:
   - DrawnUi.Maui
@@ -1991,12 +1910,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Paint(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Paint
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
     startLine: 341
   assemblies:
   - DrawnUi.Maui
@@ -2029,13 +1944,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SetupDefaultPaint(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetupDefaultPaint
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 371
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 372
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2049,6 +1960,37 @@ items:
   nameWithType.vb: SkiaLabel.SetupDefaultPaint(Single)
   fullName.vb: DrawnUi.Draw.SkiaLabel.SetupDefaultPaint(Single)
   name.vb: SetupDefaultPaint(Single)
+- uid: DrawnUi.Draw.SkiaLabel.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaLabel.FoldsOpacity
+  id: FoldsOpacity
+  parent: DrawnUi.Draw.SkiaLabel
+  langs:
+  - csharp
+  - vb
+  name: FoldsOpacity
+  nameWithType: SkiaLabel.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaLabel.FoldsOpacity
+  type: Property
+  source:
+    id: FoldsOpacity
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 414
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Text alone: no background, stroke, drop shadow, selection, span backgrounds, paragraph colors, decorations
+
+    or drawn spans, so the opacity goes into the text paints instead of a layer.
+  example: []
+  syntax:
+    content: public override bool FoldsOpacity { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Overrides ReadOnly Property FoldsOpacity As Boolean
+  overridden: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  overload: DrawnUi.Draw.SkiaLabel.FoldsOpacity*
 - uid: DrawnUi.Draw.SkiaLabel.DrawCharacter(SkiaSharp.SKCanvas,System.Int32,System.Int32,System.ReadOnlySpan{System.Char},System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKRect,System.Single)
   commentId: M:DrawnUi.Draw.SkiaLabel.DrawCharacter(SkiaSharp.SKCanvas,System.Int32,System.Int32,System.ReadOnlySpan{System.Char},System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKRect,System.Single)
   id: DrawCharacter(SkiaSharp.SKCanvas,System.Int32,System.Int32,System.ReadOnlySpan{System.Char},System.Single,System.Single,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKPaint,SkiaSharp.SKFont,SkiaSharp.SKRect,System.Single)
@@ -2061,13 +2003,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawCharacter(SkiaSharp.SKCanvas, int, int, System.ReadOnlySpan<char>, float, float, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawCharacter
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 443
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 488
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2135,13 +2073,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawLines(DrawnUi.Draw.DrawingContext, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPoint, System.Collections.Generic.IEnumerable<DrawnUi.Draw.TextLine>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 456
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 501
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2175,13 +2109,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawText(SkiaSharp.SKCanvas, float, float, string, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPaint, SkiaSharp.SKFont, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 914
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 959
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2236,13 +2166,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawText(SkiaSharp.SKCanvas, float, float, System.ReadOnlySpan<char>, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPaint, SkiaSharp.SKFont, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 936
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 981
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2288,13 +2214,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SpanPostDraw(SkiaSharp.SKCanvas, DrawnUi.Draw.TextSpan, SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SpanPostDraw
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 948
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 993
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2326,13 +2248,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawSpanDecorations(SkiaSharp.SKCanvas, DrawnUi.Draw.TextSpan, float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawSpanDecorations
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 972
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1017
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2366,13 +2284,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SetupBackgroundPaint(SkiaSharp.SKPaint, SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetupBackgroundPaint
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1085
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1135
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2405,13 +2319,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnMeasuring(float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnMeasuring
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1135
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1185
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2450,13 +2360,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LastNonSpaceIndexOptimized(System.ReadOnlySpan<char>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastNonSpaceIndexOptimized
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1460
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1510
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2486,13 +2392,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint, SkiaSharp.SKFont, string, bool, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureLineGlyphsProbe
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1481
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2528,13 +2430,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ApplyBidiToLines(DrawnUi.Draw.TextLine[], float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyBidiToLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1545
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1595
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2571,13 +2469,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AddItalicOverhangAtLineEnds(DrawnUi.Draw.TextLine[], float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AddItalicOverhangAtLineEnds
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1734
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1796
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2616,13 +2510,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MeasureLineGlyphs(SkiaSharp.SKPaint, SkiaSharp.SKFont, string, bool, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureLineGlyphs
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1761
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1823
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2658,13 +2548,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DecomposeText(string, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPoint, float, float, int, bool, DrawnUi.Draw.TextSpan, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DecomposeText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 1889
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 1951
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2710,13 +2596,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CanBreakInsideWord(string, int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CanBreakInsideWord
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2410
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2472
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2755,13 +2637,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.HasCjk(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HasCjk
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2427
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2489
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2791,13 +2669,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SplitLines(string, SkiaSharp.SKPaint, SkiaSharp.SKFont, SkiaSharp.SKPoint, float, float, int, bool, DrawnUi.Draw.TextSpan, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2490
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2552
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2843,13 +2717,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MergeSpansForLines(DrawnUi.Draw.TextSpan, DrawnUi.Draw.TextLine, DrawnUi.Draw.TextLine)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MergeSpansForLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2674
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2736
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2876,13 +2746,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CutLineToFit(SkiaSharp.SKPaint, SkiaSharp.SKFont, string, float, bool, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CutLineToFit
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2747
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2809
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2927,13 +2793,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MeasureTextWidthWithAdvance(SkiaSharp.SKPaint, SkiaSharp.SKFont, string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureTextWidthWithAdvance
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2802
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2864
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2965,13 +2827,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MeasureTextWidthWithAdvance(SkiaSharp.SKPaint, SkiaSharp.SKFont, System.ReadOnlySpan<char>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureTextWidthWithAdvance
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2809
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2871
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3003,13 +2861,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MeasureText(SkiaSharp.SKPaint, SkiaSharp.SKFont, string, ref SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2824
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2886
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3047,13 +2901,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LastNonSpaceIndex(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastNonSpaceIndex
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2860
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2922
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3081,13 +2931,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AreAllGlyphsAvailable(string, SkiaSharp.SKTypeface)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AreAllGlyphsAvailable
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2875
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2937
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3117,13 +2963,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.BuildGlyphsFromShaping(SkiaSharp.HarfBuzz.SKShaper.Result, string, float[])
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BuildGlyphsFromShaping
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2908
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 2970
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3166,13 +3008,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetResultSize(SkiaSharp.HarfBuzz.SKShaper.Result)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetResultSize
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 2989
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3051
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3197,13 +3035,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetShapedText(SkiaSharp.HarfBuzz.SKShaper, string, SkiaSharp.SKFont, out float[], bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetShapedText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3015
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3077
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3246,13 +3080,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetShapedText(SkiaSharp.HarfBuzz.SKShaper, string, float, float, SkiaSharp.SKPaint, SkiaSharp.SKFont)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetShapedText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3046
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3108
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3290,13 +3120,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetGlyphs(string, SkiaSharp.SKTypeface)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetGlyphs
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3065
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3326,13 +3152,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.IsGlyphAlwaysAvailable(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsGlyphAlwaysAvailable
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3127
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3189
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3360,13 +3182,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextNeedsShaping(System.ReadOnlySpan<char>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextNeedsShaping
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3140
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3202
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3401,13 +3219,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.UnicodeNeedsShaping(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UnicodeNeedsShaping
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3162
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3224
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3435,13 +3249,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.NeedsRTL(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: NeedsRTL
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3253
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3315
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3469,13 +3279,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SpaceBetweenParagraphs
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SpaceBetweenParagraphs
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3337
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3399
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3503,13 +3309,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetLinesHeightPixels(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetLinesHeightPixels
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3347
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3409
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3544,13 +3346,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetSpaceBetweenLines(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetSpaceBetweenLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3365
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3427
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3578,13 +3376,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ResetTextCalculations()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ResetTextCalculations
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3380
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3442
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3604,13 +3398,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnFontUpdated()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnFontUpdated
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3510
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3597
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3632,13 +3422,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GliphsInvalidated
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GliphsInvalidated
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3516
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3603
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3659,21 +3445,17 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LockSetup
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LockSetup
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3526
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3615
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   syntax:
-    content: protected static object LockSetup
+    content: protected readonly object LockSetup
     return:
       type: System.Object
-    content.vb: Protected Shared LockSetup As Object
+    content.vb: Protected ReadOnly LockSetup As Object
 - uid: DrawnUi.Draw.SkiaLabel._fontFamily
   commentId: F:DrawnUi.Draw.SkiaLabel._fontFamily
   id: _fontFamily
@@ -3686,13 +3468,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel._fontFamily
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: _fontFamily
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3528
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3620
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3713,13 +3491,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel._fontFamilyFallback
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: _fontFamilyFallback
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3529
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3621
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3740,13 +3514,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TypeFaceFallback
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TypeFaceFallback
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3534
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3626
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3769,13 +3539,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TypeFaceFallbacks
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TypeFaceFallbacks
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3539
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3631
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3798,13 +3564,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontFamilyFallbackProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontFamilyFallbackProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3541
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3633
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3825,13 +3587,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontFamilyFallback
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontFamilyFallback
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3550
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3642
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3863,13 +3621,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.UpdateFont()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UpdateFont
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3685
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3777
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3889,13 +3643,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ReplaceFont()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReplaceFont
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3729
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3825
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3915,13 +3665,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.NeedUpdateFont(Microsoft.Maui.Controls.BindableObject, object, object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: NeedUpdateFont
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3755
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3851
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3951,13 +3697,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontDefault
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontDefault
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3796
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3892
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3978,13 +3720,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.PaintDefault
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PaintDefault
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3797
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3893
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4005,13 +3743,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.PaintStroke
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PaintStroke
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3806
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3902
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4032,13 +3766,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontStroke
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontStroke
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3807
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3903
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4059,13 +3789,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.PaintShadow
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PaintShadow
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3812
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3908
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4086,13 +3812,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontShadow
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontShadow
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3813
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3909
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4113,13 +3835,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.PaintDeco
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PaintDeco
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3818
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3914
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4140,13 +3858,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SetupShaper(SkiaSharp.SKTypeface)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetupShaper
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3820
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3916
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4169,13 +3883,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Shaper
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Shaper
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3830
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3926
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4196,13 +3906,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.charMonoWidthPixels
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: charMonoWidthPixels
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3856
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3952
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4223,13 +3929,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.RenderLimit
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RenderLimit
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3857
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3953
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4250,13 +3952,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.fontUnderline
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: fontUnderline
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3858
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3954
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4277,13 +3975,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Trail
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Trail
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3866
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3962
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4304,13 +3998,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontAttributesProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontAttributesProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3871
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3967
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4331,13 +4021,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontAttributes
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontAttributes
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3877
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3973
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4372,13 +4058,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawWhenEmptyProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawWhenEmptyProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3884
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3980
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4399,13 +4081,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawWhenEmpty
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawWhenEmpty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3889
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3985
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4428,13 +4106,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.NeedsGlyphPositions
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: NeedsGlyphPositions
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3899
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3995
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4462,13 +4136,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.KeepSpacesOnLineBreaksProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: KeepSpacesOnLineBreaksProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3901
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 3997
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4489,13 +4159,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.KeepSpacesOnLineBreaks
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: KeepSpacesOnLineBreaks
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3912
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4008
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4523,13 +4189,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontWeightProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontWeightProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3919
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4015
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4550,13 +4212,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontWeight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontWeight
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3953
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4049
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4623,13 +4281,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AutoFontProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AutoFontProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3959
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4055
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4650,13 +4304,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AutoFont
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AutoFont
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3968
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4064
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4681,13 +4331,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TypeFaceProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TypeFaceProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3974
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4070
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4708,13 +4354,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TypeFace
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TypeFace
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3981
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4077
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4737,13 +4379,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.HorizontalTextAlignmentProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HorizontalTextAlignmentProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 3987
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4083
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4764,13 +4402,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.HorizontalTextAlignment
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HorizontalTextAlignment
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4010
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4106
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4816,13 +4450,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ViewportConstraintWidth
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ViewportConstraintWidth
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4022
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4118
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4854,13 +4484,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.VerticalTextAlignmentProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: VerticalTextAlignmentProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4024
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4120
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4881,13 +4507,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.VerticalTextAlignment
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: VerticalTextAlignment
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4044
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4140
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4927,13 +4549,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineHeightProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineHeightProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4051
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4147
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4954,13 +4572,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineHeight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineHeight
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4062
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4158
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4988,13 +4602,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SensorRotationProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SensorRotationProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4068
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4164
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5015,13 +4625,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SensorRotation
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SensorRotation
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4075
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4171
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5044,13 +4650,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontFamilyProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontFamilyProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4081
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4177
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5071,13 +4673,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontFamily
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontFamily
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4109
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4205
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5126,13 +4724,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MaxLinesProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MaxLinesProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4115
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5153,13 +4747,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MaxLines
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MaxLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4137
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5207,13 +4797,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AutoSizeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AutoSizeProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4156
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4252
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5234,13 +4820,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AutoSize
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AutoSize
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4181
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4277
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5289,13 +4871,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AutoSizeTextProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AutoSizeTextProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4187
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4283
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5316,13 +4894,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AutoSizeText
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AutoSizeText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4197
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4293
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5347,13 +4921,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineSpacingProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineSpacingProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4203
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4299
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5374,13 +4944,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineSpacing
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineSpacing
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4210
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4306
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5405,13 +4971,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ParagraphSpacingProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ParagraphSpacingProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4216
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5432,13 +4994,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ParagraphSpacing
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ParagraphSpacing
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4224
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4320
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5463,13 +5021,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CharacterSpacingProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CharacterSpacingProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4230
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4326
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5490,13 +5044,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CharacterSpacing
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CharacterSpacing
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4238
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4334
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5523,13 +5073,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineBreakModeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineBreakModeProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4244
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4340
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5550,13 +5096,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineBreakMode
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineBreakMode
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4269
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4365
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5605,13 +5147,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FormatProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FormatProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4276
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4372
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5632,13 +5170,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Format
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Format
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4281
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4377
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5661,13 +5195,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextWasChanged(Microsoft.Maui.Controls.BindableObject, object, object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextWasChanged
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4287
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4383
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5697,13 +5227,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Text
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Text
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4310
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4406
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5748,13 +5274,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4316
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4412
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5775,13 +5297,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextTransformProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextTransformProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4322
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4418
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5802,13 +5320,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextTransform
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextTransform
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4328
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4424
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5831,13 +5345,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnTextChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnTextChanged
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4334
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4430
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5857,13 +5367,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.InvalidateText()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidateText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4341
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4437
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5883,13 +5389,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.NeedSetText
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: NeedSetText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4352
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4448
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5912,13 +5414,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SetTextInternal()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetTextInternal
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4361
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4457
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5940,13 +5438,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextInternal
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextInternal
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4408
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4504
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5969,13 +5463,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnTextInternalChanged
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4421
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4517
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5995,13 +5485,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DefaultAccessibilityRole
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4430
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4526
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6027,13 +5513,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetDefaultAccessibilityRole()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetDefaultAccessibilityRole
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4432
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4528
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6058,13 +5540,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DefaultAccessibilityLabel()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DefaultAccessibilityLabel
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4435
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6089,13 +5567,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FallbackCharacterProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FallbackCharacterProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4438
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4534
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6116,13 +5590,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FallbackCharacter
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FallbackCharacter
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4447
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4543
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6147,13 +5617,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MonoForDigitsProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MonoForDigitsProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4453
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4549
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6174,13 +5640,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.MonoForDigits
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MonoForDigits
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4460
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4556
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6205,13 +5667,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineHeightUniformProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineHeightUniformProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4466
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4562
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6232,13 +5690,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.LineHeightUniform
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineHeightUniform
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4474
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4570
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6266,13 +5720,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextColorProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextColorProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4480
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4576
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6293,13 +5743,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextColor
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextColor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4498
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4594
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6340,13 +5786,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.StrokeColorProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StrokeColorProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4504
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4600
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6367,13 +5809,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.StrokeColor
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StrokeColor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4525
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4621
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6414,13 +5852,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.StrokeWidthProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StrokeWidthProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4531
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4627
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6441,13 +5875,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.StrokeWidth
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StrokeWidth
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4538
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4634
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6470,13 +5900,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ComputeEffectsMargin(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ComputeEffectsMargin
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4568
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4664
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6518,13 +5944,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowColorProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowColorProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4596
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4692
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6545,13 +5967,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowColor
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowColor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4603
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4699
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6574,13 +5992,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowSizeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowSizeProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4609
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4705
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6601,13 +6015,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowSize
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowSize
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4616
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4712
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6630,13 +6040,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowOffsetYProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowOffsetYProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4622
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4718
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6657,13 +6063,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowOffsetY
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowOffsetY
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4630
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4726
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6686,13 +6088,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowOffsetXProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowOffsetXProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4636
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4732
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6713,13 +6111,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DropShadowOffsetX
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DropShadowOffsetX
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4646
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4742
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6744,13 +6138,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontSizeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontSizeProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4654
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4750
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6771,13 +6161,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontSize
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontSize
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4678
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4774
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6834,13 +6220,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextFillGradient
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextFillGradient
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4707
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4803
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6870,13 +6252,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GradientByLinesProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GradientByLinesProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4720
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4816
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6897,13 +6275,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GradientByLines
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GradientByLines
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4727
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4823
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6926,13 +6300,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.StrokeGradientProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StrokeGradientProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4734
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4830
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6953,13 +6323,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.StrokeGradient
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StrokeGradient
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4741
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4837
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6982,13 +6348,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.OnSpanTapped(DrawnUi.Draw.TextSpan)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnSpanTapped
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4779
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4875
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7017,13 +6379,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetFrameworkFocus
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4789
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4885
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7059,13 +6417,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters, DrawnUi.Draw.GestureEventProcessingInfo)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ProcessGestures
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4800
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4896
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7094,13 +6448,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AccessibilityTextSelectableProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AccessibilityTextSelectableProperty
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4847
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4943
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7121,13 +6471,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.AccessibilityTextSelectable
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AccessibilityTextSelectable
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4874
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4970
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7161,13 +6507,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.TextSelectionColor
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TextSelectionColor
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4883
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4979
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7190,13 +6532,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CopyButtonText
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CopyButtonText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4888
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 4984
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7219,13 +6557,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SelectionStart
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectionStart
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4911
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5007
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7253,13 +6587,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SelectionLength
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectionLength
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4916
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5012
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7284,13 +6614,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SelectedText
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectedText
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4921
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5017
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7315,13 +6641,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.Select(int, int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Select
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4937
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5033
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7351,13 +6673,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.SelectAll()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SelectAll
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4952
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5048
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7379,13 +6697,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ClearSelection()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ClearSelection
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4961
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5057
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7407,13 +6721,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.CopySelection()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CopySelection
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 4987
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5083
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7437,13 +6747,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.ProcessTextSelection(DrawnUi.Draw.SkiaGesturesParameters, DrawnUi.Draw.GestureEventProcessingInfo)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ProcessTextSelection
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 5197
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5293
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7472,13 +6778,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.DrawTextSelection(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawTextSelection
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 5295
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5391
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7503,13 +6805,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.GetLineGlyphs(DrawnUi.Draw.TextLine)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetLineGlyphs
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.cs
-    startLine: 5391
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 5487
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7539,12 +6837,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLabel.FontMetrics
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Text/SkiaLabel.Line.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FontMetrics
-    path: ../src/Shared/DrawnUi/Draw/Text/SkiaLabel.Line.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Text\SkiaLabel.Line.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -8597,6 +7891,44 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GpuTextureLimit
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -8732,6 +8064,13 @@ references:
   name: CreatedCache
   nameWithType: SkiaControl.CreatedCache
   fullName: DrawnUi.Draw.SkiaControl.CreatedCache
+- uid: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  commentId: F:DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CountGpuCachesFromPreparedPicture
+  name: CountGpuCachesFromPreparedPicture
+  nameWithType: SkiaControl.CountGpuCachesFromPreparedPicture
+  fullName: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
 - uid: DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   commentId: M:DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   parent: DrawnUi.Draw.SkiaControl
@@ -9191,6 +8530,31 @@ references:
     name: SKRect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  name: DrawPlaceholderAsControl(DrawingContext)
+  nameWithType: SkiaControl.DrawPlaceholderAsControl(DrawingContext)
+  fullName: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
@@ -10448,6 +9812,31 @@ references:
   - uid: DrawnUi.Draw.SkiaGradient
     name: SkiaGradient
     href: DrawnUi.Draw.SkiaGradient.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  name: GetShadowColor(SkiaShadow)
+  nameWithType: SkiaControl.GetShadowColor(SkiaShadow)
+  fullName: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
@@ -19376,6 +18765,83 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl
@@ -24768,6 +24234,36 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  name: ComputeConstraintForView(View)
+  nameWithType: VisualElement.ComputeConstraintForView(View)
+  fullName: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   commentId: M:Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   parent: Microsoft.Maui.Controls.VisualElement
@@ -27236,6 +26732,32 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
   - name: (
   - uid: DrawnUi.Draw.SkiaControl
     name: SkiaControl
@@ -36109,6 +35631,37 @@ references:
   name: StaticResourcesExtensions
   nameWithType: StaticResourcesExtensions
   fullName: DrawnUi.Draw.StaticResourcesExtensions
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.DrawnExtensions.TextColorToAsync(DrawnUi.Draw.SkiaLabel,Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   commentId: M:DrawnUi.Draw.DrawnExtensions.TextColorToAsync(DrawnUi.Draw.SkiaLabel,Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   isExternal: true
@@ -43586,6 +43139,19 @@ references:
   nameWithType.vb: Single
   fullName.vb: Single
   name.vb: Single
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaLabel.FoldsOpacity*
+  commentId: Overload:DrawnUi.Draw.SkiaLabel.FoldsOpacity
+  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaLabel.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaLabel.FoldsOpacity
 - uid: DrawnUi.Draw.SkiaLabel.DrawCharacter*
   commentId: Overload:DrawnUi.Draw.SkiaLabel.DrawCharacter
   href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_DrawCharacter_SkiaSharp_SKCanvas_System_Int32_System_Int32_System_ReadOnlySpan_System_Char__System_Single_System_Single_SkiaSharp_SKPaint_SkiaSharp_SKFont_SkiaSharp_SKPaint_SkiaSharp_SKFont_SkiaSharp_SKPaint_SkiaSharp_SKFont_SkiaSharp_SKRect_System_Single_

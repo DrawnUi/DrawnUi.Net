@@ -1,3 +1,7 @@
+---
+description: "Publish Blazor WebAssembly apps that run fast on every PC: AOT compilation and server compression, explained with a real DrawnUI game."
+---
+
 # Publishing Blazor WASM: AOT and Server Compression
 
 This article exists because of one very bad evening. A DrawnUI game that ran at 144 FPS on the dev machine was *barely playable* on a fresh PC — stuttering, freezing, feeling broken. And after we fixed that, the deploy made the site look completely dead for two minutes on first load. Both problems were self-inflicted, both are invisible on a developer machine, and both take five lines to fix once you know they exist.
@@ -92,6 +96,95 @@ One more thing we learned the hard way: the Blazor boot progress bar tracks *dow
 ## Note on hand-patching deployed files
 
 Blazor's integrity checking (those SHA-256 hashes in the boot manifest) covers **only** the `_framework` assets. Your static content — sounds, images, fonts outside the manifest — can be uploaded or replaced individually on the server without any integrity errors. Touching anything under `_framework` by hand, however, will break the boot. Republish instead.
+
+## New versions and saved settings
+
+Apps made from the DrawnUI Blazor and WebAssembly templates deliver every new deploy to their users and keep app settings across reloads. All of it lives in `AppHost.cs` in your project, plus a small `drawnApp` script in `wwwroot/index.html`.
+
+- **New deploy at startup.** `Program.cs` first calls `AppHost.ReloadIfVersionChanged()`. When this build's version differs from the one the browser saw last time, the page reloads once, so fonts, images and data come fresh with the new build.
+- **New deploy while the app is open.** `AppHost.WatchForUpdatesAsync()` reads `version.json` at startup and every 30 minutes. When the server has a newer version, the app shows a "New version available" bar with **Reload** and **Later**. It also accepts a GitHub release URL (`https://api.github.com/repos/OWNER/REPO/releases/latest`) instead of `version.json`.
+- **Settings.** `AppHost.Get(key)` and `AppHost.Set(key, value)` store values in the browser that survive reloads; in private mode they simply return nothing.
+
+**Where the version comes from:** the `<Version>` property in your `.csproj` (starts at `1.0.0`). Publishing writes it to `wwwroot/version.json`. Raise it for every release, and the steps above take care of the rest.
+
+**Turn it off:** remove the `ReloadIfVersionChanged()` and `WatchForUpdatesAsync()` lines from `Program.cs` (one or both). To drop the update bar alone, remove its handler of `AppHost.UpdateAvailable` from the main page. `AppHost.Get` / `Set` keep working either way.
+
+## SEO Pre-render
+
+> **Since DrawnUI for .NET 1.11.0.8** (Blazor).
+
+Canvas text is invisible to crawlers. SEO Pre-render writes HTML page for each exported screen of `SkiaShell` app: its text, title, description, canonical, link preview tags, links to other pages, `sitemap.xml` and `robots.txt`. Full rules: [Make web app content discoverable by search engines](../web-search-engines.md).
+
+1. **Page addresses and titles** in app code (route `""` is home):
+
+```csharp
+using DrawnUi.Draw;   // SkiaShell, PageMeta
+
+shell.WithPageMeta(
+    ("", new PageMeta().WithTitle("Blazor UI demo drawn with SkiaSharp")),
+    ("pong", new PageMeta("blazor-pong-game")
+        .WithTitle("Pong game in Blazor")
+        .WithImage("og/pong.jpg", "Pong game drawn in Blazor")),
+    ("settings", new PageMeta().WithExport(false)));
+```
+
+Empty parts take defaults: address from nav title (ASCII words joined by `-`; title without ASCII letters needs explicit address), title = nav title, description = screen's first long text. `WithExport(false)` for private, onboarding and screens that need arguments; other registered routes get page.
+
+2. **Console twin**: web head can't write files, so small console project (`Microsoft.NET.Sdk`, `Exe`, `net11.0`) references `DrawnUi.Net` (plus `DrawnUi.Net.Game` if used) and links app's content files:
+
+```xml
+<ItemGroup>
+  <Compile Include="..\App\AppContent.cs" Link="AppContent.cs" />
+</ItemGroup>
+```
+
+```csharp
+using DrawnUi.Draw;            // SkiaShell, PageMeta, SkiaLabel, SkiaButton
+using DrawnUi.Infrastructure;  // ShellPrerender
+using DrawnUi.Models;          // Aria
+
+SkiaLabel.DefaultAccessibilityRole = Aria.RoleText;   // same roles as web app
+SkiaButton.DefaultAccessibilityRole = Aria.RoleButton;
+ShellPrerender.RunIfRequested("My App", AppContent.Build);
+```
+
+`RunIfRequested(title, makeContent, width = 1280, height = 800)` appends `title` to page titles ("Page - My App") and returns `false` when `DRAWNUI_PRERENDER` is not set. It prints one line per page (route, folder, URL, text length, status). Problems (duplicate or empty address, folders it did not make, route that never opens, broken or duplicate template tags) stop run before it writes anything, exit code 1, message naming route and fix. `ShellPrerender.Run(...)` returns page list and throws `PrerenderException` instead.
+
+3. **Publish** (absolute publish folder):
+
+```bat
+dotnet publish App.csproj -c Release -o C:\site\out
+set DRAWNUI_PRERENDER=C:\site\out\wwwroot
+set DRAWNUI_SITE_URL=https://example.org/
+dotnet run --project App.Prerender.csproj -c Release
+del C:\site\out\wwwroot\index.template.html
+```
+
+Site in folder (`https://example.org/app/`) needs page's `<base href>` set to that folder with trailing slash, on same origin (`<base href="/app/">`); otherwise run stops with error saying so. Blazor and DrawnUi.Web publish `<base href="/">`, so folder site rewrites it to `/app/` before running pre-render.
+
+Compressed `.br` / `.gz` copies of written files are deleted for you. Upload `wwwroot`. Reference script: `dev\publish-blazor-site.ps1` in DrawnUi repo.
+
+4. **Deep links**: page names its route in `<meta name="dui-route">` and lists exported pages in JSON map `#dui-pages`, no inline script, so it works under strict CSP. App reads both from small script file (never `eval`) and opens that route; pre-rendered screen keeps its clean address (`/blazor-pong-game/`), other screens use `#/route`. Remove static copy `#dui-static` with app's first drawn frame. Reference: HelloBlazor `MainPage.razor.cs` and `wwwroot/pages.js`:
+
+```js
+window.helloPages = () => ({
+    route: document.querySelector('meta[name="dui-route"]')?.content || '',
+    pages: document.getElementById('dui-pages')?.textContent || '{}',
+});
+window.helloLoaderDone = () => { document.querySelector('.loader')?.remove(); document.getElementById('dui-static')?.remove(); };
+```
+
+If app fails to start, static copy stays readable.
+
+5. **Tab title**: on `RouteChanged` set `document.title` from `shell.PageTitle(route, appTitle)`, as HelloBlazor does in `MainPage.razor.cs`, so tab shows screen's title like its pre-rendered page.
+
+What gets page and what it holds:
+
+- Only registered routes with `Export` on get page; turn it off for private, onboarding and screens that need arguments.
+- Page holds text the screen's accessibility tree exposes: labels, headings, buttons. Virtualized lists give only rows drawn; custom-painted text is not seen; remote data must arrive within frames drawn.
+- Set explicit description on important routes rather than relying on first long text.
+
+Example: [Pong in HelloBlazor](https://helloblazor.drawnui.net/blazor-pong-game/). Share cards: [Share cards for web apps](../web-share-cards.md).
 
 ## Checklist
 

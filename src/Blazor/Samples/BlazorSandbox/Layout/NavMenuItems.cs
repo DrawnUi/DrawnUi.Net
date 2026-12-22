@@ -175,6 +175,9 @@ internal static class NavMenuItems
 #endif
     ];
 
+    public static IEnumerable<NavMenuLinkDefinition> PublicPages =>
+        EnumerateSections(RootSections).SelectMany(section => section.Items);
+
     public static HashSet<string> CreateDefaultExpandedSections()
     {
         return EnumerateSections(RootSections)

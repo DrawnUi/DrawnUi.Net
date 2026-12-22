@@ -1,3 +1,7 @@
+---
+description: "Answers to common questions about running DrawnUI in Blazor apps, from setup and rendering to gestures and publishing."
+---
+
 # Blazor FAQ
 
 For host-agnostic questions, also see the main [Frequently Asked Questions](../faq.md).

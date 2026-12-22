@@ -1,3 +1,7 @@
+---
+description: "Theme bindings in DrawnUI for .NET MAUI: switch drawn controls between light and dark themes, following the app's requested and user theme."
+---
+
 # Theme Bindings
 
 Theme bindings ship in the MAUI package (`DrawnUi.Maui`). The default provider is `MauiThemeProvider`, which follows `Application.UserAppTheme` and `Application.RequestedTheme`.

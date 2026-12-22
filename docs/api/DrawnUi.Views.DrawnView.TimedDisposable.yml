@@ -17,13 +17,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.TimedDisposable
   type: Struct
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TimedDisposable
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2377
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2380
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -53,13 +49,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.TimedDisposable.Disposable
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Disposable
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2379
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2382
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -82,13 +74,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.TimedDisposable.EnqueuedTime
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: EnqueuedTime
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2380
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2383
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -111,13 +99,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.TimedDisposable.TimedDisposable(System.IDisposable)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2382
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2385
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -143,13 +127,9 @@ items:
   fullName: DrawnUi.Views.DrawnView.TimedDisposable.Dispose()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Dispose
-    path: ../src/Shared/DrawnUi/Views/DrawnView.cs
-    startLine: 2388
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2391
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

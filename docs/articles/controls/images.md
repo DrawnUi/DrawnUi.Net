@@ -1,3 +1,7 @@
+---
+description: "SkiaImage in DrawnUI: fast image rendering with caching, aspect modes, effects and transformations, for local files and URLs."
+---
+
 # Image Controls
 
 DrawnUI provides powerful image controls for high-performance image rendering with advanced features like effects, transformations, and sophisticated caching. This article covers the image components available in the framework.
@@ -39,6 +43,7 @@ SkiaImage is the core image control in DrawnUI, providing efficient image loadin
 | `RescalingQuality` | FilterQuality | Low | Quality of image rescaling (None, Low, Medium, High, Ultra) |
 | `EraseChangedContent` | bool | false | Erase existing image when new source is set but not loaded yet |
 | `DrawWhenEmpty` | bool | true | Whether to draw when no source is set |
+| `RetryLoading` | int | 1 | Tries after a failed load, 1 s, 4 s, 15 s apart: 0 = none, -1 = until the source changes. See [Image loading and retry](../images-retry.md) |
 
 #### Effects & Adjustments
 | Property | Type | Default | Description |
@@ -428,7 +433,7 @@ myImage.SetSource(async (cancellationToken) =>
 
 On MAUI an svg in `Resources/Images` is named as written, `native://logo.svg`: MAUI turns it into a png at build time and DrawnUI finds it. On WPF the image's own form works too: `Source="pack://application:,,,/Images/logo.png"`. A name that is not there raises `Error`, on every head. `Resources/Raw` stays the usual place for DrawnUI's own assets on MAUI, named by their plain file name.
 
-Every load ends with `Success` or `Error`: an image that cannot load raises `Error`.
+Every load ends with `Success` or `Error`: an image that cannot load raises `Error`, then tries again by `RetryLoading` ([Image loading and retry](../images-retry.md)).
 
 With `UseAssembly`, the folders of the plain path become dots, so `Images/embedded-image.png` in `MyApp` loads the resource `MyApp.Images.embedded-image.png` (the default name of a file marked `EmbeddedResource`, as long as the root namespace is the assembly name). Urls and `resource://` sources are not affected. Set `UseAssembly` before `Source`, or the image loads a second time. In code you can pass the assembly itself: `UseAssembly = typeof(App).Assembly`.
 
@@ -543,6 +548,25 @@ SkiaImageManager.CacheBudgetMb = 256; // 0 = no limit
 Over the budget, the pictures used longest ago leave the cache. A picture still shown on screen stays and is reused, never decoded twice. `SkiaImageManager.Instance.CacheMemoryMb` reads how much the cache uses now.
 
 Cached pictures also refresh after `CacheLongevitySecs` (30 minutes by default), so a picture changed on the server shows; `RemoveFromCache(url)` refreshes one at once.
+
+#### Disk cache for web images
+
+Downloaded images are kept on disk and load from there next time, also after the app restarts. The original bytes of each web image are saved as one file, and Skia decodes it straight from disk. Decoded pictures still live in the memory cache above it.
+
+```csharp
+SkiaImageManager.UseDiskCache = true;                    // default: on, off in the browser (it caches web images itself)
+SkiaImageManager.DiskCacheMaxBytes = 250L * 1024 * 1024; // default 250 MB
+SkiaImageManager.DiskCacheFolder = myFolder;             // set before the first image loads
+SkiaImageManager.ClearDiskCache();                       // delete every cached file
+```
+
+Above `DiskCacheMaxBytes` the files used longest ago are deleted in the background, down to 90% of the limit. Nothing expires by age. The default folder is the platform's cache folder (MAUI), else the user's local app data, in a `drawnui-images` subfolder.
+
+#### Loading while scrolling
+
+Picture loading follows the scroll. An image that nobody shows any more frees its loading slot at once, so the pictures on screen come first. During a fast fling, a fast mouse wheel or a touchpad scroll, new loads wait until the list slows down, then the visible ones load.
+
+Wheel moves closer together than `SkiaScroll.WheelHoldWindowMs` (250 ms by default) count as one spin, and the wait ends that long after the last move. A busy browser can deliver fast notches up to about 160 ms apart.
 
 Configure the image manager:
 

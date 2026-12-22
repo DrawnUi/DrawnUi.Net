@@ -451,6 +451,19 @@ function detachGestureGuard() {
 }
 
 /**
+ * The canvas draws its own selection and menus in every gesture mode: a long press never starts the browser's
+ * text selection or callout on it.
+ * @param {string} elementId canvas element id
+ */
+export function applyNoSelect(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.style.userSelect = 'none';
+    el.style.webkitUserSelect = 'none';
+    el.style.webkitTouchCallout = 'none';
+}
+
+/**
  * Apply gesture CSS to the canvas (and page) based on the DrawnUI Canvas.Gestures mode.
  * @param {string} elementId canvas element id
  * @param {boolean} lock true = GesturesMode.Lock, false = GesturesMode.Enabled
@@ -552,6 +565,35 @@ export function watchSystemTheme(onChanged) {
 export function watchWindowFocus(onChanged) {
     window.addEventListener('focus', () => onChanged(true));
     window.addEventListener('blur', () => onChanged(false));
+}
+
+// Super.SetFullscreen / FullscreenChanged: the page fullscreen, every change reported (Esc and browser UI included)
+function pageIsFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+export function watchFullscreen(onChanged) {
+    const report = () => onChanged(pageIsFullscreen());
+    document.addEventListener('fullscreenchange', report);
+    document.addEventListener('webkitfullscreenchange', report);
+    report();
+}
+
+/** Browsers allow it only shortly after the user's input: a refusal is logged and the page's state returned. */
+export async function setPageFullscreen(enabled) {
+    const page = document.documentElement;
+    try {
+        if (enabled && !pageIsFullscreen()) {
+            const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+            if (enter) await enter.call(page);
+        } else if (!enabled && pageIsFullscreen()) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) await exit.call(document);
+        }
+    } catch (e) {
+        console.warn('DrawnUI.Web: fullscreen', e);
+    }
+    return pageIsFullscreen();
 }
 
 export function a11yDetach() {
@@ -691,6 +733,8 @@ export function a11yUpdate(ints, nums, strs) {
         }
         // a moved element lost focus: give it back without telling C# (nothing changed for it)
         if (focused && focused.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
+        // SEO Pre-render: the page's static copy goes once the live overlay exists
+        if (count > 0) document.getElementById('dui-static')?.remove();
     } finally {
         a.updating = false;
     }
@@ -980,12 +1024,14 @@ function setupKeyboardHandlers() {
         if (e.repeat) return;
         const forDrawnUi = keyIsForDrawnUi(e);
         if (PREVENT_DEFAULT_KEYS.has(e.code) && forDrawnUi) e.preventDefault();
-        onKeyDown?.(e.code, !forDrawnUi, used, typedText(e));
+        // a key DrawnUI used (KeyboardManager.LastKeyUsed) does nothing of the browser's own (Alt let go would put the
+        // keyboard on the browser's menu)
+        if (onKeyDown?.(e.code, !forDrawnUi, used, typedText(e)) === true && forDrawnUi) e.preventDefault();
     });
     window.addEventListener('keyup', e => {
         const forDrawnUi = keyIsForDrawnUi(e);
         if (PREVENT_DEFAULT_KEYS.has(e.code) && forDrawnUi) e.preventDefault();
-        onKeyUp?.(e.code, !forDrawnUi);
+        if (onKeyUp?.(e.code, !forDrawnUi) === true && forDrawnUi) e.preventDefault();
     });
 }
 
@@ -1043,11 +1089,70 @@ if (_first) {
     showError = _first.showError; setModuleExports = _first.setModuleExports;
     textInputAttach = _first.textInputAttach; textInputFocus = _first.textInputFocus;
     keyboardWatch = _first.keyboardWatch; getCanvasBottom = _first.getCanvasBottom;
+    watchFullscreen = _first.watchFullscreen; setPageFullscreen = _first.setPageFullscreen;
 } else {
     globalThis.__drawnuiWeb = {
         initGL, initRaster, deinit, requestAnimationFrame, setEnableRenderLoop, putImageData, initCanvas,
         getCanvasWidth, getCanvasHeight, getDevicePixelRatio, getBaseUrl, requestAnimationFrameLegacy,
         applyGestureStyle, a11yAttach, watchSystemTheme, watchWindowFocus, a11yDetach, a11yUpdate, a11yFocus,
         a11yLive, showLoader, hideLoader, showError, setModuleExports, textInputAttach, textInputFocus, keyboardWatch, getCanvasBottom,
+        watchFullscreen, setPageFullscreen,
     };
+}
+
+/** SEO Pre-render's route -> page folder map (#dui-pages, every pre-rendered page has it); empty without one. */
+function duiPages() {
+    try {
+        return JSON.parse(document.getElementById('dui-pages')?.textContent || '{}');
+    } catch {
+        return {};
+    }
+}
+
+/** The screen the address names, as "#/route": its hash, else a pre-rendered page's folder (/pong-game/). */
+// the app folder as the page loaded: a relative <base> (or none) would follow pushState to the screen's folder
+const appBase = document.baseURI;
+
+function currentRoute() {
+    if (location.hash.length > 1) return location.hash;
+    const base = new URL(appBase).pathname;
+    if (!location.pathname.startsWith(base)) return '';
+    const folder = location.pathname.slice(base.length).split('/')[0];
+    const pages = duiPages();
+    const route = Object.keys(pages).find(r => pages[r] === folder);
+    return route ? '#/' + route : '';
+}
+
+/** The screen the address names at start: its hash, its pre-rendered folder, else the page's dui-route hint. */
+export function getStartRoute() {
+    const route = currentRoute();
+    if (route) return route;
+    const hint = document.querySelector('meta[name="dui-route"]')?.content || '';
+    return hint ? '#/' + hint : '';
+}
+
+/** Writes the shown screen into the address, as a new history entry or in place: a pre-rendered screen gets its own
+ * page's address (base + folder/), which reloads and shares with its own title and preview; others #/route; the home
+ * screen the site's own address (<base href>). */
+export function setRouteHash(route, replace) {
+    const folder = route ? duiPages()[route] : '';
+    const target = new URL(route ? (folder ? folder + '/' : '#/' + route) : '', appBase).href;
+    if (location.href === target) return;
+    if (replace) history.replaceState(null, '', target);
+    else history.pushState(null, '', target);
+}
+
+// the site's own home title, known when the app opened on the home page
+const homeTitle = currentRoute() || document.querySelector('meta[name="dui-route"]') ? null : document.title;
+
+/** The tab title of the shown screen: its own title, else (home) the site's home title, else the fallback. */
+export function setDocumentTitle(title, fallback) {
+    const next = title || homeTitle || fallback;
+    if (next && document.title !== next) document.title = next;
+}
+
+/** Calls back with the screen the address names ("#/route") when browser Back / Forward or a typed link changes it. */
+export function watchRouteHash(onChanged) {
+    window.addEventListener('popstate', () => onChanged(currentRoute()));
+    window.addEventListener('hashchange', () => onChanged(currentRoute()));
 }

@@ -41,9 +41,19 @@ public partial class KeyboardManager
         /// <summary>See <see cref="KeyboardManager.HandleTextKey"/>.</summary>
         [JSInvokable] public void HandleTextKey(string? code) => KeyboardManager.HandleTextKey(code);
         /// <summary>See <see cref="KeyboardManager.HandleGlobalKeyDown"/>.</summary>
-        [JSInvokable] public void HandleGlobalKeyDown(string? code, bool forOtherElement) => KeyboardManager.HandleGlobalKeyDown(code, forOtherElement);
+        /// <returns>The key was used (<see cref="KeyboardManager.LastKeyUsed"/>): the page cancels the browser's own action.</returns>
+        [JSInvokable] public bool HandleGlobalKeyDown(string? code, bool forOtherElement)
+        {
+            KeyboardManager.HandleGlobalKeyDown(code, forOtherElement);
+            return KeyboardManager.LastKeyUsed;
+        }
         /// <summary>See <see cref="KeyboardManager.HandleGlobalKeyUp"/>.</summary>
-        [JSInvokable] public void HandleGlobalKeyUp(string? code, bool forOtherElement) => KeyboardManager.HandleGlobalKeyUp(code, forOtherElement);
+        /// <returns>The key was used (<see cref="KeyboardManager.LastKeyUsed"/>): the page cancels the browser's own action.</returns>
+        [JSInvokable] public bool HandleGlobalKeyUp(string? code, bool forOtherElement)
+        {
+            KeyboardManager.HandleGlobalKeyUp(code, forOtherElement);
+            return KeyboardManager.LastKeyUsed;
+        }
         /// <summary>See <see cref="KeyboardManager.HandleGlobalKeyChar"/>.</summary>
         [JSInvokable] public void HandleGlobalKeyChar(string? ch, bool forOtherElement) => KeyboardManager.HandleGlobalKeyChar(ch, forOtherElement);
     }

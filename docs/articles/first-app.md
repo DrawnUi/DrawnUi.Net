@@ -1,6 +1,12 @@
+---
+description: "Create your first DrawnUI app for .NET MAUI from scratch in a few minutes: install the package, add a canvas and draw your first controls."
+---
+
 # Your First DrawnUI App
 
 This quickstart guide will help you create your first DrawnUi.Maui application from scratch in just a few minutes.
+
+Prefer a ready project? [Start from a template](templates.md): a running app for MAUI, Blazor, WebAssembly, OpenTK, WPF or React.
 
 > **Host support**
 >
@@ -31,8 +37,8 @@ A simple interactive app featuring:
 
 ## Prerequisites
 
-- **.NET 9** or later
-- **MAUI 9.0.120** minimum (**10.0.80** on .NET 10)
+- **.NET 10** or later
+- **MAUI 10.0.80** minimum (**11.0.10** on .NET 11)
 - **Visual Studio 2022** or **VS Code** with MAUI extension
 
 ## Step 1: Create a New MAUI Project

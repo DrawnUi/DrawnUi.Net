@@ -13,7 +13,7 @@ The 3D add-on runs everywhere DrawnUI runs: .NET MAUI (Android, iOS, Mac, Window
 
 <a href="https://add3d.drawnui.net"><img src="../images/add3d-hero.jpg" alt="Real 3D, right in your UI: a shop list with 3D thumbnails, a globe with a pin on London, a loyalty card and dice, drawn by DrawnUI" width="100%" /></a>
 
-## Try it now
+## Try in browser
 
 One gallery, seven heads, same code shape. Open it in your browser:
 
@@ -103,7 +103,7 @@ The 3D gallery is the same app in every framework:
 
 <img src="../images/add3d-scenes.jpg" alt="The 3D gallery and a sign-up form with a 3D mascot, drawn inside a normal app screen" width="100%" />
 
-| Framework | Runs on | Code | Try it |
+| Framework | Runs on | Code | Try in browser |
 |---|---|---|---|
 | DrawnUI for .NET, pure WebAssembly (DrawnUi.Web) | browser | [Add3dGalleryWeb](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wasm/Samples/Add3dGalleryWeb) | [add3dnet.drawnui.net](https://add3dnet.drawnui.net) |
 | DrawnUI for .NET, Blazor WebAssembly | browser | [Add3dGallery](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/Add3dGallery) | [add3dblazor.drawnui.net](https://add3dblazor.drawnui.net) |
@@ -373,6 +373,29 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 - `Play`, `PlayOnce`, `Hold`, `SetSpeed` and `AnimationEnded` work per object, `SetMaterialColor` and `SetMaterialImage` per object and material.
 - `Tapped3D` tells which object, node and material was hit.
 
+### Objects in full 3D
+
+> **In development** (DrawnUi.Net branch add3d-daylight, not in a release yet).
+
+Besides objects on the 2D field, `SkiaScene3D` places objects in world units (y up, as in glTF) with a camera the app sets:
+
+```csharp
+scene.Camera = new Camera3D(Position: new(0, 1.5f, 4), LookAt: Vector3.Zero, FovDeg: 35, Near: .1f, Far: 50);
+
+scene.AddXyz("case", "case", Vector3.Zero);                              // object of model "case" at position
+scene.AddXyz("crown", "crown", Vector3.Zero);
+scene.Attach("crown", "case");                                           // crown follows case
+scene.SetTransform("case", new(0, 0, 0), new(-9, 0, 0), Vector3.One);    // position, XYZ degrees, scale
+scene.SetNodePose("case", "lid", translation: null, degrees: new(70, 0, 0)); // open lid over its animation
+```
+
+- `Camera`: `null` (default) = straight-on view of field in points; objects keep their transforms when it changes.
+- `SetTransform(name, position, degrees, scale)`: relative to parent or world; from then on object is placed in world units. False for unknown object, batch, non-finite values or scale 0.
+- `Attach(child, parent, node = null)`: child's transform becomes relative to parent's origin, or to parent's named node (that node's animation moves it too). Both need a transform. `Detach(child)` undoes it. False for unknown names, nodes or loop.
+- `SetNodePose(name, node, translation, degrees)`: poses one node over its animation (lid opening, crown pulled out); attached objects follow. Both `null` = animation's own pose again.
+- `WorldTransform(name)` and `NodeWorldTransform(name, node)`: final `Matrix4x4` with animation and parents included (camera focus, labels); position is `.Translation`.
+- Objects keep tap picking, attached ones included.
+
 ## Looks
 
 | `Look` | What it gives |
@@ -382,6 +405,123 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 | `Look.Flat` | each color as it is: an illustration |
 
 `OutlineWidth` and `OutlineColor` draw an ink line around every shape; Toon or Flat with an outline gives a drawn look. Looks switch live: models, positions and animations stay. `Antialias = true` smooths edges per control; it costs GPU time, so keep it for large controls.
+
+## SkSL shaders on 3D surfaces
+
+3D shaders in DrawnUI are written in **SkSL** and are **cross-platform**: one SkSL text is a 3D shader on OpenGL (Windows, Linux, Android), WebGL2 (browsers), Vulkan (Android) and Metal (iOS, macOS). No GLSL, MSL or SPIR-V to write. It is the same text a 2D `SkiaShaderEffect` takes (`half4 main(float2 fragCoord)`), so one shader can run on a 2D control and on a 3D surface.
+
+### How it reaches the GPU
+
+Hand the text to a slot on `SkiaModel3D` or `SkiaScene3D`; nothing else is registered or compiled by the app. DrawnUI 3D inserts the slot into its own 3D program and compiles it for the GPU the canvas runs on: as GLSL on OpenGL and WebGL2, translated to SPIR-V on Vulkan and to MSL on Metal.
+
+| Slot | What its result does | .NET | Rust (build / set) |
+|---|---|---|---|
+| Glow | added on top, unlit (emissive) | `GlowShader` | `.glow_shader(sksl)` / `set_glow_shader(Some(..))` |
+| Color | replaces material's color and texture, then lit | `ColorShader` | `.color_shader` / `set_color_shader` |
+| Normal | rgb = tangent-space normal map, green up | `NormalShader` | `.normal_shader` / `set_normal_shader` |
+| Movement | rgb added to vertex position, in model units | `MovementShader` | `.movement_shader` / `set_movement_shader` |
+| Alpha | `.a` multiplies surface's alpha | `AlphaShader` | `.alpha_shader` / `set_alpha_shader` |
+
+`null` / `None` turns slot off. Material can have its own: `SetMaterialGlowShader` (.NET), `set_material_glow_shader(material, ..)` (Rust; on `SkiaScene3D` `(object, material, ..)`), same for every slot; material's slot wins over control's.
+
+### Glow example
+
+```csharp
+model.GlowShader = """
+    uniform float iTime;
+    uniform float2 iResolution;
+    uniform float2 iOffset;
+    half4 main(float2 fragCoord) {
+        float2 p = (fragCoord - iOffset) / iResolution - 0.5;
+        float rings = pow(0.5 + 0.5 * sin(length(p) * 40.0 - iTime * 4.0), 8.0);
+        half3 c = half3(0.1, 0.9, 1.0) * rings;
+        return half4(c, max(max(c.r, c.g), c.b));
+    }
+    """;
+```
+
+### Rules for slot text
+
+- One complete SkSL effect: its `uniform` lines, helper functions and `half4 main(float2 fragCoord)`.
+- Declare every input it reads as `uniform`.
+- Read images only through `uniform shader name;` with `name.eval(point)`.
+- Index uniform arrays only with loop counter; no Skia-only helpers beyond `child.eval(p)`.
+- Keep names free of prefixes `u_`, `v_`, `a_`, `o_`, `dui_` (used by DrawnUI 3D itself).
+
+### Inputs
+
+- As in 2D: `fragCoord` = surface's uv times shader size (y down), `iResolution` = that size (512 x 512 by default; `ShaderWidth` / `ShaderHeight`, Rust `.shader_size(w, h)`), `iOffset` = 0, `iTime`, `iMouse` (press or drag on surface; per object in scene). Write `(fragCoord - iOffset) / iResolution` and same text works in 2D and 3D.
+- 3D only: `uniform float3 iPosition;` (surface point), `iNormal` (facing viewer), `iViewDirection` (toward viewer), `uniform int iMaterialIndex;` (-1 = none), `uniform shader iMaterialImage;` with `iMaterialImageResolution` (material's own texture, so color slot can tint it instead of replacing it).
+- Your own uniforms: `SetShaderUniform(name, ...)` (Rust `.shader_uniform(name, &[..])`); image child: `SetShaderImage(name, texture)` (Rust `.shader_image(name, texture)`).
+
+### Good to know
+
+- Slot that reads `iTime` redraws every frame while control is on screen; one without it costs nothing per frame.
+- Surfaces with movement slot are tapped where they are drawn (hit test runs on GPU).
+- Return premultiplied colors as in 2D; DrawnUI 3D linearizes them before lighting.
+- **Compile errors**: surface draws without slot, reason is in `ShaderError` (.NET) / `error()`, `shader_error()` (Rust), one line per failing program, named by object and material.
+- **Prepare while loading**: `canvas.PrepareShaders(...)` (.NET), `prepare_shaders(cx, &[ShaderSet::new().glow(t).lit(true)])` (Rust) builds programs before 3D shows; otherwise first frame that draws new slot text compiles it.
+- **Lights**: `Lights.Sksl` (.NET) / `LIGHTS_SKSL` (Rust), prepended to slot or 2D effect, gives `lightSurface(...)`, `lightToon(...)`, `toLinear` / `fromLinear` and app's lights, so 2D layer and 3D model light same way.
+
+### Post passes and depth of field
+
+> **In development** (DrawnUi.Net branch add3d-daylight; DrawnUI for Rust has same features in development). OpenGL and WebGL2 only for now.
+
+`PostChain` on `SkiaModel3D` and `SkiaScene3D` runs 1 to 16 SkSL passes over finished 3D image, in order:
+
+```csharp
+scene.PostChain = new PostChain3D(
+    new PostPass3D("edges", edgesSksl),
+    new PostPass3D("horizontal", blurXSksl, Divisor: 2),
+    new PostPass3D("vertical", blurYSksl, Divisor: 2),
+    new PostPass3D("finish", scanSksl, Input: "edges"));
+
+scene.DepthOfField = new DepthOfField(FocusDistance: 2.4f, FocusRange: .4f);
+```
+
+- Each pass is SkSL `half4 post(float2 uv, half4 color)`. First pass reads scene; later passes read previous one through `dui_previous`, and `Input` names an earlier pass to read through `dui_input`. Passes can also read scene depth and world position.
+- `Divisor` 1, 2 or 4 runs pass at lower resolution; last pass runs at full size.
+- Final color includes built-in effects, before bloom and tone mapping. `null` turns chain off.
+- `DepthOfField(FocusDistance, FocusRange = .36, Aperture = .087, MaxBlur = .035)`: focus distance and sharp range in scene units, aperture and maximum blur as fractions of image height. `null` turns it off. Sharp foreground over blurred background keeps hard edge.
+- Not on Vulkan or Metal yet.
+
+Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with `src/OpenTk/Samples/AtelierOpenTk` and `src/Wasm/Samples/AtelierWeb` uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
+
+## In development: materials, loading and animation
+
+> [!NOTE]
+> In development, not in a released package yet. Rust names first, .NET names where the .NET side has them.
+
+### Materials
+
+- **Glossy top coat**: `set_material_clearcoat(name, Some((strength, roughness)))` (Rust), `SetMaterialClearcoat` (.NET). Values 0..1, strength 0 = off, `None` restores the glTF values. Reads `KHR_materials_clearcoat` factors, no clearcoat maps.
+- **Brushed metal**: anisotropy strength and rotation (radians), `SetMaterialAnisotropy` in .NET. No maps.
+- **Glass**: `set_material_transmission(material, Some((amount, ior, thickness)))`, `SetMaterialTransmission` in .NET; reads `KHR_materials_transmission`, `KHR_materials_ior` and volume thickness. It refracts what is behind on screen, rough glass blurs it; glass seen through glass is not modeled. OpenGL and WebGL2.
+- **Vertex colors**: glTF `COLOR_0` multiplies the base color. Custom SkSL color slots ignore it.
+- **Product finishes**: glTF `KHR_materials_variants`: Rust `GltfAsset3D::variant_names` and `resolve_variant`; .NET `SkiaModel3D.VariantNames`, a constructor taking the variant name, and `SkiaScene3D.Model` overloads with a variant.
+- **Texture placement**: `KHR_texture_transform` per PBR map, Rust and .NET. Maps on different UV sets: OpenGL and WebGL2.
+- **Studio lights in reflections**: `EnvironmentImage::from_hdr_with_panels(bytes, max_width, &[StudioPanel { center, size, roll, feather, radiance }])` paints softboxes into the HDR before filtering, so they light the scene and show in reflections.
+
+### Shapes
+
+- `Mesh3D::lathe_smooth(..)` / `Mesh3D.LatheSmooth`: turned shapes with smooth bands (lenses, crystals), brushed reflections run all the way around; `lathe(..)` keeps sharp corners.
+
+### Loading
+
+- **Files next to the model**: `GltfAsset3D::resolve(document_bytes, |uri| -> Option<&[u8]>)` hands over external buffers and images by exact URI from data you bundled or preloaded; no file or network access of its own. A missing or short file is an error naming the URI. Reuse one decoded asset with `SkiaModel3D::from_asset(&asset)` and `SkiaScene3D::new().model_asset("part", &asset)`.
+- **Sparse accessors** are read.
+- **Compressed geometry**: `EXT_meshopt_compression` and `KHR_meshopt_compression` v1. In .NET on Windows through the shared native library.
+- **Compressed textures**: Cargo feature `ktx2` loads `KHR_texture_basisu` (ETC1S, UASTC LDR, Zstd), decoded to RGBA8 on load. Without the feature, a model that lists it as optional loads its PNG/JPEG fallback. In .NET on Windows through the shared native library.
+
+### Animation
+
+- **Curved keyframes**: glTF `CUBICSPLINE` for translation, rotation and scale.
+- **Shape blends (morph targets)**: resting weights are applied on load; animated weights play on the GPU, up to 8 targets per mesh, before skinning.
+- **Freeze a moment**: `pose_at(clip, seconds)` on a model, `pose_at(object, clip, seconds)` on a scene: the main clip holds that time while other layers keep playing. `PoseAt` in .NET.
+
+### Fewer draws
+
+- `Model3D::batch_static(|name| bool)` merges chosen opaque parts that share a material, parent and channels into one mesh. The first part's name and pivot stay; absorbed names are gone, so leave out parts that need picking, overrides by name or motion. Parts whose blended shape offsets are all zero batch too.
 
 ## Performance
 

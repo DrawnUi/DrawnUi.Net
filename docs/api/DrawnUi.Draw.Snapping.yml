@@ -15,13 +15,9 @@ items:
   fullName: DrawnUi.Draw.Snapping
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Snapping
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 10782
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 10899
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -50,13 +46,9 @@ items:
   fullName: DrawnUi.Draw.Snapping.SnapPointsToPixel(float, float, double)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SnapPointsToPixel
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 10791
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 10908
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -94,13 +86,9 @@ items:
   fullName: DrawnUi.Draw.Snapping.SnapPixelsToPixel(float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SnapPixelsToPixel
-    path: ../src/Shared/DrawnUi/Draw/Base/SkiaControl.Shared.cs
-    startLine: 10813
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 10930
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

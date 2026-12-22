@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
 using SkiaSharp;
@@ -110,6 +110,7 @@ public static partial class BrowserHost
 
         // Mirror Blazor Canvas GestureStyle at lib level: route Gestures mode to canvas/page CSS
         // (+ iOS swipe-away guard for Lock). Disabled = leave page defaults untouched.
+        JsInterop.ApplyNoSelect(_elementId!); // every mode, as the Blazor canvas
         if (canvas.Gestures != GesturesMode.Disabled)
             JsInterop.ApplyGestureStyle(_elementId!, canvas.Gestures == GesturesMode.Lock);
 
@@ -125,6 +126,8 @@ public static partial class BrowserHost
             _watchingWindowFocus = true;
             JsWatchWindowFocus(active => _canvas?.SetWindowActive(active));
             JsWatchSystemTheme(dark => _canvas?.SetSystemTheme(dark ? global::DrawnUi.Views.SystemTheme.Dark : global::DrawnUi.Views.SystemTheme.Light));
+            JsWatchFullscreen(Super.ReportFullscreen);
+            Super.FullscreenHost = on => _ = SetPageFullscreen(on);
         }
     }
 
@@ -132,6 +135,104 @@ public static partial class BrowserHost
 
     [JSImport("watchSystemTheme", "drawnui-web")]
     private static partial void JsWatchSystemTheme([JSMarshalAs<JSType.Function<JSType.Boolean>>] Action<bool> onChanged);
+
+    [JSImport("watchFullscreen", "drawnui-web")]
+    private static partial void JsWatchFullscreen([JSMarshalAs<JSType.Function<JSType.Boolean>>] Action<bool> onChanged);
+
+    [JSImport("setPageFullscreen", "drawnui-web")]
+    private static partial Task<bool> JsSetPageFullscreen(bool enabled);
+
+    // Super.SetFullscreen: the page goes fullscreen; a refused request reports the state it stayed in
+    private static async Task SetPageFullscreen(bool on)
+    {
+        try
+        {
+            Super.ReportFullscreen(await JsSetPageFullscreen(on));
+        }
+        catch (Exception e)
+        {
+            Super.Log(e);
+        }
+    }
+
+    [JSImport("getStartRoute", "drawnui-web")]
+    private static partial string JsGetStartRoute();
+
+    [JSImport("setDocumentTitle", "drawnui-web")]
+    private static partial void JsSetDocumentTitle(string title, string fallback);
+
+    [JSImport("setRouteHash", "drawnui-web")]
+    private static partial void JsSetRouteHash(string route, bool replace);
+
+    [JSImport("watchRouteHash", "drawnui-web")]
+    private static partial void JsWatchRouteHash([JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onChanged);
+
+    /// <summary>
+    /// Keeps the page address and <paramref name="shell"/> in step, as the other web heads do: the address opens its
+    /// screen at start (#/route, or a pre-rendered page's window.duiRoute, see SEO Pre-render), a page shown in the app
+    /// writes #/route as a history entry, and browser Back / Forward or a typed link shows the screen it names.
+    /// </summary>
+    public static void FollowRoutes(SkiaShell shell, string appTitle = null)
+    {
+        var following = false;
+
+        string RouteOf(string hash)
+        {
+            var first = hash.TrimStart('#').Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+            return shell.Routes.ContainsKey(first) ? first : "";
+        }
+
+        async Task Show(string route)
+        {
+            if (route == shell.Route && shell.PopupsCount == 0)
+                return;
+            following = true;
+            try
+            {
+                if (shell.PopupsCount > 0)
+                {
+                    // browser Back with a popup open: it closes, the page and its address stay
+                    await shell.GoBackAsync();
+                    JsSetRouteHash(RouteOf("#/" + shell.Route), false);
+                    return;
+                }
+                if (route.Length == 0)
+                    await shell.PopToRootAsync();
+                else
+                {
+                    await shell.PopToRootAsync();
+                    await shell.GoToAsync(route);
+                }
+            }
+            catch (Exception e)
+            {
+                Super.Log(e);
+            }
+            finally
+            {
+                following = false;
+            }
+        }
+
+        shell.RouteChanged += (_, route) =>
+        {
+            // the tab shows the screen's title, as its pre-rendered page does (appTitle as in ShellPrerender.RunIfRequested)
+            if (appTitle != null)
+                JsSetDocumentTitle(shell.PageTitle(route, appTitle), appTitle);
+            if (!following)
+                JsSetRouteHash(RouteOf("#/" + route), string.IsNullOrEmpty(route));
+        };
+        JsWatchRouteHash(hash => MainThread.BeginInvokeOnMainThread(() => _ = Show(RouteOf(hash))));
+
+        var start = RouteOf(JsGetStartRoute());
+        if (start.Length > 0)
+        {
+            // the catalog goes under the deep-linked page in the history, so browser Back lands there
+            JsSetRouteHash("", true);
+            JsSetRouteHash(start, false);
+            _ = Show(start);
+        }
+    }
 
     [JSImport("watchWindowFocus", "drawnui-web")]
     private static partial void JsWatchWindowFocus([JSMarshalAs<JSType.Function<JSType.Boolean>>] Action<bool> onChanged);

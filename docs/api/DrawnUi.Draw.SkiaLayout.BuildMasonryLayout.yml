@@ -16,13 +16,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildMasonryLayout
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BuildMasonryLayout
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-    startLine: 203
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 252
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -71,13 +67,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildMasonryLayout.BuildMasonryLayout(DrawnUi.Draw.SkiaLayout)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-    startLine: 208
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 257
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -105,13 +97,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildMasonryLayout.Build(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Build
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-    startLine: 213
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 262
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -144,13 +132,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildMasonryLayout.TryAppend(SkiaSharp.SKRect, float, int, out DrawnUi.Draw.ScaledSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TryAppend
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-    startLine: 235
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 284
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

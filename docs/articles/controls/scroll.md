@@ -1,3 +1,7 @@
+---
+description: "DrawnUI scroll controls: fast scrolling with virtualization, infinite scrolling, pull to refresh, headers and scroll bars."
+---
+
 # Scroll Controls
 
 DrawnUI provides powerful scrolling containers that offer high-performance scrolling with advanced features like virtualization, infinite scrolling, and pull-to-refresh. This article covers the scroll controls available in the framework.

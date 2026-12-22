@@ -23,13 +23,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments
   type: Enum
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ContextArguments
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 160
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 190
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -50,13 +46,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Paint
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Paint
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 162
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 192
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -76,13 +68,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Scale
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Scale
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 163
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 193
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -102,13 +90,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Rect
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Rect
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 164
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 194
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -128,13 +112,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Viewport
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Viewport
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 165
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 195
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -154,13 +134,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Plane
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Plane
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 166
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 196
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -180,13 +156,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.PlaneViewport
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PlaneViewport
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 167
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -206,13 +178,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.ShapePaint
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShapePaint
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 168
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 198
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -232,13 +200,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Offset
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Offset
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 169
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 199
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -258,13 +222,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Measure
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Measure
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 170
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 200
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -284,13 +244,9 @@ items:
   fullName: DrawnUi.Draw.ContextArguments.Custom
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Custom
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 171
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 201
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

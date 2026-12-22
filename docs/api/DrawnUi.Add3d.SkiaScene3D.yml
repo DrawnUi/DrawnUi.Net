@@ -47,12 +47,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D
   type: Class
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SkiaScene3D
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -146,12 +142,15 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
   - DrawnUi.Draw.SkiaControl.OnCacheCreated
   - DrawnUi.Draw.SkiaControl.OnCacheDestroyed
   - DrawnUi.Draw.SkiaControl.CreatedCache
+  - DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
   - DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   - DrawnUi.Draw.SkiaControl.DrawRenderObject(DrawnUi.Draw.DrawingContext,System.Single,System.Single,DrawnUi.Draw.CachedObject)
   - DrawnUi.Draw.SkiaControl.IsRenderObjectValid(SkiaSharp.SKSize,DrawnUi.Draw.CachedObject)
@@ -169,6 +168,7 @@ items:
   - DrawnUi.Draw.SkiaControl.IsCacheOperations
   - DrawnUi.Draw.SkiaControl.DoubleBufferedCacheIsStale
   - DrawnUi.Draw.SkiaControl.UseRenderingObject(DrawnUi.Draw.DrawingContext,SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.CacheValidity
   - DrawnUi.Draw.SkiaControl.GetOffscreenRenderingAction
@@ -232,6 +232,7 @@ items:
   - DrawnUi.Draw.SkiaControl.OnLayoutPositionChanged
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect,SkiaSharp.SKShader@,System.Int32@,SkiaSharp.SKRect@,DrawnUi.Draw.SkiaGradient@)
+  - DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
   - DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   - DrawnUi.Draw.SkiaControl.UpdatePlatformShadow
   - DrawnUi.Draw.SkiaControl.PlatformShadow
@@ -659,6 +660,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -881,6 +886,7 @@ items:
   - Microsoft.Maui.Controls.VisualElement.OnMeasure(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.OnSizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.SizeAllocated(System.Double,System.Double)
+  - Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   - Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   - Microsoft.Maui.Controls.VisualElement.RefreshIsEnabledProperty
   - Microsoft.Maui.Controls.VisualElement.Arrange(Microsoft.Maui.Graphics.Rect)
@@ -1095,6 +1101,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.BuildDomFromRenderTree(System.Nullable{SkiaSharp.SKPoint})
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.FindMauiContext(System.Boolean)
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.GetParentsPath
@@ -1113,12 +1120,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Tilt
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Tilt
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1144,12 +1147,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Look
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Look
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1175,12 +1174,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Antialias
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Antialias
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1209,12 +1204,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.OutlineWidth
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OutlineWidth
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1240,12 +1231,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.OutlineColor
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OutlineColor
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1271,12 +1258,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.IsPlaying
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsPlaying
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1302,12 +1285,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.ObjectNames
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ObjectNames
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1333,12 +1312,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Errors
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Errors
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1364,12 +1339,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.CurrentAnimation(string)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CurrentAnimation
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1400,12 +1371,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.IsAnimating
   type: Property
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsAnimating
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1431,12 +1398,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.AnimationEnded
   type: Event
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: AnimationEnded
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1460,12 +1423,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Tapped3D
   type: Event
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Tapped3D
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1489,12 +1448,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Model(string, byte[])
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Model
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1530,12 +1485,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Model(string, DrawnUi.Add3d.Model3D)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Model
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1568,12 +1519,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Add(string, string, float, float, float)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Add
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1617,12 +1564,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Remove(string)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Remove
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1653,12 +1596,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.ClearObjects()
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ClearObjects
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 250
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1681,12 +1620,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetPosition(string, float, float)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetPosition
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 258
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1721,12 +1656,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetFacing(string, float)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetFacing
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 269
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1759,12 +1690,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetSize(string, float)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetSize
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 279
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1797,12 +1724,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetVisible(string, bool)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetVisible
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1835,12 +1758,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Play(string, string)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Play
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 299
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1873,12 +1792,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.PlayOnce(string, string)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PlayOnce
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1911,12 +1826,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Hold(string, string)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Hold
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1949,12 +1860,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetSpeed(string, float)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetSpeed
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 308
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1987,12 +1894,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetMaterialColor(string, string, Microsoft.Maui.Graphics.Color)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetMaterialColor
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 317
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2027,12 +1930,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetMaterialImage(string, string, DrawnUi.Add3d.Texture3D)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetMaterialImage
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 334
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2070,12 +1969,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SetPlaying(bool)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetPlaying
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 347
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2104,12 +1999,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.HitTest(float, float)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HitTest
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 489
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2142,12 +2033,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters, DrawnUi.Draw.GestureEventProcessingInfo)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ProcessGestures
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 520
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2177,12 +2064,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.Paint(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Paint
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 536
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2215,12 +2098,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.OnMeasured()
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnMeasured
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 587
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2243,12 +2122,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.SuperViewChanged()
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SuperViewChanged
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 598
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2271,12 +2146,8 @@ items:
   fullName: DrawnUi.Add3d.SkiaScene3D.OnDisposing()
   type: Method
   source:
-    remote:
-      path: src/SharedAdd3d/SkiaScene3D.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnDisposing
-    path: ../src/SharedAdd3d/SkiaScene3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaScene3D.cs
     startLine: 606
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3350,6 +3221,44 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GpuTextureLimit
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -3485,6 +3394,13 @@ references:
   name: CreatedCache
   nameWithType: SkiaControl.CreatedCache
   fullName: DrawnUi.Draw.SkiaControl.CreatedCache
+- uid: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  commentId: F:DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CountGpuCachesFromPreparedPicture
+  name: CountGpuCachesFromPreparedPicture
+  nameWithType: SkiaControl.CountGpuCachesFromPreparedPicture
+  fullName: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
 - uid: DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   commentId: M:DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   parent: DrawnUi.Draw.SkiaControl
@@ -3944,6 +3860,31 @@ references:
     name: SKRect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  name: DrawPlaceholderAsControl(DrawingContext)
+  nameWithType: SkiaControl.DrawPlaceholderAsControl(DrawingContext)
+  fullName: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
@@ -5251,6 +5192,31 @@ references:
   - uid: DrawnUi.Draw.SkiaGradient
     name: SkiaGradient
     href: DrawnUi.Draw.SkiaGradient.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  name: GetShadowColor(SkiaShadow)
+  nameWithType: SkiaControl.GetShadowColor(SkiaShadow)
+  fullName: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
@@ -14348,6 +14314,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl
@@ -19798,6 +19848,36 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  name: ComputeConstraintForView(View)
+  nameWithType: VisualElement.ComputeConstraintForView(View)
+  fullName: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
   - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   commentId: M:Microsoft.Maui.Controls.VisualElement.ChangeVisualState
@@ -29645,6 +29725,32 @@ references:
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
 - uid: Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   parent: DrawnUi.Draw.StaticResourcesExtensions
@@ -37174,6 +37280,37 @@ references:
   name: StaticResourcesExtensions
   nameWithType: StaticResourcesExtensions
   fullName: DrawnUi.Draw.StaticResourcesExtensions
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   isExternal: true

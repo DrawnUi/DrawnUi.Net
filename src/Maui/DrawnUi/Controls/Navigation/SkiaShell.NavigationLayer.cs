@@ -72,8 +72,18 @@ public partial class SkiaShell
                 NavigationStack.Remove(control);
 
                 control?.SetParent(null);
+
+                // OnRemoved once, after the layout is given back and before the delayed dispose, whichever ends first
+                var removed = 0;
+                void SendRemoved()
+                {
+                    if (Interlocked.Exchange(ref removed, 1) == 0)
+                        RemovedTarget(control).SendOnRemoved();
+                }
+
                 Tasks.StartDelayed(TimeSpan.FromMilliseconds(1500), () =>
                 {
+                    SendRemoved();
                     control?.DisposeObject();
                 });
 
@@ -81,11 +91,21 @@ public partial class SkiaShell
                 {
                     await _shell.UnfreezeRootLayout(control, animated);
                 }
+
+                SendRemoved();
             }
             catch (Exception e)
             {
                 Super.Log(e);
             }
+        }
+
+        /// <summary>
+        /// The view the app pushed: a popup's content, not the wrapper the shell made around it.
+        /// </summary>
+        static SkiaControl RemovedTarget(T control)
+        {
+            return control is PopupWrapper wrapper && wrapper.Content != null ? wrapper.Content : control;
         }
 
         public async Task Close(bool animated)
@@ -109,7 +129,12 @@ public partial class SkiaShell
                         aware.OnDisappearing();
                     }
                 }
+                var closed = NavigationStack.ToList();
                 NavigationStack.Clear();
+                foreach (var control in closed)
+                {
+                    RemovedTarget(control).SendOnRemoved();
+                }
 
                 //App.Current.Layout.Update();
             }

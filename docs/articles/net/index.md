@@ -1,6 +1,10 @@
+---
+description: "DrawnUi.Net, the platform-agnostic DrawnUI package for .NET hosts without MAUI: install it and draw Skia controls in your own host."
+---
+
 # DrawnUi.Net
 
-`DrawnUi.Net` is the platform-agnostic DrawnUI target (`net9.0` and `net10.0`).
+`DrawnUi.Net` is the platform-agnostic DrawnUI target (`net10.0` and `net11.0`).
 
 ## Install
 

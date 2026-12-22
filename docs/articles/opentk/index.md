@@ -1,3 +1,8 @@
+---
+description: "Run DrawnUI canvases inside an OpenTK GameWindow on Windows and Linux: drawn controls and overlays over your OpenGL scene."
+title: "OpenTK UI Drawn with Skia"
+---
+
 # DrawnUI for OpenTK
 
 Run DrawnUI canvases inside an OpenTK `GameWindow` on Windows and Linux.
@@ -13,7 +18,7 @@ Run DrawnUI canvases inside an OpenTK `GameWindow` on Windows and Linux.
 
 ## Install
 
-`DrawnUi.OpenTk` is a NuGet package for .NET 9 and .NET 10:
+`DrawnUi.OpenTk` is a NuGet package for .NET 10 and .NET 11:
 
 ```bash
 dotnet add package DrawnUi.OpenTk

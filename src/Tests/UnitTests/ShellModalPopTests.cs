@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using DrawnUi.Controls;
 using DrawnUi.Draw;
 using Xunit;
@@ -19,6 +19,8 @@ public class ShellModalPopTests
     {
         public Action Disappearing;
         public int DisappearingCount;
+        public int RemovedCount;
+        public void OnRemoved() => RemovedCount++;
         public override void OnDisappearing()
         {
             DisappearingCount++;
@@ -82,6 +84,8 @@ public class ShellModalPopTests
         Assert.Same(lower.Content, result);
         Assert.DoesNotContain(lower.InStack, shell.NavigationStackModals);
         Assert.Equal(1, lower.Content.DisappearingCount);
+        Assert.Equal(1, lower.Content.RemovedCount);
+        Assert.Equal(0, top.Content.RemovedCount);
         Assert.Single(popped);
         Assert.Null(lower.Wrapper.Parent);
 

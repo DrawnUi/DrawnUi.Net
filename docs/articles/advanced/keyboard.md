@@ -1,3 +1,7 @@
+---
+description: "Keep the focused field above the on-screen keyboard in DrawnUI forms with one SkiaScroll property, in MAUI apps on Android and iOS and on the web."
+---
+
 # On-screen Keyboard over a Form
 
 On phones the on-screen keyboard covers the bottom of the screen. A DrawnUI form keeps the focused field above it with one property on its `SkiaScroll`, on any page: in MAUI apps on Android and iOS, and on the web (Blazor and DrawnUi.Web) in phone browsers such as Chrome on Android and Safari on iPhone.

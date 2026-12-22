@@ -112,12 +112,14 @@
 
     /* text that took the focus (a long press selecting a word) shows its own selection: no ring, not the browser's either */
     .xaml-a11y-element[role="text"]:focus,
-    .xaml-a11y-element[role="heading"]:focus {
+    .xaml-a11y-element[role="heading"]:focus,
+    .xaml-a11y-element[role^="menuitem"]:focus {
         outline: none;
     }
 
-    /* the keyboard focus ring of controls */
-    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):focus-visible {
+    /* the keyboard focus ring of controls; a menu line or a menu bar title shows the keyboard's place with its own
+       selected look, as desktop menus do (no ring, as the engine's drawn ring on the other heads, DrawnView.DrawKeyboardFocus) */
+    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):not([role^="menuitem"]):focus-visible {
         outline: 3px solid rgba(0, 103, 244, 0.85);
         outline-offset: 1px;
         border-radius: 3px;
@@ -326,6 +328,7 @@
             _reportedAutoCanvasWidth = AutoCanvasWidth;
             _reportedAutoCanvasHeight = AutoCanvasHeight;
             AccessibilityManager.Changed += OnA11yChanged;
+            AccessibilityManager.RebuildSkipped += OnA11yRebuildSkipped;
             AccessibilityManager.KeyboardFocusRequested += OnA11yKeyboardFocusRequested;
             AccessibilityManager.ReaderRefocusRequested += OnA11yReaderRefocus;
             KeyboardManager.KeyDown += OnArrowStartsNavigation;
@@ -457,6 +460,13 @@
     {
         (CanvasView as SkiaViewAccelerated)?.ResetGLContext();
         Update();
+    }
+
+    /// <summary>Something on the page went fullscreen or left it: <see cref="Super.IsFullscreen"/>.</summary>
+    [JSInvokable]
+    public void OnPageFullscreenChanged(bool isFullscreen)
+    {
+        Super.ReportFullscreen(isFullscreen);
     }
 
     [JSInvokable]
@@ -1079,6 +1089,7 @@
         _resizeCallbackRef?.Dispose();
 
         AccessibilityManager.Changed -= OnA11yChanged;
+        AccessibilityManager.RebuildSkipped -= OnA11yRebuildSkipped;
         AccessibilityManager.KeyboardFocusRequested -= OnA11yKeyboardFocusRequested;
         AccessibilityManager.ReaderRefocusRequested -= OnA11yReaderRefocus;
         FocusedItemChanged -= OnFocusedItemChangedA11y;
@@ -1097,6 +1108,21 @@
     {
         if (!KeyboardManager.IsKeyForOtherElement && HasNoKeyboardFocus && ArrowStartsNavigation(key) is { } forward)
             AccessibilityManager.FocusFirstTabStop(forward, (float)RenderingScale);
+    }
+
+    // a page that just opened (or the catalog after Back) may draw no more frames: rebuild the snapshot the rate limit
+    // skipped once it allows, as the other heads do, so readers never walk the page that left
+    private int _a11yRefreshVersion;
+
+    private void OnA11yRebuildSkipped(long remainingMs) => _ = RefreshA11yLater(Math.Max(1, remainingMs) + 16);
+
+    private async Task RefreshA11yLater(long dueMs)
+    {
+        var version = ++_a11yRefreshVersion;
+        await Task.Delay((int)dueMs);
+        if (version != _a11yRefreshVersion || IsDisposed)
+            return;
+        await InvokeAsync(() => AccessibilityManager.RefreshIfStale(RenderingScale > 0 ? RenderingScale : 1f));
     }
 
     private void OnA11yChanged()

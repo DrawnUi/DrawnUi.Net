@@ -8,11 +8,11 @@ self.addEventListener('fetch', event => event.respondWith(onFetch(event)));
 
 const cacheNamePrefix = 'offline-cache-';
 const cacheName = `${cacheNamePrefix}${self.assetsManifest.version}`;
-const offlineAssetsInclude = [ /\.dll$/, /\.pdb$/, /\.wasm/, /\.html/, /\.js$/, /\.json$/, /\.css$/, /\.woff$/, /\.png$/, /\.jpe?g$/, /\.gif$/, /\.ico$/, /\.blat$/, /\.dat$/, /\.webmanifest$/ ];
+const offlineAssetsInclude = [ /\.dll$/, /\.pdb$/, /\.wasm/, /\.html/, /\.js$/, /\.json$/, /\.css$/, /\.woff2?$/, /\.ttf$/i, /\.svg$/, /\.sksl$/, /\.obj$/, /\.png$/, /\.jpe?g$/, /\.gif$/, /\.ico$/, /\.blat$/, /\.dat$/, /\.webmanifest$/ ];
 const offlineAssetsExclude = [ /^service-worker\.js$/ ];
 
-// Replace with your base path if you are hosting on a subfolder. Ensure there is a trailing '/'.
-const base = "/";
+// Scope includes sandbox folder.
+const base = self.registration.scope;
 const baseUrl = new URL(base, self.origin);
 const manifestUrlList = self.assetsManifest.assets.map(asset => new URL(asset.url, baseUrl).href);
 
@@ -40,13 +40,19 @@ async function onActivate(event) {
 async function onFetch(event) {
     let cachedResponse = null;
     if (event.request.method === 'GET') {
-        // For all navigation requests, try to serve index.html from cache,
-        // unless that request is for an offline resource.
-        // If you need some URLs to be server-rendered, edit the following check to exclude those URLs
-        const shouldServeIndexHtml = event.request.mode === 'navigate'
-            && !manifestUrlList.some(url => url === event.request.url);
-
-        const request = shouldServeIndexHtml ? 'index.html' : event.request;
+        // Prefer route-specific HTML. Offline, let Blazor route from cached home.
+        if (event.request.mode === 'navigate' && !manifestUrlList.includes(event.request.url)) {
+            try {
+                return await fetch(event.request);
+            } catch {
+                return (await caches.open(cacheName)).match('index.html');
+            }
+        }
+        // DrawnUI imports modules with a runtime version query. Only normalize
+        // known local assets, never application data or external URLs.
+        const url = new URL(event.request.url);
+        url.search = "";
+        const request = manifestUrlList.includes(url.href) ? url.href : event.request;
         const cache = await caches.open(cacheName);
         cachedResponse = await cache.match(request);
     }

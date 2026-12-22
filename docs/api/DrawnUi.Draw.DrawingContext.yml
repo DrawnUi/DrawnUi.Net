@@ -6,6 +6,7 @@ items:
   parent: DrawnUi.Draw
   children:
   - DrawnUi.Draw.DrawingContext.#ctor(DrawnUi.Draw.SkiaDrawingContext,SkiaSharp.SKRect,System.Single,System.Object)
+  - DrawnUi.Draw.DrawingContext.Alpha
   - DrawnUi.Draw.DrawingContext.Context
   - DrawnUi.Draw.DrawingContext.CreateForRecordingImage(SkiaSharp.SKSurface,SkiaSharp.SKSize)
   - DrawnUi.Draw.DrawingContext.CreateForRecordingOperations(SkiaSharp.SKPictureRecorder,SkiaSharp.SKRect)
@@ -13,6 +14,7 @@ items:
   - DrawnUi.Draw.DrawingContext.GetArgument(System.String)
   - DrawnUi.Draw.DrawingContext.Parameters
   - DrawnUi.Draw.DrawingContext.Scale
+  - DrawnUi.Draw.DrawingContext.WithAlpha(System.Single)
   - DrawnUi.Draw.DrawingContext.WithArgument(System.Nullable{System.Collections.Generic.KeyValuePair{System.String,System.Object}})
   - DrawnUi.Draw.DrawingContext.WithArguments(System.Collections.Generic.KeyValuePair{System.String,System.Object}[])
   - DrawnUi.Draw.DrawingContext.WithContext(DrawnUi.Draw.SkiaDrawingContext)
@@ -27,12 +29,8 @@ items:
   fullName: DrawnUi.Draw.DrawingContext
   type: Struct
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawingContext
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -61,12 +59,8 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.DrawingContext(DrawnUi.Draw.SkiaDrawingContext, SkiaSharp.SKRect, float, object)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -99,12 +93,8 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.WithContext(DrawnUi.Draw.SkiaDrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithContext
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -130,13 +120,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.WithDestination(SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithDestination
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 21
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 23
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -161,13 +147,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.WithScale(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithScale
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 26
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 30
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -195,13 +177,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.WithParameters(object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithParameters
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 31
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 37
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -217,6 +195,68 @@ items:
   nameWithType.vb: DrawingContext.WithParameters(Object)
   fullName.vb: DrawnUi.Draw.DrawingContext.WithParameters(Object)
   name.vb: WithParameters(Object)
+- uid: DrawnUi.Draw.DrawingContext.WithAlpha(System.Single)
+  commentId: M:DrawnUi.Draw.DrawingContext.WithAlpha(System.Single)
+  id: WithAlpha(System.Single)
+  parent: DrawnUi.Draw.DrawingContext
+  langs:
+  - csharp
+  - vb
+  name: WithAlpha(float)
+  nameWithType: DrawingContext.WithAlpha(float)
+  fullName: DrawnUi.Draw.DrawingContext.WithAlpha(float)
+  type: Method
+  source:
+    id: WithAlpha
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 47
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: The same context with <xref href="DrawnUi.Draw.DrawingContext.Alpha" data-throw-if-not-resolved="false"></xref> multiplied by <code class="paramref">opacity</code>.
+  example: []
+  syntax:
+    content: public DrawingContext WithAlpha(float opacity)
+    parameters:
+    - id: opacity
+      type: System.Single
+    return:
+      type: DrawnUi.Draw.DrawingContext
+    content.vb: Public Function WithAlpha(opacity As Single) As DrawingContext
+  overload: DrawnUi.Draw.DrawingContext.WithAlpha*
+  nameWithType.vb: DrawingContext.WithAlpha(Single)
+  fullName.vb: DrawnUi.Draw.DrawingContext.WithAlpha(Single)
+  name.vb: WithAlpha(Single)
+- uid: DrawnUi.Draw.DrawingContext.Alpha
+  commentId: P:DrawnUi.Draw.DrawingContext.Alpha
+  id: Alpha
+  parent: DrawnUi.Draw.DrawingContext
+  langs:
+  - csharp
+  - vb
+  name: Alpha
+  nameWithType: DrawingContext.Alpha
+  fullName: DrawnUi.Draw.DrawingContext.Alpha
+  type: Property
+  source:
+    id: Alpha
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 61
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Opacity folded into the draws instead of a layer (see <xref href="DrawnUi.Draw.SkiaControl.FoldsOpacity" data-throw-if-not-resolved="false"></xref>): a control that
+
+    takes it multiplies it into its paints, an image cache into its blit. 1 everywhere else.
+  example: []
+  syntax:
+    content: public float Alpha { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property Alpha As Single
+  overload: DrawnUi.Draw.DrawingContext.Alpha*
 - uid: DrawnUi.Draw.DrawingContext.WithArguments(System.Collections.Generic.KeyValuePair{System.String,System.Object}[])
   commentId: M:DrawnUi.Draw.DrawingContext.WithArguments(System.Collections.Generic.KeyValuePair{System.String,System.Object}[])
   id: WithArguments(System.Collections.Generic.KeyValuePair{System.String,System.Object}[])
@@ -229,13 +269,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.WithArguments(params System.Collections.Generic.KeyValuePair<string, object?>[]?)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithArguments
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 41
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 68
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -267,13 +303,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.WithArgument(System.Collections.Generic.KeyValuePair<string, object?>?)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WithArgument
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 66
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 93
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -301,13 +333,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.GetArgument(string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetArgument
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 94
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 121
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -342,13 +370,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.CreateForRecordingImage(SkiaSharp.SKSurface, SkiaSharp.SKSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateForRecordingImage
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 103
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 130
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -375,13 +399,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.CreateForRecordingOperations(SkiaSharp.SKPictureRecorder, SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateForRecordingOperations
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 118
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -408,13 +428,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.Context
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Context
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 136
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 166
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -439,13 +455,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.Scale
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Scale
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 141
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 171
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -470,13 +482,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.Destination
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Destination
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 146
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 176
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -501,13 +509,9 @@ items:
   fullName: DrawnUi.Draw.DrawingContext.Parameters
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Parameters
-    path: ../src/Shared/DrawnUi/Internals/Models/DrawingContext.cs
-    startLine: 151
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 181
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -923,6 +927,38 @@ references:
   name: WithParameters
   nameWithType: DrawingContext.WithParameters
   fullName: DrawnUi.Draw.DrawingContext.WithParameters
+- uid: DrawnUi.Draw.DrawingContext.Alpha
+  commentId: P:DrawnUi.Draw.DrawingContext.Alpha
+  href: DrawnUi.Draw.DrawingContext.html#DrawnUi_Draw_DrawingContext_Alpha
+  name: Alpha
+  nameWithType: DrawingContext.Alpha
+  fullName: DrawnUi.Draw.DrawingContext.Alpha
+- uid: DrawnUi.Draw.DrawingContext.WithAlpha*
+  commentId: Overload:DrawnUi.Draw.DrawingContext.WithAlpha
+  href: DrawnUi.Draw.DrawingContext.html#DrawnUi_Draw_DrawingContext_WithAlpha_System_Single_
+  name: WithAlpha
+  nameWithType: DrawingContext.WithAlpha
+  fullName: DrawnUi.Draw.DrawingContext.WithAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.DrawingContext.Alpha*
+  commentId: Overload:DrawnUi.Draw.DrawingContext.Alpha
+  href: DrawnUi.Draw.DrawingContext.html#DrawnUi_Draw_DrawingContext_Alpha
+  name: Alpha
+  nameWithType: DrawingContext.Alpha
+  fullName: DrawnUi.Draw.DrawingContext.Alpha
+- uid: DrawnUi.Draw.SkiaControl
+  commentId: T:DrawnUi.Draw.SkiaControl
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.SkiaControl.html
+  name: SkiaControl
+  nameWithType: SkiaControl
+  fullName: DrawnUi.Draw.SkiaControl
 - uid: DrawnUi.Draw.DrawingContext.WithArguments*
   commentId: Overload:DrawnUi.Draw.DrawingContext.WithArguments
   href: DrawnUi.Draw.DrawingContext.html#DrawnUi_Draw_DrawingContext_WithArguments_System_Collections_Generic_KeyValuePair_System_String_System_Object____

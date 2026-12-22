@@ -5,8 +5,22 @@
   items:
     - name: Platforms and Packages
       href: articles/platforms.md
+    - name: Start from a Template
+      href: articles/templates.md
     - name: Accessibility
       href: articles/accessibility.md
+    - name: Share Cards for Web Apps
+      href: articles/web-share-cards.md
+    - name: Search Engines for Web Apps
+      href: articles/web-search-engines.md
+    - name: Web Widgets
+      href: articles/web-widgets.md
+    - name: Image Loading and Retry
+      href: articles/images-retry.md
+    - name: Page Lifecycle
+      href: articles/page-lifecycle.md
+    - name: Maps with OpenStreetMap
+      href: articles/maps.md
     - name: Tutorials
       href: articles/tutorials.md
     - name: Startup Settings
@@ -23,6 +37,8 @@
   items:
     - name: Installation and Setup
       href: articles/maui/getting-started.md
+    - name: Moving to .NET 11
+      href: articles/maui/net11.md
     - name: MAUI Tutorials and Host Notes
       href: articles/maui/tutorials.md
     - name: Your First Drawn App (XAML, MAUI)
@@ -125,6 +141,8 @@
       href: articles/controls/scroll.md
     - name: Scrolling Lists
       href: articles/controls/lists.md
+    - name: Smooth Recycled Lists
+      href: articles/controls/smooth-lists.md
     - name: Carousels
       href: articles/controls/carousels.md
     - name: Drawers
@@ -163,6 +181,8 @@
       href: articles/advanced/skiascroll.md
     - name: On-screen Keyboard over a Form
       href: articles/advanced/keyboard.md
+    - name: Fullscreen
+      href: articles/advanced/fullscreen.md
     - name: Drag to Reorder a List
       href: articles/advanced/reorder.md
     - name: Theme Bindings
@@ -173,6 +193,8 @@
       href: articles/shaders.md
     - name: 3D
       href: articles/add3d.md
+    - name: World3D (alpha)
+      href: articles/world3d.md
     - name: Game UI & Interactive Games
       href: articles/advanced/game-ui.md
 

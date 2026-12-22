@@ -27,6 +27,25 @@ function invoke(methodName, code, forOtherElement) {
     return call(methodName, code, forOtherElement);
 }
 
+// A key press or release, handled by .NET before the browser acts on it, where the runtime allows a synchronous call
+// (WebAssembly): true when DrawnUI used the key (KeyboardManager.LastKeyUsed), and the page then cancels the browser's
+// own action for it (Alt let go putting the keyboard on the browser's menu, an arrow scrolling the page). Blazor Server
+// answers only later: the key goes over asynchronously and the browser keeps its action.
+function invokeKey(methodName, code, forOtherElement) {
+    const state = getState();
+    const dotnet = state.dotnet;
+    if (dotnet && !state.noSyncCalls) {
+        try {
+            return dotnet.invokeMethod(methodName, code, forOtherElement) === true;
+        } catch (e) {
+            if (!/synchronous/i.test(String(e && e.message))) return false; // a .NET handler threw: the key was delivered
+            state.noSyncCalls = true;
+        }
+    }
+    call(methodName, code, forOtherElement);
+    return false;
+}
+
 // A page element outside the canvas host (an input, a textarea, a button...) has the key: DrawnUI still sees it,
 // but drawn controls must not act on it (KeyboardManager.IsKeyForOtherElement).
 function isForOtherElement(event) {
@@ -71,14 +90,19 @@ export function attachGlobalKeyboard(dotnet) {
         if (isTextFieldElement(event.target) && FIELD_KEYS.has(event.code)) {
             event.preventDefault();
         }
-        invoke("HandleGlobalKeyDown", event.code || null, other);
+        if (invokeKey("HandleGlobalKeyDown", event.code || null, other) && !other) {
+            event.preventDefault();
+        }
         if (event.key && event.key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
             invoke("HandleGlobalKeyChar", event.key, other);
         }
     };
 
     state.keyUpHandler = event => {
-        invoke("HandleGlobalKeyUp", event.code || null, isForOtherElement(event));
+        const other = isForOtherElement(event);
+        if (invokeKey("HandleGlobalKeyUp", event.code || null, other) && !other) {
+            event.preventDefault();
+        }
     };
 
     window.addEventListener("keydown", state.keyDownHandler, true);

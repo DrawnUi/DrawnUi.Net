@@ -1,3 +1,7 @@
+---
+description: "SkiaEditor, a drawn text editor for DrawnUI: caret, selection, IME and the platform keyboard, single-line and multiline, on every platform."
+---
+
 # SkiaEditor
 
 `SkiaEditor` is a fully drawn text editor rendered entirely on the SkiaSharp canvas. On .NET MAUI it uses a hidden native control (Android `EditText`, iOS `UITextView`, Windows `TextBox`) purely as a keyboard sink — all text rendering, cursor drawing, and selection happen in SkiaSharp. This gives pixel-perfect, fully styleable text input on every platform including Blazor WASM.
@@ -70,7 +74,7 @@ The native control is never visible — it exists solely so the platform IME has
     Text="{Binding Password}" />
 ```
 
-## Try it live
+## Try in browser
 
 <div data-drawfiddle="OYfatKrd" data-lang="csharp" data-title="SkiaEditor: drawn text input" data-height="460"></div>
 

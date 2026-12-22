@@ -15,13 +15,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ShellStackChild
   type: Class
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShellStackChild
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2481
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2503
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -54,13 +50,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ShellStackChild.Part
   type: Property
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Part
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2483
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2505
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -83,13 +75,9 @@ items:
   fullName: DrawnUi.Controls.SkiaShell.ShellStackChild.Control
   type: Property
   source:
-    remote:
-      path: src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Control
-    path: ../src/Maui/DrawnUi/Controls/Navigation/SkiaShell.cs
-    startLine: 2484
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2506
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

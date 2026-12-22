@@ -69,6 +69,14 @@ namespace DrawnUi.Draw
             Super.Screen.Density = 1;
 
             RefreshRate = GetDisplayRefreshRate(DEFAULT_TARGET_FPS);
+
+            // the page goes fullscreen; a canvas reports every change (OnPageFullscreenChanged)
+            FullscreenHost = on => _ = SetPageFullscreen(on);
+        }
+
+        static async Task SetPageFullscreen(bool on)
+        {
+            ReportFullscreen(await DrawnUi.Views.BrowserApi.SetPageFullscreenAsync(on));
         }
 
         public static float GetDisplayRefreshRate(float fallback)

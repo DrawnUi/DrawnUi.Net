@@ -1,3 +1,7 @@
+---
+description: "Swipeable carousels in DrawnUI: SkiaCarousel for galleries, onboarding and cards, drawn on a Skia canvas with smooth snapping."
+---
+
 # Carousel Controls
 
 DrawnUI provides powerful carousel controls for creating interactive, swipeable displays of content. This article covers the carousel components available in the framework.

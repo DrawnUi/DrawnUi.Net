@@ -159,6 +159,8 @@ items:
   - DrawnUi.Draw.SkiaLayout.MeasuredItemsPercentage
   - DrawnUi.Draw.SkiaLayout.MeasurementApplied
   - DrawnUi.Draw.SkiaLayout.MeasurementCacheCapacity
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  - DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
   - DrawnUi.Draw.SkiaLayout.OnAfterDrawingVisibleChildren(DrawnUi.Draw.DrawingContext,DrawnUi.Draw.LayoutStructure,System.Collections.Generic.List{DrawnUi.Draw.ControlInStack})
   - DrawnUi.Draw.SkiaLayout.OnAppeared
   - DrawnUi.Draw.SkiaLayout.OnAppearing
@@ -264,12 +266,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout
   type: Class
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Render.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SkiaLayout
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Render.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Render.Shared.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -383,12 +381,15 @@ items:
   - DrawnUi.Draw.SkiaControl.UseCache
   - DrawnUi.Draw.SkiaControl.AllowCachingProperty
   - DrawnUi.Draw.SkiaControl.AllowCaching
+  - DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  - DrawnUi.Draw.SkiaControl.GpuTextureLimit
   - DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ReturnSurface(SkiaSharp.SKSurface)
   - DrawnUi.Draw.SkiaControl.RenderObject
   - DrawnUi.Draw.SkiaControl.OnCacheCreated
   - DrawnUi.Draw.SkiaControl.OnCacheDestroyed
   - DrawnUi.Draw.SkiaControl.CreatedCache
+  - DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
   - DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   - DrawnUi.Draw.SkiaControl.DrawRenderObject(DrawnUi.Draw.DrawingContext,System.Single,System.Single,DrawnUi.Draw.CachedObject)
   - DrawnUi.Draw.SkiaControl.IsRenderObjectValid(SkiaSharp.SKSize,DrawnUi.Draw.CachedObject)
@@ -406,6 +407,7 @@ items:
   - DrawnUi.Draw.SkiaControl.IsCacheOperations
   - DrawnUi.Draw.SkiaControl.DoubleBufferedCacheIsStale
   - DrawnUi.Draw.SkiaControl.UseRenderingObject(DrawnUi.Draw.DrawingContext,SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.CacheValidity
   - DrawnUi.Draw.SkiaControl.GetOffscreenRenderingAction
@@ -463,6 +465,7 @@ items:
   - DrawnUi.Draw.SkiaControl.OnLayoutPositionChanged
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaControl.SetupGradient(SkiaSharp.SKPaint,DrawnUi.Draw.SkiaGradient,SkiaSharp.SKRect,SkiaSharp.SKShader@,System.Int32@,SkiaSharp.SKRect@,DrawnUi.Draw.SkiaGradient@)
+  - DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
   - DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   - DrawnUi.Draw.SkiaControl.UpdatePlatformShadow
   - DrawnUi.Draw.SkiaControl.PlatformShadow
@@ -879,6 +882,10 @@ items:
   - DrawnUi.Draw.SkiaControl.CreateRenderedNode(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.Render(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaControl.RenderCount
+  - DrawnUi.Draw.SkiaControl.DrawingAlpha
+  - DrawnUi.Draw.SkiaControl.FoldsOpacity
+  - DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  - DrawnUi.Draw.SkiaControl.CanFoldOpacity
   - DrawnUi.Draw.SkiaControl.Rendered
   - DrawnUi.Draw.SkiaControl.LockDraw
   - DrawnUi.Draw.SkiaControl.LockRenderObject
@@ -1093,6 +1100,7 @@ items:
   - Microsoft.Maui.Controls.VisualElement.OnMeasure(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.OnSizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.SizeAllocated(System.Double,System.Double)
+  - Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   - Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   - Microsoft.Maui.Controls.VisualElement.RefreshIsEnabledProperty
   - Microsoft.Maui.Controls.VisualElement.Arrange(Microsoft.Maui.Graphics.Rect)
@@ -1214,6 +1222,7 @@ items:
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.FluentExtensions.BuildDomFromRenderTree(System.Nullable{SkiaSharp.SKPoint})
   - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.StaticResourcesExtensions.FindParentByType``1
+  - DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
   - DrawnUi.Draw.SkiaLayout.DrawnUi.Draw.FluentExtensions.Adapt``1(System.Action{DrawnUi.Draw.SkiaLayout})
   - DrawnUi.Draw.SkiaLayout.DrawnUi.Draw.FluentExtensions.AnimateOpacity``1(System.Double,System.Double,System.Double,System.Int32,Microsoft.Maui.Easing,System.Boolean,System.Double)
   - DrawnUi.Draw.SkiaLayout.DrawnUi.Draw.FluentExtensions.AnimateRotation``1(System.Double,System.Double,System.Double,System.Int32,Microsoft.Maui.Easing,System.Boolean,System.Double)
@@ -1334,12 +1343,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetColumn(Microsoft.Maui.Controls.BindableObject)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetColumn
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1370,12 +1375,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetColumnSpan(Microsoft.Maui.Controls.BindableObject)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetColumnSpan
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1406,12 +1407,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetRow(Microsoft.Maui.Controls.BindableObject)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetRow
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1442,12 +1439,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetRowSpan(Microsoft.Maui.Controls.BindableObject)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetRowSpan
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -1478,12 +1471,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetColumn(Microsoft.Maui.Controls.BindableObject, int)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetColumn
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1512,12 +1501,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetColumnSpan(Microsoft.Maui.Controls.BindableObject, int)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetColumnSpan
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1546,12 +1531,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetRow(Microsoft.Maui.Controls.BindableObject, int)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetRow
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1580,12 +1561,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetRowSpan(Microsoft.Maui.Controls.BindableObject, int)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetRowSpan
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Grid.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Grid.Maui.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -1614,12 +1591,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Clear()
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Clear
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Maui.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1640,12 +1613,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ReportHotreloadChildRemoved(DrawnUi.Draw.SkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReportHotreloadChildRemoved
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Maui.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1671,12 +1640,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ReportHotreloadChildAdded(DrawnUi.Draw.SkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReportHotreloadChildAdded
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Maui.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1702,12 +1667,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetVisualChildren()
   type: Method
   source:
-    remote:
-      path: src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetVisualChildren
-    path: ../src/Maui/DrawnUi/Draw/Layout/SkiaLayout.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\Layout\SkiaLayout.Maui.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1734,12 +1695,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ChildrenUseZIndex()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ChildrenUseZIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -1767,12 +1724,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetSpacingForIndex(int, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetSpacingForIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1803,12 +1756,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetSizeKey(SkiaSharp.SKSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetSizeKey
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1834,12 +1783,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureStackLegacy(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureStackLegacy
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui
@@ -1875,12 +1820,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureStackNonTemplated(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureStackNonTemplated
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 830
   assemblies:
   - DrawnUi.Maui
@@ -1913,12 +1854,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureStackTemplated(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureStackTemplated
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 961
   assemblies:
   - DrawnUi.Maui
@@ -1951,12 +1888,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureStack(SkiaSharp.SKRect, float, DrawnUi.Draw.LayoutStructure, bool, DrawnUi.Draw.SkiaControl, DrawnUi.Draw.SkiaControl[])
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureStack
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 1173
   assemblies:
   - DrawnUi.Maui
@@ -1995,12 +1928,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnBeforeDrawingVisibleChildren(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.LayoutStructure, System.Collections.Generic.List<DrawnUi.Draw.ControlInStack>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnBeforeDrawingVisibleChildren
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2383
   assemblies:
   - DrawnUi.Maui
@@ -2033,12 +1962,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DebugAssertStructure
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugAssertStructure
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2417
   assemblies:
   - DrawnUi.Maui
@@ -2060,12 +1985,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DebugTraceIndex
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugTraceIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2421
   assemblies:
   - DrawnUi.Maui
@@ -2087,12 +2008,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsTraced(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsTraced
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2424
   assemblies:
   - DrawnUi.Maui
@@ -2121,12 +2038,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TraceIdx(int, string, string)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TraceIdx
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2427
   assemblies:
   - DrawnUi.Maui
@@ -2157,12 +2070,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnAfterDrawingVisibleChildren(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.LayoutStructure, System.Collections.Generic.List<DrawnUi.Draw.ControlInStack>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnAfterDrawingVisibleChildren
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2476
   assemblies:
   - DrawnUi.Maui
@@ -2195,12 +2104,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetStackChildDrawRect(int, float, float, DrawnUi.Draw.ControlInStack)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetStackChildDrawRect
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2511
   assemblies:
   - DrawnUi.Maui
@@ -2235,12 +2140,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawStack(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.LayoutStructure)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawStack
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2537
   assemblies:
   - DrawnUi.Maui
@@ -2268,12 +2169,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawStackVisibleChildren(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.LayoutStructure, System.Collections.Generic.List<DrawnUi.Draw.ControlInStack>, bool, DrawnUi.Draw.ScaledRect, System.Collections.Generic.List<DrawnUi.Draw.SkiaControlWithRect>, ref bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawStackVisibleChildren
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ColumnRow.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ColumnRow.cs
     startLine: 2860
   assemblies:
   - DrawnUi.Maui
@@ -2319,12 +2216,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnScaleChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnScaleChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -2347,12 +2240,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.PreArrange(SkiaSharp.SKRect, float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PreArrange
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -2391,12 +2280,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsGestureForChild(DrawnUi.Draw.SkiaControlWithRect, SkiaSharp.SKPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsGestureForChild
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -2426,12 +2311,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyBindingContext()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyBindingContext
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -2455,12 +2336,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ShouldInvalidateByChildren
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShouldInvalidateByChildren
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -2488,12 +2365,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnTemplatesAvailable()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnTemplatesAvailable
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -2514,12 +2387,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetMeasured(float, float, bool, bool, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetMeasured
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -2563,12 +2432,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RecyclingTemplateProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RecyclingTemplateProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 126
   assemblies:
   - DrawnUi.Maui
@@ -2590,12 +2455,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RecyclingTemplate
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RecyclingTemplate
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -2624,12 +2485,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Invert
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Invert
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -2655,12 +2512,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.InvertProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvertProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -2682,12 +2535,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TemplatedHeaderProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TemplatedHeaderProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -2709,12 +2558,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TemplatedHeader
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TemplatedHeader
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -2740,12 +2585,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TemplatedFooterProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TemplatedFooterProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -2767,12 +2608,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TemplatedFooter
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TemplatedFooter
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 199
   assemblies:
   - DrawnUi.Maui
@@ -2798,12 +2635,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsTemplated
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsTemplated
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 206
   assemblies:
   - DrawnUi.Maui
@@ -2830,12 +2663,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetChildRect(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetChildRect
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -2864,12 +2693,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetChildRect(DrawnUi.Draw.ISkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetChildRect
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -2895,12 +2720,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetChildAt(float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetChildAt
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 266
   assemblies:
   - DrawnUi.Maui
@@ -2931,12 +2752,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SkiaLayout()
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui
@@ -2960,12 +2777,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RecyclingBufferProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RecyclingBufferProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 300
   assemblies:
   - DrawnUi.Maui
@@ -2987,12 +2800,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RecyclingBuffer
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RecyclingBuffer
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 310
   assemblies:
   - DrawnUi.Maui
@@ -3021,12 +2830,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ChildrenGrid
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ChildrenGrid
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -3050,12 +2855,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BreakLine()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BreakLine
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 323
   assemblies:
   - DrawnUi.Maui
@@ -3076,12 +2877,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LineBreaks
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LineBreaks
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 328
   assemblies:
   - DrawnUi.Maui
@@ -3103,12 +2900,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetOnScreenVisibleArea(DrawnUi.Draw.DrawingContext, System.Numerics.Vector2)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetOnScreenVisibleArea
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 331
   assemblies:
   - DrawnUi.Maui
@@ -3148,12 +2941,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawRenderObject(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.CachedObject)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawRenderObject
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -3184,12 +2973,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout._emptyView
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: _emptyView
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 357
   assemblies:
   - DrawnUi.Maui
@@ -3211,12 +2996,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetupViews()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetupViews
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 359
   assemblies:
   - DrawnUi.Maui
@@ -3237,12 +3018,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsEmpty
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsEmpty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 379
   assemblies:
   - DrawnUi.Maui
@@ -3266,12 +3043,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsEmptyChanged
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsEmptyChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 393
   assemblies:
   - DrawnUi.Maui
@@ -3293,12 +3066,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyIsEmpty(bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyIsEmpty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 396
   assemblies:
   - DrawnUi.Maui
@@ -3325,12 +3094,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.CheckAndSetupIfEmpty()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CheckAndSetupIfEmpty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 406
   assemblies:
   - DrawnUi.Maui
@@ -3353,12 +3118,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DebugString
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugString
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 424
   assemblies:
   - DrawnUi.Maui
@@ -3384,12 +3145,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ChildrenFactory
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ChildrenFactory
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 454
   assemblies:
   - DrawnUi.Maui
@@ -3413,12 +3170,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SplitProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
     startLine: 457
   assemblies:
   - DrawnUi.Maui
@@ -3440,13 +3193,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SplitCached
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitCached
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 484
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 487
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3482,13 +3231,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Split
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Split
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 489
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3515,13 +3260,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SplitAlignProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitAlignProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 495
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 498
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3542,13 +3283,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SplitAlign
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitAlign
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 504
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3573,13 +3310,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SplitSpaceProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitSpaceProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 510
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 513
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3600,13 +3333,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SplitSpace
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SplitSpace
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 520
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 523
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3631,13 +3360,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DynamicColumnsProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DynamicColumnsProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 526
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3658,13 +3383,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DynamicColumns
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DynamicColumns
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 535
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 538
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3689,13 +3410,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ViewportWasChanged
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ViewportWasChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 545
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 548
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3718,13 +3435,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawChild(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.ISkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawChild
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 547
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 550
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3751,13 +3464,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SetChildren(System.Collections.Generic.IEnumerable<DrawnUi.Draw.SkiaControl>)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SetChildren
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 596
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 599
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3787,13 +3496,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnMeasured()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnMeasured
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 604
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 607
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3815,13 +3520,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.InvalidateInternal()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidateInternal
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 611
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 614
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3844,13 +3545,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.templatesInvalidated
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: templatesInvalidated
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 618
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 621
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3871,13 +3568,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.InvalidateViewsList()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidateViewsList
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 620
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 623
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3901,13 +3594,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ActualizeSubviews()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ActualizeSubviews
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 628
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 631
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3927,13 +3616,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetTemplatesPoolPrefill()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetTemplatesPoolPrefill
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 637
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 640
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3955,13 +3640,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetTemplatesPoolLimit()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetTemplatesPoolLimit
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 656
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 659
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3983,13 +3664,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnChildrenChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnChildrenChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 711
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 714
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4012,13 +3689,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Invalidate()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Invalidate
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 725
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 728
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4043,13 +3716,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.CreateTemplatesInBackground()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CreateTemplatesInBackground
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 735
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 738
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4071,13 +3740,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureAbsolute
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 752
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 755
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4113,13 +3778,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.lockMeasureLayout
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: lockMeasureLayout
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 875
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 878
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4140,13 +3801,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureLayout(DrawnUi.Draw.MeasureRequest, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureLayout
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 882
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 885
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4176,13 +3833,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout._lockTemplates
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: _lockTemplates
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 993
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 996
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4203,13 +3856,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnMeasuring(float, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnMeasuring
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1002
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1005
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4248,13 +3897,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyMeasureResult()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyMeasureResult
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1098
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1101
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4280,13 +3925,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.InvalidatedChildrenInternal
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidatedChildrenInternal
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1120
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1123
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4311,13 +3952,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Draw(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Draw
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1122
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4342,13 +3979,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.InvalidatedChildren
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidatedChildren
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1145
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4373,13 +4006,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.InvalidateByChild(DrawnUi.Draw.SkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: InvalidateByChild
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1147
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1150
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4408,13 +4037,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.WillDrawFromFreshItemssSource
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WillDrawFromFreshItemssSource
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1162
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1165
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4435,13 +4060,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.WillMeasureFromFreshItemssSource
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WillMeasureFromFreshItemssSource
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1163
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1166
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4462,13 +4083,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Paint(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Paint
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1165
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4500,13 +4117,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.UpdateByChild(DrawnUi.Draw.SkiaControl)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UpdateByChild
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1263
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1266
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4534,13 +4147,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnDisposing()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnDisposing
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1269
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1272
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4563,13 +4172,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawViews(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawViews
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1292
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1295
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4602,13 +4207,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsStack
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsStack
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1329
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1332
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4633,13 +4234,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TypeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TypeProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1334
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1337
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4660,13 +4257,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Type
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Type
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1339
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4689,13 +4282,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureItemsStrategyProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureItemsStrategyProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1368
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4716,13 +4305,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureItemsStrategy
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureItemsStrategy
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1375
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1378
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4745,13 +4330,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ItemTemplatePoolSizeProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemTemplatePoolSizeProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1381
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1384
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4772,13 +4353,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ItemTemplatePoolSize
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemTemplatePoolSize
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1393
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1396
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4810,13 +4387,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ReserveTemplatesProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReserveTemplatesProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1399
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1402
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4837,13 +4410,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ReserveTemplates
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReserveTemplates
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1408
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1411
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4868,13 +4437,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.EmptyViewProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: EmptyViewProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1414
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4895,13 +4460,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.EmptyView
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: EmptyView
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1426
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1429
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4924,13 +4485,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ItemsSourceProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemsSourceProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1432
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1435
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4951,13 +4508,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ItemsSource
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemsSource
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1440
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1443
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4980,13 +4533,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.WindowSourceThreshold
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WindowSourceThreshold
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1455
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1458
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5016,13 +4565,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.WindowSourceViewports
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: WindowSourceViewports
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1458
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1461
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5045,13 +4590,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ItemsWindow
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemsWindow
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1463
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5076,13 +4617,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.EffectiveItemsSource
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: EffectiveItemsSource
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1469
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1472
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5110,13 +4647,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DetachItemsWindow()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DetachItemsWindow
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1471
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1474
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5136,13 +4669,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ForceItemsWindow
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ForceItemsWindow
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1492
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1495
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5170,13 +4699,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TryEngageItemsWindow()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TryEngageItemsWindow
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1494
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1497
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5196,13 +4721,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TryEngageItemsWindowOnGrow()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TryEngageItemsWindowOnGrow
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1526
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5235,13 +4756,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnItemsWindowEngagedInPlace()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnItemsWindowEngagedInPlace
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1609
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5274,13 +4791,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnItemTemplateChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnItemTemplateChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1958
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1971
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5302,13 +4815,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyNewItemsSource
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyNewItemsSource
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1965
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1978
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5331,13 +4840,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnItemSourceChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnItemSourceChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1967
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1980
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5357,13 +4862,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyItemsSource()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyItemsSource
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1975
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 1988
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5385,13 +4886,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ResetScroll()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ResetScroll
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 1996
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2009
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5411,13 +4908,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ShouldPreserveStructureOnCollectionChange(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShouldPreserveStructureOnCollectionChange
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2007
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2020
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5444,13 +4937,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsFullCollectionReplace(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsFullCollectionReplace
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2084
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2097
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5488,13 +4977,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnItemsSourceCollectionChanged(object, System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnItemsSourceCollectionChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2097
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2112
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5524,13 +5009,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnItemsSourceChangesApplied()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnItemsSourceChangesApplied
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2229
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2262
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5552,13 +5033,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ItemsSourceChangesApplied
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ItemsSourceChangesApplied
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2241
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2274
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5590,13 +5067,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.PostItemsSourceChangesApplied()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PostItemsSourceChangesApplied
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2252
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2285
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5627,13 +5100,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HandleCollectionChangeWithStructurePreservation(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HandleCollectionChangeWithStructurePreservation
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2261
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2294
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5658,13 +5127,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.StageStructureChange(DrawnUi.Draw.SkiaLayout.StructureChange)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StageStructureChange
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2316
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2350
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5689,13 +5154,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ReportChildVisibilityChanged(int, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReportChildVisibilityChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2355
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2389
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5730,13 +5191,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ReportChildVisibilityChanged(int, int, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ReportChildVisibilityChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2367
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2401
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5774,13 +5231,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HandleStructurePreservingAdd(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HandleStructurePreservingAdd
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2389
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5805,13 +5258,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HandleStructurePreservingRemove(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HandleStructurePreservingRemove
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2450
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2487
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5836,13 +5285,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HandleStructurePreservingReplace(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HandleStructurePreservingReplace
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2501
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2538
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5867,13 +5312,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HandleStructurePreservingMove(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HandleStructurePreservingMove
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2552
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2589
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5907,13 +5348,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HandleStructurePreservingReset(System.Collections.Specialized.NotifyCollectionChangedEventArgs)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HandleStructurePreservingReset
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2600
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2637
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5938,13 +5375,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RefreshAllViews()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RefreshAllViews
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2623
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2661
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5966,13 +5399,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetCacheDebugInfo()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetCacheDebugInfo
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2638
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2676
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5996,13 +5425,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnPrintDebug()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnPrintDebug
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2670
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2708
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6025,13 +5450,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnLayoutReady()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLayoutReady
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2692
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2730
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6054,13 +5475,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnLayoutChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLayoutChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2697
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2735
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6083,13 +5500,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnAppearing()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnAppearing
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2704
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2742
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6113,13 +5526,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnDisappearing()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnDisappearing
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2708
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2746
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6142,13 +5551,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnAppeared()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnAppeared
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2712
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2750
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6172,13 +5577,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnDisappeared()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnDisappeared
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2716
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2754
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6201,13 +5602,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnLoaded()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnLoaded
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2720
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2758
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6231,13 +5628,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetVisibleChildIndexAt(SkiaSharp.SKPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetVisibleChildIndexAt
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2724
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2762
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6268,13 +5661,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetChildIndexAt(SkiaSharp.SKPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetChildIndexAt
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Shared.cs
-    startLine: 2741
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Shared.cs
+    startLine: 2779
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6305,12 +5694,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetOrderedSubviews(bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetOrderedSubviews
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -6341,12 +5726,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureGrid(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureGrid
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -6382,12 +5763,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawChildrenGrid(DrawnUi.Draw.DrawingContext)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawChildrenGrid
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -6417,12 +5794,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildGridLayout(SkiaSharp.SKSize)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BuildGridLayout
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -6446,12 +5819,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildGridLayout(SkiaSharp.SKSize, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BuildGridLayout
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 230
   assemblies:
   - DrawnUi.Maui
@@ -6485,12 +5854,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GridStructure
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GridStructure
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 235
   assemblies:
   - DrawnUi.Maui
@@ -6512,12 +5877,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GridStructureMeasured
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GridStructureMeasured
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -6539,12 +5900,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DefaultColumnDefinitionProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DefaultColumnDefinitionProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 245
   assemblies:
   - DrawnUi.Maui
@@ -6566,12 +5923,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DefaultColumnDefinition
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DefaultColumnDefinition
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 255
   assemblies:
   - DrawnUi.Maui
@@ -6611,12 +5964,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DefaultRowDefinitionProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DefaultRowDefinitionProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -6638,12 +5987,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DefaultRowDefinition
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DefaultRowDefinition
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -6683,12 +6028,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RowSpacingProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RowSpacingProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui
@@ -6710,12 +6051,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RowSpacing
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RowSpacing
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 290
   assemblies:
   - DrawnUi.Maui
@@ -6743,12 +6080,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ColumnSpacingProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ColumnSpacingProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 296
   assemblies:
   - DrawnUi.Maui
@@ -6770,12 +6103,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ColumnSpacing
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ColumnSpacing
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 299
   assemblies:
   - DrawnUi.Maui
@@ -6803,12 +6132,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ColumnDefinitionsProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ColumnDefinitionsProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui
@@ -6830,12 +6155,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ColumnDefinitions
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ColumnDefinitions
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -6871,12 +6192,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RowDefinitionsProperty
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RowDefinitionsProperty
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -6898,12 +6215,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RowDefinitions
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RowDefinitions
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -6939,12 +6252,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.UpdateSizeChangedHandlers(Microsoft.Maui.Controls.BindableObject, object, object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UpdateSizeChangedHandlers
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 359
   assemblies:
   - DrawnUi.Maui
@@ -6975,12 +6284,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.Invalidate(Microsoft.Maui.Controls.BindableObject, object, object)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Invalidate
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 384
   assemblies:
   - DrawnUi.Maui
@@ -7011,12 +6316,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.UpdateRowColumnBindingContexts()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UpdateRowColumnBindingContexts
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Grid.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Grid.cs
     startLine: 403
   assemblies:
   - DrawnUi.Maui
@@ -7037,12 +6338,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnViewportWasChanged(DrawnUi.Draw.ScaledRect, DrawnUi.Draw.ScaledPoint)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnViewportWasChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -7073,12 +6370,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ParentViewport
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ParentViewport
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -7104,12 +6397,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.SuppressLoadMore
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: SuppressLoadMore
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -7140,12 +6429,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasurementApplied
   type: Event
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasurementApplied
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -7174,12 +6459,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ShouldTriggerLoadMore(DrawnUi.Draw.ScaledRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShouldTriggerLoadMore
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -7212,12 +6493,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ShouldTriggerLoadMore(DrawnUi.Draw.ScaledRect, DrawnUi.Draw.LoadMoreDirection)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ShouldTriggerLoadMore
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -7252,12 +6529,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsViewportAtEndOfMeasuredContent(DrawnUi.Draw.ScaledRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsViewportAtEndOfMeasuredContent
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -7285,12 +6558,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsViewportAtStartOfMeasuredContent(DrawnUi.Draw.ScaledRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsViewportAtStartOfMeasuredContent
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui
@@ -7318,12 +6587,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.IsBackgroundMeasuring
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: IsBackgroundMeasuring
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui
@@ -7347,12 +6612,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BackgroundMeasurementProgress
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BackgroundMeasurementProgress
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui
@@ -7376,12 +6637,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.TotalMeasuredItems
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: TotalMeasuredItems
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 307
   assemblies:
   - DrawnUi.Maui
@@ -7405,12 +6662,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.FirstMeasuredIndexLocal
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FirstMeasuredIndexLocal
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 311
   assemblies:
   - DrawnUi.Maui
@@ -7434,12 +6687,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LastMeasuredIndexLocal
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastMeasuredIndexLocal
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 313
   assemblies:
   - DrawnUi.Maui
@@ -7463,12 +6712,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.FirstVisibleIndexLocal
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FirstVisibleIndexLocal
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 318
   assemblies:
   - DrawnUi.Maui
@@ -7492,12 +6737,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LastVisibleIndexLocal
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastVisibleIndexLocal
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 319
   assemblies:
   - DrawnUi.Maui
@@ -7521,12 +6762,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.FirstVisibleIndex
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FirstVisibleIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 330
   assemblies:
   - DrawnUi.Maui
@@ -7552,12 +6789,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LastVisibleIndex
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastVisibleIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 341
   assemblies:
   - DrawnUi.Maui
@@ -7583,12 +6816,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout._lastVisibilityOffset
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: _lastVisibilityOffset
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 352
   assemblies:
   - DrawnUi.Maui
@@ -7612,12 +6841,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.FirstVisibleIndexDrawn
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FirstVisibleIndexDrawn
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 358
   assemblies:
   - DrawnUi.Maui
@@ -7643,12 +6868,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LastVisibleIndexDrawn
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastVisibleIndexDrawn
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -7674,12 +6895,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LastMeasuredIndex
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LastMeasuredIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 366
   assemblies:
   - DrawnUi.Maui
@@ -7705,12 +6922,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.FirstMeasuredIndex
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: FirstMeasuredIndex
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 370
   assemblies:
   - DrawnUi.Maui
@@ -7736,12 +6949,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.PinParentScrollY(DrawnUi.Draw.SkiaScroll, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PinParentScrollY
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 384
   assemblies:
   - DrawnUi.Maui
@@ -7779,12 +6988,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.StructureWindowStart
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StructureWindowStart
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 397
   assemblies:
   - DrawnUi.Maui
@@ -7813,12 +7018,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasuredItemsPercentage
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasuredItemsPercentage
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 445
   assemblies:
   - DrawnUi.Maui
@@ -7844,12 +7045,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BackgroundMeasurementBatchSize
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BackgroundMeasurementBatchSize
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 607
   assemblies:
   - DrawnUi.Maui
@@ -7873,12 +7070,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DebugBackgroundMeasureDelayMs
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugBackgroundMeasureDelayMs
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 612
   assemblies:
   - DrawnUi.Maui
@@ -7900,12 +7093,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DebugDrawMeasureBatches
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DebugDrawMeasureBatches
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 617
   assemblies:
   - DrawnUi.Maui
@@ -7927,12 +7116,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasurementCacheCapacity
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasurementCacheCapacity
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 678
   assemblies:
   - DrawnUi.Maui
@@ -7961,12 +7146,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ClearMeasurementCache()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ClearMeasurementCache
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 681
   assemblies:
   - DrawnUi.Maui
@@ -7989,12 +7170,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.UsePreparedViews
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: UsePreparedViews
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 785
   assemblies:
   - DrawnUi.Maui
@@ -8037,12 +7214,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.CountRenderThreadCellMeasures
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CountRenderThreadCellMeasures
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 806
   assemblies:
   - DrawnUi.Maui
@@ -8071,12 +7244,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnCellPreparedOffthread()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnCellPreparedOffthread
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 815
   assemblies:
   - DrawnUi.Maui
@@ -8108,12 +7277,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.CountGapRescueMeasures
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CountGapRescueMeasures
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
     startLine: 846
   assemblies:
   - DrawnUi.Maui
@@ -8148,13 +7313,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.CancelBackgroundMeasurement()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CancelBackgroundMeasurement
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 1107
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 1111
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8176,13 +7337,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.KickBackgroundMeasurement()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: KickBackgroundMeasurement
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 1238
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 1242
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8215,13 +7372,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.RemeasureSingleItemInBackground(int)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: RemeasureSingleItemInBackground
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 1268
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 1272
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8249,13 +7402,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureStamp
   type: Field
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureStamp
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 1299
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 1303
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8276,13 +7425,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureList(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureList
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 1304
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 1308
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8314,13 +7459,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyStructureChanges()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyStructureChanges
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 1928
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 1932
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8342,13 +7483,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyBackgroundMeasurementChange(DrawnUi.Draw.SkiaLayout.StructureChange)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyBackgroundMeasurementChange
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 2052
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 2056
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8376,13 +7513,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HasPendingStructureRebase
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HasPendingStructureRebase
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 2719
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 2723
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8410,13 +7543,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HeadInsertInFlight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HeadInsertInFlight
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 2725
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 2729
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8444,13 +7573,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HasPendingStructureChanges
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HasPendingStructureChanges
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 2733
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 2737
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8482,13 +7607,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.CommitPendingStructureRebase()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: CommitPendingStructureRebase
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 2922
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 2926
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8517,13 +7638,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnHeadInsertCommitted()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnHeadInsertCommitted
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 3060
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 3064
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8550,13 +7667,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.HeadRemoveInFlight
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: HeadRemoveInFlight
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 3083
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 3087
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8584,13 +7697,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnContentTranslatedVertically(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnContentTranslatedVertically
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 3193
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 3197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8629,13 +7738,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.OnStructureChanged()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: OnStructureChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 3499
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 3503
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8655,13 +7760,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyResetChange()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyResetChange
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 3529
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 3533
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8683,13 +7784,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ResetMeasurementForReplace()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ResetMeasurementForReplace
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 3553
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 3557
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8720,13 +7817,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureSingleItem(int, SkiaSharp.SKRect, float, System.Threading.CancellationToken, bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureSingleItem
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 4412
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 4416
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8765,13 +7858,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawList(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.LayoutStructure)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawList
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 4513
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 4517
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8802,13 +7891,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.EstimatedTotalItems
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: EstimatedTotalItems
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 4698
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 4702
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8833,13 +7918,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetMeasuredContentEnd()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetMeasuredContentEnd
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 4703
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 4707
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8861,13 +7942,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetIndexAtContentY(double, out float, out float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetIndexAtContentY
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 4737
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 4741
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8908,13 +7985,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetEstimatedContentSize(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetEstimatedContentSize
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 4773
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 4777
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8944,13 +8017,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureAdditionalItems(int, int, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureAdditionalItems
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 5026
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 5030
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8982,13 +8051,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetAverageItemHeightPixels(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetAverageItemHeightPixels
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 5221
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 5225
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9016,13 +8081,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetMinItemHeightPixels(float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetMinItemHeightPixels
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 5268
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 5272
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9050,13 +8111,9 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.BuildPlaneWindowStructure(double, double, float, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: BuildPlaneWindowStructure
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.ListView.cs
-    startLine: 5313
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.ListView.cs
+    startLine: 5317
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9103,12 +8160,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureWrap(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Wrap.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureWrap
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Wrap.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Wrap.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -9144,12 +8197,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.PropagateVisibilityChanged(bool)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Wrap.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PropagateVisibilityChanged
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Wrap.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Wrap.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -9178,12 +8227,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureMasonry(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureMasonry
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Masonry.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -9211,6 +8256,63 @@ items:
   nameWithType.vb: SkiaLayout.MeasureMasonry(SKRect, Single)
   fullName.vb: DrawnUi.Draw.SkiaLayout.MeasureMasonry(SkiaSharp.SKRect, Single)
   name.vb: MeasureMasonry(SKRect, Single)
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  commentId: F:DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  id: MinimumColumnWidthProperty
+  parent: DrawnUi.Draw.SkiaLayout
+  langs:
+  - csharp
+  - vb
+  name: MinimumColumnWidthProperty
+  nameWithType: SkiaLayout.MinimumColumnWidthProperty
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidthProperty
+  type: Field
+  source:
+    id: MinimumColumnWidthProperty
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 58
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static readonly BindableProperty MinimumColumnWidthProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly MinimumColumnWidthProperty As BindableProperty
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  commentId: P:DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  id: MinimumColumnWidth
+  parent: DrawnUi.Draw.SkiaLayout
+  langs:
+  - csharp
+  - vb
+  name: MinimumColumnWidth
+  nameWithType: SkiaLayout.MinimumColumnWidth
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  type: Property
+  source:
+    id: MinimumColumnWidth
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Masonry.cs
+    startLine: 78
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Masonry with <xref href="DrawnUi.Draw.SkiaLayout.Split" data-throw-if-not-resolved="false"></xref> 0: the narrowest a column may be, in points. The masonry fits as many columns
+
+    as the width allows at this width (with SkiaLayout.Spacing between them) and counts them again on
+
+    every resize, so one layout gives one column on a phone and more on a desktop. The columns share the width;
+
+    with less room than one column needs, the one column takes the width it has. 0 (default): one column.
+  example: []
+  syntax:
+    content: public double MinimumColumnWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property MinimumColumnWidth As Double
+  overload: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth*
 - uid: DrawnUi.Draw.SkiaLayout.GetStackStructure
   commentId: M:DrawnUi.Draw.SkiaLayout.GetStackStructure
   id: GetStackStructure
@@ -9223,12 +8325,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetStackStructure()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetStackStructure
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -9251,12 +8349,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.GetStackStructureForMeasuring()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: GetStackStructureForMeasuring
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -9279,12 +8373,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.StackStructure
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StackStructure
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -9310,12 +8400,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.StackStructureMeasured
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: StackStructureMeasured
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -9341,12 +8427,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.ApplyStackMeasureResult()
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: ApplyStackMeasureResult
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -9367,12 +8449,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureAndArrangeCell(SkiaSharp.SKRect, DrawnUi.Draw.ControlInStack, DrawnUi.Draw.SkiaControl, SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureAndArrangeCell
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -9409,12 +8487,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.LayoutCell(DrawnUi.Draw.ScaledSize, DrawnUi.Draw.ControlInStack, DrawnUi.Draw.SkiaControl, SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: LayoutCell
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui
@@ -9449,12 +8523,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureStackBase(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureStackBase
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 301
   assemblies:
   - DrawnUi.Maui
@@ -9485,12 +8555,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.MeasureWrapBase(SkiaSharp.SKRect, float)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: MeasureWrapBase
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.StackWrap.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.StackWrap.Shared.cs
     startLine: 394
   assemblies:
   - DrawnUi.Maui
@@ -9521,12 +8587,8 @@ items:
   fullName: DrawnUi.Draw.SkiaLayout.DrawAndTrackChild(DrawnUi.Draw.DrawingContext, DrawnUi.Draw.SkiaControl, System.Collections.Generic.List<DrawnUi.Draw.SkiaControlWithRect>, int, SkiaSharp.SKRect)
   type: Method
   source:
-    remote:
-      path: src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Render.Shared.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: DrawAndTrackChild
-    path: ../src/Shared/DrawnUi/Draw/Layout/SkiaLayout.Render.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.Render.Shared.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -10554,6 +9616,44 @@ references:
   name: AllowCaching
   nameWithType: SkiaControl.AllowCaching
   fullName: DrawnUi.Draw.SkiaControl.AllowCaching
+- uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  commentId: M:DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  name: CacheSurfaceSize(int)
+  nameWithType: SkiaControl.CacheSurfaceSize(int)
+  fullName: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(int)
+  nameWithType.vb: SkiaControl.CacheSurfaceSize(Integer)
+  fullName.vb: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(Integer)
+  name.vb: CacheSurfaceSize(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CacheSurfaceSize(System.Int32)
+    name: CacheSurfaceSize
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CacheSurfaceSize_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  commentId: F:DrawnUi.Draw.SkiaControl.GpuTextureLimit
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GpuTextureLimit
+  name: GpuTextureLimit
+  nameWithType: SkiaControl.GpuTextureLimit
+  fullName: DrawnUi.Draw.SkiaControl.GpuTextureLimit
 - uid: DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateSurface(System.Int32,System.Int32,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -10689,6 +9789,13 @@ references:
   name: CreatedCache
   nameWithType: SkiaControl.CreatedCache
   fullName: DrawnUi.Draw.SkiaControl.CreatedCache
+- uid: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  commentId: F:DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CountGpuCachesFromPreparedPicture
+  name: CountGpuCachesFromPreparedPicture
+  nameWithType: SkiaControl.CountGpuCachesFromPreparedPicture
+  fullName: DrawnUi.Draw.SkiaControl.CountGpuCachesFromPreparedPicture
 - uid: DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   commentId: M:DrawnUi.Draw.SkiaControl.DestroyRenderingObject
   parent: DrawnUi.Draw.SkiaControl
@@ -11148,6 +10255,31 @@ references:
     name: SKRect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  name: DrawPlaceholderAsControl(DrawingContext)
+  nameWithType: SkiaControl.DrawPlaceholderAsControl(DrawingContext)
+  fullName: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholderAsControl(DrawnUi.Draw.DrawingContext)
+    name: DrawPlaceholderAsControl
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawPlaceholderAsControl_DrawnUi_Draw_DrawingContext_
+  - name: (
+  - uid: DrawnUi.Draw.DrawingContext
+    name: DrawingContext
+    href: DrawnUi.Draw.DrawingContext.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.DrawPlaceholder(DrawnUi.Draw.DrawingContext)
@@ -12341,6 +11473,31 @@ references:
   - uid: DrawnUi.Draw.SkiaGradient
     name: SkiaGradient
     href: DrawnUi.Draw.SkiaGradient.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  name: GetShadowColor(SkiaShadow)
+  nameWithType: SkiaControl.GetShadowColor(SkiaShadow)
+  fullName: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetShadowColor(DrawnUi.Draw.SkiaShadow)
+    name: GetShadowColor
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetShadowColor_DrawnUi_Draw_SkiaShadow_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShadow
+    name: SkiaShadow
+    href: DrawnUi.Draw.SkiaShadow.html
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.CreateShadow(DrawnUi.Draw.SkiaShadow,System.Single)
@@ -21058,6 +20215,90 @@ references:
   name: RenderCount
   nameWithType: SkiaControl.RenderCount
   fullName: DrawnUi.Draw.SkiaControl.RenderCount
+- uid: DrawnUi.Draw.SkiaControl.DrawingAlpha
+  commentId: P:DrawnUi.Draw.SkiaControl.DrawingAlpha
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawingAlpha
+  name: DrawingAlpha
+  nameWithType: SkiaControl.DrawingAlpha
+  fullName: DrawnUi.Draw.SkiaControl.DrawingAlpha
+- uid: DrawnUi.Draw.SkiaControl.FoldsOpacity
+  commentId: P:DrawnUi.Draw.SkiaControl.FoldsOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_FoldsOpacity
+  name: FoldsOpacity
+  nameWithType: SkiaControl.FoldsOpacity
+  fullName: DrawnUi.Draw.SkiaControl.FoldsOpacity
+- uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  commentId: M:DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  name: DrawsAsOwner(Type, params string[])
+  nameWithType: SkiaControl.DrawsAsOwner(Type, params string[])
+  fullName: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, params string[])
+  nameWithType.vb: SkiaControl.DrawsAsOwner(Type, ParamArray String())
+  fullName.vb: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type, ParamArray String())
+  name.vb: DrawsAsOwner(Type, ParamArray String())
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.DrawsAsOwner(System.Type,System.String[])
+    name: DrawsAsOwner
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_DrawsAsOwner_System_Type_System_String___
+  - name: (
+  - uid: System.Type
+    name: Type
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.type
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  commentId: M:DrawnUi.Draw.SkiaControl.CanFoldOpacity
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  name: CanFoldOpacity()
+  nameWithType: SkiaControl.CanFoldOpacity()
+  fullName: DrawnUi.Draw.SkiaControl.CanFoldOpacity()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.CanFoldOpacity
+    name: CanFoldOpacity
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_CanFoldOpacity
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.Rendered
   commentId: E:DrawnUi.Draw.SkiaControl.Rendered
   parent: DrawnUi.Draw.SkiaControl
@@ -26274,6 +25515,36 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  name: ComputeConstraintForView(View)
+  nameWithType: VisualElement.ComputeConstraintForView(View)
+  fullName: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.computeconstraintforview
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   commentId: M:Microsoft.Maui.Controls.VisualElement.ChangeVisualState
   parent: Microsoft.Maui.Controls.VisualElement
@@ -28766,6 +28037,32 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  parent: DrawnUi.Draw.VisibilityAwareExtensions
+  definition: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
   - name: (
   - uid: DrawnUi.Draw.SkiaControl
     name: SkiaControl
@@ -37804,6 +37101,37 @@ references:
   name: StaticResourcesExtensions
   nameWithType: StaticResourcesExtensions
   fullName: DrawnUi.Draw.StaticResourcesExtensions
+- uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  commentId: M:DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  name: SendOnRemoved(SkiaControl)
+  nameWithType: VisibilityAwareExtensions.SendOnRemoved(SkiaControl)
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+  spec.csharp:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.VisibilityAwareExtensions.SendOnRemoved(DrawnUi.Draw.SkiaControl)
+    name: SendOnRemoved
+    href: DrawnUi.Draw.VisibilityAwareExtensions.html#DrawnUi_Draw_VisibilityAwareExtensions_SendOnRemoved_DrawnUi_Draw_SkiaControl_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaControl
+    name: SkiaControl
+    href: DrawnUi.Draw.SkiaControl.html
+  - name: )
+- uid: DrawnUi.Draw.VisibilityAwareExtensions
+  commentId: T:DrawnUi.Draw.VisibilityAwareExtensions
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.VisibilityAwareExtensions.html
+  name: VisibilityAwareExtensions
+  nameWithType: VisibilityAwareExtensions
+  fullName: DrawnUi.Draw.VisibilityAwareExtensions
 - uid: DrawnUi.Draw.FluentExtensions.Adapt``1(``0,System.Action{``0})
   commentId: M:DrawnUi.Draw.FluentExtensions.Adapt``1(``0,System.Action{``0})
   isExternal: true
@@ -48488,6 +47816,12 @@ references:
   name: MeasureMasonry
   nameWithType: SkiaLayout.MeasureMasonry
   fullName: DrawnUi.Draw.SkiaLayout.MeasureMasonry
+- uid: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth*
+  commentId: Overload:DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MinimumColumnWidth
+  name: MinimumColumnWidth
+  nameWithType: SkiaLayout.MinimumColumnWidth
+  fullName: DrawnUi.Draw.SkiaLayout.MinimumColumnWidth
 - uid: DrawnUi.Draw.SkiaLayout.GetStackStructure*
   commentId: Overload:DrawnUi.Draw.SkiaLayout.GetStackStructure
   href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_GetStackStructure

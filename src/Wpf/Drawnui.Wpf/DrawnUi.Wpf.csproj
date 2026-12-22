@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net9.0-windows;net10.0-windows</TargetFrameworks>
+        <TargetFrameworks>net10.0-windows</TargetFrameworks>
+        <!-- the .NET 11 SDK (packing uses it, see nugets/global.json) adds the .NET 11 target -->
+        <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0-windows;net11.0-windows</TargetFrameworks>
         <UseWPF>true</UseWPF>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -27,7 +29,7 @@
             src\Directory.Build.props define ONPLATFORM. In shared code both mean "this is the MAUI
             WinUI head" and select MAUI platform partials (DrawnView.Windows.cs, Super.Windows.cs).
             This head is not one, so both tokens are removed while WINDOWS7_0 and friends stay.
-            The Net and OpenTK heads get the same treatment for free by targeting plain net9.0.
+            The Net and OpenTK heads get the same treatment for free by targeting plain net10.0.
         -->
         <DefineConstants>;$(DefineConstants);</DefineConstants>
         <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
@@ -67,15 +69,15 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AppoMobi.Gestures" Version="3.11.11" />
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.12" />
         <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
         <PackageReference Include="CommonMark.NET" Version="0.15.1" />
         <!-- the DrawnUI Designer agent: flows to apps, its buildTransitive targets attach it to Debug builds only -->
         <PackageReference Include="DrawnUi.Designer.Agent" Version="0.1.0-preview.11" />
         <PackageReference Include="EasyCaching.InMemory" Version="1.9.2" />
         <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.6" />
-        <PackageReference Include="SkiaSharp.HarfBuzz" Version="4.148.0" />
-        <PackageReference Include="SkiaSharp.Skottie" Version="4.148.0" />
+        <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />
         <PackageReference Include="Svg.Skia" Version="4.9.0" />
         <!--
             ANGLE binaries for RenderingMode=Accelerated (Views/SkiaViewAccelerated.Angle.cs). Avalonia's

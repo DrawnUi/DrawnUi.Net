@@ -15,13 +15,9 @@ items:
   fullName: DrawnUi.Views.PopupId
   type: Struct
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: PopupId
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 199
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -53,13 +49,9 @@ items:
   fullName: DrawnUi.Views.PopupId.PopupId(int)
   type: Constructor
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: .ctor
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 199
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -87,13 +79,9 @@ items:
   fullName: DrawnUi.Views.PopupId.Value
   type: Property
   source:
-    remote:
-      path: src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-      branch: net10
-      repo: https://github.com/DrawnUi/DrawnUi.Net.git
     id: Value
-    path: ../src/Shared/DrawnUi/Views/DrawnView.Popups.cs
-    startLine: 199
+    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
