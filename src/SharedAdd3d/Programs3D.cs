@@ -222,6 +222,26 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         return (Locate(vs, "out"), Locate(fs, "in"), decls);
     }
 
+    /// <summary>The defines that build <paramref name="grid"/> taps per side into shaders/shadow.glsl (0 = none: its default).</summary>
+    internal static string ShadowGridDefines(int grid) =>
+        grid is >= 1 and <= 4 ? $"#define DUI_SHADOW_GRID {grid}\n#define DUI_SHADOW_GRID_{grid}\n" : "";
+
+    /// <summary>The text sets its own taps per side (<see cref="ShadowGridDefines"/> above the shadow code, whose own default comes later).</summary>
+    internal static bool HasShadowGrid(string fs)
+    {
+        var at = fs.IndexOf("#define DUI_SHADOW_GRID ", StringComparison.Ordinal);
+        var fallback = fs.IndexOf("#ifndef DUI_SHADOW_GRID", StringComparison.Ordinal);
+        return at >= 0 && (fallback < 0 || at < fallback);
+    }
+
+    /// <summary>The shadow floor's fragment text with <paramref name="grid"/> taps per side (0 = shadow.glsl's default).</summary>
+    internal static string GroundFsOf(int grid) =>
+        grid == 0 ? GroundFs : GroundFs.Replace("#version 300 es", "#version 300 es\n" + ShadowGridDefines(grid).TrimEnd('\n'));
+
+    /// <summary>Taps per side for <paramref name="samples"/> per pixel (1, 4, 9, 16 = 1..4); null = 0, the renderer's default.</summary>
+    internal static int ShadowGridOf(int? samples) =>
+        samples is int n ? (int)MathF.Round(MathF.Sqrt(Add3dSettings.SnapShadowSamples(n))) : 0;
+
     /// <summary>The GL ES vertex and fragment texts of these slots (none: the plain program), and the uniforms the slots declare.</summary>
     internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false, bool mirrorClip = true, bool glSurface = false)
     {
@@ -230,7 +250,7 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
-            fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n");
+            fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");
         // GL and Metal use the instance streams declared by both stages. Vulkan adds
         // this define in its native translator before preprocessing the same sources.
         if (instancing)

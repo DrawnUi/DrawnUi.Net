@@ -211,6 +211,14 @@ public partial class SkiaScene3D
     /// <summary>The ground under the objects showing only their shadows, this dark (0.35 by default, 0 = none).</summary>
     public float GroundShadow { get => _surface?.Shadows.Ground ?? 0.35f; set { Surface.Shadows.Ground = Math.Clamp(value, 0, 1); Update(); } }
 
+    /// <summary>
+    /// Shadow-map samples per pixel: 1 (hard edges), 4, 9 or 16 (softest); other values snap to the nearest. Null (the
+    /// default) follows <see cref="Add3dSettings.ShadowSamples"/>, then the platform's default: 4 on phones, 16 elsewhere.
+    /// More samples give softer shadow edges and cost more on every shaded pixel. 4 and 9 are built ahead, so switching
+    /// between them never waits for a shader.
+    /// </summary>
+    public int? ShadowSamples { get => _surface?.Shadows.Samples; set { Surface.Shadows.Samples = value is int n ? Add3dSettings.SnapShadowSamples(n) : null; Update(); } }
+
     /// <summary>The shadows' edges, 0 hard to 1 very soft (0.5 by default).</summary>
     public float ShadowSoftness { get => _surface?.Shadows.Soft ?? 0.5f; set { Surface.Shadows.Soft = Math.Clamp(value, 0, 1); Update(); } }
 
@@ -393,8 +401,11 @@ public partial class SkiaScene3D
         // goes along an object's tilted up.
         var groundToWorld = GroundToWorld();
         var s = Surface;
-        return Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(box.First)), box.Lo, box.Hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h,
+        var shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(box.First)), box.Lo, box.Hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h,
             s.Shadows.Reach, viewProj);
+        if (shadows != null)
+            shadows.Grid = Programs3D.ShadowGridOf(s.Shadows.Samples ?? Add3dSettings.ShadowSamples);
+        return shadows;
     }
 
     RenderStyle DaylightStyle(float outline, int count, int w, int h, in Matrix4x4 viewProj)

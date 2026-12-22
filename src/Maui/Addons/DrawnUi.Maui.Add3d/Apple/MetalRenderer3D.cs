@@ -389,7 +389,9 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
     readonly Dictionary<Slots, Program> _programs = new();
     readonly Dictionary<Slots, Program> _mirrorPrograms = new();
-    Program _ground;
+    /// <summary>The shadow floor's programs by taps per side (<see cref="Slots.ShadowGrid"/>); [0] = the default filter.</summary>
+    readonly Program[] _grounds = new Program[5];
+    Program _ground => _grounds[0];
     /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
     Program _blob;
     readonly List<FrameBuffer> _frames = new();
@@ -603,6 +605,7 @@ internal sealed unsafe class MetalRenderer3D
         _colorTextures.Clear();
         _programs.Clear();
         _mirrorPrograms.Clear();
+        Array.Clear(_grounds);
         _frames.Clear();
         _envs.Clear();
         _post = null;
@@ -672,7 +675,10 @@ internal sealed unsafe class MetalRenderer3D
 
         // The plain program and the shadow floor's, built on their own threads while the rest is made.
         Start(Slots.Empty);
-        _ground = Build(Programs3D.GroundVs, Programs3D.GroundFs, false, 1);
+        // the floor with the default filter, and with 4 and 9 samples: built ahead, so switching never waits
+        GroundOf(0);
+        GroundOf(Grid(2));
+        GroundOf(Grid(3));
         _blob = Build(Programs3D.BlobVs, Programs3D.BlobFs, false, 1);
         _white = UploadTexture(new Image3D { Width = 1, Height = 1, Rgba = new byte[] { 255, 255, 255, 255 } }, null);
         // A 1 x 1 depth map at the far plane, read where no shadow map is: everything lit.
@@ -783,6 +789,21 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The program of these slots, built (waits for its thread the first time).</summary>
     Program Get(Slots slots, bool mirror = false) => Ready(Start(slots ?? Slots.Empty, mirror));
 
+    /// <summary>Taps per side as a program key: the default filter's own count is 0, so it is never built twice.</summary>
+    static int Grid(int grid) => Taps4 ? (grid == 2 ? 0 : grid) : (grid == 4 ? 0 : grid);
+
+    /// <summary>The shadow floor with this filter (taps per side as <see cref="Grid"/> gives), started on its own thread the first time.</summary>
+    Program GroundOf(int grid) => _grounds[grid] ??= Build(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), false, 1);
+
+    /// <summary>Starts the 4- and 9-sample programs of these slots next to the one drawn, so switching between them never waits for a compile.</summary>
+    void Ahead(Slots slots, bool mirror)
+    {
+        if (slots.Shadows == 0)
+            return;
+        Start(slots.Variant(slots.Skinned, slots.Shadows, Grid(2)), mirror);
+        Start(slots.Variant(slots.Skinned, slots.Shadows, Grid(3)), mirror);
+    }
+
     static Program Ready(Program p)
     {
         if (!p.Built.IsCompleted)
@@ -803,8 +824,9 @@ internal sealed unsafe class MetalRenderer3D
         {
             try
             {
-                if (Taps4)
-                    fs = fs.Replace("#version 300 es", "#version 300 es\n#define DUI_SHADOW_TAPS4");
+                // the default filter here: 4 taps (2 per side), unless the program carries its own count
+                if (Taps4 && !Programs3D.HasShadowGrid(fs))
+                    fs = fs.Replace("#version 300 es", "#version 300 es\n" + Programs3D.ShadowGridDefines(2).TrimEnd('\n'));
                 // The depth pre-pass and the lit pass compute the same position: invariant, or the two pipelines may
                 // compile it differently and the lit pass misses its own depth (speckles).
                 var t = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, MaxJoints).Replace("#version 300 es", "#version 300 es\ninvariant gl_Position;"), fs, CacheDir.Value);
@@ -1484,12 +1506,20 @@ internal sealed unsafe class MetalRenderer3D
         var skins = false;
         for (var o = 0; o < count && !skins; o++)
             skins = items[o].Scene.Skins.Length > 0;
-        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting);
+        var grid = Grid(shadows?.Grid ?? 0);
+        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting, grid);
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
-        var plain = Get(Slots.Empty.Variant(false, casting), style.Mirror != null);
+        var plain = Get(Slots.Empty.Variant(false, casting, grid), style.Mirror != null);
         var baseProgram = Get(slots, style.Mirror != null);
         if (skins)
-            Get(slots.Variant(true, casting), style.Mirror != null);
+            Get(slots.Variant(true, casting, grid), style.Mirror != null);
+        if (casting > 0)
+        {
+            Ahead(Slots.Empty.Variant(false, casting, grid), style.Mirror != null);
+            Ahead(slots, style.Mirror != null);
+            if (skins)
+                Ahead(slots.Variant(true, casting, grid), style.Mirror != null);
+        }
         if (baseProgram.Error != null)
             baseProgram = plain;
         // Models and images first: an upload may commit its own command buffer (mipmaps).
@@ -1511,7 +1541,7 @@ internal sealed unsafe class MetalRenderer3D
                     {
                         Get(slots.With(m.Shaders), style.Mirror != null);
                         if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, casting), style.Mirror != null);
+                            Get(slots.With(m.Shaders).Variant(true, casting, grid), style.Mirror != null);
                         readsImage |= Reads(m.Shaders);
                     }
                 }
@@ -1689,9 +1719,9 @@ internal sealed unsafe class MetalRenderer3D
         }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
-        if (casting > 0 && shadows.Ground > 0)
+        if (casting > 0 && shadows.Ground > 0 && Ready(GroundOf(grid)).Error == null)
         {
-            var g = _ground;
+            var g = GroundOf(grid);
             var vsAt = Push((int)g.T.Blocks[Glsl3D.VsBlock].Size);
             var fsAt = Push((int)g.T.Blocks[Glsl3D.FsBlock].Size);
             var vs = _staging.AsSpan((int)vsAt, (int)g.T.Blocks[Glsl3D.VsBlock].Size);
@@ -2187,12 +2217,12 @@ internal sealed unsafe class MetalRenderer3D
                 if (cut > 0)
                     keyed = keyed.WithCut(true);
                 var skinVariant = skinned && p.Joints.Length > 0;
-                keyed = keyed.Variant(skinVariant, slots.Shadows);
+                keyed = keyed.Variant(skinVariant, slots.Shadows, slots.ShadowGrid);
                 if (keyed != slots)
                 {
                     program = Get(keyed, style.Mirror != null);
                     if (program.Error != null)
-                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows), style.Mirror != null) : plain;
+                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows, slots.ShadowGrid), style.Mirror != null) : plain;
                 }
                 var blend = (material?.Blend ?? false) || program.Blend;
                 if (changed.Hidden || blend != view.Blend)

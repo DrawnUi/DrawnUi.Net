@@ -191,6 +191,14 @@ public partial class SkiaModel3D
     /// <summary>A floor under the model showing only its shadows, this dark (0.35 by default, 0 = none).</summary>
     public float GroundShadow { get => _surface?.Shadows.Ground ?? 0.35f; set { Surface.Shadows.Ground = Math.Clamp(value, 0, 1); Update(); } }
 
+    /// <summary>
+    /// Shadow-map samples per pixel: 1 (hard edges), 4, 9 or 16 (softest); other values snap to the nearest. Null (the
+    /// default) follows <see cref="Add3dSettings.ShadowSamples"/>, then the platform's default: 4 on phones, 16 elsewhere.
+    /// More samples give softer shadow edges and cost more on every shaded pixel. 4 and 9 are built ahead, so switching
+    /// between them never waits for a shader.
+    /// </summary>
+    public int? ShadowSamples { get => _surface?.Shadows.Samples; set { Surface.Shadows.Samples = value is int n ? Add3dSettings.SnapShadowSamples(n) : null; Update(); } }
+
     /// <summary>The shadows' edges, 0 hard to 1 very soft (0.5 by default).</summary>
     public float ShadowSoftness { get => _surface?.Shadows.Soft ?? 0.5f; set { Surface.Shadows.Soft = Math.Clamp(value, 0, 1); Update(); } }
 
@@ -282,6 +290,7 @@ public partial class SkiaModel3D
             Matrix4x4.Invert(field, out var toWorld);
             shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, field), lo, hi, s.Shadows.Soft, s.Shadows.Ground, toWorld, w, h,
                 s.Shadows.Reach, s.Shadows.Reach > 0 ? ViewCamera(w, h) : default);
+            shadows.Grid = Programs3D.ShadowGridOf(s.Shadows.Samples ?? Add3dSettings.ShadowSamples);
         }
         var style = s.Style(this, look, outline, outlineColor, antialias, shadows);
         // The radius as a part of the model's size.

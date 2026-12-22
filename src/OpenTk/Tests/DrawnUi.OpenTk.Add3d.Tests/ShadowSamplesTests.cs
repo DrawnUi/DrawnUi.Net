@@ -19,7 +19,7 @@ public class ShadowSamplesTests
     [InlineData(16, 16)]
     [InlineData(1000, 16)]
     public void Snaps_to_the_nearest_grid(int asked, int used)
-        => Assert.Equal(used, World3DGl.SnapShadowSamples(asked));
+        => Assert.Equal(used, Add3dSettings.SnapShadowSamples(asked));
 
     [Fact]
     public void App_wide_value_snaps_and_null_restores_defaults()

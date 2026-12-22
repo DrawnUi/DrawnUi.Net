@@ -401,6 +401,13 @@ public static class Add3dSettings
     /// <summary>Samples a pixel at most while drawing with bloom.</summary>
     internal static int HdrSamples => _hdrAntialias switch { Antialias3D.Off => 0, Antialias3D.X2 => 2, _ => 4 };
 
+    /// <summary>1, 4, 9 or 16: the n x n tap count nearest to <paramref name="samples"/>.</summary>
+    public static int SnapShadowSamples(int samples)
+    {
+        var side = Math.Clamp((int)MathF.Round(MathF.Sqrt(Math.Max(1, samples))), 1, 4);
+        return side * side;
+    }
+
     static int? _shadowSamples;
 
     /// <summary>
@@ -414,7 +421,7 @@ public static class Add3dSettings
         get => _shadowSamples;
         set
         {
-            var snapped = value is int n ? World3DGl.SnapShadowSamples(n) : (int?)null;
+            var snapped = value is int n ? SnapShadowSamples(n) : (int?)null;
             if (_shadowSamples == snapped)
                 return;
             _shadowSamples = snapped;
@@ -1023,6 +1030,8 @@ internal sealed class Shadows3D
     public int Map;
     /// <summary>Edge softness: the depth map read at 4 x 4 points this many texels apart.</summary>
     public float Soft;
+    /// <summary>Compared taps per side built into the programs that read these maps (1 to 4); 0 = the renderer's default.</summary>
+    public int Grid;
     /// <summary>The floor's darkness under a full shadow (0 = no floor), its corners in field space, field space to world.</summary>
     public float Ground;
     public Vector3[] GroundQuad;
@@ -1170,6 +1179,8 @@ internal struct ShadowSettings
     public float Ground;
     public float Soft;
     public float Reach;
+    /// <summary>Shadow-map samples per pixel the control asks for (1, 4, 9, 16); null follows Add3dSettings.ShadowSamples.</summary>
+    public int? Samples;
 
     public static ShadowSettings Default => new() { Ground = 0.35f, Soft = 0.5f };
 }

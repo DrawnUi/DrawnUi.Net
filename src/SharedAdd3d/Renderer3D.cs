@@ -203,10 +203,8 @@ internal sealed unsafe partial class Renderer3D
     uint _childSampler;
     /// <summary>A 1 x 1 depth texture on the shadow units of surfaces drawn without shadows.</summary>
     uint _noShadow;
-    /// <summary>The floor showing the shadows: its program, vertex array and buffer.</summary>
-    uint _groundProgram, _groundVao, _groundVbo;
-    Uniforms _groundU;
-    int _groundToWorld, _groundDarkness;
+    /// <summary>The floors showing the shadows, one per shadow filter (<see cref="Slots.ShadowGrid"/> 0 to 4): program, vertex array and buffer.</summary>
+    readonly (uint Program, Uniforms U, int ToWorld, int Darkness, uint Vao, uint Vbo)[] _grounds = new (uint, Uniforms, int, int, uint, uint)[5];
     /// <summary>Blob shadows' program (Blobs3D), made the first time a frame has blobs; it draws as the floor does.</summary>
     uint _blobProgram, _blobVao, _blobVbo;
     Uniforms _blobU;
@@ -786,7 +784,27 @@ internal sealed unsafe partial class Renderer3D
         _noShadow = DepthTexture(1);
     }
 
-    void GroundProgram() => (_groundProgram, _groundU, _groundToWorld, _groundDarkness, _groundVao, _groundVbo) = FloorProgram(GroundVs, GroundFs, "u_ground");
+    void GroundProgram(int grid)
+    {
+        if (_grounds[grid].Program == 0)
+            _grounds[grid] = FloorProgram(GroundVs, GroundFsOf(grid), "u_ground");
+    }
+
+    /// <summary>
+    /// Starts the 4- and 9-sample programs of these slots (2 and 3 taps per side) next to the one drawn, so a control or
+    /// the app switching between them never waits for a compile. Only programs reading shadow maps; started once.
+    /// </summary>
+    void Ahead(Slots slots)
+    {
+        if (slots.Shadows == 0)
+            return;
+        for (var grid = 2; grid <= 3; grid++)
+        {
+            var other = slots.Variant(slots.Skinned, slots.Shadows, grid);
+            if (!(_mirrorScene ? _mirrorPrograms : _programs).ContainsKey(other))
+                Start(other, _mirrorScene);
+        }
+    }
 
     void BlobProgram() => (_blobProgram, _blobU, _blobToWorld, _blobZ, _blobVao, _blobVbo) = FloorProgram(BlobVs, BlobFs, "u_blob_z");
 
@@ -1268,16 +1286,25 @@ internal sealed unsafe partial class Renderer3D
         var casters = shadows?.Casters ?? Array.Empty<Caster>();
         // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
         var maps = Math.Min(casters.Length, Shadows3D.MaxCasters);
+        // taps per side; 16 samples (4) is this renderer's default filter, so it keys the same program as 0
+        var grid = shadows?.Grid is int g and not 4 ? g : 0;
         var skins = false;
         for (var o = 0; o < count && !skins; o++)
             skins = items[o].Scene.Skins.Length > 0;
-        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, maps);
+        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, maps, grid);
         _mirrorScene = style.Mirror != null;
         // Every program this draw uses, built now (the first time a set of slots is drawn on this context).
-        var plain = Get(Slots.Empty.Variant(false, maps), _mirrorScene);
+        var plain = Get(Slots.Empty.Variant(false, maps, grid), _mirrorScene);
         var baseProgram = Get(slots, _mirrorScene);
         if (skins)
-            Get(slots.Variant(true, maps), _mirrorScene);
+            Get(slots.Variant(true, maps, grid), _mirrorScene);
+        if (maps > 0)
+        {
+            Ahead(Slots.Empty.Variant(false, maps, grid));
+            Ahead(slots);
+            if (skins)
+                Ahead(slots.Variant(true, maps, grid));
+        }
         if (baseProgram.Error != null)
             baseProgram = plain;
         bool glass = false;
@@ -1311,11 +1338,15 @@ internal sealed unsafe partial class Renderer3D
                     {
                         Get(slots.With(m.Shaders), _mirrorScene);
                         if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, maps), _mirrorScene);
+                            Get(slots.With(m.Shaders).Variant(true, maps, grid), _mirrorScene);
                     }
                 }
-        if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _groundProgram == 0)
-            GroundProgram();
+        if (shadows != null && shadows.Ground > 0 && casters.Length > 0)
+        {
+            GroundProgram(grid);
+            GroundProgram(2);
+            GroundProgram(3);
+        }
         if (style.Blobs is { Corners: > 0 } && _blobProgram == 0)
             BlobProgram();
         for (var o = 0; o < count; o++)
@@ -1466,7 +1497,7 @@ internal sealed unsafe partial class Renderer3D
         {
             var reflection = Get(slots, mirror: true);
             if (reflection.Error != null)
-                reflection = Get(Slots.Empty.Variant(false, maps), mirror: true);
+                reflection = Get(Slots.Empty.Variant(false, maps, grid), mirror: true);
             Gl.glFrontFace(CW);
             new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, reflection, slots) { Mirror = floor }.Run(items, count);
             Gl.glFrontFace(CCW);
@@ -1501,17 +1532,18 @@ internal sealed unsafe partial class Renderer3D
         }
 
         // The floor showing the shadows, over what is drawn, under nothing that stands on it.
-        if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _groundProgram != 0)
+        if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _grounds[grid].Program != 0)
         {
-            Gl.glUseProgram(_groundProgram);
+            var ground = _grounds[grid];
+            Gl.glUseProgram(ground.Program);
             var vp = viewProj;
-            Gl.glUniformMatrix4fv(_groundU.ViewProj, 1, 0, (float*)&vp);
+            Gl.glUniformMatrix4fv(ground.U.ViewProj, 1, 0, (float*)&vp);
             var toWorld = shadows.GroundToWorld;
-            Gl.glUniformMatrix4fv(_groundToWorld, 1, 0, (float*)&toWorld);
-            Gl.glUniform1f(_groundDarkness, shadows.Ground);
-            ShadowUniforms(_groundU, shadows);
-            Gl.glBindVertexArray(_groundVao);
-            Gl.glBindBuffer(ARRAY_BUFFER, _groundVbo);
+            Gl.glUniformMatrix4fv(ground.ToWorld, 1, 0, (float*)&toWorld);
+            Gl.glUniform1f(ground.Darkness, shadows.Ground);
+            ShadowUniforms(ground.U, shadows);
+            Gl.glBindVertexArray(ground.Vao);
+            Gl.glBindBuffer(ARRAY_BUFFER, ground.Vbo);
             fixed (Vector3* quad = shadows.GroundQuad)
                 Gl.glBufferData(ARRAY_BUFFER, 4 * sizeof(Vector3), quad, DYNAMIC_DRAW);
             Gl.glEnable(BLEND);
@@ -2008,7 +2040,7 @@ internal sealed unsafe partial class Renderer3D
             if (cut > 0)
                 keyed = keyed.WithCut(true);
             var skinVariant = skinned && p.Joints.Length > 0;
-            keyed = keyed.Variant(skinVariant, _slots.Shadows);
+            keyed = keyed.Variant(skinVariant, _slots.Shadows, _slots.ShadowGrid);
             if (p.TargetCount > 0)
             {
                 var morph = r.MorphProgram(keyed, r._mirrorScene);
@@ -2022,7 +2054,7 @@ internal sealed unsafe partial class Renderer3D
                     _lastSlots = keyed;
                     _lastProgram = r.Get(keyed, r._mirrorScene);
                     if (_lastProgram.Error != null)
-                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows), r._mirrorScene);
+                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows, _slots.ShadowGrid), r._mirrorScene);
                 }
                 program = _lastProgram;
             }

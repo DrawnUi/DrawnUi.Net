@@ -87,6 +87,11 @@ public class VulkanTranslateTests
                      Slots.Empty.WithLit(true).Variant(false, 1),
                      Slots.Empty.WithLit(true).Variant(true, 2),
                      Slots.Empty.Set(Slot.Color, color).Variant(true, 1),
+                     // the shadow filters: 1, 4, 9 and 16 samples built into the program
+                     Slots.Empty.WithLit(true).Variant(false, 1, 1),
+                     Slots.Empty.WithLit(true).Variant(false, 1, 2),
+                     Slots.Empty.WithLit(true).Variant(false, 2, 3),
+                     Slots.Empty.WithLit(true).Variant(true, 1, 4),
                  })
         {
             var (vs, fs, _) = Programs3D.SlotTexts(slots);
@@ -178,6 +183,20 @@ public class VulkanTranslateTests
         Assert.True(program.Blocks[Glsl3D.FsBlock].TryGet("iResolution", out _));
         CheckShadowPairs(program);
         CheckShadowPairs(Glsl3D.TranslateMsl(Programs3D.GroundVs, Programs3D.GroundFs, null));
+    }
+
+    [Fact]
+    public void Shadow_floor_translates_with_every_filter()
+    {
+        if (!Library.Value)
+            return;
+        for (var grid = 0; grid <= 4; grid++)
+        {
+            var program = Glsl3D.Translate(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), null);
+            Assert.NotEmpty(program.Fs);
+            if (HasMsl)
+                Assert.NotEmpty(Glsl3D.TranslateMsl(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), null).FsMsl);
+        }
     }
 
     static void CheckShadowPairs(Glsl3D.Program program)
