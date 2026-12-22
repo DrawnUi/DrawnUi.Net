@@ -190,4 +190,16 @@ public partial class SkiaScene3D
             if (o.Spatial?.Parent == name)
                 o.Spatial = new Spatial3D { Local = SpatialPlacement(o) };
     }
+
+    /// <summary>Visible and every object it is attached to visible: a hidden parent hides its children, as in DrawnUI for Rust.</summary>
+    bool Shown(Object3D o)
+    {
+        for (var depth = 0; o != null && depth < 64; depth++)
+        {
+            if (!o.Visible)
+                return false;
+            o = o.Spatial?.Parent is { } up && _byName.TryGetValue(up, out var parent) ? parent : null;
+        }
+        return true;
+    }
 }
