@@ -62,4 +62,8 @@
     <None Condition="'$(Add3DWorldOsxArm64)' != ''" Include="$(Add3DWorldOsxArm64)" Pack="true" PackagePath="runtimes/osx-arm64/native/libdrawnui_add3d.dylib" Visible="false" />
     <None Condition="'$(Add3DWorldOsxX64)' != ''" Include="$(Add3DWorldOsxX64)" Pack="true" PackagePath="runtimes/osx-x64/native/libdrawnui_add3d.dylib" Visible="false" />
   </ItemGroup>
+  <!-- Linux desktop (OpenTK): World3D on the window's OpenGL 3.3+ core context, GLX or EGL. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'DrawnUi.OpenTk.Add3d'">
+    <None Condition="'$(Add3DWorldLinuxX64)' != ''" Include="$(Add3DWorldLinuxX64)" Pack="true" PackagePath="runtimes/linux-x64/native/libdrawnui_add3d.so" Visible="false" />
+  </ItemGroup>
 </Project>

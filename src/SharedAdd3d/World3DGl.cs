@@ -932,8 +932,8 @@ public sealed unsafe class World3DGl : IDisposable
     public World3DGl(GRContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        if ((!OperatingSystem.IsWindows() && !OperatingSystem.IsBrowser() && !OperatingSystem.IsMacOS()) || context.Backend != GRBackend.OpenGL)
-            throw new PlatformNotSupportedException("World3DGl requires Windows or macOS OpenGL, or browser WebGL2.");
+        if ((!OperatingSystem.IsWindows() && !OperatingSystem.IsBrowser() && !OperatingSystem.IsMacOS() && !OperatingSystem.IsLinux()) || context.Backend != GRBackend.OpenGL)
+            throw new PlatformNotSupportedException("World3DGl requires Windows, macOS or Linux OpenGL, or browser WebGL2.");
         _context = context;
 #if WPF || (WINDOWS && !OPENTK)
         _id = dui_world_create_angle_v1();
