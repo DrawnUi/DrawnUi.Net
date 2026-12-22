@@ -81,5 +81,51 @@ public class WorldMaterialTests
         Assert.Throws<ArgumentException>(() => world.SetUniform(0, "greenAmount", float.NaN));
         Assert.Throws<ArgumentException>(() => world.SetMaterialHooks(7, "#define MATERIAL_DECAL"));
     }
+
+    [Fact]
+    public void Cutout_foliage_keeps_its_coverage_far_away()
+    {
+        const int size = 256;
+        using var window = Window(size);
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        // Leaves: a white color map and a separate opacity map with 25% of its texels opaque, scattered as leaves are.
+        byte[] Png(Func<int, int, byte> value)
+        {
+            using var bitmap = new SKBitmap(256, 256, SKColorType.Rgba8888, SKAlphaType.Opaque);
+            for (int y = 0; y < 256; y++)
+            for (int x = 0; x < 256; x++)
+            {
+                byte v = value(x, y);
+                bitmap.SetPixel(x, y, new SKColor(v, v, v));
+            }
+            using var data = bitmap.Encode(SKEncodedImageFormat.Png, 100);
+            return data.ToArray();
+        }
+        var leaves = Texture3D.DecodeWithAlpha(Png((_, _) => 255), Png((x, y) => (uint)((x * 73856093) ^ (y * 19349663)) * 2654435761u % 100 < 25 ? (byte)255 : (byte)0));
+
+        Assert.Equal(0, world.Add(Mesh3D.Cuboid(2, 2, .01f), new Vector3(1, 0, 0)));
+        world.SetMap(0, World3DGl.Map.Base, leaves);
+        world.SetSurface(0, alphaCutoff: .5f, doubleSided: true, unlit: true);
+        Matrix4x4[] transforms = [Matrix4x4.Identity];
+
+        double Covered(float distance, int half)
+        {
+            var rgba = Read(world, size, new Camera3D(new Vector3(0, 0, distance), Vector3.Zero, 45, .1f, 100), transforms);
+            int hit = 0;
+            for (int y = size / 2 - half; y < size / 2 + half; y++)
+            for (int x = size / 2 - half; x < size / 2 + half; x++)
+            {
+                int i = (y * size + x) * 4;
+                if (rgba[i] > 100 && rgba[i + 1] < 60) hit++;
+            }
+            return hit / (4.0 * half * half);
+        }
+        // Near: the base level, a quarter of the quad. Far (texture minified ~10x, mip level ~3): averaged alpha is
+        // 0.25, under the 0.5 cutoff, so without coverage-preserving mipmaps the leaves would vanish.
+        double near = Covered(3, 60), far = Covered(26, 8);
+        Assert.InRange(near, .15, .60);
+        Assert.True(far > .10 && far < .60, $"near {near:F3}, far {far:F3}");
+    }
 }
 #endif
