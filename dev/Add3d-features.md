@@ -16,7 +16,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Feature | Stage | Rust | C# | Evidence and limits |
 |---|---|---|---|---|
 | Scene construction | Alpha | World3D, Mesh3D | SkiaWorld3D, World3DGl.Add | Coast and Isles. Upload geometry once and update poses. |
-| Node hierarchy | Alpha | World3D.add, group, set_parent | World3DGl.SetParent | Register parent first. Isles hull carries child meshes. Checked on WPF, Blazor, BV8800 Vulkan, M1, Catalyst, iOS Simulator and iPhone 16 Pro. Transform-only groups still Rust-only. |
+| Node hierarchy | Alpha | World3D.add, group, set_parent | World3DGl.SetParent, AddGroup | Register parent first. Isles hull carries child meshes. Checked on WPF, Blazor, BV8800 Vulkan, M1, Catalyst, iOS Simulator and iPhone 16 Pro. C# transform-only groups (dui_world_group_v1): OpenTK GL test on add3d-one-native; other hosts not run yet. |
 | Camera | Alpha | Camera3D | SkiaWorld3D.Camera | Perspective on both. Do not assume all Rust projection options are exposed. |
 | Horizontal mirror visibility | Local | WorldFeatures3D::SEA_MIRROR, active_mirror | WorldFeatures3D.SeaMirror, MirrorY, SetReflected, MirrorBatches | Retains target while hidden. Independent of selective planar. Historical mask 262143 preserves mirror. OpenTK Christmas 36 → 0 → 36 mirror batches. Android ARM64 and WebAssembly exports verified, runtime checks pending. Metal untested. |
 | MSAA ceiling | Local | World3D.msaa_samples | SkiaWorld3D.MsaaSamples, World3DGl.MsaaSamples | 2 or 4, off overrides. Requires matching bridge after pre3. Local pre3.msaa.2 WPF and .NET 10 Blazor runtime passed. Chrome confirmed 2x color and depth. Metal and Android runtime pending. |
@@ -32,7 +32,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Physical surfaces | Alpha | Material3D | SetSurface, SetMap, SetTint | Metal and roughness maps, normals and material tint. |
 | Layered clear coat | Alpha | set_clearcoat | Add parameters coat, coatRoughness | Coast paint and WPF smoke. Scalar layer. |
 | Environment maps | Alpha | environment_hdr | SetEnvironmentHdr, SetEnvironmentLight | HDR environment separate from moving local reflections. |
-| Local zones and reflected strips | Alpha | set_local_environment, ReflectedStrip | — | Transition and strip controls need C# equivalents. Tunnel geometry belongs to Coast. |
+| Local zones and reflected strips | Alpha | set_local_environment, ReflectedStrip | World3DGl.SetLocalEnvironment, LocalEnvironment3D, ReflectedStrip3D | GL and WebGL2 only in both engines; Vulkan and Metal ignore it. C# OpenTK GL test on add3d-one-native. Tunnel geometry belongs to Coast. |
 | Reflection probes | Alpha | set_reflection_probe | SetProbe | Budgeted cube faces. Probe approximation does not guarantee correct per-object reflection. |
 | Planar reflection | Alpha | set_planar_reflection | SetPlane | Selected geometry on horizontal plane. Separate Rust sea mirror uses mirror_y. |
 | Screen-space reflections | Alpha | screen_reflections | ScreenReflections, SetReceiver | Wet road in Coast. Depends on visible depth and screen coverage. No hidden-object guarantee. |
@@ -45,10 +45,10 @@ Use this register to answer what exists, where it works and what is missing. For
 | Camera and object blur | Alpha | shutter, set_object_motion | SetShutter, SetObjectMotion, ResetMotionHistory | Reset on cuts. Coast passing car verified on WebGL2. Custom wing path excluded in that test. |
 | Rain | Alpha | Rain3D, add_rain | AddRain, SetRainState | Rain field. Road ripples and paint deposits are separate sample effects. |
 | Particle emitters | Alpha | ParticleSystem3D | AddParticles, SetParticleState | Coast spray, sparks and smoke. Isles spray. GPU particles do not imply fluid simulation. |
-| Ribbons and trails | Alpha | World3D.ribbon | — | Tapered world-space strips. Separate from Model/Scene lines. |
-| Terrain scatter | Alpha | Scatter2D | Scatter2D | Repeatable placement and exclusion filters. App owns terrain and species. |
-| Cutout foliage | Alpha | decode_with_alpha, with_alpha_coverage | — | Coast woodland masks and coverage mipmaps. Check backend shadow quality and wind separately. |
-| Material hooks and UV decals | Alpha | MATERIAL_DECAL, MATERIAL_SURFACE | SetMaterialHooks, SetUniform, Map.Decal | Coast graphics and deposits. Arbitrary projected decals are separate scope. |
+| Ribbons and trails | Alpha | World3D.ribbon | World3DGl.AddRibbon, UpdateRibbon | Tapered strips, double-sided. C# OpenTK GL test on add3d-one-native; Vulkan, Metal and browser not run for C#. Separate from Model/Scene lines. |
+| Terrain scatter | Alpha | Scatter2D | Scatter2D, ScatterPoint | Same points as Rust for the same seed (85b9c211c). Repeatable placement and exclusion filters. App owns terrain and species. |
+| Cutout foliage | Alpha | decode_with_alpha, with_alpha_coverage | Texture3D.DecodeWithAlpha, SetSurface alphaCutoff | Coast woodland masks and coverage mipmaps. C# far-coverage test on add3d-one-native (761bb3e5b). Check backend shadow quality and wind separately. |
+| Material hooks and UV decals | Alpha | MATERIAL_DECAL, MATERIAL_SURFACE | World3DGl.SetMaterialHooks, SetUniform, Map.Decal | Coast graphics and deposits. C# tests on add3d-one-native (1569cc0df). Arbitrary projected decals are separate scope. |
 
 ## Model and Scene
 
@@ -61,7 +61,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Clear coat | Alpha | set_material_clearcoat | SetMaterialClearcoat | Product lacquer. Scalar strength and roughness. |
 | Brushed finish | Alpha | set_material_anisotropy | SetMaterialAnisotropy | Scalar strength and rotation. No general direction texture claim. |
 | Thin glass | Alpha | set_material_transmission | SetMaterialTransmission | Screen copy and refraction. No nested glass or water simulation guarantee. |
-| Selection outline | Alpha | set_selection_outline | — | Rust object or part targeting covered by tests. Global outline does not establish C# selected-part support. |
+| Selection outline | Alpha | set_selection_outline | SkiaScene3D.SetSelectionOutline | Object or part targeting in both engines. C# OpenTK GL test; Vulkan and Metal code in 4e637c896, compiled at integration, not run on device. |
 | Depth of field and custom passes | Alpha | set_depth_of_field, set_post_chain | DepthOfField, PostChain3D | Atelier desktop and web. Check specific pass inputs and backend. |
 | Material shaders | Alpha | set_material_color_shader | SetMaterialColorShader | Shared shader hooks. Verify translation and runtime separately. |
 | Animated shape keys and clip posing | Alpha | glTF morph animation | PoseAt | GL and WebGL2 evidence. Up to 8 morph targets on documented path. |
