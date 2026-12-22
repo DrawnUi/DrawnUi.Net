@@ -49,14 +49,6 @@ public class DrawnUiWindow : GameWindow
     /// </summary>
     public Canvas Canvas => _canvas;
 
-    /// <summary>
-    /// Screen sync in <see cref="UpdateModeType.Constant"/>, read when the window loads. On (default): every frame waits
-    /// for the refresh, so a frame slower than one refresh waits for the next one (59 Hz: 45 fps for 14.5 ms frames).
-    /// Adaptive: a frame on time waits, a late one is shown at once (no halving; a rare tear line on late frames),
-    /// falls back to On where the driver has no adaptive sync. Off: no waiting, frames as fast as the GPU goes, with tearing.
-    /// </summary>
-    public VSyncMode ConstantVSync { get; set; } = VSyncMode.On;
-
     public DrawnUiWindow(GameWindowSettings gameSettings, NativeWindowSettings nativeSettings, Canvas canvas)
         : base(gameSettings, HideUntilCentered(nativeSettings))
     {
@@ -176,9 +168,8 @@ public class DrawnUiWindow : GameWindow
         if (UpdateMode == UpdateModeType.Constant)
         {
             // VSync paces the frames; where the driver ignores it (WSLg's software GL) the window paces them itself.
-            VSync = ConstantVSync;
-            // Off: frames as fast as the GPU goes, no pacing (it would hold them on the refresh grid again).
-            _pacing = ConstantVSync == VSyncMode.Off ? null : new FramePacing(refreshRate, alwaysOn: false);
+            VSync = VSyncMode.On;
+            _pacing = new FramePacing(refreshRate, alwaysOn: false);
             Super.EnsureFrameLoopStarted(); // Super.OnFrame ticks every frame, as on every head
         }
         else
