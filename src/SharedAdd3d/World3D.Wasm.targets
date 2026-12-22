@@ -17,4 +17,11 @@
     <WasmOptConfigurationFlags Include="--translate-to-exnref;--emit-exnref" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))" />
     <TrimmerRootAssembly Include="SkiaSharp" />
   </ItemGroup>
+  <!-- The browser runtime binds a DllImport to the native file of the same name: DrawnUi.Audio's
+       [DllImport("drawnui_audio_decode")] must resolve into this archive. -->
+  <Target Name="_DrawnUiWorldAudioModule" BeforeTargets="_GenerateManagedToNative" Condition="'$(_DrawnUiLinkWorld)' == 'true'">
+    <ItemGroup>
+      <_WasmPInvokeModules Include="drawnui_audio_decode" />
+    </ItemGroup>
+  </Target>
 </Project>
