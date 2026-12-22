@@ -125,6 +125,12 @@ public sealed unsafe class World3DGl : IDisposable
 #else
     static extern ulong dui_world_create_v1();
 #endif
+#if OPENTK
+    // The OpenTK window draws through ANGLE on Windows by default (DrawnUiWindow.Backend), desktop OpenGL otherwise.
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern ulong dui_world_create_angle_v1();
+#endif
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
@@ -916,6 +922,10 @@ public sealed unsafe class World3DGl : IDisposable
         if (_id == 0) throw new PlatformNotSupportedException("World3D requires current ANGLE ES 3 context.");
 #else
         _id = dui_world_create_v1();
+#if OPENTK
+        if (_id == 0 && OperatingSystem.IsWindows())
+            _id = dui_world_create_angle_v1();
+#endif
 #endif
         if (_id == 0) throw new InvalidOperationException("No current OpenGL context.");
     }
