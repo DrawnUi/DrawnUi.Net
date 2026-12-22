@@ -399,6 +399,36 @@ public sealed unsafe class World3DGl : IDisposable
     }
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_shadow_samples_v1(ulong id, uint samples);
+
+    int? _shadowSamples;
+    /// <summary>
+    /// Compared shadow-map taps per pixel: 1 (hard edge), 4, 9 or 16 (softest); other values snap to the nearest one.
+    /// Null keeps the default, 4. Fewer taps cost less on every lit pixel that receives shadows. Same as DrawnUI for
+    /// Rust's World3D <c>shadow_samples</c>.
+    /// </summary>
+    public int? ShadowSamples
+    {
+        get => _shadowSamples;
+        set
+        {
+            Check();
+            var snapped = value is int n ? SnapShadowSamples(n) : (int?)null;
+            if (snapped == _shadowSamples) return;
+            if (dui_world_shadow_samples_v1(_id, (uint)(snapped ?? 4)) == 0)
+                throw new InvalidOperationException("World3D shadow samples update failed.");
+            _shadowSamples = snapped;
+        }
+    }
+
+    /// <summary>1, 4, 9 or 16: the n x n tap count nearest to <paramref name="samples"/>.</summary>
+    public static int SnapShadowSamples(int samples)
+    {
+        var side = Math.Clamp((int)MathF.Round(MathF.Sqrt(Math.Max(1, samples))), 1, 4);
+        return side * side;
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_points_v1(ulong id, PointLight3D* lights, int count);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_glow_v1(ulong id, int parent, float* settings);
