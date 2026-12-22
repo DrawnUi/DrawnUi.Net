@@ -190,7 +190,7 @@ world.SetVisible(flock, false); // hides every bird
 # [Rust](#tab/rust)
 
 ```rust
-let flock = world.group();
+let flock = world.group(None, Mat4::IDENTITY);
 world.set_parent(bird, Some(flock));
 ```
 
@@ -211,7 +211,9 @@ world.UpdateRibbon(marks, points, normal: Vector3.UnitY, tailWidth: .1f, headWid
 
 ```rust
 let mut strip = world.ribbon(64);
-strip.update(&points, Vec3::Y, 0.1, 0.3);
+world.add(None, strip.mesh(), material, Mat4::IDENTITY);
+// each frame
+strip.update(&mut world, &points, Vec3::Y, [0.1, 0.3]);
 ```
 
 ---
@@ -233,7 +235,10 @@ world.SetLocalEnvironment(null); // back to the open sky
 # [Rust](#tab/rust)
 
 ```rust
-world.set_local_environment(Some(LocalEnvironment { /* center, size, fade, ground, sky, strips */ ..zone }));
+let mut zone = LocalEnvironment::new(center, half_size, fade, ground, sky)?;
+zone.set_strip(0, Some(ReflectedStrip::new(strip_center, half_u, half_v, radiance)?))?;
+world.set_local_environment(Some(zone));
+world.set_local_environment(None); // back to the open sky
 ```
 
 ---
@@ -252,7 +257,8 @@ scene.SetSelectionOutline(null, null, 0, Colors.Transparent); // back to the lay
 # [Rust](#tab/rust)
 
 ```rust
-scene.set_selection_outline(Some((car, Some(door_left))), 3.0, Color::ORANGE);
+scene.set_selection_outline(Some(("car", Some("door_left"))), 3.0, Color::ORANGE);
+scene.set_selection_outline(None, 0.0, Color::BLACK); // back to the layer's own outline
 ```
 
 ---
@@ -292,8 +298,9 @@ world.SetSurface(leafMaterial, alphaCutoff: .39f);
 # [Rust](#tab/rust)
 
 ```rust
-let leaves = decode_with_alpha(&color_bytes, &mask_bytes)?;
-// material: .with_alpha_coverage(0.39)
+let leaves = Texture::decode_with_alpha(color_jpg, mask_jpg, false)
+    .ok_or("bad images")?
+    .with_alpha_coverage(0.39);
 ```
 
 ---
@@ -307,6 +314,13 @@ Place trees, rocks or grass so they look natural: never too close together, neve
 ```csharp
 var points = new Scatter2D(seed: 7, min, max, minSpacing: 2f)
     .Generate(attempts: 500, p => !IsOnRoad(p));
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let points = Scatter2D::new(7, [-100., -50.], [100., 50.], 2.0)?
+    .generate(500, |p| !is_on_road(p));
 ```
 
 ---
