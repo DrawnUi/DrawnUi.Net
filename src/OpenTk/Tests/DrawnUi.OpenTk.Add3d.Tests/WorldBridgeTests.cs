@@ -153,11 +153,17 @@ public class WorldBridgeTests
             var result = world.Stats;
             Assert.Equal(-.25f, world.MirrorY);
             Assert.Equal(!mask.HasFlag(WorldFeatures3D.SeaMirror), world.MirrorBatches > 0);
-            Assert.True(result.ShadowBatches > 0);
             Assert.Equal(!mask.HasFlag(WorldFeatures3D.Ssr), result.ScreenBatches > 0);
             Assert.Equal((mask & (WorldFeatures3D.Planar | WorldFeatures3D.Ssr)) == 0, result.PlanarBatches > 0);
             Assert.Equal(!mask.HasFlag(WorldFeatures3D.Probes), result.ProbeFaces > 0);
         }
+        // A still sun over still casters keeps last frame's shadow map; a moved caster redraws it.
+        world.Render(480,320,camera,scene,screenReflections:true);
+        world.Render(480,320,camera,scene,screenReflections:true);
+        Assert.Equal(0UL, world.Stats.ShadowBatches);
+        for (int i = 0; i < scene.Length; i++) scene[i] *= Matrix4x4.CreateTranslation(.01f, 0, 0);
+        world.Render(480,320,camera,scene,screenReflections:true);
+        Assert.True(world.Stats.ShadowBatches > 0);
         world.MirrorY = null;
         world.ResetMotionHistory();
         world.SetShutter(0);
