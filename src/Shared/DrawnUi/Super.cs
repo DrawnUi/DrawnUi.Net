@@ -110,6 +110,14 @@ public partial class Super
         return screenPixels > 0 ? screenPixels * 4 * 12 : 0;
     }
 
+    /// <summary>
+    /// False: windows that draw every frame (UpdateMode Constant) present without waiting for the screen's refresh, so a
+    /// frame slower than one refresh is not held for the next one (3D apps). Frames tear. Set at startup, before the
+    /// window opens. Where the platform cannot present unsynced (browsers, iOS, WPF, MAUI Windows) it does nothing.
+    /// Today: the OpenTK head (DrawnUiWindow.ConstantVSync follows it unless set).
+    /// </summary>
+    public static bool ScreenSync { get; set; } = true;
+
     private static int _maxFps;
 
     /// <summary>

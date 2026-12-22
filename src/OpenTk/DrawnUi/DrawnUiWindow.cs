@@ -53,9 +53,15 @@ public class DrawnUiWindow : GameWindow
     /// Screen sync in <see cref="UpdateModeType.Constant"/>, read when the window loads. On (default): every frame waits
     /// for the refresh, so a frame slower than one refresh waits for the next one (59 Hz: 45 fps for 14.5 ms frames).
     /// Adaptive: a frame on time waits, a late one is shown at once (no halving; a rare tear line on late frames),
-    /// done by the window itself, on every driver. Off: no waiting, frames as fast as the GPU goes, with tearing.
+    /// done by the window itself, on every driver. Off: no waiting, frames as fast as the GPU goes, with tearing. Unset: follows Super.ScreenSync.
     /// </summary>
-    public VSyncMode ConstantVSync { get; set; } = VSyncMode.On;
+    public VSyncMode ConstantVSync
+    {
+        get => _constantVSync ?? (Super.ScreenSync ? VSyncMode.On : VSyncMode.Off);
+        set => _constantVSync = value;
+    }
+
+    private VSyncMode? _constantVSync;
 
     private long _adaptivePeriod, _lastSwap, _swapInterval;
     private bool _swapNoWait;
