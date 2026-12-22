@@ -66,6 +66,8 @@ public partial class GalleryPage
     readonly SkiaShape[] _pins = new SkiaShape[Hotspots.Length];
     readonly Button3D[] _sourceButtons = new Button3D[Sources.Length];
     readonly SkiaShape[] _swatches = new SkiaShape[Fabrics.Length];
+    static readonly int?[] ShadowSampleChoices = { null, 1, 4, 9, 16 };
+    readonly Button3D[] _sampleButtons = new Button3D[ShadowSampleChoices.Length];
     int _fabric = -1, _openSpot = -1;
     Source _source;
 
@@ -169,6 +171,21 @@ public partial class GalleryPage
                             },
                             // Shadows and a polished floor under the sofa: off from the start.
                             Toggle("Shadows", "The sofa casts shadows on itself and the floor", on => _shadows = on),
+                            // shadow edge quality for every 3D view of the app (Add3dSettings.ShadowSamples): Auto = the device's default
+                            PanelLabel("SHADOW SAMPLES"),
+                            new SkiaWrap
+                            {
+                                Spacing = 5,
+                                AccessibilityRole = Aria.RoleRadioGroup,
+                                AccessibilityLabel = "Shadow samples in every 3D view",
+                                Children = ShadowSampleChoices.Select((n, i) => (SkiaControl)new Button3D(n?.ToString() ?? "Auto", i == 0 ? Theme.Accent : Theme.Quiet, n == null ? -1 : 34)
+                                    {
+                                        AccessibilityRole = Aria.RoleRadio,
+                                        AccessibilityIsPressed = i == 0,
+                                    }
+                                    .Assign(out _sampleButtons[i])
+                                    .OnTapped(_ => SetShadowSamples(i))).ToList(),
+                            },
                             Toggle("Mirror floor", "The sofa stands on a polished floor", on => _mirror = on),
                             new Button3D("Reset view", Theme.Quiet, 140) { AccessibilityHint = "Turns the sofa back to the front" }
                                 .OnTapped(_ => _viewer?.ResetView()),
@@ -402,6 +419,16 @@ public partial class GalleryPage
         sofa.SetMaterialRoughness("upholstery", Fabrics[_fabric].Roughness);
         sofa.Shadows = _shadows;
         sofa.MirrorFloor = _mirror ? new MirrorFloor() : null;
+    }
+
+    void SetShadowSamples(int index)
+    {
+        Add3dSettings.ShadowSamples = ShadowSampleChoices[index];
+        for (var i = 0; i < _sampleButtons.Length; i++)
+        {
+            _sampleButtons[i].Fill = i == index ? Theme.Accent : Theme.Quiet;
+            _sampleButtons[i].AccessibilityIsPressed = i == index;
+        }
     }
 
     /// <summary>The sofa standing on a polished floor that mirrors it.</summary>
