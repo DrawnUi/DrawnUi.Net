@@ -596,7 +596,44 @@ public sealed unsafe class World3DGl : IDisposable
             throw new ArgumentException("Expected a renderable material group.", nameof(index));
     }
 
-    public enum Map { Base, Normal, MetalRoughness, AmbientOcclusion, Emissive, Wear }
+    /// <summary>Material image slots. Decal is drawn over the base color by its alpha, in the mesh's own UVs.</summary>
+    public enum Map { Base, Normal, MetalRoughness, AmbientOcclusion, Emissive, Wear, Decal }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_hooks_v1(ulong id, int index, byte* utf8, int length);
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_uniform_v1(ulong id, int index, byte* name, int nameLength, float* values, int count);
+
+    /// <summary>
+    /// GLSL hooks for one material group, placed before the standard fragment stage (DrawnUI for Rust: a material
+    /// fragment built the same way). <c>#define MATERIAL_DECAL</c> with
+    /// <c>vec4 materialDecal(vec2 uv, vec4 filtered)</c> changes the decal color before it is blended over the base;
+    /// <c>#define MATERIAL_SURFACE</c> with
+    /// <c>void materialSurface(vec3 pos, vec2 uv, vec4 attr, vec4 instance, inout vec3 albedo, inout vec3 n, inout vec3 coat)</c>
+    /// changes color and normals before lighting. Declare the hooks' own uniforms there and set them with
+    /// <see cref="SetUniform"/>. Null or empty restores the standard stage. Each distinct source is compiled once and kept.
+    /// </summary>
+    public void SetMaterialHooks(int index, string glsl)
+    {
+        Check();
+        var bytes = string.IsNullOrEmpty(glsl) ? [] : System.Text.Encoding.UTF8.GetBytes(glsl);
+        fixed (byte* p = bytes)
+            if (dui_world_hooks_v1(_id, index, p, bytes.Length) == 0)
+                throw new ArgumentException("Invalid group or hook source.");
+    }
+
+    /// <summary>Set a float, vec2, vec3 or vec4 uniform (1 to 4 values) declared by <see cref="SetMaterialHooks"/>.</summary>
+    public void SetUniform(int index, string name, params ReadOnlySpan<float> values)
+    {
+        Check();
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        var bytes = System.Text.Encoding.UTF8.GetBytes(name);
+        fixed (byte* n = bytes)
+        fixed (float* v = values)
+            if (dui_world_uniform_v1(_id, index, n, bytes.Length, v, values.Length) == 0)
+                throw new ArgumentException("Invalid group, name or 1 to 4 finite values.");
+    }
 
     /// <summary>Copy RGBA once per material group. Replacements must preserve dimensions and wrapping.</summary>
     public void SetMap(int index, Map slot, Texture3D texture, bool repeat = true)

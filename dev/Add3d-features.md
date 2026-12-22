@@ -48,7 +48,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Ribbons and trails | Alpha | World3D.ribbon | — | Tapered world-space strips. Separate from Model/Scene lines. |
 | Terrain scatter | Alpha | Scatter2D | Scatter2D | Repeatable placement and exclusion filters. App owns terrain and species. |
 | Cutout foliage | Alpha | decode_with_alpha, with_alpha_coverage | — | Coast woodland masks and coverage mipmaps. Check backend shadow quality and wind separately. |
-| Material hooks and UV decals | Alpha | MATERIAL_DECAL, MATERIAL_SURFACE | — | Coast graphics and deposits. Arbitrary projected decals are separate scope. |
+| Material hooks and UV decals | Alpha | MATERIAL_DECAL, MATERIAL_SURFACE | SetMaterialHooks, SetUniform, Map.Decal | Coast graphics and deposits. Arbitrary projected decals are separate scope. |
 
 ## Model and Scene
 
