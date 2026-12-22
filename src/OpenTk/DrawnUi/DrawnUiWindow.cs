@@ -57,7 +57,7 @@ public class DrawnUiWindow : GameWindow
     /// </summary>
     public VSyncMode ConstantVSync { get; set; } = VSyncMode.On;
 
-    private long _adaptivePeriod, _lastSwap;
+    private long _adaptivePeriod, _lastSwap, _swapInterval;
     private bool _swapNoWait;
 
     public DrawnUiWindow(GameWindowSettings gameSettings, NativeWindowSettings nativeSettings, Canvas canvas)
@@ -464,9 +464,9 @@ public class DrawnUiWindow : GameWindow
 
         if (_adaptivePeriod > 0)
         {
-            // a frame that took longer than one refresh is shown at once instead of waiting for the next one
-            var now = Stopwatch.GetTimestamp();
-            var late = _lastSwap != 0 && now - _lastSwap > _adaptivePeriod;
+            // the last frame missed its refresh (swap to swap over 1.25 refreshes: late on the CPU or the GPU), so this one
+            // is shown at once instead of waiting a whole refresh more
+            var late = _swapInterval > _adaptivePeriod * 5 / 4;
             if (late != _swapNoWait)
             {
                 GLFW.SwapInterval(late ? 0 : 1);
@@ -475,7 +475,9 @@ public class DrawnUiWindow : GameWindow
         }
 
         SwapBuffers();
-        _lastSwap = Stopwatch.GetTimestamp();
+        var swapped = Stopwatch.GetTimestamp();
+        _swapInterval = _lastSwap == 0 ? 0 : swapped - _lastSwap;
+        _lastSwap = swapped;
 
         if (!_firstFrameDone)
         {
