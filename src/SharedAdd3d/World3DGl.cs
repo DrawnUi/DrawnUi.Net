@@ -404,7 +404,7 @@ public sealed unsafe class World3DGl : IDisposable
     int? _shadowSamples;
     /// <summary>
     /// Compared shadow-map taps per pixel: 1 (hard edge), 4, 9 or 16 (softest); other values snap to the nearest one.
-    /// Null keeps the default, 4. Fewer taps cost less on every lit pixel that receives shadows. Same as DrawnUI for
+    /// Null keeps the default, 4 (0 to the native side). Fewer taps cost less on every lit pixel that receives shadows. Same as DrawnUI for
     /// Rust's World3D <c>shadow_samples</c>.
     /// </summary>
     public int? ShadowSamples
@@ -415,7 +415,7 @@ public sealed unsafe class World3DGl : IDisposable
             Check();
             var snapped = value is int n ? SnapShadowSamples(n) : (int?)null;
             if (snapped == _shadowSamples) return;
-            if (dui_world_shadow_samples_v1(_id, (uint)(snapped ?? 4)) == 0)
+            if (dui_world_shadow_samples_v1(_id, (uint)(snapped ?? 0)) == 0)
                 throw new InvalidOperationException("World3D shadow samples update failed.");
             _shadowSamples = snapped;
         }
