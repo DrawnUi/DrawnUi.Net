@@ -38,6 +38,14 @@ public class WorldBridgeTests
             host.Render();
             Assert.Equal(scene.DisabledFeatures, scene.World.DisabledFeatures);
             Assert.Equal(scene.MirrorY, scene.World.MirrorY);
+            // shadow samples reach the native world (dui_world_shadow_samples_v1), each count draws
+            foreach (var samples in new int?[] { 1, 9, 16, null })
+            {
+                scene.ShadowSamples = samples;
+                scene.Update();
+                Assert.True(host.Render());
+                Assert.Equal(samples, scene.World.ShadowSamples);
+            }
             scene.MirrorY = null;
             scene.DisabledFeatures = WorldFeatures3D.None;
             scene.Update();

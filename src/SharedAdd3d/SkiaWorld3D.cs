@@ -98,6 +98,8 @@ public class SkiaWorld3D : SkiaControl
     /// <summary>Horizontal capture height. Exclude SeaMirror to hide temporarily without losing configured height.</summary>
     public float? MirrorY { get; set; }
     bool appliedVisibility, appliedFeatures, appliedMirror;
+    int? refusedShadowSamples;
+    bool shadowRefused;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
     public float? VisibilityDistance { get; set; }
     /// <summary>
@@ -166,7 +168,19 @@ public class SkiaWorld3D : SkiaControl
             world.CancelShaderWarmup();
             return true;
         }
-        var status=world.PollShaderWarmup(width,height,Camera,Transforms,SimulationTime??0,Msaa,ScreenReflections);
+        WorldShaderWarmup status;
+        try
+        {
+            status=world.PollShaderWarmup(width,height,Camera,Transforms,SimulationTime??0,Msaa,ScreenReflections);
+        }
+        catch(InvalidOperationException e)
+        {
+            // warm-up failed: the task reports it, the world draws on and builds its programs when they are drawn
+            Super.Log($"[SkiaWorld3D] {e.Message}");
+            ClearWarmup();
+            job.TrySetException(e);
+            return true;
+        }
         observer?.Report(status);
         if(!status.Complete){Update();return false;}
         ClearWarmup();
@@ -249,6 +263,7 @@ public class SkiaWorld3D : SkiaControl
             catch { next.Dispose(); throw; }
             World = next;
             appliedVisibility = appliedFeatures = appliedMirror = false;
+            shadowRefused = false;
             context = gr;
             start = frameTimeNanos;
             lastSample = 0;
@@ -272,8 +287,20 @@ public class SkiaWorld3D : SkiaControl
             appliedVisibility = VisibilityDistance.HasValue;
         }
         var shadowSamples = ShadowSamples ?? Add3dSettings.ShadowSamples;
-        if (shadowSamples.HasValue || World.ShadowSamples.HasValue)
-            World.ShadowSamples = shadowSamples;
+        if ((shadowSamples.HasValue || World.ShadowSamples.HasValue) && shadowSamples != World.ShadowSamples && !(shadowRefused && shadowSamples == refusedShadowSamples))
+        {
+            try
+            {
+                World.ShadowSamples = shadowSamples;
+                shadowRefused = false;
+            }
+            catch (InvalidOperationException e)
+            {
+                // the native world refused it: keep drawing with the samples it has, ask again only for another value
+                (shadowRefused, refusedShadowSamples) = (true, shadowSamples);
+                Super.Log($"[SkiaWorld3D] shadow samples {shadowSamples?.ToString() ?? "default"} not applied: {e.Message}");
+            }
+        }
         World.MsaaSamples = MsaaSamples;
 #if !ANDROID && !WORLD3D_METAL
         if (Smaa || World.Smaa)
