@@ -179,4 +179,4 @@ On Android, World3D needs a Vulkan canvas (`UseVulkan = true`). Plan a 2D screen
 
 ## Getting it
 
-World3D comes in the 3D packages listed on the [3D](add3d.md#install) page, `DrawnUi.<Head>.Add3d` for .NET and `drawnui-add3d` for Rust. In a .NET project add `<Add3DEnableWorld>true</Add3DEnableWorld>` to the project file. The samples are the best place to start: Isles for .NET and Coast for Rust.
+World3D comes in version 1.11.0.10-alpha1 of the 3D packages listed on the [3D](add3d.md#install) page, `DrawnUi.<Head>.Add3d` for .NET and `drawnui-add3d` for Rust. In a .NET project add `<Add3DEnableWorld>true</Add3DEnableWorld>` to the project file. The samples are the best place to start: Isles for .NET and Coast for Rust.
