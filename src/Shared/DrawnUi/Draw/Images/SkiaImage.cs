@@ -1307,6 +1307,22 @@ public class SkiaImage : SkiaControl
     }
 
     /// <summary>
+    /// Off the tree a failed image stops retrying; put back while still in error it tries once again.
+    /// </summary>
+    public override void OnParentChanged(IDrawnBase newvalue, IDrawnBase oldvalue)
+    {
+        base.OnParentChanged(newvalue, oldvalue);
+        lock (_sourceLock)
+        {
+            if (newvalue == null)
+                LeaveRetry();
+            else if (oldvalue == null && HasError && _retrySource == null && _currentSource != null
+                     && !IsDisposing && !IsDisposed)
+                SetImageSourceLocked(_currentSource);
+        }
+    }
+
+    /// <summary>
     /// A retry is due: the control loads its source again when it still shows that source with an error.
     /// </summary>
     internal bool RetryNow(string source)

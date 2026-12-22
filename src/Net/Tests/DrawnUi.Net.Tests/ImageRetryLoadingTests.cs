@@ -9,6 +9,7 @@ namespace DrawnUi.Net.Tests;
 /// SkiaImage.RetryLoading: a failed load is tried again after 1 s, 4 s, 15 s..., one timer per source shared by its
 /// controls; a source change or a disposed control ends its retries. Same rules as DrawnUI for Rust and React.
 /// </summary>
+[Collection("ImageRetries")]
 public class ImageRetryLoadingTests
 {
     /// <summary>Requests per source; a source in <see cref="Working"/> loads, others fail.</summary>
@@ -141,6 +142,26 @@ public class ImageRetryLoadingTests
     }
 
     [Fact]
+    public async Task ARemovedControlStopsRetryingAndTriesAgainWhenPutBack()
+    {
+        var probe = new Probe();
+        var url = NewUrl();
+        var parent = new SkiaLayout();
+        var image = Show(probe, url, -1);
+        parent.AddSubView(image);
+        await Task.Delay(400);
+        parent.RemoveSubView(image);
+        await Task.Delay(1400); // past the first retry
+        Assert.Equal(1, probe.Of(url));
+
+        probe.Working[url] = true;
+        parent.AddSubView(image);
+        await Task.Delay(500);
+        Assert.Equal(2, probe.Of(url));
+        Assert.False(image.HasError);
+    }
+
+    [Fact]
     public async Task ADisposedControlEndsTheRetry()
     {
         var probe = new Probe();
@@ -238,3 +259,6 @@ public class ImageRetryLoadingTests
             "retries brought the pictures back");
     }
 }
+
+[CollectionDefinition("ImageRetries", DisableParallelization = true)]
+public class ImageRetriesCollection { }
