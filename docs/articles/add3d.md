@@ -155,6 +155,23 @@ For a full 3D world with a free camera, physics and shadows, use a game engine. 
 - **`SkiaModel3D`**: one model framed by its own camera.
 - **`SkiaScene3D`**: one 3D layer over 2D content. Objects are placed in the layer's points like sprites, each with its own animation, and the whole layer draws in one pass.
 
+## Whole worlds: World3D (alpha)
+
+> [!NOTE]
+> World3D is in alpha. Names can still change.
+
+The two controls above put 3D into a 2D screen. World3D goes the other way: a whole place you move through, with DrawnUI controls on top. In the Isles sample you steer a small boat between tropical islands. Navigation lights glow on the rails, buoys blink, the hull leaves a wake, spray flies off the bow, and rain and fog roll in when the weather turns. The steering wheel and buttons over it are ordinary DrawnUI controls.
+
+World3D ships inside the same packages as the 3D controls. In a .NET project, switch it on with one property:
+
+```xml
+<PropertyGroup>
+  <Add3DEnableWorld>true</Add3DEnableWorld>
+</PropertyGroup>
+```
+
+Then put a `SkiaWorld3D` on a page and build the world in its `Build` callback. Rust apps use `World3D` from the `drawnui-add3d` crate. The full story, with weather, lights, reflections and draw distance, is on the [World3D](world3d.md) page.
+
 ## Showing a model
 
 # [C#](#tab/csharp)

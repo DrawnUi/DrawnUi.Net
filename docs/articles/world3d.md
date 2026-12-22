@@ -177,6 +177,6 @@ In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows i
 
 On Android, World3D needs a Vulkan canvas (`UseVulkan = true`). Plan a 2D screen for phones that don't have one.
 
-## Before it ships
+## Getting it
 
-World3D is still moving fast, and the full API lives in the `drawnui-3d` skill for now. If you want to build something with it, start from the 3D cars sample. Ask us when the package lands.
+World3D comes in the 3D packages listed on the [3D](add3d.md#install) page, `DrawnUi.<Head>.Add3d` for .NET and `drawnui-add3d` for Rust. In a .NET project add `<Add3DEnableWorld>true</Add3DEnableWorld>` to the project file. The samples are the best place to start: Isles for .NET and Coast for Rust.
