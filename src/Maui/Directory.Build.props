@@ -45,4 +45,9 @@
     </ItemGroup>
 
 
+    <!-- Same rule as src/Directory.Build.props (this file does not import it): Add3D carries its own package version -->
+    <PropertyGroup Condition="'$(Add3dPackageVersion)' != '' And $(MSBuildProjectName.EndsWith('.Add3d'))">
+        <PackageVersion>$(Add3dPackageVersion)</PackageVersion>
+    </PropertyGroup>
+
 </Project>
