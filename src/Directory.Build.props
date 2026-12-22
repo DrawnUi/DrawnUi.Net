@@ -16,4 +16,10 @@
         <WarningsAsErrors>$(WarningsAsErrors);CS0108</WarningsAsErrors>
     </PropertyGroup>
 
+    <!-- Add3D packages carry their own version (-p:Add3dPackageVersion=...); their dependency on DrawnUI keeps
+         DrawnUI's own version ($(Version)). Pass Version for DrawnUI, never a global PackageVersion, when packing Add3D. -->
+    <PropertyGroup Condition="'$(Add3dPackageVersion)' != '' And $(MSBuildProjectName.EndsWith('.Add3d'))">
+        <PackageVersion>$(Add3dPackageVersion)</PackageVersion>
+    </PropertyGroup>
+
 </Project>
