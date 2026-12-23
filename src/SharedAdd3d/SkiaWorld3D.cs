@@ -128,18 +128,6 @@ public class SkiaWorld3D : SkiaControl
         set => msaaSamples = value is 2 or 4 ? value : throw new ArgumentOutOfRangeException(nameof(value));
     }
     public bool ScreenReflections { get; set; }
-    /// <summary>
-    /// Vertical streaks of lights and signs on rough wet surfaces while <see cref="ScreenReflections"/> is on: 0 (the
-    /// default) = off, 1 = about a tenth of the view tall at full roughness. See
-    /// <see cref="World3DGl.ScreenReflectionStretch"/>.
-    /// </summary>
-    public float ScreenReflectionStretch
-    {
-        get => screenReflectionStretch;
-        set => screenReflectionStretch = float.IsFinite(value) && value >= 0 ? value : throw new ArgumentOutOfRangeException(nameof(value));
-    }
-
-    float screenReflectionStretch;
     public World3DGl? World { get; private set; }
 #if WORLD3D_METAL && !IOS && !MACCATALYST
     internal GRMtlBackendContext? MetalBackend { get; set; }
@@ -313,7 +301,6 @@ public class SkiaWorld3D : SkiaControl
                 Super.Log($"[SkiaWorld3D] shadow samples {shadowSamples?.ToString() ?? "default"} not applied: {e.Message}");
             }
         }
-        World.ScreenReflectionStretch = ScreenReflectionStretch;
         World.MsaaSamples = MsaaSamples;
 #if !ANDROID && !WORLD3D_METAL
         if (Smaa || World.Smaa)

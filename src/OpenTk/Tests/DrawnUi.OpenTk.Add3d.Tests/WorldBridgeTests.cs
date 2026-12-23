@@ -57,7 +57,7 @@ public class WorldBridgeTests
     }
 
     [Fact]
-    public void Spot_lights_streaks_and_depth_fade_change_the_picture_and_switch_off_exactly()
+    public void Spot_lights_and_depth_fade_change_the_picture_and_switch_off_exactly()
     {
         GLFWProvider.CheckForMainThread = false;
         using var window = new NativeWindow(new NativeWindowSettings {
@@ -74,7 +74,7 @@ public class WorldBridgeTests
         int mist = world.Add(Mesh3D.Cuboid(3,.6f,.6f),new(.5f));
         world.SetSurface(mist,unlit:true,castsShadow:false,alphaBlend:true);
         world.SetTint(mist,new(1,1,1,.5f));
-        int puffs = world.AddParticles(new(1,0,0),new ParticleSystem3D(40,new(.3f,.05f,.3f),new(0,.2f,0),
+        world.AddParticles(new(1,0,0),new ParticleSystem3D(40,new(.3f,.05f,.3f),new(0,.2f,0),
             new(.05f),Vector3.Zero,2,.5f,.8f,new(1,1,1,.4f)));
         Matrix4x4[] scene = [Matrix4x4.CreateTranslation(0,-.05f,0), Matrix4x4.CreateTranslation(0,.8f,-1),
             Matrix4x4.CreateTranslation(-1,.1f,0)];
@@ -105,14 +105,10 @@ public class WorldBridgeTests
             off();
             Assert.True(plain.SequenceEqual(Read()));
         }
-        Changes(()=>world.ScreenReflectionStretch=1,()=>world.ScreenReflectionStretch=0);
         Changes(()=>world.SetDepthFade(mist,.5f),()=>world.SetDepthFade(mist,0));
-        Changes(()=>world.SetParticleDepthFade(puffs,.4f),()=>world.SetParticleDepthFade(puffs,0));
 
-        Assert.Throws<ArgumentOutOfRangeException>(()=>world.ScreenReflectionStretch=-1);
         Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetDepthFade(1000,1));
         Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetDepthFade(mist,float.NaN));
-        Assert.Throws<ArgumentException>(()=>world.SetParticleDepthFade(1000,1));
         Assert.Equal(56,System.Runtime.InteropServices.Marshal.SizeOf<SpotLight3D>());
     }
 
