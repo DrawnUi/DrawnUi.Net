@@ -193,7 +193,8 @@ public partial class SkiaModel3D
 
     /// <summary>
     /// Shadow-map samples per pixel: 1 (hard edges), 4, 9 or 16 (softest); other values snap to the nearest. Null (the
-    /// default) follows <see cref="Add3dSettings.ShadowSamples"/>, then the platform's default: 4 on phones, 16 elsewhere.
+    /// default) follows <see cref="Add3dSettings.ShadowSamples"/>, then the renderer's default: 4 on
+    /// Metal (iPhone, iPad, Mac Catalyst) and Vulkan (Android), 16 on OpenGL (every other platform, and Android without Vulkan).
     /// More samples give softer shadow edges and cost more on every shaded pixel. 4 and 9 are built ahead, so switching
     /// between them never waits for a shader.
     /// </summary>
