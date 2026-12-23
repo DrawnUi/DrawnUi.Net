@@ -29,6 +29,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Pages\ShadersPage.City.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Pages\ShadersPage.Scenes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Pages\ShadersPage.Slots.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Pages\ShadersPage.WetStreet.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Pages\Theme.cs" />
   </ItemGroup>
   <!-- The models and the Earth map (CC0 / public domain, Assets/MODELS-LICENSE.txt) ship inside the app, read once at startup. -->

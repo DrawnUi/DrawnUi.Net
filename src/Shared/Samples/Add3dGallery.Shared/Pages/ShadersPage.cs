@@ -49,11 +49,12 @@ public partial class ShadersPage : SkiaLayer
                 }
             }.WithRowDefinitions("Auto,*"),
         };
-        // The order of the Rust example's tabs.
+        // The order of the Rust example's tabs; Wet street (World3D) stands after Street.
         Add(tabs, screens, "Slots", SlotsScreen, SlotsFrame);
         Add(tabs, screens, "Lights", LightsScreen, LightsFrame);
         Add(tabs, screens, "Studio", StudioScreen, _ => { });
         Add(tabs, screens, "Street", StreetScreen, StreetCamera);
+        Add(tabs, screens, "Wet street", WetStreetScreen, WetStreetCamera);
         Add(tabs, screens, "City", CityScreen, CityCamera);
         Add(tabs, screens, "Sunset", SunsetScreen, SunsetCamera);
         Add(tabs, screens, "Glow", GlowScreen, GlowCamera);

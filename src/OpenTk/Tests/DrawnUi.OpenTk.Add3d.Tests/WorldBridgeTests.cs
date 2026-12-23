@@ -57,6 +57,66 @@ public class WorldBridgeTests
     }
 
     [Fact]
+    public void Spot_lights_streaks_and_depth_fade_change_the_picture_and_switch_off_exactly()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(128,128),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        world.SetLighting(new(.4f,1,.4f),new(.05f),new(.05f),new(.02f),new(.01f));
+        int floor = world.Add(Mesh3D.Cuboid(8,.1f,8),new(.3f),roughness:.5f,reflection:.9f);
+        world.SetReceiver(floor,true);
+        int sign = world.Add(Mesh3D.Cuboid(.3f,.3f,.1f),Vector3.One);
+        world.SetEmissive(sign,new(1,.3f,.1f),4);
+        int mist = world.Add(Mesh3D.Cuboid(3,.6f,.6f),new(.5f));
+        world.SetSurface(mist,unlit:true,castsShadow:false,alphaBlend:true);
+        world.SetTint(mist,new(1,1,1,.5f));
+        int puffs = world.AddParticles(new(1,0,0),new ParticleSystem3D(40,new(.3f,.05f,.3f),new(0,.2f,0),
+            new(.05f),Vector3.Zero,2,.5f,.8f,new(1,1,1,.4f)));
+        Matrix4x4[] scene = [Matrix4x4.CreateTranslation(0,-.05f,0), Matrix4x4.CreateTranslation(0,.8f,-1),
+            Matrix4x4.CreateTranslation(-1,.1f,0)];
+        var camera = new Camera3D(new(0,1.4f,4),new(0,.3f,0),50,.05f,100);
+        byte[] Read()
+        {
+            var image = world.Render(256,256,camera,scene,1,true,true);
+            using var bitmap = new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0));
+            return bitmap.Bytes;
+        }
+        long Light(byte[] pixels) => pixels.Sum(b=>(long)b);
+
+        Read();
+        var plain = Read();
+        var spot = new SpotLight3D { Position = new(0,2,0) };
+        world.SetSpotLights([spot with { Intensity = 6 }]);
+        Assert.True(Light(Read())>Light(plain));
+        world.SetSpotLights([spot with { Direction = Vector3.Zero }]);
+        Assert.True(plain.SequenceEqual(Read()));
+        world.SetSpotLights([]);
+        Assert.True(plain.SequenceEqual(Read()));
+
+        void Changes(Action on, Action off)
+        {
+            on();
+            Assert.False(plain.SequenceEqual(Read()));
+            off();
+            Assert.True(plain.SequenceEqual(Read()));
+        }
+        Changes(()=>world.ScreenReflectionStretch=1,()=>world.ScreenReflectionStretch=0);
+        Changes(()=>world.SetDepthFade(mist,.5f),()=>world.SetDepthFade(mist,0));
+        Changes(()=>world.SetParticleDepthFade(puffs,.4f),()=>world.SetParticleDepthFade(puffs,0));
+
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.ScreenReflectionStretch=-1);
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetDepthFade(1000,1));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetDepthFade(mist,float.NaN));
+        Assert.Throws<ArgumentException>(()=>world.SetParticleDepthFade(1000,1));
+        Assert.Equal(56,System.Runtime.InteropServices.Marshal.SizeOf<SpotLight3D>());
+    }
+
+    [Fact]
     public void World_draws_instanced_bezel_and_survives_resize()
     {
         GLFWProvider.CheckForMainThread = false;

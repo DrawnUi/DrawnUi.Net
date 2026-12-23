@@ -36,9 +36,12 @@ Use this register to answer what exists, where it works and what is missing. For
 | Reflection probes | Alpha | set_reflection_probe | SetProbe | Budgeted cube faces. Probe approximation does not guarantee correct per-object reflection. |
 | Planar reflection | Alpha | set_planar_reflection | SetPlane | Selected geometry on horizontal plane. Separate Rust sea mirror uses mirror_y. |
 | Screen-space reflections | Alpha | screen_reflections | ScreenReflections, SetReceiver | Wet road in Coast. Depends on visible depth and screen coverage. No hidden-object guarantee. |
+| Stretched reflections | Development | ScreenReflections.stretch | ScreenReflectionStretch | Vertical streaks on rough wet surfaces, SSR and planar. C# on world-spot-lights: written, not compiled or run. Needs dui_world_reflection_stretch_v1. |
+| Soft depth edges | Development | Material3D.depth_fade, ParticleSystem3D.depth_fade | SetDepthFade, ParticleSystem3D.DepthFade, SetParticleDepthFade | Blended surfaces and particles fade out in front of opaque geometry. C# on world-spot-lights: written, not compiled or run. Needs dui_world_depth_fade_v1 and dui_world_particle_fade_v1. |
 | Wet materials | Alpha | set_wetness | SetWetness | Wear alpha drives roughness, darkening and normal response. Coast supplies puddle mask. |
 | Sun and shadows | Alpha | shadow, sun_direction | SetLighting | Directional shadow map. Independent shadow frustum. |
 | Point lights and glow | Alpha | set_point_lights, add_glow | SetPointLights, AddGlow, SetGlowTints | Up to 12 points on standard metallic-roughness materials. Glow has separate distance controls. No clustered city scale. |
+| Spot lights | Development | set_spot_lights, SpotLight3D | SetSpotLights, SpotLight3D | Cones on surfaces and in volumetric fog. Shares 12 slots with point lights, spots first. C# on world-spot-lights: written, not compiled or run. Needs native with dui_world_spots_v1. |
 | Height haze and shafts | Alpha | Atmosphere | SetLighting, SetEnvironmentLight | Analytical haze and sampled sun shafts. Check shadow availability. |
 | Volumetric fog | Alpha | VolumetricFog3D | SetVolumetricFog | Coast and Isles. Sampled volume, configurable distance and steps. Distinct from screen glow. |
 | Bloom, grading and depth of field | Alpha | PostProcessing3D | SetPostProcessing | Use FocusDistance, FocusRange and BlurPixels for focus. Fixed effects differ from Model/Scene custom pass chain. |

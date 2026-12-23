@@ -59,6 +59,30 @@ public readonly record struct WorldShaderWarmup(int Ready,int Total,bool Paralle
 [StructLayout(LayoutKind.Sequential, Pack=4)]
 public readonly record struct PointLight3D(Vector3 Position, Vector3 Color, float Intensity, float Radius);
 
+/// <summary>
+/// Cone light with a finite range, for <see cref="World3DGl.SetSpotLights"/>. World space, linear color. The light fades
+/// from full at <paramref name="InnerAngle"/> to none at <paramref name="OuterAngle"/>.
+/// </summary>
+/// <param name="Position">Where the lamp is.</param>
+/// <param name="Direction">Where it points, any length. Zero skips the light.</param>
+/// <param name="Color">Linear RGB.</param>
+/// <param name="Intensity">Multiplies the color, as for point lights.</param>
+/// <param name="Range">Distance where the light ends, in world units, above zero.</param>
+/// <param name="InnerAngle">Half-angle of the full light, in degrees from the direction.</param>
+/// <param name="OuterAngle">Half-angle where the light ends, in degrees from the direction, 0.1 to 89.9.</param>
+/// <param name="FogScatter">
+/// How strongly volumetric fog shows the cone: 1 = physical, higher makes only the shaft in the air brighter (surfaces
+/// unchanged), 0 = no shaft. It scales with the fog's density: in a light street mist a searchlight reads at about 64 to
+/// 128. No upper limit.
+/// </param>
+[StructLayout(LayoutKind.Sequential, Pack=4)]
+public readonly record struct SpotLight3D(Vector3 Position, Vector3 Direction, Vector3 Color, float Intensity=1,
+    float Range=10, float InnerAngle=20, float OuterAngle=30, float FogScatter=1)
+{
+    /// <summary>White, pointing down, range 10, half-angles 20 and 30 degrees.</summary>
+    public SpotLight3D() : this(Vector3.Zero, -Vector3.UnitY, Vector3.One) { }
+}
+
 /// <summary>Depth-tested additive billboard. Direction is parent-local, zero is omnidirectional.</summary>
 public readonly record struct Glow3D(Vector3 Color, float Intensity=1, float Size=1,
     float MinPixels=0, float FadeStart=100, float MaxDistance=150, Vector3 Direction=default, float Power=1)
@@ -94,7 +118,15 @@ public readonly record struct Rain3D(int Count=5600,uint Seed=37,float HalfWidth
 /// <summary>Local-space repeating GPU emitter. Extent and Spread are half-ranges. Aspect is height/width.</summary>
 public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 Velocity,Vector3 Spread,
     Vector3 Acceleration,float Lifetime,float StartSize,float EndSize,Vector4 Color,
-    float Aspect=1,uint Seed=1,bool Additive=false);
+    float Aspect=1,uint Seed=1,bool Additive=false)
+{
+    /// <summary>
+    /// Soft edges where particles cut into walls and ground: they fade out over this many world units in front of the
+    /// opaque surface. 0 (the default) = off; steam reads well at 0.3 to 0.5. Change it later with
+    /// <see cref="World3DGl.SetParticleDepthFade"/>.
+    /// </summary>
+    public float DepthFade { get; init; }
+}
 
 /// <summary>Two-sided luminous rectangle seen only in reflections. HalfU and HalfV run from center to edge midpoints,
 /// perpendicular and nonzero. Radiance is linear RGB and may exceed 1.</summary>
@@ -423,6 +455,125 @@ public sealed unsafe class World3DGl : IDisposable
 
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_spots_v1(ulong id, SpotLight3D* lights, uint count);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_reflection_stretch_v1(ulong id, float stretch);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_depth_fade_v1(ulong id, uint index, float units);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_particle_fade_v1(ulong id, uint index, float units);
+
+    static readonly HashSet<string> missing = new();
+
+    /// <summary>The native library is older than this feature: said once, then the world draws without it.</summary>
+    static void Missing(string feature)
+    {
+        lock (missing)
+            if (!missing.Add(feature))
+                return;
+        DrawnUi.Draw.Super.Log($"[World3D] {feature} needs a newer native drawnui_add3d library: ignored.");
+    }
+
+    /// <summary>Asked before each call, so a call made every frame does not throw and catch every frame.</summary>
+    static bool IsMissing(string feature)
+    {
+        lock (missing)
+            return missing.Contains(feature);
+    }
+
+    static void CheckUnits(float value, string name)
+    {
+        if (!float.IsFinite(value) || value < 0)
+            throw new ArgumentOutOfRangeException(name);
+    }
+
+    bool _spots;
+
+    /// <summary>
+    /// Replaces the spot lights; an empty span clears them. Spots and point lights share 12 slots and spots take theirs
+    /// first; lights over 12 are left out, and the log says so once. They light metallic-roughness surfaces and show their
+    /// cones in volumetric fog (<see cref="SpotLight3D.FogScatter"/>).
+    /// </summary>
+    public void SetSpotLights(ReadOnlySpan<SpotLight3D> lights)
+    {
+        Check();
+        if (lights.IsEmpty && !_spots || IsMissing(nameof(SetSpotLights)))
+            return;
+        try
+        {
+            fixed (SpotLight3D* data = lights)
+                if (dui_world_spots_v1(_id, data, (uint)lights.Length) == 0)
+                    throw new ArgumentException("Nonfinite spot light, or negative fog scatter.", nameof(lights));
+            _spots = !lights.IsEmpty;
+        }
+        catch (EntryPointNotFoundException) { Missing(nameof(SetSpotLights)); }
+    }
+
+    float _reflectionStretch;
+
+    /// <summary>
+    /// Vertical streaks on rough wet surfaces (lights and signs pulled into long lines), for screen reflections and the
+    /// planar mirror alike. 0 (the default) = off; 1 = streaks about a tenth of the view tall at full roughness. Follows
+    /// roughness per pixel: smooth puddles stay sharp. Needs screen reflections on.
+    /// </summary>
+    public float ScreenReflectionStretch
+    {
+        get => _reflectionStretch;
+        set
+        {
+            Check();
+            CheckUnits(value, nameof(value));
+            if (value == _reflectionStretch)
+                return;
+            try
+            {
+                if (dui_world_reflection_stretch_v1(_id, value) == 0)
+                    throw new InvalidOperationException("World3D reflection stretch update failed.");
+            }
+            catch (EntryPointNotFoundException) { Missing(nameof(ScreenReflectionStretch)); }
+            _reflectionStretch = value;
+        }
+    }
+
+    /// <summary>
+    /// Soft edges where a blended surface (<c>alphaBlend</c> in <see cref="SetSurface"/>) meets the scene behind it: it
+    /// fades out over <paramref name="units"/> world units in front of the opaque surface, so smoke, beams and water show no
+    /// hard line where they cut into walls and ground. 0 = off, as without this call; opaque surfaces ignore it. For all
+    /// instances sharing this material.
+    /// </summary>
+    public void SetDepthFade(int index, float units)
+    {
+        Check();
+        if (index < 0 || index >= Count) throw new ArgumentOutOfRangeException(nameof(index));
+        CheckUnits(units, nameof(units));
+        if (IsMissing(nameof(SetDepthFade))) return;
+        try
+        {
+            if (dui_world_depth_fade_v1(_id, (uint)index, units) == 0)
+                throw new ArgumentException("Expected a renderable material group.", nameof(index));
+        }
+        catch (EntryPointNotFoundException) { Missing(nameof(SetDepthFade)); }
+    }
+
+    /// <summary>
+    /// <see cref="ParticleSystem3D.DepthFade"/> of a running emitter; <paramref name="index"/> is what
+    /// <see cref="AddParticles"/> returned. 0 = off.
+    /// </summary>
+    public void SetParticleDepthFade(int index, float units)
+    {
+        Check();
+        if (index < 0) throw new ArgumentOutOfRangeException(nameof(index));
+        CheckUnits(units, nameof(units));
+        if (IsMissing(nameof(ParticleSystem3D.DepthFade))) return;
+        try
+        {
+            if (dui_world_particle_fade_v1(_id, (uint)index, units) == 0)
+                throw new ArgumentException("Unknown particle emitter.", nameof(index));
+        }
+        catch (EntryPointNotFoundException) { Missing(nameof(ParticleSystem3D.DepthFade)); }
+    }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_points_v1(ulong id, PointLight3D* lights, int count);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_glow_v1(ulong id, int parent, float* settings);
@@ -467,12 +618,14 @@ public sealed unsafe class World3DGl : IDisposable
     public int AddParticles(Vector3 origin,in ParticleSystem3D p,int? parent=null)
     {
         Check();
+        CheckUnits(p.DepthFade,nameof(p));
         var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
         float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
             a.X,a.Y,a.Z,p.Lifetime,p.StartSize,p.EndSize,p.Aspect,c.X,c.Y,c.Z,c.W,p.Additive?1:0};
         if(parent.HasValue && (uint)parent.Value>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(parent));
         uint handle=dui_world_particles_v1(_id,parent??-1,p.Count,p.Seed,data);
         if(handle==0)throw new ArgumentException("Invalid particle settings.");
+        if(p.DepthFade>0)SetParticleDepthFade((int)handle-1,p.DepthFade);
         return (int)handle-1;
     }
 
@@ -674,7 +827,7 @@ public sealed unsafe class World3DGl : IDisposable
             throw new ArgumentException("Invalid tint or mesh index.");
     }
 
-    /// <summary>Replace active list. First 12 valid lights contribute to metallic-roughness surfaces.
+    /// <summary>Replace active list. First 12 valid lights contribute to metallic-roughness surfaces, spot lights first.
     /// Empty span clears all points. Submit world coordinates even for moving parents.</summary>
     public void SetPointLights(ReadOnlySpan<PointLight3D> lights)
     {
