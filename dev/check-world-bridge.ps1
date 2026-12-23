@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Assembly,
     [Parameter(Mandatory)][string]$Bridge,
     # DrawnUi.Audio.dll, required for a static archive (.a): packages that link one set DrawnUiRustNativeLinked,
-    # so DrawnUi.Audio skips its own archive and this one must hold the decoders and the GLSL translator too.
+    # so DrawnUi.Audio skips its own archive and this one must hold the decoders too.
     [string]$AudioAssembly,
     [string]$LlvmBin = "$env:ProgramFiles/LLVM/bin"
 )
@@ -31,7 +31,7 @@ function Get-NativeImports([string]$Path) {
 }
 
 $imports=@(Get-NativeImports $Assembly | Where-Object {
-    $_.Library -eq 'drawnui_add3d' -or ($_.Library -eq '__Internal' -and $_.Symbol -clike 'dui_world_*')
+    $_.Library -eq 'drawnui_add3d' -or ($_.Library -eq '__Internal' -and $_.Symbol -cmatch '^dui_(world|glsl)_')
 } | ForEach-Object Symbol)
 if(!$imports.Count){throw "No World3D imports in $Assembly"}
 $path=(Resolve-Path -LiteralPath $Bridge).Path
@@ -39,7 +39,7 @@ if([IO.Path]::GetExtension($path) -eq '.a') {
     if(!$AudioAssembly){throw "Pass -AudioAssembly <DrawnUi.Audio.dll>: $path is linked as the app's only Rust library"}
     $decoders=@(Get-NativeImports $AudioAssembly | Where-Object {$_.Symbol -clike 'dui_decoder_*'} | ForEach-Object Symbol)
     if(!$decoders.Count){throw "No decoder imports in $AudioAssembly"}
-    $imports+=$decoders+@('dui_glsl_translate','dui_glsl_free')
+    $imports+=$decoders
 }
 $symbols=switch([IO.Path]::GetExtension($path)){
     '.dll' { & "$LlvmBin/llvm-readobj" --coff-exports $path }
@@ -49,6 +49,7 @@ $symbols=switch([IO.Path]::GetExtension($path)){
     default { throw "Unsupported bridge format $path" }
 }
 if($LASTEXITCODE){throw "Cannot inspect $path"}
+if($symbols -match '\s_ZN6SkFontC'){throw "$path carries its own Skia, which collides with SkiaSharp's static library: keep Rust objects only (IslesBlazor/prepare.py)"}
 $exports=@($symbols | ForEach-Object {if($_ -match '(?:^|\s)_?(dui_\w+)$'){$Matches[1]}})
 $missing=@($imports | Where-Object {$_ -cnotin $exports})
 if($missing.Count){throw "Mismatched bridge $path missing $($missing -join ', ')"}

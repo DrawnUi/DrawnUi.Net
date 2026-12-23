@@ -21,7 +21,7 @@ view.VisibilityDistance = settings.ViewDistance; // float? in world units
 
 Rust equivalent is `world.visibility_distance = settings.view_distance` with `Option<f32>`. Use positive finite values above near plane. Effective far never exceeds configured camera far. Main camera, depth effects and bounded sea mirror submissions follow this depth. Mirror meshes crossing limit can still draw. Shadow and probe ranges stay independent. Apps own graphics presets, device thresholds, horizon fade and transitions.
 
-Build matching bridge for each target. `dui_world_visibility_v1` receives world handle and float distance, with zero reserved for reset. Unchanged limits add no native calls. Use `dev/check-add3d-api.ps1 -RequireWorld` for managed signatures and `dev/check-world-bridge.ps1` for imports. Static archives (browser, Apple) also need `-AudioAssembly <DrawnUi.Audio.dll>`: they are the only Rust library in the app, so the check requires the audio decoders and the GLSL translator in them (crate `drawnui-net-native`, not `drawnui-add3d`). Exercise reset with WPF or Android World3DSmoke before shipping.
+Build matching bridge for each target. `dui_world_visibility_v1` receives world handle and float distance, with zero reserved for reset. Unchanged limits add no native calls. Use `dev/check-add3d-api.ps1 -RequireWorld` for managed signatures and `dev/check-world-bridge.ps1` for imports. Static archives (browser, Apple) also need `-AudioAssembly <DrawnUi.Audio.dll>`: they are the only Rust library in the app, so the check requires the audio decoders in them, and on Apple the GLSL translator (crate `drawnui-net-native`, not `drawnui-add3d`). Exercise reset with WPF or Android World3DSmoke before shipping.
 
 ## Metal
 
