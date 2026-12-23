@@ -1,15 +1,18 @@
 # Builds libdrawnui_add3d_glsl.so (the 3D add-on's GL ES to Vulkan SPIR-V translator, crate drawnui-add3d-glsl of
-# DrawnUi.Rust) for Android arm64-v8a and x86_64, from the DrawnUi.Rust commit given, into
+# DrawnUi.Rust) for the Android ABIs given (all four by default), from the DrawnUi.Rust commit given, into
 # src/Maui/Addons/DrawnUi.Maui.Add3d/Platforms/Android/Native, and records that commit in SOURCE.txt there.
 #
-#   dev\build-add3d-glsl.ps1 -Rust C:\path\to\DrawnUi.Rust -Commit <sha>
+#   dev\build-add3d-glsl.ps1 -Rust C:\path\to\DrawnUi.Rust -Commit <sha> [-Abis armeabi-v7a,x86]
 #
-# Needs: Rust with the aarch64-linux-android and x86_64-linux-android targets, cargo-ndk, NDK 26 in ANDROID_HOME.
+# Needs: Rust with the aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android and i686-linux-android
+# targets, cargo-ndk, NDK 26 in ANDROID_HOME.
 param(
     [Parameter(Mandatory)][string]$Rust,
-    [Parameter(Mandatory)][string]$Commit
+    [Parameter(Mandatory)][string]$Commit,
+    [string[]]$Abis = @("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
 )
 $ErrorActionPreference = "Stop"
+$Abis = $Abis -split ","  # "-Abis a,b" from the command line arrives as one string
 $repo = Split-Path $PSScriptRoot -Parent
 $native = Join-Path $repo "src\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\Native"
 $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "C:\Tools\Android\android-sdk" }
@@ -30,7 +33,8 @@ foreach ($k in $set.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($
 try {
     Push-Location $work
     # The repo's .cargo/config.toml links Android libraries for 16 KB pages.
-    cargo ndk -t arm64-v8a -t x86_64 --platform 26 -o $out build -p drawnui-add3d-glsl --release
+    $targets = $Abis | ForEach-Object { "-t"; $_ }
+    cargo ndk @targets --platform 26 -o $out build -p drawnui-add3d-glsl --release
     if ($LASTEXITCODE) { throw "cargo ndk failed" }
 } finally {
     Pop-Location
@@ -38,7 +42,7 @@ try {
 }
 
 $readelf = Get-ChildItem $ndk.FullName -Recurse -Filter llvm-readelf.exe | Select-Object -First 1
-foreach ($abi in "arm64-v8a", "x86_64") {
+foreach ($abi in $Abis) {
     $so = Join-Path $out "$abi\libdrawnui_add3d_glsl.so"
     $align = & $readelf.FullName -lW $so | Select-String "LOAD" | ForEach-Object { ($_ -split "\s+")[-1] } | Sort-Object -Unique
     if ($align -ne "0x4000") { throw "$abi is not aligned for 16 KB pages ($align)" }
