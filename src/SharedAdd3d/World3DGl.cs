@@ -457,8 +457,6 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_spots_v1(ulong id, SpotLight3D* lights, uint count);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
-    static extern uint dui_world_reflection_stretch_v1(ulong id, float stretch);
-    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_depth_fade_v1(ulong id, uint index, float units);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_particle_fade_v1(ulong id, uint index, float units);
@@ -507,32 +505,6 @@ public sealed unsafe class World3DGl : IDisposable
             _spots = !lights.IsEmpty;
         }
         catch (EntryPointNotFoundException) { Missing(nameof(SetSpotLights)); }
-    }
-
-    float _reflectionStretch;
-
-    /// <summary>
-    /// Vertical streaks on rough wet surfaces (lights and signs pulled into long lines), for screen reflections and the
-    /// planar mirror alike. 0 (the default) = off; 1 = streaks about a tenth of the view tall at full roughness. Follows
-    /// roughness per pixel: smooth puddles stay sharp. Needs screen reflections on.
-    /// </summary>
-    public float ScreenReflectionStretch
-    {
-        get => _reflectionStretch;
-        set
-        {
-            Check();
-            CheckUnits(value, nameof(value));
-            if (value == _reflectionStretch)
-                return;
-            try
-            {
-                if (dui_world_reflection_stretch_v1(_id, value) == 0)
-                    throw new InvalidOperationException("World3D reflection stretch update failed.");
-            }
-            catch (EntryPointNotFoundException) { Missing(nameof(ScreenReflectionStretch)); }
-            _reflectionStretch = value;
-        }
     }
 
     /// <summary>

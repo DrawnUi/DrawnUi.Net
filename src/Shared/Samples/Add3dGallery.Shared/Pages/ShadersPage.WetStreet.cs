@@ -3,13 +3,13 @@ using System.Numerics;
 namespace Add3dGallery;
 
 // The Wet street screen: a World3D scene (SkiaWorld3D) with a switch per effect. Three street lamps are spot lights whose
-// beams show in the mist, neon signs stretch into streaks on the wet road, steam from a grate meets the ground softly.
+// beams show in the mist, neon signs mirror in the wet road, steam from a grate meets the ground softly.
 public partial class ShadersPage
 {
     SkiaWorld3D _wet;
-    const float WetStretch = 1, WetFade = 0.3f, WetSteamFade = 0.4f;
+    const float WetFade = 0.3f, WetSteamFade = 0.4f;
     bool _wetSpots = true, _wetChanged;
-    float _wetStretch = WetStretch, _wetFade = WetFade, _wetSteamFade = WetSteamFade;
+    float _wetFade = WetFade, _wetSteamFade = WetSteamFade;
     int _wetMist, _wetSteam;
 
     const float WetLampY = 4.2f;
@@ -26,7 +26,7 @@ public partial class ShadersPage
     {
         world.SetLighting(V(-0.4f, 0.8f, 0.5f), V(0.05f, 0.06f, 0.1f), V(0.03f, 0.04f, 0.08f), V(0.02f, 0.02f, 0.03f), V(0.006f, 0.008f, 0.02f));
 
-        // The road and the wall behind it: wet asphalt, rough enough for streaks.
+        // The road and the wall behind it: wet asphalt.
         var road = world.Add(Mesh3D.Cuboid(40, 0.2f, 16), V(0.035f, 0.037f, 0.042f), roughness: 0.42f, reflection: 0.9f);
         world.SetReceiver(road, planar: true);
         world.Add(Mesh3D.Cuboid(40, 7, 0.4f), V(0.09f, 0.075f, 0.07f), roughness: 0.85f);
@@ -67,7 +67,6 @@ public partial class ShadersPage
         world.SetSpotLights(_wetSpots
             ? WetLampX.Select(x => new SpotLight3D(V(x, WetLampY - 0.1f, 0), -Vector3.UnitY, V(1, 0.78f, 0.5f), Intensity: 14, Range: 9, InnerAngle: 20, OuterAngle: 36, FogScatter: 24)).ToArray()
             : []);
-        view.ScreenReflectionStretch = _wetStretch;
         world.SetDepthFade(_wetMist, _wetFade);
         world.SetParticleDepthFade(_wetSteam, _wetSteamFade);
 
@@ -95,7 +94,7 @@ public partial class ShadersPage
         _wet.Update();
     }
 
-    /// <summary>For <see cref="PerfProbe"/>: the screen built with these settings, <c>spots=0,fade=0.3,steam=0,stretch=0</c> (any part).</summary>
+    /// <summary>For <see cref="PerfProbe"/>: the screen built with these settings, <c>spots=0,fade=0.3,steam=0</c> (any part).</summary>
     internal void ProbeWetStreet(string options)
     {
         foreach (var option in options.Split(',', StringSplitOptions.RemoveEmptyEntries))
@@ -107,7 +106,6 @@ public partial class ShadersPage
                 case "spots": _wetSpots = value > 0; break;
                 case "fade": _wetFade = value; break;
                 case "steam": _wetSteamFade = value; break;
-                case "stretch": _wetStretch = value; break;
                 default: throw new ArgumentException($"Unknown Wet street option {pair[0]}.");
             }
         }
@@ -132,7 +130,6 @@ public partial class ShadersPage
         }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet), 0.55f, 340, 520),
         Switches(
             WetToggle("Spot lights", _wetSpots, on => _wetSpots = on),
-            WetToggle("Streaks", _wetStretch > 0, on => _wetStretch = on ? WetStretch : 0),
             WetToggle("Soft edges", _wetFade > 0, on => (_wetFade, _wetSteamFade) = on ? (WetFade, WetSteamFade) : (0, 0))),
-        "Lamp beams show in the mist, wet asphalt pulls lights into streaks, mist and steam meet the ground softly.");
+        "Lamp beams show in the mist, wet asphalt mirrors the signs, mist and steam meet the ground softly.");
 }

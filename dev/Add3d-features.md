@@ -36,7 +36,6 @@ Use this register to answer what exists, where it works and what is missing. For
 | Reflection probes | Alpha | set_reflection_probe | SetProbe | Budgeted cube faces. Probe approximation does not guarantee correct per-object reflection. |
 | Planar reflection | Alpha | set_planar_reflection | SetPlane | Selected geometry on horizontal plane. Separate Rust sea mirror uses mirror_y. |
 | Screen-space reflections | Alpha | screen_reflections | ScreenReflections, SetReceiver | Wet road in Coast. Depends on visible depth and screen coverage. No hidden-object guarantee. |
-| Stretched reflections | Alpha | ScreenReflections.stretch | ScreenReflectionStretch | Vertical streaks on rough wet surfaces, SSR and planar. C# on world-spot-lights: compiles on OpenTK, WPF, Blazor, Wasm, MAUI Android, iOS and Windows (Mac Catalyst not compiled); not run yet. Needs dui_world_reflection_stretch_v1. |
 | Soft depth edges | Alpha | Material3D.depth_fade, ParticleSystem3D.depth_fade | SetDepthFade, ParticleSystem3D.DepthFade, SetParticleDepthFade | Blended surfaces and particles fade out in front of opaque geometry. C# on world-spot-lights: compiles on OpenTK, WPF, Blazor, Wasm, MAUI Android, iOS and Windows (Mac Catalyst not compiled); not run yet. Needs dui_world_depth_fade_v1 and dui_world_particle_fade_v1. |
 | Wet materials | Alpha | set_wetness | SetWetness | Wear alpha drives roughness, darkening and normal response. Coast supplies puddle mask. |
 | Sun and shadows | Alpha | shadow, sun_direction | SetLighting | Directional shadow map. Independent shadow frustum. |
