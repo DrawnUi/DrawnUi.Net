@@ -118,7 +118,15 @@ public readonly record struct Rain3D(int Count=5600,uint Seed=37,float HalfWidth
 /// <summary>Local-space repeating GPU emitter. Extent and Spread are half-ranges. Aspect is height/width.</summary>
 public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 Velocity,Vector3 Spread,
     Vector3 Acceleration,float Lifetime,float StartSize,float EndSize,Vector4 Color,
-    float Aspect=1,uint Seed=1,bool Additive=false);
+    float Aspect=1,uint Seed=1,bool Additive=false)
+{
+    /// <summary>
+    /// Soft edges where particles cut into walls and ground: they fade out over this many world units in front of the
+    /// opaque surface. 0 (the default) = off; steam reads well at 0.3 to 0.5. Change it later with
+    /// <see cref="World3DGl.SetParticleDepthFade"/>.
+    /// </summary>
+    public float DepthFade { get; init; }
+}
 
 /// <summary>Two-sided luminous rectangle seen only in reflections. HalfU and HalfV run from center to edge midpoints,
 /// perpendicular and nonzero. Radiance is linear RGB and may exceed 1.</summary>
@@ -452,6 +460,8 @@ public sealed unsafe class World3DGl : IDisposable
     static extern uint dui_world_reflection_stretch_v1(ulong id, float stretch);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_depth_fade_v1(ulong id, uint index, float units);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_particle_fade_v1(ulong id, uint index, float units);
 
     static readonly HashSet<string> missing = new();
 
@@ -545,6 +555,24 @@ public sealed unsafe class World3DGl : IDisposable
         catch (EntryPointNotFoundException) { Missing(nameof(SetDepthFade)); }
     }
 
+    /// <summary>
+    /// <see cref="ParticleSystem3D.DepthFade"/> of a running emitter; <paramref name="index"/> is what
+    /// <see cref="AddParticles"/> returned. 0 = off.
+    /// </summary>
+    public void SetParticleDepthFade(int index, float units)
+    {
+        Check();
+        if (index < 0) throw new ArgumentOutOfRangeException(nameof(index));
+        CheckUnits(units, nameof(units));
+        if (IsMissing(nameof(ParticleSystem3D.DepthFade))) return;
+        try
+        {
+            if (dui_world_particle_fade_v1(_id, (uint)index, units) == 0)
+                throw new ArgumentException("Unknown particle emitter.", nameof(index));
+        }
+        catch (EntryPointNotFoundException) { Missing(nameof(ParticleSystem3D.DepthFade)); }
+    }
+
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_points_v1(ulong id, PointLight3D* lights, int count);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
@@ -590,12 +618,14 @@ public sealed unsafe class World3DGl : IDisposable
     public int AddParticles(Vector3 origin,in ParticleSystem3D p,int? parent=null)
     {
         Check();
+        CheckUnits(p.DepthFade,nameof(p));
         var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
         float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
             a.X,a.Y,a.Z,p.Lifetime,p.StartSize,p.EndSize,p.Aspect,c.X,c.Y,c.Z,c.W,p.Additive?1:0};
         if(parent.HasValue && (uint)parent.Value>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(parent));
         uint handle=dui_world_particles_v1(_id,parent??-1,p.Count,p.Seed,data);
         if(handle==0)throw new ArgumentException("Invalid particle settings.");
+        if(p.DepthFade>0)SetParticleDepthFade((int)handle-1,p.DepthFade);
         return (int)handle-1;
     }
 

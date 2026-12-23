@@ -8,7 +8,7 @@ public partial class ShadersPage
 {
     SkiaWorld3D _wet;
     bool _wetSpots = true, _wetStreaks = true, _wetSoft = true, _wetChanged;
-    int _wetMist;
+    int _wetMist, _wetSteam;
 
     const float WetLampY = 4.2f;
     static readonly float[] WetLampX = { -7, 0, 7 };
@@ -45,7 +45,7 @@ public partial class ShadersPage
         world.SetSurface(_wetMist, unlit: true, receivesShadow: false, castsShadow: false, alphaBlend: true);
         world.SetTint(_wetMist, new Vector4(1, 1, 1, 0.16f));
 
-        world.AddParticles(V(2.2f, 0.05f, 0.6f), new ParticleSystem3D(90, V(0.5f, 0.05f, 0.35f), V(0.12f, 0.75f, 0),
+        _wetSteam = world.AddParticles(V(2.2f, 0.05f, 0.6f), new ParticleSystem3D(90, V(0.5f, 0.05f, 0.35f), V(0.12f, 0.75f, 0),
             V(0.12f, 0.2f, 0.1f), V(0.05f, 0.06f, 0), 3.2f, 0.5f, 1.7f, new Vector4(0.62f, 0.68f, 0.8f, 0.09f)));
 
         // The signs and lamp heads mirrored in the road.
@@ -67,6 +67,7 @@ public partial class ShadersPage
             : []);
         view.ScreenReflectionStretch = _wetStreaks ? 1 : 0;
         world.SetDepthFade(_wetMist, _wetSoft ? 0.8f : 0);
+        world.SetParticleDepthFade(_wetSteam, _wetSoft ? 0.4f : 0);
 
         // The scene's places, in the order it was built.
         var at = view.Transforms;
@@ -112,5 +113,5 @@ public partial class ShadersPage
             WetToggle("Spot lights", true, on => _wetSpots = on),
             WetToggle("Streaks", true, on => _wetStreaks = on),
             WetToggle("Soft edges", true, on => _wetSoft = on)),
-        "Lamp beams show in the mist, wet asphalt pulls lights into streaks, mist meets the ground softly.");
+        "Lamp beams show in the mist, wet asphalt pulls lights into streaks, mist and steam meet the ground softly.");
 }
