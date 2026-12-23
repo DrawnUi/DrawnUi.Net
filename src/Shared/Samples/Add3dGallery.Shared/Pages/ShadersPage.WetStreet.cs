@@ -11,7 +11,9 @@ public partial class ShadersPage
     SkiaWorld3D _wet;
     // The mist fades over a long way: seen at eye height, the road runs almost along the view.
     const float WetFade = 4.5f, WetSteamFade = 0.8f;
-    bool _wetSpots = true, _wetChanged, _wetFrozen;
+    bool _wetSpots = true, _wetReflections = true, _wetChanged, _wetFrozen;
+    float _wetScale = 1;
+    int _wetMirror = 1;
     float _wetFade = WetFade, _wetSteamFade = WetSteamFade;
     int _wetMist, _wetSteam;
     readonly List<Matrix4x4> _wetPlaces = new();
@@ -115,7 +117,7 @@ public partial class ShadersPage
             V(0.2f, 0.2f, 0.18f), V(0.07f, 0.03f, 0.02f), 4.2f, 0.6f, 2.8f, new Vector4(0.4f, 0.42f, 0.48f, 0.13f)));
 
         world.SetPointLights(lights.ToArray());
-        world.SetPlane(mirrored.ToArray(), divisor: 1);
+        world.SetPlane(mirrored.ToArray(), divisor: _wetMirror);
         world.SetVolumetricFog(new VolumetricFog3D(Density: 0.02f, HeightFalloff: 0.12f, Start: 0.5f, Color: V(0.035f, 0.045f, 0.085f), Distance: 60, LightScatter: 0.8f));
         world.SetPostProcessing(new PostProcessing3D(Bloom: 0.42f, Threshold: 0.72f));
         _wetChanged = true;
@@ -380,7 +382,8 @@ public partial class ShadersPage
             CollectionsMarshal.AsSpan(_indices), CollectionsMarshal.AsSpan(_uvs));
     }
 
-    /// <summary>For <see cref="PerfProbe"/>: the screen built with these settings, <c>spots=0,fade=0.3,steam=0,freeze=1,seconds=60</c> (any part;
+    /// <summary>For <see cref="PerfProbe"/>: the screen built with these settings, <c>spots=0,fade=0.3,steam=0,ssr=0,mirror=2,scale=40,freeze=1,seconds=60</c> (any part;
+    /// ssr = screen reflections, mirror = the signs' mirror image at 1/2 of the size, scale = the 3D at that percent of the full size;
     /// freeze holds the camera, the mist and the steam still, so two captures differ only by a setting).</summary>
     internal void ProbeWetStreet(string options)
     {
@@ -393,6 +396,9 @@ public partial class ShadersPage
                 case "spots": _wetSpots = value > 0; break;
                 case "fade": _wetFade = value; break;
                 case "steam": _wetSteamFade = value; break;
+                case "ssr": _wetReflections = value > 0; break;
+                case "mirror": _wetMirror = (int)value; break;
+                case "scale": _wetScale = value / 100; break;
                 case "seconds": PerfProbe.MeasureSeconds = value; break;
                 case "freeze": _wetFrozen = value > 0; break;
                 default: throw new ArgumentException($"Unknown Wet street option {pair[0]}.");
@@ -413,7 +419,11 @@ public partial class ShadersPage
         {
             Build = BuildWetStreet,
             Frame = WetStreetFrame,
-            ScreenReflections = true,
+            ScreenReflections = _wetReflections,
+            // a start option can hold the 3D at a part of the full size
+            AdaptiveResolution = _wetScale < 1,
+            MinimumScale = _wetScale,
+            MaximumScale = _wetScale,
             HorizontalOptions = LayoutOptions.Fill,
             HeightRequest = 520,
         }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet), 0.55f, 340, 520),
