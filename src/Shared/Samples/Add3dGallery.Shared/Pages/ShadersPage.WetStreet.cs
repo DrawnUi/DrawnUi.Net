@@ -3,11 +3,11 @@ using System.Numerics;
 namespace Add3dGallery;
 
 // The Wet street screen: a World3D scene (SkiaWorld3D) with a switch per effect. Three street lamps are spot lights whose
-// beams show in the mist, neon signs mirror in the wet road, steam from a grate meets the ground softly.
+// beams show in the mist, neon signs stretch into streaks on the wet road, steam from a grate meets the ground softly.
 public partial class ShadersPage
 {
     SkiaWorld3D _wet;
-    bool _wetSpots = true, _wetSoft = true, _wetChanged;
+    bool _wetSpots = true, _wetStreaks = true, _wetSoft = true, _wetChanged;
     int _wetMist;
 
     const float WetLampY = 4.2f;
@@ -24,7 +24,7 @@ public partial class ShadersPage
     {
         world.SetLighting(V(-0.4f, 0.8f, 0.5f), V(0.05f, 0.06f, 0.1f), V(0.03f, 0.04f, 0.08f), V(0.02f, 0.02f, 0.03f), V(0.006f, 0.008f, 0.02f));
 
-        // The road and the wall behind it: wet asphalt.
+        // The road and the wall behind it: wet asphalt, rough enough for streaks.
         var road = world.Add(Mesh3D.Cuboid(40, 0.2f, 16), V(0.035f, 0.037f, 0.042f), roughness: 0.42f, reflection: 0.9f);
         world.SetReceiver(road, planar: true);
         world.Add(Mesh3D.Cuboid(40, 7, 0.4f), V(0.09f, 0.075f, 0.07f), roughness: 0.85f);
@@ -65,6 +65,7 @@ public partial class ShadersPage
         world.SetSpotLights(_wetSpots
             ? WetLampX.Select(x => new SpotLight3D(V(x, WetLampY - 0.1f, 0), -Vector3.UnitY, V(1, 0.78f, 0.5f), Intensity: 14, Range: 9, InnerAngle: 20, OuterAngle: 36, FogScatter: 24)).ToArray()
             : []);
+        view.ScreenReflectionStretch = _wetStreaks ? 1 : 0;
         world.SetDepthFade(_wetMist, _wetSoft ? 0.8f : 0);
 
         // The scene's places, in the order it was built.
@@ -109,6 +110,7 @@ public partial class ShadersPage
         }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet), 0.55f, 340, 520),
         Switches(
             WetToggle("Spot lights", true, on => _wetSpots = on),
+            WetToggle("Streaks", true, on => _wetStreaks = on),
             WetToggle("Soft edges", true, on => _wetSoft = on)),
-        "Lamp beams show in the mist, wet asphalt mirrors the signs, mist meets the ground softly.");
+        "Lamp beams show in the mist, wet asphalt pulls lights into streaks, mist meets the ground softly.");
 }
