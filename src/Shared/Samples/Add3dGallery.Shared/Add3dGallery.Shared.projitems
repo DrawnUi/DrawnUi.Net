@@ -34,8 +34,28 @@
   </ItemGroup>
   <!-- The models and the Earth map (CC0 / public domain, Assets/MODELS-LICENSE.txt) ship inside the app, read once at startup. -->
   <ItemGroup>
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\*.glb" LogicalName="%(Filename)%(Extension)" />
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\*.jpg" LogicalName="%(Filename)%(Extension)" />
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\*.png" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\armchair.glb" LogicalName="armchair.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\avatar.glb" LogicalName="avatar.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\coffee_table.glb" LogicalName="coffee_table.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\dragon.glb" LogicalName="dragon.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\drawer_cabinet.glb" LogicalName="drawer_cabinet.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\gift.glb" LogicalName="gift.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\lounge_chair.glb" LogicalName="lounge_chair.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\mob.glb" LogicalName="mob.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\ottoman.glb" LogicalName="ottoman.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\sofa.glb" LogicalName="sofa.glb" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\asphalt.jpg" LogicalName="asphalt.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\asphalt_normal.jpg" LogicalName="asphalt_normal.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\brick_dark.jpg" LogicalName="brick_dark.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\brick_dark_normal.jpg" LogicalName="brick_dark_normal.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\brick_red.jpg" LogicalName="brick_red.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\brick_red_normal.jpg" LogicalName="brick_red_normal.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\earth.jpg" LogicalName="earth.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\leather.jpg" LogicalName="leather.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\linen.jpg" LogicalName="linen.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\velvet.jpg" LogicalName="velvet.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\wool.jpg" LogicalName="wool.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\stone.png" LogicalName="stone.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\stone_normal.png" LogicalName="stone_normal.png" />
   </ItemGroup>
 </Project>

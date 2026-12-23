@@ -72,8 +72,8 @@ public readonly record struct PointLight3D(Vector3 Position, Vector3 Color, floa
 /// <param name="OuterAngle">Half-angle where the light ends, in degrees from the direction, 0.1 to 89.9.</param>
 /// <param name="FogScatter">
 /// How strongly volumetric fog shows the cone: 1 = physical, higher makes only the shaft in the air brighter (surfaces
-/// unchanged), 0 = no shaft. It scales with the fog's density: in a light street mist a searchlight reads at about 64 to
-/// 128. No upper limit.
+/// unchanged), 0 = no shaft. It scales with the fog's density: near 1 a cone barely shows in thin fog, 16 gives a clear
+/// shaft in moderate fog, a searchlight in a light street mist takes 64 to 128. No upper limit.
 /// </param>
 [StructLayout(LayoutKind.Sequential, Pack=4)]
 public readonly record struct SpotLight3D(Vector3 Position, Vector3 Direction, Vector3 Color, float Intensity=1,
@@ -491,6 +491,9 @@ public sealed unsafe class World3DGl : IDisposable
     /// Replaces the spot lights; an empty span clears them. Spots and point lights share 12 slots and spots take theirs
     /// first; lights over 12 are left out, and the log says so once. They light metallic-roughness surfaces and show their
     /// cones in volumetric fog (<see cref="SpotLight3D.FogScatter"/>).
+    /// They cast no shadows; only the sun does. Set spots before the
+    /// scene's warm-up: the first spot in a world switches its shaders to the spot variants, which a running scene would
+    /// build on the frame it appears.
     /// </summary>
     public void SetSpotLights(ReadOnlySpan<SpotLight3D> lights)
     {

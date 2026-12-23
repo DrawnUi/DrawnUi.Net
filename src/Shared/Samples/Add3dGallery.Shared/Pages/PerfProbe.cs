@@ -8,17 +8,20 @@ namespace Add3dGallery;
 /// <c>?perf=list</c> = the 3D product list scrolled, <c>?perf=mobs</c> = 100 mobs on the field, scrolled to it
 /// (<c>?perf=mobsdrawn</c>: the same in the Drawn look, <c>?perf=mobs0</c>: the same place with no mobs),
 /// <c>?perf=city</c> / <c>?perf=sunset</c> (or slots, lights, studio, street, glow, motion, crowd) = that screen of the Scenes tab, measured once its model is read,
-/// <c>?perf=wetstreet</c> = the Wet street screen of the Scenes tab; settings after a colon, <c>?perf=wetstreet:spots=0,fade=0.3,steam=0</c>,
+/// <c>?perf=wetstreet</c> = the Wet street screen of the Scenes tab; settings after a colon, <c>?perf=wetstreet:spots=0,fade=0.3,steam=0,freeze=1,seconds=60</c>,
 /// <c>?perf=globe</c> = the turning globe with its pins at the top (<c>?perf=globechip</c>: with a pin's name chip open; <c>globechipraw</c>: the chip drawn live, not cached).
 /// Per frame: the CPU time of drawing (canvas WillDraw to WasDrawn: layout, drawing, the 3D GL calls; Skia's GPU flush
 /// comes after it), the managed bytes allocated on the UI thread from one frame to the next, and the frame interval.
-/// 2 s warm-up, then 5 s of frames: median, p99, frames over 12 ms, allocations per frame, gen-0 collections.
+/// 2 s warm-up, then 5 s of frames (Wet street: <c>seconds</c>): median, p99, frames over 12 ms, allocations per frame, gen-0 collections.
 /// </summary>
 public static class PerfProbe
 {
-    const double WarmupSeconds = 2, MeasureSeconds = 5;
+    const double WarmupSeconds = 2;
 
-    static readonly double[] Draw = new double[2048], Alloc = new double[2048], At = new double[2048];
+    /// <summary>How long frames are measured; a longer run shows what a scene settles to.</summary>
+    internal static double MeasureSeconds = 5;
+
+    static readonly double[] Draw = new double[16384], Alloc = new double[16384], At = new double[16384];
     static int _count;
     static long _start, _frameStart, _first, _last, _lastAlloc;
     static int _gcAtFirst;

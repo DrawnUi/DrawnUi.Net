@@ -58,6 +58,14 @@ public static class Theme
     public static readonly byte[] Velvet = Model("velvet.jpg");
     public static readonly byte[] Leather = Model("leather.jpg");
 
+    /// <summary>The Wet street (Poly Haven, CC0): the road and the two kinds of house front, each with its normal map.</summary>
+    public static readonly byte[] Asphalt = Model("asphalt.jpg");
+    public static readonly byte[] AsphaltNormal = Model("asphalt_normal.jpg");
+    public static readonly byte[] BrickDark = Model("brick_dark.jpg");
+    public static readonly byte[] BrickDarkNormal = Model("brick_dark_normal.jpg");
+    public static readonly byte[] BrickRed = Model("brick_red.jpg");
+    public static readonly byte[] BrickRedNormal = Model("brick_red_normal.jpg");
+
     /// <summary>NASA's Blue Marble (public domain), an equirectangular map for the globe.</summary>
     public static readonly byte[] Earth = Model("earth.jpg");
 
