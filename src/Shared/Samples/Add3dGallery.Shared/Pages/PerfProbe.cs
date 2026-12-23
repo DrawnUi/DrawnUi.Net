@@ -8,6 +8,7 @@ namespace Add3dGallery;
 /// <c>?perf=list</c> = the 3D product list scrolled, <c>?perf=mobs</c> = 100 mobs on the field, scrolled to it
 /// (<c>?perf=mobsdrawn</c>: the same in the Drawn look, <c>?perf=mobs0</c>: the same place with no mobs),
 /// <c>?perf=city</c> / <c>?perf=sunset</c> (or slots, lights, studio, street, glow, motion, crowd) = that screen of the Scenes tab, measured once its model is read,
+/// <c>?perf=wetstreet</c> = the Wet street screen of the Scenes tab; settings after a colon, <c>?perf=wetstreet:spots=0,fade=0.3,steam=0,stretch=0</c>,
 /// <c>?perf=globe</c> = the turning globe with its pins at the top (<c>?perf=globechip</c>: with a pin's name chip open; <c>globechipraw</c>: the chip drawn live, not cached).
 /// Per frame: the CPU time of drawing (canvas WillDraw to WasDrawn: layout, drawing, the 3D GL calls; Skia's GPU flush
 /// comes after it), the managed bytes allocated on the UI thread from one frame to the next, and the frame interval.
@@ -93,6 +94,17 @@ public static class PerfProbe
         if (_mode == "tour")
         {
             Tour(0);
+            return;
+        }
+        if (_mode.StartsWith("wetstreet"))
+        {
+            IDrawnBase parent = _page.Parent;
+            while (parent is SkiaControl control && parent is not GalleryRoot)
+                parent = control.Parent;
+            var colon = _mode.IndexOf(':');
+            var scenes = ((GalleryRoot)parent).ProbeScenes("Wet street");
+            scenes.ProbeWetStreet(colon < 0 ? "" : _mode[(colon + 1)..]);
+            Measure(canvas);
             return;
         }
         // Repeat the same seeded 5,000-barrel yard with each submission path.
