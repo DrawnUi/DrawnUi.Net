@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <!-- Android Release: every method compiled ahead of time with LLVM, not only the startup ones (profiled AOT).
+    <!-- Android Release on the Mono runtime (-p:UseMonoRuntime=true; .NET 11 runs on CoreCLR by default): every method compiled ahead of time with LLVM, not only the startup ones (profiled AOT).
          The per-object 3D work then runs about 2.5x faster than under the JIT (Crowd: 32 -> 12 ms per frame on a Mali-G57 phone). -->
-    <PropertyGroup Condition="'$(Configuration)' == 'Release' And $(TargetFramework.Contains('-android'))">
+    <PropertyGroup Condition="'$(Configuration)' == 'Release' And $(TargetFramework.Contains('-android')) And '$(UseMonoRuntime)' == 'true'">
         <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
         <EnableLLVM>true</EnableLLVM>
     </PropertyGroup>
