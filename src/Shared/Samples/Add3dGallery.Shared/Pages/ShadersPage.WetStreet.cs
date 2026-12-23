@@ -11,7 +11,7 @@ public partial class ShadersPage
     SkiaWorld3D _wet;
     // The mist fades over a long way: seen at eye height, the road runs almost along the view.
     const float WetFade = 4.5f, WetSteamFade = 0.8f;
-    bool _wetSpots = true, _wetReflections = true, _wetChanged, _wetFrozen;
+    bool _wetSpots = true, _wetReflections = true, _wetProbe, _wetChanged, _wetFrozen;
     float _wetScale = 1;
     int _wetMirror = 1;
     float _wetFade = WetFade, _wetSteamFade = WetSteamFade;
@@ -118,6 +118,15 @@ public partial class ShadersPage
 
         world.SetPointLights(lights.ToArray());
         world.SetPlane(mirrored.ToArray(), divisor: _wetMirror);
+        if (_wetProbe)
+        {
+            // Where a reflection has nothing on the screen to show, the road takes the houses from this cube instead.
+            // The signs and the lit panes stay out of it: they have their own mirror image.
+            world.SetSurface(road, reflection: 1);
+            world.SetReceiver(road, planar: true, probe: 1);
+            world.SetProbe(Enumerable.Range(0, world.Count).Where(i => i != road && (i < _wetMist || i >= _wetMist + 3)).Except(mirrored).ToArray(),
+                V(0, 1.4f, -6), 24, 128, 1);
+        }
         world.SetVolumetricFog(new VolumetricFog3D(Density: 0.02f, HeightFalloff: 0.12f, Start: 0.5f, Color: V(0.035f, 0.045f, 0.085f), Distance: 60, LightScatter: 0.8f));
         world.SetPostProcessing(new PostProcessing3D(Bloom: 0.42f, Threshold: 0.72f));
         _wetChanged = true;
@@ -382,8 +391,8 @@ public partial class ShadersPage
             CollectionsMarshal.AsSpan(_indices), CollectionsMarshal.AsSpan(_uvs));
     }
 
-    /// <summary>For <see cref="PerfProbe"/>: the screen built with these settings, <c>spots=0,fade=0.3,steam=0,ssr=0,mirror=2,scale=40,freeze=1,seconds=60</c> (any part;
-    /// ssr = screen reflections, mirror = the signs' mirror image at 1/2 of the size, scale = the 3D at that percent of the full size;
+    /// <summary>For <see cref="PerfProbe"/>: the screen built with these settings, <c>spots=0,fade=0.3,steam=0,ssr=0,probe=1,mirror=2,scale=40,freeze=1,seconds=60</c> (any part;
+    /// ssr = screen reflections, probe = a reflection cube where those have no data (off by default), mirror = the signs' mirror image at 1/2 of the size, scale = the 3D at that percent of the full size;
     /// freeze holds the camera, the mist and the steam still, so two captures differ only by a setting).</summary>
     internal void ProbeWetStreet(string options)
     {
@@ -397,6 +406,7 @@ public partial class ShadersPage
                 case "fade": _wetFade = value; break;
                 case "steam": _wetSteamFade = value; break;
                 case "ssr": _wetReflections = value > 0; break;
+                case "probe": _wetProbe = value > 0; break;
                 case "mirror": _wetMirror = (int)value; break;
                 case "scale": _wetScale = value / 100; break;
                 case "seconds": PerfProbe.MeasureSeconds = value; break;
