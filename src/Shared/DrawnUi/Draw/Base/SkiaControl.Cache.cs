@@ -136,6 +136,10 @@ public partial class SkiaControl
         canvas.RestoreToCount(saved);
     }
 
+    // Where this control last painted its content. When it is only moved after that (its cache, or the composite above,
+    // drawn at another place), the controls inside keep the places of that paint in their DrawingRect.
+    private SKPoint _contentPaintedAt;
+
     /// <summary>
     /// The areas of the changes that reached the direct child <paramref name="child"/> from deeper inside: true when
     /// every change can be redrawn by area. False when the child itself changed, or a control on the way moves its
@@ -157,21 +161,27 @@ public partial class SkiaControl
 
             // the way up from the change to the child: nothing on it may move or blend the content
             var control = origin;
+            float movedX = 0, movedY = 0;
             while (control != child)
             {
-                if (control.HasTransform)
+                // to be measured again (a parent independent label with another text): its new size is not known yet
+                if (control.HasTransform || control.NeedMeasure)
                     return false;
                 if (control != origin && (control.VisualEffects.Count > 0 || control is SkiaBackdrop))
                     return false;
                 control = control.Parent as SkiaControl;
                 if (control == null)
                     return false; // detached since
+
+                movedX += control.DrawingRect.Left - control._contentPaintedAt.X;
+                movedY += control.DrawingRect.Top - control._contentPaintedAt.Y;
             }
 
-            // the pixels it can paint, shadows and effects included; a layout change would have made the record full
+            // the pixels it can paint, shadows and effects included, moved along with what holds it since it was painted
             var area = origin.DirtyRegion;
             if (area.Width <= 0 || area.Height <= 0)
                 return false; // never drawn yet
+            area.Offset(movedX, movedY);
             areas.Add(area);
             changed.Add(origin);
         }
