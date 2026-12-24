@@ -64,6 +64,9 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>The GL cannot draw into half floats (WebGL2 without EXT_color_buffer_float): bloom stays off, said once.</summary>
     static bool _noHalfFloat;
 
+    /// <summary>The panorama filter did not build here: the CPU filters from then on.</summary>
+    bool _noPrefilter;
+
     uint _postVao, _postDown, _postUp, _postLast, _postTiles, _postNear, _postBlur, _postAo, _postAoBlur, _postShafts, _envBack, _envPrefilter;
     int _preSrc, _preRough, _preSamples, _preTexel, _preLast, _preSize, _preY0;
     int _envBackEnv, _envBackLook, _envBackInverse, _envBackHdr, _envBackTone, _envBackExposure;
@@ -112,7 +115,7 @@ internal sealed unsafe partial class Renderer3D
     /// </summary>
     internal (uint Levels, uint Rough)? Prefilter(EnvData raw)
     {
-        if (_noHalfFloat)
+        if (_noHalfFloat || _noPrefilter)
             return null;
         if (_envPrefilter == 0)
         {
@@ -122,6 +125,7 @@ internal sealed unsafe partial class Renderer3D
             if (ok == 0)
             {
                 Super.Log($"[SkiaModel3D] environment prefilter shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
+                _noPrefilter = true;
                 return null;
             }
             (_preSrc, _preRough, _preSamples, _preTexel) = (Location(_envPrefilter, "u_src"), Location(_envPrefilter, "u_rough"), Location(_envPrefilter, "u_samples"), Location(_envPrefilter, "u_texel"));

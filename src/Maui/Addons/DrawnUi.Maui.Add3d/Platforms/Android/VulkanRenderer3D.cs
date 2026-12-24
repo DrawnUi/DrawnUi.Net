@@ -175,6 +175,8 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>A program on the device: its two shaders, its blocks and textures, the layout of its textures (set 1) and its pipelines.</summary>
     sealed class Program
     {
+        /// <summary>A pipeline of this program failed and the log has it: one line per program, not one per pass and sample count.</summary>
+        public bool PipelineSaid;
         public Task Built;
         /// <summary>Why it did not build; null = it did (or is not finished).</summary>
         public string Error;
@@ -1479,7 +1481,9 @@ internal sealed unsafe class VulkanRenderer3D
         var result = vkCreateGraphicsPipelines(_device, _cache, 1, &info, IntPtr.Zero, &pipeline);
         if (result != SUCCESS)
         {
-            Super.Log($"[SkiaModel3D] pipeline failed ({result})");
+            if (!program.PipelineSaid)
+                Super.Log($"[SkiaModel3D] pipeline failed ({result})");
+            program.PipelineSaid = true;
             pipeline = 0;
         }
         lock (program.Pipelines)

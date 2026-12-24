@@ -216,6 +216,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>A program on the device: its two functions, its blocks and textures and its pipelines.</summary>
     sealed class Program
     {
+        /// <summary>A pipeline of this program failed and the log has it: one line per program, not one per pass and sample count.</summary>
+        public bool PipelineSaid;
         public Task Built;
         /// <summary>Its pipelines kept between launches, a file of its own (<see cref="OpenArchive"/>); null = none.</summary>
         public IMTLBinaryArchive Archive;
@@ -1010,7 +1012,11 @@ internal sealed unsafe class MetalRenderer3D
             info.BinaryArchives = new[] { archive };
         var state = _mtl.CreateRenderPipelineState(info, out var error);
         if (state == null)
-            Super.Log($"[SkiaModel3D] pipeline failed: {error?.LocalizedDescription}");
+        {
+            if (!program.PipelineSaid)
+                Super.Log($"[SkiaModel3D] pipeline failed: {error?.LocalizedDescription}");
+            program.PipelineSaid = true;
+        }
         else if (archive != null)
             lock (archive)
                 archive.AddRenderPipelineFunctions(info, out _);
