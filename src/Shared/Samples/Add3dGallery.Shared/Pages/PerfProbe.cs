@@ -85,21 +85,30 @@ public static class PerfProbe
     }
 
     /// <summary>
-    /// Runs a step of the probe after <paramref name="delay"/> on the main thread, as a visitor's tap would: pages changed
-    /// from a pool thread race the app's own property changes. A step that throws says so.
+    /// Runs a step of the probe after <paramref name="delay"/> where a visitor's tap runs: before a frame, on the thread
+    /// that draws it. A step that throws says so.
     /// </summary>
     static void Later(TimeSpan delay, Action step) =>
-        Tasks.StartDelayed(delay, () => MainThread.BeginInvokeOnMainThread(() =>
+        Tasks.StartDelayed(delay, () =>
         {
-            try
+            void Run()
             {
-                step();
+                try
+                {
+                    step();
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"[perf] {_mode}: ERROR, a probe step failed: {e}");
+                }
             }
-            catch (Exception e)
-            {
-                Console.WriteLine($"[perf] {_mode}: ERROR, a probe step failed: {e}");
-            }
-        }));
+
+            // no canvas yet: only Attach waits here, and it looks for one
+            if (_page.Superview == null)
+                MainThread.BeginInvokeOnMainThread(Run);
+            else
+                _page.SafeAction(Run);
+        });
 
     static void Attach()
     {

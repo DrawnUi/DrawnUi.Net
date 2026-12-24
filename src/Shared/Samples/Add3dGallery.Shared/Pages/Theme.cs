@@ -213,7 +213,9 @@ public class Button3D : SkiaButton
 
     protected override void CreateDefaultStyleContent()
     {
-        new SkiaShape
+        // Fill can be set from another thread while this runs: the fields are set together at the end, _face last
+        // (Apply does nothing without it).
+        var face = new SkiaShape
             {
                 CornerRadius = 10,
                 HeightRequest = FaceHeight,
@@ -225,20 +227,23 @@ public class Button3D : SkiaButton
                 Shadows = new List<SkiaShadow>
                 {
                     // the side: the face's own outline, darker, right under it
-                    new SkiaShadow { Blur = 0, Y = Depth, Opacity = 1 }.Assign(out _side),
+                    new SkiaShadow { Blur = 0, Y = Depth, Opacity = 1 }.Assign(out var side),
                     new SkiaShadow { Blur = 8, Y = Depth + 3, Opacity = 0.35, Color = Colors.Black },
                 },
                 // the caption engraved in the face: its shadow 1 pt above, its light edge 1 pt below
                 Children =
                 {
-                    Caption(Colors.Black.WithAlpha(0.55f), -1).Assign(out _shade),
-                    Caption(Colors.White.WithAlpha(0.16f), 1).Assign(out _edge),
+                    Caption(Colors.Black.WithAlpha(0.55f), -1).Assign(out var shade),
+                    Caption(Colors.White.WithAlpha(0.16f), 1).Assign(out var edge),
                     Caption(Theme.Ink.WithAlpha(0.92f), 0).Assign(out var label),
                 },
             }
-            .Assign(out _face)
             .AssignParent(this);
         MainLabel = label;
+        _side = side;
+        _edge = edge;
+        _shade = shade;
+        System.Threading.Volatile.Write(ref _face, face);
         Apply();
     }
 
