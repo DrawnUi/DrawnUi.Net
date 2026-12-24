@@ -9,11 +9,13 @@
   <ItemGroup>
     <ProjectReference Include="../../DrawnUi/DrawnUi.Net.csproj" />
     <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.148.0" />
+    <Compile Include="../../../SharedAdd3d/World3DChecks.cs" />
     <Compile Include="../../../SharedAdd3d/World3DGl.cs" />
     <Compile Include="../../../SharedAdd3d/Add3dTypes.cs" />
     <Compile Include="../../../SharedAdd3d/Shapes3D.cs" />
     <Compile Include="../../../SharedAdd3d/Scene3D.cs" />
     <Compile Include="../../../SharedAdd3d/GltfReader.cs" />
+    <Compile Include="../../../SharedAdd3d/NativeCodecs.cs" />
     <Compile Include="../../../SharedAdd3d/Finishes3D.cs" />
     <Compile Include="../../../SharedAdd3d/Lod3D.cs" />
     <Compile Include="../../../SharedAdd3d/Scatter2D.cs" />

@@ -164,9 +164,9 @@ public sealed unsafe class World3DGl : IDisposable
     {
         Check();
 #if ANDROID
-        if(dui_world_cancel_vulkan_v1(_id)==0)throw new InvalidOperationException("World3D Vulkan owner unavailable.");
+        if(dui_world_cancel_vulkan_v1(_id)==0)throw new World3DDeviceException("World3D Vulkan owner unavailable.");
 #else
-        if(dui_world_warmup_v1(_id,1,null)==0)throw new InvalidOperationException("World3D context unavailable.");
+        if(dui_world_warmup_v1(_id,1,null)==0)throw new World3DDeviceException("World3D context unavailable.");
 #endif
     }
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
@@ -258,7 +258,7 @@ public sealed unsafe class World3DGl : IDisposable
         ValidateSampling(refreshHz, frameMilliseconds, minimum, maximum);
         uint result = dui_world_density_v1(_id, refreshHz, frameMilliseconds, minimum, maximum, width, height,
             renderingScale, density.PixelsPerPoint, density.PixelBudget);
-        if (result == 0) throw new InvalidOperationException("World3D density controller unavailable.");
+        if (result == 0) throw new World3DDeviceException("World3D density controller unavailable.");
         return BitConverter.UInt32BitsToSingle(result);
     }
 
@@ -276,7 +276,7 @@ public sealed unsafe class World3DGl : IDisposable
             value.Validate();
             if (_adaptiveTiming == value) return;
             if (dui_world_adaptive_timing_v1(_id, value.DownshiftMs, value.UpshiftMs) == 0)
-                throw new InvalidOperationException("World3D adaptive timing update failed.");
+                throw new World3DDeviceException("World3D adaptive timing update failed.");
             _adaptiveTiming = value;
         }
     }
@@ -299,7 +299,7 @@ public sealed unsafe class World3DGl : IDisposable
         Check();
         ValidateSampling(refreshHz, frameMilliseconds, minimum, maximum);
         uint result = dui_world_adaptive_v1(_id,refreshHz,frameMilliseconds,minimum,maximum);
-        if (result == 0) throw new InvalidOperationException("World3D adaptive controller unavailable.");
+        if (result == 0) throw new World3DDeviceException("World3D adaptive controller unavailable.");
         return BitConverter.UInt32BitsToSingle(result);
     }
 
@@ -330,7 +330,7 @@ public sealed unsafe class World3DGl : IDisposable
                 throw new ArgumentOutOfRangeException(nameof(value));
             if (_mirrorY == value) return;
             if (dui_world_mirror_v1(_id, value.HasValue ? 1u : 0u, value ?? 0) == 0)
-                throw new InvalidOperationException("World3D mirror update failed.");
+                throw new World3DDeviceException("World3D mirror update failed.");
             _mirrorY = value;
         }
     }
@@ -362,7 +362,7 @@ public sealed unsafe class World3DGl : IDisposable
                 throw new ArgumentOutOfRangeException(nameof(value));
             if (_disabledFeatures == value) return;
             if (dui_world_disabled_features_v1(_id, (uint)value) == 0)
-                throw new InvalidOperationException("World3D effect selection failed.");
+                throw new World3DDeviceException("World3D effect selection failed.");
             _disabledFeatures = value;
         }
     }
@@ -378,7 +378,7 @@ public sealed unsafe class World3DGl : IDisposable
             Check();
             if (value == _smaa) return;
             if (dui_world_smaa_v1(_id, value ? 1u : 0u) == 0)
-                throw new InvalidOperationException("World3D SMAA update failed.");
+                throw new World3DDeviceException("World3D SMAA update failed.");
             _smaa = value;
         }
     }
@@ -395,7 +395,7 @@ public sealed unsafe class World3DGl : IDisposable
                 throw new ArgumentOutOfRangeException(nameof(value));
             if (value == _visibilityDistance) return;
             if (dui_world_visibility_v1(_id, value ?? 0) == 0)
-                throw new InvalidOperationException("World3D visibility update failed.");
+                throw new World3DDeviceException("World3D visibility update failed.");
             _visibilityDistance = value;
         }
     }
@@ -418,7 +418,7 @@ public sealed unsafe class World3DGl : IDisposable
             if (value == _orthoHeight)
                 return;
             if (dui_world_ortho_height_v1(_id, value ?? 0) == 0)
-                throw new InvalidOperationException("World3D orthographic camera update failed.");
+                throw new World3DDeviceException("World3D orthographic camera update failed.");
             _orthoHeight = value;
         }
     }
@@ -441,7 +441,7 @@ public sealed unsafe class World3DGl : IDisposable
             var snapped = value is int n ? Add3dSettings.SnapShadowSamples(n) : (int?)null;
             if (snapped == _shadowSamples) return;
             if (dui_world_shadow_samples_v1(_id, (uint)(snapped ?? 0)) == 0)
-                throw new InvalidOperationException("World3D shadow samples update failed.");
+                throw new World3DDeviceException("World3D shadow samples update failed.");
             _shadowSamples = snapped;
         }
     }
@@ -778,7 +778,12 @@ public sealed unsafe class World3DGl : IDisposable
         fixed (byte* p = bytes)
             if (dui_world_hooks_v1(_id, index, p, bytes.Length) == 0)
                 throw new ArgumentException("Invalid group or hook source.");
+
+        _hasHooks |= bytes.Length > 0;
     }
+
+    /// <summary>The app put its own shader code into a material: it builds with the first frame that draws it.</summary>
+    bool _hasHooks;
 
     /// <summary>Set a float, vec2, vec3 or vec4 uniform (1 to 4 values) declared by <see cref="SetMaterialHooks"/>.</summary>
     public void SetUniform(int index, string name, params ReadOnlySpan<float> values)
@@ -925,7 +930,7 @@ public sealed unsafe class World3DGl : IDisposable
         _lease=view.OnVulkanRelease(ReleaseVulkan);
         _id=dui_world_create_vulkan_v1((ulong)view.VkInstance,(ulong)view.VkPhysicalDevice,
             (ulong)_device,(ulong)view.VkQueue,_family,view.VkSamplerAnisotropy?1u:0u);
-        if(_id==0){ _lease.Dispose(); throw new InvalidOperationException("Cannot bind World3D to Vulkan canvas."); }
+        if(_id==0){ _lease.Dispose(); throw new World3DDeviceException("Cannot bind World3D to Vulkan canvas."); }
     }
     internal bool Owns(DrawnUi.Views.SkiaVulkanTextureView view) =>
         _id!=0 && view==_view && view.VkDevice==_device && _thread==Environment.CurrentManagedThreadId;
@@ -943,6 +948,7 @@ public sealed unsafe class World3DGl : IDisposable
     {
         Check();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+        World3DChecks.Camera(camera,seconds);
         var eye=camera.Position;
         var aim=camera.LookAt;
         float* args=stackalloc float[]{eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,camera.Far,seconds,FrameSamples(msaa),screenReflections?1:0};
@@ -950,7 +956,7 @@ public sealed unsafe class World3DGl : IDisposable
         fixed(Matrix4x4* data=transforms)
         {
             uint state=dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,1,p);
-            if(state==0) throw new InvalidOperationException("Vulkan shader preparation failed.");
+            if(state==0) throw FrameFailed(transforms);
             return new((int)p[0],(int)p[1],p[2]!=0,state==2);
         }
     }
@@ -977,7 +983,7 @@ public sealed unsafe class World3DGl : IDisposable
             throw new ArgumentException("World3D requires the canvas Metal device and queue.");
         _context = context;
         _id = dui_world_create_metal_v1(device, queue);
-        if (_id == 0) throw new InvalidOperationException("Cannot create Metal renderer.");
+        if (_id == 0) throw new World3DDeviceException("Cannot create Metal renderer.");
     }
 #else
     public World3DGl(GRContext context)
@@ -996,7 +1002,7 @@ public sealed unsafe class World3DGl : IDisposable
             _id = dui_world_create_angle_v1();
 #endif
 #endif
-        if (_id == 0) throw new InvalidOperationException("No current OpenGL context.");
+        if (_id == 0) throw new World3DDeviceException("No current OpenGL context.");
     }
 
 #endif
@@ -1030,6 +1036,20 @@ public sealed unsafe class World3DGl : IDisposable
         return first;
     }
 
+    /// <summary>Why the native side refused a frame. The camera, the size and the count were checked before.</summary>
+    Exception FrameFailed(ReadOnlySpan<Matrix4x4> transforms)
+    {
+        World3DChecks.Transforms(transforms);
+
+#if !ANDROID
+        // the app's own shader code can be the cause, and nothing tells it from a failing driver
+        if (_hasHooks)
+            return new InvalidOperationException("World3D frame failed. Check the source given to SetMaterialHooks; without a mistake there, the GPU or its driver failed.");
+#endif
+
+        return new World3DDeviceException("World3D frame failed on this device: a shader did not build, or the GPU memory or the driver failed.");
+    }
+
     /// <summary>Borrow GPU image until next Render or Dispose. Do not dispose or cache returned image.
     /// Matrices use System.Numerics row-vector layout in registration order.</summary>
     public SKImage Render(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms,
@@ -1038,6 +1058,7 @@ public sealed unsafe class World3DGl : IDisposable
         Check();
         if (transforms.Length != Count || Count == 0) throw new ArgumentException("Provide one matrix per copy.");
         if (width <= 0 || height <= 0 || width > 16384 || height > 16384) throw new ArgumentOutOfRangeException(nameof(width));
+        World3DChecks.Camera(camera, seconds);
         var eye = camera.Position;
         var aim = camera.LookAt;
         float* args = stackalloc float[] {eye.X,eye.Y,eye.Z,aim.X,aim.Y,aim.Z,camera.FovDeg,camera.Near,
@@ -1052,7 +1073,7 @@ public sealed unsafe class World3DGl : IDisposable
         ulong* info=stackalloc ulong[4];
         fixed(Matrix4x4* data=transforms)
             if(dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,0,info)!=2)
-                throw new InvalidOperationException("Vulkan frame failed.");
+                throw FrameFailed(transforms);
         if(_image==null || _texture!=info[0])
         {
             _image?.Dispose();
@@ -1063,7 +1084,7 @@ public sealed unsafe class World3DGl : IDisposable
             };
             using var backend=new GRBackendTexture(width,height,vk);
             _image=SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Premul)
-                ?? throw new InvalidOperationException("Cannot wrap Vulkan resolve image.");
+                ?? throw new World3DDeviceException("Cannot wrap Vulkan resolve image.");
             _texture=info[0];
             _lastSamples=FrameSamples(msaa);
         }
@@ -1081,7 +1102,7 @@ public sealed unsafe class World3DGl : IDisposable
         }
         finally { _context.ResetContext(); }
 #endif
-        if (tex == 0) throw new InvalidOperationException("World3D frame failed. Check camera, transforms and GPU context.");
+        if (tex == 0) throw FrameFailed(transforms);
         if (_image == null || tex != _texture)
         {
             _image?.Dispose();
@@ -1091,7 +1112,7 @@ public sealed unsafe class World3DGl : IDisposable
             using var backend = new GRBackendTexture(width,height,false,new GRGlTextureInfo(0x0DE1,tex,0x8058));
 #endif
             _image = SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Opaque)
-                ?? throw new InvalidOperationException("Cannot wrap World3D texture.");
+                ?? throw new World3DDeviceException("Cannot wrap World3D texture.");
             _texture = tex;
             _lastSamples = FrameSamples(msaa);
         }

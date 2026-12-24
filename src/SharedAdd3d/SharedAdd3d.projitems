@@ -12,6 +12,7 @@
        the head's Gl class (e.g. Blazor/Addons/DrawnUi.Blazor.Add3d/Gl.Blazor.cs). -->
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)SkiaWorld3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)World3DChecks.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)World3DGl.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dFluent.cs" />

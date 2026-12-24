@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS || WORLD3D_METAL || ANDROID
+#if OPENTK || BROWSER || WPF || WINDOWS || WORLD3D_METAL || ANDROID || ADD3D_TESTS
 #nullable enable
 using System.Numerics;
 using System.Threading;
@@ -58,7 +58,10 @@ internal static class WorldDisplay
 #endif
 
 /// <summary>World3D hosted in accelerated DrawnUI canvas. Link native World3D before use.
-/// Build runs on canvas render thread. Frame updates transforms in registration order before drawing.</summary>
+/// Build runs on canvas render thread. Frame updates transforms in registration order before drawing.
+/// Mistakes in the app's scene (camera, transforms, callbacks) throw. When the user's device fails (driver, GPU memory, a
+/// shader that does not build), the error is logged once, nothing is drawn here and World is null until the canvas has a new
+/// GPU context; the rest of the canvas keeps drawing.</summary>
 public class SkiaWorld3D : SkiaControl
 {
     public Action<World3DGl>? Build { get; set; }
@@ -140,6 +143,10 @@ public class SkiaWorld3D : SkiaControl
     internal GRMtlBackendContext? MetalBackend { get; set; }
 #endif
     GRContext? context;
+
+    /// <summary>The device failed World3D on this GPU context: nothing is drawn or tried on it any more.</summary>
+    GRContext? failedContext;
+    World3DDeviceException? failure;
     long start;
     TaskCompletionSource<WorldShaderWarmup>? pending;
     IProgress<WorldShaderWarmup>? observer;
@@ -157,6 +164,36 @@ public class SkiaWorld3D : SkiaControl
         cancellation=token.Register(()=>job.TrySetCanceled(token));
         Update();
         return job.Task;
+    }
+
+    /// <summary>Logs the failure once and frees what the world holds. The next GPU context gets a new world.</summary>
+    void Fail(GRContext gr, World3DDeviceException error)
+    {
+        failedContext = gr;
+        failure = error;
+        Super.Log(error);
+        FailWarmup();
+
+        var world = World;
+        World = null;
+        context = null;
+        try
+        {
+            world?.Dispose();
+        }
+        catch (InvalidOperationException)
+        {
+            world!.Abandon(); // its context is not current any more
+        }
+    }
+
+    void FailWarmup()
+    {
+        if (pending == null)
+            return;
+
+        pending.TrySetException(failure!.InnerException ?? failure);
+        ClearWarmup();
     }
 
     void ClearWarmup()
@@ -233,6 +270,25 @@ public class SkiaWorld3D : SkiaControl
     internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
     {
         if (w <= 0 || h <= 0 || Build == null) return null;
+        if (gr == failedContext)
+        {
+            FailWarmup(); // asked for after the failure
+            return null;
+        }
+
+        try
+        {
+            return DrawWorld(gr, w, h, frameTimeNanos);
+        }
+        catch (World3DDeviceException e)
+        {
+            Fail(gr, e);
+            return null;
+        }
+    }
+
+    SKImage? DrawWorld(GRContext gr, int w, int h, long frameTimeNanos)
+    {
 #if ANDROID
         var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
         if (platformView == null || platformView is DrawnUi.Views.SkiaVulkanTextureView { GRContext: null })
@@ -271,7 +327,15 @@ public class SkiaWorld3D : SkiaControl
 #elif ANDROID
             var next = new World3DGl(view);
 #else
-            var next = new World3DGl(gr);
+            World3DGl next;
+            try
+            {
+                next = new World3DGl(gr);
+            }
+            catch (PlatformNotSupportedException e)
+            {
+                throw new World3DDeviceException(e.Message, e);
+            }
 #endif
             try
             {
@@ -373,6 +437,8 @@ public class SkiaWorld3D : SkiaControl
         if (context?.IsAbandoned == true) World?.Abandon();
         else World?.Dispose();
         context = null;
+        failedContext = null;
+        failure = null;
         World = null;
     }
 
