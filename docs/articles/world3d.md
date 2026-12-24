@@ -327,6 +327,14 @@ let points = Scatter2D::new(7, [-100., -50.], [100., 50.], 2.0)?
 
 Each point carries its position and a few random values of its own, handy for size and rotation.
 
+## Mistakes and weak devices
+
+In .NET, a mistake in your own code stops right away with a message that names it: a camera with a field of view or near and far planes that cannot work, a camera looking straight up or down, a transform that is not a number, an error inside your Build or Frame callback, an empty scene. You find these while you build the app.
+
+A device that cannot draw the scene, because of its driver, its GPU memory or a shader it cannot build, is handled for you. World3D writes one line to `Super.Log`, leaves its own area empty, and the rest of the screen keeps working. It tries again when the canvas gets a new GPU context. `WarmUpAsync` reports such a failure through its task, so you can choose what to show.
+
+If the page needs something in that place, put a picture under the 3D control: it shows wherever the scene does not.
+
 ## Where it runs
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
