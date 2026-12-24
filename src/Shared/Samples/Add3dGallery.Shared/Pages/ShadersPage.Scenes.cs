@@ -31,10 +31,10 @@ public partial class ShadersPage
     static SkiaGradient Backdrop(Color top, Color bottom) => Sky([top, bottom], [0, 1]);
 
     /// <summary>A row of choices, one of them on: gold while on.</summary>
-    static SkiaRow Choices(string[] captions, int on, Action<int> apply, double width = 140) =>
+    static SkiaWrap Choices(string[] captions, int on, Action<int> apply, double width = 140) =>
         Choices(captions, on, apply, width, out _);
 
-    static SkiaRow Choices(string[] captions, int on, Action<int> apply, double width, out Action<int> select)
+    static SkiaWrap Choices(string[] captions, int on, Action<int> apply, double width, out Action<int> select)
     {
         var buttons = new Button3D[captions.Length];
         select = Pick;
@@ -135,7 +135,7 @@ public partial class ShadersPage
             {
                 _panorama = i;
                 ApplyPanorama();
-            }),
+            }, 104),
             "The panorama lights the models from all around; polished parts mirror it.");
     }
 
