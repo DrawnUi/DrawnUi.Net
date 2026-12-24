@@ -17,7 +17,7 @@ Use this register to answer what exists, where it works and what is missing. For
 |---|---|---|---|---|
 | Scene construction | Alpha | World3D, Mesh3D | SkiaWorld3D, World3DGl.Add | Coast and Isles. Upload geometry once and update poses. |
 | Node hierarchy | Alpha | World3D.add, group, set_parent | World3DGl.SetParent, AddGroup | Register parent first. Isles hull carries child meshes. Checked on WPF, Blazor, BV8800 Vulkan, M1, Catalyst, iOS Simulator and iPhone 16 Pro. C# transform-only groups (dui_world_group_v1): OpenTK GL test on add3d-one-native; other hosts not run yet. |
-| Camera | Alpha | Camera3D, ortho_height | SkiaWorld3D.Camera, SkiaWorld3D.OrthoHeight | Perspective on both. Without perspective: ortho_height in Rust, OrthoHeight in C# (world units over the view's height, null = perspective). C# run 2026-12-24 with native ae0e62b on OpenTK GL, BV8800 Vulkan and iPhone 16 Pro Metal: boxes at three depths draw the same size. Needs a native library with dui_world_ortho_height_v1. |
+| Camera | Alpha | Camera3D, ortho_height | SkiaWorld3D.Camera, SkiaWorld3D.OrthoHeight | Perspective on both. Without perspective: ortho_height in Rust, OrthoHeight in C# (world units over the view's height, null = perspective). C# run 2026-12-24 with native ae0e62b on OpenTK GL, BV8800 Vulkan, iPhone 16 Pro Metal and WebGL2 (.NET 10, headless Chrome): boxes at three depths draw the same size. Needs a native library with dui_world_ortho_height_v1. |
 | Horizontal mirror visibility | Local | WorldFeatures3D::SEA_MIRROR, active_mirror | WorldFeatures3D.SeaMirror, MirrorY, SetReflected, MirrorBatches | Retains target while hidden. Independent of selective planar. Historical mask 262143 preserves mirror. OpenTK Christmas 36 → 0 → 36 mirror batches. Android ARM64 and WebAssembly exports verified, runtime checks pending. Metal untested. |
 | MSAA ceiling | Local | World3D.msaa_samples | SkiaWorld3D.MsaaSamples, World3DGl.MsaaSamples | 2 or 4, off overrides. Requires matching bridge after pre3. Local pre3.msaa.2 WPF and .NET 10 Blazor runtime passed. Chrome confirmed 2x color and depth. Metal and Android runtime pending. |
 | Material emission | Local | Material3D::set_emissive | World3DGl.SetEmissive | Shared linear RGB × strength, optional emissive map. Local 1.11.0.10-pre3 includes dui_world_emissive_v1 only on Android ARM64 and Windows x64. Local pre3.msaa.2 includes all packaged bridges. WPF x64 runtime passed. |
@@ -59,7 +59,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Cross-model attachment | Alpha | attach | SkiaScene3D.Attach | Attach child to named object or node. Product assemblies and keychain links. |
 | World-space instances | Alpha | Scene instances | AddInstances, MeshInstance3D.World | Rigid single-primitive batches. Per-copy selection and glass require different handling. |
 | Clear coat | Alpha | set_material_clearcoat | SetMaterialClearcoat | Product lacquer. Scalar strength and roughness, from code and from glTF files. C#: GL, WebGL2, Vulkan and Metal (BV8800 and iPhone 16 Pro against Windows GL, with fog, shadows, a panorama and copies with different finishes, 2026-12-24). Rust: GL, WebGL2 and Vulkan, not Metal (source read 2026-12-24). |
-| Brushed finish | Alpha | set_material_anisotropy | SetMaterialAnisotropy | Scalar strength and rotation, from code and from glTF files. No general direction texture claim. C#: GL, WebGL2, Vulkan and Metal (same runs as clear coat). Rust: GL, WebGL2 and Vulkan, not Metal (source read 2026-12-24). |
+| Brushed finish | Alpha | set_material_anisotropy | SetMaterialAnisotropy | Scalar strength and rotation, from code and from glTF files; the file's direction texture (anisotropyTexture) later, in both engines. C#: GL, WebGL2, Vulkan and Metal (same runs as clear coat). Rust: GL, WebGL2 and Vulkan, not Metal (source read 2026-12-24). |
 | Thin glass | Alpha | set_material_transmission | SetMaterialTransmission | Screen copy and refraction. No nested glass or water simulation guarantee. GL and WebGL2 only in both engines; Vulkan and Metal draw a normal surface (source read 2026-12-24). C# logs once per control there and names the platforms that draw glass. |
 | Selection outline | Alpha | set_selection_outline | SkiaScene3D.SetSelectionOutline | Object or part targeting in both engines. C# OpenTK GL test; Vulkan and Metal code in 4e637c896, compiled at integration, not run on device. |
 | Depth of field and custom passes | Alpha | set_depth_of_field, set_post_chain | DepthOfField, PostChain3D | Atelier desktop and web. Check specific pass inputs and backend. |
@@ -82,6 +82,14 @@ Use this register to answer what exists, where it works and what is missing. For
 | Gaussian splat viewer and portals | Open | — | — | No verified reusable end-to-end viewer, sorting, portal traversal or streaming. |
 | Live UI on interactive mesh | Open | — | — | Texture replacement and hit testing are building blocks. Verify event mapping and gesture ownership. |
 | Draco import | Open | — | — | Keep separate from Meshopt and Basis. |
+
+## After the preview
+
+- Brushed finish: read the direction texture (anisotropyTexture), .NET and Rust.
+- A picture's unpacked pixels stay in memory after they are on the GPU: free them, unpack again only when the GPU is lost. About 160 MB for the city (calculated); the gallery on the City page takes 0.94 GB on iPhone 16 Pro and 1.1 GB on BV8800 (measured 2026-12-24).
+- Gallery: what a scene page keeps after a visitor leaves it. The city's file is not read again on return (iPhone 16 Pro), memory after leaving is not measured.
+- Wet street on BV8800: a first frame over 100 ms in 7 of 199 starts and 2 of 36 (usually 59 to 84 ms), cause not known.
+- Wet street on BV8800: one start of 30 showed the street after 2.7 s (usually 0.5 to 0.8 s), cause not known.
 
 ## Host evidence
 
