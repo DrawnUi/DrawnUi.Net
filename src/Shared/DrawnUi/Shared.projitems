@@ -84,6 +84,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Draw\SkiaBackdrop.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\FrameworkImageSourceConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\ImageSourceResourceStream.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SyncWait.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImage.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.Budget.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.DiskCache.cs" />

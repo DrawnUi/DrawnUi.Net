@@ -376,7 +376,7 @@ public class SkiaLottie : AnimatedFramesRenderer
             }
             else
             {
-                using var stream = SkiaImageManager.OpenStreamAsync(fileName).GetAwaiter().GetResult();
+                using var stream = SyncWait.For(() => SkiaImageManager.OpenStreamAsync(fileName));
                 using var reader = new StreamReader(stream);
                 json = reader.ReadToEnd();
             }
