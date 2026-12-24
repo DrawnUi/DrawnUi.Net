@@ -86,8 +86,21 @@ internal static class MapTiles
         }
     }
 
+    /// <summary>For tests: waits for the downloads still running, so none lands in the next test, then forgets everything.</summary>
     internal static void Clear()
     {
+        while (true)
+        {
+            Task[] running;
+            lock (Sync)
+                running = Loading.Values.ToArray();
+
+            if (running.Length == 0)
+                break;
+
+            Task.WaitAll(running);
+        }
+
         lock (Sync)
         {
             Ready.Clear();

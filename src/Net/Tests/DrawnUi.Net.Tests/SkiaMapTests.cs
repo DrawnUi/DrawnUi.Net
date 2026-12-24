@@ -19,14 +19,13 @@ public class SkiaMapTests : IDisposable
     /// <summary>A tile server: green tiles, or what the test answers.</summary>
     private sealed class Server : HttpMessageHandler
     {
-        public readonly List<string> Asked = new();
+        public readonly System.Collections.Concurrent.ConcurrentQueue<string> Asked = new(); // read while tiles are still asked for
 
         public Func<string, HttpResponseMessage> Answer = _ => Tile(SKColors.Green);
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel)
         {
-            lock (Asked)
-                Asked.Add($"{request.RequestUri} {request.Headers.UserAgent}");
+            Asked.Enqueue($"{request.RequestUri} {request.Headers.UserAgent}");
             return Task.FromResult(Answer(request.RequestUri!.AbsoluteUri));
         }
     }
@@ -110,17 +109,14 @@ public class SkiaMapTests : IDisposable
         Assert.NotEqual(SKColors.Green, Pixel(host, 397, 397)); // the credit
     }
 
-    [Fact]
-    public void A_dense_screen_takes_the_sharper_level_and_none_past_the_last()
+    [Theory]
+    [InlineData(12, 2, 13)]
+    [InlineData(21, 1, 19)]
+    public void A_dense_screen_takes_the_sharper_level_and_none_past_the_last(double zoom, float scale, int level)
     {
-        using (var host = Show(Map(), 2))
-            Until(host, () => _server.Asked.Count > 0);
-        Assert.All(_server.Asked, url => Assert.Contains("org/13/", url));
-
-        _server.Asked.Clear();
-        using (var host = Show(Map(21)))
-            Until(host, () => _server.Asked.Count > 0);
-        Assert.All(_server.Asked, url => Assert.Contains("org/19/", url));
+        using var host = Show(Map(zoom), scale);
+        Until(host, () => _server.Asked.Count > 0);
+        Assert.All(_server.Asked, url => Assert.Contains($"org/{level}/", url));
     }
 
     [Theory]
