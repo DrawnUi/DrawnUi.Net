@@ -269,6 +269,39 @@ public class WorldBridgeTests
         Assert.Throws<ObjectDisposedException>(()=>world.Render(256,256,camera,transforms));
     }
     [Fact]
+    public void Ortho_height_keeps_size_at_any_distance()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(256,256),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        world.SetLighting(Vector3.UnitZ,new(3),new(1),new(1),Vector3.Zero);
+        world.Add(Mesh3D.Cuboid(1,1,.1f),new(1));
+        var camera = new Camera3D(new Vector3(0,0,10),Vector3.Zero,45,.05f,100);
+
+        // Lit pixels across the middle line, 256 wide.
+        int Width(float z)
+        {
+            var image = world.Render(256,256,camera,[Matrix4x4.CreateTranslation(0,0,z)],msaa:false);
+            using var bitmap = new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0));
+            return Enumerable.Range(0,256).Count(x=>bitmap.GetPixel(x,128).Red > 60);
+        }
+
+        var near = Width(5);
+        Assert.True(near > Width(-20) * 2);
+        world.OrthoHeight = 4;
+        Assert.InRange(Width(5),63,65);
+        Assert.InRange(Width(-20),63,65);
+        world.OrthoHeight = null;
+        Assert.Equal(near,Width(5));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.OrthoHeight = 0);
+    }
+
+    [Fact]
     public void World_groups_ribbons_and_local_environment()
     {
         GLFWProvider.CheckForMainThread = false;
