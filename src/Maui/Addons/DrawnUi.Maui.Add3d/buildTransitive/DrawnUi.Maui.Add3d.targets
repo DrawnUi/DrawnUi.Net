@@ -1,8 +1,15 @@
 <Project>
+  <PropertyGroup>
+    <!-- a package's folder is its version: DrawnUi.Add3d.Ktx2 compares it with its own -->
+    <DrawnUiAdd3dVersion>$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName($(MSBuildThisFileDirectory.TrimEnd('\/'))))))</DrawnUiAdd3dVersion>
+    <_DrawnUiAdd3dAppleFramework>$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework</_DrawnUiAdd3dAppleFramework>
+    <!-- DrawnUi.Add3d.Ktx2: the same library, with the KTX2 decoder in it -->
+    <_DrawnUiAdd3dAppleFramework Condition="'$(DrawnUiAdd3dKtx2Apple)' != ''">$(DrawnUiAdd3dKtx2Apple)</_DrawnUiAdd3dAppleFramework>
+  </PropertyGroup>
   <!-- With World3D the Apple static library also carries the GLSL translator and the DrawnUi.Audio decoders on one
        Rust std: the translator's own library is not added, and DrawnUi.Audio skips its own (two Rust static
        libraries collide in one app). -->
-  <PropertyGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst') And '$(OutputType)' == 'Exe' And Exists('$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework/Info.plist')">
+  <PropertyGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst') And '$(OutputType)' == 'Exe' And Exists('$(_DrawnUiAdd3dAppleFramework)/Info.plist')">
     <_DrawnUiAdd3dAppleWorld>true</_DrawnUiAdd3dAppleWorld>
     <DrawnUiRustNativeLinked>true</DrawnUiRustNativeLinked>
   </PropertyGroup>
@@ -14,8 +21,8 @@
       <ForceLoad>true</ForceLoad>
       <SmartLink>true</SmartLink>
     </NativeReference>
-    <NativeReference Include="$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework"
-                     Condition="Exists('$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework/Info.plist') And !@(NativeReference->AnyHaveMetadataValue('Filename', 'drawnui_add3d')) And !@(NativeReference->AnyHaveMetadataValue('Filename', 'libdrawnui_add3d'))">
+    <NativeReference Include="$(_DrawnUiAdd3dAppleFramework)"
+                     Condition="Exists('$(_DrawnUiAdd3dAppleFramework)/Info.plist') And !@(NativeReference->AnyHaveMetadataValue('Filename', 'drawnui_add3d')) And !@(NativeReference->AnyHaveMetadataValue('Filename', 'libdrawnui_add3d'))">
       <Kind>Static</Kind>
       <SmartLink>true</SmartLink>
       <IsCxx>true</IsCxx>

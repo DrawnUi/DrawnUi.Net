@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Native files only, one package for every head. Ktx2Natives points to a folder with the files listed below, built
+         from the same DrawnUi.Rust commit as the Add3D packages. -->
+    <PropertyGroup>
+        <Title>KTX2 pictures for the DrawnUI 3D add-on</Title>
+        <PackageId>DrawnUi.Add3d.Ktx2</PackageId>
+        <Description>Add this package to open glTF models with KTX2 / Basis Universal pictures (KHR_texture_basisu) in the DrawnUI 3D add-on, on every platform: MAUI, WPF, OpenTK, Blazor and WebAssembly. No code to write. Use the same version as your DrawnUi Add3d package.</Description>
+        <PackageTags>drawnui skia skiasharp 3d gltf glb ktx2 basis texture</PackageTags>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <!-- no assembly inside, on purpose -->
+        <NoWarn>$(NoWarn);NU5127;NU5128</NoWarn>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackKtx2Natives</TargetsForTfmSpecificContentInPackage>
+        <PackageIcon>add3d-icon128.png</PackageIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\..\add3d-icon128.png" Pack="true" PackagePath="\" Visible="false" />
+        <None Include="_._" Pack="true" PackagePath="lib/netstandard2.0/" />
+        <None Include="buildTransitive\DrawnUi.Add3d.Ktx2.props" Pack="true" PackagePath="buildTransitive/" />
+        <None Include="buildTransitive\DrawnUi.Add3d.Ktx2.targets" Pack="true" PackagePath="buildTransitive/" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Android and desktop: a small library of its own, loaded when a model needs it -->
+        <Ktx2File Include="runtimes/android-arm64/native/libdrawnui_codecs.so" />
+        <Ktx2File Include="runtimes/android-arm/native/libdrawnui_codecs.so" />
+        <Ktx2File Include="runtimes/android-x64/native/libdrawnui_codecs.so" />
+        <Ktx2File Include="runtimes/android-x86/native/libdrawnui_codecs.so" />
+        <Ktx2File Include="runtimes/win-x64/native/drawnui_codecs.dll" />
+        <Ktx2File Include="runtimes/win-arm64/native/drawnui_codecs.dll" />
+        <Ktx2File Include="runtimes/linux-x64/native/libdrawnui_codecs.so" />
+        <Ktx2File Include="runtimes/osx-arm64/native/libdrawnui_codecs.dylib" />
+        <Ktx2File Include="runtimes/osx-x64/native/libdrawnui_codecs.dylib" />
+        <!-- the browser and Apple devices link libraries into the app: the whole Add3D library with the decoder in it -->
+        <Ktx2File Include="buildTransitive/native/drawnui_add3d.a" />
+        <Ktx2File Include="buildTransitive/native/net11.0/drawnui_add3d.a" />
+        <Ktx2File Include="buildTransitive/native/drawnui_add3d.xcframework/Info.plist" />
+        <Ktx2File Include="buildTransitive/native/drawnui_add3d.xcframework/ios-arm64/libdrawnui_add3d.a" />
+        <Ktx2File Include="buildTransitive/native/drawnui_add3d.xcframework/ios-arm64_x86_64-simulator/libdrawnui_add3d.a" />
+        <Ktx2File Include="buildTransitive/native/drawnui_add3d.xcframework/ios-arm64_x86_64-maccatalyst/libdrawnui_add3d.a" />
+    </ItemGroup>
+
+    <Target Name="PackKtx2Natives">
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="$(Ktx2Natives)/%(Ktx2File.Identity)" Condition="Exists('$(Ktx2Natives)/%(Ktx2File.Identity)')" PackagePath="%(Ktx2File.Identity)" />
+        </ItemGroup>
+    </Target>
+
+    <!-- Ktx2Partial=true packs what is there: for local tests only. -->
+    <Target Name="CheckKtx2Natives" BeforeTargets="GenerateNuspec">
+        <Error Condition="'$(Ktx2Natives)' == ''" Text="Set Ktx2Natives to the folder with the native files." />
+        <Error Condition="'$(Ktx2Partial)' != 'true' And !Exists('$(Ktx2Natives)/%(Ktx2File.Identity)')" Text="Missing %(Ktx2File.Identity) in $(Ktx2Natives)." />
+    </Target>
+
+</Project>

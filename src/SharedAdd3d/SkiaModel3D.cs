@@ -177,9 +177,33 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         return Scene3D.Shared(bytes, out problem);
     }
 
-    async Task Load(string source, int version)
+    /// <summary>Files being read now: views that ask for the same one meanwhile wait for it and share its scene.</summary>
+    static readonly Dictionary<string, Task<(Scene3D Scene, string Problem)>> Reading = new();
+
+    static Task<(Scene3D Scene, string Problem)> ReadSource(string source)
     {
-        SetLoadState(LoadState3D.Loading);
+        // nothing to share: it says at once that there is no file
+        if (source == null)
+            return ReadFile(null);
+        lock (Reading)
+        {
+            if (Reading.TryGetValue(source, out var running))
+                return running;
+            var task = ReadFile(source);
+            if (task.IsCompleted)
+                return task;
+            Reading[source] = task;
+            task.ContinueWith(_ =>
+            {
+                lock (Reading)
+                    Reading.Remove(source);
+            }, TaskContinuationOptions.ExecuteSynchronously);
+            return task;
+        }
+    }
+
+    static async Task<(Scene3D Scene, string Problem)> ReadFile(string source)
+    {
         byte[] bytes = null;
         string problem = null;
         try
@@ -214,6 +238,13 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
             if (scene != null)
                 scene.Name = source;
         }
+        return (scene, problem);
+    }
+
+    async Task Load(string source, int version)
+    {
+        SetLoadState(LoadState3D.Loading);
+        var (scene, problem) = await ReadSource(source);
         // The scene goes in before the next frame draws, on the drawing thread.
         SafeAction(() =>
         {

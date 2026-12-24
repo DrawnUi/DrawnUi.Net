@@ -1,8 +1,15 @@
 <Project>
+  <PropertyGroup>
+    <!-- a package's folder is its version: DrawnUi.Add3d.Ktx2 compares it with its own -->
+    <DrawnUiAdd3dVersion>$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName($(MSBuildThisFileDirectory.TrimEnd('\/'))))))</DrawnUiAdd3dVersion>
+  </PropertyGroup>
   <!-- Native linking belongs to final executable. Model and Scene alone do not require this archive. -->
   <PropertyGroup Condition="'$(Add3DEnableWorld)' == 'true' and '$(OutputType)' == 'Exe'">
     <_DrawnUiWorldArchive>$(MSBuildThisFileDirectory)native/drawnui_add3d.a</_DrawnUiWorldArchive>
     <_DrawnUiWorldArchive Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0')) and Exists('$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a')">$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a</_DrawnUiWorldArchive>
+    <!-- DrawnUi.Add3d.Ktx2: the same archive, with the KTX2 decoder in it -->
+    <_DrawnUiWorldArchive Condition="'$(DrawnUiAdd3dKtx2Wasm)' != ''">$(DrawnUiAdd3dKtx2Wasm)</_DrawnUiWorldArchive>
+    <_DrawnUiWorldArchive Condition="'$(DrawnUiAdd3dKtx2WasmNet11)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">$(DrawnUiAdd3dKtx2WasmNet11)</_DrawnUiWorldArchive>
     <_DrawnUiLinkWorld>true</_DrawnUiLinkWorld>
     <!-- This archive also carries the GLSL translator and the DrawnUi.Audio decoders on one Rust std;
          DrawnUi.Audio then skips its own archive (two Rust static libraries collide in one app). -->

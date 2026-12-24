@@ -24,5 +24,6 @@ dotnet pack ..\src\OpenTk\Addons\DrawnUi.OpenTk.Add3d\DrawnUi.OpenTk.Add3d.cspro
 dotnet pack ..\src\Maui\Addons\DrawnUi.Maui.Add3d\DrawnUi.Maui.Add3d.csproj -c Release
 dotnet pack ..\src\Wasm\Addons\DrawnUi.Wasm.Add3d\DrawnUi.Wasm.Add3d.csproj -c Release
 dotnet pack ..\src\Wpf\Addons\DrawnUi.Wpf.Add3d\DrawnUi.Wpf.Add3d.csproj -c Release
+dotnet pack ..\src\Shared\Addons\DrawnUi.Add3d.Ktx2\DrawnUi.Add3d.Ktx2.csproj -c Release
 
 pause

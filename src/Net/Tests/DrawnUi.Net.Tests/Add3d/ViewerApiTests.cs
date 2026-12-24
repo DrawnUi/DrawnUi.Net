@@ -573,6 +573,33 @@ public class ViewerApiTests
         Assert.Empty(model.Animations);
     }
 
+    [Fact]
+    public void Views_asking_for_the_same_file_together_share_one_load()
+    {
+        using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);
+        var models = Enumerable.Range(0, 3)
+            .Select(_ => new SkiaModel3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill })
+            .ToList();
+        host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = models.ToList<SkiaControl>() };
+        Frames(host, 2);
+        foreach (var model in models)
+            model.Source = "Assets/Add3d/dragon.glb";
+        Until(host, () => models.All(m => m.LoadState == LoadState3D.Ready));
+
+        var field = typeof(SkiaModel3D).GetField("_scene", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        var scenes = models.Select(m => field.GetValue(m)).ToList();
+        Assert.NotNull(scenes[0]);
+        Assert.Same(scenes[0], scenes[1]);
+        Assert.Same(scenes[0], scenes[2]);
+
+        // a later load reads the file again: it may have changed
+        models[0].Source = "Assets/Add3d/no-such-model.glb";
+        Until(host, () => models[0].LoadState == LoadState3D.Failed);
+        models[0].Source = "Assets/Add3d/dragon.glb";
+        Until(host, () => models[0].LoadState == LoadState3D.Ready);
+        Assert.Equal(LoadState3D.Ready, models[0].LoadState);
+    }
+
     /// <summary>A UI thread's context: what it is handed runs only when the test thread pumps it.</summary>
     sealed class UiContext : SynchronizationContext
     {

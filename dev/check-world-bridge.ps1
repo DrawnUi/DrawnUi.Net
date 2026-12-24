@@ -31,7 +31,7 @@ function Get-NativeImports([string]$Path) {
 }
 
 $imports=@(Get-NativeImports $Assembly | Where-Object {
-    $_.Library -eq 'drawnui_add3d' -or ($_.Library -eq '__Internal' -and $_.Symbol -cmatch '^dui_(world|glsl)_')
+    $_.Library -eq 'drawnui_add3d' -or ($_.Library -eq '__Internal' -and $_.Symbol -cmatch '^dui_(world|glsl|decode)_')
 } | ForEach-Object Symbol)
 if(!$imports.Count){throw "No World3D imports in $Assembly"}
 $path=(Resolve-Path -LiteralPath $Bridge).Path

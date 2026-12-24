@@ -90,12 +90,49 @@ internal sealed class Material3D
     public bool Unlit;
 }
 
-internal sealed class Image3D
+/// <summary>
+/// One picture's pixels. A decoded one keeps them in native memory: they only wait to be copied to the GPU, and
+/// a few hundred MB of them in managed arrays is more than the garbage collector can hold on iOS 27 (dotnet/runtime#136569).
+/// </summary>
+internal sealed unsafe class Image3D
 {
-    /// <summary>Unpremultiplied RGBA.</summary>
-    public byte[] Rgba;
-    public int Width;
-    public int Height;
+    readonly byte[] _managed;
+    readonly byte* _native;
+    readonly int _length;
+
+    /// <summary>Small pictures made in code: unpremultiplied RGBA, 4 bytes a pixel.</summary>
+    public Image3D(int width, int height, byte[] rgba)
+    {
+        Width = width;
+        Height = height;
+        _managed = rgba;
+        _length = rgba.Length;
+    }
+
+    /// <summary>Room for the pixels, to be filled through <see cref="Rgba"/>.</summary>
+    public Image3D(int width, int height)
+    {
+        Width = width;
+        Height = height;
+        _length = checked(width * height * 4);
+        _native = (byte*)System.Runtime.InteropServices.NativeMemory.Alloc((nuint)_length);
+        GC.AddMemoryPressure(_length);
+    }
+
+    ~Image3D()
+    {
+        if (_native == null)
+            return;
+        System.Runtime.InteropServices.NativeMemory.Free(_native);
+        GC.RemoveMemoryPressure(_length);
+    }
+
+    public int Width { get; }
+
+    public int Height { get; }
+
+    /// <summary>Unpremultiplied RGBA. Valid while this image is: keep it alive (GC.KeepAlive) past the last use of the span.</summary>
+    public Span<byte> Rgba => _native != null ? new Span<byte>(_native, _length) : _managed;
 
     int _minAlpha = -1;
 
@@ -107,9 +144,10 @@ internal sealed class Image3D
             if (_minAlpha >= 0)
                 return _minAlpha;
             var min = 255;
-            var rgba = Rgba ?? Array.Empty<byte>();
+            var rgba = Rgba;
             for (var i = 3; i < rgba.Length && min > 0; i += 4)
                 min = Math.Min(min, rgba[i]);
+            GC.KeepAlive(this);
             return _minAlpha = min;
         }
     }

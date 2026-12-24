@@ -53,7 +53,25 @@ public class FinishTests
         Assert.Throws<InvalidDataException>(()=>Scene3D.Load(Encoding.UTF8.GetBytes(doc.ToJsonString()),null,StrapAsset));
     }
 
-#if CODEC_BRIDGE
+#if !CODEC_BRIDGE
+    [Fact]
+    public void Ktx2_without_its_package_takes_the_plain_picture_or_names_the_package()
+    {
+        var doc = JsonNode.Parse(StrapAsset("strap.gltf"));
+        var texture = doc["textures"][0].AsObject();
+        texture["extensions"] = new JsonObject { ["KHR_texture_basisu"] = new JsonObject { ["source"] = doc["images"].AsArray().Count } };
+        doc["images"].AsArray().Add(new JsonObject { ["uri"] = "leather.ktx2", ["mimeType"] = "image/ktx2" });
+        doc["extensionsUsed"] = new JsonArray("KHR_texture_basisu");
+        byte[] Bytes() => Encoding.UTF8.GetBytes(doc.ToJsonString());
+
+        var scene = Scene3D.Load(Bytes(), null, StrapAsset);
+        Assert.True(scene.Images[scene.Materials[0].Texture].Width > 1);
+
+        doc["extensionsRequired"] = new JsonArray("KHR_texture_basisu");
+        var error = Assert.Throws<NotSupportedException>(() => Scene3D.Load(Bytes(), null, StrapAsset));
+        Assert.Contains("DrawnUi.Add3d.Ktx2", error.Message);
+    }
+#else
     [Theory]
     [InlineData("packed")]
     [InlineData("khr")]
@@ -72,7 +90,7 @@ public class FinishTests
         var image = scene.Images[scene.Materials[0].Texture];
         Assert.True(image.Width > 1 && image.Height > 1);
         Assert.Equal(image.Width * image.Height * 4,image.Rgba.Length);
-        Assert.True(image.Rgba.Distinct().Count()>16);
+        Assert.True(image.Rgba.ToArray().Distinct().Count()>16);
     }
 #endif
 
