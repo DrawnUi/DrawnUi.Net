@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- must NOT build: every line of Native.xaml marked below names a native MAUI class -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DrawnXaml Include="Native.xaml" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\DrawnUi.Xaml.targets" />
+
+</Project>

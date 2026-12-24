@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<draw:SkiaLayout
+    x:Class="Refused.Native"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:maui="clr-namespace:Microsoft.Maui.Controls;assembly=Microsoft.Maui.Controls">
+    <draw:SkiaLabel Grid.Row="1" Text="drawn" />
+    <Label Text="native" />
+    <Grid />
+    <draw:SkiaMauiEntry />
+    <maui:Border />
+    <draw:SkiaLabel>
+        <draw:SkiaLabel.Style>
+            <Style TargetType="Button" />
+        </draw:SkiaLabel.Style>
+    </draw:SkiaLabel>
+    <draw:SkiaLabel>
+        <draw:SkiaLabel.Style>
+            <Style TargetType="{x:Type Entry}" />
+        </draw:SkiaLabel.Style>
+    </draw:SkiaLabel>
+    <draw:SkiaLabel Shell.NavBarIsVisible="False" />
+    <draw:NoSuchControl />
+</draw:SkiaLayout>

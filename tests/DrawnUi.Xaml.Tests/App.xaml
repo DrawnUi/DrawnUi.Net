@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="Sample.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:local="clr-namespace:Sample">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Colors.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <local:StatesConverter x:Key="StatesConverter" />
+            <x:Double x:Key="Big">28</x:Double>
+            <x:String x:Key="Hello">Hello from resources</x:String>
+            <Style x:Key="Enabled" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="{StaticResource Accent}" />
+                <Setter Property="FontSize" Value="{StaticResource Big}" />
+            </Style>
+            <Style x:Key="Disabled" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=Gray, Dark=White}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
