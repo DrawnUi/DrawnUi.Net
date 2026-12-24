@@ -243,10 +243,21 @@ public partial class ShadersPage
         try
         {
             var pictures = await WetPicturesReady.Value.ConfigureAwait(false);
-            MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(async () =>
             {
                 view.Build = world => page.BuildWetStreet(world, pictures);
-                view.Update();
+                try
+                {
+                    // the street's shaders are prepared while the page keeps drawing; the street shows when they are ready
+                    await view.WarmUpAsync();
+                }
+                catch (Exception e)
+                {
+                    // the street still draws, building each shader when it is first needed
+                    Super.Log($"[Wet street] shaders not prepared ahead: {e.Message}");
+                }
+
+                page._wetReady = true;
             });
         }
         catch (Exception e)
@@ -256,7 +267,9 @@ public partial class ShadersPage
     }
 
     /// <summary>For <see cref="PerfProbe"/>: the street has drawn.</summary>
-    internal bool ProbeWetDrawn => _wet?.World != null;
+    internal bool ProbeWetDrawn => _wetReady;
+
+    bool _wetReady;
 
     /// <summary>A slow drift up and down the street at eye height.</summary>
     void WetStreetCamera(float seconds)
