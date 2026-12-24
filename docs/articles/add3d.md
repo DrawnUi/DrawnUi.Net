@@ -527,8 +527,32 @@ Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with
 
 - **Files next to the model**: `GltfAsset3D::resolve(document_bytes, |uri| -> Option<&[u8]>)` hands over external buffers and images by exact URI from data you bundled or preloaded; no file or network access of its own. A missing or short file is an error naming the URI. Reuse one decoded asset with `SkiaModel3D::from_asset(&asset)` and `SkiaScene3D::new().model_asset("part", &asset)`.
 - **Sparse accessors** are read.
-- **Compressed geometry**: `EXT_meshopt_compression` and `KHR_meshopt_compression` v1. In .NET on Windows through the shared native library.
-- **Compressed textures**: Cargo feature `ktx2` loads `KHR_texture_basisu` (ETC1S, UASTC LDR, Zstd), decoded to RGBA8 on load. Without the feature, a model that lists it as optional loads its PNG/JPEG fallback. In .NET on Windows through the shared native library.
+
+### Smaller downloads
+
+Coming in the Add3D alpha. Models exported with compression load as they are, so a scene comes down faster.
+
+Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download, nothing to add.
+
+Compressed textures (KTX2 / Basis) are optional, so only apps that use them carry them. They add about 0.5 MB to the download on Windows, Android and the browser.
+
+# [.NET](#tab/net)
+
+```xml
+<PackageReference Include="DrawnUi.Add3d.Ktx2" Version="<same as Add3D>" />
+```
+
+# [Rust](#tab/rust)
+
+```toml
+drawnui-add3d = { version = "...", features = ["ktx2"] }
+```
+
+---
+
+There is no code to write, and the step is the same on every head. Without the package, a model that needs KTX2 stops with an error that names what to add, and a model that also carries JPEG or PNG textures loads with those.
+
+KTX2 reads 2D ETC1S and UASTC LDR textures with sides in multiples of 4, up to 8192. Textures are expanded to RGBA8 when they load, so KTX2 makes the download smaller, while GPU memory stays the same. Draco-compressed models are not supported: export with meshopt instead.
 
 ### Animation
 
