@@ -115,6 +115,12 @@ namespace DrawnUi.Draw
             {
                 Debug.WriteLine(message);
             }
+
+            // Release builds too: seen when the app runs from a terminal or its output is saved
+            if (logLevel >= LogLevel.Warning && logLevel != LogLevel.None)
+            {
+                Console.WriteLine(message);
+            }
         }
 
         public static void Log(LogLevel level, string message, [CallerMemberName] string caller = null)
