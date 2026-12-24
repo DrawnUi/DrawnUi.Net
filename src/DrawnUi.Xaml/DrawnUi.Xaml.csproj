@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DrawnUi.Blazor.Wasm" Version="1.10.9.16" />
+    <PackageReference Include="DrawnUi.Blazor.Wasm" Version="1.10.9.18-pre1" />
   </ItemGroup>
 
 </Project>
