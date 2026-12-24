@@ -215,7 +215,7 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, IMTLRenderPipelineState> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
@@ -284,7 +284,7 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>What surfaces drawn in one instanced call share (Vulkan's; the view follows from the group's list).</summary>
-    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, Vector4 Finish, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
     {
         // Looked up per object per pass (2000 barrels: thousands a frame): hashed by what tells groups apart, not all 44 numbers.
         public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive, Level);
@@ -892,6 +892,8 @@ internal sealed unsafe class MetalRenderer3D
         p.Maps = p.Find("u_maps");
         p.NormalScale = p.Find("u_normal_scale");
         p.Metal = p.Find("u_metal");
+        p.Coat = p.Find("u_clearcoat");
+        p.Aniso = p.Find("u_anisotropy");
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
@@ -1510,6 +1512,8 @@ internal sealed unsafe class MetalRenderer3D
         var grid = Grid(shadows?.Grid ?? 0);
         var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting, grid);
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
+        if (target.HasFinish)
+            Start(slots.WithFinish(), style.Mirror != null);
         var plain = Get(Slots.Empty.Variant(false, casting, grid), style.Mirror != null);
         var baseProgram = Get(slots, style.Mirror != null);
         if (skins)
@@ -2219,6 +2223,10 @@ internal sealed unsafe class MetalRenderer3D
                     keyed = keyed.WithCut(true);
                 var skinVariant = skinned && p.Joints.Length > 0;
                 keyed = keyed.Variant(skinVariant, slots.Shadows, slots.ShadowGrid);
+                // Clear coat and brushing show in the frame only: shadow maps and picks keep one group whatever the finish.
+                var finish = view.Map < 0 && view.Pick == 0 ? Finish3D.Of(material, changed) : default;
+                if (finish != default)
+                    keyed = keyed.WithFinish();
                 if (keyed != slots)
                 {
                     program = Get(keyed, style.Mirror != null);
@@ -2256,12 +2264,12 @@ internal sealed unsafe class MetalRenderer3D
                     // without building a key (a large struct a frame would build and compare once per object per pass).
                     // A different draw between two matching surfaces breaks an individual run.
                     if (_lastRows != null && (_individualDraw < 0 || _individualDraw == _draws.Count - 1)
-                        && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse, f))
+                        && SameAsLast(program, gpu, node.Mesh, k, level, cut, rough, finish, changed.Image, keyColor, item.Mouse, f))
                     {
                         Row(_lastRows, model, color, f, BeforeOf(style, view, item, i, model, false));
                         continue;
                     }
-                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, rough, changed.Image, keyColor, item.Mouse,
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, rough, finish, changed.Image, keyColor, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                     if (style.DisableAutoInstance)
                         FinishIndividual();
@@ -2295,9 +2303,9 @@ internal sealed unsafe class MetalRenderer3D
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
                 // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
-                // write a stage block: its own copy of them).
+                // write a stage block, a surface with a finish, whose values are in the fragment block: its own copy of them).
                 uint vsAt, fsAt;
-                if (program.SurfaceInStages)
+                if (program.SurfaceInStages || finish != default)
                 {
                     vsAt = Push(program.TemplateVs);
                     fsAt = Push(program.TemplateFs);
@@ -2336,6 +2344,12 @@ internal sealed unsafe class MetalRenderer3D
                 Put(vs, fs, dr, program.Maps, maps);
                 Put(vs, fs, dr, program.NormalScale, material?.NormalScale ?? 1);
                 Put(vs, fs, dr, program.Metal, material?.Metallic ?? 0);
+                if (finish != default)
+                {
+                    Put(vs, fs, dr, program.Coat, [finish.X, finish.Y]);
+                    Put(vs, fs, dr, program.Aniso, [finish.Z, MathF.Cos(finish.W), MathF.Sin(finish.W)]);
+                }
+
                 Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
@@ -2411,12 +2425,12 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>The surface would join the group of the surface before (<see cref="InstanceKey"/>'s fields, the turn's last row ignored).</summary>
-    bool SameAsLast(Program program, GpuModel gpu, int mesh, int primitive, int level, float cut, float rough, object image, Vector4 color, Vector4 mouse, in Matrix4x4 f)
+    bool SameAsLast(Program program, GpuModel gpu, int mesh, int primitive, int level, float cut, float rough, Vector4 finish, object image, Vector4 color, Vector4 mouse, in Matrix4x4 f)
     {
         ref readonly var l = ref _lastKey;
         ref readonly var t = ref _lastField;
         return ReferenceEquals(l.Program, program) && ReferenceEquals(l.Model, gpu) && l.Mesh == mesh && l.Primitive == primitive && l.Level == level
-            && l.Cut.Equals(cut) && l.Rough.Equals(rough) && ReferenceEquals(l.Image, image) && l.Color.Equals(color) && l.Mouse.Equals(mouse)
+            && l.Cut.Equals(cut) && l.Rough.Equals(rough) && l.Finish.Equals(finish) && ReferenceEquals(l.Image, image) && l.Color.Equals(color) && l.Mouse.Equals(mouse)
             && t.M11 == f.M11 && t.M12 == f.M12 && t.M13 == f.M13 && t.M14 == f.M14 && t.M21 == f.M21 && t.M22 == f.M22 && t.M23 == f.M23 && t.M24 == f.M24
             && t.M31 == f.M31 && t.M32 == f.M32 && t.M33 == f.M33 && t.M34 == f.M34;
     }

@@ -30,6 +30,8 @@ internal sealed class Slots : IEquatable<Slots>
     public bool Alone;
     /// <summary>The program variant for skinned meshes (<c>DUI_SKINNED</c>): unskinned ones keep the registers skinning takes.</summary>
     public bool Skinned;
+    /// <summary>Vulkan and Metal: the program with clear coat and brushing in it. Surfaces without either keep the shorter one.</summary>
+    public bool Finish;
     /// <summary>The shadow maps the program reads, 0 to 2 (<c>DUI_SHADOWS</c>): fixed per program, as in DrawnUI for Rust.</summary>
     public byte Shadows;
     /// <summary>
@@ -40,7 +42,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public string this[Slot slot] => Texts[(int)slot];
 
-    public bool IsEmpty => !Lit && !Cut && !Skinned && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
+    public bool IsEmpty => !Lit && !Cut && !Skinned && !Finish && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
 
     /// <summary>These slots with the ones <paramref name="over"/> sets in their place (a material's over its model's).</summary>
     public Slots With(Slots over)
@@ -53,7 +55,7 @@ internal sealed class Slots : IEquatable<Slots>
         foreach (var (o, r) in _with)
             if (o == over)
                 return r;
-        var s = new Slots { Lit = Lit, Cut = Cut, Skinned = Skinned, Shadows = Shadows, ShadowGrid = ShadowGrid };
+        var s = new Slots { Lit = Lit, Cut = Cut, Skinned = Skinned, Finish = Finish, Shadows = Shadows, ShadowGrid = ShadowGrid };
         for (var i = 0; i < 5; i++)
             s.Texts[i] = over.Alone ? over.Texts[i] : over.Texts[i] ?? Texts[i];
         // slots made anew every frame by an app would grow it: past 32 answers it starts over
@@ -68,7 +70,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public Slots Set(Slot slot, string sksl)
     {
-        var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Shadows = Shadows, ShadowGrid = ShadowGrid };
+        var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = Finish, Shadows = Shadows, ShadowGrid = ShadowGrid };
         Texts.CopyTo(s.Texts, 0);
         s.Texts[(int)slot] = string.IsNullOrEmpty(sksl) ? null : sksl;
         return s;
@@ -78,7 +80,7 @@ internal sealed class Slots : IEquatable<Slots>
     {
         if (lit == Lit)
             return this;
-        var s = new Slots { Lit = lit, Cut = Cut, Skinned = Skinned, Shadows = Shadows, ShadowGrid = ShadowGrid };
+        var s = new Slots { Lit = lit, Cut = Cut, Skinned = Skinned, Finish = Finish, Shadows = Shadows, ShadowGrid = ShadowGrid };
         Texts.CopyTo(s.Texts, 0);
         return s;
     }
@@ -90,13 +92,30 @@ internal sealed class Slots : IEquatable<Slots>
             return this;
         if (_other == null)
         {
-            _other = new Slots { Lit = Lit, Cut = cut, Skinned = Skinned, Shadows = Shadows, ShadowGrid = ShadowGrid, _other = this };
+            _other = new Slots { Lit = Lit, Cut = cut, Skinned = Skinned, Finish = Finish, Shadows = Shadows, ShadowGrid = ShadowGrid, _other = this };
             Texts.CopyTo(_other.Texts, 0);
         }
         return _other;
     }
 
     Slots _other;
+
+    /// <summary>These slots in the program with clear coat and brushing (asked per surface: kept).</summary>
+    public Slots WithFinish()
+    {
+        if (Finish)
+            return this;
+
+        if (_finish == null)
+        {
+            _finish = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = true, Shadows = Shadows, ShadowGrid = ShadowGrid };
+            Texts.CopyTo(_finish.Texts, 0);
+        }
+
+        return _finish;
+    }
+
+    Slots _finish;
 
     /// <summary>
     /// These slots in the program variant drawing skinned meshes or not, reading <paramref name="shadows"/> maps (0 to 2)
@@ -114,7 +133,7 @@ internal sealed class Slots : IEquatable<Slots>
         var made = root._variants ??= new Slots[30];
         if (made[i] == null)
         {
-            var s = new Slots { Lit = root.Lit, Cut = root.Cut, Alone = root.Alone, Skinned = skinned, Shadows = (byte)shadows, ShadowGrid = (byte)grid, _base = root };
+            var s = new Slots { Lit = root.Lit, Cut = root.Cut, Alone = root.Alone, Skinned = skinned, Finish = root.Finish, Shadows = (byte)shadows, ShadowGrid = (byte)grid, _base = root };
             root.Texts.CopyTo(s.Texts, 0);
             made[i] = s;
         }
@@ -134,7 +153,7 @@ internal sealed class Slots : IEquatable<Slots>
     }
 
     public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Alone == other.Alone
-        && Skinned == other.Skinned && Shadows == other.Shadows && ShadowGrid == other.ShadowGrid && Texts.AsSpan().SequenceEqual(other.Texts);
+        && Skinned == other.Skinned && Finish == other.Finish && Shadows == other.Shadows && ShadowGrid == other.ShadowGrid && Texts.AsSpan().SequenceEqual(other.Texts);
 
     public override bool Equals(object obj) => obj is Slots s && Equals(s);
 
@@ -147,6 +166,7 @@ internal sealed class Slots : IEquatable<Slots>
         h.Add(Cut);
         h.Add(Alone);
         h.Add(Skinned);
+        h.Add(Finish);
         h.Add(Shadows);
         h.Add(ShadowGrid);
         foreach (var t in Texts)

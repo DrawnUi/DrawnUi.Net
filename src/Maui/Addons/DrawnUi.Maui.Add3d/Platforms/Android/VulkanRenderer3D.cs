@@ -175,7 +175,7 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, ulong> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Emissive, Occlusion, Textured,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
@@ -245,7 +245,7 @@ internal sealed unsafe class VulkanRenderer3D
     }
 
     /// <summary>What surfaces drawn in one instanced call share (GL's BatchKey; the view follows from the group's list).</summary>
-    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, Vector4 Finish, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
     {
         // Looked up per object per pass (2000 barrels: thousands a frame): hashed by what tells groups apart, not all 44 numbers.
         public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive, Level);
@@ -1301,6 +1301,8 @@ internal sealed unsafe class VulkanRenderer3D
         p.Maps = p.Find("u_maps");
         p.NormalScale = p.Find("u_normal_scale");
         p.Metal = p.Find("u_metal");
+        p.Coat = p.Find("u_clearcoat");
+        p.Aniso = p.Find("u_anisotropy");
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
@@ -2285,6 +2287,8 @@ internal sealed unsafe class VulkanRenderer3D
         var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting, grid);
         _mirrorScene = style.Mirror != null;
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
+        if (target.HasFinish)
+            Start(slots.WithFinish(), _mirrorScene);
         var plain = Get(Slots.Empty.Variant(false, casting, grid), _mirrorScene);
         var baseProgram = Get(slots, _mirrorScene);
         if (skins)
@@ -2869,6 +2873,10 @@ internal sealed unsafe class VulkanRenderer3D
                     keyed = keyed.WithCut(true);
                 var skinVariant = skinned && p.Joints.Length > 0;
                 keyed = keyed.Variant(skinVariant, slots.Shadows, slots.ShadowGrid);
+                // Clear coat and brushing show in the frame only: shadow maps and picks keep one group whatever the finish.
+                var finish = view.Map < 0 && view.Pick == 0 ? Finish3D.Of(material, changed) : default;
+                if (finish != default)
+                    keyed = keyed.WithFinish();
                 if (keyed != slots)
                 {
                     program = Get(keyed, _mirrorScene);
@@ -2898,7 +2906,7 @@ internal sealed unsafe class VulkanRenderer3D
                 else if (instanced)
                 {
                     var f = item.Field;
-                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Image,
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, finish, changed.Image,
                         program.ReadsMaterialImage ? color : default, item.Mouse,
                         new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                     // Copies of one model come in a row: the group of the surface before, without a lookup.
@@ -2934,9 +2942,9 @@ internal sealed unsafe class VulkanRenderer3D
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
                 // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
-                // write a stage block: its own copy of them).
+                // write a stage block, a surface with a finish, whose values are in the fragment block: its own copy of them).
                 uint vsAt, fsAt;
-                if (program.SurfaceInStages)
+                if (program.SurfaceInStages || finish != default)
                 {
                     vsAt = Push(program.TemplateVs);
                     fsAt = Push(program.TemplateFs);
@@ -2975,6 +2983,12 @@ internal sealed unsafe class VulkanRenderer3D
                 Put(vs, fs, dr, program.Maps, maps);
                 Put(vs, fs, dr, program.NormalScale, material?.NormalScale ?? 1);
                 Put(vs, fs, dr, program.Metal, material?.Metallic ?? 0);
+                if (finish != default)
+                {
+                    Put(vs, fs, dr, program.Coat, [finish.X, finish.Y]);
+                    Put(vs, fs, dr, program.Aniso, [finish.Z, MathF.Cos(finish.W), MathF.Sin(finish.W)]);
+                }
+
                 Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);

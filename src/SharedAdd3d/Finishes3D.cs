@@ -7,6 +7,19 @@ internal static class Finish3D
     internal static Vector3 Glass(float amount, float ior, float depth) =>
         float.IsFinite(amount) && float.IsFinite(ior) && float.IsFinite(depth)
         ? new(Math.Clamp(amount,0,1), Math.Max(ior,1), Math.Max(depth,0)) : default;
+
+    /// <summary>A surface's clear coat (strength, roughness) and brushing (strength, radians), from code or the file's own; zero = neither shows.</summary>
+    internal static Vector4 Of(Material3D material, in MaterialOverride changed)
+    {
+        var coat = changed.Clearcoat ?? material?.Clearcoat ?? default;
+        var brush = changed.Anisotropy ?? material?.Anisotropy ?? default;
+        return coat.X > 0 || brush.X > 0 ? new Vector4(coat, brush.X, brush.Y) : default;
+    }
+
+    internal static bool HasFinish(Scene3D scene) => scene.Materials.Any(m => m.Clearcoat.X > 0 || m.Anisotropy.X > 0);
+
+    internal static bool HasGlass(Scene3D scene) => scene.Materials.Any(m => m.Transmission.X > 0);
+
     internal static Vector2 Clamp(Vector2 v, bool coat) => float.IsFinite(v.X) && float.IsFinite(v.Y)
         ? new(Math.Clamp(v.X, 0, 1), coat ? Math.Clamp(v.Y, 0, 1) : v.Y) : default;
 }
@@ -23,35 +36,38 @@ public partial class SkiaModel3D
     /// <summary>Load named glTF finish. Reuse loaded model across frames.</summary>
     public SkiaModel3D(byte[] glb, string variant) : this(Scene3D.Load(glb, variant), null) { }
 
-    /// <summary>Screen-space thin glass on GL and WebGL2. Null restores imported values.</summary>
+    /// <summary>Screen-space thin glass on OpenGL and WebGL2 (Windows, Linux, the browser); Android and Apple devices draw the plain surface and log it once. Null restores imported values.</summary>
     public bool SetMaterialTransmission(string material, (float Amount, float Ior, float Thickness)? value)
     {
         int i = _scene?.MaterialNamed(material) ?? -1;
         var overrides = _materials;
         if (i < 0) return false;
         overrides[i].Transmission = value is { } v ? Finish3D.Glass(v.Amount, v.Ior, v.Thickness) : null;
+        _target.HasGlass |= value is { Amount: > 0 };
         Update();
         return true;
     }
 
-    /// <summary>Override Lit clearcoat on OpenGL/WebGL2. Null restores imported values.</summary>
+    /// <summary>A clear coat (lacquer) over the surface in the Lit look, on every platform. Null restores imported values.</summary>
     public bool SetMaterialClearcoat(string material, (float Strength, float Roughness)? value)
     {
         int i = _scene?.MaterialNamed(material) ?? -1;
         var overrides = _materials;
         if (i < 0) return false;
         overrides[i].Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
+        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
 
-    /// <summary>Override Lit anisotropy on OpenGL/WebGL2. Null restores imported values.</summary>
+    /// <summary>A brushed finish in the Lit look, on every platform. Null restores imported values.</summary>
     public bool SetMaterialAnisotropy(string material, (float Strength, float RotationRadians)? value)
     {
         int i = _scene?.MaterialNamed(material) ?? -1;
         var overrides = _materials;
         if (i < 0) return false;
         overrides[i].Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
+        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
@@ -73,7 +89,7 @@ public partial class SkiaScene3D
         return this;
     }
 
-    /// <summary>Screen-space thin glass on GL and WebGL2. Null restores imported values.</summary>
+    /// <summary>Screen-space thin glass on OpenGL and WebGL2 (Windows, Linux, the browser); Android and Apple devices draw the plain surface and log it once. Null restores imported values.</summary>
     public bool SetMaterialTransmission(string name, string material, (float Amount, float Ior, float Thickness)? value)
     {
         if (!_byName.TryGetValue(name, out var o) || o.Batch != null) return false;
@@ -81,11 +97,12 @@ public partial class SkiaScene3D
         var overrides = o.Materials;
         if (i < 0) return false;
         overrides[i].Transmission = value is { } v ? Finish3D.Glass(v.Amount, v.Ior, v.Thickness) : null;
+        _target.HasGlass |= value is { Amount: > 0 };
         Update();
         return true;
     }
 
-    /// <summary>Override Lit clearcoat on OpenGL/WebGL2. Null restores imported values.</summary>
+    /// <summary>A clear coat (lacquer) over the surface in the Lit look, on every platform. Null restores imported values.</summary>
     public bool SetMaterialClearcoat(string name, string material, (float Strength, float Roughness)? value)
     {
         if (!_byName.TryGetValue(name, out var o) || o.Batch != null) return false;
@@ -93,11 +110,12 @@ public partial class SkiaScene3D
         var overrides = o.Materials;
         if (i < 0) return false;
         overrides[i].Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
+        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
 
-    /// <summary>Override Lit anisotropy on OpenGL/WebGL2. Null restores imported values.</summary>
+    /// <summary>A brushed finish in the Lit look, on every platform. Null restores imported values.</summary>
     public bool SetMaterialAnisotropy(string name, string material, (float Strength, float RotationRadians)? value)
     {
         if (!_byName.TryGetValue(name, out var o) || o.Batch != null) return false;
@@ -105,6 +123,7 @@ public partial class SkiaScene3D
         var overrides = o.Materials;
         if (i < 0) return false;
         overrides[i].Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
+        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
