@@ -40,7 +40,8 @@ static class WebConverters
 		return name == "System.Type" ? new TypeTypeConverter() : TypeConverterRegistry.GetConverter(name);
 	}
 
-	public static bool CanConvert(ITypeSymbol type) => Find(type) is not null;
+	public static bool CanConvert(ITypeSymbol type) =>
+		Find(type) is not null || type.ToDisplayString() is "DrawnUi.Draw.RowDefinition" or "DrawnUi.Draw.ColumnDefinition";
 
 	public static bool TryConvert(string value, ValueNode node, ITypeSymbol type, IndentedTextWriter writer, SourceGenContext context, ILocalValue? parentVar, out string result)
 	{
@@ -50,6 +51,14 @@ static class WebConverters
 		{
 			var color = context.Compilation.GetTypeByMetadataName("DrawnUi.Color")!;
 			result = $"new global::DrawnUi.Draw.SolidColorBrush({new ColorConverter().Convert(value, node, color, writer, context, parentVar)})";
+			return true;
+		}
+
+		// DefaultRowDefinition="68"
+		if (type.ToDisplayString() is "DrawnUi.Draw.RowDefinition" or "DrawnUi.Draw.ColumnDefinition")
+		{
+			var length = context.Compilation.GetTypeByMetadataName("DrawnUi.Draw.GridLength")!;
+			result = $"new global::{type.ToDisplayString()}({new GridLengthConverter().Convert(value, node, length, writer, context, parentVar)})";
 			return true;
 		}
 

@@ -41,6 +41,19 @@
         Text="{Binding Source={x:Reference Title}, Path=Text}"
         TextColor="{StaticResource Accent}" />
 
+    <draw:SkiaLabel x:Name="Submit" IsEnabled="{Binding Ready}" Text="Submit">
+        <draw:SkiaControl.Triggers>
+            <DataTrigger
+                Binding="{Binding Source={x:Reference Submit}, Path=IsEnabled}"
+                TargetType="draw:SkiaControl"
+                Value="False">
+                <Setter Property="Opacity" Value="0.4" />
+            </DataTrigger>
+        </draw:SkiaControl.Triggers>
+    </draw:SkiaLabel>
+
+    <draw:SkiaLabel x:Name="Always" Text="{Binding Source={x:Reference Always}, Path=IsEnabled}" />
+
     <draw:SkiaLabel x:Name="Nested" Text="{Binding Car.Name}" TranslationX="{OnPlatform Default=3, iOS=5}" />
 
     <draw:SkiaSlider x:Name="Slider" End="{Binding Level}" />

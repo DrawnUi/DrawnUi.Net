@@ -95,25 +95,3 @@ public class ResourceDictionary : IDictionary<string, object>
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
-
-public enum AppTheme
-{
-    Unspecified,
-    Light,
-    Dark
-}
-
-/// <summary>What App.xaml derives from: the app's resources and theme.</summary>
-public class Application : BindableObject
-{
-    public Application() => Current = this;
-
-    public static Application Current { get; set; }
-
-    public ResourceDictionary Resources { get; set; } = new();
-
-    // ponytail: read once by each AppThemeBinding when it is applied; raise a change here when an app switches theme live
-    public AppTheme UserAppTheme { get; set; } = AppTheme.Unspecified;
-
-    public AppTheme RequestedTheme => UserAppTheme == AppTheme.Unspecified ? AppTheme.Light : UserAppTheme;
-}

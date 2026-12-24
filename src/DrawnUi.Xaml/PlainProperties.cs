@@ -15,9 +15,10 @@ public static class PlainProperties
     public static readonly BindableProperty InputTransparentProperty = Create("InputTransparent", false,
         view => view.InputTransparent, (view, value) => view.InputTransparent = value);
 
-    // the web engine has no disabled state: a disabled control takes no input
+    // The web engine has no disabled state: a disabled control takes no input. Its plain IsEnabled is false
+    // until somebody sets it, so the value lives here.
     public static readonly BindableProperty IsEnabledProperty = Create("IsEnabled", true,
-        view => !view.InputTransparent, (view, value) => view.InputTransparent = !value);
+        view => GetIsEnabled(view), (view, value) => view.InputTransparent = !value);
 
     public static readonly BindableProperty IsVisibleProperty = Create("IsVisible", true,
         view => view.IsVisible, (view, value) => view.IsVisible = value);
@@ -27,7 +28,7 @@ public static class PlainProperties
 
     public static bool GetInputTransparent(BindableObject view) => ((View)view).InputTransparent;
 
-    public static bool GetIsEnabled(BindableObject view) => !((View)view).InputTransparent;
+    public static bool GetIsEnabled(BindableObject view) => (bool)view.GetValue(IsEnabledProperty);
 
     public static bool GetIsVisible(BindableObject view) => ((View)view).IsVisible;
 

@@ -110,6 +110,10 @@ public partial class Screen : SkiaGrid
 
     public SkiaLabel GreetingLabel => Greeting;
 
+    public SkiaLabel SubmitLabel => Submit;
+
+    public SkiaLabel AlwaysLabel => Always;
+
     public SkiaSlider LevelSlider => Slider;
 
     public SkiaLayout Cars => List;
@@ -163,6 +167,13 @@ static class Program
         title.IsVisible = true;
         model.Ready = false;
         Check("plain property after code wrote it", title.IsVisible, false);
+
+        Check("enabled unless told otherwise", screen.AlwaysLabel.Text, "True");
+        Check("disabled takes no input", screen.SubmitLabel.InputTransparent, true);
+        Check("trigger on disabled", screen.SubmitLabel.Opacity, 0.4);
+        model.Ready = true;
+        Check("enabled takes input", screen.SubmitLabel.InputTransparent, false);
+        Check("trigger off when enabled", screen.SubmitLabel.Opacity, 1.0);
 
         Check("trigger style", title.TextColor, accent);
         Check("explicit value beats style", title.FontSize, 14.0);

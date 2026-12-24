@@ -86,13 +86,16 @@ static class DrawnTypes
 			return ns is not null && (ns == "Microsoft.Maui" || ns.StartsWith("Microsoft.Maui.", StringComparison.Ordinal));
 		}
 
-		// Razor components and the page shims of the web package
+		// Razor components and the page shims of the web package. Every BindableObject is a component there, effects too:
+		// only these bases tell a view from the rest.
 		for (ITypeSymbol? type = symbol; type is not null; type = type.BaseType)
 		{
 			var full = type.ToDisplayString();
-			if (full.StartsWith("DrawnUi.Blazor.Views.", StringComparison.Ordinal)
-				|| full is "DrawnUi.Draw.ContentView" or "DrawnUi.Draw.ContentPage" or "Microsoft.AspNetCore.Components.ComponentBase")
-				return full is not "Microsoft.AspNetCore.Components.ComponentBase" || !IsDrawn(symbol);
+			if (full == "DrawnUi.Draw.SkiaControl")
+				return false;
+
+			if (full is "DrawnUi.Draw.View" or "DrawnUi.Draw.ContentView" || full.StartsWith("DrawnUi.Blazor.Views.", StringComparison.Ordinal))
+				return true;
 		}
 
 		return false;
@@ -115,14 +118,5 @@ static class DrawnTypes
 			}
 
 		return null;
-	}
-
-	static bool IsDrawn(ITypeSymbol symbol)
-	{
-		for (ITypeSymbol? type = symbol; type is not null; type = type.BaseType)
-			if (type.ToDisplayString() == "DrawnUi.Draw.SkiaControl")
-				return true;
-
-		return false;
 	}
 }

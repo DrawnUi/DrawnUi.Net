@@ -180,7 +180,9 @@ public sealed class Binding : BindingBase
             return false;
         }
 
-        value = property.GetValue(source);
+        value = property.DeclaringType == typeof(View) && name == nameof(View.IsEnabled)
+            ? PlainProperties.GetIsEnabled((BindableObject)source)
+            : property.GetValue(source);
         return true;
     }
 }
