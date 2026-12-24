@@ -31,6 +31,7 @@ public class MapPage : SkiaLayer
     private SkiaControl _callout;
 
     private bool? _wide;
+    private SKSize _size;
 
     /// <summary>Room around the route for its pins.</summary>
     private double FitPadding => _wide == true ? 84 : 40;
@@ -77,14 +78,18 @@ public class MapPage : SkiaLayer
     protected override void OnMeasured()
     {
         base.OnMeasured();
-        var width = MeasuredSize.Units.Width;
-        if (width <= 0 || float.IsInfinity(width) || _wide == width >= WideFrom)
+        var size = new SKSize(MeasuredSize.Units.Width, MeasuredSize.Units.Height);
+        if (size.Width <= 0 || float.IsInfinity(size.Width) || size == _size)
             return;
 
-        _wide = width >= WideFrom;
+        _size = size;
+        var rebuild = _wide != size.Width >= WideFrom;
+        _wide = size.Width >= WideFrom;
         SafeAction(() =>
         {
-            Build();
+            if (rebuild)
+                Build();
+
             if (_selected >= 0)
                 FlyToStop(_selected);
         });
@@ -632,7 +637,8 @@ public class MapPage : SkiaLayer
             return;
         }
 
-        Fly(new SKPoint(width / 2, (height + cardHeight) / 2), StopZoom); // a window too small for both
+        // a window too small for both: the card alone, on a phone left of the buttons
+        Fly(new SKPoint(wide ? width / 2 : Math.Min(width / 2, buttons.Left - cardWidth / 2 - 8), (height + cardHeight) / 2), StopZoom);
 
         bool Fits(SKRect box) => room.Contains(box) && !buttons.IntersectsWith(box);
 
