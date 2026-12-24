@@ -130,17 +130,13 @@ internal sealed partial class Scene3D
         bool Required(string key) => _root.TryGetProperty("extensionsRequired", out var list)
             && list.EnumerateArray().Any(v=>v.GetString()==key);
 
-        [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
-        [DllImport("drawnui_codecs", CallingConvention=CallingConvention.Cdecl)]
-        static extern unsafe uint dui_decode_v1(int kind, byte* source, int length, byte* target, int capacity, int stride, int filter, int khr);
-
         unsafe byte[] Expand(int kind, ReadOnlySpan<byte> source, int size, int stride = 0, int filter = 0, bool khr = false)
         {
             if (size <= 0 || size > _remaining) throw new InvalidDataException("Decoded asset budget exceeded");
             _remaining -= size;
             byte[] result = new byte[size];
             fixed (byte* src = source, dst = result)
-                if (dui_decode_v1(kind,src,source.Length,dst,size,stride,filter,khr ? 1 : 0) != 1)
+                if (NativeCodecs.Decode(kind,src,source.Length,dst,size,stride,filter,khr) != 1)
                     throw new InvalidDataException("Unsupported or malformed compressed asset");
             return result;
         }
@@ -168,25 +164,12 @@ internal sealed partial class Scene3D
                     _=>throw new InvalidDataException("Invalid Meshopt mode") };
                 int filter = Str(options,"filter") switch { null or "NONE"=>0, "OCTAHEDRAL"=>1, "QUATERNION"=>2,
                     "EXPONENTIAL"=>3,"COLOR" when khr=>4, _=>throw new InvalidDataException("Invalid Meshopt filter") };
-                if (!NativeCodecs.Available) throw new NotSupportedException("Meshopt requires drawnui_codecs native library.");
+                if (!NativeCodecs.Meshopt) throw new NotSupportedException(NativeCodecs.NoMeshopt);
                 _expanded[i] = Expand(mode,_buffers[src].AsSpan(start,length),size,stride,filter,khr);
             }
         }
 
-        // Probe only when compressed data is present. Plain glTF and browser builds need no native dependency.
-        static class NativeCodecs
-        {
-            internal static readonly bool Available = Check();
-            static bool Check()
-            {
-                if (!OperatingSystem.IsWindows() || !NativeLibrary.TryLoad("drawnui_codecs",typeof(Scene3D).Assembly,
-                    DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories,out var lib)) return false;
-                try { return NativeLibrary.TryGetExport(lib,"dui_decode_v1",out _); }
-                finally { NativeLibrary.Free(lib); }
-            }
-        }
-
-        int ImageIndex(JsonElement texture) => Extension(texture,Basis,out var ext) && NativeCodecs.Available
+        int ImageIndex(JsonElement texture) => Extension(texture,Basis,out var ext) && NativeCodecs.Ktx2
             ? Int(ext,"source") : Int(texture,"source");
 
         void SelectImages(int count)
@@ -196,14 +179,14 @@ internal sealed partial class Scene3D
                 if (!Extension(texture,Basis,out var ext)) continue;
                 int image=Int(ext,"source"), fallback=Int(texture,"source");
                 if ((uint)image >= count) throw new InvalidDataException("Invalid Basis image");
-                if (NativeCodecs.Available)
+                if (NativeCodecs.Ktx2)
                 {
                     _basisImages.Add(image);
                     _unused.Add(fallback);
                 }
                 else
                 {
-                    if (Required(Basis) || (uint)fallback >= count) throw new NotSupportedException("KTX2 requires drawnui_codecs or core fallback.");
+                    if (Required(Basis) || (uint)fallback >= count) throw new NotSupportedException(NativeCodecs.NoKtx2);
                     _unused.Add(image);
                 }
             }

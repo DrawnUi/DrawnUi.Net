@@ -23,6 +23,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Pick3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Scene3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GltfReader.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NativeCodecs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Finishes3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Player3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shapes3D.cs" />
