@@ -64,7 +64,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Selection outline | Alpha | set_selection_outline | SkiaScene3D.SetSelectionOutline | Object or part targeting in both engines. C# OpenTK GL test; Vulkan and Metal code in 4e637c896, compiled at integration, not run on device. |
 | Depth of field and custom passes | Alpha | set_depth_of_field, set_post_chain | DepthOfField, PostChain3D | Atelier desktop and web. Check specific pass inputs and backend. |
 | Material shaders | Alpha | set_material_color_shader | SetMaterialColorShader | Shared shader hooks. Verify translation and runtime separately. |
-| Animated shape keys and clip posing | Alpha | glTF morph animation | PoseAt | GL and WebGL2 evidence. Up to 8 morph targets on documented path. |
+| Animated shape keys and clip posing | Alpha | glTF morph animation | PoseAt | C#: GL, WebGL2 and Android Vulkan (2026-12-24, Khronos MorphStressTest and AnimatedMorphCube held at 3 times on BV8800 beside Windows, with shadows); Metal written, not run yet. Rust: GL and WebGL2, Vulkan and Metal planned. Up to 8 morph targets. |
 | External glTF resources and variants | Alpha | glTF loading | FromGltf, ModelFromGltf, VariantNames | Resolve URIs against explicit asset allowlist. |
 | Meshopt and Basis textures | Alpha | Optional codecs | Meshopt in the native library, KTX2 with the package DrawnUi.Add3d.Ktx2 | C#: two compressed models with KTX2 pictures read from the package on Windows, in the browser (.NET 10 and 11) and on BV8800, 2026-12-24. A picture on screen on BV8800. Open: iPhone, Linux, Mac and other processors need their files in the package. Level 0 only, unpacked to RGBA8. Draco remains open. |
 
@@ -92,12 +92,13 @@ Use this register to answer what exists, where it works and what is missing. For
 - Native libraries from DrawnUi.Rust c11765d: Windows x64, Android arm64 and browser only. The cheaper reflection fix 07e95e7 comes with the next build.
 - Gallery on a narrow phone: wrapped buttons and the top tabs are checked as a headless layout, not on a phone.
 - Flat camera and finishes with c11765d: last run with ae0e62b.
-- The mirror floor's light (C#, Metal): written, not seen on iPhone.
+- The mirror floor's light and animated shapes (C#, Metal): written, not seen on iPhone.
 - iPhone builds of this branch need a native library from DrawnUi.Rust fd6986a or newer (dui_decode_v1).
 - Bloom reaches the same number of pixels on every screen, so its widest ring looks smaller on a screen with more pixels (per code, all renderers).
 
 ## After the preview
 
+- Vulkan and Metal, C#: vertex colors (COLOR_0) are not drawn, and a map with its own texture coordinates (texCoord 1) is read with the base color's, which shows as stripes on the floor of Khronos MorphStressTest (BV8800, 2026-12-24). GL and WebGL2 draw both.
 - Brushed finish: read the direction texture (anisotropyTexture), .NET and Rust.
 - A picture's unpacked pixels stay in memory after they are on the GPU: free them, unpack again only when the GPU is lost. About 160 MB for the city (calculated); the gallery on the City page takes 0.94 GB on iPhone 16 Pro and 1.1 GB on BV8800 (measured 2026-12-24).
 - Gallery: what a scene page keeps after a visitor leaves it. The city's file is not read again on return (iPhone 16 Pro), memory after leaving is not measured.
