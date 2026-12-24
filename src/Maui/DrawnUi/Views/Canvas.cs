@@ -860,6 +860,9 @@ public class Canvas : DrawnView, IGestureListener
     /// <param name="touchAction"></param>
     public override void OnGestureEvent(TouchActionType type, TouchActionEventArgs args1, TouchActionResult touchAction)
     {
+        if (SkiaControl.IsSecondaryTap(touchAction, args1))
+            return; // taps react to the primary button only; its Down, Up and context menu still came through
+
         //Debug.WriteLine($"[Canvas] {touchAction} {args1.Location}");
 
         if (!CanDraw)
