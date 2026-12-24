@@ -33,6 +33,7 @@
   </ItemGroup>
   <!-- Licences of the photos, the route and the font; the font itself is taken by each head in its own way. -->
   <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" />
     <None Include="$(MSBuildThisFileDirectory)Assets\PHOTOS-LICENSE.txt" />
     <None Include="$(MSBuildThisFileDirectory)Assets\DMSerifDisplay-OFL.txt" />
     <None Include="$(MSBuildThisFileDirectory)Assets\DMSerifDisplay-Regular.ttf" />

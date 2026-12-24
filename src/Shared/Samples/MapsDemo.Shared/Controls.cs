@@ -205,11 +205,11 @@ public class StopCard : Pressable
                 TextColor = Look.Now.Accent,
                 AccessibilityRole = Aria.RolePresentation,
             });
-            texts.Add(new SkiaLabel($"Photo: {stop.PhotoBy}")
+            texts.Add(new SkiaLabel($"© {stop.PhotoBy}")
             {
                 FontFamily = Look.Text,
                 FontSize = 10,
-                MaxLines = 1,
+                MaxLines = 2,
                 LineBreakMode = LineBreakMode.TailTruncation,
                 TextColor = Look.Now.Muted,
             });

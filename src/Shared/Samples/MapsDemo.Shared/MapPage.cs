@@ -82,7 +82,12 @@ public class MapPage : SkiaLayer
             return;
 
         _wide = width >= WideFrom;
-        SafeAction(Build);
+        SafeAction(() =>
+        {
+            Build();
+            if (_selected >= 0)
+                FlyToStop(_selected);
+        });
     }
 
     /// <summary>Everything that has colors of the day or the night, or a place that depends on the width.</summary>
@@ -92,6 +97,8 @@ public class MapPage : SkiaLayer
         BackgroundColor = Look.Now.Page;
         _map.BackgroundColor = Look.Now.Water;
         _map.TilesColorFilter = Look.Now.Tiles;
+        _map.LabelColor = Look.Now.Ink;
+        _map.LabelBackgroundColor = Look.Now.Card.WithAlpha(0.9f);
         _map.TilesDensity = wide ? 0 : 1.41; // street names big enough on a phone
         _map.Margin = wide ? new Thickness(PanelWidth, 0, 0, 0) : new Thickness(0, 0, 0, StripHeight);
 
@@ -123,8 +130,10 @@ public class MapPage : SkiaLayer
 
     private SkiaControl BuildTools()
     {
-        return new SkiaStack
+        return new SkiaLayout
         {
+            // a row on a phone: a column would stand over the walk
+            Type = _wide == true ? LayoutType.Column : LayoutType.Row,
             Spacing = 10,
             HorizontalOptions = LayoutOptions.End,
             AccessibilityRole = Aria.RoleToolbar,
@@ -370,7 +379,7 @@ public class MapPage : SkiaLayer
 
     private SkiaControl SmallCallout()
     {
-        return Bubble(214,
+        return Bubble(250,
         [
             new SkiaLabel(Walk.Stops[_selected].Name)
             {
@@ -476,7 +485,7 @@ public class MapPage : SkiaLayer
         if (index < 0)
             FlyToAll();
         else
-            FlyToStop(Walk.Stops[index]);
+            FlyToStop(index);
     }
 
     /// <summary>The mouse over a card lifts its pin, over a pin too.</summary>
@@ -571,14 +580,77 @@ public class MapPage : SkiaLayer
         _map.FlyTo(latitude, longitude, _map.Zoom + levels);
     }
 
-    /// <summary>The place low in the view: its card stands over it.</summary>
-    private void FlyToStop(Stop stop)
+    /// <summary>
+    /// The stop with room for its card, and the next one beside or above the card, both clear of the buttons:
+    /// the zoom nearest to <see cref="StopZoom"/> that has such a place, and there the place nearest to the middle.
+    /// </summary>
+    private void FlyToStop(int index)
     {
-        var zoom = Math.Max(StopZoom, Math.Min(_map.Zoom, 18));
-        var metersInPoint = 156543.03 * Math.Cos(stop.Latitude * Math.PI / 180) / Math.Pow(2, zoom);
-        var up = _wide == true ? 130 : 56;
-        _map.FlyTo(stop.Latitude + up * metersInPoint / 111320, stop.Longitude, zoom);
+        var stop = Walk.Stops[index];
+        var wide = _wide == true;
+        var width = (float)(MeasuredSize.Units.Width - (wide ? PanelWidth : 0));
+        var height = (float)(MeasuredSize.Units.Height - (wide ? 0 : StripHeight));
+        var (cardWidth, cardHeight) = wide ? (272, 304) : (250, 130);
+        var (pinWidth, pinHeight) = wide ? (60, 72) : (48, 58);
+        var room = SKRect.Create(8, 8, width - 16, height - 32); // the credit is under it
+        var buttons = wide ? SKRect.Create(width - 76, 0, 76, 240) : SKRect.Create(width - 240, 0, 240, 76);
+
+        for (var step = 0; step <= 16; step++)
+        {
+            // 16.4, 16.6, 16.2, 16.8, 16.0 ...
+            var zoom = StopZoom + (step % 2 == 0 ? -step : step + 1) / 2 * 0.2;
+            var metersInPoint = MetersInPoint(stop.Latitude, zoom);
+            SKPoint? next = null;
+            if (index + 1 < Walk.Stops.Length)
+            {
+                var to = Walk.Stops[index + 1];
+                next = new SKPoint(
+                    (float)((to.Longitude - stop.Longitude) * MetersInDegree * Math.Cos(stop.Latitude * Math.PI / 180) / metersInPoint),
+                    (float)((stop.Latitude - to.Latitude) * MetersInDegree / metersInPoint));
+                if (Above(next.Value, pinWidth, pinHeight).IntersectsWith(Above(SKPoint.Empty, cardWidth, cardHeight)))
+                    continue; // under the card at this zoom, wherever the stop is
+            }
+
+            var middle = new SKPoint(width / 2, (height + cardHeight) / 2);
+            SKPoint? best = null;
+            for (var x = 0f; x <= width; x += 8)
+            {
+                for (var y = 0f; y <= height; y += 8)
+                {
+                    var at = new SKPoint(x, y);
+                    if (Fits(Above(at, cardWidth, cardHeight))
+                        && (next == null || Fits(Above(at + next.Value, pinWidth, pinHeight)))
+                        && (best == null || SKPoint.DistanceSquared(at, middle) < SKPoint.DistanceSquared(best.Value, middle)))
+                        best = at;
+                }
+            }
+
+            if (best is not { } place)
+                continue;
+
+            Fly(place, zoom);
+            return;
+        }
+
+        Fly(new SKPoint(width / 2, (height + cardHeight) / 2), StopZoom); // a window too small for both
+
+        bool Fits(SKRect box) => room.Contains(box) && !buttons.IntersectsWith(box);
+
+        static SKRect Above(SKPoint tip, float boxWidth, float boxHeight) => SKRect.Create(tip.X - boxWidth / 2, tip.Y - boxHeight, boxWidth, boxHeight);
+
+        void Fly(SKPoint place, double zoom)
+        {
+            var metersInPoint = MetersInPoint(stop.Latitude, zoom);
+            _map.FlyTo(
+                stop.Latitude + (place.Y - height / 2) * metersInPoint / MetersInDegree,
+                stop.Longitude - (place.X - width / 2) * metersInPoint / (MetersInDegree * Math.Cos(stop.Latitude * Math.PI / 180)),
+                zoom);
+        }
     }
+
+    private const double MetersInDegree = 111320;
+
+    private static double MetersInPoint(double latitude, double zoom) => 156543.03 * Math.Cos(latitude * Math.PI / 180) / Math.Pow(2, zoom);
 
     private void FlyToAll()
     {
