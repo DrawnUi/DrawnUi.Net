@@ -52,6 +52,8 @@
         </draw:SkiaControl.Triggers>
     </draw:SkiaLabel>
 
+    <draw:SkiaRichLabel x:Name="Rich" Style="{x:StaticResource Disabled}" Text="Derived" />
+
     <draw:SkiaLabel x:Name="Always" Text="{Binding Source={x:Reference Always}, Path=IsEnabled}" />
 
     <draw:SkiaLabel x:Name="Nested" Text="{Binding Car.Name}" TranslationX="{OnPlatform Default=3, iOS=5}" />

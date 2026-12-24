@@ -50,8 +50,14 @@ public class ResourceDictionary : IDictionary<string, object>
             _values[key] = value;
 
             // styles are cached by class name: two styles for one control type must not share it
-            if (value is Style style && string.IsNullOrEmpty(style.Class))
-                style.Class = $"{key}#{++_styles}";
+            if (value is Style style)
+            {
+                if (string.IsNullOrEmpty(style.Class))
+                    style.Class = $"{key}#{++_styles}";
+
+                // a control names a style with a key itself, so it also fits derived controls, as on MAUI
+                style.ApplyToDerivedTypes = true;
+            }
         }
     }
 
@@ -60,7 +66,10 @@ public class ResourceDictionary : IDictionary<string, object>
     /// <summary>A style without a key: used by every control of its type.</summary>
     public void Add(Style style)
     {
+        var derived = style.ApplyToDerivedTypes;
         this[style.TargetType.FullName!] = style;
+        style.ApplyToDerivedTypes = derived;
+
         StylesCollection.Styles.Add(style);
         SkiaControl.InvalidateStylesCache();
     }

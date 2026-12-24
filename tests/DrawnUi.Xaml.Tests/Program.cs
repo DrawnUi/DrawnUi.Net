@@ -114,6 +114,8 @@ public partial class Screen : SkiaGrid
 
     public SkiaLabel AlwaysLabel => Always;
 
+    public SkiaRichLabel RichLabel => Rich;
+
     public SkiaSlider LevelSlider => Slider;
 
     public SkiaLayout Cars => List;
@@ -174,6 +176,8 @@ static class Program
         model.Ready = true;
         Check("enabled takes input", screen.SubmitLabel.InputTransparent, false);
         Check("trigger off when enabled", screen.SubmitLabel.Opacity, 1.0);
+
+        Check("style on a derived control", screen.RichLabel.TextColor, Colors.Gray);
 
         Check("trigger style", title.TextColor, accent);
         Check("explicit value beats style", title.FontSize, 14.0);
