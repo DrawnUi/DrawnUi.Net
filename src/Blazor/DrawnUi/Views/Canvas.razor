@@ -326,7 +326,6 @@
             _reportedAutoCanvasWidth = AutoCanvasWidth;
             _reportedAutoCanvasHeight = AutoCanvasHeight;
             AccessibilityManager.Changed += OnA11yChanged;
-            AccessibilityManager.RebuildSkipped += OnA11yRebuildSkipped;
             AccessibilityManager.KeyboardFocusRequested += OnA11yKeyboardFocusRequested;
             AccessibilityManager.ReaderRefocusRequested += OnA11yReaderRefocus;
             KeyboardManager.KeyDown += OnArrowStartsNavigation;
@@ -1087,7 +1086,6 @@
         _resizeCallbackRef?.Dispose();
 
         AccessibilityManager.Changed -= OnA11yChanged;
-        AccessibilityManager.RebuildSkipped -= OnA11yRebuildSkipped;
         AccessibilityManager.KeyboardFocusRequested -= OnA11yKeyboardFocusRequested;
         AccessibilityManager.ReaderRefocusRequested -= OnA11yReaderRefocus;
         FocusedItemChanged -= OnFocusedItemChangedA11y;
@@ -1121,17 +1119,6 @@
             AccessibilityManager.NotifyFocused(next);
         }
         _ = InvokeAsync(StateHasChanged);
-    }
-
-    // the canvas may go idle right after a change (a page that slid in): the overlay gets its last state without a new frame
-    private void OnA11yRebuildSkipped(long remainingMs)
-    {
-        _ = InvokeAsync(async () =>
-        {
-            await Task.Delay((int)Math.Max(1, remainingMs) + 16);
-            if (!IsDisposed && !IsDisposing)
-                AccessibilityManager.RefreshIfStale((float)RenderingScale); // raises Changed when it differs
-        });
     }
 
     private void OnA11yActivated(AccessibilityNode node)
