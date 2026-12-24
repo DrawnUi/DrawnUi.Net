@@ -514,9 +514,9 @@ Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with
 - **Glossy top coat**: `set_material_clearcoat(name, Some((strength, roughness)))` (Rust), `SetMaterialClearcoat` (.NET). Values 0..1, strength 0 = off, `None` restores the glTF values. Reads `KHR_materials_clearcoat` factors, no clearcoat maps.
 - **Brushed metal**: anisotropy strength and rotation (radians), `SetMaterialAnisotropy` in .NET. No maps.
 - **Glass**: `set_material_transmission(material, Some((amount, ior, thickness)))`, `SetMaterialTransmission` in .NET; reads `KHR_materials_transmission`, `KHR_materials_ior` and volume thickness. It refracts what is behind on screen, rough glass blurs it; glass seen through glass is not modeled. OpenGL, WebGL2, Vulkan and Metal.
-- **Vertex colors**: glTF `COLOR_0` multiplies the base color. Custom SkSL color slots ignore it. OpenGL and WebGL2; in .NET also Vulkan on Android.
+- **Vertex colors**: glTF `COLOR_0` multiplies the base color. Custom SkSL color slots ignore it. OpenGL and WebGL2; in .NET also Vulkan on Android and Metal on iPhone.
 - **Product finishes**: glTF `KHR_materials_variants`: Rust `GltfAsset3D::variant_names` and `resolve_variant`; .NET `SkiaModel3D.VariantNames`, a constructor taking the variant name, and `SkiaScene3D.Model` overloads with a variant.
-- **Texture placement**: `KHR_texture_transform` per PBR map, Rust and .NET. Maps on different UV sets: OpenGL and WebGL2; in .NET also Vulkan on Android.
+- **Texture placement**: `KHR_texture_transform` per PBR map, Rust and .NET. Maps on different UV sets: OpenGL and WebGL2; in .NET also Vulkan on Android and Metal on iPhone.
 - **Studio lights in reflections**: `EnvironmentImage::from_hdr_with_panels(bytes, max_width, &[StudioPanel { center, size, roll, feather, radiance }])` paints softboxes into the HDR before filtering, so they light the scene and show in reflections.
 
 ### Shapes
