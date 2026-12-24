@@ -591,7 +591,7 @@ public sealed unsafe class World3DGl : IDisposable
                 throw new ArgumentException("Not a ribbon, or non-finite points or zero normal.");
     }
 
-    /// <summary>Enable a local reflection zone, or null to restore the original shader. GL and WebGL2.</summary>
+    /// <summary>Enable a local reflection zone, or null to restore the original shader.</summary>
     public void SetLocalEnvironment(LocalEnvironment3D? environment)
     {
         Check();

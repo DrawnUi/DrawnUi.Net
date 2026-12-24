@@ -32,7 +32,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Physical surfaces | Alpha | Material3D | SetSurface, SetMap, SetTint | Metal and roughness maps, normals and material tint. |
 | Layered clear coat | Alpha | set_clearcoat | Add parameters coat, coatRoughness | Coast paint and WPF smoke. Scalar layer. |
 | Environment maps | Alpha | environment_hdr | SetEnvironmentHdr, SetEnvironmentLight | HDR environment separate from moving local reflections. |
-| Local zones and reflected strips | Alpha | set_local_environment, ReflectedStrip | World3DGl.SetLocalEnvironment, LocalEnvironment3D, ReflectedStrip3D | GL and WebGL2 only in both engines; Vulkan and Metal ignore it. C# OpenTK GL test on add3d-one-native. Tunnel geometry belongs to Coast. |
+| Local zones and reflected strips | Alpha | set_local_environment, ReflectedStrip | World3DGl.SetLocalEnvironment, LocalEnvironment3D, ReflectedStrip3D | Every platform in both engines per the code; seen running on GL only so far. C# OpenTK GL test on add3d-one-native. Tunnel geometry belongs to Coast. |
 | Reflection probes | Alpha | set_reflection_probe | SetProbe | Budgeted cube faces. Probe approximation does not guarantee correct per-object reflection. |
 | Planar reflection | Alpha | set_planar_reflection | SetPlane | Selected geometry on horizontal plane. Separate Rust sea mirror uses mirror_y. |
 | Screen-space reflections | Alpha | screen_reflections | ScreenReflections, SetReceiver | Wet road in Coast. Depends on visible depth and screen coverage. No hidden-object guarantee. |
@@ -60,7 +60,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | World-space instances | Alpha | Scene instances | AddInstances, MeshInstance3D.World | Rigid single-primitive batches. Per-copy selection and glass require different handling. |
 | Clear coat | Alpha | set_material_clearcoat | SetMaterialClearcoat | Product lacquer. Scalar strength and roughness, from code and from glTF files. C#: GL, WebGL2, Vulkan and Metal (BV8800 and iPhone 16 Pro against Windows GL, with fog, shadows, a panorama and copies with different finishes, 2026-12-24). Rust: GL, WebGL2 and Vulkan, not Metal (source read 2026-12-24). |
 | Brushed finish | Alpha | set_material_anisotropy | SetMaterialAnisotropy | Scalar strength and rotation, from code and from glTF files; the file's direction texture (anisotropyTexture) later, in both engines. C#: GL, WebGL2, Vulkan and Metal (same runs as clear coat). Rust: GL, WebGL2 and Vulkan, not Metal (source read 2026-12-24). |
-| Thin glass | Alpha | set_material_transmission | SetMaterialTransmission | Screen copy and refraction. No nested glass or water simulation guarantee. C#: GL, WebGL2 and Android Vulkan draw it (one picture on BV8800 beside Windows, 2026-12-24, plain and with bloom, ambient occlusion, shadows and mirror floor); Metal is written and compiles, not run yet. Rust: GL and WebGL2, Vulkan and Metal in work. A frame without glass copies nothing. |
+| Thin glass | Alpha | set_material_transmission | SetMaterialTransmission | Screen copy and refraction. No nested glass or water simulation guarantee. C#: GL, WebGL2, Android Vulkan and Metal draw it (2026-12-24, one picture each on BV8800 and iPhone 16 Pro beside Windows, plain and with bloom, ambient occlusion, shadows and mirror floor). Rust: GL and WebGL2, Vulkan and Metal in work. A frame without glass copies nothing. |
 | Selection outline | Alpha | set_selection_outline | SkiaScene3D.SetSelectionOutline | Object or part targeting in both engines. C# OpenTK GL test; Vulkan and Metal code in 4e637c896, compiled at integration, not run on device. |
 | Depth of field and custom passes | Alpha | set_depth_of_field, set_post_chain | DepthOfField, PostChain3D | Atelier desktop and web. Check specific pass inputs and backend. |
 | Material shaders | Alpha | set_material_color_shader | SetMaterialColorShader | Shared shader hooks. Verify translation and runtime separately. |
@@ -92,7 +92,8 @@ Use this register to answer what exists, where it works and what is missing. For
 - Native libraries from DrawnUi.Rust c11765d: Windows x64, Android arm64 and browser only. The cheaper reflection fix 07e95e7 comes with the next build.
 - Gallery on a narrow phone: wrapped buttons and the top tabs are checked as a headless layout, not on a phone.
 - Flat camera and finishes with c11765d: last run with ae0e62b.
-- Thin glass and the mirror floor's light (C#, Metal): written, not seen on iPhone.
+- The mirror floor's light (C#, Metal): written, not seen on iPhone.
+- iPhone builds of this branch need a native library from DrawnUi.Rust fd6986a or newer (dui_decode_v1).
 - Bloom reaches the same number of pixels on every screen, so its widest ring looks smaller on a screen with more pixels (per code, all renderers).
 
 ## After the preview

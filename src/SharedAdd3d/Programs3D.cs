@@ -195,6 +195,17 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         "textureLod(u_transmit_map, uv, clamp(rough, 0.0, 1.0) * 6.0)", "vec4(0.0)");
     static readonly string FinishFsNoMirror = FinishFs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
 
+    // Animated shapes on Vulkan and Metal: the vertex text of GL without the vertex colors; the weights as two vectors,
+    // since the blocks of those two place a float[8] differently, and the vertex number as an int, unsigned in the translator.
+    static readonly string MorphVs = Swap(Swap(Swap(Swap(Swap(Swap(Swap(GlVs,
+        "#else\nuniform highp mat4 u_field_one;\n#define u_field u_field_one\n", "#else\nuniform highp mat4 u_field;\n"),
+        "out vec4 v_color;\n", ""),
+        "layout(location=7) in vec4 a_color;\n", ""),
+        "#ifdef DUI_INSTANCING\n    v_color = vec4(1.0);\n#else\n    v_color = a_color;\n#endif\n", ""),
+        "float u_morph_weights[8]", "vec4 u_morph_weights[2]"),
+        "u_morph_weights[j]", "u_morph_weights[j / 4][j % 4]"),
+        "(gl_VertexID * u_morph_count", "(int(gl_VertexID) * u_morph_count");
+
     static string Swap(string text, string old, string now) =>
         text.Contains(old, StringComparison.Ordinal) ? text.Replace(old, now) : throw new InvalidOperationException($"the shader text has no '{old}'");
 
@@ -265,16 +276,13 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false, bool mirrorClip = true, bool glSurface = false)
     {
         var decls = new List<Decl>();
-        var vs = WithSlots(glSurface ? GlVs : MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
+        var vs = WithSlots(glSurface ? GlVs : slots.Morph ? MorphVs : MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
         var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.Finish == 2 ? (mirrorClip ? GlassFs : GlassFsNoMirror) : slots.Finish == 1 ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");
-        // Animated shapes: the weights as two vectors, since the blocks of Vulkan and Metal place a float[8] differently.
         if (slots.Morph)
-            vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n")
-                .Replace("float u_morph_weights[8]", "vec4 u_morph_weights[2]")
-                .Replace("u_morph_weights[j]", "u_morph_weights[j / 4][j % 4]");
+            vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
 
         // GL and Metal use the instance streams declared by both stages. Vulkan adds
         // this define in its native translator before preprocessing the same sources.

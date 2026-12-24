@@ -95,9 +95,6 @@ public class VulkanTranslateTests
                      // clear coat and brushing, then thin glass
                      Slots.Empty.WithLit(true).WithFinish(),
                      Slots.Empty.WithLit(true).WithFinish(glass: true).Variant(true, 2),
-                     // animated shapes, alone and with everything else
-                     Slots.Empty.WithMorph(),
-                     Slots.Empty.WithLit(true).Variant(true, 2).WithFinish(glass: true).WithMorph(),
                  })
         {
             var (vs, fs, _) = Programs3D.SlotTexts(slots);
@@ -112,15 +109,32 @@ public class VulkanTranslateTests
             Assert.Contains(program.Textures, t => t.Name == "u_texture");
             // only the glass program reads what is behind the surface
             Assert.Equal(slots.Finish == 2, program.Textures.Any(t => t.Name == "u_transmit_map"));
-            // only the program for animated shapes reads their changes, its weights as two vectors in both languages
-            Assert.Equal(slots.Morph, program.Textures.Any(t => t.Name == "u_morph_data"));
-            if (slots.Morph)
-                foreach (var p in new[] { program, Glsl3D.TranslateMsl(vs, fs, null) })
-                {
-                    Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_weights", out var w));
-                    Assert.Equal((4u, 2u, 16u), (w.Rows, w.Count, w.Stride));
-                    Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_count", out _));
-                }
+        }
+    }
+
+    [Fact]
+    public void Animated_shapes_move_the_vertices_on_Vulkan_and_Metal()
+    {
+        foreach (var slots in new[] { Slots.Empty, Slots.Empty.WithLit(true).Variant(true, 2).WithFinish(glass: true) })
+        {
+            Assert.DoesNotContain("DUI_MORPH", Programs3D.SlotTexts(slots).Vs);
+            var (vs, fs, _) = Programs3D.SlotTexts(slots.WithMorph());
+            // needs no translator: the define is there and so is the code it turns on
+            Assert.Contains("#define DUI_MORPH\n", vs);
+            Assert.Contains("dui_p += weight * dui_delta(idx);", vs);
+            if (!Library.Value)
+                continue;
+            var programs = new List<Glsl3D.Program> { Glsl3D.Translate(vs, fs, null) };
+            if (HasMsl)
+                programs.Add(Glsl3D.TranslateMsl(vs, fs, null));
+            foreach (var p in programs)
+            {
+                Assert.Contains(p.Textures, t => t.Name == "u_morph_data");
+                Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_count", out _));
+                // the weights as two vectors: a float[8] is placed differently in the two languages
+                Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_weights", out var w));
+                Assert.Equal((4u, 2u, 16u), (w.Rows, w.Count, w.Stride));
+            }
         }
     }
 
