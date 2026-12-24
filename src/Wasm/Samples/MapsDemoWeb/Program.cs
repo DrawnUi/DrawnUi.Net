@@ -44,9 +44,14 @@ public static partial class Program
                 LoaderDone();
             };
             canvas.WasDrawn += drawn;
+            Look.Changed += () => PageColor("#" + Look.Now.Page.ToHex()[^6..]); // CSS has the alpha last
             return canvas;
         });
 
     [JSImport("globalThis.mapsLoaderDone")]
     private static partial void LoaderDone();
+
+    /// <summary>What a phone's browser shows around the canvas.</summary>
+    [JSImport("globalThis.mapsPageColor")]
+    private static partial void PageColor(string color);
 }

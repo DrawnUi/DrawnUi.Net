@@ -41,6 +41,10 @@
             loader.classList.add("done");
             setTimeout(() => loader.remove(), 400);
         };
+        window.mapsPageColor = (color) => {
+            document.documentElement.style.background = document.body.style.background = color;
+            document.querySelector("meta[name=theme-color]").content = color;
+        };
     </script>
     <!-- filled at build with each script's fingerprinted name: a deploy never runs an old cached copy -->
     <script type="importmap"></script>

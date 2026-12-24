@@ -5,7 +5,8 @@ public class MainPage : DrawnUiBasePage
 {
     public MainPage()
     {
-        BackgroundColor = Look.Now.Page;
+        ShowLook();
+        Look.Changed += () => MainThread.BeginInvokeOnMainThread(ShowLook); // one page for the life of the app
         Content = new Grid // MAUI root wrapper, needed for iOS safe insets
         {
             Children =
@@ -21,5 +22,20 @@ public class MainPage : DrawnUiBasePage
                 },
             },
         };
+    }
+
+    /// <summary>The page shows around the canvas on a phone: behind the clock and under the cards.</summary>
+    private void ShowLook()
+    {
+        BackgroundColor = Look.Now.Page;
+
+#if IOS && !MACCATALYST
+
+        if (Look.Now.IsNight)
+            Super.SetWhiteTextStatusBar();
+        else
+            Super.SetBlackTextStatusBar();
+
+#endif
     }
 }

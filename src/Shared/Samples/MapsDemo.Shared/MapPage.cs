@@ -150,7 +150,7 @@ public class MapPage : SkiaLayer
                 new IconButton("Show the whole walk", Icons.Fit, () => Select(-1)),
                 new IconButton(Look.Now.IsNight ? "Day map" : "Night map", Look.Now.IsNight ? Icons.Sun : Icons.Moon, () =>
                 {
-                    Look.Now = Look.Now.IsNight ? Look.Day : Look.Night;
+                    Look.Switch();
                     SafeAction(Build);
                 }),
             ],

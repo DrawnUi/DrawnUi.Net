@@ -39,7 +39,16 @@ public class Look
         Tiles = Recolor(0.5f, -0.8f, (0.86f, 0.89f, 0.95f)),
     };
 
-    public static Look Now { get; set; } = Day;
+    public static Look Now { get; private set; } = Day;
+
+    /// <summary>Day turned to night or back: the host colors what is around the canvas (safe areas, status bar).</summary>
+    public static event Action Changed;
+
+    public static void Switch()
+    {
+        Now = Now.IsNight ? Day : Night;
+        Changed?.Invoke();
+    }
 
     public bool IsNight { get; private init; }
 
