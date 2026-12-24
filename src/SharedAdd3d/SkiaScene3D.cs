@@ -725,6 +725,11 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var image = Render(gr, rw, rh, ctx.Scale * rw / w);
         if (image != null)
             Renderer3D.Show(ctx.Context.Canvas, image, dest.Left, dest.Top, w, h);
+        else if (_target.Retry)
+        {
+            _target.Retry = false;
+            Update();
+        }
     }
 
     SKImage Render(GRContext gr, int w, int h, float scale)

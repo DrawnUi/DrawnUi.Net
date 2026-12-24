@@ -1306,6 +1306,21 @@ internal sealed class RenderTarget
     public object Native;
     public int Width, Height;
     public SkiaSharp.SKImage Image;
+    /// <summary>The last frame was skipped for a reason that passes (<see cref="NoView"/>): the control asks for another one.</summary>
+    public bool Retry;
+    bool _saidNoView;
+
+    /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: skipped, tried again on the next frame.</summary>
+    public void NoView()
+    {
+        Retry = true;
+        if (_saidNoView)
+            return;
+
+        _saidNoView = true;
+        DrawnUi.Draw.Super.Log("[SkiaModel3D] the canvas has no platform view yet: 3D frame skipped, asking for another one");
+    }
+
     /// <summary>GL, with shadows: per casting light, a frame and its depth texture, their side, and what they show (null = to draw).</summary>
     public uint[] ShadowFrames, ShadowDepths;
     public int ShadowMapSize;
