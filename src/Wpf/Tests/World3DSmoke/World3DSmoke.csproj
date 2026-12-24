@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
+    <Compile Include="../../../Maui/Tests/World3DSmoke/CombinedScene.cs" Link="CombinedScene.cs" />
     <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

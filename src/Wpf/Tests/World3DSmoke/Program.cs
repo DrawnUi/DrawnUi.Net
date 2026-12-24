@@ -15,25 +15,44 @@ class Program
     static extern uint Error();
 
     [STAThread]
-    static int Main()
+    static int Main(string[] args)
     {
+        // --picture <file.png> <width> <height> <smaa|msaa|none>: one picture to lay beside Rust's worldcheck
+        var picture = args.Length == 5 && args[0] == "--picture" ? args : null;
         var app = new Application();
         Super.UseDrawnUi().Build();
         using var host = new DrawnUiElement { RenderingMode=RenderingModeType.Accelerated };
         var window = new Window { Content=host, Left=-16000, Top=-16000, ShowActivated=false,
             ShowInTaskbar=false, Width=460, Height=320 };
         var scene = new SkiaWorld3D { HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill };
-        scene.Build = w => {
+        scene.Build = picture != null ? CombinedScene.Build : w => {
             w.Add(Mesh3D.Cylinder(.94f,.1f),new(.02f,.045f,.08f),metallic:.32f,coat:.9f);
             w.Add(Mesh3D.Cuboid(.05f,.09f,.72f),new(.95f,.07f,.01f));
         };
-        scene.Camera=new(new(.3f,1.8f,2.2f),Vector3.Zero,45,.05f,100);
+        scene.Camera=CombinedScene.Camera;
         host.Canvas.Content=scene;
         scene.MsaaSamples=2;
         var ready=scene.WarmUpAsync();
         int frames=0;
         float initialWidth=0;
         scene.Frame=(s,t)=>{
+            if(picture!=null)
+            {
+                if(!ready.IsCompletedSuccessfully || frames++>0)
+                    return;
+                int code=1;
+                try
+                {
+                    TakePicture(s.World,picture);
+                    code=0;
+                }
+                catch(Exception ex)
+                {
+                    Console.Error.WriteLine(ex);
+                }
+                window.Dispatcher.BeginInvoke(()=>app.Shutdown(code));
+                return;
+            }
             s.Transforms[1]=Matrix4x4.CreateTranslation(0,.10f,.34f)*Matrix4x4.CreateRotationY(t);
             if(ready.IsCompletedSuccessfully && s.World.Stats.Batches>0){
                 if(++frames==1) {
@@ -106,5 +125,24 @@ class Program
         };
         timer.Start();
         return app.Run(window);
+    }
+
+    /// <summary>Frame 120 of the combined scene at a fixed size, all frames before it drawn too (motion blur).</summary>
+    static void TakePicture(World3DGl world, string[] args)
+    {
+        int width=int.Parse(args[2]), height=int.Parse(args[3]);
+        world.Smaa=args[4]=="smaa";
+        world.MsaaSamples=4;
+        SKImage image=null;
+        for(int i=0;i<=120;i++)
+            image=world.Render(width,height,CombinedScene.Camera,[Matrix4x4.Identity,CombinedScene.Hand(i)],
+                CombinedScene.Time(i),args[4]=="msaa",screenReflections:true);
+
+        using var bitmap=new SKBitmap(width,height,SKColorType.Rgba8888,SKAlphaType.Opaque);
+        if(!image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0))
+            throw new Exception("GPU readback failed");
+        using var file=System.IO.File.Create(args[1]);
+        bitmap.Encode(file,SKEncodedImageFormat.Png,100);
+        Console.WriteLine($"{args[4]} {width}x{height} {world.Stats} GL={Error()}");
     }
 }

@@ -47,13 +47,18 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
         bool combined=MainActivity.Combined;
         // Match full-resolution Rust fixture, including its even-pixel layout on BV8800.
         if(combined) Add3dSettings.RenderScale=1;
-        bool polished=MainActivity.Reflections || combined;
+        bool polished=MainActivity.Reflections;
         var scene=new SkiaWorld3D {
             ScreenReflections=combined,
             Margin=combined ? new Thickness(0,0,0,1d/3) : new Thickness(0),
             HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill,
-            Camera=new(new(.3f,1.8f,2.2f), Vector3.Zero,45,.05f,100),
+            Camera=CombinedScene.Camera,
             Build=w=>{
+                if(combined)
+                {
+                    CombinedScene.Build(w);
+                    return;
+                }
                 w.Add(Mesh3D.Cylinder(.94f,.1f),polished ? new(.46f,.49f,.52f) : new(.08f,.24f,.55f),
                     metallic:polished ? .94f : .32f,roughness:polished ? .08f : .5f,coat:.9f,reflection:1);
                 w.Add(Mesh3D.Cuboid(.05f,.09f,.72f),new(.95f,.07f,.01f));
@@ -62,18 +67,6 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
                     int template=w.Add(Mesh3D.Cuboid(1.4f,.1f,1.4f),new(.7f,.31f,.08f));
                     w.SetVisible(template,false);
                     w.SetDistantLod(0,template,3.2f,4);
-                }
-                if(combined)
-                {
-                    w.SetLighting(new(-1,.8f,.1f),new(3f),new(.22f),new(.09f),new(.1f,.21f,.35f),512,3);
-                    w.SetSurface(0,reflection:1);
-                    w.SetReceiver(0,true,.8f);
-                    w.SetProbe([1],new(0,.05f,.52f),2,64,2);
-                    w.SetPlane([1],.05f,2);
-                    w.SetObjectMotion(1);
-                    w.SetShutter(.012f);
-                    w.SetPostProcessing(new PostProcessing3D(Bloom:.35f,Threshold:.7f,FocusDistance:2.55f,FocusRange:.25f,BlurPixels:4));
-                    w.SetVolumetricFog(new VolumetricFog3D(Density:.04f,Start:0,Distance:8,Scale:2,Divisor:3));
                 }
             }
         };
@@ -149,8 +142,8 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
             }
             if(combined)
             {
-                s.SimulationTime=frames/60f;
-                s.Transforms[1]=Matrix4x4.CreateTranslation(0,.20f,.34f)*Matrix4x4.CreateRotationY(frames*.022f);
+                s.SimulationTime=CombinedScene.Time(frames);
+                s.Transforms[1]=CombinedScene.Hand(frames);
                 if(ready.IsCompletedSuccessfully && ticks != null && frames >= 90 && frames < 90+ticks.Length)
                 {
                     int i=frames-90;
