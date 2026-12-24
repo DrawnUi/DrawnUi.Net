@@ -106,7 +106,7 @@ public partial class GalleryPage
                         FontSize = 12, TextColor = Theme.Muted, Margin = new Thickness(0, 0, 0, 12), HorizontalTextAlignment = DrawTextAlignment.Center,
                         HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.End, InputTransparent = true,
                     },
-                    Loading().Assign(out _loading),
+                    Loading("Loading the sofa…").Assign(out _loading),
                     Failed().Assign(out _failed),
                 }
             },
@@ -279,7 +279,7 @@ public partial class GalleryPage
     }.Assign(out _note);
 
     /// <summary>The placeholder while the model loads: a spinning ring and a line.</summary>
-    static SkiaLayer Loading() => new()
+    internal static SkiaLayer Loading(string text) => new()
     {
         VerticalOptions = LayoutOptions.Fill,
         BackgroundColor = Theme.Stage,
@@ -300,7 +300,7 @@ public partial class GalleryPage
                             HorizontalOptions = LayoutOptions.Center,
                         }
                         .AnimateRotation(0, 360, seconds: 0.9, repeat: -1),
-                    new SkiaLabel("Loading the sofa…") { FontSize = 14, TextColor = Theme.Muted, HorizontalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RoleText }
+                    new SkiaLabel(text) { FontSize = 14, TextColor = Theme.Muted, HorizontalOptions = LayoutOptions.Center, AccessibilityRole = Aria.RoleText }
                         .WithAccessibilityLive(),
                 }
             }

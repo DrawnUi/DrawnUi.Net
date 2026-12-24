@@ -257,6 +257,7 @@ public partial class ShadersPage
                     Super.Log($"[Wet street] shaders not prepared ahead: {e.Message}");
                 }
 
+                page._wetLoading.IsVisible = false;
                 page._wetReady = true;
             });
         }
@@ -270,6 +271,7 @@ public partial class ShadersPage
     internal bool ProbeWetDrawn => _wetReady;
 
     bool _wetReady;
+    SkiaLayer _wetLoading;
 
     /// <summary>A slow drift up and down the street at eye height.</summary>
     void WetStreetCamera(float seconds)
@@ -475,7 +477,23 @@ public partial class ShadersPage
     });
 
     SkiaLayout WetStreetScreen() => Screen("Wet street",
-        Sized(new SkiaWorld3D
+        Sized(new SkiaLayer
+        {
+            HeightRequest = 520,
+            Children =
+            {
+                WetStreetView(),
+                // over the 3D view, which stays drawn under it while its shaders are prepared
+                GalleryPage.Loading("Loading the street…").WithVisibility(true).Assign(out _wetLoading),
+            }
+        }, 0.55f, 340, 520),
+        Switches(
+            WetToggle("Spot lights", _wetSpots, on => _wetSpots = on),
+            WetToggle("Soft edges", _wetFade > 0, on => (_wetFade, _wetSteamFade) = on ? (WetFade, WetSteamFade) : (0, 0))),
+        "Lamp beams show in the mist, wet asphalt mirrors the signs, mist and steam meet the ground softly.");
+
+    SkiaControl WetStreetView() =>
+        new SkiaWorld3D
         {
             Frame = WetStreetFrame,
             ScreenReflections = _wetReflections,
@@ -484,10 +502,6 @@ public partial class ShadersPage
             MinimumScale = _wetScale,
             MaximumScale = _wetScale,
             HorizontalOptions = LayoutOptions.Fill,
-            HeightRequest = 520,
-        }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet).Adapt(view => WetStreetWhenReady(this, view)), 0.55f, 340, 520),
-        Switches(
-            WetToggle("Spot lights", _wetSpots, on => _wetSpots = on),
-            WetToggle("Soft edges", _wetFade > 0, on => (_wetFade, _wetSteamFade) = on ? (WetFade, WetSteamFade) : (0, 0))),
-        "Lamp beams show in the mist, wet asphalt mirrors the signs, mist and steam meet the ground softly.");
+            VerticalOptions = LayoutOptions.Fill,
+        }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet).Adapt(view => WetStreetWhenReady(this, view));
 }

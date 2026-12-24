@@ -51,7 +51,7 @@ public static class PerfProbe
         // ambient occlusion on, as the field's Ambient occlusion button turns it on
         if (_mode == "mobsao")
             page.SetAmbientOcclusion(true);
-        Tasks.StartDelayed(TimeSpan.FromMilliseconds(1500), Attach);
+        Later(TimeSpan.FromMilliseconds(1500), Attach);
     }
 
     /// <summary>
@@ -71,7 +71,7 @@ public static class PerfProbe
             {
                 root.ProbeShow(1);
                 Console.WriteLine($"[tour] step {step} boss");
-                Tasks.StartDelayed(TimeSpan.FromSeconds(3), () =>
+                Later(TimeSpan.FromSeconds(3), () =>
                 {
                     root.ProbeShow(0);
                     Console.WriteLine($"[tour] step {step + 1} end");
@@ -81,14 +81,31 @@ public static class PerfProbe
         }
         Console.WriteLine($"[tour] step {step} {at}");
         if (at != "end")
-            Tasks.StartDelayed(TimeSpan.FromSeconds(3), () => Tour(step + 1));
+            Later(TimeSpan.FromSeconds(3), () => Tour(step + 1));
     }
+
+    /// <summary>
+    /// Runs a step of the probe after <paramref name="delay"/> on the main thread, as a visitor's tap would: pages changed
+    /// from a pool thread race the app's own property changes. A step that throws says so.
+    /// </summary>
+    static void Later(TimeSpan delay, Action step) =>
+        Tasks.StartDelayed(delay, () => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            try
+            {
+                step();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"[perf] {_mode}: ERROR, a probe step failed: {e}");
+            }
+        }));
 
     static void Attach()
     {
         if (_page.Superview is not DrawnView canvas)
         {
-            Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), Attach);
+            Later(TimeSpan.FromMilliseconds(500), Attach);
             return;
         }
         _canvas = canvas;
@@ -134,13 +151,13 @@ public static class PerfProbe
             {
                 if (!scenes.ProbeReady)
                 {
-                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), Wait);
+                    Later(TimeSpan.FromMilliseconds(500), Wait);
                     return;
                 }
                 if (first != "sunset" && _mode == "cityplussunset")
                 {
                     first = "sunset";
-                    Tasks.StartDelayed(TimeSpan.FromSeconds(2), () =>
+                    Later(TimeSpan.FromSeconds(2), () =>
                     {
                         scenes.ProbeShow("sunset");
                         Wait();
@@ -173,15 +190,23 @@ public static class PerfProbe
         // A page at rest draws no frames: the probe's finger moves on every frame tick, as a hand would.
         if (_mode is "scroll" or "list")
             new ActionOnTickAnimator(_page, _ => _canvas.Update()).Start();
-        // a page at rest is right to draw nothing: say so instead of waiting for frames that never come
-        Tasks.StartDelayed(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
+        if (_waitFor == null)
+            SayIfNothingDraws();
+        else
+            Later(TimeSpan.FromSeconds(20), () =>
+            {
+                if (_waitFor != null)
+                    Console.WriteLine($"[perf] {_mode}: the scene has not drawn yet");
+            });
+    }
+
+    /// <summary>A page at rest is right to draw nothing: says so instead of waiting for frames that never come.</summary>
+    static void SayIfNothingDraws() =>
+        Later(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
         {
             if (_count == 0)
-                Console.WriteLine(_waitFor != null
-                    ? $"[perf] {_mode}: the scene has not drawn yet"
-                    : $"[perf] {_mode}: frames 0, nothing drew in {MeasureSeconds} s");
+                Console.WriteLine($"[perf] {_mode}: frames 0, nothing drew in {MeasureSeconds} s");
         });
-    }
 
     /// <summary>
     /// globetaps: the globe at the top, then batches of taps on the city list (1, 5, 10, 20, 40 in all, a tap every
@@ -213,13 +238,13 @@ public static class PerfProbe
             {
                 _page.ProbeTapCity(taps);
                 taps++;
-                Tasks.StartDelayed(TimeSpan.FromMilliseconds(700), Next);
+                Later(TimeSpan.FromMilliseconds(700), Next);
                 return;
             }
             frames.Clear();
             start = Stopwatch.GetTimestamp();
             measuring = true;
-            Tasks.StartDelayed(TimeSpan.FromSeconds(2), () =>
+            Later(TimeSpan.FromSeconds(2), () =>
             {
                 measuring = false;
                 var f = frames.ToArray();
@@ -230,7 +255,7 @@ public static class PerfProbe
                 Next();
             });
         }
-        Tasks.StartDelayed(TimeSpan.FromSeconds(2), Next);
+        Later(TimeSpan.FromSeconds(2), Next);
     }
 
     static void OnWillDraw(object sender, SkiaDrawingContext ctx)
@@ -259,6 +284,7 @@ public static class PerfProbe
             Console.WriteLine($"[perf] {_mode}: first frame of the scene {Stopwatch.GetElapsedTime(_start, _frameStart).TotalMilliseconds:0} ms after page load, {Stopwatch.GetElapsedTime(_frameStart, now).TotalMilliseconds:0} ms long");
             _waitFor = null;
             _start = now;
+            SayIfNothingDraws();
             return;
         }
 
