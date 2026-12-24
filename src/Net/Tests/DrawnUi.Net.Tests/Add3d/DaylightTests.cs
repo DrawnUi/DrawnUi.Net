@@ -111,7 +111,7 @@ public class DaylightTests
     [Fact]
     public void Only_surfaces_that_can_come_out_transparent_cut()
     {
-        var scene = new Scene3D { Images = new[] { new Image3D { Rgba = new byte[] { 9, 9, 9, 255, 9, 9, 9, 0 }, Width = 2, Height = 1 } } };
+        var scene = new Scene3D { Images = new[] { new Image3D(2, 1, [9, 9, 9, 255, 9, 9, 9, 0]) } };
         Material3D M(float alpha, bool blend = false, float mask = -1, int texture = -1) =>
             new() { Color = new Vector4(1, 1, 1, alpha), Blend = blend, Mask = mask, Texture = texture };
         var plain = Slots.Empty;

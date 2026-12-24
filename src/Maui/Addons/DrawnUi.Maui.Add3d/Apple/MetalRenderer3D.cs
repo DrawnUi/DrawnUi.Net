@@ -681,7 +681,7 @@ internal sealed unsafe class MetalRenderer3D
         GroundOf(Grid(2));
         GroundOf(Grid(3));
         _blob = Build(Programs3D.BlobVs, Programs3D.BlobFs, false, 1);
-        _white = UploadTexture(new Image3D { Width = 1, Height = 1, Rgba = new byte[] { 255, 255, 255, 255 } }, null);
+        _white = UploadTexture(new Image3D(1, 1, [255, 255, 255, 255]), null);
         // A 1 x 1 depth map at the far plane, read where no shadow map is: everything lit.
         _blankDepth = DepthMap(1);
         using var cb = queue.CommandBuffer();
@@ -1005,6 +1005,7 @@ internal sealed unsafe class MetalRenderer3D
         var texture = _mtl.CreateTexture(info);
         fixed (byte* p = source.Rgba)
             texture.ReplaceRegion(MTLRegion.Create2D(0, 0, source.Width, source.Height), 0, (IntPtr)p, (nuint)(source.Width * 4));
+        GC.KeepAlive(source);
         if (mipmapped)
         {
             using var cb = queue.CommandBuffer();
@@ -1166,7 +1167,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         var key = Srgb8(color);
         if (!_colorTextures.TryGetValue(key, out var t))
-            _colorTextures[key] = t = UploadTexture(new Image3D { Rgba = BitConverter.GetBytes(key), Width = 1, Height = 1 }, null);
+            _colorTextures[key] = t = UploadTexture(new Image3D(1, 1, BitConverter.GetBytes(key)), null);
         return t;
     }
 

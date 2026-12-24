@@ -887,6 +887,7 @@ internal sealed unsafe partial class Renderer3D
         Gl.glBindTexture(TEXTURE_2D, t);
         fixed (byte* p = image.Rgba)
             Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, image.Width, image.Height, 0, RGBA, UNSIGNED_BYTE, p);
+        GC.KeepAlive(image);
         Gl.glGenerateMipmap(TEXTURE_2D);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR_MIPMAP_LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
@@ -940,7 +941,7 @@ internal sealed unsafe partial class Renderer3D
         if (!_colorTextures.TryGetValue(key, out var t))
         {
             var rgba = BitConverter.GetBytes(key);
-            t = Texture(new Image3D { Rgba = rgba, Width = 1, Height = 1 });
+            t = Texture(new Image3D(1, 1, rgba));
             _colorTextures[key] = t;
         }
         return t;

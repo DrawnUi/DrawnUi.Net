@@ -72,7 +72,7 @@ public class FinishTests
         var image = scene.Images[scene.Materials[0].Texture];
         Assert.True(image.Width > 1 && image.Height > 1);
         Assert.Equal(image.Width * image.Height * 4,image.Rgba.Length);
-        Assert.True(image.Rgba.Distinct().Count()>16);
+        Assert.True(image.Rgba.ToArray().Distinct().Count()>16);
     }
 #endif
 

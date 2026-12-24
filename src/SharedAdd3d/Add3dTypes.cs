@@ -543,7 +543,10 @@ public sealed class Texture3D
         var alpha = Scene3D.DecodeImage(mask);
         if (rgb == null || alpha == null || rgb.Width != alpha.Width || rgb.Height != alpha.Height)
             throw new ArgumentException("Color and opacity maps must decode at identical dimensions.");
-        for (int i = 0; i < rgb.Rgba.Length; i += 4) rgb.Rgba[i + 3] = alpha.Rgba[i];
+        var target = rgb.Rgba;
+        var mask8 = alpha.Rgba;
+        for (int i = 0; i < target.Length; i += 4) target[i + 3] = mask8[i];
+        GC.KeepAlive(alpha);
         return new Texture3D(rgb);
     }
 
