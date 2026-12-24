@@ -566,9 +566,15 @@ public class SkiaImage : SkiaControl
     /// </summary>
     protected virtual SKBitmap LoadLocalFileSync(string file, CancellationToken cancel)
     {
-        return SkiaImageManager.LoadImageOnPlatformAsync(new FileImageSource { File = file }, cancel)
-            .GetAwaiter().GetResult();
+        return LoadLocalSync(new FileImageSource { File = file }, cancel);
     }
+
+    /// <summary>
+    /// Decodes a local source on the calling thread, outside the load queue: the queue hands its result back through the
+    /// thread that asked, which would wait for itself here.
+    /// </summary>
+    private static SKBitmap LoadLocalSync(ImageSource source, CancellationToken cancel) =>
+        SyncWait.For(() => SkiaImageManager.LoadImageOnPlatformAsync(source, cancel));
 
     /// <summary>
     /// The image drawn from a bitmap the manager handed over. With <see cref="SkiaImageManager.ReuseBitmaps"/> that
@@ -698,8 +704,7 @@ public class SkiaImage : SkiaControl
                             }
                             else
                             {
-                                bitmap = SkiaImageManager.Instance.LoadImageManagedAsync(source, cancel).GetAwaiter()
-                                    .GetResult();
+                                bitmap = LoadLocalSync(source, cancel.Token);
                             }
                         }
                         catch (Exception e)
