@@ -66,7 +66,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Material shaders | Alpha | set_material_color_shader | SetMaterialColorShader | Shared shader hooks. Verify translation and runtime separately. |
 | Animated shape keys and clip posing | Alpha | glTF morph animation | PoseAt | GL and WebGL2 evidence. Up to 8 morph targets on documented path. |
 | External glTF resources and variants | Alpha | glTF loading | FromGltf, ModelFromGltf, VariantNames | Resolve URIs against explicit asset allowlist. |
-| Meshopt and Basis textures | Alpha | Optional codecs | Optional Windows x64 codec bridge | Verify decoder, formats and target packaging. Draco remains open. |
+| Meshopt and Basis textures | Alpha | Optional codecs | Meshopt in the native library, KTX2 with the package DrawnUi.Add3d.Ktx2 | C#: two compressed models with KTX2 pictures read from the package on Windows, in the browser (.NET 10 and 11) and on BV8800, 2026-12-24. Open: a picture on screen on a phone, iPhone, Linux, Mac and other processors need their files in the package. Level 0 only, unpacked to RGBA8. Draco remains open. |
 
 ## Sample effects and open work
 
