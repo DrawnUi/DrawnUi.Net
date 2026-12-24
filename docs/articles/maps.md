@@ -42,6 +42,23 @@ map.Layers.Add(new TileLayer(source) { Name = "OpenStreetMap" });
 
 Tiles that could not download are skipped, the map keeps drawing the rest.
 
+## On every head: SkiaMap (in development)
+
+`SkiaMap` is a map drawn by DrawnUI itself, for every .NET head: Blazor, pure WebAssembly, MAUI, OpenTK and WPF. It has the same names as the map in DrawnUI for Rust. Give it a tile server, a route and a few pins, and fit the view to the route:
+
+```csharp
+var map = new SkiaMap(TileSource.OpenStreetMap("MyApp/1.2 (+https://myapp.com)"))
+{
+    Layers = [new MapPolyline(route, Color.Parse("#E91E63"), 5)],
+    Pins = [new MapPin(44.8206, 20.4489) { Label = "Start" }],
+};
+map.Fit(route, 40);
+```
+
+Drag, wheel, pinch and keys move the map, and `FlyTo` glides to a place. It also draws areas. `TilesColorFilter` gives a dark map while lines and pins keep their colors. `InputTransparent = true` makes a still preview for a list. `TilesLoaded` tells when every visible tile is in, so you can take a picture of the map off screen. The tile server's credit stays on the map, as OpenStreetMap asks.
+
+It is in development and not on NuGet yet. It will come as `DrawnUi.<Head>.Maps`, one package per head. The browser version runs today.
+
 ## More
 
 - Own `HttpTileSource`: pass `configureHttpRequestMessage: r => r.Headers.TryAddWithoutValidation("User-Agent", "MyApp/1.2 (+https://myapp.com)")` and `persistentCache: new FileCache(folder, "png")`.
