@@ -210,6 +210,23 @@ public class SkiaMapTests : IDisposable
     }
 
     [Fact]
+    public void Fit_keeps_the_room_asked_for_on_each_side()
+    {
+        (double, double)[] route = [(44.80, 20.44), (44.90, 20.45)]; // taller than wide: the height decides
+        var map = Map();
+        using var host = Show(map);
+        host.AdvanceFrames(2);
+        map.Fit(route, new Thickness(10, 70, 30, 20));
+        host.AdvanceFrames(2);
+
+        var points = route.Select(p => map.ToView(p.Item1, p.Item2)).ToArray();
+        var size = map.MeasuredSize.Units;
+        Assert.Equal(70, points.Min(p => p.Y), 1.0);
+        Assert.Equal(size.Height - 20, points.Max(p => p.Y), 1.0);
+        Assert.Equal((size.Width - 20) / 2, (points[0].X + points[1].X) / 2, 1.0);
+    }
+
+    [Fact]
     public void Drag_keeps_the_place_under_the_finger_and_a_flick_glides_on()
     {
         var map = Map();

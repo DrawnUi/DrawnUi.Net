@@ -77,7 +77,7 @@ public class SkiaMap : SkiaControl
 
     private (double Left, double Top, double Right, double Bottom)? _fit;
 
-    private double _fitPadding;
+    private Thickness _fitPadding;
 
     private bool _moved;
 
@@ -287,9 +287,11 @@ public class SkiaMap : SkiaControl
 
     /// <summary>
     /// Shows all these places with <paramref name="padding"/> points of room around them, and again whenever the map
-    /// changes its size, until the view is moved.
+    /// changes its size, until the view is moved. Each side may have its own room: more above for tall pins, for example.
     /// </summary>
-    public void Fit(IEnumerable<(double Latitude, double Longitude)> places, double padding = 24)
+    /// <param name="places">The places to show.</param>
+    /// <param name="padding">Room around them in points, 24 on every side by default.</param>
+    public void Fit(IEnumerable<(double Latitude, double Longitude)> places, Thickness? padding = null)
     {
         var units = MapLayer.Unwrap(places);
         if (units.Length == 0)
@@ -297,7 +299,7 @@ public class SkiaMap : SkiaControl
 
         StopMotion();
         _fit = (units.Min(p => p.X), units.Min(p => p.Y), units.Max(p => p.X), units.Max(p => p.Y));
-        _fitPadding = padding;
+        _fitPadding = padding ?? 24;
         _moved = false;
         _isLoading = null; // told again, also when every tile is here already
         ShowFit();
@@ -359,14 +361,16 @@ public class SkiaMap : SkiaControl
         if (_fit is not { } fit || _size.Width <= 0 || _size.Height <= 0)
             return;
 
-        var room = 2 * _fitPadding * RenderingScale;
         var world = Math.Min(
-            Math.Max(1, _size.Width - room) / Math.Max(fit.Right - fit.Left, 1e-9),
-            Math.Max(1, _size.Height - room) / Math.Max(fit.Bottom - fit.Top, 1e-9));
+            Math.Max(1, _size.Width - _fitPadding.HorizontalThickness * RenderingScale) / Math.Max(fit.Right - fit.Left, 1e-9),
+            Math.Max(1, _size.Height - _fitPadding.VerticalThickness * RenderingScale) / Math.Max(fit.Bottom - fit.Top, 1e-9));
         var zoom = Math.Log2(world / (MapMath.TileSide * RenderingScale));
         // one place alone would end at the closest zoom, on enlarged tiles
         zoom = Math.Min(zoom, Source?.MaxZoom ?? 19);
-        SetView(((fit.Left + fit.Right) / 2, (fit.Top + fit.Bottom) / 2), zoom);
+        // unequal sides: the middle of the places stands in the middle of what the padding leaves
+        var side = MapMath.TileSide * Math.Pow(2, zoom) * 2;
+        SetView(((fit.Left + fit.Right) / 2 + (_fitPadding.Right - _fitPadding.Left) / side,
+            (fit.Top + fit.Bottom) / 2 + (_fitPadding.Bottom - _fitPadding.Top) / side), zoom);
     }
 
     private void OnSourceChanged()

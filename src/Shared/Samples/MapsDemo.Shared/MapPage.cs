@@ -33,8 +33,8 @@ public class MapPage : SkiaLayer
     private bool? _wide;
     private SKSize _size;
 
-    /// <summary>Room around the route for its pins.</summary>
-    private double FitPadding => _wide == true ? 84 : 40;
+    /// <summary>Room around the route: its pins stand above it, the way in hangs under the first stop.</summary>
+    private Thickness FitPadding => _wide == true ? new Thickness(84) : new Thickness(40, 62, 40, 68);
 
     private int _selected = -1;
 
