@@ -11,9 +11,16 @@ namespace DrawnUi.Draw;
 [SupportedOSPlatform("browser")]
 public static partial class WebInput
 {
-    private static TouchActionEventArgs? _pointerDownArgs;
-    private static TouchActionEventArgs? _previousArgs;
+    // by pointer: the distance of a move is measured from the same finger's last event
+    private static readonly Dictionary<long, TouchActionEventArgs> PointerDownArgs = new();
+    private static readonly Dictionary<long, TouchActionEventArgs> PreviousArgs = new();
     private static readonly HashSet<long> ActiveTouchIds = new();
+
+    /// <summary>Turns the moves of two fingers into a pinch, as on the other heads.</summary>
+    private static readonly MultitouchTracker Pinch = new();
+
+    /// <summary>More than one finger was down since the first one landed: their release is no tap.</summary>
+    private static bool _multiTouch;
     private static CancellationTokenSource? _longPressCts;
     private static bool _longPressFired;
 
@@ -39,14 +46,20 @@ public static partial class WebInput
         args.Pointer = PointerOf(pointerType, button);
 
         ActiveTouchIds.Add(pointerId);
+        _multiTouch = ActiveTouchIds.Count > 1;
+        if (_multiTouch)
+            Pinch.AddMovement(pointerId, location);
+        else
+            Pinch.Restart(pointerId, location);
+
         args.NumberOfTouches = ActiveTouchIds.Count;
         args.StartingLocation = location;
         args.IsInsideView = true;
         args.IsInContact = true;
         args.Distance = new TouchActionEventArgs.DistanceInfo();
 
-        _pointerDownArgs = args;
-        _previousArgs = args;
+        PointerDownArgs[pointerId] = args;
+        PreviousArgs[pointerId] = args;
 
         TargetCanvas?.OnGestureEvent(TouchActionType.Pressed, args, TouchActionResult.Down);
 
@@ -70,7 +83,7 @@ public static partial class WebInput
         {
             return;
         }
-        if (cts.IsCancellationRequested || !ReferenceEquals(_pointerDownArgs, downArgs))
+        if (cts.IsCancellationRequested || !ReferenceEquals(PointerDownArgs.GetValueOrDefault(downArgs.Id), downArgs))
             return;
         _longPressFired = true;
         TargetCanvas?.OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
@@ -95,28 +108,22 @@ public static partial class WebInput
         var args = MakeTouchArgs(pointerId, actionType, location);
         args.Pointer = PointerOf(pointerType, (buttons & 4) != 0 ? 1 : (buttons & 2) != 0 ? 2 : 0);
 
-        args.NumberOfTouches = ActiveTouchIds.Count;
-
-        if (_previousArgs != null)
+        if (PreviousArgs.TryGetValue(pointerId, out var previous))
         {
-            TouchActionEventArgs.FillDistanceInfo(args, _previousArgs);
+            TouchActionEventArgs.FillDistanceInfo(args, previous);
         }
 
-        if (_pointerDownArgs != null)
-        {
-            args.StartingLocation = _pointerDownArgs.StartingLocation;
-        }
-        else
-        {
-            args.StartingLocation = location;
-        }
+        args.StartingLocation = PointerDownArgs.TryGetValue(pointerId, out var down) ? down.StartingLocation : location;
 
         if (actionType == TouchActionType.Pointer)
         {
             TargetCanvas?.OnGestureEvent(actionType, args, TouchActionResult.Pointer);
-            _previousArgs = args;
+            PreviousArgs[pointerId] = args;
             return;
         }
+
+        if (ActiveTouchIds.Contains(pointerId))
+            args.Manipulation = Pinch.AddMovement(pointerId, location);
 
         if (_longPressCts != null)
         {
@@ -130,7 +137,7 @@ public static partial class WebInput
             TargetCanvas?.OnGestureEvent(actionType, args, TouchActionResult.Panning);
         }
 
-        _previousArgs = args;
+        PreviousArgs[pointerId] = args;
     }
 
     /// <summary>
@@ -144,24 +151,23 @@ public static partial class WebInput
         var args = MakeTouchArgs(pointerId, TouchActionType.Released, location);
         args.Pointer = PointerOf(pointerType, button);
 
-        ActiveTouchIds.Remove(pointerId);
-        args.NumberOfTouches = ActiveTouchIds.Count;
-        args.IsInContact = ActiveTouchIds.Count > 0;
         CancelLongPress();
 
-        if (_previousArgs != null)
+        if (PreviousArgs.TryGetValue(pointerId, out var previous))
         {
-            TouchActionEventArgs.FillDistanceInfo(args, _previousArgs);
+            TouchActionEventArgs.FillDistanceInfo(args, previous);
         }
 
-        if (_pointerDownArgs != null)
+        args.IsInContact = ActiveTouchIds.Count > 1;
+
+        if (PointerDownArgs.TryGetValue(pointerId, out var down))
         {
-            args.StartingLocation = _pointerDownArgs.StartingLocation;
+            args.StartingLocation = down.StartingLocation;
 
             // Check for tap
             var threshold = TouchEffect.TappedCancelMoveThresholdPoints * Math.Max(0.1f, TouchEffect.Density);
             // a long press that fired is not a tap too, as on the other heads
-            if (!_longPressFired && Math.Abs(args.Distance.Total.X) < threshold && Math.Abs(args.Distance.Total.Y) < threshold)
+            if (!_longPressFired && !_multiTouch && Math.Abs(args.Distance.Total.X) < threshold && Math.Abs(args.Distance.Total.Y) < threshold)
             {
                 WebTextInput.FocusOnTap(TargetCanvas, x, y, pointerType); // inside the browser event: iOS raises its keyboard
                 TargetCanvas?.OnGestureEvent(TouchActionType.Released, args, TouchActionResult.Tapped);
@@ -169,9 +175,19 @@ public static partial class WebInput
         }
 
         TargetCanvas?.OnGestureEvent(TouchActionType.Released, args, TouchActionResult.Up);
+        Forget(pointerId);
+    }
 
-        _pointerDownArgs = null;
-        _previousArgs = null;
+    /// <summary>The pointer left. It still counts in <c>NumberOfTouches</c> of its own Up, as on the other heads.</summary>
+    static void Forget(long pointerId)
+    {
+        ActiveTouchIds.Remove(pointerId);
+        PointerDownArgs.Remove(pointerId);
+        PreviousArgs.Remove(pointerId);
+        if (ActiveTouchIds.Count > 0)
+            Pinch.RemoveTouch(pointerId);
+        else
+            Pinch.Reset();
     }
 
     /// <summary>
@@ -222,15 +238,11 @@ public static partial class WebInput
         var location = new PointF(0, 0);
         var args = MakeTouchArgs(pointerId, TouchActionType.Cancelled, location);
 
-        ActiveTouchIds.Remove(pointerId);
-        args.NumberOfTouches = ActiveTouchIds.Count;
-        args.IsInContact = false;
+        args.IsInContact = ActiveTouchIds.Count > 1;
         CancelLongPress();
 
         TargetCanvas?.OnGestureEvent(TouchActionType.Cancelled, args, TouchActionResult.Up);
-
-        _pointerDownArgs = null;
-        _previousArgs = null;
+        Forget(pointerId);
     }
 
     /// <summary>
@@ -331,15 +343,7 @@ public static partial class WebInput
 
         args.IsInsideView = true;
         args.NumberOfTouches = ActiveTouchIds.Count;
-
-        if (_pointerDownArgs != null)
-        {
-            args.StartingLocation = _pointerDownArgs.StartingLocation;
-        }
-        else
-        {
-            args.StartingLocation = location;
-        }
+        args.StartingLocation = PointerDownArgs.TryGetValue(pointerId, out var down) ? down.StartingLocation : location;
 
         return args;
     }
