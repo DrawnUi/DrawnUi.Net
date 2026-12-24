@@ -92,14 +92,13 @@ Use this register to answer what exists, where it works and what is missing. For
 - Native libraries from DrawnUi.Rust c11765d: Windows x64, Android arm64 and browser only. The cheaper reflection fix 07e95e7 comes with the next build.
 - Gallery on a narrow phone: wrapped buttons and the top tabs are checked as a headless layout, not on a phone.
 - Flat camera and finishes with c11765d: last run with ae0e62b.
-- Vertex colors and maps with their own texture coordinates (C#, Metal): written, not seen on iPhone.
 - Mac Catalyst runs the iPhone's code and has not been looked at since glass, mirror floor and animated shapes.
 - iPhone builds of this branch need a native library from DrawnUi.Rust fd6986a or newer (dui_decode_v1).
 - Bloom reaches the same number of pixels on every screen, so its widest ring looks smaller on a screen with more pixels (per code, all renderers).
 
 ## After the preview
 
-- Vertex colors (COLOR_0) and maps with their own texture coordinates (texCoord 1): C# draws both on GL, WebGL2 and Android Vulkan (Khronos VertexColorTest and MorphStressTest on BV8800 beside Windows, 2026-12-24); Rust on GL and WebGL2, Vulkan and Metal planned.
+- Vertex colors (COLOR_0) and maps with their own texture coordinates (texCoord 1): C# draws both on GL, WebGL2, Android Vulkan and iPhone Metal (Khronos VertexColorTest and MorphStressTest on BV8800 and iPhone 16 Pro beside Windows, 2026-12-24); Rust on GL and WebGL2, Vulkan and Metal planned.
 - Brushed finish: read the direction texture (anisotropyTexture), .NET and Rust.
 - A picture's unpacked pixels stay in memory after they are on the GPU: free them, unpack again only when the GPU is lost. About 160 MB for the city (calculated); the gallery on the City page takes 0.94 GB on iPhone 16 Pro and 1.1 GB on BV8800 (measured 2026-12-24).
 - Gallery: what a scene page keeps after a visitor leaves it. The city's file is not read again on return (iPhone 16 Pro), memory after leaving is not measured.
