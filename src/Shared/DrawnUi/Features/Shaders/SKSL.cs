@@ -72,7 +72,7 @@ public static class SkSl
             return false;
         shaderCode = File.ReadAllText(LocalPackagePath(fileName));
 #else
-        using var stream = FileSystem.OpenAppPackageFileAsync(fileName).GetAwaiter().GetResult();
+        using var stream = SyncWait.For(() => FileSystem.OpenAppPackageFileAsync(fileName));
         using var reader = new StreamReader(stream);
         shaderCode = reader.ReadToEnd();
 #endif
