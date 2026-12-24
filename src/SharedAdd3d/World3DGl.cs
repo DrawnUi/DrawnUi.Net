@@ -306,6 +306,8 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_visibility_v1(ulong id, float distance);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_ortho_height_v1(ulong id, float height);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_smaa_v1(ulong id, uint on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_disabled_features_v1(ulong id, uint mask);
@@ -395,6 +397,29 @@ public sealed unsafe class World3DGl : IDisposable
             if (dui_world_visibility_v1(_id, value ?? 0) == 0)
                 throw new InvalidOperationException("World3D visibility update failed.");
             _visibilityDistance = value;
+        }
+    }
+
+    float? _orthoHeight;
+
+    /// <summary>
+    /// World units the picture covers from top to bottom, without perspective: things keep their size at any distance
+    /// (isometric views, plans). The camera's field of view is not used then. Null (default) = perspective.
+    /// Same as DrawnUI for Rust's <c>ortho_height</c>.
+    /// </summary>
+    public float? OrthoHeight
+    {
+        get => _orthoHeight;
+        set
+        {
+            Check();
+            if (value is float h && (!float.IsFinite(h) || h <= 0))
+                throw new ArgumentOutOfRangeException(nameof(value));
+            if (value == _orthoHeight)
+                return;
+            if (dui_world_ortho_height_v1(_id, value ?? 0) == 0)
+                throw new InvalidOperationException("World3D orthographic camera update failed.");
+            _orthoHeight = value;
         }
     }
 
@@ -666,7 +691,8 @@ public sealed unsafe class World3DGl : IDisposable
             throw new ArgumentException("Invalid post processing settings.");
     }
 
-    /// <summary>Linear color multiplier on one mesh instance.</summary>
+    /// <summary>Linear color multiplier on one mesh instance. For a see-through mesh (alpha below 1) also set
+    /// <c>alphaBlend</c> in <see cref="SetSurface"/>.</summary>
     public void SetTint(int index,Vector4 rgba)
     {
         Check();

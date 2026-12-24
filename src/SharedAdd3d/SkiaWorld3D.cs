@@ -97,11 +97,18 @@ public class SkiaWorld3D : SkiaControl
     public WorldFeatures3D DisabledFeatures { get; set; }
     /// <summary>Horizontal capture height. Exclude SeaMirror to hide temporarily without losing configured height.</summary>
     public float? MirrorY { get; set; }
-    bool appliedVisibility, appliedFeatures, appliedMirror;
+    bool appliedVisibility, appliedOrtho, appliedFeatures, appliedMirror;
     int? refusedShadowSamples;
     bool shadowRefused;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
     public float? VisibilityDistance { get; set; }
+
+    /// <summary>
+    /// World units the control's height covers, without perspective (isometric views, plans). Null (default) =
+    /// perspective. See <see cref="World3DGl.OrthoHeight"/>.
+    /// </summary>
+    public float? OrthoHeight { get; set; }
+
     /// <summary>
     /// Shadow-map samples per pixel for this world: 1, 4, 9 or 16 (see <see cref="World3DGl.ShadowSamples"/>). Null
     /// follows <see cref="Add3dSettings.ShadowSamples"/>, then the default, 4.
@@ -297,6 +304,11 @@ public class SkiaWorld3D : SkiaControl
         {
             World.VisibilityDistance = VisibilityDistance;
             appliedVisibility = VisibilityDistance.HasValue;
+        }
+        if (OrthoHeight.HasValue || appliedOrtho)
+        {
+            World.OrthoHeight = OrthoHeight;
+            appliedOrtho = OrthoHeight.HasValue;
         }
         var shadowSamples = ShadowSamples ?? Add3dSettings.ShadowSamples;
         if ((shadowSamples.HasValue || World.ShadowSamples.HasValue) && shadowSamples != World.ShadowSamples && !(shadowRefused && shadowSamples == refusedShadowSamples))
