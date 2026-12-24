@@ -234,6 +234,32 @@ public class SkiaMap : SkiaControl
     /// <summary>Font of the credit and the pin labels, null = the app's default font.</summary>
     public string FontFamily { get; set; }
 
+    /// <summary>Text color of the credit and the pin labels.</summary>
+    public Color LabelColor
+    {
+        get => _labelColor;
+        set
+        {
+            _labelColor = value;
+            Update();
+        }
+    }
+
+    private Color _labelColor = Color.FromRgb(0x21, 0x21, 0x21);
+
+    /// <summary>What the credit and the pin labels stand on, a dark one for a dark map. Keep the credit readable: the tile servers ask for it.</summary>
+    public Color LabelBackgroundColor
+    {
+        get => _labelBackgroundColor;
+        set
+        {
+            _labelBackgroundColor = value;
+            Update();
+        }
+    }
+
+    private Color _labelBackgroundColor = Color.FromRgba(255, 255, 255, 230);
+
     /// <summary>Tiles of the view or pictures of the pins are on their way.</summary>
     public bool IsLoading => _isLoading == true;
 
@@ -679,9 +705,9 @@ public class SkiaMap : SkiaControl
             if (box.Right > area.Right && before - box.Width >= area.Left)
                 box.Offset(before - box.Width - after, 0);
 
-            fill.Color = SKColors.White.WithAlpha(230);
+            fill.Color = LabelBackgroundColor.ToSKColor();
             canvas.DrawRoundRect(box, 4 * scale, 4 * scale, fill);
-            fill.Color = new SKColor(0x21, 0x21, 0x21);
+            fill.Color = LabelColor.ToSKColor();
             canvas.DrawText(text, box.Left + 5 * scale, box.Bottom - 5 * scale, SKTextAlign.Left, font, fill);
         }
     }
@@ -723,11 +749,11 @@ public class SkiaMap : SkiaControl
         var box = SKRect.Create(area.Right - size.Width, area.Bottom - size.Height, size.Width, size.Height);
         using var paint = new SKPaint
         {
-            Color = SKColors.White.WithAlpha(200),
+            Color = LabelBackgroundColor.ToSKColor(),
         };
         canvas.DrawRect(box, paint);
         paint.IsAntialias = true;
-        paint.Color = new SKColor(0x33, 0x33, 0x33);
+        paint.Color = LabelColor.ToSKColor();
         canvas.DrawText(text, box.Left + pad, box.Bottom - pad - scale, SKTextAlign.Left, font, paint);
 
         // from the middle of the view, as the taps come
