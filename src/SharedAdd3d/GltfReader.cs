@@ -134,15 +134,25 @@ internal sealed partial class Scene3D
         [DllImport("drawnui_codecs", CallingConvention=CallingConvention.Cdecl)]
         static extern unsafe uint dui_decode_v1(int kind, byte* source, int length, byte* target, int capacity, int stride, int filter, int khr);
 
-        unsafe byte[] Expand(int kind, ReadOnlySpan<byte> source, int size, int stride = 0, int filter = 0, bool khr = false)
+        byte[] Expand(int kind, ReadOnlySpan<byte> source, int size, int stride = 0, int filter = 0, bool khr = false)
+        {
+            Spend(size);
+            var result = new byte[size];
+            Expand(kind, source, result, stride, filter, khr);
+            return result;
+        }
+
+        void Spend(int size)
         {
             if (size <= 0 || size > _remaining) throw new InvalidDataException("Decoded asset budget exceeded");
             _remaining -= size;
-            byte[] result = new byte[size];
-            fixed (byte* src = source, dst = result)
-                if (dui_decode_v1(kind,src,source.Length,dst,size,stride,filter,khr ? 1 : 0) != 1)
+        }
+
+        unsafe void Expand(int kind, ReadOnlySpan<byte> source, Span<byte> target, int stride = 0, int filter = 0, bool khr = false)
+        {
+            fixed (byte* src = source, dst = target)
+                if (dui_decode_v1(kind,src,source.Length,dst,target.Length,stride,filter,khr ? 1 : 0) != 1)
                     throw new InvalidDataException("Unsupported or malformed compressed asset");
-            return result;
         }
 
         void ExpandViews(JsonElement[] buffers)
@@ -285,7 +295,7 @@ internal sealed partial class Scene3D
 
         Image3D ReadImage(JsonElement image, int index)
         {
-            if (_unused.Contains(index)) return new Image3D { Width=1,Height=1,Rgba=[255,255,255,255] };
+            if (_unused.Contains(index)) return new Image3D(1, 1, [255,255,255,255]);
             byte[] encoded = null;
             var view = Int(image, "bufferView");
             if (view >= 0)
@@ -300,9 +310,13 @@ internal sealed partial class Scene3D
                 if (encoded == null || encoded.Length < 104) throw new InvalidDataException("Invalid KTX2 image");
                 int width=BitConverter.ToInt32(encoded,20), height=BitConverter.ToInt32(encoded,24);
                 if (width is < 4 or > 8192 || height is < 4 or > 8192) throw new InvalidDataException("Invalid KTX2 size");
-                return new Image3D { Width=width, Height=height, Rgba=Expand(0,encoded,width*height*4) };
+                Spend(width * height * 4);
+                var picture = new Image3D(width, height);
+                Expand(0, encoded, picture.Rgba);
+                GC.KeepAlive(picture);
+                return picture;
             }
-            return DecodeImage(encoded) ?? new Image3D { Rgba = new byte[] { 255, 255, 255, 255 }, Width = 1, Height = 1 };
+            return DecodeImage(encoded) ?? new Image3D(1, 1, [255, 255, 255, 255]);
         }
 
         Material3D ReadMaterial(JsonElement m)
@@ -806,10 +820,14 @@ internal sealed partial class Scene3D
         if (image == null || image.IsTextureBacked)
             return null;
         var info = new SKImageInfo(image.Width, image.Height, SKColorType.Rgba8888, SKAlphaType.Unpremul);
-        using var bitmap = new SKBitmap(info);
-        if (!image.ReadPixels(bitmap.PeekPixels()))
-            return null;
-        var pixels = bitmap.Bytes;
-        return new Image3D { Rgba = pixels, Width = image.Width, Height = image.Height };
+        var pixels = new Image3D(image.Width, image.Height);
+        bool read;
+        unsafe
+        {
+            fixed (byte* p = pixels.Rgba)
+                read = image.ReadPixels(info, (IntPtr)p, info.RowBytes);
+        }
+        GC.KeepAlive(pixels);
+        return read ? pixels : null;
     }
 }

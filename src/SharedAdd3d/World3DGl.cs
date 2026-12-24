@@ -253,12 +253,12 @@ public sealed unsafe class World3DGl : IDisposable
         if (h < 8 || h > 2048 || w != 2*h) throw new ArgumentException("Expected 2:1 HDR, maximum 4096 x 2048.");
         var rgb = new float[w*h*3];
         for (int y = 0; y < h; y++) at = EnvReader.Scanline(hdr, at, w, rgb, y*w*3);
-        var rgba = new byte[w*h*4];
+        var picture = new Image3D(w, h);
         fixed (float* src = rgb)
-        fixed (byte* dst = rgba)
+        fixed (byte* dst = picture.Rgba)
             if (dui_world_panorama_v1(_id,w,h,src,dst,side,exposure,peak) == 0)
                 throw new ArgumentException("Invalid cube side (16..512), exposure or peak (1..64).");
-        return new Texture3D(new Image3D { Width=w, Height=h, Rgba=rgba });
+        return new Texture3D(picture);
     }
 
     /// <summary>Configure whole material group. Environment reflection is independent of screen reflections.
@@ -903,6 +903,7 @@ public sealed unsafe class World3DGl : IDisposable
         fixed (byte* p = bytes)
             if (dui_world_map_v1(_id,index,(int)slot,texture.Width,texture.Height,p,bytes.Length,repeat ? 1 : 0) == 0)
                 throw new ArgumentException("Invalid group, slot or incompatible texture.");
+        GC.KeepAlive(texture);
     }
 
     /// <summary>Wear map alpha controls moisture. Strength zero restores dry material.</summary>
