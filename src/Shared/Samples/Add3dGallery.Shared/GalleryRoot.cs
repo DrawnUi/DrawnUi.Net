@@ -91,13 +91,13 @@ public class GalleryRoot : SkiaLayer
                                     AccessibilityLabel = "Screens",
                                     Children =
                                     {
-                                        new Button3D("Gallery", Theme.Accent, 120) { AccessibilityRole = Aria.RoleTab }
+                                        new Button3D("Gallery", Theme.Accent, 104) { AccessibilityRole = Aria.RoleTab }
                                             .Assign(out _tabs[0])
                                             .OnTapped(_ => Show(0)),
-                                        new Button3D("Scenes", Theme.Quiet, 120) { AccessibilityRole = Aria.RoleTab }
+                                        new Button3D("Scenes", Theme.Quiet, 104) { AccessibilityRole = Aria.RoleTab }
                                             .Assign(out _tabs[2])
                                             .OnTapped(_ => Show(2)),
-                                        new Button3D("Boss fight", Theme.Quiet, 120) { AccessibilityRole = Aria.RoleTab }
+                                        new Button3D("Boss fight", Theme.Quiet, 104) { AccessibilityRole = Aria.RoleTab }
                                             .Assign(out _tabs[1])
                                             .OnTapped(_ => Show(1)),
                                     }

@@ -187,6 +187,12 @@ public static class PerfProbe
             GalleryPage.ProbeChipsUncached = _mode == "globechipraw";
             _page.ProbeShowGlobe(_mode != "globe");
         }
+        else if (_mode is not ("rest" or "scroll" or "list"))
+        {
+            // never the numbers of another page under the name that was asked for
+            Console.WriteLine($"[perf] ERROR, no page {_mode}");
+            return;
+        }
         Measure(canvas);
     }
 
