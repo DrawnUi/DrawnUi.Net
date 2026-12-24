@@ -66,7 +66,7 @@ Use this register to answer what exists, where it works and what is missing. For
 | Material shaders | Alpha | set_material_color_shader | SetMaterialColorShader | Shared shader hooks. Verify translation and runtime separately. |
 | Animated shape keys and clip posing | Alpha | glTF morph animation | PoseAt | GL and WebGL2 evidence. Up to 8 morph targets on documented path. |
 | External glTF resources and variants | Alpha | glTF loading | FromGltf, ModelFromGltf, VariantNames | Resolve URIs against explicit asset allowlist. |
-| Meshopt and Basis textures | Alpha | Optional codecs | Meshopt in the native library, KTX2 with the package DrawnUi.Add3d.Ktx2 | C#: two compressed models with KTX2 pictures read from the package on Windows, in the browser (.NET 10 and 11) and on BV8800, 2026-12-24. Open: a picture on screen on a phone, iPhone, Linux, Mac and other processors need their files in the package. Level 0 only, unpacked to RGBA8. Draco remains open. |
+| Meshopt and Basis textures | Alpha | Optional codecs | Meshopt in the native library, KTX2 with the package DrawnUi.Add3d.Ktx2 | C#: two compressed models with KTX2 pictures read from the package on Windows, in the browser (.NET 10 and 11) and on BV8800, 2026-12-24. A picture on screen on BV8800. Open: iPhone, Linux, Mac and other processors need their files in the package. Level 0 only, unpacked to RGBA8. Draco remains open. |
 
 ## Sample effects and open work
 
@@ -82,6 +82,14 @@ Use this register to answer what exists, where it works and what is missing. For
 | Gaussian splat viewer and portals | Open | — | — | No verified reusable end-to-end viewer, sorting, portal traversal or streaming. |
 | Live UI on interactive mesh | Open | — | — | Texture replacement and hit testing are building blocks. Verify event mapping and gesture ownership. |
 | Draco import | Open | — | — | Keep separate from Meshopt and Basis. |
+
+## Not checked yet
+
+- KTX2 pictures on iPhone, Linux and Mac: their files are not built.
+- KTX2 on screen: seen on BV8800 (one compressed strap, 2026-12-24); on Windows and in the browser only the reading ran.
+- Native libraries from DrawnUi.Rust c11765d: Windows x64, Android arm64 and browser only. The cheaper reflection fix 07e95e7 comes with the next build.
+- Gallery on a narrow phone: wrapped buttons and the top tabs are checked as a headless layout, not on a phone.
+- Flat camera and finishes with c11765d: last run with ae0e62b.
 
 ## After the preview
 
