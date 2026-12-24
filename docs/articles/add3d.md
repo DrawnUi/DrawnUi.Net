@@ -532,7 +532,7 @@ Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with
 
 Coming in the Add3D alpha. Models exported with compression load as they are, so a scene comes down faster.
 
-Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download. Rust apps and .NET phone and desktop apps have them with nothing to add; a .NET browser app adds one line to its project file, shown below.
+Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download. Rust apps and .NET phone and desktop apps have them with nothing to add; a .NET browser app adds one line to its project file, shown below. The KTX2 package turns that line on for you.
 
 Compressed textures (KTX2 / Basis) are optional, so only apps that use them carry them. They add about 0.5 MB to the download on Windows, Android and the browser.
 
@@ -554,7 +554,7 @@ drawnui-add3d = { version = "...", features = ["ktx2"] }
 
 ---
 
-There is no code to write, and the step is the same on every head. Use the same version as Add3D: browser and iPhone builds check it and stop with a clear message when they differ. Without the package, a model that needs KTX2 stops with an error that names what to add, and a model that also carries JPEG or PNG textures loads with those.
+There is no code to write, and the step is the same on every head. Use the same version as Add3D: browser and Apple builds check it and stop with a message that names both versions. Without the package, a model that needs KTX2 stops with "This model's pictures are KTX2. Add the NuGet package DrawnUi.Add3d.Ktx2.", and a model that also carries JPEG or PNG textures loads with those.
 
 KTX2 reads 2D ETC1S and UASTC LDR textures with sides in multiples of 4, up to 8192. Textures are expanded to RGBA8 when they load, so KTX2 makes the download smaller, while GPU memory stays the same. Draco-compressed models are not supported: export with meshopt instead.
 
