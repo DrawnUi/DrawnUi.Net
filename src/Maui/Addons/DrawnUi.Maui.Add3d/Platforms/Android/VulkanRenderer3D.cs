@@ -136,6 +136,8 @@ internal sealed unsafe class VulkanRenderer3D
         public ulong[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
         public int[][] Counts;
         public GpuTexture[] Textures;
+        /// <summary>The changes of each primitive with animated shapes (<see cref="Primitive3D.Deltas"/>); null = the model has none.</summary>
+        public Dictionary<Primitive3D, GpuTexture> Morph;
         /// <summary>Per mesh, per primitive its levels of detail on the device (<see cref="Lod3D"/>), uploaded once made.</summary>
         public LodBuffer[][] Lods;
     }
@@ -181,7 +183,7 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, ulong> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, Emissive, Occlusion, Textured,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, MorphCount, MorphWeights, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
@@ -1363,6 +1365,8 @@ internal sealed unsafe class VulkanRenderer3D
         p.Aniso = p.Find("u_anisotropy");
         p.Transmission = p.Find("u_transmission");
         p.TransmitVp = p.Find("u_transmit_vp");
+        p.MorphCount = p.Find("u_morph_count");
+        p.MorphWeights = p.Find("u_morph_weights");
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
@@ -1521,6 +1525,33 @@ internal sealed unsafe class VulkanRenderer3D
             };
             vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
             Mipmaps(cb, image, (int)w, (int)h, levels);
+        });
+        vkDestroyBuffer(_device, staging, IntPtr.Zero);
+        vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
+        return new GpuTexture { Image = image, Memory = memory, View = view };
+    }
+
+    /// <summary>The changes of a primitive's animated shapes as a texture the vertex shader reads texel by texel, 2048 wide (<see cref="Primitive3D.Deltas"/>).</summary>
+    GpuTexture UploadDeltas(Vector4[] deltas)
+    {
+        var (w, h) = (2048u, (uint)(deltas.Length / 2048));
+        var (image, memory, view) = Image(w, h, 1, FORMAT_R32G32B32A32_SFLOAT, IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT, IMAGE_ASPECT_COLOR_BIT);
+        var bytes = (long)w * h * sizeof(Vector4);
+        var staging = HostBuffer((ulong)bytes, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
+        fixed (Vector4* source = deltas)
+            Buffer.MemoryCopy(source, mapped, bytes, bytes);
+        OneShot(cb =>
+        {
+            Barrier(cb, image, 0, 1, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
+                PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+            var copy = new BufferImageCopy
+            {
+                imageSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 },
+                imageExtent = new Extent3D { width = w, height = h, depth = 1 },
+            };
+            vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+            Barrier(cb, image, 0, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_VERTEX_SHADER_BIT);
         });
         vkDestroyBuffer(_device, staging, IntPtr.Zero);
         vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
@@ -1738,6 +1769,8 @@ internal sealed unsafe class VulkanRenderer3D
                     Put(p.Indices, p.Indices.Length, 0u),
                 };
                 model.Counts[m][k] = p.Indices.Length;
+                if (p.TargetCount > 0)
+                    (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
             }
         }
         model.Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray();
@@ -1786,6 +1819,8 @@ internal sealed unsafe class VulkanRenderer3D
             model = Upload(scene);
             _uploadedModels.Add(model);
             _uploadedTextures.AddRange(model.Textures);
+            if (model.Morph != null)
+                _uploadedTextures.AddRange(model.Morph.Values);
             _models.AddOrUpdate(scene, model);
         }
         return model;
@@ -2976,6 +3011,8 @@ internal sealed unsafe class VulkanRenderer3D
                 var glass = view.Glass && trans.X > 0;
                 if (glass)
                     keyed = keyed.WithFinish(glass: true);
+                if (p.TargetCount > 0)
+                    keyed = keyed.WithMorph();
                 if (keyed != slots)
                 {
                     program = Get(keyed, _mirrorScene);
@@ -2992,7 +3029,7 @@ internal sealed unsafe class VulkanRenderer3D
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
                 // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
-                var instanced = !NoInstancing && !style.DisableAutoInstance && !(view.Outline && style.OutlineTarget != null) && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                var instanced = !NoInstancing && !style.DisableAutoInstance && !(view.Outline && style.OutlineTarget != null) && !skinned && p.TargetCount == 0 && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 List<float> rows = null;
                 if (item.Batch != null)
                 {
@@ -3041,9 +3078,9 @@ internal sealed unsafe class VulkanRenderer3D
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
                 // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
-                // write a stage block, a surface with a finish or glass, whose values are in the fragment block: its own copy of them).
+                // write a stage block, a surface with a finish, glass or animated shapes, whose values are in a stage block: its own copy of them).
                 uint vsAt, fsAt;
-                if (program.SurfaceInStages || finish != default || glass)
+                if (program.SurfaceInStages || finish != default || glass || p.TargetCount > 0)
                 {
                     vsAt = Push(program.TemplateVs);
                     fsAt = Push(program.TemplateFs);
@@ -3094,6 +3131,13 @@ internal sealed unsafe class VulkanRenderer3D
                     _glassDrawn = true;
                 }
 
+                if (p.TargetCount > 0)
+                {
+                    var weights = item.Morph == null ? node.Rest.Morph : item.Morph[i];
+                    Put(vs, fs, dr, program.MorphCount, p.TargetCount);
+                    Put(vs, fs, dr, program.MorphWeights, new ReadOnlySpan<float>(&weights, p.TargetCount));
+                }
+
                 Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
@@ -3128,6 +3172,7 @@ internal sealed unsafe class VulkanRenderer3D
                         case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
                         case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
                         case "u_transmit_map": AddTexture(glass ? t.BehindView : blank, read, glass ? _behindSampler : _sampler); break;
+                        case "u_morph_data": AddTexture(gpu.Morph != null && gpu.Morph.TryGetValue(p, out var deltas) ? deltas.View : blank, read, _sampler); break;
                         case "iMaterialImage":
                             AddTexture((texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : null))?.View ?? blank, read, _childSampler);
                             break;

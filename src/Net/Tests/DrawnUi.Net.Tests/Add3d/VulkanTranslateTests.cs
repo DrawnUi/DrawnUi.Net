@@ -95,6 +95,9 @@ public class VulkanTranslateTests
                      // clear coat and brushing, then thin glass
                      Slots.Empty.WithLit(true).WithFinish(),
                      Slots.Empty.WithLit(true).WithFinish(glass: true).Variant(true, 2),
+                     // animated shapes, alone and with everything else
+                     Slots.Empty.WithMorph(),
+                     Slots.Empty.WithLit(true).Variant(true, 2).WithFinish(glass: true).WithMorph(),
                  })
         {
             var (vs, fs, _) = Programs3D.SlotTexts(slots);
@@ -109,6 +112,15 @@ public class VulkanTranslateTests
             Assert.Contains(program.Textures, t => t.Name == "u_texture");
             // only the glass program reads what is behind the surface
             Assert.Equal(slots.Finish == 2, program.Textures.Any(t => t.Name == "u_transmit_map"));
+            // only the program for animated shapes reads their changes, its weights as two vectors in both languages
+            Assert.Equal(slots.Morph, program.Textures.Any(t => t.Name == "u_morph_data"));
+            if (slots.Morph)
+                foreach (var p in new[] { program, Glsl3D.TranslateMsl(vs, fs, null) })
+                {
+                    Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_weights", out var w));
+                    Assert.Equal((4u, 2u, 16u), (w.Rows, w.Count, w.Stride));
+                    Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_count", out _));
+                }
         }
     }
 

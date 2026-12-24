@@ -32,6 +32,8 @@ internal sealed class Slots : IEquatable<Slots>
     public bool Skinned;
     /// <summary>Vulkan and Metal: 0 the short program, 1 with clear coat and brushing in it, 2 with thin glass too. Each surface takes the shortest that shows it.</summary>
     public byte Finish;
+    /// <summary>Vulkan and Metal: the program variant for surfaces with animated shapes (<c>DUI_MORPH</c>).</summary>
+    public bool Morph;
     /// <summary>The shadow maps the program reads, 0 to 2 (<c>DUI_SHADOWS</c>): fixed per program, as in DrawnUI for Rust.</summary>
     public byte Shadows;
     /// <summary>
@@ -42,7 +44,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public string this[Slot slot] => Texts[(int)slot];
 
-    public bool IsEmpty => !Lit && !Cut && !Skinned && Finish == 0 && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
+    public bool IsEmpty => !Lit && !Cut && !Skinned && !Morph && Finish == 0 && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
 
     /// <summary>These slots with the ones <paramref name="over"/> sets in their place (a material's over its model's).</summary>
     public Slots With(Slots over)
@@ -120,6 +122,24 @@ internal sealed class Slots : IEquatable<Slots>
 
     Slots _finish, _glass;
 
+    /// <summary>These slots in the program that moves a surface's animated shapes, asked last, after the other variants (asked per surface: kept).</summary>
+    public Slots WithMorph()
+    {
+        if (Morph)
+            return this;
+
+        if (_morph == null)
+        {
+            var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = Finish, Morph = true, Shadows = Shadows, ShadowGrid = ShadowGrid };
+            Texts.CopyTo(s.Texts, 0);
+            _morph = s;
+        }
+
+        return _morph;
+    }
+
+    Slots _morph;
+
     /// <summary>
     /// These slots in the program variant drawing skinned meshes or not, reading <paramref name="shadows"/> maps (0 to 2)
     /// with <paramref name="grid"/> taps per side (0 = the renderer's default; ignored without maps).
@@ -156,7 +176,7 @@ internal sealed class Slots : IEquatable<Slots>
     }
 
     public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Alone == other.Alone
-        && Skinned == other.Skinned && Finish == other.Finish && Shadows == other.Shadows && ShadowGrid == other.ShadowGrid && Texts.AsSpan().SequenceEqual(other.Texts);
+        && Skinned == other.Skinned && Finish == other.Finish && Morph == other.Morph && Shadows == other.Shadows && ShadowGrid == other.ShadowGrid && Texts.AsSpan().SequenceEqual(other.Texts);
 
     public override bool Equals(object obj) => obj is Slots s && Equals(s);
 
@@ -170,6 +190,7 @@ internal sealed class Slots : IEquatable<Slots>
         h.Add(Alone);
         h.Add(Skinned);
         h.Add(Finish);
+        h.Add(Morph);
         h.Add(Shadows);
         h.Add(ShadowGrid);
         foreach (var t in Texts)

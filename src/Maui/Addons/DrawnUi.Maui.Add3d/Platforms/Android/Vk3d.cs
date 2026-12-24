@@ -92,6 +92,7 @@ internal static unsafe class Vk3d
     public const uint PIPELINE_STAGE_TOP_OF_PIPE_BIT = 0x1;
     public const uint PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT = 0x100;
     public const uint PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT = 0x200;
+    public const uint PIPELINE_STAGE_VERTEX_SHADER_BIT = 0x8;
     public const uint PIPELINE_STAGE_FRAGMENT_SHADER_BIT = 0x80;
     public const uint PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT = 0x400;
     public const uint PIPELINE_STAGE_TRANSFER_BIT = 0x1000;

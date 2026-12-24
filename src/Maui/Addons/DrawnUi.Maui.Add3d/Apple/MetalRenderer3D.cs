@@ -177,6 +177,8 @@ internal sealed unsafe class MetalRenderer3D
         public nuint[][][] Offsets; // [mesh][primitive][0..6 vertex streams]
         public IndexRange[][] Indices;
         public IMTLTexture[] Textures;
+        /// <summary>The changes of each primitive with animated shapes (<see cref="Primitive3D.Deltas"/>); null = the model has none.</summary>
+        public Dictionary<Primitive3D, IMTLTexture> Morph;
         /// <summary>Per mesh, per primitive its levels of detail on the device (<see cref="Lod3D"/>), uploaded once made.</summary>
         public LodBuffer[][] Lods;
     }
@@ -225,7 +227,7 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, IMTLRenderPipelineState> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, Emissive, Occlusion, Textured,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, MorphCount, MorphWeights, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
@@ -917,6 +919,8 @@ internal sealed unsafe class MetalRenderer3D
         p.Aniso = p.Find("u_anisotropy");
         p.Transmission = p.Find("u_transmission");
         p.TransmitVp = p.Find("u_transmit_vp");
+        p.MorphCount = p.Find("u_morph_count");
+        p.MorphWeights = p.Find("u_morph_weights");
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
@@ -1040,6 +1044,18 @@ internal sealed unsafe class MetalRenderer3D
         return texture;
     }
 
+    /// <summary>The changes of a primitive's animated shapes as a texture the vertex shader reads texel by texel, 2048 wide (<see cref="Primitive3D.Deltas"/>).</summary>
+    IMTLTexture UploadDeltas(Vector4[] deltas)
+    {
+        var height = deltas.Length / 2048;
+        var info = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA32Float, 2048, (nuint)height, false);
+        info.Usage = MTLTextureUsage.ShaderRead;
+        var texture = _mtl.CreateTexture(info);
+        fixed (Vector4* source = deltas)
+            texture.ReplaceRegion(MTLRegion.Create2D(0, 0, 2048, height), 0, (IntPtr)source, (nuint)(2048 * sizeof(Vector4)));
+        return texture;
+    }
+
     /// <summary>A panorama's textures (half floats: its levels as mipmaps, its rough bands), uploaded the first time; null = none.</summary>
     (IMTLTexture Levels, IMTLTexture Rough) EnvTextures(EnvData data)
     {
@@ -1159,6 +1175,8 @@ internal sealed unsafe class MetalRenderer3D
                     Put(p.Tangents, n, Vector4.Zero),
                 };
                 model.Indices[m][k] = UploadIndices(mapped, ref at, n, p.Indices);
+                if (p.TargetCount > 0)
+                    (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
             }
         }
         model.Buffer = buffer;
@@ -2299,6 +2317,8 @@ internal sealed unsafe class MetalRenderer3D
                 var glass = view.Glass && trans.X > 0;
                 if (glass)
                     keyed = keyed.WithFinish(glass: true);
+                if (p.TargetCount > 0)
+                    keyed = keyed.WithMorph();
                 if (keyed != slots)
                 {
                     program = Get(keyed, style.Mirror != null);
@@ -2316,7 +2336,7 @@ internal sealed unsafe class MetalRenderer3D
                     level = 0;
                 // Both Auto and Individual can read transforms and colors from the instance stream.
                 // Keep the full uniform path for non-affine transforms in Individual mode.
-                var instanced = !NoInstancing && !skinned && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                var instanced = !NoInstancing && !skinned && p.TargetCount == 0 && !blend && view.Pick is 0 or 3 && program.T.Instances;
                 if (style.DisableAutoInstance && (model.M14 != 0 || model.M24 != 0 || model.M34 != 0 || model.M44 != 1 || item.Field.M44 != 1))
                     instanced = false;
                 if (item.Batch != null)
@@ -2375,9 +2395,9 @@ internal sealed unsafe class MetalRenderer3D
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
                 // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
-                // write a stage block, a surface with a finish or glass, whose values are in the fragment block: its own copy of them).
+                // write a stage block, a surface with a finish, glass or animated shapes, whose values are in a stage block: its own copy of them).
                 uint vsAt, fsAt;
-                if (program.SurfaceInStages || finish != default || glass)
+                if (program.SurfaceInStages || finish != default || glass || p.TargetCount > 0)
                 {
                     vsAt = Push(program.TemplateVs);
                     fsAt = Push(program.TemplateFs);
@@ -2428,6 +2448,13 @@ internal sealed unsafe class MetalRenderer3D
                     _glassDrawn = true;
                 }
 
+                if (p.TargetCount > 0)
+                {
+                    var weights = item.Morph == null ? node.Rest.Morph : item.Morph[i];
+                    Put(vs, fs, dr, program.MorphCount, p.TargetCount);
+                    Put(vs, fs, dr, program.MorphWeights, new ReadOnlySpan<float>(&weights, p.TargetCount));
+                }
+
                 Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
@@ -2460,6 +2487,7 @@ internal sealed unsafe class MetalRenderer3D
                         case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map : _blankDepth, _shadowSampler); break;
                         case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map : _blankDepth, _shadowSampler); break;
                         case "u_transmit_map": AddTexture(glass ? t.Behind : _white, glass ? _behindSampler : _sampler); break;
+                        case "u_morph_data": AddTexture(gpu.Morph != null && gpu.Morph.TryGetValue(p, out var deltas) ? deltas : _white, _sampler); break;
                         case "iMaterialImage":
                             AddTexture(texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : _white), _childSampler);
                             break;

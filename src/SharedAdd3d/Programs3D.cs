@@ -270,6 +270,12 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");
+        // Animated shapes: the weights as two vectors, since the blocks of Vulkan and Metal place a float[8] differently.
+        if (slots.Morph)
+            vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n")
+                .Replace("float u_morph_weights[8]", "vec4 u_morph_weights[2]")
+                .Replace("u_morph_weights[j]", "u_morph_weights[j / 4][j % 4]");
+
         // GL and Metal use the instance streams declared by both stages. Vulkan adds
         // this define in its native translator before preprocessing the same sources.
         if (instancing)
