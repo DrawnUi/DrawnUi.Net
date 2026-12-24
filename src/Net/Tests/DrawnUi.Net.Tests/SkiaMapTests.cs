@@ -124,6 +124,21 @@ public class SkiaMapTests : IDisposable
     }
 
     [Theory]
+    [InlineData(0, 12.0, 14)] // the screen's own density, 3: the sharpest
+    [InlineData(1, 12.0, 12)]
+    [InlineData(1.41, 12.0, 12)] // 1.41 rounds the zoom up
+    [InlineData(1.41, 12.1, 13)]
+    [InlineData(1.41, 12.9, 13)]
+    public void The_app_can_take_coarser_tiles_on_a_dense_screen(double density, double zoom, int level)
+    {
+        var map = Map(zoom);
+        map.TilesDensity = density;
+        using var host = Show(map, 3);
+        Until(host, () => _server.Asked.Count > 0);
+        Assert.All(_server.Asked, url => Assert.Contains($"org/{level}/", url));
+    }
+
+    [Theory]
     [InlineData(true)] // desktop and phones see the server's own header
     [InlineData(false)] // a browser hides it
     public void A_refused_tile_with_status_200_is_not_shown(bool header)

@@ -182,6 +182,26 @@ public class SkiaMap : SkiaControl
     /// <summary>A drag let go keeps the map gliding, slowing down.</summary>
     public bool Fling { get; set; } = true;
 
+    /// <summary>
+    /// How many tile pixels go into one point, for the choice of the tile level. 0 (default) = as many as the screen has:
+    /// the sharpest tiles. Lower values take coarser tiles: bigger street names and fewer requests on a dense screen.
+    /// 1 = the level nearest to <see cref="Zoom"/>, 1.41 = <see cref="Zoom"/> rounded up.
+    /// </summary>
+    public double TilesDensity
+    {
+        get => _tilesDensity;
+        set
+        {
+            if (_tilesDensity == value)
+                return;
+
+            _tilesDensity = value;
+            Update();
+        }
+    }
+
+    private double _tilesDensity;
+
     /// <summary>Recolors the tiles only: a dark map, a gray one, a tint in the colors of the app.</summary>
     public SKColorFilter TilesColorFilter
     {
@@ -443,7 +463,8 @@ public class SkiaMap : SkiaControl
         if (Source is { } source)
         {
             // a dense screen takes the level whose pixels match its own
-            var level = Math.Clamp((int)Math.Round(_zoom + Math.Log2(RenderingScale)), source.MinZoom, source.MaxZoom);
+            var density = _tilesDensity > 0 ? _tilesDensity : RenderingScale;
+            var level = Math.Clamp((int)Math.Round(_zoom + Math.Log2(density)), source.MinZoom, source.MaxZoom);
             var count = 1 << level;
             var size = World(_zoom) / count;
             var left = _center.X * count - area.Width / 2 / size;
