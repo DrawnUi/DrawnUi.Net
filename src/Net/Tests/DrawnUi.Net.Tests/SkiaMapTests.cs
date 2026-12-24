@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using AppoMobi.Gestures;
 using DrawnUi.Draw;
 using DrawnUi.Maps;
 using DrawnUi.Testing;
@@ -250,6 +251,21 @@ public class SkiaMapTests : IDisposable
             robot.Tap(120, 80);
             host.AdvanceFrames(60);
         }, 1);
+    }
+
+    [Fact]
+    public void Two_fingers_down_without_pinch_data_do_not_drag()
+    {
+        var map = Map();
+        using var host = Show(map);
+        var center = map.Center;
+        var args = new TouchActionEventArgs(2, TouchActionType.Moved, new System.Drawing.PointF(145, 300), null, 1)
+        {
+            NumberOfTouches = 2,
+            Distance = new TouchActionEventArgs.DistanceInfo { Delta = new System.Drawing.PointF(-110, 0) },
+        };
+        map.ProcessGestures(SkiaGesturesParameters.Create(TouchActionResult.Panning, args, 1), GestureEventProcessingInfo.Empty);
+        Assert.Equal(center, map.Center);
     }
 
     [Fact]

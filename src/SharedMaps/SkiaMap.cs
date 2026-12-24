@@ -693,6 +693,11 @@ public class SkiaMap : SkiaControl
                     ZoomAt(Math.Log2(1 + pinch.Scale), FromMiddle(pinch.Center, apply));
                 return this;
 
+            case TouchActionResult.Panning when args.Event.NumberOfTouches > 1:
+                // a pinch about to start: the moves come from one finger, then the other, a delta between them is no drag
+                _pinched = true;
+                return this;
+
             case TouchActionResult.Panning:
                 if (!_pinched) // the finger left after a pinch does not drag
                 {
@@ -739,7 +744,13 @@ public class SkiaMap : SkiaControl
     {
         if (_credit.Contains(at) && Source?.AttributionLink is { Length: > 0 } link)
         {
+
+#if !NOPLATFORM
+
             Super.OpenLink(link);
+
+#endif
+
             return true;
         }
 

@@ -5,6 +5,10 @@
     <HasSharedItems>true</HasSharedItems>
     <SharedGUID>c3f6965d-bdb5-4ae9-9d7b-90f733a28cb1</SharedGUID>
   </PropertyGroup>
+  <!-- MapsVersion packs the add-on under its own number on an existing DrawnUi version (-p:Version) -->
+  <PropertyGroup Condition="'$(MapsVersion)' != ''">
+    <PackageVersion>$(MapsVersion)</PackageVersion>
+  </PropertyGroup>
   <PropertyGroup Label="Configuration">
     <Import_RootNamespace>SharedMaps</Import_RootNamespace>
   </PropertyGroup>
