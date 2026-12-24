@@ -326,6 +326,171 @@ public class SkiaMapTests : IDisposable
     }
 
     [Fact]
+    public void A_pin_shows_its_picture_and_the_dot_when_there_is_none()
+    {
+        var file = Path.Combine(Path.GetTempPath(), "pin-" + Guid.NewGuid().ToString("N") + ".png");
+        using (var bitmap = new SKBitmap(64, 80))
+        {
+            bitmap.Erase(SKColors.Blue);
+            using var data = bitmap.Encode(SKEncodedImageFormat.Png, 100);
+            File.WriteAllBytes(file, data.ToArray());
+        }
+
+        try
+        {
+            var map = Map();
+            map.Pins =
+            [
+                new MapPin(Belgrade.Item1, Belgrade.Item2)
+                {
+                    Id = "home",
+                    Address = "Knez Mihailova 1",
+                    Icon = new PinIcon(file, 32, 40),
+                },
+            ];
+            MapPin? tapped = null;
+            map.PinTapped += (_, pin) => tapped = pin;
+            var loaded = false;
+            map.TilesLoaded += (_, _) => loaded = true;
+            using var host = Show(map);
+            Until(host, () => loaded); // the picture is waited for too
+            host.RenderFrame();
+            Assert.Equal(SKColors.Blue, Pixel(host, 200, 165));
+            Assert.Equal(SKColors.Blue, Pixel(host, 187, 197));
+            Assert.Equal(SKColors.Green, Pixel(host, 200, 203));
+
+            var robot = new GestureRobot(host);
+            robot.Tap(220, 180);
+            Assert.Null(tapped);
+            robot.Tap(187, 197);
+            Assert.Equal("Knez Mihailova 1", tapped?.Address);
+
+            loaded = false;
+            map.Pins = [new MapPin(Belgrade.Item1, Belgrade.Item2) { Icon = new PinIcon(file + ".none", 32, 40) }];
+            Until(host, () => loaded);
+            host.RenderFrame();
+            var red = Color.Parse("#E53935").ToSKColor();
+            Assert.Equal(red, Pixel(host, 200, 182));
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [Theory]
+    [InlineData(1f)]
+    [InlineData(2f)]
+    public void A_control_as_a_pin_moves_with_the_map_and_takes_its_taps_first(float scale)
+    {
+        var clicks = 0;
+        var ups = 0;
+        SkiaButton? button = null;
+        var card = new SkiaShape
+        {
+            BackgroundColor = Colors.Blue,
+            WidthRequest = 100,
+            HeightRequest = 60,
+            UseCache = SkiaCacheType.Image,
+            Children = new List<SkiaControl>
+            {
+                new SkiaButton("Go")
+                {
+                    WidthRequest = 40,
+                    HeightRequest = 20,
+                    HorizontalOptions = LayoutOptions.End,
+                    VerticalOptions = LayoutOptions.End,
+                    AccessibilityRole = "button",
+                    Clicked = (_, _) => clicks++,
+                    Released = (_, _) => ups++,
+                }.Assign(out button),
+            },
+        };
+        var map = Map();
+        map.Pins = [new MapPin(Belgrade.Item1, Belgrade.Item2) { Id = "card", View = card }];
+        MapPin? tapped = null;
+        map.PinTapped += (_, pin) => tapped = pin;
+        using var host = Show(map, scale, (int)(400 * scale)); // 400 x 400 points
+        host.Canvas.AccessibilityManager.MinUpdateIntervalMs = 0;
+
+        int Px(double points) => (int)(points * scale);
+        Assert.Equal(SKColors.Blue, Pixel(host, Px(155), Px(145)));
+        Assert.Equal(SKColors.Blue, Pixel(host, Px(155), Px(195)));
+        Assert.NotEqual(SKColors.Blue, Pixel(host, Px(155), Px(205)));
+        Assert.Equal(400 * scale, map.DrawingRect.Width);
+
+        var robot = new GestureRobot(host);
+        robot.Tap(230, 190);
+        Assert.Equal(1, clicks);
+        Assert.Null(tapped);
+        robot.Tap(160, 150);
+        Assert.Equal("card", tapped?.Id);
+        Assert.Equal(1, clicks);
+
+        // a drag that starts on the button moves the map and lets the button go
+        tapped = null;
+        ups = 0;
+        map.Fling = false;
+        robot.Pan(230, 190, 130, 290, 80, 8);
+        host.AdvanceFrames(2);
+        Assert.False(button!.IsPressed);
+        Assert.True(ups > 0);
+        Assert.Equal(1, clicks);
+        var at = map.ToView(Belgrade.Item1, Belgrade.Item2);
+        Assert.InRange(at.X, 95, 115);
+        Assert.InRange(at.Y, 285, 305);
+        Assert.Equal(SKColors.Blue, Pixel(host, Px(at.X - 45), Px(at.Y - 55)));
+
+        // still tapped where it is now
+        robot.Tap(at.X + 30, at.Y - 10);
+        Assert.Equal(2, clicks);
+        Assert.Contains(host.Canvas.AccessibilityManager.Snapshot, node => node.Role == "button");
+
+        map.Pins = [];
+        host.RenderFrame();
+        Assert.Null(card.Parent);
+        Assert.NotEqual(SKColors.Blue, Pixel(host, Px(at.X - 45), Px(at.Y - 55)));
+    }
+
+    [Fact]
+    public void The_app_draws_the_tiles_itself()
+    {
+        var sharp = false;
+        _server.Answer = uri => sharp || !uri.Contains("/13/") ? Tile(SKColors.Green) : new HttpResponseMessage(HttpStatusCode.NotFound);
+        var places = new List<SKRect>();
+        using var blue = new SKPaint { Color = SKColors.Blue };
+        var map = new SkiaMap(new TileSource("https://tiles.test/{z}/{x}/{y}.png", "Tests/1.0", null)
+        {
+            RenderTile = (canvas, _, place) =>
+            {
+                places.Add(place);
+                canvas.DrawRect(place, blue);
+            },
+        })
+        {
+            Center = Belgrade,
+            Zoom = 12,
+        };
+        bool? loaded = null;
+        map.TilesLoaded += (_, all) => loaded = all;
+        using var host = Show(map);
+        Until(host, () => loaded == true);
+        host.RenderFrame();
+        Assert.Equal(SKColors.Blue, Pixel(host, 5, 5));
+
+        // closer, only the coarser tiles are here: whole ones, twice as big
+        loaded = null;
+        map.Zoom = 13;
+        Until(host, () => loaded == false);
+        places.Clear();
+        host.RenderFrame();
+        Assert.NotEmpty(places);
+        Assert.All(places, place => Assert.Equal(512, place.Width));
+        Assert.Equal(SKColors.Blue, Pixel(host, 5, 5));
+        Assert.Equal(SKColors.Blue, Pixel(host, 395, 395));
+    }
+
+    [Fact]
     public void A_line_across_the_date_line_takes_the_short_way()
     {
         var units = MapLayer.Unwrap([(0, 179), (0, -179), (0, 178)]);

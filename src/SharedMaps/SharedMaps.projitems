@@ -17,6 +17,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)MapMath.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MapPin.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MapTiles.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PinIcon.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaMap.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)TileSource.cs" />
   </ItemGroup>

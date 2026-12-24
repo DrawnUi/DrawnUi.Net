@@ -6,6 +6,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using AppoMobi.Gestures;
 using DrawnUi.Draw;
+using DrawnUi.Infrastructure.Xaml;
 using DrawnUi.Models;
 using DrawnUi.Views;
 using SkiaSharp;
@@ -35,7 +36,13 @@ public class SkiaMap : SkiaControl
 
     private const float PinRise = 18;
 
+    /// <summary>A control of a pin this far out of view, in points, is still drawn: its shadow may reach in.</summary>
+    private const float PinViewMargin = 64;
+
     private static readonly SKSamplingOptions Smooth = new(SKFilterMode.Linear, SKMipmapMode.None);
+
+    /// <summary>For pictures drawn much smaller than they are.</summary>
+    private static readonly SKSamplingOptions Shrunk = new(SKFilterMode.Linear, SKMipmapMode.Linear);
 
     private readonly SKPaint _tilePaint = new();
 
@@ -46,6 +53,12 @@ public class SkiaMap : SkiaControl
     private List<TileKey> _wanted = new();
 
     private List<TileKey> _wantedNext = new();
+
+    /// <summary>Pictures of the pins by source, null = on its way.</summary>
+    private readonly Dictionary<string, SKImage> _icons = new();
+
+    /// <summary>Sources that gave no picture: their pins show the dot.</summary>
+    private readonly HashSet<string> _iconsFailed = new();
 
     private readonly VelocityAccumulator _velocity = new();
 
@@ -81,6 +94,9 @@ public class SkiaMap : SkiaControl
     private bool _dragged;
 
     private bool _pinched;
+
+    /// <summary>What took the finger inside the control of a pin.</summary>
+    private ISkiaGestureListener _pressed;
 
     public SkiaMap()
     {
@@ -120,7 +136,7 @@ public class SkiaMap : SkiaControl
 
     public static readonly BindableProperty PinsProperty = BindableProperty.Create(nameof(Pins),
         typeof(IReadOnlyList<MapPin>), typeof(SkiaMap), null,
-        propertyChanged: (control, _, _) => ((SkiaMap)control).Update());
+        propertyChanged: (control, before, _) => ((SkiaMap)control).OnPinsChanged((IReadOnlyList<MapPin>)before));
 
     /// <summary>Set a new list to change them.</summary>
     public IReadOnlyList<MapPin> Pins
@@ -216,7 +232,7 @@ public class SkiaMap : SkiaControl
     /// <summary>Font of the credit and the pin labels, null = the app's default font.</summary>
     public string FontFamily { get; set; }
 
-    /// <summary>Tiles of the view are on their way.</summary>
+    /// <summary>Tiles of the view or pictures of the pins are on their way.</summary>
     public bool IsLoading => _isLoading == true;
 
     #endregion
@@ -230,7 +246,7 @@ public class SkiaMap : SkiaControl
 
     /// <summary>
     /// Nothing is loading any more: true = every tile of the view is here, false = some failed (they are asked for again
-    /// while the map is on screen). Take a picture of the map from the next drawing on. May come from a background thread.
+    /// while the map is on screen). Pictures of the pins are waited for too. Take a picture of the map from the next drawing on. May come from a background thread.
     /// </summary>
     public event EventHandler<bool> TilesLoaded;
 
@@ -449,7 +465,7 @@ public class SkiaMap : SkiaControl
             ? SkiaFontManager.DefaultTypeface
             : SkiaFontManager.Instance.GetFont(FontFamily), 11 * scale);
         font.Subpixel = true;
-        DrawPins(canvas, area, font, scale);
+        DrawPins(ctx, area, font, scale);
         DrawCredit(canvas, area, font, scale);
         canvas.RestoreToCount(saved);
 
@@ -483,7 +499,7 @@ public class SkiaMap : SkiaControl
                 var tile = new TileKey(level, (x % count + count) % count, y);
                 if (MapTiles.Find(source, tile) is { } image)
                 {
-                    canvas.DrawImage(image, place, Smooth, _tilePaint);
+                    DrawTile(canvas, source, image, place);
                     continue;
                 }
 
@@ -508,6 +524,14 @@ public class SkiaMap : SkiaControl
             (_wanted, _wantedNext) = (_wantedNext, _wanted);
     }
 
+    private void DrawTile(SKCanvas canvas, TileSource source, SKImage image, SKRect place)
+    {
+        if (source.RenderTile is { } render)
+            render(canvas, image, place);
+        else
+            canvas.DrawImage(image, place, Smooth, _tilePaint);
+    }
+
     /// <summary>Until the tile arrives: its part of a coarser one, over it the finer ones already here.</summary>
     private void DrawStandIn(SKCanvas canvas, TileSource source, TileKey tile, SKRect place)
     {
@@ -518,9 +542,20 @@ public class SkiaMap : SkiaControl
             if (MapTiles.Find(source, parent) is not { } image)
                 continue;
 
+            var (column, row) = (tile.X % parts, tile.Y % parts);
+            if (source.RenderTile is { } render)
+            {
+                // the whole coarser tile, seen through the place of this one
+                var saved = canvas.Save();
+                canvas.ClipRect(place);
+                render(canvas, image, SKRect.Create(place.Left - column * place.Width, place.Top - row * place.Height,
+                    place.Width * parts, place.Height * parts));
+                canvas.RestoreToCount(saved);
+                break;
+            }
+
             var side = (float)image.Width / parts;
-            canvas.DrawImage(image, SKRect.Create(tile.X % parts * side, tile.Y % parts * side, side, side), place,
-                Smooth, _tilePaint);
+            canvas.DrawImage(image, SKRect.Create(column * side, row * side, side, side), place, Smooth, _tilePaint);
             break;
         }
 
@@ -533,19 +568,55 @@ public class SkiaMap : SkiaControl
                 continue;
 
             var (halfX, halfY) = (MathF.Round(place.MidX), MathF.Round(place.MidY));
-            canvas.DrawImage(image, new SKRect(
+            DrawTile(canvas, source, image, new SKRect(
                 i % 2 == 0 ? place.Left : halfX,
                 i / 2 == 0 ? place.Top : halfY,
                 i % 2 == 0 ? halfX : place.Right,
-                i / 2 == 0 ? halfY : place.Bottom), Smooth, _tilePaint);
+                i / 2 == 0 ? halfY : place.Bottom));
         }
     }
 
-    private void DrawPins(SKCanvas canvas, SKRect area, SKFont font, float scale)
-    {
-        if (Pins is not { Count: > 0 } pins)
-            return;
+    /// <summary>Visible pins, the first at the bottom.</summary>
+    private IEnumerable<MapPin> PinsInOrder() => (Pins ?? []).Where(pin => pin.IsVisible).OrderBy(pin => pin.ZIndex);
 
+    /// <summary>The picture of the pin when it is here.</summary>
+    private SKImage FindIcon(MapPin pin, out bool failed)
+    {
+        failed = false;
+        if (pin.Icon is not { } icon)
+            return null;
+
+        lock (_sync)
+        {
+            failed = _iconsFailed.Contains(icon.Source);
+            return _icons.GetValueOrDefault(icon.Source);
+        }
+    }
+
+    /// <summary>The pin's control in pixels from the middle of the view, whole pixels as the tiles.</summary>
+    private SKRect PlaceView(MapPin pin)
+    {
+        var (x, y) = ToPixels(pin.Latitude, pin.Longitude);
+        var size = pin.View.MeasuredSize.Pixels;
+        return SKRect.Create(
+            (float)Math.Round(x - size.Width * pin.ViewAnchor.X),
+            (float)Math.Round(y - size.Height * pin.ViewAnchor.Y),
+            size.Width, size.Height);
+    }
+
+    private void DrawPins(DrawingContext ctx, SKRect area, SKFont font, float scale)
+    {
+        var tree = RentRenderTreeBuilder();
+        if (Pins is { Count: > 0 })
+            DrawPins(ctx, area, font, scale, tree);
+
+        PublishRenderingTree(tree);
+        ReturnRenderTreeBuilder(tree);
+    }
+
+    private void DrawPins(DrawingContext ctx, SKRect area, SKFont font, float scale, List<SkiaControlWithRect> tree)
+    {
+        var canvas = ctx.Context.Canvas;
         using var fill = new SKPaint
         {
             IsAntialias = true,
@@ -555,10 +626,30 @@ public class SkiaMap : SkiaControl
             IsAntialias = true,
             IsStroke = true,
         };
-        foreach (var pin in pins.Where(pin => pin.IsVisible).OrderBy(pin => pin.ZIndex))
+        foreach (var pin in PinsInOrder())
         {
+            if (pin.View is { } view)
+            {
+                DrawPinView(ctx, area, pin, view, tree);
+                continue;
+            }
+
             var (x, y) = ToPixels(pin.Latitude, pin.Longitude);
             var at = new SKPoint((float)(area.MidX + x), (float)(area.MidY + y));
+            var picture = FindIcon(pin, out var failed);
+            if (pin.Icon is { } icon && !failed)
+            {
+                var place = SKRect.Create(
+                    at.X - (float)(icon.Width * icon.Anchor.X) * scale,
+                    at.Y - (float)(icon.Height * icon.Anchor.Y) * scale,
+                    (float)icon.Width * scale, (float)icon.Height * scale);
+                if (picture != null)
+                    canvas.DrawImage(picture, place, Shrunk);
+
+                DrawLabel(pin.Label, place.Right + 4 * scale, place.Top);
+                continue;
+            }
+
             var dot = new SKPoint(at.X, at.Y - PinRise * scale);
 
             line.Color = pin.Color.ToSKColor();
@@ -570,16 +661,46 @@ public class SkiaMap : SkiaControl
             line.StrokeWidth = 2 * scale;
             canvas.DrawCircle(dot, 8 * scale, line);
 
-            if (!string.IsNullOrEmpty(pin.Label))
-            {
-                var box = SKRect.Create(at.X + 12 * scale, at.Y - 28 * scale,
-                    font.MeasureText(pin.Label) + 10 * scale, 18 * scale);
-                fill.Color = SKColors.White.WithAlpha(230);
-                canvas.DrawRoundRect(box, 4 * scale, 4 * scale, fill);
-                fill.Color = new SKColor(0x21, 0x21, 0x21);
-                canvas.DrawText(pin.Label, box.Left + 5 * scale, box.Bottom - 5 * scale, SKTextAlign.Left, font, fill);
-            }
+            DrawLabel(pin.Label, at.X + 12 * scale, at.Y - 28 * scale);
         }
+
+        void DrawLabel(string text, float left, float top)
+        {
+            if (string.IsNullOrEmpty(text))
+                return;
+
+            var box = SKRect.Create(left, top, font.MeasureText(text) + 10 * scale, 18 * scale);
+            fill.Color = SKColors.White.WithAlpha(230);
+            canvas.DrawRoundRect(box, 4 * scale, 4 * scale, fill);
+            fill.Color = new SKColor(0x21, 0x21, 0x21);
+            canvas.DrawText(text, box.Left + 5 * scale, box.Bottom - 5 * scale, SKTextAlign.Left, font, fill);
+        }
+    }
+
+    private void DrawPinView(DrawingContext ctx, SKRect area, MapPin pin, SkiaControl view, List<SkiaControlWithRect> tree)
+    {
+        view.OptionalOnBeforeDrawing();
+        if (!view.CanDraw)
+            return;
+
+        MeasureChild(view, float.PositiveInfinity, float.PositiveInfinity, ctx.Scale);
+        var place = PlaceView(pin);
+        place.Offset(area.MidX, area.MidY);
+        var margin = PinViewMargin * ctx.Scale;
+        if (place.IsEmpty || !SKRect.Inflate(area, margin, margin).IntersectsWith(place))
+            return;
+
+        view.Render(ctx.WithDestination(place));
+        tree.Add(RenderTreeEntry(tree.Count, view, place, view.CreateHitRect(), tree.Count, -1, view.BindingContext));
+    }
+
+    /// <summary>The controls of the pins take no part in the size of the map, each gets its own size when drawn.</summary>
+    protected override ScaledSize MeasureContent(IEnumerable<SkiaControl> children, SKRect rectForChildrenPixels, float scale)
+    {
+        return ScaledSize.FromPixels(
+            NeedAutoWidth ? (float)(MinimumWidthRequest * scale) : rectForChildrenPixels.Width,
+            NeedAutoHeight ? (float)(MinimumHeightRequest * scale) : rectForChildrenPixels.Height,
+            scale);
     }
 
     private void DrawCredit(SKCanvas canvas, SKRect area, SKFont font, float scale)
@@ -608,6 +729,94 @@ public class SkiaMap : SkiaControl
 
     #region LOADING
 
+    private void OnPinsChanged(IReadOnlyList<MapPin> before)
+    {
+        var pins = Pins ?? [];
+        var views = pins.Select(pin => pin.View).Where(view => view != null).ToHashSet();
+        foreach (var view in (before ?? []).Select(pin => pin.View).Where(view => view != null && view.Parent == this).Distinct())
+        {
+            if (!views.Contains(view))
+                RemoveSubView(view);
+        }
+
+        foreach (var view in views)
+        {
+            if (view.Parent != this)
+                AddSubView(view);
+        }
+
+        List<string> load = null;
+        lock (_sync)
+        {
+            var sources = pins.Where(pin => pin.Icon != null).Select(pin => pin.Icon.Source).ToHashSet();
+            _iconsFailed.Clear(); // a new list asks again
+            foreach (var old in _icons.Keys.Where(source => !sources.Contains(source)).ToArray())
+                _icons.Remove(old); // not disposed: a recorded frame may still hold the picture
+
+            foreach (var source in sources)
+            {
+                if (_icons.TryAdd(source, null))
+                    (load ??= new()).Add(source);
+            }
+        }
+
+        if (load != null)
+        {
+            foreach (var source in load)
+                _ = OperatingSystem.IsBrowser() ? LoadIcon(source) : Task.Run(() => LoadIcon(source));
+        }
+
+        Update();
+    }
+
+    private async Task LoadIcon(string source)
+    {
+        SKImage image = null;
+        try
+        {
+            var bitmap = await SkiaImageManager.Instance.LoadImageManagedAsync(
+                FrameworkImageSourceConverter.FromInvariantString(source), null).ConfigureAwait(false);
+            if (bitmap != null)
+            {
+                bitmap.SetImmutable(); // the image shares the pixels instead of copying them
+                image = SKImage.FromBitmap(bitmap);
+                if (!SkiaImageManager.ReuseBitmaps)
+                    bitmap.Dispose();
+            }
+            else
+            {
+                Super.Log($"[SkiaMap] no picture for a pin: {source}");
+            }
+        }
+        catch (Exception e)
+        {
+            Super.Log($"[SkiaMap] no picture for a pin: {source}: {e.Message}");
+        }
+
+        lock (_sync)
+        {
+            if (_icons.TryGetValue(source, out var found) && found == null) // still wanted
+            {
+                if (image != null)
+                {
+                    _icons[source] = image;
+                }
+                else
+                {
+                    _icons.Remove(source);
+                    _iconsFailed.Add(source);
+                }
+            }
+        }
+
+        if (IsDisposed || IsDisposing)
+            return;
+
+        Update();
+        if (IsLoading) // otherwise not drawn yet, the first drawing tells
+            LoadNext();
+    }
+
     private void LoadNext()
     {
         if (Source is not { } source)
@@ -625,7 +834,7 @@ public class SkiaMap : SkiaControl
                     (start ??= new()).Add(tile);
             }
 
-            loading = _loading.Count > 0;
+            loading = _loading.Count > 0 || _icons.ContainsValue(null);
             complete = _wanted.Count == 0;
             if (_isLoading == loading)
                 loading = true; // nothing to tell
@@ -703,7 +912,11 @@ public class SkiaMap : SkiaControl
                 StopMotion(); // a finger put down catches a moving map
                 _velocity.Clear();
                 if (args.Event.NumberOfTouches < 2)
+                {
                     _dragged = _pinched = false;
+                    _pressed = ToPinView(args, apply);
+                }
+
                 return this;
 
             case TouchActionResult.Panning when args.Event.Manipulation is { } pinch:
@@ -718,6 +931,9 @@ public class SkiaMap : SkiaControl
                 // a pinch about to start: the moves come from one finger, then the other, a delta between them is no drag
                 _pinched = true;
                 return this;
+
+            case TouchActionResult.Panning when !_pinched && _pressed?.OnSkiaGestureEvent(args, ForChildren(apply)) != null:
+                return this; // the control of a pin keeps the finger
 
             case TouchActionResult.Panning:
                 if (!_pinched) // the finger left after a pinch does not drag
@@ -740,6 +956,9 @@ public class SkiaMap : SkiaControl
                 }
 
                 _dragged = false;
+                // also when the finger has left it; the canvas gives one Up only once to the same control
+                _pressed?.OnSkiaGestureEvent(args, ForChildren(apply));
+                _pressed = null;
                 break;
 
             case TouchActionResult.Wheel when !args.Event.Wheel.IsHorizontal:
@@ -753,12 +972,32 @@ public class SkiaMap : SkiaControl
                 return this;
 
             case TouchActionResult.Tapped:
+                if (ToPinView(args, apply) is { } used)
+                    return used;
                 if (Tap(FromMiddle(args.Event.Location, apply)))
                     return this;
                 break;
         }
 
         return base.ProcessGestures(args, apply);
+    }
+
+    /// <summary>Hands a gesture to the control of the pin under it. Returns who took it.</summary>
+    private ISkiaGestureListener ToPinView(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
+    {
+        if (PinAt(FromMiddle(args.Event.Location, apply))?.View is not { InputTransparent: false } view)
+            return null;
+
+        return view.OnSkiaGestureEvent(args, ForChildren(apply))
+               ?? (AddGestures.AttachedListeners.TryGetValue(view, out var attached)
+                   ? attached.OnSkiaGestureEvent(args, ForChildren(apply))
+                   : null);
+    }
+
+    private GestureEventProcessingInfo ForChildren(GestureEventProcessingInfo apply)
+    {
+        return new GestureEventProcessingInfo(apply.MappedLocation, TranslateInputCoords(apply.ChildOffset, true),
+            TranslateInputCoords(apply.ChildOffsetDirect, false), apply.AlreadyConsumed);
     }
 
     private bool Tap(SKPoint at)
@@ -775,7 +1014,7 @@ public class SkiaMap : SkiaControl
             return true;
         }
 
-        if (PinAt(at) is { } pin)
+        if (PinTapped != null && PinAt(at) is { } pin)
         {
             _lastTap = 0;
             PinTapped?.Invoke(this, pin);
@@ -798,14 +1037,23 @@ public class SkiaMap : SkiaControl
 
     private MapPin PinAt(SKPoint at)
     {
-        if (PinTapped == null || Pins == null)
-            return null;
-
         var scale = RenderingScale;
         // drawn last = on top = first here
-        return Pins.Where(pin => pin.IsVisible).OrderBy(pin => pin.ZIndex).LastOrDefault(pin =>
+        return PinsInOrder().LastOrDefault(pin =>
         {
+            if (pin.View is { } view)
+                return view.CanDraw && PlaceView(pin).Contains(at);
+
             var (x, y) = ToPixels(pin.Latitude, pin.Longitude);
+            _ = FindIcon(pin, out var failed);
+            if (pin.Icon is { } icon && !failed)
+            {
+                return SKRect.Create(
+                    (float)(x - icon.Width * icon.Anchor.X * scale),
+                    (float)(y - icon.Height * icon.Anchor.Y * scale),
+                    (float)(icon.Width * scale), (float)(icon.Height * scale)).Contains(at);
+            }
+
             return Math.Pow(at.X - x, 2) + Math.Pow(at.Y - y + PinRise * scale, 2) <= Math.Pow(PinHit * scale, 2);
         });
     }

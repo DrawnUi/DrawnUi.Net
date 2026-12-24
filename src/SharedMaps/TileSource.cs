@@ -1,4 +1,5 @@
 using System;
+using SkiaSharp;
 
 namespace DrawnUi.Maps;
 
@@ -54,6 +55,13 @@ public class TileSource
 
     /// <summary>How long a downloaded tile stays on disk before it is asked for again. The browser follows the server.</summary>
     public TimeSpan MaxAge { get; init; } = TimeSpan.FromDays(7);
+
+    /// <summary>
+    /// Draws each tile instead of the map: the canvas, the picture, its place in pixels (a tint, a filter, a grid). Called
+    /// on every frame for every tile in view, with coarser tiles too while the sharp ones load. Null = drawn as it is.
+    /// To recolor the tiles <see cref="SkiaMap.TilesColorFilter"/> is enough; it does not reach what is drawn here.
+    /// </summary>
+    public Action<SKCanvas, SKImage, SKRect> RenderTile { get; init; }
 
     internal Uri GetUri(TileKey tile)
     {
