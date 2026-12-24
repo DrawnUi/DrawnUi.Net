@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>MapsDemo</RootNamespace>
+        <!-- Links native Skia into dotnet.native.wasm; needs the wasm-tools workload. -->
+        <WasmBuildNative>true</WasmBuildNative>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <!-- English only, numbers formatted with the invariant culture: no ICU data to download at start (~0.5 MB). -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- index.html's import map gets each script's fingerprinted name: a new deploy never runs an old cached copy -->
+        <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <!-- DRAWNUI_NET = non-Blazor base, WEB/BROWSER = web defaults -->
+        <DefineConstants>$(DefineConstants);DRAWNUI_NET;WEB;NET;NET10;BROWSER</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
+        <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="14.2.0" />
+        <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.148.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Addons\DrawnUi.Wasm.Maps\DrawnUi.Wasm.Maps.csproj" />
+    </ItemGroup>
+
+    <!-- ProjectReference does not import a package's buildTransitive props (NuGet consumers of DrawnUi.Web get it). -->
+    <Import Project="..\..\DrawnUi\buildTransitive\DrawnUi.Wasm.props" />
+
+    <ItemGroup>
+        <WasmExtraConfig Include="emcc_flags">
+            <Value>-s ERROR_ON_UNDEFINED_SYMBOLS=0 -s ALLOW_MEMORY_GROWTH=1</Value>
+        </WasmExtraConfig>
+    </ItemGroup>
+
+    <ItemGroup>
+        <TrimmerRootAssembly Include="SkiaSharp" />
+    </ItemGroup>
+
+    <!-- The app itself, shared with the MAUI head src/Maui/Samples/MapsDemoMaui. -->
+    <Import Project="..\..\..\Shared\Samples\MapsDemo.Shared\MapsDemo.Shared.projitems" Label="Shared" />
+
+</Project>

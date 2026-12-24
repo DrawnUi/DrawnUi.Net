@@ -1,0 +1,594 @@
+namespace MapsDemo;
+
+/// <summary>
+/// The whole app: a walk through Lisbon. Wide: the stops in a list beside the map. Narrow: the map with a strip of cards
+/// to swipe under it. The stops are picture pins, the chosen one opens a card, a control of its own, on the map.
+/// </summary>
+public class MapPage : SkiaLayer
+{
+    /// <summary>From this width on the list stands beside the map.</summary>
+    private const double WideFrom = 820;
+
+    private const double PanelWidth = 400;
+
+    private const double StripHeight = 172;
+
+    private const double StopZoom = 16.4;
+
+    private readonly StopCard[] _cards = new StopCard[Walk.Stops.Length];
+
+    private SkiaMap _map;
+
+    private SkiaLayer _panel;
+
+    private SkiaLayer _tools;
+
+    private SkiaScroll _list;
+
+    private SkiaCarousel _strip;
+
+    /// <summary>The control on the map: the way in at the first stop, or the card of the chosen one.</summary>
+    private SkiaControl _callout;
+
+    private bool? _wide;
+
+    /// <summary>Room around the route for its pins.</summary>
+    private double FitPadding => _wide == true ? 84 : 40;
+
+    private int _selected = -1;
+
+    private int _hovered = -1;
+
+    /// <param name="app">The name of the app for the map server, see <see cref="TileSource.OpenStreetMap"/>.</param>
+    public MapPage(string app)
+    {
+        VerticalOptions = LayoutOptions.Fill;
+        Children =
+        [
+            new SkiaMap(TileSource.OpenStreetMap(app))
+            {
+                AccessibilityLabel = "Map of the walk",
+                FontFamily = Look.Strong,
+                MinZoom = 11,
+            }.Assign(out _map),
+            new SkiaLayer
+            {
+                VerticalOptions = LayoutOptions.Fill,
+            }.Assign(out _panel),
+            new SkiaLayer
+            {
+                HorizontalOptions = LayoutOptions.End,
+                VerticalOptions = LayoutOptions.Start,
+                Margin = new Thickness(16),
+            }.Assign(out _tools),
+        ];
+        _map.PinTapped += (_, pin) => Select(IndexOf(pin));
+        _map.PinHovered += (_, pin) => Hover(IndexOf(pin));
+        this.OnKeyDown((_, key) =>
+        {
+            if (key == InputKey.Escape && !KeyboardManager.IsKeyHandled && _selected >= 0)
+            {
+                KeyboardManager.MarkKeyHandled(key);
+                Select(-1);
+            }
+        });
+    }
+
+    protected override void OnMeasured()
+    {
+        base.OnMeasured();
+        var width = MeasuredSize.Units.Width;
+        if (width <= 0 || float.IsInfinity(width) || _wide == width >= WideFrom)
+            return;
+
+        _wide = width >= WideFrom;
+        SafeAction(Build);
+    }
+
+    /// <summary>Everything that has colors of the day or the night, or a place that depends on the width.</summary>
+    private void Build()
+    {
+        var wide = _wide == true;
+        BackgroundColor = Look.Now.Page;
+        _map.BackgroundColor = Look.Now.Water;
+        _map.TilesColorFilter = Look.Now.Tiles;
+        _map.TilesDensity = wide ? 0 : 1.41; // street names big enough on a phone
+        _map.Margin = wide ? new Thickness(PanelWidth, 0, 0, 0) : new Thickness(0, 0, 0, StripHeight);
+
+        if (_selected < 0)
+            _map.Fit(Walk.Route, FitPadding);
+
+        Replace(_tools, BuildTools());
+        Replace(_panel, wide ? BuildList() : BuildStrip());
+        MarkCards();
+        ShowOnMap();
+    }
+
+    private static void Replace(SkiaLayer host, SkiaControl content)
+    {
+        foreach (var old in host.Views.ToArray())
+            Drop(host, old);
+
+        host.AddSubView(content);
+    }
+
+    private static void Drop(SkiaControl host, SkiaControl old)
+    {
+        var canvas = host.Superview;
+        host.RemoveSubView(old);
+        canvas?.DisposeObject(old);
+    }
+
+    #region PARTS
+
+    private SkiaControl BuildTools()
+    {
+        return new SkiaStack
+        {
+            Spacing = 10,
+            HorizontalOptions = LayoutOptions.End,
+            AccessibilityRole = Aria.RoleToolbar,
+            AccessibilityLabel = "Map tools",
+            Children =
+            [
+                new IconButton("Zoom in", Icons.Plus, () => ZoomBy(1)),
+                new IconButton("Zoom out", Icons.Minus, () => ZoomBy(-1)),
+                new IconButton("Show the whole walk", Icons.Fit, () => Select(-1)),
+                new IconButton(Look.Now.IsNight ? "Day map" : "Night map", Look.Now.IsNight ? Icons.Sun : Icons.Moon, () =>
+                {
+                    Look.Now = Look.Now.IsNight ? Look.Day : Look.Night;
+                    SafeAction(Build);
+                }),
+            ],
+        };
+    }
+
+    private SkiaControl BuildList()
+    {
+        _strip = null;
+        var rows = new List<SkiaControl>();
+        for (var i = 0; i < Walk.Stops.Length; i++)
+        {
+            if (i > 0)
+                rows.Add(Leg(Walk.Stops[i]));
+
+            var index = i;
+            rows.Add(new StopCard(i, false, () => Select(index))
+                .Assign(out _cards[i])
+                .OnHovered((_, on) => Hover(on ? index : _hovered == index ? -1 : _hovered)));
+        }
+
+        return new SkiaLayer
+        {
+            WidthRequest = PanelWidth,
+            HorizontalOptions = LayoutOptions.Start,
+            VerticalOptions = LayoutOptions.Fill,
+            BackgroundColor = Look.Now.Page,
+            Children =
+            [
+                new SkiaScroll
+                {
+                    HorizontalOptions = LayoutOptions.Fill,
+                    VerticalOptions = LayoutOptions.Fill,
+                    Content = new SkiaStack
+                    {
+                        Spacing = 0,
+                        Padding = new Thickness(24, 28, 24, 28),
+                        Children =
+                        [
+                            Title(34),
+                            Subtitle(),
+                            new ActionButton("Start the walk", () => Select(0))
+                            {
+                                HorizontalOptions = LayoutOptions.Start,
+                                Margin = new Thickness(0, 14, 0, 22),
+                            },
+                            new SkiaStack
+                            {
+                                Spacing = 0,
+                                AccessibilityRole = Aria.RoleList, // one Tab stop, the arrows walk through the cards
+                                AccessibilityLabel = "Stops",
+                                Children = rows,
+                            },
+                            new SkiaLabel("Photos from Wikimedia Commons: "
+                                          + string.Join("; ", Walk.Stops.Select((stop, i) => $"{i + 1} {stop.PhotoBy}")))
+                            {
+                                FontFamily = Look.Text,
+                                FontSize = 11,
+                                TextColor = Look.Now.Muted,
+                                Margin = new Thickness(0, 22, 0, 0),
+                            },
+                        ],
+                    },
+                }.Assign(out _list),
+            ],
+        };
+    }
+
+    private SkiaControl BuildStrip()
+    {
+        _list = null;
+        var slides = new List<SkiaControl>
+        {
+            new SkiaStack
+            {
+                Spacing = 2,
+                Padding = new Thickness(6, 8, 6, 0),
+                VerticalOptions = LayoutOptions.Fill,
+                Children =
+                [
+                    Title(28),
+                    Subtitle(),
+                    new ActionButton("Start the walk", () => Select(0))
+                    {
+                        HorizontalOptions = LayoutOptions.Start,
+                        Margin = new Thickness(0, 10, 0, 0),
+                    },
+                ],
+            },
+        };
+        for (var i = 0; i < Walk.Stops.Length; i++)
+        {
+            var index = i;
+            slides.Add(new StopCard(i, true, () => Select(index)).Assign(out _cards[i]));
+        }
+
+        var strip = new SkiaCarousel
+        {
+            SidesOffset = 22,
+            Spacing = 10,
+            Margin = new Thickness(0, 12),
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            SelectedIndex = _selected + 1,
+            Children = slides,
+        };
+        strip.SelectedIndexChanged += (_, index) => Select(index - 1);
+        _strip = strip;
+        return new SkiaLayer
+        {
+            HeightRequest = StripHeight,
+            VerticalOptions = LayoutOptions.End,
+            BackgroundColor = Look.Now.Page,
+            Children = [strip],
+        };
+    }
+
+    private static SkiaControl Title(double size)
+    {
+        return new SkiaLabel("Lisbon on foot")
+        {
+            FontFamily = Look.Display,
+            FontSize = size,
+            TextColor = Look.Now.Ink,
+            AccessibilityRole = Aria.RoleHeading,
+        };
+    }
+
+    private static SkiaControl Subtitle()
+    {
+        return new SkiaLabel(Walk.Summary)
+        {
+            FontFamily = Look.Text,
+            FontSize = 14,
+            TextColor = Look.Now.Muted,
+        };
+    }
+
+    /// <summary>The way between two cards.</summary>
+    private static SkiaControl Leg(Stop to)
+    {
+        return new SkiaLayer
+        {
+            HeightRequest = 34,
+            Children =
+            [
+                new SkiaShape
+                {
+                    WidthRequest = 3,
+                    CornerRadius = 1.5,
+                    BackgroundColor = Look.Now.Route,
+                    Margin = new Thickness(59, 5),
+                    VerticalOptions = LayoutOptions.Fill,
+                },
+                new SkiaLabel($"{to.Minutes} min walk, {to.Meters} m")
+                {
+                    FontFamily = Look.Text,
+                    FontSize = 12,
+                    TextColor = Look.Now.Muted,
+                    Margin = new Thickness(76, 0, 0, 0),
+                    VerticalOptions = LayoutOptions.Center,
+                },
+            ],
+        };
+    }
+
+    #endregion
+
+    #region CALLOUT
+
+    /// <summary>A control as a pin: it stands on its place, takes its own clicks and moves with the map.</summary>
+    private SkiaControl BuildCallout()
+    {
+        SkiaControl body = _selected < 0
+            ? new ActionButton("Start here", () => Select(0))
+            {
+                HeightRequest = 40,
+            }
+            : _wide == true ? BigCallout() : SmallCallout();
+        var start = _selected < 0;
+        var tail = new SkiaSvg
+        {
+            SvgString = start
+                ? "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 12\"><path d=\"M0 12h24L12 0z\"/></svg>"
+                : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 12\"><path d=\"M0 0h24L12 12z\"/></svg>",
+            TintColor = start ? Look.Now.Accent : Look.Now.Card,
+            WidthRequest = 24,
+            HeightRequest = 12,
+            Margin = start ? new Thickness(0, 0, 0, -1) : new Thickness(0, -1, 0, 0),
+            HorizontalOptions = LayoutOptions.Center,
+        };
+        return new SkiaStack
+        {
+            Spacing = 0,
+            HorizontalOptions = LayoutOptions.Start,
+            UseCache = SkiaCacheType.Image, // blitted while the map moves
+            Children = start ? [tail, body] : [body, tail],
+        };
+    }
+
+    private SkiaControl BigCallout()
+    {
+        var stop = Walk.Stops[_selected];
+        return Bubble(272,
+        [
+            new SkiaImage(stop.Photo)
+            {
+                Aspect = TransformAspect.AspectCover,
+                HeightRequest = 158,
+                HorizontalOptions = LayoutOptions.Fill,
+                AccessibilityRole = Aria.RoleImg,
+                AccessibilityLabel = stop.Name,
+            },
+            new SkiaLabel(stop.Name)
+            {
+                FontFamily = Look.Display,
+                FontSize = 21,
+                TextColor = Look.Now.Ink,
+                Margin = new Thickness(16, 12, 16, 0),
+            },
+            new SkiaLabel(HowFar())
+            {
+                FontFamily = Look.Text,
+                FontSize = 13,
+                TextColor = Look.Now.Muted,
+                Margin = new Thickness(16, 2, 16, 0),
+            },
+            NextButton(new Thickness(16, 12, 16, 16)),
+        ]);
+    }
+
+    private SkiaControl SmallCallout()
+    {
+        return Bubble(214,
+        [
+            new SkiaLabel(Walk.Stops[_selected].Name)
+            {
+                FontFamily = Look.Display,
+                FontSize = 17,
+                MaxLines = 1,
+                LineBreakMode = LineBreakMode.TailTruncation,
+                TextColor = Look.Now.Ink,
+                Margin = new Thickness(14, 10, 42, 0),
+            },
+            new SkiaLabel(HowFar())
+            {
+                FontFamily = Look.Text,
+                FontSize = 12,
+                TextColor = Look.Now.Muted,
+                Margin = new Thickness(14, 1, 14, 0),
+            },
+            NextButton(new Thickness(10, 8, 10, 10)),
+        ]);
+    }
+
+    private SkiaControl Bubble(double width, List<SkiaControl> content)
+    {
+        return new SkiaShape
+        {
+            WidthRequest = width,
+            CornerRadius = 16,
+            BackgroundColor = Look.Now.Card,
+            Shadows = [new SkiaShadow
+            {
+                Blur = 14,
+                Y = 4,
+                Opacity = 0.32,
+                Color = Colors.Black,
+            }],
+            Children =
+            [
+                new SkiaStack
+                {
+                    Spacing = 0,
+                    Children = content,
+                },
+                new Pressable("Close", Look.Now.Card, Look.Now.Lift(Look.Now.Card, 0.12f), () => Select(-1))
+                {
+                    Type = ShapeType.Circle,
+                    WidthRequest = 32,
+                    HeightRequest = 32,
+                    Margin = new Thickness(6),
+                    HorizontalOptions = LayoutOptions.End,
+                    Children =
+                    [
+                        new SkiaSvg
+                        {
+                            SvgString = Icons.Close,
+                            TintColor = Look.Now.Ink,
+                            WidthRequest = 16,
+                            HeightRequest = 16,
+                            HorizontalOptions = LayoutOptions.Center,
+                            VerticalOptions = LayoutOptions.Center,
+                        },
+                    ],
+                },
+            ],
+        };
+    }
+
+    private SkiaControl NextButton(Thickness margin)
+    {
+        var last = _selected == Walk.Stops.Length - 1;
+        return new ActionButton(last ? "See the whole walk" : "Next stop", () => Select(last ? -1 : _selected + 1))
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            Margin = margin,
+        };
+    }
+
+    private string HowFar()
+    {
+        var stop = Walk.Stops[_selected];
+        return _selected == 0
+            ? $"Stop 1 of {Walk.Stops.Length}"
+            : $"Stop {_selected + 1} of {Walk.Stops.Length}, {stop.Minutes} min walk";
+    }
+
+    #endregion
+
+    private static int IndexOf(MapPin pin) => pin?.Id == null ? -1 : Array.FindIndex(Walk.Stops, stop => stop.Key == pin.Id);
+
+    /// <summary>Opens a stop, -1 = the whole walk.</summary>
+    private void Select(int index)
+    {
+        var changed = index != _selected;
+        _selected = index;
+        if (changed)
+        {
+            MarkCards();
+            if (_strip != null)
+                _strip.SelectedIndex = index + 1;
+
+            ShowOnMap();
+        }
+
+        if (index < 0)
+            FlyToAll();
+        else
+            FlyToStop(Walk.Stops[index]);
+    }
+
+    /// <summary>The mouse over a card lifts its pin, over a pin too.</summary>
+    private void Hover(int index)
+    {
+        if (index == _hovered)
+            return;
+
+        _hovered = index;
+        ShowPins();
+    }
+
+    private void MarkCards()
+    {
+        for (var i = 0; i < _cards.Length; i++)
+            _cards[i].IsSelected = i == _selected;
+
+        if (_list != null && _selected >= 0 && _cards[_selected].DrawingRect.Height > 0)
+            Reveal(_cards[_selected]);
+    }
+
+    private void Reveal(StopCard card)
+    {
+        var scale = RenderingScale;
+        var top = (card.DrawingRect.Top - _list.DrawingRect.Top) / scale;
+        var bottom = (card.DrawingRect.Bottom - _list.DrawingRect.Top) / scale;
+        var height = _list.DrawingRect.Height / scale;
+        var move = bottom > height - 48 ? height - 48 - bottom : top < 24 ? 24 - top : 0;
+        if (move != 0)
+            _list.ScrollTo(_list.ViewportOffsetX, _list.ViewportOffsetY + move, 300, true);
+    }
+
+    /// <summary>The route with the way to the next stop in the accent color, and the pins.</summary>
+    private void ShowOnMap()
+    {
+        var layers = new List<MapLayer>
+        {
+            new MapPolyline(Walk.Route, Look.Now.RouteEdge, 9),
+            new MapPolyline(Walk.Route, Look.Now.Route, 5),
+        };
+        if (_selected >= 0 && _selected < Walk.Legs.Length)
+            layers.Add(new MapPolyline(Walk.Legs[_selected], Look.Now.Accent, 5));
+
+        _map.Layers = layers;
+
+        var old = _callout;
+        _callout = BuildCallout();
+        ShowPins();
+        if (old != null)
+            Superview?.DisposeObject(old);
+    }
+
+    private void ShowPins()
+    {
+        var pins = new List<MapPin>();
+        for (var i = 0; i < Walk.Stops.Length; i++)
+        {
+            var stop = Walk.Stops[i];
+            if (i == _selected)
+                continue; // its card stands there
+
+            var size = (_wide == true ? 1 : 0.8) * (i == _hovered ? 1.2 : 1);
+            pins.Add(new MapPin(stop.Latitude, stop.Longitude)
+            {
+                Id = stop.Key,
+                Address = stop.About,
+                Label = i == _hovered ? stop.Name : null,
+                ZIndex = i == _hovered ? 2 : 0,
+                Icon = new PinIcon(stop.Pin, 60 * size, 72 * size)
+                {
+                    Anchor = (0.5, 192 / 216.0), // the tip, the shadow goes on under it
+                },
+            });
+        }
+
+        var at = Walk.Stops[Math.Max(0, _selected)];
+        pins.Add(new MapPin(at.Latitude, at.Longitude)
+        {
+            View = _callout,
+            // the way in hangs under the first stop: its picture and the route stay free
+            ViewAnchor = _selected < 0 ? (0.5, -0.12) : (0.5, 1),
+            ZIndex = 1,
+        });
+        _map.Pins = pins;
+    }
+
+    #region VIEW
+
+    private void ZoomBy(double levels)
+    {
+        var (latitude, longitude) = _map.Center;
+        _map.FlyTo(latitude, longitude, _map.Zoom + levels);
+    }
+
+    /// <summary>The place low in the view: its card stands over it.</summary>
+    private void FlyToStop(Stop stop)
+    {
+        var zoom = Math.Max(StopZoom, Math.Min(_map.Zoom, 18));
+        var metersInPoint = 156543.03 * Math.Cos(stop.Latitude * Math.PI / 180) / Math.Pow(2, zoom);
+        var up = _wide == true ? 130 : 56;
+        _map.FlyTo(stop.Latitude + up * metersInPoint / 111320, stop.Longitude, zoom);
+    }
+
+    private void FlyToAll()
+    {
+        var (from, fromZoom) = (_map.Center, _map.Zoom);
+        _map.Fit(Walk.Route, FitPadding);
+        var (to, toZoom) = (_map.Center, _map.Zoom);
+        _map.Center = from;
+        _map.Zoom = fromZoom;
+        _map.FlyTo(to.Latitude, to.Longitude, toZoom);
+    }
+
+    #endregion
+}

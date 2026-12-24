@@ -65,6 +65,9 @@
     <Project Path="Maui/Samples/HelloMaui/HelloMaui.csproj">
       <Deploy Solution="Debug|Any CPU" />
     </Project>
+    <Project Path="Maui/Samples/MapsDemoMaui/MapsDemoMaui.csproj">
+      <Deploy Solution="Debug|Any CPU" />
+    </Project>
     <Project Path="Maui/Samples/MauiPong/MauiPong.csproj">
       <Deploy Solution="Debug|Any CPU" />
     </Project>
@@ -88,10 +91,12 @@
   </Folder>
   <Folder Name="/Samples/Shared/">
     <Project Path="Shared/Samples/Add3dGallery.Shared/Add3dGallery.Shared.shproj" />
+    <Project Path="Shared/Samples/MapsDemo.Shared/MapsDemo.Shared.shproj" />
     <Project Path="Shared/Samples/Pong.Shared/Pong.Shared.shproj" />
   </Folder>
   <Folder Name="/Samples/Wasm/">
     <Project Path="Wasm/Samples/Add3dGalleryWeb/Add3dGalleryWeb.csproj" />
+    <Project Path="Wasm/Samples/MapsDemoWeb/MapsDemoWeb.csproj" />
     <Project Path="Wasm/Samples/PongWeb/PongWeb.csproj" />
   </Folder>
   <Folder Name="/Samples/WPF/">

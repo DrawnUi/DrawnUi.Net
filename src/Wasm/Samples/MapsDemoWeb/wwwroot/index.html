@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lisbon on foot: a map drawn with DrawnUI for .NET</title>
+    <meta name="description" content="Walk through Lisbon on an interactive map: seven sights, picture pins, a route on real streets. Drawn in .NET WebAssembly with DrawnUI.">
+    <meta name="theme-color" content="#FBF8F3">
+    <link rel="icon" href="favicon.ico">
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #FBF8F3; }
+        #drawnui-canvas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none;
+                          -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+        .loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+                  justify-content: center; gap: 18px; background: #FBF8F3; color: #1E2A3A; transition: opacity 0.35s; }
+        .loader.done { opacity: 0; pointer-events: none; }
+        .loader-title { font: 38px Georgia, serif; }
+        .loader-bar { width: min(240px, 60vw); height: 4px; border-radius: 2px; overflow: hidden; background: #E6DFD3; }
+        .loader-fill { height: 100%; width: var(--load-percentage, 0%); transition: width 0.2s; background: #C8472B; }
+    </style>
+</head>
+<body>
+    <canvas id="drawnui-canvas"></canvas>
+    <div class="loader" role="progressbar" aria-label="Loading the map" aria-valuemin="0" aria-valuemax="100">
+        <div class="loader-title">Lisbon on foot</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+    <script>
+        // no browser menu over the map
+        document.getElementById("drawnui-canvas").addEventListener("contextmenu", e => e.preventDefault(), { capture: true });
+        window.mapsLoaderProgress = (loaded, total) => {
+            const loader = document.querySelector(".loader");
+            if (!loader || !total) return;
+            const percent = Math.min(100, (loaded / total) * 100);
+            loader.style.setProperty("--load-percentage", `${percent}%`);
+            loader.setAttribute("aria-valuenow", String(Math.round(percent)));
+        };
+        window.mapsLoaderDone = () => {
+            const loader = document.querySelector(".loader");
+            if (!loader) return;
+            loader.classList.add("done");
+            setTimeout(() => loader.remove(), 400);
+        };
+    </script>
+    <!-- filled at build with each script's fingerprinted name: a deploy never runs an old cached copy -->
+    <script type="importmap"></script>
+    <script type="module">import "./main.js";</script>
+</body>
+</html>
