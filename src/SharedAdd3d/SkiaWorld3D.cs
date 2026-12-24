@@ -213,18 +213,12 @@ public class SkiaWorld3D : SkiaControl
     bool reportedUnavailable;
 #endif
 #if ANDROID || IOS || MACCATALYST
-    bool saidNoView;
+    readonly MissingView3D missing = new();
 
-    /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: this frame is skipped, the next one asked for.</summary>
+    /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: this frame is skipped, another one asked for.</summary>
     SKImage? NoView()
     {
-        if (!saidNoView)
-        {
-            saidNoView = true;
-            Super.Log("[SkiaWorld3D] the canvas has no platform view yet: 3D frame skipped, asking for another one");
-        }
-
-        Update();
+        missing.AskAgain(this);
         return null;
     }
 #endif

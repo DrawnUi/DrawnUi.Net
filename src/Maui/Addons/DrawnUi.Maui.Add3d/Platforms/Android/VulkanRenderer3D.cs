@@ -486,7 +486,7 @@ internal sealed unsafe class VulkanRenderer3D
         if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SkiaVulkanTextureView view
             || view.VkDevice is var device && device == IntPtr.Zero)
         {
-            target.NoView();
+            target.NoView = true;
             return null;
         }
 
