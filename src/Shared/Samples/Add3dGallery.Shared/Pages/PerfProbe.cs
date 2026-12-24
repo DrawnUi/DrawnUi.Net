@@ -44,7 +44,7 @@ public static class PerfProbe
         // ambient occlusion on, as the field's Ambient occlusion button turns it on
         if (_mode == "mobsao")
             page.SetAmbientOcclusion(true);
-        Tasks.StartDelayed(TimeSpan.FromMilliseconds(1500), Attach);
+        Later(TimeSpan.FromMilliseconds(1500), Attach);
     }
 
     /// <summary>
@@ -64,7 +64,7 @@ public static class PerfProbe
             {
                 root.ProbeShow(1);
                 Console.WriteLine($"[tour] step {step} boss");
-                Tasks.StartDelayed(TimeSpan.FromSeconds(3), () =>
+                Later(TimeSpan.FromSeconds(3), () =>
                 {
                     root.ProbeShow(0);
                     Console.WriteLine($"[tour] step {step + 1} end");
@@ -74,14 +74,31 @@ public static class PerfProbe
         }
         Console.WriteLine($"[tour] step {step} {at}");
         if (at != "end")
-            Tasks.StartDelayed(TimeSpan.FromSeconds(3), () => Tour(step + 1));
+            Later(TimeSpan.FromSeconds(3), () => Tour(step + 1));
     }
+
+    /// <summary>
+    /// Runs a step of the probe after <paramref name="delay"/> on the main thread, as a visitor's tap would: pages changed
+    /// from a pool thread race the app's own property changes. A step that throws says so.
+    /// </summary>
+    static void Later(TimeSpan delay, Action step) =>
+        Tasks.StartDelayed(delay, () => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            try
+            {
+                step();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"[perf] {_mode}: ERROR, a probe step failed: {e}");
+            }
+        }));
 
     static void Attach()
     {
         if (_page.Superview is not DrawnView canvas)
         {
-            Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), Attach);
+            Later(TimeSpan.FromMilliseconds(500), Attach);
             return;
         }
         _canvas = canvas;
@@ -114,13 +131,13 @@ public static class PerfProbe
             {
                 if (!scenes.ProbeReady)
                 {
-                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), Wait);
+                    Later(TimeSpan.FromMilliseconds(500), Wait);
                     return;
                 }
                 if (first != "sunset" && _mode == "cityplussunset")
                 {
                     first = "sunset";
-                    Tasks.StartDelayed(TimeSpan.FromSeconds(2), () =>
+                    Later(TimeSpan.FromSeconds(2), () =>
                     {
                         scenes.ProbeShow("sunset");
                         Wait();
@@ -154,7 +171,7 @@ public static class PerfProbe
         if (_mode is "scroll" or "list")
             new ActionOnTickAnimator(_page, _ => _canvas.Update()).Start();
         // a page at rest is right to draw nothing: say so instead of waiting for frames that never come
-        Tasks.StartDelayed(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
+        Later(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
         {
             if (_count == 0)
                 Console.WriteLine($"[perf] {_mode}: frames 0, nothing drew in {MeasureSeconds} s");
@@ -191,13 +208,13 @@ public static class PerfProbe
             {
                 _page.ProbeTapCity(taps);
                 taps++;
-                Tasks.StartDelayed(TimeSpan.FromMilliseconds(700), Next);
+                Later(TimeSpan.FromMilliseconds(700), Next);
                 return;
             }
             frames.Clear();
             start = Stopwatch.GetTimestamp();
             measuring = true;
-            Tasks.StartDelayed(TimeSpan.FromSeconds(2), () =>
+            Later(TimeSpan.FromSeconds(2), () =>
             {
                 measuring = false;
                 var f = frames.ToArray();
@@ -208,7 +225,7 @@ public static class PerfProbe
                 Next();
             });
         }
-        Tasks.StartDelayed(TimeSpan.FromSeconds(2), Next);
+        Later(TimeSpan.FromSeconds(2), Next);
     }
 
     static void OnWillDraw(object sender, SkiaDrawingContext ctx)
