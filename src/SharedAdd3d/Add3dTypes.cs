@@ -1283,6 +1283,35 @@ internal sealed class Before3D
     }
 }
 
+/// <summary>A 3D control whose canvas has no view to draw on yet: said once in the log, then tried again.</summary>
+internal sealed class MissingView3D
+{
+    const int RetryMs = 100;
+    bool _said;
+    volatile bool _waiting;
+
+    /// <summary>The control painted while its canvas had no platform view (or no GPU device yet): another frame, soon but not
+    /// at the display's rate, in case the view never comes.</summary>
+    public void AskAgain(DrawnUi.Draw.SkiaControl control)
+    {
+        if (!_said)
+        {
+            _said = true;
+            DrawnUi.Draw.Super.Log($"[{control.GetType().Name}] the canvas has no platform view yet: 3D frame skipped, asking for another one");
+        }
+
+        if (_waiting)
+            return;
+
+        _waiting = true;
+        System.Threading.Tasks.Task.Delay(RetryMs).ContinueWith(_ =>
+        {
+            _waiting = false;
+            control.Update();
+        });
+    }
+}
+
 /// <summary>A control's frame: the texture it draws into with its depth buffer, and the image Skia shows of it.</summary>
 internal sealed class RenderTarget
 {
@@ -1306,21 +1335,9 @@ internal sealed class RenderTarget
     public object Native;
     public int Width, Height;
     public SkiaSharp.SKImage Image;
-    /// <summary>The last frame was skipped for a reason that passes (<see cref="NoView"/>): the control asks for another one.</summary>
-    public bool Retry;
-    bool _saidNoView;
-
-    /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: skipped, tried again on the next frame.</summary>
-    public void NoView()
-    {
-        Retry = true;
-        if (_saidNoView)
-            return;
-
-        _saidNoView = true;
-        DrawnUi.Draw.Super.Log("[SkiaModel3D] the canvas has no platform view yet: 3D frame skipped, asking for another one");
-    }
-
+    /// <summary>The last frame was skipped, the canvas had no platform view (or no GPU device yet): the control asks for another one.</summary>
+    public bool NoView;
+    public readonly MissingView3D Missing = new();
     /// <summary>GL, with shadows: per casting light, a frame and its depth texture, their side, and what they show (null = to draw).</summary>
     public uint[] ShadowFrames, ShadowDepths;
     public int ShadowMapSize;

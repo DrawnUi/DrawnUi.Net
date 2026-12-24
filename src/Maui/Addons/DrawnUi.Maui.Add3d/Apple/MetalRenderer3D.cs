@@ -453,7 +453,7 @@ internal sealed unsafe class MetalRenderer3D
         if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view
             || view.Device is not { } device || view.Queue is not { } queue)
         {
-            target.NoView();
+            target.NoView = true;
             return null;
         }
 
