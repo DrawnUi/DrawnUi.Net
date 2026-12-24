@@ -8393,6 +8393,8 @@ namespace DrawnUi.Draw
             if (IsDisposed || IsDisposing)
                 return;
 
+            _contentPaintedAt = ctx.Destination.Location;
+
             if (!DisableEffects && VisualEffects.Count > 0)
             {
                 PaintWithVisualEffects(ctx);

@@ -171,6 +171,9 @@ public partial class SkiaLayout
             // built in a list kept between draws; published as a copy only when it differs from the last frame's
             var tree = RentRenderTreeBuilder();
 
+            // the changes this draw covers are in DirtyChildrenInternal: a later record redraws only what changes from now on
+            ClearDirtyChildren();
+
             var cellIndex = 0;
             foreach (var child in cells)
             {
