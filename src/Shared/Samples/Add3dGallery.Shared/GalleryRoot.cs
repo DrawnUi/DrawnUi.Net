@@ -166,9 +166,10 @@ public class GalleryRoot : SkiaLayer
         return scenes;
     }
 
-    /// <summary>Shows one screen; the hidden one asks for no frames.</summary>
+    /// <summary>Shows one screen, then hides the others (they ask for no frames): a step that fails never leaves the page empty.</summary>
     void Show(int index)
     {
+        _pages[index].IsVisible = true;
         for (var i = 0; i < _pages.Length; i++)
         {
             _pages[i].IsVisible = i == index;

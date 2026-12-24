@@ -86,13 +86,15 @@ public partial class ShadersPage : SkiaLayer
     {
         if (_shown == index)
             return;
-        _shown = index;
+        // the new screen first, then the others go: a step that fails never leaves the page empty
+        var next = _screens[index];
+        if (next.Screen.Content == null)
+            next.Load();
+        next.Screen.IsVisible = true;
         for (var i = 0; i < _screens.Count; i++)
         {
-            var (_, screen, tab, camera, load) = _screens[i];
+            var (_, screen, tab, camera, _) = _screens[i];
             var on = i == index;
-            if (on && screen.Content == null)
-                load();
             screen.IsVisible = on;
             tab.Fill = on ? Theme.Accent : Theme.Quiet;
             tab.AccessibilityIsPressed = on;
@@ -101,6 +103,8 @@ public partial class ShadersPage : SkiaLayer
             else
                 camera.Stop();
         }
+
+        _shown = index;
     }
 
     /// <summary>For <see cref="PerfProbe"/>: shows the screen called <paramref name="name"/> (any case).</summary>
