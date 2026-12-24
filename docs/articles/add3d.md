@@ -532,7 +532,7 @@ Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with
 
 Coming in the Add3D alpha. Models exported with compression load as they are, so a scene comes down faster.
 
-Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download, nothing to add.
+Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download, nothing to add. In a .NET browser app they need the native 3D library: add `<Add3DEnableWorld>true</Add3DEnableWorld>` to the app project. The KTX2 package below sets it for you.
 
 Compressed textures (KTX2 / Basis) are optional, so only apps that use them carry them. They add about 0.5 MB to the download on Windows, Android and the browser.
 
