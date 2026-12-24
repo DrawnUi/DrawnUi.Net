@@ -513,7 +513,7 @@ Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with
 
 - **Glossy top coat**: `set_material_clearcoat(name, Some((strength, roughness)))` (Rust), `SetMaterialClearcoat` (.NET). Values 0..1, strength 0 = off, `None` restores the glTF values. Reads `KHR_materials_clearcoat` factors, no clearcoat maps.
 - **Brushed metal**: anisotropy strength and rotation (radians), `SetMaterialAnisotropy` in .NET. No maps.
-- **Glass**: `set_material_transmission(material, Some((amount, ior, thickness)))`, `SetMaterialTransmission` in .NET; reads `KHR_materials_transmission`, `KHR_materials_ior` and volume thickness. It refracts what is behind on screen, rough glass blurs it; glass seen through glass is not modeled. OpenGL and WebGL2.
+- **Glass**: `set_material_transmission(material, Some((amount, ior, thickness)))`, `SetMaterialTransmission` in .NET; reads `KHR_materials_transmission`, `KHR_materials_ior` and volume thickness. It refracts what is behind on screen, rough glass blurs it; glass seen through glass is not modeled. OpenGL and WebGL2; in .NET also Vulkan on Android and Metal on iPhone.
 - **Vertex colors**: glTF `COLOR_0` multiplies the base color. Custom SkSL color slots ignore it.
 - **Product finishes**: glTF `KHR_materials_variants`: Rust `GltfAsset3D::variant_names` and `resolve_variant`; .NET `SkiaModel3D.VariantNames`, a constructor taking the variant name, and `SkiaScene3D.Model` overloads with a variant.
 - **Texture placement**: `KHR_texture_transform` per PBR map, Rust and .NET. Maps on different UV sets: OpenGL and WebGL2.
@@ -561,7 +561,7 @@ KTX2 reads 2D ETC1S and UASTC LDR textures with sides in multiples of 4, up to 8
 ### Animation
 
 - **Curved keyframes**: glTF `CUBICSPLINE` for translation, rotation and scale.
-- **Shape blends (morph targets)**: resting weights are applied on load; animated weights play on the GPU, up to 8 targets per mesh, before skinning.
+- **Shape blends (morph targets)**: resting weights are applied on load; animated weights play on the GPU, up to 8 targets per mesh, before skinning. In .NET they also play on Vulkan on Android.
 - **Freeze a moment**: `pose_at(clip, seconds)` on a model, `pose_at(object, clip, seconds)` on a scene: the main clip holds that time while other layers keep playing. `PoseAt` in .NET.
 
 ### Fewer draws
