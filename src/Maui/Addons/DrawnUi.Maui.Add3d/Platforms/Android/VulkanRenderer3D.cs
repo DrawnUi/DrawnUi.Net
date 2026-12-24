@@ -231,6 +231,8 @@ internal sealed unsafe class VulkanRenderer3D
         public int Pick;
         public bool Blend;
         public uint Cull;
+        /// <summary>In a mirror floor's view: its triangles are turned.</summary>
+        public bool Mirrored;
         public uint VsOffset, FsOffset, JointsOffset, DrawOffset;
         public int TexStart, TexCount;
         public GpuModel Model;
@@ -617,7 +619,8 @@ internal sealed unsafe class VulkanRenderer3D
             if (!_hdr && s.WantsPost && !_saidNoHdr)
             {
                 _saidNoHdr = true;
-                Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom, motion blur and ambient occlusion are off");
+                if (Add3dSettings.LogEnabled)
+                    Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom, motion blur and ambient occlusion are off");
             }
             if (hdr && PostPrograms() == null)
             {
@@ -1201,7 +1204,8 @@ internal sealed unsafe class VulkanRenderer3D
             }
             catch (Exception e)
             {
-                Super.Log($"[SkiaModel3D] pipeline cache: {e.Message}");
+                if (Add3dSettings.LogEnabled)
+                    Super.Log($"[SkiaModel3D] pipeline cache: {e.Message}");
             }
         }
     }
@@ -1215,7 +1219,7 @@ internal sealed unsafe class VulkanRenderer3D
         var (vs, fs, _) = Programs3D.SlotTexts(slots);
         if (!mirror)
             fs = fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
-        program = Build(vs, fs, slots[Slot.Alpha] != null, 0);
+        program = Build(vs, fs, slots[Slot.Alpha] != null, 0, mirror);
         programs[slots] = program;
         return program;
     }
@@ -1250,7 +1254,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 a pass after the scene into a level, 3 the last
     /// one into the control's image.
     /// </summary>
-    Program Build(string vs, string fs, bool blend, int prebuild)
+    Program Build(string vs, string fs, bool blend, int prebuild, bool mirror = false)
     {
         var program = new Program { Blend = blend };
         var device = _device;
@@ -1287,6 +1291,9 @@ internal sealed unsafe class VulkanRenderer3D
                     foreach (var b in new[] { false, true })
                         foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
                             Pipeline(program, 0, s, b, cull);
+                    if (mirror)
+                        foreach (var b in new[] { false, true })
+                            Pipeline(program, 0, s, b, CULL_MODE_BACK_BIT, 0, true);
                     if (Prepass)
                         foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
                             Pipeline(program, 7, s, false, cull);
@@ -1374,16 +1381,17 @@ internal sealed unsafe class VulkanRenderer3D
         }.Any(a => a.InVs || a.InFs);
     }
 
-    static int PipelineKey(int kind, uint samples, bool blend, uint cull, int target) => kind | (int)samples << 3 | (blend ? 1 << 6 : 0) | (int)cull << 7 | target << 9;
+    static int PipelineKey(int kind, uint samples, bool blend, uint cull, int target, bool mirrored) => kind | (int)samples << 3 | (blend ? 1 << 6 : 0) | (int)cull << 7 | target << 9 | (mirrored ? 1 << 11 : 0);
 
     /// <summary>
     /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick, 4 a pass after
     /// the scene into a half-float level, 5 the last one into the control's image) at a sample count, blended or not,
     /// with a cull mode, into the scene's <paramref name="target"/> (<see cref="ScenePass"/>): made the first time it is asked for.
+    /// <paramref name="mirrored"/>: a mirror floor's view, which turns the triangles.
     /// </summary>
-    ulong Pipeline(Program program, int kind, uint samples, bool blend, uint cull, int target = 0)
+    ulong Pipeline(Program program, int kind, uint samples, bool blend, uint cull, int target = 0, bool mirrored = false)
     {
-        var key = PipelineKey(kind, samples, blend, cull, target);
+        var key = PipelineKey(kind, samples, blend, cull, target, mirrored);
         lock (program.Pipelines)
             if (program.Pipelines.TryGetValue(key, out var made))
                 return made;
@@ -1431,10 +1439,10 @@ internal sealed unsafe class VulkanRenderer3D
         var viewport = new PipelineViewportStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO, viewportCount = 1, scissorCount = 1 };
         var shadow = kind == 1;
         // The image keeps GL's row order (shown bottom-left first), so GL's counter-clockwise front faces are clockwise
-        // in Vulkan's framebuffer space. A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
+        // in Vulkan's framebuffer space (counter-clockwise in a mirror floor's view: the shaders light the side they are told is the front). A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
         var raster = new PipelineRasterizationStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO, cullMode = cull, frontFace = FRONT_FACE_CLOCKWISE, lineWidth = 1,
+            sType = STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO, cullMode = cull, frontFace = mirrored ? FRONT_FACE_COUNTER_CLOCKWISE : FRONT_FACE_CLOCKWISE, lineWidth = 1,
             depthBiasEnable = shadow ? 1u : 0u, depthBiasConstantFactor = 4, depthBiasSlopeFactor = 1.5f,
         };
         var multisample = new PipelineMultisampleStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO, rasterizationSamples = shadow || post ? 1 : samples };
@@ -2187,7 +2195,9 @@ internal sealed unsafe class VulkanRenderer3D
             _timeSums[0] += (stamps[slot.Stamped - 1] - stamps[0]) * Tick;
             if (++_timeFrames == 60)
             {
-                DrawnUi.Draw.Super.Log($"[Add3d gputimes] {(_tickNs > 0 ? "ms" : "k ticks")}: total {_timeSums[0] / 60:0.00} | shadows {_timeSums[1] / 60:0.00} | scene {_timeSums[2] / 60:0.00} | after {_timeSums[3] / 60:0.00}");
+                if (Add3dSettings.LogEnabled)
+                    DrawnUi.Draw.Super.Log($"[Add3d gputimes] {(_tickNs > 0 ? "ms" : "k ticks")}: total {_timeSums[0] / 60:0.00} | shadows {_timeSums[1] / 60:0.00} | scene {_timeSums[2] / 60:0.00} | after {_timeSums[3] / 60:0.00}");
+
                 Array.Clear(_timeSums);
                 _timeFrames = 0;
             }
@@ -3136,11 +3146,10 @@ internal sealed unsafe class VulkanRenderer3D
                     Put(vs, fs, dr, program.PickId, (float)_pickSurfaces.Count);
                 }
                 var picking = view.Pick is 1 or 2;
-                // The mirror's views turn the triangles' winding: the other side is culled.
-                var cull = !view.Outline && (material?.DoubleSided ?? false) ? CULL_MODE_NONE : view.Outline != (view.Mirror != null) ? CULL_MODE_FRONT_BIT : CULL_MODE_BACK_BIT;
+                var cull = !view.Outline && (material?.DoubleSided ?? false) ? CULL_MODE_NONE : view.Outline ? CULL_MODE_FRONT_BIT : CULL_MODE_BACK_BIT;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, Mirrored = view.Mirror != null, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
                     Stream = item.Batch?.Stream,
                     Instances = item.Batch == null ? _oneRow : 0, Copies = (uint)(item.Batch?.Count ?? 1),
@@ -3386,7 +3395,7 @@ internal sealed unsafe class VulkanRenderer3D
             if (d.Map != map || d.Pick != pick)
                 continue;
             var frame = d.Kind is not (1 or 3);
-            var pipeline = Pipeline(d.Program, d.Kind, frame ? samples : 1, d.Blend, d.Cull, frame ? target : 0);
+            var pipeline = Pipeline(d.Program, d.Kind, frame ? samples : 1, d.Blend, d.Cull, frame ? target : 0, d.Mirrored);
             if (pipeline == 0)
                 continue;
             if (pipeline != bound)

@@ -182,7 +182,9 @@ internal sealed unsafe partial class Renderer3D
         Gl.glEnable(DEPTH_TEST);
         if (complete)
             return (mirror, rough);
-        Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; the environment is filtered on the CPU");
+        if (Add3dSettings.LogEnabled)
+            Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; the environment is filtered on the CPU");
+
         _noHalfFloat = true;
         Gl.glDeleteTextures(1, &mirror);
         Gl.glDeleteTextures(1, &rough);
@@ -367,7 +369,9 @@ internal sealed unsafe partial class Renderer3D
         t.Post = post;
         if (!complete)
         {
-            Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom is off");
+            if (Add3dSettings.LogEnabled)
+                Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom is off");
+
             _noHalfFloat = true;
             FreePost(t);
             return null;

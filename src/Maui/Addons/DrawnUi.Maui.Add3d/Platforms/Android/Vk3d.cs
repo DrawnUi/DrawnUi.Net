@@ -120,7 +120,7 @@ internal static unsafe class Vk3d
     public const uint SHADER_STAGE_FRAGMENT_BIT = 0x10;
 
     public const uint CULL_MODE_NONE = 0, CULL_MODE_FRONT_BIT = 1, CULL_MODE_BACK_BIT = 2;
-    public const uint FRONT_FACE_CLOCKWISE = 1;
+    public const uint FRONT_FACE_COUNTER_CLOCKWISE = 0, FRONT_FACE_CLOCKWISE = 1;
     public const uint COMPARE_OP_LESS = 1;
     public const uint BLEND_FACTOR_ONE = 1, BLEND_FACTOR_ONE_MINUS_SRC_ALPHA = 7, BLEND_FACTOR_ONE_MINUS_DST_ALPHA = 9;
     public const uint BLEND_OP_ADD = 0;

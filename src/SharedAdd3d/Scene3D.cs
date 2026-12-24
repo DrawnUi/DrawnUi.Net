@@ -211,7 +211,9 @@ internal sealed partial class Scene3D
         var s = Skins[skin];
         if (s.Joints.Length <= cap || !TooManyJoints.TryAdd(s, null))
             return false;
-        DrawnUi.Draw.Super.Log($"[SkiaModel3D] {Name} has a skin of {s.Joints.Length} joints, this GPU moves {cap}: the joints past them stay at rest");
+        if (Add3dSettings.LogEnabled)
+            DrawnUi.Draw.Super.Log($"[SkiaModel3D] {Name} has a skin of {s.Joints.Length} joints, this GPU moves {cap}: the joints past them stay at rest");
+
         return true;
     }
     /// <summary>The scene's box at rest.</summary>

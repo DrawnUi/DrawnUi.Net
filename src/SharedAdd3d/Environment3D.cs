@@ -37,7 +37,8 @@ public sealed class EnvironmentImage
             try
             {
                 data = EnvReader.Read(bytes, Math.Max(16, maxWidth), id, !EnvReader.OnGpu);
-                Super.Log($"[SkiaModel3D] environment {data.Levels[0].W}x{data.Levels[0].H} ready in {clock.ElapsedMilliseconds} ms");
+                if (Add3dSettings.LogEnabled)
+                    Super.Log($"[SkiaModel3D] environment {data.Levels[0].W}x{data.Levels[0].H} ready in {clock.ElapsedMilliseconds} ms");
             }
             catch (Exception e)
             {

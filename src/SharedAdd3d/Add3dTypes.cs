@@ -284,6 +284,12 @@ public enum ShadowQuality3D
 /// <summary>Settings shared by every 3D control of the app.</summary>
 public static class Add3dSettings
 {
+    /// <summary>
+    /// Writes the 3D details to the log: a view that is not ready yet, load times, what this GPU cannot do. False by default.
+    /// Real failures (3D cannot start, a shader fails, a file cannot be read) are logged either way.
+    /// </summary>
+    public static bool LogEnabled;
+
 #if ANDROID || IOS
     static ShadowQuality3D _shadows = ShadowQuality3D.Blob;
 #else
@@ -827,7 +833,7 @@ internal static class Math3D
 
     /// <summary>
     /// How many of a slot's images get a texture unit on GL: as many as fit in <paramref name="childUnits"/> with the
-    /// empty unit and, when a slot reads iMaterialImage, its unit. The others read the empty unit, said once in the log.
+    /// empty unit and, when a slot reads iMaterialImage, its unit. The others read the empty unit, said once in the log (<see cref="Add3dSettings.LogEnabled"/>).
     /// </summary>
     internal static uint ChildImages(int images, bool readsMaterial, uint childUnits)
     {
@@ -835,7 +841,8 @@ internal static class Math3D
         if (images > fit && !_saidImages)
         {
             _saidImages = true;
-            Super.Log($"[SkiaModel3D] a shader slot reads {images} images; {fit} fit with OpenGL (iMaterialImage takes one), the others read nothing");
+            if (Add3dSettings.LogEnabled)
+                Super.Log($"[SkiaModel3D] a shader slot reads {images} images; {fit} fit with OpenGL (iMaterialImage takes one), the others read nothing");
         }
         return Math.Min((uint)images, fit);
     }
@@ -1286,7 +1293,7 @@ internal sealed class Before3D
     }
 }
 
-/// <summary>A 3D control whose canvas has no view to draw on yet: said once in the log, then tried again.</summary>
+/// <summary>A 3D control whose canvas has no view to draw on yet: said once in the log (<see cref="Add3dSettings.LogEnabled"/>), then tried again.</summary>
 internal sealed class MissingView3D
 {
     const int RetryMs = 100;
@@ -1300,7 +1307,8 @@ internal sealed class MissingView3D
         if (!_said)
         {
             _said = true;
-            DrawnUi.Draw.Super.Log($"[{control.GetType().Name}] the canvas has no platform view yet: 3D frame skipped, asking for another one");
+            if (Add3dSettings.LogEnabled)
+                DrawnUi.Draw.Super.Log($"[{control.GetType().Name}] the canvas has no platform view yet: 3D frame skipped, asking for another one");
         }
 
         if (_waiting)

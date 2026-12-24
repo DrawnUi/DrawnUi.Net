@@ -169,7 +169,7 @@ public partial class SkiaModel3D
             _particles = value;
             if (value == null)
                 Array.Clear(_builtParticles);
-            if (value is { OverMax: true })
+            if (value is { OverMax: true } && Add3dSettings.LogEnabled)
                 Super.Log($"add3d: particles of more than {Particles3D.MaxKinds} kinds on one control, {Particles3D.MaxKinds} are drawn");
             _ = Surface;
             Changed();

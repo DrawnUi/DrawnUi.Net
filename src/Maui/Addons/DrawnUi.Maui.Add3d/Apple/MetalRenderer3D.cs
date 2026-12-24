@@ -277,6 +277,8 @@ internal sealed unsafe class MetalRenderer3D
         public int Pick;
         public bool Blend;
         public MTLCullMode Cull;
+        /// <summary>In a mirror floor's view: its triangles are turned.</summary>
+        public bool Mirrored;
         public uint VsOffset, FsOffset, JointsOffset, DrawOffset;
         public int TexStart, TexCount;
         public GpuModel Model;
@@ -790,7 +792,7 @@ internal sealed unsafe class MetalRenderer3D
         if (p.Archive == null || p.ArchiveUrl == null)
             return;
         lock (p.Archive)
-            if (!p.Archive.Serialize(p.ArchiveUrl, out var error))
+            if (!p.Archive.Serialize(p.ArchiveUrl, out var error) && Add3dSettings.LogEnabled)
                 Super.Log($"[SkiaModel3D] Metal pipeline cache not saved: {error?.LocalizedDescription}");
     }
 
@@ -2476,11 +2478,10 @@ internal sealed unsafe class MetalRenderer3D
                     Put(vs, fs, dr, program.PickId, (float)_pickSurfaces.Count);
                 }
                 var picking = view.Pick is 1 or 2;
-                // The mirror's views turn the triangles' winding: the other side is culled.
-                var cull = !view.Outline && (material?.DoubleSided ?? false) ? MTLCullMode.None : view.Outline != (view.Mirror != null) ? MTLCullMode.Front : MTLCullMode.Back;
+                var cull = !view.Outline && (material?.DoubleSided ?? false) ? MTLCullMode.None : view.Outline ? MTLCullMode.Front : MTLCullMode.Back;
                 _draws.Add(new DrawCall
                 {
-                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, Mirrored = view.Mirror != null, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
                     JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
                     Stream = item.Batch?.Stream,
                     Instances = item.Batch == null ? _oneRow : 0, Copies = (uint)(item.Batch?.Count ?? 1),
@@ -2633,8 +2634,9 @@ internal sealed unsafe class MetalRenderer3D
     {
         var uniforms = slotFrame.Buffer;
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
-        // clockwise here.
+        // clockwise here (counter-clockwise in a mirror floor's view: the shaders light the side they are told is the front).
         encoder.SetFrontFacingWinding(MTLWinding.Clockwise);
+        var mirrored = false;
         IMTLRenderPipelineState bound = null;
         MTLCullMode? cull = null;
         IMTLDepthStencilState depth = null;
@@ -2667,6 +2669,12 @@ internal sealed unsafe class MetalRenderer3D
                 encoder.SetDepthStencilState(state);
                 depth = state;
             }
+            if (mirrored != d.Mirrored)
+            {
+                encoder.SetFrontFacingWinding(d.Mirrored ? MTLWinding.CounterClockwise : MTLWinding.Clockwise);
+                mirrored = d.Mirrored;
+            }
+
             if (cull != d.Cull)
             {
                 encoder.SetCullMode(d.Cull);

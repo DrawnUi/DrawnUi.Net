@@ -243,7 +243,7 @@ public class SkiaWorld3D : SkiaControl
             const string message = "World3D requires accelerated Vulkan canvas on Android.";
             if (!reportedUnavailable)
             {
-                Android.Util.Log.Warn("World3D", message);
+                Super.Log($"[SkiaWorld3D] {message}");
                 reportedUnavailable = true;
             }
             if (pending != null)

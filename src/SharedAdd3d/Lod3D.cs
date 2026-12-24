@@ -55,7 +55,8 @@ internal static class Lod3D
                     }
                     catch (Exception e)
                     {
-                        DrawnUi.Draw.Super.Log($"add3d: levels of detail failed: {e.Message}");
+                        if (Add3dSettings.LogEnabled)
+                            DrawnUi.Draw.Super.Log($"add3d: levels of detail failed: {e.Message}");
                     }
             });
     }
