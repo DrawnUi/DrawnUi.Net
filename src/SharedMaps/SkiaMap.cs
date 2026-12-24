@@ -85,6 +85,8 @@ public class SkiaMap : SkiaControl
 
     private SKRect _credit;
 
+    private MapPin _hoveredPin;
+
     private bool? _isLoading;
 
     private long _retryAt;
@@ -243,6 +245,9 @@ public class SkiaMap : SkiaControl
     public event EventHandler Moved;
 
     public event EventHandler<MapPin> PinTapped;
+
+    /// <summary>The mouse came over a pin, null = it left. Give that pin a bigger icon, a label. Touch never hovers.</summary>
+    public event EventHandler<MapPin> PinHovered;
 
     /// <summary>
     /// Nothing is loading any more: true = every tile of the view is here, false = some failed (they are asked for again
@@ -646,7 +651,7 @@ public class SkiaMap : SkiaControl
                 if (picture != null)
                     canvas.DrawImage(picture, place, Shrunk);
 
-                DrawLabel(pin.Label, place.Right + 4 * scale, place.Top);
+                DrawLabel(pin.Label, place.Left - 4 * scale, place.Right + 4 * scale, place.Top);
                 continue;
             }
 
@@ -661,15 +666,19 @@ public class SkiaMap : SkiaControl
             line.StrokeWidth = 2 * scale;
             canvas.DrawCircle(dot, 8 * scale, line);
 
-            DrawLabel(pin.Label, at.X + 12 * scale, at.Y - 28 * scale);
+            DrawLabel(pin.Label, at.X - 12 * scale, at.X + 12 * scale, at.Y - 28 * scale);
         }
 
-        void DrawLabel(string text, float left, float top)
+        // on the right of the pin, on its left when it would leave the view
+        void DrawLabel(string text, float before, float after, float top)
         {
             if (string.IsNullOrEmpty(text))
                 return;
 
-            var box = SKRect.Create(left, top, font.MeasureText(text) + 10 * scale, 18 * scale);
+            var box = SKRect.Create(after, top, font.MeasureText(text) + 10 * scale, 18 * scale);
+            if (box.Right > area.Right && before - box.Width >= area.Left)
+                box.Offset(before - box.Width - after, 0);
+
             fill.Color = SKColors.White.WithAlpha(230);
             canvas.DrawRoundRect(box, 4 * scale, 4 * scale, fill);
             fill.Color = new SKColor(0x21, 0x21, 0x21);
@@ -904,8 +913,31 @@ public class SkiaMap : SkiaControl
 
     #region INPUT
 
+    // to hear that the mouse left the map
+    protected override bool ReceivesHoverByDefault => true;
+
+    public override bool OnHover(bool state)
+    {
+        if (!state)
+            HoverPin(null);
+
+        return base.OnHover(state);
+    }
+
+    private void HoverPin(MapPin pin)
+    {
+        if (_hoveredPin == pin)
+            return;
+
+        _hoveredPin = pin;
+        PinHovered?.Invoke(this, pin);
+    }
+
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
     {
+        if (args.Type == TouchActionResult.Pointer && PinHovered != null)
+            HoverPin(PinAt(FromMiddle(args.Event.Location, apply)));
+
         switch (args.Type)
         {
             case TouchActionResult.Down:

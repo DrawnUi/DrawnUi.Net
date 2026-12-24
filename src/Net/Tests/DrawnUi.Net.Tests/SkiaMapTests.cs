@@ -326,6 +326,39 @@ public class SkiaMapTests : IDisposable
     }
 
     [Fact]
+    public void A_pin_under_the_mouse_is_told_once()
+    {
+        var map = Map();
+        map.Pins = [new MapPin(Belgrade.Item1, Belgrade.Item2) { Id = "home" }];
+        var told = new List<string?>();
+        map.PinHovered += (_, pin) => told.Add(pin?.Id);
+        using var host = Show(map);
+        var robot = new GestureRobot(host);
+        robot.Hover(300, 300);
+        robot.Hover(200, 182);
+        robot.Hover(201, 183);
+        robot.Hover(300, 300);
+        Assert.Equal(["home", null], told);
+
+        robot.Hover(200, 182);
+        map.OnHover(false); // the mouse left the map
+        Assert.Equal(["home", null, "home", null], told);
+    }
+
+    [Fact]
+    public void A_label_goes_to_the_left_of_a_pin_at_the_right_edge()
+    {
+        var map = Map();
+        var metersInPoint = 156543.03 * Math.Cos(Belgrade.Item1 * Math.PI / 180) / Math.Pow(2, map.Zoom);
+        var east = 170 * metersInPoint / (111320 * Math.Cos(Belgrade.Item1 * Math.PI / 180));
+        map.Pins = [new MapPin(Belgrade.Item1, Belgrade.Item2 + east) { Label = "A long name" }];
+        using var host = Show(map);
+        Until(host, () => Pixel(host, 20, 20) == SKColors.Green);
+        Assert.NotEqual(SKColors.Green, Pixel(host, 340, 180));
+        Assert.Equal(SKColors.Green, Pixel(host, 395, 180));
+    }
+
+    [Fact]
     public void A_pin_shows_its_picture_and_the_dot_when_there_is_none()
     {
         var file = Path.Combine(Path.GetTempPath(), "pin-" + Guid.NewGuid().ToString("N") + ".png");
