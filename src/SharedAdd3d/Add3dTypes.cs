@@ -1338,6 +1338,18 @@ internal sealed class RenderTarget
     /// <summary>The last frame was skipped, the canvas had no platform view (or no GPU device yet): the control asks for another one.</summary>
     public bool NoView;
     public readonly MissingView3D Missing = new();
+    /// <summary>The control has thin glass, set from code or in a model file: said once where glass is not drawn.</summary>
+    public bool HasGlass, SaidNoGlass;
+    /// <summary>The control has a clear coat or a brushed finish: its program is started with the others.</summary>
+    public bool HasFinish;
+    /// <summary>The control's type, for log lines.</summary>
+    public readonly string Owner;
+
+    public RenderTarget(string owner = null)
+    {
+        Owner = owner;
+    }
+
     /// <summary>GL, with shadows: per casting light, a frame and its depth texture, their side, and what they show (null = to draw).</summary>
     public uint[] ShadowFrames, ShadowDepths;
     public int ShadowMapSize;

@@ -1242,6 +1242,17 @@ internal sealed unsafe partial class Renderer3D
             canvas.DrawImage(image, SKRect.Create(x, y, w, h), Upscale);
     }
 
+#if ANDROID || IOS || MACCATALYST
+    static void SayNoGlass(RenderTarget target, GRBackend backend)
+    {
+        if (!target.HasGlass || target.SaidNoGlass)
+            return;
+
+        target.SaidNoGlass = true;
+        Super.Log($"[{target.Owner}] thin glass (transmission) works on Windows, Linux and in the browser; on {backend} the surface is drawn as a plain one");
+    }
+#endif
+
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         Picks.Clear();
@@ -1252,10 +1263,16 @@ internal sealed unsafe partial class Renderer3D
         {
 #if ANDROID
             if (gr.Backend == GRBackend.Vulkan)
+            {
+                SayNoGlass(target, gr.Backend);
                 return VulkanRenderer3D.Draw(canvas, gr, target, items, count, style, viewProj, w, h);
+            }
 #elif IOS || MACCATALYST
             if (gr.Backend == GRBackend.Metal)
+            {
+                SayNoGlass(target, gr.Backend);
                 return MetalRenderer3D.Draw(canvas, gr, target, items, count, style, viewProj, w, h);
+            }
 #endif
             return null;
         }

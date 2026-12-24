@@ -119,7 +119,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     readonly List<Object3D> _objects = new();
     readonly Dictionary<string, Object3D> _byName = new();
     readonly List<(string Model, string Error)> _errors = new();
-    readonly RenderTarget _target = new();
+    readonly RenderTarget _target = new(nameof(SkiaScene3D));
     RenderItem[] _items = new RenderItem[16];
     /// <summary>Motion blur: the camera of the frame before, null = none.</summary>
     Matrix4x4? _beforeCamera;
@@ -283,6 +283,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Super.Log($"[SkiaScene3D] model {name}: {error}");
             return;
         }
+        _target.HasGlass |= Finish3D.HasGlass(scene);
+        _target.HasFinish |= Finish3D.HasFinish(scene);
         var (lo, hi) = (scene.BoundsMin, scene.BoundsMax);
         var entry = new ModelEntry
         {

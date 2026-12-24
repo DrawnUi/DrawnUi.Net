@@ -77,6 +77,24 @@ public class FinishTests
 #endif
 
     [Fact]
+    public void Vulkan_and_Metal_finish_program_has_the_finish_and_the_plain_one_does_not()
+    {
+        var plain = Slots.Empty.Variant(false, 1);
+        var finish = plain.WithFinish();
+        Assert.NotEqual(plain, finish);
+        Assert.Same(finish, plain.WithFinish());
+        Assert.True(plain.WithCut(true).WithFinish().Cut);
+        var text = Programs3D.SlotTexts(finish).Fs;
+        Assert.Contains("uniform vec2 u_clearcoat;", text);
+        Assert.Contains("uniform vec3 u_anisotropy;", text);
+        // what those renderers do not give a surface
+        Assert.DoesNotContain("v_color;", text);
+        Assert.DoesNotContain("sampler2D u_transmit_map", text);
+        Assert.DoesNotContain("u_clearcoat", Programs3D.SlotTexts(plain).Fs);
+        Assert.Contains("u_clearcoat", Programs3D.MetalTexts(finish).Fs);
+    }
+
+    [Fact]
     public void Hermite_scales_tangents_by_segment_duration()
     {
         var c = new Channel3D { Cubic=true, Path=ChannelPath.Weights, Times=[0,2], Values=[0,0,2, 0,1,0] };
