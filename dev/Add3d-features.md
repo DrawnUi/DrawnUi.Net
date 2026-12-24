@@ -85,6 +85,8 @@ Use this register to answer what exists, where it works and what is missing. For
 
 ## Not checked yet
 
+**11.0.1-pre9 is local only and no release candidate. It has no World3D for iPhone, Mac, Windows arm64, Linux and OpenTK on Mac: stay on 11.0.1-pre8 there. The next full set gets a new number.**
+
 - KTX2 pictures on iPhone, Linux and Mac: their files are not built.
 - KTX2 on screen: seen on BV8800 (one compressed strap, 2026-12-24); on Windows and in the browser only the reading ran.
 - Native libraries from DrawnUi.Rust c11765d: Windows x64, Android arm64 and browser only. The cheaper reflection fix 07e95e7 comes with the next build.
