@@ -12,6 +12,7 @@ namespace Add3dGallery;
 /// <c>?perf=globe</c> = the turning globe with its pins at the top (<c>?perf=globechip</c>: with a pin's name chip open; <c>globechipraw</c>: the chip drawn live, not cached).
 /// Per frame: the CPU time of drawing (canvas WillDraw to WasDrawn: layout, drawing, the 3D GL calls; Skia's GPU flush
 /// comes after it), the managed bytes allocated on the UI thread from one frame to the next, and the frame interval.
+/// Wet street: the clock starts when the street's first frame is drawn; the time from page load to it and its length are printed on their own.
 /// 2 s warm-up, then 5 s of frames (Wet street: <c>seconds</c>): median, p99, frames over 12 ms, allocations per frame, gen-0 collections.
 /// </summary>
 public static class PerfProbe
@@ -28,6 +29,8 @@ public static class PerfProbe
     static DrawnView _canvas;
     static GalleryPage _page;
     static string _mode;
+    /// <summary>Until this says the scene has drawn, the clock waits (null = it runs).</summary>
+    static Func<bool> _waitFor;
 
     /// <param name="query">The address's query string; the word after <c>perf=</c> picks the run.</param>
     public static void Start(GalleryPage page, string query)
@@ -106,8 +109,10 @@ public static class PerfProbe
                 parent = control.Parent;
             var colon = _mode.IndexOf(':');
             var scenes = ((GalleryRoot)parent).ProbeScenes("Wet street");
+            var load = Stopwatch.GetTimestamp();
             scenes.ProbeWetStreet(colon < 0 ? "" : _mode[(colon + 1)..]);
-            Measure(canvas);
+            _waitFor = () => scenes.ProbeWetDrawn;
+            Measure(canvas, load);
             return;
         }
         // Repeat the same seeded 5,000-barrel yard with each submission path.
@@ -159,9 +164,9 @@ public static class PerfProbe
         Measure(canvas);
     }
 
-    static void Measure(DrawnView canvas)
+    static void Measure(DrawnView canvas, long loadedAt = 0)
     {
-        _start = Stopwatch.GetTimestamp();
+        _start = loadedAt != 0 ? loadedAt : Stopwatch.GetTimestamp();
         canvas.WillDraw += OnWillDraw;
         canvas.WasDrawn += OnWasDrawn;
         Console.WriteLine($"[perf] {_mode}: {WarmupSeconds} s warm-up, {MeasureSeconds} s of frames");
@@ -172,7 +177,9 @@ public static class PerfProbe
         Tasks.StartDelayed(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
         {
             if (_count == 0)
-                Console.WriteLine($"[perf] {_mode}: frames 0, nothing drew in {MeasureSeconds} s");
+                Console.WriteLine(_waitFor != null
+                    ? $"[perf] {_mode}: the scene has not drawn yet"
+                    : $"[perf] {_mode}: frames 0, nothing drew in {MeasureSeconds} s");
         });
     }
 
@@ -243,6 +250,18 @@ public static class PerfProbe
     {
         var now = Stopwatch.GetTimestamp();
         var alloc = GC.GetAllocatedBytesForCurrentThread();
+        if (_waitFor != null)
+        {
+            _lastAlloc = alloc;
+            if (_frameStart == 0 || !_waitFor())
+                return;
+
+            Console.WriteLine($"[perf] {_mode}: first frame of the scene {Stopwatch.GetElapsedTime(_start, _frameStart).TotalMilliseconds:0} ms after page load, {Stopwatch.GetElapsedTime(_frameStart, now).TotalMilliseconds:0} ms long");
+            _waitFor = null;
+            _start = now;
+            return;
+        }
+
         var since = Stopwatch.GetElapsedTime(_start, now).TotalSeconds;
         if (since < WarmupSeconds || _frameStart == 0)
         {
