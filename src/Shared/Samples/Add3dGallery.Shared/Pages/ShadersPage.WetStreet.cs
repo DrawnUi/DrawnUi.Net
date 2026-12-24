@@ -35,6 +35,23 @@ public partial class ShadersPage
         ("JAZZ", -1, 4.5f, -20, 0.55f, V(0.1f, 0.95f, 0.35f)),
     };
 
+    /// <summary>The street's pictures, each decoded or drawn once.</summary>
+    sealed class WetPictures
+    {
+        public readonly Texture3D Asphalt = Texture3D.Decode(Theme.Asphalt), AsphaltNormal = Texture3D.Decode(Theme.AsphaltNormal);
+        public readonly (Texture3D Color, Texture3D Normal)[] Brick =
+        {
+            (Texture3D.Decode(Theme.BrickRed), Texture3D.Decode(Theme.BrickRedNormal)),
+            (Texture3D.Decode(Theme.BrickDark), Texture3D.Decode(Theme.BrickDarkNormal)),
+        };
+        public readonly Texture3D Puddles = WetPuddles(), Mist = WetMistImage();
+        public readonly Texture3D WarmRoom = WetRoom(new SKColor(255, 190, 110), 0), CoolRoom = WetRoom(new SKColor(140, 190, 255), 1);
+        public readonly Texture3D Shop = WetShop(new SKColor(255, 176, 92), 3), Bar = WetShop(new SKColor(255, 116, 70), 8), Books = WetShop(new SKColor(255, 214, 150), 21);
+    }
+
+    /// <summary>Made on a background thread, kept for the app's life: a new GPU context builds the street again from them.</summary>
+    static readonly Lazy<Task<WetPictures>> WetPicturesReady = new(() => Task.Run(() => new WetPictures()));
+
     static Matrix4x4 WetAt(float x, float y, float z) => Matrix4x4.CreateTranslation(x, y, z);
 
     /// <summary>On a house front, facing the road; <paramref name="side"/> -1 = left, 1 = right.</summary>
@@ -48,7 +65,7 @@ public partial class ShadersPage
         return world.Add(mesh, color, places.Count, metallic, roughness, reflection: reflection);
     }
 
-    void BuildWetStreet(World3DGl world)
+    void BuildWetStreet(World3DGl world, WetPictures pictures)
     {
         _wetPlaces.Clear();
         Matrix4x4[] here = { Matrix4x4.Identity };
@@ -58,9 +75,9 @@ public partial class ShadersPage
         // The road: asphalt, wet all over, with puddles that lie flat and mirror sharply.
         var road = WetAdd(world, new WetShape().Quad(V(-WetRoad, 0, WetNear), V(2 * WetRoad, 0, 0), V(0, 0, -length), 2.6f).Mesh(),
             V(0.2f, 0.21f, 0.235f), here, roughness: 0.5f, reflection: 0.95f);
-        world.SetMap(road, World3DGl.Map.Base, Texture3D.Decode(Theme.Asphalt));
-        world.SetMap(road, World3DGl.Map.Normal, Texture3D.Decode(Theme.AsphaltNormal));
-        world.SetMap(road, World3DGl.Map.Wear, WetPuddles());
+        world.SetMap(road, World3DGl.Map.Base, pictures.Asphalt);
+        world.SetMap(road, World3DGl.Map.Normal, pictures.AsphaltNormal);
+        world.SetMap(road, World3DGl.Map.Wear, pictures.Puddles);
         world.SetWetness(road, 1, 0.08f, 0.45f, 0.92f, new Vector2(0.27f, 0.27f));
         world.SetReceiver(road, planar: true);
 
@@ -69,10 +86,10 @@ public partial class ShadersPage
         foreach (var side in new[] { -1f, 1f })
             paving.Box(V(side * (WetRoad + 1), 0.06f, (WetNear + WetFar) / 2), V(2, 0.16f, length), 1.9f);
         var pavement = WetAdd(world, paving.Mesh(), V(0.4f, 0.4f, 0.43f), here, roughness: 0.55f);
-        world.SetMap(pavement, World3DGl.Map.Base, Texture3D.Decode(Theme.Asphalt));
-        world.SetMap(pavement, World3DGl.Map.Normal, Texture3D.Decode(Theme.AsphaltNormal));
+        world.SetMap(pavement, World3DGl.Map.Base, pictures.Asphalt);
+        world.SetMap(pavement, World3DGl.Map.Normal, pictures.AsphaltNormal);
 
-        BuildWetHouses(world, out var glass);
+        BuildWetHouses(world, pictures, out var glass);
 
         // Lamps: a post, an arm over the road, a glowing head.
         var iron = V(0.02f, 0.022f, 0.027f);
@@ -109,7 +126,7 @@ public partial class ShadersPage
         _wetMist = WetAdd(world, new WetShape().Quad(V(-5.6f, 0, 0), V(11.2f, 0, 0), V(0, 2.1f, 0)).Mesh(), V(0.3f, 0.33f, 0.42f),
             new[] { WetAt(0, -0.35f, -25), WetAt(0.4f, -0.35f, -16), WetAt(-0.3f, -0.35f, -7.4f) }, roughness: 1);
         world.SetSurface(_wetMist, unlit: true, receivesShadow: false, castsShadow: false, alphaBlend: true, doubleSided: true);
-        world.SetMap(_wetMist, World3DGl.Map.Base, WetMistImage(), false);
+        world.SetMap(_wetMist, World3DGl.Map.Base, pictures.Mist, false);
 
         // Steam from a grate by the left front: dense, against the wall and the pavement.
         WetAdd(world, Mesh3D.RoundedCuboid(0.9f, 0.04f, 0.7f, 0.015f), iron, new[] { WetAt(-4.7f, 0.15f, -7.2f) }, metallic: 0.9f, roughness: 0.4f);
@@ -133,7 +150,7 @@ public partial class ShadersPage
     }
 
     /// <summary>Both sides of the street: brick houses, their windows and shops. <paramref name="glass"/> = the lit panes, for the mirror.</summary>
-    void BuildWetHouses(World3DGl world, out List<int> glass)
+    void BuildWetHouses(World3DGl world, WetPictures pictures, out List<int> glass)
     {
         Matrix4x4[] here = { Matrix4x4.Identity };
         const float house = 10;
@@ -163,12 +180,11 @@ public partial class ShadersPage
             }
         }
 
-        (byte[] Color, byte[] Normal)[] brick = { (Theme.BrickRed, Theme.BrickRedNormal), (Theme.BrickDark, Theme.BrickDarkNormal) };
         for (var i = 0; i < 2; i++)
         {
             var wall = WetAdd(world, walls[i].Mesh(), i == 0 ? V(0.62f, 0.56f, 0.55f) : V(1, 0.95f, 0.95f), here, roughness: 0.62f);
-            world.SetMap(wall, World3DGl.Map.Base, Texture3D.Decode(brick[i].Color));
-            world.SetMap(wall, World3DGl.Map.Normal, Texture3D.Decode(brick[i].Normal));
+            world.SetMap(wall, World3DGl.Map.Base, pictures.Brick[i].Color);
+            world.SetMap(wall, World3DGl.Map.Normal, pictures.Brick[i].Normal);
         }
         WetAdd(world, trim.Mesh(), V(0.17f, 0.165f, 0.16f), here, roughness: 0.6f);
 
@@ -190,11 +206,11 @@ public partial class ShadersPage
         var window = new WetShape().Quad(V(-3.1f, -1.1f, 0.04f), V(6.2f, 0, 0), V(0, 2.35f, 0)).Mesh();
 
         glass = new List<int>();
-        AddLit(pane, warm, WetRoom(new SKColor(255, 190, 110), 0), 0.75f, glass);
-        AddLit(pane, cool, WetRoom(new SKColor(140, 190, 255), 1), 0.55f, glass);
-        AddLit(window, shops, WetShop(new SKColor(255, 176, 92), 3), 0.72f, glass);
-        AddLit(window, bars, WetShop(new SKColor(255, 116, 70), 8), 0.7f, glass);
-        AddLit(window, books, WetShop(new SKColor(255, 214, 150), 21), 0.66f, glass);
+        AddLit(pane, warm, pictures.WarmRoom, 0.75f, glass);
+        AddLit(pane, cool, pictures.CoolRoom, 0.55f, glass);
+        AddLit(window, shops, pictures.Shop, 0.72f, glass);
+        AddLit(window, bars, pictures.Bar, 0.7f, glass);
+        AddLit(window, books, pictures.Books, 0.66f, glass);
 
         void AddLit(Mesh3D mesh, List<Matrix4x4> places, Texture3D light, float strength, List<int> mirrored)
         {
@@ -220,6 +236,27 @@ public partial class ShadersPage
         world.SetParticleDepthFade(_wetSteam, _wetSteamFade);
         _wetPlaces.CopyTo(view.Transforms);
     }
+
+    /// <summary>The page shows at once; the street is built in the first frame after its pictures are ready.</summary>
+    static async void WetStreetWhenReady(ShadersPage page, SkiaWorld3D view)
+    {
+        try
+        {
+            var pictures = await WetPicturesReady.Value.ConfigureAwait(false);
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                view.Build = world => page.BuildWetStreet(world, pictures);
+                view.Update();
+            });
+        }
+        catch (Exception e)
+        {
+            Super.Log($"[Wet street] {e}");
+        }
+    }
+
+    /// <summary>For <see cref="PerfProbe"/>: the street has drawn.</summary>
+    internal bool ProbeWetDrawn => _wet?.World != null;
 
     /// <summary>A slow drift up and down the street at eye height.</summary>
     void WetStreetCamera(float seconds)
@@ -427,7 +464,6 @@ public partial class ShadersPage
     SkiaLayout WetStreetScreen() => Screen("Wet street",
         Sized(new SkiaWorld3D
         {
-            Build = BuildWetStreet,
             Frame = WetStreetFrame,
             ScreenReflections = _wetReflections,
             // a start option can hold the 3D at a part of the full size
@@ -436,7 +472,7 @@ public partial class ShadersPage
             MaximumScale = _wetScale,
             HorizontalOptions = LayoutOptions.Fill,
             HeightRequest = 520,
-        }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet), 0.55f, 340, 520),
+        }.View3D("A wet street at night, lamp beams in the mist, neon signs mirrored in the road and steam rising from a grate").Assign(out _wet).Adapt(view => WetStreetWhenReady(this, view)), 0.55f, 340, 520),
         Switches(
             WetToggle("Spot lights", _wetSpots, on => _wetSpots = on),
             WetToggle("Soft edges", _wetFade > 0, on => (_wetFade, _wetSteamFade) = on ? (WetFade, WetSteamFade) : (0, 0))),
