@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--using Directory.Build.props-->
+
+    <PropertyGroup>
+        <Title>Maps for DrawnUI for .NET MAUI</Title>
+        <PackageId>DrawnUi.Maui.Maps</PackageId>
+        <Description>SkiaMap: an interactive map drawn with SkiaSharp, OpenStreetMap or any tile server, for DrawnUI for .NET MAUI</Description>
+        <PackageTags>maui drawnui skia skiasharp draw map maps openstreetmap</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)'=='Release'">
+        <WarningsAsErrors>$(WarningsAsErrors);CS0108</WarningsAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\DrawnUi\DrawnUi.Maui.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedMaps\SharedMaps.projitems" Label="Shared" />
+
+
+</Project>

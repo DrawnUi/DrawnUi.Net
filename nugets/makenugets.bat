@@ -11,13 +11,19 @@ dotnet pack  ..\src\Wasm\DrawnUi\DrawnUi.Wasm.csproj -c Release
 dotnet pack  ..\src\Wpf\Drawnui.Wpf\DrawnUi.Wpf.csproj -c Release
 
 dotnet pack  ..\src\Net\Addons\DrawnUi.Net.Game\DrawnUi.Net.Game.csproj -c Release
+dotnet pack  ..\src\Net\Addons\DrawnUi.Net.Maps\DrawnUi.Net.Maps.csproj -c Release
 dotnet pack  ..\src\Blazor\Addons\DrawnUi.Blazor.Game\DrawnUi.Blazor.Game.csproj -c Release
+dotnet pack  ..\src\Blazor\Addons\DrawnUi.Blazor.Maps\DrawnUi.Blazor.Maps.csproj -c Release
 dotnet pack ..\src\OpenTk\Addons\DrawnUi.OpenTk.Game\DrawnUi.OpenTk.Game.csproj -c Release
+dotnet pack ..\src\OpenTk\Addons\DrawnUi.OpenTk.Maps\DrawnUi.OpenTk.Maps.csproj -c Release
 dotnet pack ..\src\Maui\Addons\DrawnUi.Maui.Game\DrawnUi.Maui.Game.csproj -c Release
+dotnet pack ..\src\Maui\Addons\DrawnUi.Maui.Maps\DrawnUi.Maui.Maps.csproj -c Release
 dotnet pack ..\src\Maui\Addons\DrawnUi.Maui.MapsUi\DrawnUi.Maui.MapsUi.csproj -c Release
 dotnet pack ..\src\Maui\Addons\DrawnUi.MauiGraphics\DrawnUi.MauiGraphics.csproj -c Release
 dotnet pack ..\src\Wasm\Addons\DrawnUi.Wasm.Game\DrawnUi.Wasm.Game.csproj -c Release
+dotnet pack ..\src\Wasm\Addons\DrawnUi.Wasm.Maps\DrawnUi.Wasm.Maps.csproj -c Release
 dotnet pack ..\src\Wpf\Addons\DrawnUi.Wpf.Game\DrawnUi.Wpf.Game.csproj -c Release
+dotnet pack ..\src\Wpf\Addons\DrawnUi.Wpf.Maps\DrawnUi.Wpf.Maps.csproj -c Release
 
 dotnet pack ..\src\Blazor\Addons\DrawnUi.Blazor.Add3d\DrawnUi.Blazor.Add3d.csproj -c Release
 dotnet pack ..\src\OpenTk\Addons\DrawnUi.OpenTk.Add3d\DrawnUi.OpenTk.Add3d.csproj -c Release
