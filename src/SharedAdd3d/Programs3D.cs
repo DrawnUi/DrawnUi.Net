@@ -188,7 +188,9 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     static readonly string GlassFsNoMirror = GlassFs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
 
     // Clear coat and brushing alone: the same without glass.
-    static readonly string FinishFs = Swap(Swap(Swap(Swap(GlassFs,
+    static readonly string FinishFs = WithoutGlass(GlassFs);
+
+    static string WithoutGlass(string fs) => Swap(Swap(Swap(Swap(fs,
         "uniform vec3 u_transmission;\n", "const vec3 u_transmission = vec3(0.0);\n"),
         "uniform sampler2D u_transmit_map;\n", ""),
         "uniform mat4 u_transmit_vp;\n", "const mat4 u_transmit_vp = mat4(1.0);\n"),
@@ -197,14 +199,29 @@ vec4 dui_eval(sampler2D s, vec2 p) {
 
     // Animated shapes on Vulkan and Metal: the vertex text of GL without the vertex colors; the weights as two vectors,
     // since the blocks of those two place a float[8] differently, and the vertex number as an int, unsigned in the translator.
-    static readonly string MorphVs = Swap(Swap(Swap(Swap(Swap(Swap(Swap(GlVs,
+    static readonly string OwnVs = Swap(Swap(Swap(Swap(GlVs,
         "#else\nuniform highp mat4 u_field_one;\n#define u_field u_field_one\n", "#else\nuniform highp mat4 u_field;\n"),
-        "out vec4 v_color;\n", ""),
-        "layout(location=7) in vec4 a_color;\n", ""),
-        "#ifdef DUI_INSTANCING\n    v_color = vec4(1.0);\n#else\n    v_color = a_color;\n#endif\n", ""),
         "float u_morph_weights[8]", "vec4 u_morph_weights[2]"),
         "u_morph_weights[j]", "u_morph_weights[j / 4][j % 4]"),
         "(gl_VertexID * u_morph_count", "(int(gl_VertexID) * u_morph_count");
+    static readonly string MorphVs = Swap(Swap(Swap(OwnVs,
+        "out vec4 v_color;\n", ""),
+        "layout(location=7) in vec4 a_color;\n", ""),
+        "#ifdef DUI_INSTANCING\n    v_color = vec4(1.0);\n#else\n    v_color = a_color;\n#endif\n", "");
+
+    // Vertex colors and maps with their own texture coordinates on Vulkan and Metal: both texts of GL, what the surface
+    // does not use (glass, clear coat, brushing) as constants, so the compiler drops it.
+    static string OwnFs(int finish, bool mirrorClip)
+    {
+        var fs = Swap(GlFs, "#else\nuniform highp mat4 u_field_one;\n#define u_field u_field_one\n", "#else\nuniform highp mat4 u_field;\n");
+        if (finish < 2)
+            fs = WithoutGlass(fs);
+        if (finish < 1)
+            fs = Swap(Swap(fs,
+                "uniform vec2 u_clearcoat;\n", "const vec2 u_clearcoat = vec2(0.0);\n"),
+                "uniform vec3 u_anisotropy;\n", "const vec3 u_anisotropy = vec3(0.0);\n");
+        return mirrorClip ? fs : fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
+    }
 
     static string Swap(string text, string old, string now) =>
         text.Contains(old, StringComparison.Ordinal) ? text.Replace(old, now) : throw new InvalidOperationException($"the shader text has no '{old}'");
@@ -276,8 +293,8 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     internal static (string Vs, string Fs, List<Decl> Decls) SlotTexts(Slots slots, bool instancing = false, bool mirrorClip = true, bool glSurface = false)
     {
         var decls = new List<Decl>();
-        var vs = WithSlots(glSurface ? GlVs : slots.Morph ? MorphVs : MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
-        var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.Finish == 2 ? (mirrorClip ? GlassFs : GlassFsNoMirror) : slots.Finish == 1 ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
+        var vs = WithSlots(glSurface ? GlVs : slots.OwnStreams ? OwnVs : slots.Morph ? MorphVs : MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
+        var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.OwnStreams ? OwnFs(slots.Finish, mirrorClip) : slots.Finish == 2 ? (mirrorClip ? GlassFs : GlassFsNoMirror) : slots.Finish == 1 ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");
@@ -286,7 +303,15 @@ vec4 dui_eval(sampler2D s, vec2 p) {
 
         // GL and Metal use the instance streams declared by both stages. Vulkan adds
         // this define in its native translator before preprocessing the same sources.
-        if (instancing)
+        if (slots.OwnStreams && !glSurface)
+        {
+            // Drawn one at a time: its streams take the instance rows' inputs. The name is changed because Vulkan's translator
+            // sets the define in every text it gets.
+            const string header = "#version 300 es\n#define DUI_MAP_UV\n";
+            vs = vs.Replace("DUI_INSTANCING", "DUI_ROWS").Replace("#version 300 es\n", header);
+            fs = fs.Replace("DUI_INSTANCING", "DUI_ROWS").Replace("#version 300 es\n", header);
+        }
+        else if (instancing)
         {
             const string header = "#version 300 es\n#define DUI_INSTANCING\n";
             vs = vs.Replace("#version 300 es\n", header);

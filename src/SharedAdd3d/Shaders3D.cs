@@ -34,6 +34,8 @@ internal sealed class Slots : IEquatable<Slots>
     public byte Finish;
     /// <summary>Vulkan and Metal: the program variant for surfaces with animated shapes (<c>DUI_MORPH</c>).</summary>
     public bool Morph;
+    /// <summary>Vulkan and Metal: the program variant for surfaces with vertex colors or maps with texture coordinates of their own (<c>DUI_MAP_UV</c>).</summary>
+    public bool OwnStreams;
     /// <summary>The shadow maps the program reads, 0 to 2 (<c>DUI_SHADOWS</c>): fixed per program, as in DrawnUI for Rust.</summary>
     public byte Shadows;
     /// <summary>
@@ -44,7 +46,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public string this[Slot slot] => Texts[(int)slot];
 
-    public bool IsEmpty => !Lit && !Cut && !Skinned && !Morph && Finish == 0 && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
+    public bool IsEmpty => !Lit && !Cut && !Skinned && !Morph && !OwnStreams && Finish == 0 && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
 
     /// <summary>These slots with the ones <paramref name="over"/> sets in their place (a material's over its model's).</summary>
     public Slots With(Slots over)
@@ -130,7 +132,7 @@ internal sealed class Slots : IEquatable<Slots>
 
         if (_morph == null)
         {
-            var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = Finish, Morph = true, Shadows = Shadows, ShadowGrid = ShadowGrid };
+            var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = Finish, Morph = true, OwnStreams = OwnStreams, Shadows = Shadows, ShadowGrid = ShadowGrid };
             Texts.CopyTo(s.Texts, 0);
             _morph = s;
         }
@@ -139,6 +141,24 @@ internal sealed class Slots : IEquatable<Slots>
     }
 
     Slots _morph;
+
+    /// <summary>These slots in the program that reads vertex colors and the maps' own texture coordinates, asked after the other variants and before <see cref="WithMorph"/> (asked per surface: kept).</summary>
+    public Slots WithOwnStreams()
+    {
+        if (OwnStreams)
+            return this;
+
+        if (_own == null)
+        {
+            var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = Finish, OwnStreams = true, Shadows = Shadows, ShadowGrid = ShadowGrid };
+            Texts.CopyTo(s.Texts, 0);
+            _own = s;
+        }
+
+        return _own;
+    }
+
+    Slots _own;
 
     /// <summary>
     /// These slots in the program variant drawing skinned meshes or not, reading <paramref name="shadows"/> maps (0 to 2)
@@ -176,7 +196,7 @@ internal sealed class Slots : IEquatable<Slots>
     }
 
     public bool Equals(Slots other) => ReferenceEquals(this, other) || other != null && Lit == other.Lit && Cut == other.Cut && Alone == other.Alone
-        && Skinned == other.Skinned && Finish == other.Finish && Morph == other.Morph && Shadows == other.Shadows && ShadowGrid == other.ShadowGrid && Texts.AsSpan().SequenceEqual(other.Texts);
+        && Skinned == other.Skinned && Finish == other.Finish && Morph == other.Morph && OwnStreams == other.OwnStreams && Shadows == other.Shadows && ShadowGrid == other.ShadowGrid && Texts.AsSpan().SequenceEqual(other.Texts);
 
     public override bool Equals(object obj) => obj is Slots s && Equals(s);
 
@@ -191,6 +211,7 @@ internal sealed class Slots : IEquatable<Slots>
         h.Add(Skinned);
         h.Add(Finish);
         h.Add(Morph);
+        h.Add(OwnStreams);
         h.Add(Shadows);
         h.Add(ShadowGrid);
         foreach (var t in Texts)

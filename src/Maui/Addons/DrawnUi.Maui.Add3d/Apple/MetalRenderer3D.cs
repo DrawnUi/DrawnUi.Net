@@ -40,6 +40,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Bytes per object in an instanced draw (Vulkan's): its matrix's 3 rows, its color, its field space's place,
     /// its matrix the frame before; read by instance from buffer <see cref="Streams"/>.</summary>
     const uint InstanceStride = 144;
+    /// <summary>The buffers of <see cref="Slots.OwnStreams"/>, four floats each: vertex colors, the texture coordinates of the normal and metal maps, of the glow and occlusion maps (locations 7 to 9; 8 to 11 hold the uniforms).</summary>
+    static readonly int[] OwnBuffers = { Streams, 12, 13 };
     static readonly (int Location, uint Offset)[] InstanceInputs = { (7, 0), (8, 16), (9, 32), (10, 48), (15, 64), (11, 80), (12, 96), (13, 112), (14, 128) };
     static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
     /// <summary>
@@ -218,6 +220,8 @@ internal sealed unsafe class MetalRenderer3D
     {
         /// <summary>A pipeline of this program failed and the log has it: one line per program, not one per pass and sample count.</summary>
         public bool PipelineSaid;
+        /// <summary>It reads vertex colors and the maps' own texture coordinates in place of the instance rows (<see cref="Slots.OwnStreams"/>).</summary>
+        public bool OwnStreams;
         public Task Built;
         /// <summary>Its pipelines kept between launches, a file of its own (<see cref="OpenArchive"/>); null = none.</summary>
         public IMTLBinaryArchive Archive;
@@ -371,7 +375,7 @@ internal sealed unsafe class MetalRenderer3D
     IMTLDevice _mtl;
     IMTLDepthStencilState _depthWrite, _depthRead, _depthWriteEqual, _depthReadEqual, _depthNone;
     IMTLSamplerState _sampler, _childSampler, _shadowSampler;
-    MTLVertexDescriptor _layout, _groundLayout;
+    MTLVertexDescriptor _layout, _ownLayout, _groundLayout;
     IMTLTexture _white, _blankDepth;
     /// <summary>The pipelines compiled on this device, kept between launches; null where the device has none (simulator).</summary>
     ConditionalWeakTable<Scene3D, GpuModel> _models = new();
@@ -639,11 +643,19 @@ internal sealed unsafe class MetalRenderer3D
 
         // One buffer per stream, as the GL renderer: position, normal, uv, joints, weights, outline normal, tangent.
         _layout = new MTLVertexDescriptor();
-        for (var i = 0; i < Streams; i++)
+        _ownLayout = new MTLVertexDescriptor();
+        foreach (var layout in new[] { _layout, _ownLayout })
+            for (var i = 0; i < Streams; i++)
+            {
+                layout.Attributes[i].Format = Sizes[i] == 2 ? MTLVertexFormat.Float2 : Sizes[i] == 3 ? MTLVertexFormat.Float3 : MTLVertexFormat.Float4;
+                layout.Attributes[i].BufferIndex = (nuint)i;
+                layout.Layouts[i].Stride = (nuint)(Sizes[i] * 4);
+            }
+        for (var i = 0; i < OwnBuffers.Length; i++)
         {
-            _layout.Attributes[i].Format = Sizes[i] == 2 ? MTLVertexFormat.Float2 : Sizes[i] == 3 ? MTLVertexFormat.Float3 : MTLVertexFormat.Float4;
-            _layout.Attributes[i].BufferIndex = (nuint)i;
-            _layout.Layouts[i].Stride = (nuint)(Sizes[i] * 4);
+            _ownLayout.Attributes[Streams + i].Format = MTLVertexFormat.Float4;
+            _ownLayout.Attributes[Streams + i].BufferIndex = (nuint)OwnBuffers[i];
+            _ownLayout.Layouts[OwnBuffers[i]].Stride = 16;
         }
         // The objects' rows, one per instance, after the streams (the shaders' a_i_* inputs).
         foreach (var (location, offset) in InstanceInputs)
@@ -844,7 +856,7 @@ internal sealed unsafe class MetalRenderer3D
     /// </summary>
     Program Build(string vs, string fs, bool blend, int prebuild)
     {
-        var program = new Program { Blend = blend };
+        var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
         var samples = SampleCount(Add3dSettings.Samples(null));
         program.Built = Task.Run(() =>
         {
@@ -965,7 +977,7 @@ internal sealed unsafe class MetalRenderer3D
             VertexFunction = program.Vs,
             // A shadow map keeps the fragment stage for what cut slots and masks cut away; it writes no color.
             FragmentFunction = kind == 7 ? null : program.Fs,
-            VertexDescriptor = post ? null : kind is 2 or 6 ? _groundLayout : _layout,
+            VertexDescriptor = post ? null : kind is 2 or 6 ? _groundLayout : program.OwnStreams ? _ownLayout : _layout,
             DepthAttachmentPixelFormat = post ? MTLPixelFormat.Invalid : MTLPixelFormat.Depth32Float,
             RasterSampleCount = (nuint)(shadow || post || kind == 3 ? 1 : samples),
         };
@@ -1143,7 +1155,7 @@ internal sealed unsafe class MetalRenderer3D
         foreach (var p in primitives)
         {
             var n = (nuint)p.Positions.Length;
-            total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4 + 2);
+            total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4 + 2) + (p.HasOwnStreams ? AlignUp(n * 16) * (nuint)OwnBuffers.Length : 0);
         }
         var buffer = _mtl.CreateBuffer(Math.Max(16, total), MTLResourceOptions.StorageModeShared);
         var mapped = (byte*)buffer.Contents;
@@ -1180,6 +1192,14 @@ internal sealed unsafe class MetalRenderer3D
                     Put(p.OutlineDirections(), n, Vector3.Zero),
                     Put(p.Tangents, n, Vector4.Zero),
                 };
+                if (p.HasOwnStreams)
+                    model.Offsets[m][k] =
+                    [
+                        .. model.Offsets[m][k],
+                        Put(p.Colors, n, Vector4.One),
+                        Put(p.NormalMetalUvs, n, Vector4.Zero),
+                        Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+                    ];
                 model.Indices[m][k] = UploadIndices(mapped, ref at, n, p.Indices);
                 if (p.TargetCount > 0)
                     (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
@@ -2323,6 +2343,8 @@ internal sealed unsafe class MetalRenderer3D
                 var glass = view.Glass && trans.X > 0;
                 if (glass)
                     keyed = keyed.WithFinish(glass: true);
+                if (p.HasOwnStreams)
+                    keyed = keyed.WithOwnStreams();
                 if (p.TargetCount > 0)
                     keyed = keyed.WithMorph();
                 if (keyed != slots)
@@ -2434,7 +2456,7 @@ internal sealed unsafe class MetalRenderer3D
                 var mrMap = MapOf(material?.MetalRoughMap ?? -1);
                 var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
                 var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
-                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) : 0;
+                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) | (program.OwnStreams && p.NormalMetalUvs != null ? 32 : 0) : 0;
                 Put(vs, fs, dr, program.Model, model);
                 Put(vs, fs, dr, program.Color, color);
                 Put(vs, fs, dr, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
@@ -2777,7 +2799,13 @@ internal sealed unsafe class MetalRenderer3D
                 for (var a = 0; a < Streams; a++)
                     encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
             var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(slotFrame, d.Stream);
-            if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
+            if (d.Program.OwnStreams)
+            {
+                for (var a = 0; a < OwnBuffers.Length; a++)
+                    encoder.SetVertexBuffer(d.Model.Buffer, streams[Streams + a], (nuint)OwnBuffers[a]);
+                instBound = false;
+            }
+            else if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
             {
                 encoder.SetVertexBuffer(instBuffer, d.Instances, Streams);
                 instBound = true; lastInstBuffer = instBuffer; lastInst = d.Instances;

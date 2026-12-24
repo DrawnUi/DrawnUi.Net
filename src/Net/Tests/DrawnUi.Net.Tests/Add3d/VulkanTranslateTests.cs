@@ -6,8 +6,8 @@ namespace DrawnUi.Net.Tests.Add3d;
 
 /// <summary>
 /// The GL programs of the .NET renderer go through the Rust translator (drawnui-add3d-glsl) for Vulkan. The library is
-/// shipped for Android only; on a dev machine the test loads a desktop build of it named by DRAWNUI_GLSL_LIB, and skips
-/// without it.
+/// shipped for Android only; on a dev machine the test loads a desktop build of it named by DRAWNUI_GLSL_LIB. Without it
+/// everything that needs the translator is reported as skipped (<see cref="TranslatorFactAttribute"/>), never as passed.
 /// </summary>
 public class VulkanTranslateTests
 {
@@ -26,6 +26,18 @@ public class VulkanTranslateTests
 
     static readonly Lazy<bool> Library = new(Loaded);
 
+    /// <summary>A test that needs the native translator: skipped without it.</summary>
+    sealed class TranslatorFactAttribute : FactAttribute
+    {
+        public TranslatorFactAttribute(bool msl = false)
+        {
+            if (!Library.Value)
+                Skip = "translator missing: DRAWNUI_GLSL_LIB names no desktop build of it";
+            else if (msl && !HasMsl)
+                Skip = "this build of the translator writes no Metal text";
+        }
+    }
+
     [Fact]
     public void Post_chain_keeps_named_inputs_live_and_recycles_only_expired_levels()
     {
@@ -39,7 +51,12 @@ public class VulkanTranslateTests
     }
 
     [Fact]
-    public void Metal_post_passes_translate_depth_named_inputs_and_user_uniforms()
+    public void Metal_post_passes_translate_depth_named_inputs_and_user_uniforms_in_the_text() => Metal_post_passes_translate_depth_named_inputs_and_user_uniforms(false);
+
+    [TranslatorFact(msl: true)]
+    public void Metal_post_passes_translate_depth_named_inputs_and_user_uniforms_translated() => Metal_post_passes_translate_depth_named_inputs_and_user_uniforms(true);
+
+    static void Metal_post_passes_translate_depth_named_inputs_and_user_uniforms(bool translate)
     {
         const string source = """
             uniform float uSweep;
@@ -54,25 +71,25 @@ public class VulkanTranslateTests
             var fs = Programs3D.PostFragment(source, intermediate, new());
             Assert.Equal(intermediate, fs.Contains("#define DUI_INTERMEDIATE"));
             Assert.DoesNotContain("//DUI_POST", fs);
-            if (!Library.Value || !HasMsl) continue;
+            if (!translate)
+                continue;
             var shader = Glsl3D.TranslateMsl(Programs3D.PostVs, fs, null);
             foreach (var name in new[] { "uSweep", "iResolution", "u_dof_inverse", "u_dof_ba" })
                 Assert.True(shader.Declares(name), name);
             foreach (var name in new[] { "u_input", "u_previous", "u_dof_depth" })
                 Assert.Contains(shader.Textures, t => t.Name == name);
         }
-        if (!Library.Value || !HasMsl) return;
+        if (!translate)
+            return;
         var gather = Glsl3D.TranslateMsl(Programs3D.PostVs, Programs3D.PostDofFs, null);
         Assert.True(gather.Declares("u_dof"));
         var finish = Glsl3D.TranslateMsl(Programs3D.PostVs, Programs3D.PostChainFs, null);
         Assert.Contains(finish.Textures, t => t.Name == "u_dofed");
     }
 
-    [Fact]
+    [TranslatorFact]
     public void Every_kind_of_program_translates()
     {
-        if (!Library.Value)
-            return;
         const string color = "half4 main(float2 p) { return half4(1, 0, 0, 1); }";
         foreach (var slots in new[]
                  {
@@ -113,33 +130,53 @@ public class VulkanTranslateTests
     }
 
     [Fact]
-    public void Animated_shapes_move_the_vertices_on_Vulkan_and_Metal()
+    public void Animated_shapes_move_the_vertices_in_the_text() => Animated_shapes(null);
+
+    [TranslatorFact]
+    public void Animated_shapes_move_the_vertices_on_Vulkan() => Animated_shapes(slots => Vulkan(slots));
+
+    [TranslatorFact(msl: true)]
+    public void Animated_shapes_move_the_vertices_on_Metal() => Animated_shapes(slots => Metal(slots));
+
+    static Glsl3D.Program Vulkan(Slots slots)
+    {
+        var (vs, fs, _) = Programs3D.SlotTexts(slots);
+        return Glsl3D.Translate(vs, fs, null);
+    }
+
+    static Glsl3D.Program Metal(Slots slots)
+    {
+        var (vs, fs, _) = Programs3D.MetalTexts(slots);
+        return Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, Programs3D.MaxJoints), fs, null);
+    }
+
+    static void Animated_shapes(Func<Slots, Glsl3D.Program> translate)
     {
         foreach (var slots in new[] { Slots.Empty, Slots.Empty.WithLit(true).Variant(true, 2).WithFinish(glass: true) })
         {
             Assert.DoesNotContain("DUI_MORPH", Programs3D.SlotTexts(slots).Vs);
-            var (vs, fs, _) = Programs3D.SlotTexts(slots.WithMorph());
-            // needs no translator: the define is there and so is the code it turns on
+            var vs = Programs3D.SlotTexts(slots.WithMorph()).Vs;
+            // the define is there and so is the code it turns on
             Assert.Contains("#define DUI_MORPH\n", vs);
             Assert.Contains("dui_p += weight * dui_delta(idx);", vs);
-            if (!Library.Value)
+            if (translate == null)
                 continue;
-            var programs = new List<Glsl3D.Program> { Glsl3D.Translate(vs, fs, null) };
-            if (HasMsl)
-                programs.Add(Glsl3D.TranslateMsl(vs, fs, null));
-            foreach (var p in programs)
-            {
-                Assert.Contains(p.Textures, t => t.Name == "u_morph_data");
-                Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_count", out _));
-                // the weights as two vectors: a float[8] is placed differently in the two languages
-                Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_weights", out var w));
-                Assert.Equal((4u, 2u, 16u), (w.Rows, w.Count, w.Stride));
-            }
+            var p = translate(slots.WithMorph());
+            Assert.Contains(p.Textures, t => t.Name == "u_morph_data");
+            Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_count", out _));
+            // the weights as two vectors: a float[8] is placed differently in the two languages
+            Assert.True(p.Blocks[Glsl3D.VsBlock].TryGet("u_morph_weights", out var w));
+            Assert.Equal((4u, 2u, 16u), (w.Rows, w.Count, w.Stride));
         }
     }
 
     [Fact]
-    public void The_field_and_instancing_are_found_in_the_draw_block()
+    public void The_field_and_instancing_are_found_in_the_draw_block_in_the_text() => The_field_and_instancing_are_found_in_the_draw_block(false);
+
+    [TranslatorFact]
+    public void The_field_and_instancing_are_found_in_the_draw_block_translated() => The_field_and_instancing_are_found_in_the_draw_block(true);
+
+    static void The_field_and_instancing_are_found_in_the_draw_block(bool translate)
     {
         // As the translator lays them out: what each surface sets in the draw block only, nothing of it in the stages.
         static Glsl3D.Block Block(params string[] names)
@@ -156,7 +193,7 @@ public class VulkanTranslateTests
         Assert.Equal("u_field", plain.FieldName);
         Assert.False(plain.Instances);
 
-        if (!Library.Value)
+        if (!translate)
             return;
         // the real translator: the plain program is instanced, its field and flag in the draw block
         var (vs, fs, _) = Programs3D.SlotTexts(Slots.Empty);
@@ -183,7 +220,12 @@ public class VulkanTranslateTests
     }
 
     [Fact]
-    public void Metal_surface_shaders_enable_instancing_in_both_stages()
+    public void Metal_surface_shaders_enable_instancing_in_both_stages_in_the_text() => Metal_surface_shaders_enable_instancing_in_both_stages(false);
+
+    [TranslatorFact(msl: true)]
+    public void Metal_surface_shaders_enable_instancing_in_both_stages_translated() => Metal_surface_shaders_enable_instancing_in_both_stages(true);
+
+    static void Metal_surface_shaders_enable_instancing_in_both_stages(bool translate)
     {
         foreach (var slots in new[] { Slots.Empty, Slots.Empty.Variant(false, 1), Slots.Empty.Variant(true, 2) })
         {
@@ -194,7 +236,7 @@ public class VulkanTranslateTests
             Assert.True(flag >= 0 && flag < vs.IndexOf("#define u_field ", StringComparison.Ordinal));
             Assert.Contains("layout(location=6) flat out vec3 v_ifield;", vs);
             Assert.Contains("layout(location=7) flat in vec4 v_icolor;", fs);
-            if (!Library.Value || !HasMsl)
+            if (!translate)
                 continue;
             var program = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, Programs3D.MaxJoints), fs, null);
             Assert.True(program.Instances);
@@ -203,11 +245,9 @@ public class VulkanTranslateTests
         }
     }
 
-    [Fact]
+    [TranslatorFact(msl: true)]
     public void Metal_shadow_pairs_preserve_the_layout_of_slot_uniforms()
     {
-        if (!Library.Value || !HasMsl)
-            return;
         var glow = Slots.Empty.Set(Slot.Glow, "uniform float2 iResolution;\nhalf4 main(float2 p) { return half4(p / iResolution, 0.0, 1.0); }");
         var (vs, fs, _) = Programs3D.MetalTexts(glow);
         var program = Glsl3D.TranslateMsl(Programs3D.WithJoints(vs, Programs3D.MaxJoints), fs, null);
@@ -216,18 +256,18 @@ public class VulkanTranslateTests
         CheckShadowPairs(Glsl3D.TranslateMsl(Programs3D.GroundVs, Programs3D.GroundFs, null));
     }
 
-    [Fact]
-    public void Shadow_floor_translates_with_every_filter()
+    [TranslatorFact]
+    public void Shadow_floor_translates_with_every_filter_on_Vulkan()
     {
-        if (!Library.Value)
-            return;
         for (var grid = 0; grid <= 4; grid++)
-        {
-            var program = Glsl3D.Translate(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), null);
-            Assert.NotEmpty(program.Fs);
-            if (HasMsl)
-                Assert.NotEmpty(Glsl3D.TranslateMsl(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), null).FsMsl);
-        }
+            Assert.NotEmpty(Glsl3D.Translate(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), null).Fs);
+    }
+
+    [TranslatorFact(msl: true)]
+    public void Shadow_floor_translates_with_every_filter_on_Metal()
+    {
+        for (var grid = 0; grid <= 4; grid++)
+            Assert.NotEmpty(Glsl3D.TranslateMsl(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), null).FsMsl);
     }
 
     static void CheckShadowPairs(Glsl3D.Program program)
@@ -243,10 +283,56 @@ public class VulkanTranslateTests
     }
 
     [Fact]
+    public void Vertex_colors_and_own_map_coordinates_are_read_in_the_text() => Own_streams(null);
+
+    [TranslatorFact]
+    public void Vertex_colors_and_own_map_coordinates_are_read_on_Vulkan() => Own_streams(slots => Vulkan(slots));
+
+    [TranslatorFact(msl: true)]
+    public void Vertex_colors_and_own_map_coordinates_are_read_on_Metal() => Own_streams(slots => Metal(slots));
+
+    static void Own_streams(Func<Slots, Glsl3D.Program> translate)
+    {
+        foreach (var slots in new[]
+                 {
+                     Slots.Empty,
+                     Slots.Empty.WithCut(true).WithLit(true).Variant(true, 2),
+                     Slots.Empty.Variant(false, 1).WithFinish(),
+                     Slots.Empty.Variant(false, 1).WithFinish(glass: true),
+                 })
+        {
+            // a surface with neither keeps the short program
+            var plain = Programs3D.SlotTexts(slots);
+            Assert.DoesNotContain("a_color", plain.Vs);
+            Assert.DoesNotContain("#define DUI_MAP_UV\n", plain.Fs);
+            foreach (var own in new[] { slots.WithOwnStreams(), slots.WithOwnStreams().WithMorph() })
+            {
+                var (vs, fs, _) = Programs3D.SlotTexts(own);
+                var metal = Programs3D.MetalTexts(own);
+                foreach (var text in new[] { vs, fs, metal.Vs, metal.Fs })
+                {
+                    Assert.Contains("#define DUI_MAP_UV\n", text);
+                    // the instance rows' inputs would sit on the same locations
+                    Assert.DoesNotContain("DUI_INSTANCING", text);
+                }
+
+                Assert.Contains("c *= v_color;", fs);
+                Assert.Equal(own.Morph, vs.Contains("#define DUI_MORPH\n"));
+                if (translate == null)
+                    continue;
+                var p = translate(own);
+                Assert.False(p.Instances);
+                Assert.Equal(own.Finish == 2, p.Textures.Any(t => t.Name == "u_transmit_map"));
+                if (p.VsMsl != null)
+                    foreach (var input in new[] { "a_color [[attribute(7)]]", "a_uv_nm [[attribute(8)]]", "a_uv_ea [[attribute(9)]]" })
+                        Assert.Contains(input, p.VsMsl);
+            }
+        }
+    }
+
+    [TranslatorFact]
     public void A_broken_slot_answers_the_compiler()
     {
-        if (!Library.Value)
-            return;
         var (vs, fs, _) = Programs3D.SlotTexts(Slots.Empty.Set(Slot.Color, "half4 main(float2 p) { return nope; }"));
         var e = Assert.Throws<InvalidOperationException>(() => Glsl3D.Translate(vs, fs, null));
         Assert.False(string.IsNullOrWhiteSpace(e.Message));

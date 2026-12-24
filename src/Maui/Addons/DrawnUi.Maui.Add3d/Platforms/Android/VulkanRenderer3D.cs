@@ -38,6 +38,8 @@ internal sealed unsafe class VulkanRenderer3D
     /// place, its matrix the frame before; per input its location and offset (formats: vec4, the field's place vec3).
     /// </summary>
     const uint InstanceStride = 144;
+    /// <summary>The streams of <see cref="Slots.OwnStreams"/>, four floats each: vertex colors, the texture coordinates of the normal and metal maps, of the glow and occlusion maps (locations 7 to 9).</summary>
+    const int OwnStreams = 3;
     static readonly (uint Location, uint Offset)[] InstanceInputs = { (7, 0), (8, 16), (9, 32), (10, 48), (15, 64), (11, 80), (12, 96), (13, 112), (14, 128) };
     const uint VERTEX_INPUT_RATE_INSTANCE = 1;
     /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
@@ -177,6 +179,8 @@ internal sealed unsafe class VulkanRenderer3D
     {
         /// <summary>A pipeline of this program failed and the log has it: one line per program, not one per pass and sample count.</summary>
         public bool PipelineSaid;
+        /// <summary>It reads vertex colors and the maps' own texture coordinates in place of the instance rows (<see cref="Slots.OwnStreams"/>).</summary>
+        public bool OwnStreams;
         public Task Built;
         /// <summary>Why it did not build; null = it did (or is not finished).</summary>
         public string Error;
@@ -1260,7 +1264,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// </summary>
     Program Build(string vs, string fs, bool blend, int prebuild, bool mirror = false)
     {
-        var program = new Program { Blend = blend };
+        var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
         var device = _device;
         var cache = _cache;
         var samples = SampleCount(Add3dSettings.Samples(null));
@@ -1414,7 +1418,7 @@ internal sealed unsafe class VulkanRenderer3D
         var ground = kind is 2 or 6;
         // A pass after the scene: a triangle made from the vertex index, over the whole frame, no depth.
         var streams = post ? 0u : ground ? 1u : Streams;
-        var bindings = stackalloc VertexInputBindingDescription[Streams + 1];
+        var bindings = stackalloc VertexInputBindingDescription[Streams + OwnStreams];
         var attributes = stackalloc VertexInputAttributeDescription[Streams + 9];
         for (uint i = 0; i < streams; i++)
         {
@@ -1424,7 +1428,15 @@ internal sealed unsafe class VulkanRenderer3D
         var bindingCount = streams;
         var attributeCount = streams;
         // A mesh's objects: one row each (InstanceInputs), one row for a draw of one.
-        if (streams == Streams)
+        if (streams == Streams && program.OwnStreams)
+        {
+            for (uint i = Streams; i < Streams + OwnStreams; i++)
+            {
+                bindings[bindingCount++] = new VertexInputBindingDescription { binding = i, stride = 16 };
+                attributes[attributeCount++] = new VertexInputAttributeDescription { location = i, binding = i, format = FORMAT_R32G32B32A32_SFLOAT };
+            }
+        }
+        else if (streams == Streams)
         {
             bindings[bindingCount++] = new VertexInputBindingDescription { binding = Streams, stride = InstanceStride, inputRate = VERTEX_INPUT_RATE_INSTANCE };
             foreach (var (location, offset) in InstanceInputs)
@@ -1735,7 +1747,7 @@ internal sealed unsafe class VulkanRenderer3D
         foreach (var p in primitives)
         {
             var n = (ulong)p.Positions.Length;
-            total += Align16(n * 12) * 3 + Align16(n * 8) + Align16(n * 16) * 3 + Align16((ulong)p.Indices.Length * 4);
+            total += Align16(n * 12) * 3 + Align16(n * 8) + Align16(n * 16) * 3 + Align16((ulong)p.Indices.Length * 4) + (p.HasOwnStreams ? Align16(n * 16) * OwnStreams : 0);
         }
         var buffer = HostBuffer(Math.Max(16, total), BUFFER_USAGE_VERTEX_BUFFER_BIT | BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
         ulong at = 0;
@@ -1772,6 +1784,14 @@ internal sealed unsafe class VulkanRenderer3D
                     Put(p.Tangents, n, Vector4.Zero),
                     Put(p.Indices, p.Indices.Length, 0u),
                 };
+                if (p.HasOwnStreams)
+                    model.Offsets[m][k] =
+                    [
+                        .. model.Offsets[m][k],
+                        Put(p.Colors, n, Vector4.One),
+                        Put(p.NormalMetalUvs, n, Vector4.Zero),
+                        Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+                    ];
                 model.Counts[m][k] = p.Indices.Length;
                 if (p.TargetCount > 0)
                     (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
@@ -3015,6 +3035,8 @@ internal sealed unsafe class VulkanRenderer3D
                 var glass = view.Glass && trans.X > 0;
                 if (glass)
                     keyed = keyed.WithFinish(glass: true);
+                if (p.HasOwnStreams)
+                    keyed = keyed.WithOwnStreams();
                 if (p.TargetCount > 0)
                     keyed = keyed.WithMorph();
                 if (keyed != slots)
@@ -3115,7 +3137,7 @@ internal sealed unsafe class VulkanRenderer3D
                 var mrMap = MapOf(material?.MetalRoughMap ?? -1);
                 var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
                 var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
-                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) : 0;
+                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) | (program.OwnStreams && p.NormalMetalUvs != null ? 32 : 0) : 0;
                 Put(vs, fs, dr, program.Model, model);
                 Put(vs, fs, dr, program.Color, color);
                 Put(vs, fs, dr, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
@@ -3433,8 +3455,8 @@ internal sealed unsafe class VulkanRenderer3D
     void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, int pick, uint samples, int target = 0, int from = 0, int to = int.MaxValue)
     {
         ulong bound = 0;
-        var buffers = stackalloc ulong[Streams + 1];
-        var offsets = stackalloc ulong[Streams + 1];
+        var buffers = stackalloc ulong[Streams + OwnStreams];
+        var offsets = stackalloc ulong[Streams + OwnStreams];
         var dynamicOffsets = stackalloc uint[4];
         var uniforms = slot.Set;
         to = Math.Min(to, _draws.Count);
@@ -3476,9 +3498,24 @@ internal sealed unsafe class VulkanRenderer3D
                 buffers[a] = d.Model.Buffer;
                 offsets[a] = streams[a];
             }
-            buffers[Streams] = d.Stream == null ? slot.Buffer : InstanceBuffer(d.Stream, slot);
-            offsets[Streams] = d.Instances;
-            vkCmdBindVertexBuffers(cb, 0, Streams + 1, buffers, offsets);
+            var bindings = Streams + 1u;
+            if (d.Program.OwnStreams)
+            {
+                // After the indices' offset.
+                bindings = Streams + OwnStreams;
+                for (var a = Streams; a < Streams + OwnStreams; a++)
+                {
+                    buffers[a] = d.Model.Buffer;
+                    offsets[a] = streams[a + 1];
+                }
+            }
+            else
+            {
+                buffers[Streams] = d.Stream == null ? slot.Buffer : InstanceBuffer(d.Stream, slot);
+                offsets[Streams] = d.Instances;
+            }
+
+            vkCmdBindVertexBuffers(cb, 0, bindings, buffers, offsets);
             if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
             {
                 vkCmdBindIndexBuffer(cb, lod.Buffer, lod.Offsets[d.Level - 1], INDEX_TYPE_UINT32);

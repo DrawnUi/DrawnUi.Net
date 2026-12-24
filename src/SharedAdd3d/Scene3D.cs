@@ -18,6 +18,10 @@ internal sealed class Primitive3D
 {
     public Vector3[] Positions;
     public Vector4[] Colors;
+
+    /// <summary>It has vertex colors, or maps with texture coordinates of their own.</summary>
+    public bool HasOwnStreams => Colors != null || NormalMetalUvs != null;
+
     public int TargetCount;
     // Vertex-major XYZ deltas for position, normal and tangent. Matches shared DUI_MORPH.
     public Vector4[] Deltas;
