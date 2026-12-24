@@ -212,12 +212,30 @@ public class SkiaWorld3D : SkiaControl
 #if ANDROID
     bool reportedUnavailable;
 #endif
+#if ANDROID || IOS || MACCATALYST
+    bool saidNoView;
+
+    /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: this frame is skipped, the next one asked for.</summary>
+    SKImage? NoView()
+    {
+        if (!saidNoView)
+        {
+            saidNoView = true;
+            Super.Log("[SkiaWorld3D] the canvas has no platform view yet: 3D frame skipped, asking for another one");
+        }
+
+        Update();
+        return null;
+    }
+#endif
+
     internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
     {
         if (w <= 0 || h <= 0 || Build == null) return null;
 #if ANDROID
         var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
-        if (platformView == null) return null;
+        if (platformView == null || platformView is DrawnUi.Views.SkiaVulkanTextureView { GRContext: null })
+            return NoView();
         if (platformView is not DrawnUi.Views.SkiaVulkanTextureView view)
         {
             // DrawnView can switch to GL after Vulkan failure. Leave sibling controls usable.
@@ -244,7 +262,7 @@ public class SkiaWorld3D : SkiaControl
             World = null;
 #if IOS || MACCATALYST
             if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView
-                is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return null;
+                is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return NoView();
             var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
 #elif WORLD3D_METAL
             if (MetalBackend == null) return null;

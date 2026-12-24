@@ -450,12 +450,13 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Draws the objects into the control's texture on the canvas's Metal device; null when it cannot.</summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
-        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view)
+        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view
+            || view.Device is not { } device || view.Queue is not { } queue)
+        {
+            target.NoView();
             return null;
-        var device = view.Device;
-        var queue = view.Queue;
-        if (device == null || queue == null)
-            return null;
+        }
+
         MetalRenderer3D renderer;
         lock (Renderers)
             if (!Renderers.TryGetValue(device.Handle, out renderer))
