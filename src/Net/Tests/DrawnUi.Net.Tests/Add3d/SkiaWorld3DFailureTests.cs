@@ -121,6 +121,35 @@ public class SkiaWorld3DFailureTests
         Assert.NotNull(view.World);
     }
 
+    [Fact]
+    public async Task A_warm_up_and_a_frame_failing_for_one_cause_are_one_line()
+    {
+        var was = Console.Out;
+        var log = new StringWriter();
+        Console.SetOut(TextWriter.Synchronized(log));
+        try
+        {
+            World3DGl.WarmupFails = World3DGl.FrameFails = true;
+            var view = World();
+            var warm = view.WarmUpAsync();
+            Draw(view, Context());
+            await Assert.ThrowsAsync<World3DDeviceException>(() => warm);
+            Assert.Null(view.World);
+
+            // a failure of its own is told again
+            World3DGl.WarmupFails = false;
+            Draw(view, Context());
+        }
+        finally
+        {
+            Console.SetOut(was);
+        }
+
+        var text = log.ToString();
+        Assert.Equal(1, text.Split("warm-up failed").Length - 1);
+        Assert.Equal(1, text.Split("DeviceException: frame failed").Length - 1);
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

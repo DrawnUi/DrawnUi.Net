@@ -30,6 +30,9 @@ public sealed class World3DGl : IDisposable
     /// <summary>The native frame refuses, as after a driver failure.</summary>
     public static bool FrameFails;
 
+    /// <summary>The native warm-up refuses.</summary>
+    public static bool WarmupFails;
+
     public static int Created, Frames, Disposed;
 
     public World3DGl(GRContext context)
@@ -60,7 +63,7 @@ public sealed class World3DGl : IDisposable
     public static void Reset()
     {
         CreateError = null;
-        FrameFails = false;
+        FrameFails = WarmupFails = false;
         Created = Frames = Disposed = 0;
     }
 
@@ -70,7 +73,8 @@ public sealed class World3DGl : IDisposable
 
     public float SampleDensityResolution(float hz, float ms, int width, int height, float scale, Density3D density, float minimum, float maximum) => maximum;
 
-    public WorldShaderWarmup PollShaderWarmup(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms, float seconds, bool msaa, bool screenReflections) => new(1, 1, false, true);
+    public WorldShaderWarmup PollShaderWarmup(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms, float seconds, bool msaa, bool screenReflections) =>
+        WarmupFails ? throw new World3DDeviceException("warm-up failed") : new(1, 1, false, true);
 
     public void CancelShaderWarmup()
     {

@@ -147,6 +147,9 @@ public class SkiaWorld3D : SkiaControl
     /// <summary>The device failed World3D on this GPU context: nothing is drawn or tried on it any more.</summary>
     GRContext? failedContext;
     World3DDeviceException? failure;
+
+    /// <summary>The failed warm-up is in the log: a first frame failing for the same cause adds no second line.</summary>
+    bool warmupLogged;
     long start;
     TaskCompletionSource<WorldShaderWarmup>? pending;
     IProgress<WorldShaderWarmup>? observer;
@@ -171,7 +174,9 @@ public class SkiaWorld3D : SkiaControl
     {
         failedContext = gr;
         failure = error;
-        Super.Log(error);
+        if (!warmupLogged)
+            Super.Log(error);
+        warmupLogged = false;
         FailWarmup();
 
         var world = World;
@@ -221,6 +226,7 @@ public class SkiaWorld3D : SkiaControl
         {
             // warm-up failed: the task reports it, the world draws on and builds its programs when they are drawn
             Super.Log($"[SkiaWorld3D] {e.Message}");
+            warmupLogged = true;
             ClearWarmup();
             job.TrySetException(e);
             return true;
@@ -412,7 +418,9 @@ public class SkiaWorld3D : SkiaControl
             rh = Math.Max(1,(int)MathF.Round(rh*CurrentScale, MidpointRounding.AwayFromZero));
         }
         else { CurrentScale = 1; lastSample = 0; }
-        return World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
+        var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
+        warmupLogged = false;
+        return image;
     }
 
     DrawnUi.Views.DrawnView? watched;
