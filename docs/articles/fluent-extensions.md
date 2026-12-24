@@ -694,6 +694,15 @@ var loadingIndicator = new SkiaLottie()
     });
 ```
 
+### Changing a control from async code
+
+On accelerated MAUI canvases, taps, animations and the first build of a control run on the drawing thread. Code after an `await`, in page events or in `MainThread.BeginInvokeOnMainThread` runs on another thread. Hand changes to a control that is on screen to its canvas with `SafeAction`: they run before the next frame, not on the next line. A control that is not on a canvas yet runs the action at once.
+
+```csharp
+var weather = await LoadWeatherAsync();
+_label.SafeAction(() => _label.Text = weather.Summary);
+```
+
 ### List Content Management
 
 ```csharp
