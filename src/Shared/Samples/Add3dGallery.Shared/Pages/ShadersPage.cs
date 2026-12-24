@@ -203,8 +203,8 @@ public partial class ShadersPage : SkiaLayer
 
     static SkiaLabel Caption(string text) => new(text) { FontSize = 12, TextColor = Theme.Muted, HorizontalOptions = LayoutOptions.Center, HorizontalTextAlignment = DrawTextAlignment.Center };
 
-    /// <summary>A row of switches under a view.</summary>
-    static SkiaRow Switches(params SkiaControl[] buttons) => new() { Spacing = 8, HorizontalOptions = LayoutOptions.Center, Children = buttons.ToList() };
+    /// <summary>A row of switches under a view; on a narrow phone they wrap instead of squeezing.</summary>
+    static SkiaWrap Switches(params SkiaControl[] buttons) => new() { Spacing = 8, HorizontalOptions = LayoutOptions.Center, Children = buttons.ToList() };
 
     /// <summary>A switch: gold while on.</summary>
     static Button3D Toggle(string caption, bool on, Action<bool> apply, double width = 150)

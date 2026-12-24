@@ -13,6 +13,33 @@ namespace DrawnUi.Add3d;
 public class FinishTests
 {
     const string Fixture = """{"asset":{"version":"2.0"},"extensionsUsed":["KHR_materials_variants","KHR_texture_transform"],"extensionsRequired":["KHR_materials_variants","KHR_texture_transform"],"extensions":{"KHR_materials_variants":{"variants":[{"name":"Cobalt"},{"name":"Gold"}]}},"buffers":[{"uri":"data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/","byteLength":60}],"bufferViews":[{"buffer":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":24}],"accessors":[{"bufferView":0,"componentType":5126,"type":"VEC3","count":3,"min":[0,0,0],"max":[1,1,0]},{"bufferView":1,"componentType":5126,"type":"VEC2","count":3}],"nodes":[{"mesh":0}],"scenes":[{"nodes":[0]}],"scene":0,"images":[{"uri":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFgAI/ScL6WQAAAABJRU5ErkJggg=="}],"textures":[{"source":0}],"materials":[{"name":"Original"},{"name":"Blue","pbrMetallicRoughness":{"baseColorTexture":{"index":0,"extensions":{"KHR_texture_transform":{"texCoord":1,"rotation":1.5707963,"offset":[0.2,0.3],"scale":[0.5,0.25]}}}}}],"meshes":[{"primitives":[{"attributes":{"POSITION":0,"TEXCOORD_1":1},"material":0,"extensions":{"KHR_materials_variants":{"mappings":[{"material":1,"variants":[0]}]}}},{"attributes":{"POSITION":0},"material":0}]}]}""";
+    /// <summary>A file may say it cannot be shown without an extension (Khronos ClearCoatCarPaint does): the ones drawn here are read then too.</summary>
+    [Fact]
+    public void Extensions_the_engine_draws_are_accepted_as_required()
+    {
+        string[] drawn =
+        [
+            "KHR_materials_clearcoat", "KHR_materials_anisotropy", "KHR_materials_transmission", "KHR_materials_ior",
+            "KHR_materials_volume", "KHR_materials_emissive_strength", "KHR_materials_unlit", "KHR_materials_variants",
+            "KHR_texture_transform", "KHR_mesh_quantization",
+        ];
+        var doc = JsonNode.Parse(StrapAsset("strap.gltf"));
+        doc["materials"][0]["extensions"] = new JsonObject
+        {
+            ["KHR_materials_clearcoat"] = new JsonObject { ["clearcoatFactor"] = 0.8, ["clearcoatRoughnessFactor"] = 0.1 },
+            ["KHR_materials_anisotropy"] = new JsonObject { ["anisotropyStrength"] = 0.6, ["anisotropyRotation"] = 1.5 },
+            ["KHR_materials_transmission"] = new JsonObject { ["transmissionFactor"] = 0.4 },
+        };
+        doc["extensionsUsed"] = new JsonArray(drawn.Select(e => (JsonNode)e).ToArray());
+        doc["extensionsRequired"] = new JsonArray(drawn.Select(e => (JsonNode)e).ToArray());
+
+        var material = Scene3D.Load(Encoding.UTF8.GetBytes(doc.ToJsonString()), null, StrapAsset).Materials[0];
+
+        Assert.Equal(new Vector2(0.8f, 0.1f), material.Clearcoat);
+        Assert.Equal(new Vector2(0.6f, 1.5f), material.Anisotropy);
+        Assert.Equal(0.4f, material.Transmission.X);
+    }
+
     static byte[] StrapAsset(string uri) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", uri));
 
     [Fact]
