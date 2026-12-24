@@ -44,6 +44,7 @@ internal static unsafe class Vk3d
     public const uint STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO = 43;
     public const uint STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER = 44;
     public const uint STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER = 45;
+    public const uint STRUCTURE_TYPE_MEMORY_BARRIER = 46;
 
     public const uint FORMAT_R8G8B8A8_UNORM = 37;
     public const uint FORMAT_R16G16_SFLOAT = 83;
@@ -130,7 +131,7 @@ internal static unsafe class Vk3d
     public const uint FILTER_LINEAR = 1;
     public const uint SAMPLER_MIPMAP_MODE_LINEAR = 1;
     public const uint SAMPLER_ADDRESS_MODE_REPEAT = 0;
-    public const uint ATTACHMENT_LOAD_OP_CLEAR = 1, ATTACHMENT_LOAD_OP_DONT_CARE = 2;
+    public const uint ATTACHMENT_LOAD_OP_LOAD = 0, ATTACHMENT_LOAD_OP_CLEAR = 1, ATTACHMENT_LOAD_OP_DONT_CARE = 2;
     public const uint ATTACHMENT_STORE_OP_STORE = 0, ATTACHMENT_STORE_OP_DONT_CARE = 1;
     public const uint SUBPASS_CONTENTS_INLINE = 0;
     public const uint PIPELINE_BIND_POINT_GRAPHICS = 0;
@@ -395,6 +396,14 @@ internal static unsafe class Vk3d
     {
         public uint sType; public IntPtr pNext; public uint srcAccessMask, dstAccessMask, oldLayout, newLayout, srcQueueFamilyIndex, dstQueueFamilyIndex;
         public ulong image; public ImageSubresourceRange subresourceRange;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct MemoryBarrier
+    {
+        public uint sType;
+        public IntPtr pNext;
+        public uint srcAccessMask, dstAccessMask;
     }
 
     [StructLayout(LayoutKind.Sequential)]

@@ -115,7 +115,6 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     {
         var old = _player;
         _scene = scene;
-        _target.HasGlass = scene != null && Finish3D.HasGlass(scene);
         _target.HasFinish = scene != null && Finish3D.HasFinish(scene);
         _player = new Player3D(scene) { Playing = old.Playing, Speed = old.Speed, Fade = old.Fade };
         var nodes = scene?.Nodes.Length ?? 0;

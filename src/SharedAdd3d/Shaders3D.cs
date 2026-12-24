@@ -30,8 +30,8 @@ internal sealed class Slots : IEquatable<Slots>
     public bool Alone;
     /// <summary>The program variant for skinned meshes (<c>DUI_SKINNED</c>): unskinned ones keep the registers skinning takes.</summary>
     public bool Skinned;
-    /// <summary>Vulkan and Metal: the program with clear coat and brushing in it. Surfaces without either keep the shorter one.</summary>
-    public bool Finish;
+    /// <summary>Vulkan and Metal: 0 the short program, 1 with clear coat and brushing in it, 2 with thin glass too. Each surface takes the shortest that shows it.</summary>
+    public byte Finish;
     /// <summary>The shadow maps the program reads, 0 to 2 (<c>DUI_SHADOWS</c>): fixed per program, as in DrawnUI for Rust.</summary>
     public byte Shadows;
     /// <summary>
@@ -42,7 +42,7 @@ internal sealed class Slots : IEquatable<Slots>
 
     public string this[Slot slot] => Texts[(int)slot];
 
-    public bool IsEmpty => !Lit && !Cut && !Skinned && !Finish && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
+    public bool IsEmpty => !Lit && !Cut && !Skinned && Finish == 0 && Shadows == 0 && ShadowGrid == 0 && Texts.All(t => t == null);
 
     /// <summary>These slots with the ones <paramref name="over"/> sets in their place (a material's over its model's).</summary>
     public Slots With(Slots over)
@@ -100,22 +100,25 @@ internal sealed class Slots : IEquatable<Slots>
 
     Slots _other;
 
-    /// <summary>These slots in the program with clear coat and brushing (asked per surface: kept).</summary>
-    public Slots WithFinish()
+    /// <summary>These slots in the program with clear coat and brushing, or with <paramref name="glass"/> too (asked per surface: kept).</summary>
+    public Slots WithFinish(bool glass = false)
     {
-        if (Finish)
+        var finish = (byte)(glass ? 2 : 1);
+        if (Finish >= finish)
             return this;
 
-        if (_finish == null)
+        ref var made = ref glass ? ref _glass : ref _finish;
+        if (made == null)
         {
-            _finish = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = true, Shadows = Shadows, ShadowGrid = ShadowGrid };
-            Texts.CopyTo(_finish.Texts, 0);
+            var s = new Slots { Lit = Lit, Cut = Cut, Alone = Alone, Skinned = Skinned, Finish = finish, Shadows = Shadows, ShadowGrid = ShadowGrid };
+            Texts.CopyTo(s.Texts, 0);
+            made = s;
         }
 
-        return _finish;
+        return made;
     }
 
-    Slots _finish;
+    Slots _finish, _glass;
 
     /// <summary>
     /// These slots in the program variant drawing skinned meshes or not, reading <paramref name="shadows"/> maps (0 to 2)

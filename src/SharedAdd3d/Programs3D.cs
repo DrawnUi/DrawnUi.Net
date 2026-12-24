@@ -179,12 +179,16 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         GlFsNoMirror = GlFs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
     static readonly string MainFsNoMirror = MainFsLf.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
 
-    // Clear coat and brushing on Vulkan and Metal: the fragment text of GL without what those two renderers do not give it
-    // (vertex colors, glass), so the finish looks the same everywhere.
-    static readonly string FinishFs = Swap(Swap(Swap(Swap(Swap(Swap(Swap(GlFs,
+    // Thin glass, clear coat and brushing on Vulkan and Metal: the fragment text of GL without the vertex colors, which
+    // those two renderers do not give it, so they look the same everywhere.
+    static readonly string GlassFs = Swap(Swap(Swap(GlFs,
         "#else\nuniform highp mat4 u_field_one;\n#define u_field u_field_one\n", "#else\nuniform highp mat4 u_field;\n"),
         "in vec4 v_color;\n", ""),
-        "    c *= v_color;\n", ""),
+        "    c *= v_color;\n", "");
+    static readonly string GlassFsNoMirror = GlassFs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
+
+    // Clear coat and brushing alone: the same without glass.
+    static readonly string FinishFs = Swap(Swap(Swap(Swap(GlassFs,
         "uniform vec3 u_transmission;\n", "const vec3 u_transmission = vec3(0.0);\n"),
         "uniform sampler2D u_transmit_map;\n", ""),
         "uniform mat4 u_transmit_vp;\n", "const mat4 u_transmit_vp = mat4(1.0);\n"),
@@ -262,7 +266,7 @@ vec4 dui_eval(sampler2D s, vec2 p) {
     {
         var decls = new List<Decl>();
         var vs = WithSlots(glSurface ? GlVs : MainVsLf, slots, VertexSlots, false, false, slots.Skinned, decls);
-        var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.Finish ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
+        var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.Finish == 2 ? (mirrorClip ? GlassFs : GlassFsNoMirror) : slots.Finish == 1 ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");

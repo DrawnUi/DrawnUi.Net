@@ -93,6 +93,12 @@ internal sealed unsafe class VulkanRenderer3D
         public VkLevel Blurred, Blocks, Tiles, Near;
         /// <summary>The post images and frames, freed with the target.</summary>
         public readonly List<(ulong Image, ulong Memory, ulong View)> PostImages = new();
+        /// <summary>The frame has thin glass: its samples and depth outlive a pass, and what is behind the glass is copied into <see cref="Behind"/> with its mipmaps.</summary>
+        public bool Glass;
+        /// <summary>The scene's resolved image, copied from.</summary>
+        public ulong SceneImage;
+        public ulong Behind, BehindView;
+        public uint BehindLevels;
         public readonly List<ulong> PostFrames = new();
     }
 
@@ -175,7 +181,7 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, ulong> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Emissive, Occlusion, Textured,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
@@ -275,10 +281,15 @@ internal sealed unsafe class VulkanRenderer3D
     readonly ulong[] _renderPassMsaa = new ulong[2];
     /// <summary>The scene's passes in half floats: 1, 2, 4 samples, then the same with a second target of two half floats, then of four; made when first asked for.</summary>
     readonly ulong[] _scenePasses = new ulong[9];
+    /// <summary>The scene's passes of a frame with thin glass: before its blended surfaces and from them on (<see cref="GlassPass"/>).</summary>
+    readonly ulong[] _glassPasses = new ulong[24];
+    /// <summary>The frame's blended surfaces start at this draw; a surface of them is thin glass: the frame before them is copied for it.</summary>
+    int _blendedFrom;
+    bool _glassDrawn;
     /// <summary>The device draws and blends half floats: bloom and motion blur can be on. Their passes into a level and into the control's image.</summary>
     bool _hdr;
     uint _hdrMsaa;
-    ulong _postLevelPass, _postOutputPass, _envSampler;
+    ulong _postLevelPass, _postOutputPass, _envSampler, _behindSampler;
     /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
     Program[] _post;
     /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
@@ -623,7 +634,7 @@ internal sealed unsafe class VulkanRenderer3D
             var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
             var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
             s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts);
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, down);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, Finish3D.HasGlass(items, count), down);
             Render(t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -708,6 +719,7 @@ internal sealed unsafe class VulkanRenderer3D
         _renderPass = MakeRenderPass(1);
         Array.Clear(_renderPassMsaa);
         Array.Clear(_scenePasses);
+        Array.Clear(_glassPasses);
         // Bloom and motion blur: the scene drawn (and blended) in half floats, the chain read linearly.
         const uint hdrNeeds = FORMAT_FEATURE_COLOR_ATTACHMENT_BIT | FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT | FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
         _hdr = (Features(FORMAT_R16G16B16A16_SFLOAT) & hdrNeeds) == hdrNeeds && (Features(FORMAT_R16G16_SFLOAT) & hdrNeeds) == hdrNeeds;
@@ -779,6 +791,10 @@ internal sealed unsafe class VulkanRenderer3D
             maxLod = 16,
         };
         fixed (ulong* p = &_envSampler)
+            Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
+        // What thin glass shows behind it: clamped, its mipmaps blended (rough glass reads the small ones).
+        sInfo.addressModeU = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+        fixed (ulong* p = &_behindSampler)
             Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
 
         _slots = new Submission[SubmissionCount];
@@ -861,6 +877,19 @@ internal sealed unsafe class VulkanRenderer3D
         }
     }
 
+    /// <summary>
+    /// The scene's pass in a frame with thin glass, in two parts around the copy of what is behind the glass:
+    /// <paramref name="part"/> 1 keeps color and depth, 2 goes on from them. Compatible with <see cref="ScenePass"/>: the
+    /// same framebuffers and pipelines.
+    /// </summary>
+    ulong GlassPass(uint samples, int target, int part)
+    {
+        ref var pass = ref _glassPasses[(target * 3 + (samples == 1 ? 0 : samples == 2 ? 1 : 2)) * 2 + part - 1];
+        if (pass == 0)
+            pass = MakeRenderPass(samples, target, part);
+        return pass;
+    }
+
     /// <summary>The multisampled render pass of a sample count (2 or 4), made the first time it is asked for.</summary>
     ulong RenderPassMsaa(uint samples)
     {
@@ -904,8 +933,9 @@ internal sealed unsafe class VulkanRenderer3D
     /// The render pass: one sample, the color stored for Skia; or multisampled, the samples resolved into that color
     /// at the end (attachments: multisampled color, depth, then the resolved color). <paramref name="target"/> 1: the
     /// color in half floats, read by the passes after it; 2: the same plus the velocity image (and its resolve) after them.
+    /// <paramref name="part"/>: 0 the whole scene, 1 and 2 its two parts around thin glass (<see cref="GlassPass"/>).
     /// </summary>
-    ulong MakeRenderPass(uint samples, int target = 0)
+    ulong MakeRenderPass(uint samples, int target = 0, int part = 0)
     {
         var msaa = samples > 1;
         var format = target == 0 ? FORMAT_R8G8B8A8_UNORM : FORMAT_R16G16B16A16_SFLOAT;
@@ -948,6 +978,27 @@ internal sealed unsafe class VulkanRenderer3D
                 attachments[count++] = attachments[2] with { format = second };
             }
         }
+        // Around thin glass only what is loaded, stored and left where changes: the rest has to stay equal for the passes
+        // to share framebuffers and pipelines, so the copy between them brings its own barriers (CopyBehind).
+        if (part == 1)
+        {
+            for (var i = 0; i < count; i++)
+                if (attachments[i].loadOp == ATTACHMENT_LOAD_OP_CLEAR)
+                {
+                    attachments[i].storeOp = ATTACHMENT_STORE_OP_STORE;
+                    if (i != 1)
+                        attachments[i].finalLayout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+                }
+            attachments[msaa ? 2 : 0].finalLayout = IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        }
+        else if (part == 2)
+            for (var i = 0; i < count; i++)
+                if (attachments[i].loadOp == ATTACHMENT_LOAD_OP_CLEAR)
+                {
+                    attachments[i].loadOp = ATTACHMENT_LOAD_OP_LOAD;
+                    attachments[i].initialLayout = i == 1 ? IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL : IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+                }
+
         var subpass = new SubpassDescription
         {
             pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount = velocity ? 2u : 1u, pColorAttachments = colors, pDepthStencilAttachment = &depth,
@@ -1303,6 +1354,8 @@ internal sealed unsafe class VulkanRenderer3D
         p.Metal = p.Find("u_metal");
         p.Coat = p.Find("u_clearcoat");
         p.Aniso = p.Find("u_anisotropy");
+        p.Transmission = p.Find("u_transmission");
+        p.TransmitVp = p.Find("u_transmit_vp");
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
@@ -1459,27 +1512,7 @@ internal sealed unsafe class VulkanRenderer3D
                 imageExtent = new Extent3D { width = w, height = h, depth = 1 },
             };
             vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
-            // Mipmaps, each level blitted from the one above, as glGenerateMipmap.
-            int mw = (int)w, mh = (int)h;
-            for (uint level = 1; level < levels; level++)
-            {
-                Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                    ACCESS_TRANSFER_WRITE_BIT, ACCESS_TRANSFER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_TRANSFER_BIT);
-                var blit = new ImageBlit
-                {
-                    srcSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level - 1, layerCount = 1 },
-                    src1 = new Offset3D { x = mw, y = mh, z = 1 },
-                    dstSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level, layerCount = 1 },
-                    dst1 = new Offset3D { x = Math.Max(1, mw / 2), y = Math.Max(1, mh / 2), z = 1 },
-                };
-                vkCmdBlitImage(cb, image, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, FILTER_LINEAR);
-                Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
-                    ACCESS_TRANSFER_READ_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
-                mw = Math.Max(1, mw / 2);
-                mh = Math.Max(1, mh / 2);
-            }
-            Barrier(cb, image, levels - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
-                ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+            Mipmaps(cb, image, (int)w, (int)h, levels);
         });
         vkDestroyBuffer(_device, staging, IntPtr.Zero);
         vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
@@ -1599,6 +1632,34 @@ internal sealed unsafe class VulkanRenderer3D
             vkCmdPipelineBarrier(cb, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, IntPtr.Zero, 0, IntPtr.Zero, 1, &barrier);
         });
         return new GpuTexture { Image = image, Memory = memory, View = view };
+    }
+
+    /// <summary>
+    /// An image's mipmaps, each level blitted from the one above, as glGenerateMipmap: from all levels ready to be written
+    /// (the first one written) to all ready to be read.
+    /// </summary>
+    static void Mipmaps(IntPtr cb, ulong image, int w, int h, uint levels)
+    {
+        int mw = w, mh = h;
+        for (uint level = 1; level < levels; level++)
+        {
+            Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                ACCESS_TRANSFER_WRITE_BIT, ACCESS_TRANSFER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+            var blit = new ImageBlit
+            {
+                srcSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level - 1, layerCount = 1 },
+                src1 = new Offset3D { x = mw, y = mh, z = 1 },
+                dstSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level, layerCount = 1 },
+                dst1 = new Offset3D { x = Math.Max(1, mw / 2), y = Math.Max(1, mh / 2), z = 1 },
+            };
+            vkCmdBlitImage(cb, image, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, FILTER_LINEAR);
+            Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                ACCESS_TRANSFER_READ_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+            mw = Math.Max(1, mw / 2);
+            mh = Math.Max(1, mh / 2);
+        }
+        Barrier(cb, image, levels - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+            ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
     }
 
     static void Barrier(IntPtr cb, ulong image, uint level, uint levels, uint from, uint to, uint srcAccess, uint dstAccess, uint srcStage, uint dstStage)
@@ -1726,7 +1787,7 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Frames
 
-    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool down)
+    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool glass, bool down)
     {
         var samples = (int)SampleCount(samplesWanted, hdr, down);
         var t = target.Native as VkTarget;
@@ -1740,7 +1801,7 @@ internal sealed unsafe class VulkanRenderer3D
         // A new window draws with a new Skia context on the same device: the image made for the old context is
         // made again for this one (its own Vulkan images are made again with it).
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null
-            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts)
+            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts && t.Glass == glass)
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (old?.Pending is { } lost)
@@ -1768,14 +1829,16 @@ internal sealed unsafe class VulkanRenderer3D
         t.Samples = samples;
         var msaa = samples > 1;
         (t.Depth, t.DepthMemory, t.DepthView) = Image((uint)w, (uint)h, 1, _depthFormat,
-            IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | (msaa ? IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT : 0), IMAGE_ASPECT_DEPTH_BIT, (uint)samples);
+            IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | (msaa && !glass ? IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT : 0), IMAGE_ASPECT_DEPTH_BIT, (uint)samples);
         if (msaa && !hdr)
             (t.MsaaColor, t.MsaaColorMemory, t.MsaaColorView) = Image((uint)w, (uint)h, 1, FORMAT_R8G8B8A8_UNORM,
-                IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT, IMAGE_ASPECT_COLOR_BIT, (uint)samples);
+                IMAGE_USAGE_COLOR_ATTACHMENT_BIT | (glass ? 0 : IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT), IMAGE_ASPECT_COLOR_BIT, (uint)samples);
         t.Hdr = hdr;
         t.Motion = motion;
         t.Ao = ao;
         t.Shafts = shafts;
+        t.Glass = glass;
+        t.SceneImage = t.Color;
         // The depth for ambient occlusion and light shafts.
         var depth = ao || shafts;
         t.Kind = !hdr ? 0 : motion && depth ? 3 : motion || depth ? 2 : 1;
@@ -1796,6 +1859,15 @@ internal sealed unsafe class VulkanRenderer3D
                 views[1] = t.DepthView;
             }
             t.Framebuffer = Frame(ScenePass((uint)samples, 0), views, msaa ? 3u : 2u, w, h);
+        }
+        if (glass)
+        {
+            // The glass shader reads up to level 6, at full roughness.
+            t.BehindLevels = Math.Min(7, (uint)Math.Floor(Math.Log2(Math.Max(w, h))) + 1);
+            var behind = Image((uint)w, (uint)h, t.BehindLevels, hdr ? FORMAT_R16G16B16A16_SFLOAT : FORMAT_R8G8B8A8_UNORM,
+                IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT, IMAGE_ASPECT_COLOR_BIT);
+            t.PostImages.Add(behind);
+            (t.Behind, t.BehindView) = (behind.image, behind.view);
         }
         target.Width = w;
         target.Height = h;
@@ -1838,7 +1910,8 @@ internal sealed unsafe class VulkanRenderer3D
     /// </summary>
     void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao, bool shafts)
     {
-        const uint usage = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT, transient = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
+        const uint usage = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT;
+        var transient = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | (t.Glass ? 0 : IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT);
         ulong Make(int iw, int ih, uint format, uint use, uint s = 1)
         {
             var made = Image((uint)iw, (uint)ih, 1, format, use, IMAGE_ASPECT_COLOR_BIT, s);
@@ -1855,7 +1928,8 @@ internal sealed unsafe class VulkanRenderer3D
         var msaa = samples > 1;
         var views = stackalloc ulong[5];
         var n = 0u;
-        t.Scene = Make(w, h, FORMAT_R16G16B16A16_SFLOAT, usage);
+        t.Scene = Make(w, h, FORMAT_R16G16B16A16_SFLOAT, usage | (t.Glass ? IMAGE_USAGE_TRANSFER_SRC_BIT : 0));
+        t.SceneImage = t.PostImages[^1].Image;
         if (msaa)
         {
             views[n++] = Make(w, h, FORMAT_R16G16B16A16_SFLOAT, transient, samples);
@@ -2270,6 +2344,8 @@ internal sealed unsafe class VulkanRenderer3D
         public int Pick;
         public bool Outline, Blend;
         public int Map;
+        /// <summary>The frame's blended surfaces: thin glass shows what is drawn before them. Its mirror image, picks and shadow maps have none (as on GL).</summary>
+        public bool Glass;
         /// <summary>The mirror floor's views: the camera mirrored across the floor; null = any other view.</summary>
         public Mirror? Mirror;
     }
@@ -2290,6 +2366,8 @@ internal sealed unsafe class VulkanRenderer3D
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
         if (target.HasFinish)
             Start(slots.WithFinish(), _mirrorScene);
+        if (t.Glass)
+            Start(slots.WithFinish(glass: true), _mirrorScene);
         var plain = Get(Slots.Empty.Variant(false, casting, grid), _mirrorScene);
         var baseProgram = Get(slots, _mirrorScene);
         if (skins)
@@ -2418,7 +2496,7 @@ internal sealed unsafe class VulkanRenderer3D
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
         var opaqueView = views;
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
-        list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
+        list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1, Glass = t.Glass };
         // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
         if (pick is { } asked)
         {
@@ -2462,8 +2540,11 @@ internal sealed unsafe class VulkanRenderer3D
         }
 
         var firstOpaque = -1;
+        (_blendedFrom, _glassDrawn) = (0, false);
         for (var v = 0; v < views; v++)
         {
+            if (v == opaqueView + 1)
+                _blendedFrom = _draws.Count;
             if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
             {
                 var env = _draws[envAt];
@@ -2781,6 +2862,8 @@ internal sealed unsafe class VulkanRenderer3D
         Put(vs, fs, p.OutlinePass, view.Outline ? 1 : 0);
         Put(vs, fs, p.Outline, view.Outline ? style.Outline : 0);
         Put(vs, fs, p.ViewProj, view.ViewProj);
+        if (view.Glass)
+            Put(vs, fs, p.TransmitVp, view.ViewProj);
         void Set(string name, ReadOnlySpan<float> values) => Put(p.TemplateVs, p.TemplateFs, p.TemplateDraw, p.Find(name), values);
         var light = Shadows3D.OwnLight;
         Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
@@ -2878,13 +2961,18 @@ internal sealed unsafe class VulkanRenderer3D
                 var finish = view.Map < 0 && view.Pick == 0 ? Finish3D.Of(material, changed) : default;
                 if (finish != default)
                     keyed = keyed.WithFinish();
+                // Thin glass is drawn with the blended surfaces in every view.
+                var trans = Finish3D.GlassOf(material, changed);
+                var glass = view.Glass && trans.X > 0;
+                if (glass)
+                    keyed = keyed.WithFinish(glass: true);
                 if (keyed != slots)
                 {
                     program = Get(keyed, _mirrorScene);
                     if (program.Error != null)
                         program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows, slots.ShadowGrid), _mirrorScene) : plain;
                 }
-                var blend = (material?.Blend ?? false) || program.Blend;
+                var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
                 if (changed.Hidden || blend != view.Blend)
                     continue;
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
@@ -2943,9 +3031,9 @@ internal sealed unsafe class VulkanRenderer3D
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
                 // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
-                // write a stage block, a surface with a finish, whose values are in the fragment block: its own copy of them).
+                // write a stage block, a surface with a finish or glass, whose values are in the fragment block: its own copy of them).
                 uint vsAt, fsAt;
-                if (program.SurfaceInStages || finish != default)
+                if (program.SurfaceInStages || finish != default || glass)
                 {
                     vsAt = Push(program.TemplateVs);
                     fsAt = Push(program.TemplateFs);
@@ -2990,6 +3078,12 @@ internal sealed unsafe class VulkanRenderer3D
                     Put(vs, fs, dr, program.Aniso, [finish.Z, MathF.Cos(finish.W), MathF.Sin(finish.W)]);
                 }
 
+                if (glass)
+                {
+                    Put(vs, fs, dr, program.Transmission, trans);
+                    _glassDrawn = true;
+                }
+
                 Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
@@ -3023,6 +3117,7 @@ internal sealed unsafe class VulkanRenderer3D
                         case "u_env_rough": AddTexture(_env.Rough?.View ?? blank, read, _envSampler); break;
                         case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
                         case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
+                        case "u_transmit_map": AddTexture(glass ? t.BehindView : blank, read, glass ? _behindSampler : _sampler); break;
                         case "iMaterialImage":
                             AddTexture((texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : null))?.View ?? blank, read, _childSampler);
                             break;
@@ -3126,8 +3221,22 @@ internal sealed unsafe class VulkanRenderer3D
         Stamp(cb, slot);
         var msaa = t.Samples > 1;
         var target = t.Kind;
-        Begin(cb, ScenePass((uint)t.Samples, target), t.Framebuffer, (uint)w, (uint)h, (msaa ? 3u : 2u) + (target >= 2 ? msaa ? 2u : 1u : 0u), clears);
-        DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target);
+        var clearCount = (msaa ? 3u : 2u) + (target >= 2 ? msaa ? 2u : 1u : 0u);
+        if (_glassDrawn)
+        {
+            Begin(cb, GlassPass((uint)t.Samples, target, 1), t.Framebuffer, (uint)w, (uint)h, clearCount, clears);
+            DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target, 0, _blendedFrom);
+            vkCmdEndRenderPass(cb);
+            CopyBehind(cb, t, w, h);
+            Begin(cb, GlassPass((uint)t.Samples, target, 2), t.Framebuffer, (uint)w, (uint)h, 0, null);
+            DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target, _blendedFrom);
+        }
+        else
+        {
+            Begin(cb, ScenePass((uint)t.Samples, target), t.Framebuffer, (uint)w, (uint)h, clearCount, clears);
+            DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target);
+        }
+
         vkCmdEndRenderPass(cb);
         Stamp(cb, slot);
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
@@ -3179,6 +3288,35 @@ internal sealed unsafe class VulkanRenderer3D
         Stamp(cb, slot);
         Check(vkEndCommandBuffer(cb), "end");
         Submit(slot);
+    }
+
+    /// <summary>Copies the scene drawn so far into <see cref="VkTarget.Behind"/> with its mipmaps, between the two parts of the scene's pass (GL's CopyBehind).</summary>
+    static void CopyBehind(IntPtr cb, VkTarget t, int w, int h)
+    {
+        const uint draw = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+        // What the first part drew, before the copy reads it and the second part goes on over it.
+        var drawn = new MemoryBarrier
+        {
+            sType = STRUCTURE_TYPE_MEMORY_BARRIER, srcAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+            dstAccessMask = ACCESS_TRANSFER_READ_BIT | ACCESS_COLOR_ATTACHMENT_READ_BIT | ACCESS_COLOR_ATTACHMENT_WRITE_BIT
+                | ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+        };
+        vkCmdPipelineBarrier(cb, PIPELINE_STAGE_FRAGMENT_SHADER_BIT | draw, PIPELINE_STAGE_TRANSFER_BIT | draw, 0, 1, (IntPtr)(&drawn), 0, IntPtr.Zero, 0, null);
+        // The frame before may still read the old copy.
+        Barrier(cb, t.Behind, 0, t.BehindLevels, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
+            PIPELINE_STAGE_FRAGMENT_SHADER_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+        var layers = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 };
+        var end = new Offset3D { x = w, y = h, z = 1 };
+        var whole = new ImageBlit { srcSubresource = layers, src1 = end, dstSubresource = layers, dst1 = end };
+        vkCmdBlitImage(cb, t.SceneImage, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, t.Behind, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &whole, FILTER_NEAREST);
+        Mipmaps(cb, t.Behind, w, h, t.BehindLevels);
+        // One sample: the second part draws on into this image; multisampled: it resolves into it again.
+        if (t.Samples == 1)
+            Barrier(cb, t.SceneImage, 0, 1, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, 0,
+                ACCESS_COLOR_ATTACHMENT_READ_BIT | ACCESS_COLOR_ATTACHMENT_WRITE_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+        else
+            Barrier(cb, t.SceneImage, 0, 1, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, 0,
+                ACCESS_COLOR_ATTACHMENT_WRITE_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
     }
 
     /// <summary>A texture set of the program for the slot, written from the frame's descriptors at <paramref name="texStart"/>.</summary>
@@ -3234,14 +3372,15 @@ internal sealed unsafe class VulkanRenderer3D
         vkCmdSetScissor(cb, 0, 1, &scissor);
     }
 
-    void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, int pick, uint samples, int target = 0)
+    void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, int pick, uint samples, int target = 0, int from = 0, int to = int.MaxValue)
     {
         ulong bound = 0;
         var buffers = stackalloc ulong[Streams + 1];
         var offsets = stackalloc ulong[Streams + 1];
         var dynamicOffsets = stackalloc uint[4];
         var uniforms = slot.Set;
-        for (var k = 0; k < _draws.Count; k++)
+        to = Math.Min(to, _draws.Count);
+        for (var k = from; k < to; k++)
         {
             var d = _draws[k];
             if (d.Map != map || d.Pick != pick)

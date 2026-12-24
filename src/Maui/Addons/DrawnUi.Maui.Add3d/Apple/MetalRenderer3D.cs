@@ -65,6 +65,13 @@ internal sealed unsafe class MetalRenderer3D
         public IMTLTexture MsaaColor;
         public int Samples = 1;
         public MTLRenderPassDescriptor Pass;
+        /// <summary>
+        /// The frame has thin glass: its samples and depth outlive a pass. <see cref="Before"/> draws what is behind the
+        /// blended surfaces and keeps it, <see cref="Behind"/> is its copy with mipmaps, <see cref="After"/> goes on from it.
+        /// </summary>
+        public bool Glass;
+        public MTLRenderPassDescriptor Before, After;
+        public IMTLTexture Behind;
         /// <summary>With shadows: per casting light a depth map and the pass drawing into it.</summary>
         public readonly List<(IMTLTexture Map, MTLRenderPassDescriptor Pass)> ShadowMaps = new();
         public int ShadowSize;
@@ -100,6 +107,9 @@ internal sealed unsafe class MetalRenderer3D
         public void Dispose()
         {
             Pass?.Dispose();
+            Before?.Dispose();
+            After?.Dispose();
+            Behind?.Dispose();
             Color?.Dispose();
             Depth?.Dispose();
             MsaaColor?.Dispose();
@@ -215,7 +225,7 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
         public bool Blend;
         public readonly Dictionary<int, IMTLRenderPipelineState> Pipelines = new();
-        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Emissive, Occlusion, Textured,
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, Emissive, Occlusion, Textured,
             Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
         /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
         public bool ReadsMaterialImage;
@@ -405,7 +415,10 @@ internal sealed unsafe class MetalRenderer3D
     bool _failed;
     /// <summary>The camera's eye of the frame being drawn (<see cref="Renderer3D.Eye"/>).</summary>
     Vector4 _eye;
-    IMTLSamplerState _envSampler;
+    IMTLSamplerState _envSampler, _behindSampler;
+    /// <summary>The frame's blended surfaces start at this draw; a surface of them is thin glass: the frame before them is copied for it.</summary>
+    int _blendedFrom;
+    bool _glassDrawn;
     /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
     Program[] _post;
     /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
@@ -578,7 +591,7 @@ internal sealed unsafe class MetalRenderer3D
             var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
             var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
             s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts || (hdr && readDepth));
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, down,
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, Finish3D.HasGlass(items, count), down,
                 hdr ? s.PostChain : null, hdr && s.DepthOfField.HasValue);
             Render(queue, t, target, items, count, s, viewProj, w, h);
             return target.Image;
@@ -672,6 +685,12 @@ internal sealed unsafe class MetalRenderer3D
         {
             MinFilter = MTLSamplerMinMagFilter.Linear, MagFilter = MTLSamplerMinMagFilter.Linear, MipFilter = MTLSamplerMipFilter.Linear,
             SAddressMode = MTLSamplerAddressMode.Repeat, TAddressMode = MTLSamplerAddressMode.ClampToEdge,
+        });
+        // What thin glass shows behind it: clamped, its mipmaps blended (rough glass reads the small ones).
+        _behindSampler = device.CreateSamplerState(new MTLSamplerDescriptor
+        {
+            MinFilter = MTLSamplerMinMagFilter.Linear, MagFilter = MTLSamplerMinMagFilter.Linear, MipFilter = MTLSamplerMipFilter.Linear,
+            SAddressMode = MTLSamplerAddressMode.ClampToEdge, TAddressMode = MTLSamplerAddressMode.ClampToEdge,
         });
 
         // The plain program and the shadow floor's, built on their own threads while the rest is made.
@@ -894,6 +913,8 @@ internal sealed unsafe class MetalRenderer3D
         p.Metal = p.Find("u_metal");
         p.Coat = p.Find("u_clearcoat");
         p.Aniso = p.Find("u_anisotropy");
+        p.Transmission = p.Find("u_transmission");
+        p.TransmitVp = p.Find("u_transmit_vp");
         p.Emissive = p.Find("u_emissive");
         p.Occlusion = p.Find("u_occlusion_strength");
         p.Textured = p.Find("u_textured");
@@ -1192,16 +1213,18 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The device's sample counts (bit n = n samples), asked once.</summary>
     uint _sampleCounts;
 
-    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool down,
+    MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool glass, bool down,
         PostChain3D route, bool lens)
     {
         var scales = route?.Scales ?? Array.Empty<int>();
         bool depthOutput = ao || shafts || route != null || lens;
         int kind = !hdr ? 0 : motion && depthOutput ? 3 : motion || depthOutput ? 2 : 1;
-        var samples = SampleCount(samplesWanted, down);
+        // ponytail: thin glass keeps the samples after resolving them, which GPUs before Apple3 (A9) cannot: one sample there;
+        // a resolve pass of its own if they ever matter.
+        var samples = glass && !_mtl.SupportsFamily(MTLGpuFamily.Apple3) && !_mtl.SupportsFamily(MTLGpuFamily.Mac2) ? 1 : SampleCount(samplesWanted, down);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr
-            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts
+            && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts && t.Glass == glass
             && t.Kind == kind && (t.Gather.Texture != null) == lens && scales.AsSpan().SequenceEqual(t.Scales))
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
@@ -1223,13 +1246,14 @@ internal sealed unsafe class MetalRenderer3D
         if (msaa)
         {
             // The samples live only during the pass: on Apple GPUs they stay in tile memory (memoryless), no RAM.
-            var memoryless = _mtl.SupportsFamily(MTLGpuFamily.Apple1);
+            // Not with thin glass: they are drawn on after the copy of what is behind it.
+            var memoryless = !glass && _mtl.SupportsFamily(MTLGpuFamily.Apple1);
             depthInfo.TextureType = MTLTextureType.k2DMultisample;
             depthInfo.SampleCount = (nuint)samples;
             depthInfo.StorageMode = memoryless ? MTLStorageMode.Memoryless : MTLStorageMode.Private;
         }
         t = new MtlTarget { Device = _device, Samples = samples, Color = _mtl.CreateTexture(colorInfo), Depth = _mtl.CreateTexture(depthInfo), Hdr = hdr, Motion = motion, Ao = ao,
-            Shafts = shafts, Kind = kind, Scales = scales };
+            Shafts = shafts, Glass = glass, Kind = kind, Scales = scales };
         if (msaa && !hdr)
         {
             var msaaInfo = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, false);
@@ -1341,6 +1365,37 @@ internal sealed unsafe class MetalRenderer3D
         depth.LoadAction = MTLLoadAction.Clear;
         depth.StoreAction = MTLStoreAction.DontCare;
         depth.ClearDepth = 1;
+        if (glass)
+        {
+            // The glass shader reads up to level 6, at full roughness.
+            var info = MTLTextureDescriptor.CreateTexture2DDescriptor(hdr ? MTLPixelFormat.RGBA16Float : MTLPixelFormat.RGBA8Unorm, (nuint)w, (nuint)h, true);
+            info.MipmapLevelCount = Math.Min(7, info.MipmapLevelCount);
+            info.Usage = MTLTextureUsage.ShaderRead;
+            info.StorageMode = MTLStorageMode.Private;
+            t.Behind = _mtl.CreateTexture(info);
+            t.Before = Part(first: true);
+            t.After = Part(first: false);
+        }
+
+        // The scene's pass in two parts around the copy: the first keeps color and depth, the second goes on from them.
+        MTLRenderPassDescriptor Part(bool first)
+        {
+            var part = (MTLRenderPassDescriptor)t.Pass.Copy();
+            for (var i = 0; i < (t.Kind >= 2 ? 2 : 1); i++)
+            {
+                var a = part.ColorAttachments[i];
+                if (!first)
+                    a.LoadAction = MTLLoadAction.Load;
+                else if (msaa)
+                    a.StoreAction = MTLStoreAction.StoreAndMultisampleResolve;
+            }
+
+            if (first)
+                part.DepthAttachment.StoreAction = MTLStoreAction.Store;
+            else
+                part.DepthAttachment.LoadAction = MTLLoadAction.Load;
+            return part;
+        }
 
         target.Native = t;
         target.Context = gr;
@@ -1496,6 +1551,8 @@ internal sealed unsafe class MetalRenderer3D
         public int Pick;
         public bool Outline, Blend;
         public int Map;
+        /// <summary>The frame's blended surfaces: thin glass shows what is drawn before them. Its mirror image, picks and shadow maps have none (as on GL).</summary>
+        public bool Glass;
         /// <summary>The mirror floor's views: the camera mirrored across the floor; null = any other view.</summary>
         public Mirror? Mirror;
     }
@@ -1515,6 +1572,8 @@ internal sealed unsafe class MetalRenderer3D
         // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
         if (target.HasFinish)
             Start(slots.WithFinish(), style.Mirror != null);
+        if (t.Glass)
+            Start(slots.WithFinish(glass: true), style.Mirror != null);
         var plain = Get(Slots.Empty.Variant(false, casting, grid), style.Mirror != null);
         var baseProgram = Get(slots, style.Mirror != null);
         if (skins)
@@ -1643,7 +1702,7 @@ internal sealed unsafe class MetalRenderer3D
             list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
         var opaqueView = views;
         list[views++] = new View { ViewProj = viewProj, Map = -1 };
-        list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1 };
+        list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1, Glass = t.Glass };
         // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
         if (picking != null)
         {
@@ -1688,8 +1747,11 @@ internal sealed unsafe class MetalRenderer3D
         }
 
         var firstOpaque = -1;
+        (_blendedFrom, _glassDrawn) = (0, false);
         for (var v = 0; v < views; v++)
         {
+            if (v == opaqueView + 1)
+                _blendedFrom = _draws.Count;
             if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
             {
                 var env = _draws[envAt];
@@ -2112,6 +2174,8 @@ internal sealed unsafe class MetalRenderer3D
         Put(vs, fs, p.OutlinePass, view.Outline ? 1 : 0);
         Put(vs, fs, p.Outline, view.Outline ? style.Outline : 0);
         Put(vs, fs, p.ViewProj, view.ViewProj);
+        if (view.Glass)
+            Put(vs, fs, p.TransmitVp, view.ViewProj);
         void Set(string name, ReadOnlySpan<float> values) => Put(p.TemplateVs, p.TemplateFs, p.TemplateDraw, p.Find(name), values);
         var light = Shadows3D.OwnLight;
         Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
@@ -2228,13 +2292,18 @@ internal sealed unsafe class MetalRenderer3D
                 var finish = view.Map < 0 && view.Pick == 0 ? Finish3D.Of(material, changed) : default;
                 if (finish != default)
                     keyed = keyed.WithFinish();
+                // Thin glass is drawn with the blended surfaces in every view.
+                var trans = Finish3D.GlassOf(material, changed);
+                var glass = view.Glass && trans.X > 0;
+                if (glass)
+                    keyed = keyed.WithFinish(glass: true);
                 if (keyed != slots)
                 {
                     program = Get(keyed, style.Mirror != null);
                     if (program.Error != null)
                         program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows, slots.ShadowGrid), style.Mirror != null) : plain;
                 }
-                var blend = (material?.Blend ?? false) || program.Blend;
+                var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
                 if (changed.Hidden || blend != view.Blend)
                     continue;
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
@@ -2304,9 +2373,9 @@ internal sealed unsafe class MetalRenderer3D
                 }
                 Template(program, view, index, style, imageSize, w, h, casting);
                 // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
-                // write a stage block, a surface with a finish, whose values are in the fragment block: its own copy of them).
+                // write a stage block, a surface with a finish or glass, whose values are in the fragment block: its own copy of them).
                 uint vsAt, fsAt;
-                if (program.SurfaceInStages || finish != default)
+                if (program.SurfaceInStages || finish != default || glass)
                 {
                     vsAt = Push(program.TemplateVs);
                     fsAt = Push(program.TemplateFs);
@@ -2351,6 +2420,12 @@ internal sealed unsafe class MetalRenderer3D
                     Put(vs, fs, dr, program.Aniso, [finish.Z, MathF.Cos(finish.W), MathF.Sin(finish.W)]);
                 }
 
+                if (glass)
+                {
+                    Put(vs, fs, dr, program.Transmission, trans);
+                    _glassDrawn = true;
+                }
+
                 Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
                 Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
                 Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
@@ -2382,6 +2457,7 @@ internal sealed unsafe class MetalRenderer3D
                         case "u_env_rough": AddTexture(_env.Rough ?? _white, _envSampler); break;
                         case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map : _blankDepth, _shadowSampler); break;
                         case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map : _blankDepth, _shadowSampler); break;
+                        case "u_transmit_map": AddTexture(glass ? t.Behind : _white, glass ? _behindSampler : _sampler); break;
                         case "iMaterialImage":
                             AddTexture(texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : _white), _childSampler);
                             break;
@@ -2480,9 +2556,26 @@ internal sealed unsafe class MetalRenderer3D
                 DrawAll(maps, frame, k, 0, 1);
                 maps.EndEncoding();
             }
-        using var encoder = cb.CreateRenderCommandEncoder(t.Pass);
+        if (_glassDrawn)
+        {
+            using (var before = cb.CreateRenderCommandEncoder(t.Before))
+            {
+                before.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
+                DrawAll(before, frame, -1, 0, t.Samples, t.Kind, 0, _blendedFrom);
+                before.EndEncoding();
+            }
+
+            // What is behind the glass, with its mipmaps (GL's CopyBehind).
+            using var copy = cb.BlitCommandEncoder;
+            copy.CopyFromTexture(t.Hdr ? t.Scene : t.Color, 0, 0, new MTLOrigin(0, 0, 0), new MTLSize(w, h, 1), t.Behind, 0, 0, new MTLOrigin(0, 0, 0));
+            if (t.Behind.MipmapLevelCount > 1)
+                copy.GenerateMipmapsForTexture(t.Behind);
+            copy.EndEncoding();
+        }
+
+        using var encoder = cb.CreateRenderCommandEncoder(_glassDrawn ? t.After : t.Pass);
         encoder.SetViewport(new MTLViewport(0, 0, w, h, 0, 1));
-        DrawAll(encoder, frame, -1, 0, t.Samples, t.Kind);
+        DrawAll(encoder, frame, -1, 0, t.Samples, t.Kind, _glassDrawn ? _blendedFrom : 0);
         encoder.EndEncoding();
         // The passes after the scene: each a triangle over its whole level, the last into the control's image.
         foreach (var d in _postDraws)
@@ -2536,7 +2629,7 @@ internal sealed unsafe class MetalRenderer3D
         bound = offset;
     }
 
-    void DrawAll(IMTLRenderCommandEncoder encoder, FrameBuffer slotFrame, int map, int pick, int samples, int target = 0)
+    void DrawAll(IMTLRenderCommandEncoder encoder, FrameBuffer slotFrame, int map, int pick, int samples, int target = 0, int from = 0, int to = int.MaxValue)
     {
         var uniforms = slotFrame.Buffer;
         // The image keeps GL's row order (the vertex shader turns y over), so GL's counter-clockwise front faces are
@@ -2552,7 +2645,8 @@ internal sealed unsafe class MetalRenderer3D
         IMTLBuffer lastInstBuffer = null;
         nuint lastInst = nuint.MaxValue;
         int previous = -1;
-        for (var k = 0; k < calls.Length; k++)
+        to = Math.Min(to, calls.Length);
+        for (var k = from; k < to; k++)
         {
             ref readonly var d = ref calls[k];
             if (d.Map != map || d.Pick != pick)

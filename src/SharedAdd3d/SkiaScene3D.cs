@@ -283,7 +283,6 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Super.Log($"[SkiaScene3D] model {name}: {error}");
             return;
         }
-        _target.HasGlass |= Finish3D.HasGlass(scene);
         _target.HasFinish |= Finish3D.HasFinish(scene);
         var (lo, hi) = (scene.BoundsMin, scene.BoundsMax);
         var entry = new ModelEntry

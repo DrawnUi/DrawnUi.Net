@@ -92,6 +92,9 @@ public class VulkanTranslateTests
                      Slots.Empty.WithLit(true).Variant(false, 1, 2),
                      Slots.Empty.WithLit(true).Variant(false, 2, 3),
                      Slots.Empty.WithLit(true).Variant(true, 1, 4),
+                     // clear coat and brushing, then thin glass
+                     Slots.Empty.WithLit(true).WithFinish(),
+                     Slots.Empty.WithLit(true).WithFinish(glass: true).Variant(true, 2),
                  })
         {
             var (vs, fs, _) = Programs3D.SlotTexts(slots);
@@ -104,6 +107,8 @@ public class VulkanTranslateTests
             Assert.False(program.Blocks[Glsl3D.FsBlock].TryGet("u_color", out _));
             Assert.True(program.Blocks[Glsl3D.VsBlock].TryGet("u_view_proj", out _));
             Assert.Contains(program.Textures, t => t.Name == "u_texture");
+            // only the glass program reads what is behind the surface
+            Assert.Equal(slots.Finish == 2, program.Textures.Any(t => t.Name == "u_transmit_map"));
         }
     }
 
