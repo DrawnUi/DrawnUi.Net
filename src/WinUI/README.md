@@ -16,7 +16,7 @@ For games add `DrawnUi.WinUI.Game`: the `DrawnGame` base class shared with the o
 
 For 3D add `DrawnUi.WinUI.Add3d`: glTF models, many animated objects on a 2D field and whole 3D worlds
 (`SkiaModel3D`, `SkiaScene3D`, `SkiaWorld3D`), drawn by the canvas' own GPU context. They need the
-`Accelerated` rendering mode, the default. Windows on ARM (ARM64) is included, not tested on a real ARM PC.
+`Accelerated` rendering mode, the default. Windows on ARM (ARM64) is included, not tested on a real ARM PC. The 3D library uses the Microsoft Visual C++ runtime: install its redistributable with your app.
 
 ## Startup
 
