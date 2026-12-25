@@ -40,6 +40,7 @@
   </Folder>
   <Folder Name="/Lib/WinUI/">
     <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
+    <Project Path="WinUI/Addons/DrawnUi.WinUI.Add3d/DrawnUi.WinUI.Add3d.csproj" />
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
   </Folder>
   <Folder Name="/Lib/WPF/">
@@ -95,6 +96,10 @@
     <Project Path="Wasm/Samples/PongWeb/PongWeb.csproj" />
   </Folder>
   <Folder Name="/Samples/WinUI/">
+    <Project Path="WinUI/Samples/Add3dGalleryWinUI/Add3dGalleryWinUI.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
     <Project Path="WinUI/Samples/HelloWinUI/HelloWinUI.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|*" Project="x64" />

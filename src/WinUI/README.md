@@ -4,7 +4,7 @@
 `DrawnUiElement` is a normal WinUI element: put it anywhere in a page, beside native controls, as many
 as you need. Everything inside it is drawn with SkiaSharp, on the GPU or in software.
 
-Windows only, .NET 10 (`net10.0-windows10.0.19041.0`), Windows 10 1809 and newer.
+Windows only, .NET 10 and .NET 11 (`net10.0-windows10.0.19041.0`, `net11.0-windows10.0.19041.0`), Windows 10 1809 and newer.
 
 ## Install
 
@@ -13,6 +13,10 @@ dotnet add package DrawnUi.WinUI
 ```
 
 For games add `DrawnUi.WinUI.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
+
+For 3D add `DrawnUi.WinUI.Add3d`: glTF models, many animated objects on a 2D field and whole 3D worlds
+(`SkiaModel3D`, `SkiaScene3D`, `SkiaWorld3D`), drawn by the canvas' own GPU context. They need the
+`Accelerated` rendering mode, the default.
 
 ## Startup
 
@@ -95,5 +99,8 @@ An idle canvas draws nothing. Call `Dispose()` on an element you remove for good
 ## Samples
 
 [HelloWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/HelloWinUI): the full demo, one page per feature.
+
+[Add3dGalleryWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/Add3dGalleryWinUI): product viewer,
+globe, 3D lists, lights, city, boss fight.
 
 Docs: https://drawnui.net
