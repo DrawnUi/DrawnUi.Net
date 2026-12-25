@@ -6,6 +6,8 @@ description: "Create a standalone pure WebAssembly DrawnUI app in C#, no Blazor:
 
 This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
 
+The quickest start is the ready template: `npx degit DrawnUi/DrawnUi.Net/tpls/Wasm/EmptyCode MyApp`, then `dotnet run` in `MyApp` (see [Start from a template](../templates.md)). Below is what it is made of.
+
 ## Project file
 
 `DrawnUi.Web` apps use the `Microsoft.NET.Sdk.BlazorWebAssembly` SDK (for the static-web-asset/host plumbing) but contain **no Blazor code**. Native build is required so SkiaSharp links its WebGL js-library.
@@ -14,7 +16,7 @@ This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WasmBuildNative>true</WasmBuildNative>
     <!-- index.html's import map gets each script's fingerprinted name -->
@@ -25,10 +27,10 @@ This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
 
   <ItemGroup>
     <PackageReference Include="DrawnUi.Web" Version="*" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.*" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.*" PrivateAssets="all" />
-    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="*" />
-    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="*" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0-rc.1.26567.13" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="15.0.0.100-rc.1.26567.13" />
   </ItemGroup>
 
 </Project>
@@ -38,7 +40,7 @@ This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
 
 ## Prerequisites
 
-- .NET 10 SDK with the `wasm-tools` workload: `dotnet workload install wasm-tools`.
+- .NET 11 SDK with the `wasm-tools` workload: `dotnet workload install wasm-tools`.
 - Browser with WebGL for the GPU path (the app auto-falls back to raster otherwise).
 
 ## index.html

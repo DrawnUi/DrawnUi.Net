@@ -12,6 +12,32 @@ description: "DrawnUi.Net, the platform-agnostic DrawnUI package for .NET hosts 
 dotnet add package DrawnUi.Net
 ```
 
+## Draw a picture
+
+A console app that draws a label and saves it, no window needed. `Program.cs`:
+
+```csharp
+using DrawnUi;
+using DrawnUi.Draw;
+using DrawnUi.Testing;
+using DrawnUi.Views;
+
+using var host = new HeadlessCanvasHost(400, 200, scale: 1f, background: Colors.DarkSlateBlue);
+
+host.Canvas.Content = new SkiaLabel("Hello World")
+{
+    FontSize = 32,
+    TextColor = Colors.White,
+    HorizontalOptions = LayoutOptions.Center,
+    VerticalOptions = LayoutOptions.Center,
+};
+
+host.RenderFrame();
+host.SavePng("hello.png");
+```
+
+`dotnet run`, then open `hello.png`. Put any layout in `Content` instead of the label.
+
 ## When to use it
 
 Use `DrawnUi.Net` when you need to:

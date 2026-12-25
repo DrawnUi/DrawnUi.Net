@@ -56,6 +56,7 @@ cd InteractiveCardsTutorial
 
 ### Add DrawnUI Package
 ```bash
+dotnet add package Microsoft.Maui.Controls
 dotnet add package DrawnUi.Maui
 ```
 
