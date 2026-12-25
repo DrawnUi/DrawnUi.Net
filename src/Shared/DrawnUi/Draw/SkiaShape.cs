@@ -296,6 +296,20 @@ namespace DrawnUi.Draw
             return destination;
         }
 
+        /// <summary>
+        /// Children live inside the stroke: they are measured in the room they are drawn in, the counterpart of
+        /// <see cref="GetContentSizeForAutosizeInPixels"/>, which adds the stroke to the size of the content.
+        /// </summary>
+        public override SKRect GetMeasuringRectForChildren(float widthConstraint, float heightConstraint, double scale)
+        {
+            var rect = base.GetMeasuringRectForChildren(widthConstraint, heightConstraint, scale);
+            if (!WillStroke)
+                return rect;
+
+            var stroke = -2 * GetInflationForStroke(GetHalfStroke((float)scale));
+            return new SKRect(0, 0, Math.Max(0, rect.Width - stroke), Math.Max(0, rect.Height - stroke));
+        }
+
         protected override SKSize GetContentSizeForAutosizeInPixels()
         {
             if (WillStroke)
