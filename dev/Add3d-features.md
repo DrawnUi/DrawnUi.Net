@@ -93,7 +93,7 @@ Use this register to answer what exists, where it works and what is missing. For
 **11.0.1-pre9 is local only and no release candidate. It has no World3D for iPhone, Mac, Windows arm64, Linux and OpenTK on Mac: stay on 11.0.1-pre8 there. The next full set gets a new number.**
 
 - Small shaders (Android): lost graphics device, first start with them on, speed on a cool phone.
-- New SMAA on an iPhone: compiled, not run (it runs on a Mac M1).
+- New SMAA on an iPhone: runs at 120 FPS in all four modes (alpha-base a2030a4). Open: SMAA alone misses edges between two sides of one object.
 - KTX2 pictures on iPhone, Linux and Mac: their files are not built.
 - KTX2 on screen: seen on BV8800 (one compressed strap, 2026-12-24); on Windows and in the browser only the reading ran.
 - Native libraries from DrawnUi.Rust c11765d: Windows x64, Android arm64 and browser only. The cheaper reflection fix 07e95e7 comes with the next build.
