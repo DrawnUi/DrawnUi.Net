@@ -232,7 +232,13 @@ public class SkiaWorld3D : SkiaControl
             return true;
         }
         observer?.Report(status);
-        if(!status.Complete){Update();return false;}
+        if(!status.Complete)
+        {
+            Update();
+            Superview?.RequestNextFrame(); // Update() alone is skipped inside a draw on the desktop heads
+            return false;
+        }
+
         ClearWarmup();
         job.TrySetResult(status);
         return true;
