@@ -449,6 +449,23 @@ public class SkiaMapTests : IDisposable
         }
     }
 
+    [Fact]
+    public void Tiles_loaded_is_told_when_a_new_pin_picture_ends_loading_before_the_next_frame()
+    {
+        var map = Map();
+        var loaded = 0;
+        map.TilesLoaded += (_, _) => Interlocked.Increment(ref loaded);
+        using var host = Show(map);
+        Until(host, () => loaded > 0);
+
+        loaded = 0;
+        map.Pins = [new MapPin(Belgrade.Item1, Belgrade.Item2) { Icon = new PinIcon(Path.Combine(Path.GetTempPath(), "no-such-pin.png"), 32, 40) }];
+        Thread.Sleep(500); // no frame while it loads
+        Until(host, () => loaded > 0);
+        host.AdvanceFrames(5);
+        Assert.Equal(1, loaded);
+    }
+
     [Theory]
     [InlineData(1f)]
     [InlineData(2f)]

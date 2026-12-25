@@ -819,6 +819,9 @@ public class SkiaMap : SkiaControl
                 if (_icons.TryAdd(source, null))
                     (load ??= new()).Add(source);
             }
+
+            if (load != null)
+                _isLoading = null; // told again, also when a picture is here before the next frame
         }
 
         if (load != null)
