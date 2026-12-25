@@ -613,7 +613,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
             _lastRenderingTime = args.RenderingTime;
         }
 
-        var frameTime = FrameClock(e);
+        var frameTime = _clock.Next((e as RenderingEventArgs)?.RenderingTime);
 
         if (_gpuView != null)
         {
@@ -646,41 +646,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
     private bool _prerenderAttempted;
     private TimeSpan _lastRenderingTime = TimeSpan.MinValue;
-    private long _clockFrameNanos;
-    private long _clockWallNanos;
-    private TimeSpan _clockRenderingTime;
-
-    /// <summary>
-    /// The frame timestamp animations advance by. WPF's composition tick lands a couple of ms early or
-    /// late around the vsync while the frame is shown at the vsync itself, so sampling the wall clock at
-    /// the tick puts that jitter into every animated position. The clock advances by the tick's
-    /// <c>RenderingTime</c> step (the presentation time, one vsync per frame), bounded to the wall-clock
-    /// step: WPF's estimate sometimes leaps a whole extra frame while the ticks keep their cadence, and
-    /// an animation must not move two frames in one displayed frame. Real stalls are still followed
-    /// because the wall clock moved too. Values stay comparable with <see cref="Super.GetCurrentTimeNanos"/>.
-    /// </summary>
-    private long FrameClock(EventArgs e)
-    {
-        var now = Super.GetCurrentTimeNanos();
-        if (e is not RenderingEventArgs args || _clockFrameNanos == 0)
-        {
-            _clockFrameNanos = now;
-            _clockWallNanos = now;
-            if (e is RenderingEventArgs first)
-                _clockRenderingTime = first.RenderingTime;
-            return now;
-        }
-
-        const long slack = 4_000_000; // 4 ms either side of the wall-clock step
-        var wallStep = now - _clockWallNanos;
-        var renderStep = (args.RenderingTime - _clockRenderingTime).Ticks * 100;
-        var step = Math.Clamp(renderStep, Math.Max(1, wallStep - slack), wallStep + slack);
-
-        _clockWallNanos = now;
-        _clockRenderingTime = args.RenderingTime;
-        _clockFrameNanos += step;
-        return _clockFrameNanos;
-    }
+    private readonly CompositionFrameClock _clock = new();
 
     /// <summary>Paints one frame into the WriteableBitmap surface. False when there is no surface.</summary>
     private bool DrawSoftwareFrame(long frameTime = 0)

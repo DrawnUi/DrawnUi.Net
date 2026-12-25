@@ -2,10 +2,18 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 
+#if WINUI
+
+namespace DrawnUi.WinUI;
+
+#else
+
 namespace DrawnUi.Wpf;
 
+#endif
+
 /// <summary>
-/// Default <see cref="Super.Services"/> for a WPF app that did not supply its own container. The
+/// Default <see cref="Super.Services"/> for a desktop app that did not supply its own container. The
 /// shared engine resolves an <see cref="HttpClient"/> from it to read "package" resources by
 /// relative path (the browser heads fetch them; MAUI opens raw assets). Here a relative path means
 /// a file next to the executable, so the client serves those from disk and passes every absolute
