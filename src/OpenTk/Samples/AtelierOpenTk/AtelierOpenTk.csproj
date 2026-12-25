@@ -41,7 +41,7 @@
         <DefineConstants>$(DefineConstants);CODEC_BRIDGE</DefineConstants>
     </PropertyGroup>
     <ItemGroup Condition="'$(CodecBridge)' != ''">
-        <None Include="$(CodecBridge)" Link="drawnui_codecs.dll" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="$(CodecBridge)" Link="$([System.IO.Path]::GetFileName('$(CodecBridge)'))" CopyToOutputDirectory="PreserveNewest" />
         <EmbeddedResource Remove="../../../Shared/Samples/Atelier/Assets/strap.*;../../../Shared/Samples/Atelier/Assets/leather.jpg" />
         <EmbeddedResource Include="../../../Shared/Samples/Atelier/Compressed/khr.*;../../../Shared/Samples/Atelier/Compressed/leather.ktx2" LogicalName="Atelier.%(Filename)%(Extension)" />
     </ItemGroup>

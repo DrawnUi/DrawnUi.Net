@@ -17,7 +17,7 @@ static class WeatherScene
 
     public static void Build(World3DGl w)
     {
-        _road = w.Add(Mesh3D.Cuboid(9, .1f, 60), new(.075f, .08f, .09f), roughness: .55f, reflection: .9f);
+        _road = w.Add(Mesh3D.Cuboid(9.4f, .1f, 60), new(.075f, .08f, .09f), roughness: .55f, reflection: .9f);
         _walls = w.Add(Mesh3D.RoundedCuboid(3.2f, 5, 3.4f, .12f), new(.42f, .36f, .31f), Houses, roughness: .85f);
         _windows = w.Add(Mesh3D.Cuboid(.06f, .9f, .7f), new(.16f, .2f, .25f), Houses * 3, metallic: .1f, roughness: .12f);
         _car = w.Add(Mesh3D.RoundedCuboid(1.7f, .75f, 3.6f, .3f), new(.55f, .03f, .025f), metallic: .3f, roughness: .3f, coat: .9f);
@@ -61,7 +61,8 @@ static class WeatherScene
         else
             w.SetLighting(new(-.7f, .45f, .5f), new(3.1f, 2.3f, 1.6f), new(.28f, .33f, .42f), new(.13f), new(.5f, .56f, .66f), 1024, 14);
 
-        w.SetSurface(_road, reflection: rain ? .9f : 0);
+        // a dry road mirrors nothing
+        w.DisabledFeatures = rain ? WorldFeatures3D.None : WorldFeatures3D.Ssr;
         w.SetVolumetricFog(rain ? new VolumetricFog3D(Density: .03f, Distance: 60, Divisor: 3) : null);
         w.SetPostProcessing(night ? new PostProcessing3D(Bloom: .8f, Threshold: .6f, Contrast: 1.05f) : null);
         w.SetRainState(_rain, default, 0, rain ? 1 : 0);

@@ -445,12 +445,39 @@ internal sealed unsafe partial class Renderer3D
             MetalRenderer3D.BuildBloom(gr);
     }
 #else
+    /// <summary>
+    /// What desktop GLSL 330 lacks of GLSL ES 300. Half-float packing came with GLSL 4.20: drivers that keep strictly to
+    /// the version (Mesa on Linux) offer it as an extension, and where there is none (macOS) the two functions are written
+    /// out, for the normal range, which is what the shaders pack.
+    /// </summary>
+    const string DesktopHeader = """
+        #version 330 core
+        #extension GL_ARB_shading_language_packing : enable
+        #ifndef GL_ARB_shading_language_packing
+        uint dui_half(float f) {
+            uint bits = floatBitsToUint(f);
+            uint sign = (bits >> 16) & 0x8000u;
+            int e = int((bits >> 23) & 0xFFu) - 112;
+            if (e <= 0) return sign;
+            if (e >= 31) return sign | 0x7C00u;
+            return sign | (uint(e) << 10) | ((bits >> 13) & 0x3FFu);
+        }
+        float dui_unhalf(uint h) {
+            uint e = (h >> 10) & 31u;
+            if (e == 0u) return 0.0;
+            return uintBitsToFloat(((h & 0x8000u) << 16) | ((e + 112u) << 23) | ((h & 0x3FFu) << 13));
+        }
+        uint packHalf2x16(vec2 v) { return dui_half(v.x) | (dui_half(v.y) << 16); }
+        vec2 unpackHalf2x16(uint p) { return vec2(dui_unhalf(p & 0xFFFFu), dui_unhalf(p >> 16)); }
+        #endif
+        """;
+
     static uint Shader(uint kind, string source)
     {
         var s = Gl.glCreateShader(kind);
         // Desktop OpenGL compiles the same program as GLSL 330 core (precision qualifiers are accepted and ignored there).
         if (Gl.Desktop)
-            source = source.Replace("#version 300 es", "#version 330 core");
+            source = source.Replace("#version 300 es", DesktopHeader);
         var bytes = Encoding.UTF8.GetBytes(source);
         fixed (byte* p = bytes)
         {

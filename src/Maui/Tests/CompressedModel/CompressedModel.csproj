@@ -2,9 +2,9 @@
 
   <!-- A model with Meshopt geometry and a KTX2 picture on an iPhone. WorldBridge = libdrawnui_add3d.a for ios-arm64, the
        build with the ktx2 feature:
-       dotnet build -c Release -f net10.0-ios -r ios-arm64 -p:WorldBridge=<path> -->
+       dotnet build -c Release -f net11.0-ios -r ios-arm64 -p:WorldBridge=<path> -->
   <PropertyGroup>
-    <TargetFrameworks>net10.0-ios</TargetFrameworks>
+    <TargetFrameworks>net11.0-ios</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>CompressedModel</RootNamespace>
     <UseMaui>true</UseMaui>
@@ -19,6 +19,9 @@
 
   <ItemGroup>
     <ProjectReference Include="../../Addons/DrawnUi.Maui.Add3d/DrawnUi.Maui.Add3d.csproj" />
+    <!-- the app links the native library itself: through a project reference it does not come along -->
+    <NativeReference Include="$(WorldBridge)" Condition="'$(WorldBridge)' != ''" Kind="Static" SmartLink="true" IsCxx="true"
+                     Frameworks="Metal QuartzCore CoreFoundation CoreGraphics CoreText ImageIO" />
   </ItemGroup>
 
   <ItemGroup>
