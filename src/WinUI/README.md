@@ -77,6 +77,10 @@ An app without a package (`WindowsPackageType` = `None`) runs from a plain exe; 
 | `Gestures` | `Enabled` (default), `Lock`, `Disabled` | `Enabled`: input a drawn control did not use goes on to WinUI. `Lock`: the canvas keeps every event. `Disabled`: no input |
 | `Content` / `ContentBuilder` | drawn root | `ContentBuilder` runs again after C# Hot Reload |
 
+Give an accelerated canvas a background: `Drawn.Canvas.BackgroundColor`, or a drawn root that fills it. Where a GPU
+canvas stays transparent WinUI shows the window's theme color, white or black, not the elements behind it. To let the
+page show through, set `RenderingMode="Default"`: a software canvas is see-through.
+
 An idle canvas draws nothing. Call `Dispose()` on an element you remove for good.
 
 ## What this head offers
