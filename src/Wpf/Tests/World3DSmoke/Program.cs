@@ -96,6 +96,7 @@ class Program
                         if(s.World.Stats.Visible!=1) throw new Exception("Detached child still hidden");
                         s.World.SetVisible(0,true);
                         Console.WriteLine("Parent hidden 0, detached 1");
+                        CheckPreparedState(s);
                         s.World.VisibilityDistance = .4f;
                         s.World.Render(256,256,s.Camera,s.Transforms,msaa:true); // no SMAA: its own draws count as batches
                         if (s.World.Stats.Batches != 0) throw new Exception("Visibility cap did not cull distant meshes");
@@ -137,6 +138,57 @@ class Program
         };
         timer.Start();
         return app.Run(window);
+    }
+
+    /// <summary>PrepareState changes a copy: the drawn world, and what C# knows of it, stay as they were.</summary>
+    static void CheckPreparedState(SkiaWorld3D scene)
+    {
+        var world=scene.World;
+        void Change(World3DGl w)
+        {
+            w.SetVisible(1,false);
+            w.OrthoHeight=3;
+            w.Smaa=false;
+            w.DisabledFeatures=WorldFeatures3D.Bloom;
+        }
+
+        SKColor[] Pixels()
+        {
+            var image=world.Render(256,256,scene.Camera,scene.Transforms);
+            using var bitmap=new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            if(!image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0))
+                throw new Exception("GPU readback failed");
+            return bitmap.Pixels;
+        }
+
+        var before=Pixels();
+        var stopped=false;
+        try
+        {
+            world.PrepareState(w=>w.AddGroup());
+        }
+        catch(InvalidOperationException e) when(e.Message.Contains("PrepareState"))
+        {
+            stopped=true;
+        }
+
+        if(!stopped) throw new Exception("PrepareState let an object in");
+        using(var state=world.PrepareState(Change))
+        {
+            if(world.OrthoHeight!=null || world.Smaa!=null || world.DisabledFeatures!=WorldFeatures3D.None)
+                throw new Exception("PrepareState changed the live world's settings");
+            if(!Pixels().SequenceEqual(before)) throw new Exception("PrepareState changed the live picture");
+            if(!world.IsStateReady(state)) throw new Exception("OpenGL prepares nothing: a state is ready at once");
+        }
+
+        Change(world);
+        if(Pixels().SequenceEqual(before)) throw new Exception("The same change on the live world did nothing");
+        world.SetVisible(1,true);
+        world.OrthoHeight=null;
+        world.Smaa=null;
+        world.DisabledFeatures=WorldFeatures3D.None;
+        if(!Pixels().SequenceEqual(before)) throw new Exception("The live world did not come back");
+        Console.WriteLine("Prepared state: live picture and settings unchanged");
     }
 
     /// <summary>Frame 120 of the combined scene at a fixed size, all frames before it drawn too (motion blur).</summary>
