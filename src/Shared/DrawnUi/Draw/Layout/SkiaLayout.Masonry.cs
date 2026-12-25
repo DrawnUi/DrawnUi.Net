@@ -96,7 +96,7 @@ public partial class SkiaLayout
             return split;
 
         var minimum = _minimumColumnWidthCached;
-        if (minimum <= 0 || width <= 0)
+        if (minimum <= 0 || width <= 0 || !float.IsFinite(width)) // unbounded: nothing to divide, one column
             return 1;
 
         var spacing = Spacing * scale;
