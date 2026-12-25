@@ -8,6 +8,8 @@
         <Packable>true</Packable>
         <CreatePackage>false</CreatePackage>
         <TargetFrameworks>net10.0-windows10.0.19041.0</TargetFrameworks>
+        <!-- the .NET 11 SDK (packing uses it, see nugets/global.json) adds the .NET 11 target -->
+        <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0-windows10.0.19041.0;net11.0-windows10.0.19041.0</TargetFrameworks>
         <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
         <UseWinUI>true</UseWinUI>
         <ImplicitUsings>enable</ImplicitUsings>

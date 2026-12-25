@@ -1,7 +1,7 @@
 #if MACOS || WORLD3D_METAL
 #define WORLD_METAL
 #endif
-#if OPENTK || BROWSER || WPF || WINDOWS || WORLD_METAL || ANDROID
+#if OPENTK || BROWSER || WPF || WINUI || WINDOWS || WORLD_METAL || ANDROID
 #nullable enable
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -120,7 +120,7 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
 #if WORLD_METAL
     static extern ulong dui_world_create_metal_v1(nint device, nint queue);
-#elif WPF || (WINDOWS && !OPENTK)
+#elif WPF || WINUI || (WINDOWS && !OPENTK)
     static extern ulong dui_world_create_angle_v1();
 #else
     static extern ulong dui_world_create_v1();
@@ -992,7 +992,7 @@ public sealed unsafe class World3DGl : IDisposable
         if ((!OperatingSystem.IsWindows() && !OperatingSystem.IsBrowser() && !OperatingSystem.IsMacOS() && !OperatingSystem.IsLinux()) || context.Backend != GRBackend.OpenGL)
             throw new PlatformNotSupportedException("World3DGl requires Windows, macOS or Linux OpenGL, or browser WebGL2.");
         _context = context;
-#if WPF || (WINDOWS && !OPENTK)
+#if WPF || WINUI || (WINDOWS && !OPENTK)
         _id = dui_world_create_angle_v1();
         if (_id == 0) throw new PlatformNotSupportedException("World3D requires current ANGLE ES 3 context.");
 #else

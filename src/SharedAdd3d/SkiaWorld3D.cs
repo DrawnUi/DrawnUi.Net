@@ -1,4 +1,4 @@
-#if OPENTK || BROWSER || WPF || WINDOWS || WORLD3D_METAL || ANDROID || ADD3D_TESTS
+#if OPENTK || BROWSER || WPF || WINUI || WINDOWS || WORLD3D_METAL || ANDROID || ADD3D_TESTS
 #nullable enable
 using System.Numerics;
 using System.Threading;
@@ -33,7 +33,7 @@ internal static partial class WorldDisplay
         if (hz is >= 20 and <= 1000) Hz = (float)hz;
     }
 }
-#elif WPF
+#elif WPF || WINUI
 internal static class WorldDisplay
 {
     [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -89,7 +89,7 @@ public class SkiaWorld3D : SkiaControl
     long lastSample;
     static float HostRefreshHz()
     {
-#if WPF || BROWSER
+#if WPF || WINUI || BROWSER
         return WorldDisplay.Hz;
 #else
         float hz = Super.RefreshRate;
