@@ -56,7 +56,9 @@ public sealed class World3DGl : IDisposable
 
     public int MsaaSamples { get; set; }
 
-    public bool Smaa { get; set; }
+    public bool? Smaa { get; set; }
+
+    public bool SpecializedShaders { get; set; }
 
     public AdaptiveTiming3D AdaptiveTiming { get; set; }
 
