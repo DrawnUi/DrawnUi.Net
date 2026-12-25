@@ -308,6 +308,27 @@ public partial class DrawnUiElement
     private bool NativeInputHasFocus =>
         XamlRoot is { } root && FocusManager.GetFocusedElement(root) is TextBox box && Children.Contains(box);
 
+    /// <summary>The keyboard is on a control outside this element, in the same window.</summary>
+    internal bool IsFocusElsewhere
+    {
+        get
+        {
+            var at = XamlRoot is { } root ? FocusManager.GetFocusedElement(root) as DependencyObject : null;
+            if (at == null)
+                return false;
+
+            while (at != null)
+            {
+                if (ReferenceEquals(at, this))
+                    return false;
+
+                at = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetParent(at);
+            }
+
+            return true;
+        }
+    }
+
     // the last focused editor let go: its native text box must not go on typing into it
     private void OnDrawnFocusChanged(object? sender, DrawnUi.Views.DrawnView.FocusedItemChangedArgs e)
     {
