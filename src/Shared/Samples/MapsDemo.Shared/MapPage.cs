@@ -1,15 +1,18 @@
 namespace MapsDemo;
 
 /// <summary>
-/// The whole app: a walk through Lisbon. Wide: the stops in a list beside the map. Narrow: the map with a strip of cards
-/// to swipe under it. The stops are picture pins, the chosen one opens a card, a control of its own, on the map.
+/// The whole app: a walk through Lisbon. Wide, or a phone held sideways: the stops in a list beside the map. Narrow: the
+/// map with a strip of cards to swipe under it. The stops are picture pins, the chosen one opens a card, a control of its own, on the map.
 /// </summary>
 public class MapPage : SkiaLayer
 {
-    /// <summary>From this width on the list stands beside the map.</summary>
-    private const double WideFrom = 820;
+    /// <summary>From this size on everything is as big as on a desktop.</summary>
+    private const double WideFrom = 820, TallFrom = 560;
 
-    private const double PanelWidth = 400;
+    /// <summary>From this width on a page wider than high has the list beside the map: a phone held sideways.</summary>
+    private const double SidewaysFrom = 560;
+
+    private double PanelWidth => _wide == true ? 400 : Math.Min(340, (_size.Width - SafeArea.HorizontalThickness) * 0.46);
 
     private const double StripHeight = 172;
 
@@ -31,10 +34,46 @@ public class MapPage : SkiaLayer
     private SkiaControl _callout;
 
     private bool? _wide;
+
+    /// <summary>The list stands beside the map.</summary>
+    private bool _beside;
+
     private SKSize _size;
 
     /// <summary>Room around the route: its pins stand above it, the way in hangs under the first stop.</summary>
-    private Thickness FitPadding => _wide == true ? new Thickness(84) : new Thickness(40, 62, 40, 68);
+    private Thickness FitPadding => _wide == true
+        ? new Thickness(84, 84, 84 + SafeArea.Right, 84 + UnderMap)
+        : new Thickness(40, 62, 40 + SafeArea.Right, 68 + UnderMap);
+
+    /// <summary>The part of the map under the system bar at the bottom: with the strip of cards the strip covers it.</summary>
+    private double UnderMap => _beside ? SafeArea.Bottom : 0;
+
+    private Thickness _safeArea;
+
+    /// <summary>
+    /// What the rounded corners, the camera and the system bars of a phone take: the map and the colors run under them,
+    /// buttons, texts and the credit stay clear. The host sets it, again when the phone turns.
+    /// </summary>
+    public Thickness SafeArea
+    {
+        get => _safeArea;
+        set
+        {
+            if (_safeArea == value)
+                return;
+
+            _safeArea = value;
+            SafeAction(() =>
+            {
+                if (_wide == null)
+                    return; // not on screen yet
+
+                Build();
+                if (_selected >= 0)
+                    FlyToStop(_selected);
+            });
+        }
+    }
 
     private int _selected = -1;
 
@@ -83,8 +122,11 @@ public class MapPage : SkiaLayer
             return;
 
         _size = size;
-        var rebuild = _wide != size.Width >= WideFrom;
-        _wide = size.Width >= WideFrom;
+        var wide = size.Width >= WideFrom && size.Height >= TallFrom;
+        var beside = wide || (size.Width >= SidewaysFrom && size.Width > size.Height);
+        var rebuild = _wide != wide || _beside != beside || (beside && !wide); // the small list takes a share of the width
+        _wide = wide;
+        _beside = beside;
         SafeAction(() =>
         {
             if (rebuild)
@@ -105,13 +147,15 @@ public class MapPage : SkiaLayer
         _map.LabelColor = Look.Now.Ink;
         _map.LabelBackgroundColor = Look.Now.Card.WithAlpha(0.9f);
         _map.TilesDensity = wide ? 0 : 1.41; // street names big enough on a phone
-        _map.Margin = wide ? new Thickness(PanelWidth, 0, 0, 0) : new Thickness(0, 0, 0, StripHeight);
+        _map.Margin = _beside ? new Thickness(PanelWidth + SafeArea.Left, 0, 0, 0) : new Thickness(0, 0, 0, StripHeight + SafeArea.Bottom);
+        _map.CreditMargin = new Thickness(0, 0, SafeArea.Right, UnderMap);
+        _tools.Margin = new Thickness(16, 16, 16 + SafeArea.Right, 16);
 
         if (_selected < 0)
             _map.Fit(Walk.Route, FitPadding);
 
         Replace(_tools, BuildTools());
-        Replace(_panel, wide ? BuildList() : BuildStrip());
+        Replace(_panel, _beside ? BuildList() : BuildStrip());
         MarkCards();
         ShowOnMap();
     }
@@ -160,6 +204,7 @@ public class MapPage : SkiaLayer
     private SkiaControl BuildList()
     {
         _strip = null;
+        var side = _wide == true ? 24 : 14;
         var rows = new List<SkiaControl>();
         for (var i = 0; i < Walk.Stops.Length; i++)
         {
@@ -174,7 +219,7 @@ public class MapPage : SkiaLayer
 
         return new SkiaLayer
         {
-            WidthRequest = PanelWidth,
+            WidthRequest = PanelWidth + SafeArea.Left,
             HorizontalOptions = LayoutOptions.Start,
             VerticalOptions = LayoutOptions.Fill,
             BackgroundColor = Look.Now.Page,
@@ -187,10 +232,10 @@ public class MapPage : SkiaLayer
                     Content = new SkiaStack
                     {
                         Spacing = 0,
-                        Padding = new Thickness(24, 28, 24, 28),
+                        Padding = new Thickness(side + SafeArea.Left, side + 4, side, side + 4 + SafeArea.Bottom),
                         Children =
                         [
-                            Title(34),
+                            Title(_wide == true ? 34 : 28),
                             Subtitle(),
                             new ActionButton("Start the walk", () => Select(0))
                             {
@@ -251,7 +296,7 @@ public class MapPage : SkiaLayer
         {
             SidesOffset = 22,
             Spacing = 10,
-            Margin = new Thickness(0, 12),
+            Margin = new Thickness(0, 12, 0, 12 + SafeArea.Bottom),
             HorizontalOptions = LayoutOptions.Fill,
             VerticalOptions = LayoutOptions.Fill,
             SelectedIndex = _selected + 1,
@@ -261,7 +306,7 @@ public class MapPage : SkiaLayer
         _strip = strip;
         return new SkiaLayer
         {
-            HeightRequest = StripHeight,
+            HeightRequest = StripHeight + SafeArea.Bottom,
             VerticalOptions = LayoutOptions.End,
             BackgroundColor = Look.Now.Page,
             Children = [strip],
@@ -508,19 +553,8 @@ public class MapPage : SkiaLayer
         for (var i = 0; i < _cards.Length; i++)
             _cards[i].IsSelected = i == _selected;
 
-        if (_list != null && _selected >= 0 && _cards[_selected].DrawingRect.Height > 0)
-            Reveal(_cards[_selected]);
-    }
-
-    private void Reveal(StopCard card)
-    {
-        var scale = RenderingScale;
-        var top = (card.DrawingRect.Top - _list.DrawingRect.Top) / scale;
-        var bottom = (card.DrawingRect.Bottom - _list.DrawingRect.Top) / scale;
-        var height = _list.DrawingRect.Height / scale;
-        var move = bottom > height - 48 ? height - 48 - bottom : top < 24 ? 24 - top : 0;
-        if (move != 0)
-            _list.ScrollTo(_list.ViewportOffsetX, _list.ViewportOffsetY + move, 300, true);
+        if (_list != null && _selected >= 0)
+            SkiaScroll.EnsureVisible(_cards[_selected], 0.3f, 24);
     }
 
     /// <summary>The route with the way to the next stop in the accent color, and the pins.</summary>
@@ -558,11 +592,15 @@ public class MapPage : SkiaLayer
                 Id = stop.Key,
                 Address = stop.About,
                 Label = i == _hovered ? stop.Name : null,
-                ZIndex = i == _hovered ? 2 : 0,
-                Icon = new PinIcon(stop.Pin, 60 * size, 72 * size)
-                {
-                    Anchor = (0.5, 192 / 216.0), // the tip, the shadow goes on under it
-                },
+                ZIndex = i == _hovered ? 3 : 0,
+                Icon = Picture(stop.Pin, size),
+            });
+            // the numbers over all the pictures: pins close together keep theirs readable
+            pins.Add(new MapPin(stop.Latitude, stop.Longitude)
+            {
+                Id = stop.Key,
+                ZIndex = i == _hovered ? 4 : 1,
+                Icon = Picture(stop.Badge, size),
             });
         }
 
@@ -572,9 +610,14 @@ public class MapPage : SkiaLayer
             View = _callout,
             // the way in hangs under the first stop: its picture and the route stay free
             ViewAnchor = _selected < 0 ? (0.5, -0.12) : (0.5, 1),
-            ZIndex = 1,
+            ZIndex = 2,
         });
         _map.Pins = pins;
+
+        static PinIcon Picture(string source, double size) => new(source, 60 * size, 72 * size)
+        {
+            Anchor = (0.5, 192 / 216.0), // the tip, the shadow goes on under it
+        };
     }
 
     #region VIEW
@@ -593,12 +636,13 @@ public class MapPage : SkiaLayer
     {
         var stop = Walk.Stops[index];
         var wide = _wide == true;
-        var width = (float)(MeasuredSize.Units.Width - (wide ? PanelWidth : 0));
-        var height = (float)(MeasuredSize.Units.Height - (wide ? 0 : StripHeight));
+        var width = (float)(MeasuredSize.Units.Width - (_beside ? PanelWidth + SafeArea.Left : 0));
+        var height = (float)(MeasuredSize.Units.Height - (_beside ? 0 : StripHeight + SafeArea.Bottom));
+        var (right, bottom) = (width - (float)SafeArea.Right, height - (float)UnderMap); // clear of the system bars
         var (cardWidth, cardHeight) = wide ? (272, 304) : (250, 130);
         var (pinWidth, pinHeight) = wide ? (60, 72) : (48, 58);
-        var room = SKRect.Create(8, 8, width - 16, height - 32); // the credit is under it
-        var buttons = wide ? SKRect.Create(width - 76, 0, 76, 240) : SKRect.Create(width - 240, 0, 240, 76);
+        var room = SKRect.Create(8, 8, right - 16, bottom - 32); // the credit is under it
+        var buttons = wide ? SKRect.Create(right - 76, 0, 76, 240) : SKRect.Create(right - 240, 0, 240, 76);
 
         for (var step = 0; step <= 16; step++)
         {
@@ -616,7 +660,7 @@ public class MapPage : SkiaLayer
                     continue; // under the card at this zoom, wherever the stop is
             }
 
-            var middle = new SKPoint(width / 2, (height + cardHeight) / 2);
+            var middle = new SKPoint(right / 2, (bottom + cardHeight) / 2);
             SKPoint? best = null;
             for (var x = 0f; x <= width; x += 8)
             {
@@ -638,7 +682,7 @@ public class MapPage : SkiaLayer
         }
 
         // a window too small for both: the card alone, on a phone left of the buttons
-        Fly(new SKPoint(wide ? width / 2 : Math.Min(width / 2, buttons.Left - cardWidth / 2 - 8), (height + cardHeight) / 2), StopZoom);
+        Fly(new SKPoint(wide ? right / 2 : Math.Min(right / 2, buttons.Left - cardWidth / 2 - 8), (bottom + cardHeight) / 2), StopZoom);
 
         bool Fits(SKRect box) => room.Contains(box) && !buttons.IntersectsWith(box);
 

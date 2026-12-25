@@ -260,6 +260,25 @@ public class SkiaMap : SkiaControl
 
     private Color _labelBackgroundColor = Color.FromRgba(255, 255, 255, 230);
 
+    /// <summary>
+    /// Room between the credit in the bottom right corner and the edges of the map, 0 by default. For a map that runs
+    /// under the rounded corners or the system bars of a phone: the safe area insets keep the credit whole.
+    /// </summary>
+    public Thickness CreditMargin
+    {
+        get => _creditMargin;
+        set
+        {
+            if (_creditMargin == value)
+                return;
+
+            _creditMargin = value;
+            Update();
+        }
+    }
+
+    private Thickness _creditMargin;
+
     /// <summary>Tiles of the view or pictures of the pins are on their way.</summary>
     public bool IsLoading => _isLoading == true;
 
@@ -750,7 +769,10 @@ public class SkiaMap : SkiaControl
 
         var pad = 4 * scale;
         var size = new SKSize(font.MeasureText(text) + 2 * pad, 11 * scale + 2 * pad);
-        var box = SKRect.Create(area.Right - size.Width, area.Bottom - size.Height, size.Width, size.Height);
+        var box = SKRect.Create(
+            area.Right - (float)CreditMargin.Right * scale - size.Width,
+            area.Bottom - (float)CreditMargin.Bottom * scale - size.Height,
+            size.Width, size.Height);
         using var paint = new SKPaint
         {
             Color = LabelBackgroundColor.ToSKColor(),

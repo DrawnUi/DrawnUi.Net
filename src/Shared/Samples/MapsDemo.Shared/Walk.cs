@@ -9,6 +9,9 @@ public record Stop(string Key, string Name, string About, double Latitude, doubl
 
     public string Pin => Asset($"pin-{Key}.png");
 
+    /// <summary>The number of the pin alone, in the same place of a picture of the same size.</summary>
+    public string Badge => Asset($"badge-{Key}.png");
+
     /// <summary>The pictures ship inside the app.</summary>
     private static string Asset(string file) => $"resource://Assets.{file}?assembly={typeof(Stop).Assembly.GetName().Name}";
 }

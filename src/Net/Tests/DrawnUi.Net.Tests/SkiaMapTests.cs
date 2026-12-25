@@ -109,6 +109,27 @@ public class SkiaMapTests : IDisposable
         Assert.NotEqual(SKColors.Green, Pixel(host, 397, 397)); // the credit
     }
 
+    [Fact]
+    public void The_credit_keeps_its_margin_and_the_tiles_run_to_the_edges()
+    {
+        var map = Map();
+        map.CreditMargin = new Thickness(0, 0, 50, 30);
+        bool? loaded = null;
+        map.TilesLoaded += (_, all) => loaded = all;
+        using var host = Show(map);
+        Until(host, () => loaded != null);
+        host.RenderFrame();
+
+        Assert.Equal(SKColors.Green, Pixel(host, 397, 397));
+        Assert.Equal(SKColors.Green, Pixel(host, 352, 368));
+        Assert.Equal(SKColors.Green, Pixel(host, 347, 372));
+        Assert.NotEqual(SKColors.Green, Pixel(host, 347, 367));
+
+        map.CreditMargin = 0;
+        host.RenderFrame();
+        Assert.NotEqual(SKColors.Green, Pixel(host, 397, 397));
+    }
+
     [Theory]
     [InlineData(12, 2, 13)]
     [InlineData(21, 1, 19)]

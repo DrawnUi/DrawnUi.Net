@@ -181,7 +181,7 @@ public class StopCard : Pressable
             {
                 FontFamily = Look.Display,
                 FontSize = 19,
-                MaxLines = 1,
+                MaxLines = withDetails ? 1 : 2, // the strip has one height, a card of the list may grow
                 LineBreakMode = LineBreakMode.TailTruncation,
                 TextColor = Look.Now.Ink,
                 AccessibilityRole = Aria.RolePresentation,

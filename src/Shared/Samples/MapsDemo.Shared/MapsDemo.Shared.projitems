@@ -14,7 +14,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Look.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Walk.cs" />
   </ItemGroup>
-  <!-- The photos of the stops and their pins, inside the app: read by name as resource://Assets.se.jpg -->
+  <!-- The photos of the stops, their pins and the number badges of the pins, inside the app: read by name as resource://Assets.se.jpg -->
   <ItemGroup>
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\comercio.jpg" LogicalName="$(AssemblyName).Assets.comercio.jpg" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\se.jpg" LogicalName="$(AssemblyName).Assets.se.jpg" />
@@ -30,6 +30,13 @@
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-justa.png" LogicalName="$(AssemblyName).Assets.pin-justa.png" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-carmo.png" LogicalName="$(AssemblyName).Assets.pin-carmo.png" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-alcantara.png" LogicalName="$(AssemblyName).Assets.pin-alcantara.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-comercio.png" LogicalName="$(AssemblyName).Assets.badge-comercio.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-se.png" LogicalName="$(AssemblyName).Assets.badge-se.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-sol.png" LogicalName="$(AssemblyName).Assets.badge-sol.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-castelo.png" LogicalName="$(AssemblyName).Assets.badge-castelo.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-justa.png" LogicalName="$(AssemblyName).Assets.badge-justa.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-carmo.png" LogicalName="$(AssemblyName).Assets.badge-carmo.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-alcantara.png" LogicalName="$(AssemblyName).Assets.badge-alcantara.png" />
   </ItemGroup>
   <!-- Licences of the photos, the route and the font; the font itself is taken by each head in its own way. -->
   <ItemGroup>
