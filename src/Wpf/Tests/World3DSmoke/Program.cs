@@ -17,7 +17,7 @@ class Program
     [STAThread]
     static int Main(string[] args)
     {
-        // --picture <file.png> <width> <height> <smaa|msaa|none>: one picture to lay beside Rust's worldcheck
+        // --picture <file.png> <width> <height> <auto|smaa|msaa|none>: one picture to lay beside Rust's worldcheck
         var picture = args.Length == 5 && args[0] == "--picture" ? args : null;
         var app = new Application();
         Super.UseDrawnUi().Build();
@@ -92,13 +92,13 @@ class Program
                         s.World.SetVisible(0,true);
                         Console.WriteLine("Parent hidden 0, detached 1");
                         s.World.VisibilityDistance = .4f;
-                        s.World.Render(256,256,s.Camera,s.Transforms);
+                        s.World.Render(256,256,s.Camera,s.Transforms,msaa:true); // no SMAA: its own draws count as batches
                         if (s.World.Stats.Batches != 0) throw new Exception("Visibility cap did not cull distant meshes");
                         s.World.VisibilityDistance = null;
                         s.World.MsaaSamples=4;
-                        s.World.Render(256,256,s.Camera,s.Transforms);
+                        s.World.Render(256,256,s.Camera,s.Transforms,msaa:true);
                         s.World.MsaaSamples=2;
-                        s.World.Render(256,256,s.Camera,s.Transforms,msaa:false);
+                        s.World.Render(256,256,s.Camera,s.Transforms,msaa:true);
                         var image=s.World.Render(256,256,s.Camera,s.Transforms);
                         using var bitmap=new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
                         if(!image.IsTextureBacked || !image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0))
@@ -131,7 +131,7 @@ class Program
     static void TakePicture(World3DGl world, string[] args)
     {
         int width=int.Parse(args[2]), height=int.Parse(args[3]);
-        world.Smaa=args[4]=="smaa";
+        world.Smaa=args[4]=="auto" ? null : args[4]=="smaa";
         world.MsaaSamples=4;
         SKImage image=null;
         for(int i=0;i<=120;i++)

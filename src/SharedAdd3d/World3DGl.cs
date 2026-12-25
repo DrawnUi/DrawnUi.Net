@@ -137,19 +137,23 @@ public sealed unsafe class World3DGl : IDisposable
 #endif
 
     /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
-    public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false)
+    public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false, bool msaa=false)
     {
         Check();
+        SendSettings();
 #if ANDROID
         var poses = new Matrix4x4[Count];
         Array.Fill(poses, Matrix4x4.Identity);
-        return PollShaderWarmup(512,512,new Camera3D(new(0,0,6),Vector3.Zero,50,.05f,500),poses,0,true,screenReflections);
+        return PollShaderWarmup(512,512,new Camera3D(new(0,0,6),Vector3.Zero,50,.05f,500),poses,0,msaa,screenReflections);
 #else
-        return PollPrograms((screenReflections?2u:0u) | (MsaaSamples==2?8u:0u));
+        return PollPrograms((screenReflections?2u:0u) | WarmupSamples(msaa));
 #endif
     }
 
 #if !ANDROID
+    // bit 4 = one sample, bit 8 = two; the backends that do not prepare for a sample count ignore both
+    uint WarmupSamples(bool msaa) => !msaa ? 4u : MsaaSamples == 2 ? 8u : 0u;
+
     WorldShaderWarmup PollPrograms(uint flags)
     {
         uint* p=stackalloc uint[3];
@@ -310,6 +314,10 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_smaa_v1(ulong id, uint on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_specialized_shaders_v1(ulong id, uint on);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern void dui_add3d_log_enabled_v1(int on);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_disabled_features_v1(ulong id, uint mask);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_v1(ulong id, uint enabled, float height);
@@ -367,19 +375,48 @@ public sealed unsafe class World3DGl : IDisposable
         }
     }
 
-    bool _smaa;
-    /// <summary>SMAA edge antialiasing on the finished image, after post-processing. Combines with MSAA and also works
-    /// without it. Off by default. OpenGL and WebGL2; Vulkan and Metal draw without it.</summary>
-    public bool Smaa
+    // what the native world has: it starts with SMAA off, the usual shaders and a silent log
+    uint _smaaSent;
+    bool _specializedSent;
+    static bool _logSent;
+
+    /// <summary>SMAA edge antialiasing on the finished image, after post-processing. Null (the default): the world decides,
+    /// SMAA draws where the main pass has one sample (MSAA off, or not available on this GPU). True: always, also together
+    /// with MSAA. False: never, so without MSAA the world draws without smoothing.</summary>
+    public bool? Smaa { get; set; }
+
+    /// <summary>Vulkan (Android): while the world draws, a worker thread makes smaller shaders for each material, with only
+    /// what the material uses; each one takes over when it is ready. The picture stays the same. Off by default; other
+    /// backends ignore it.</summary>
+    public bool SpecializedShaders { get; set; }
+
+    /// <summary>Hands the settings changed since the last call to the native world, before it draws or warms up.</summary>
+    void SendSettings()
     {
-        get => _smaa;
-        set
+        var smaa = Smaa switch
         {
-            Check();
-            if (value == _smaa) return;
-            if (dui_world_smaa_v1(_id, value ? 1u : 0u) == 0)
+            null => 2u,
+            true => 1u,
+            false => 0u,
+        };
+        if (smaa != _smaaSent)
+        {
+            if (dui_world_smaa_v1(_id, smaa) == 0)
                 throw new World3DDeviceException("World3D SMAA update failed.");
-            _smaa = value;
+            _smaaSent = smaa;
+        }
+
+        if (SpecializedShaders != _specializedSent)
+        {
+            if (dui_world_specialized_shaders_v1(_id, SpecializedShaders ? 1u : 0u) == 0)
+                throw new World3DDeviceException("World3D specialized shaders update failed.");
+            _specializedSent = SpecializedShaders;
+        }
+
+        if (Add3dSettings.LogEnabled != _logSent)
+        {
+            dui_add3d_log_enabled_v1(Add3dSettings.LogEnabled ? 1 : 0);
+            _logSent = Add3dSettings.LogEnabled;
         }
     }
 
@@ -948,6 +985,7 @@ public sealed unsafe class World3DGl : IDisposable
     {
         Check();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+        SendSettings();
         World3DChecks.Camera(camera,seconds);
         var eye=camera.Position;
         var aim=camera.LookAt;
@@ -967,10 +1005,11 @@ public sealed unsafe class World3DGl : IDisposable
     {
         Check();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
+        SendSettings();
 #if WORLD_METAL
-        return PollPrograms((screenReflections?2u:0u) | (!msaa?4u:MsaaSamples==2?8u:0u));
+        return PollPrograms((screenReflections?2u:0u) | WarmupSamples(msaa));
 #else
-        return PollShaderWarmup(screenReflections);
+        return PollShaderWarmup(screenReflections, msaa);
 #endif
     }
 
@@ -1053,10 +1092,11 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Borrow GPU image until next Render or Dispose. Do not dispose or cache returned image.
     /// Matrices use System.Numerics row-vector layout in registration order.</summary>
     public SKImage Render(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms,
-        float seconds = 0, bool msaa = true, bool screenReflections = false)
+        float seconds = 0, bool msaa = false, bool screenReflections = false)
     {
         Check();
         if (transforms.Length != Count || Count == 0) throw new ArgumentException("Provide one matrix per copy.");
+        SendSettings();
         if (width <= 0 || height <= 0 || width > 16384 || height > 16384) throw new ArgumentOutOfRangeException(nameof(width));
         World3DChecks.Camera(camera, seconds);
         var eye = camera.Position;

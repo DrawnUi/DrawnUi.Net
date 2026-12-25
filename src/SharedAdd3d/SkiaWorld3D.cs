@@ -127,9 +127,13 @@ public class SkiaWorld3D : SkiaControl
     public Matrix4x4[] Transforms { get; private set; } = [];
     /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
     public float? SimulationTime { get; set; }
-    public bool Msaa { get; set; } = true;
-    /// <summary>SMAA edge antialiasing on the finished image (OpenGL / WebGL2), with or without MSAA. Off by default.</summary>
-    public bool Smaa { get; set; }
+    /// <summary>MSAA of the main pass, up to <see cref="MsaaSamples"/>. Off by default: <see cref="Smaa"/> smooths the edges.
+    /// On alone, edges are smoothed by MSAA only.</summary>
+    public bool Msaa { get; set; }
+    /// <inheritdoc cref="World3DGl.Smaa"/>
+    public bool? Smaa { get; set; }
+    /// <inheritdoc cref="World3DGl.SpecializedShaders"/>
+    public bool SpecializedShaders { get; set; }
     int msaaSamples = 4;
     /// <summary>Main pass MSAA ceiling (2 or 4). Unsupported 2x falls back to 1x. Msaa off always wins.</summary>
     public int MsaaSamples
@@ -396,10 +400,8 @@ public class SkiaWorld3D : SkiaControl
             }
         }
         World.MsaaSamples = MsaaSamples;
-#if !ANDROID && !WORLD3D_METAL
-        if (Smaa || World.Smaa)
-            World.Smaa = Smaa;
-#endif
+        World.Smaa = Smaa;
+        World.SpecializedShaders = SpecializedShaders;
         if(!Prepared(World,rw,rh)) { lastSample = 0; return null; }
         if (AdaptiveResolution)
         {
