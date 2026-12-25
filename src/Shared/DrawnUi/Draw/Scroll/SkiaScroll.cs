@@ -4455,7 +4455,30 @@ namespace DrawnUi.Draw
                 {
                     ViewportOffsetY = (float)_scrollTo;
                 }
+
+                RevealKeyboardField();
             });
+        }
+
+        int _keyboardReveals;
+
+        /// <summary>
+        /// With <see cref="AdaptToKeyboardAuto"/>, a focused field scrolled out of the viewport (the phone turned) is
+        /// not drawn and has no place to measure: it is scrolled in over the next frames, then adapted to the keyboard.
+        /// </summary>
+        void RevealKeyboardField()
+        {
+            var field = AdaptToKeyboardFor;
+            if (!AdaptToKeyboardAuto || AdaptToKeyboardSize <= 0 || field is not { IsDisposed: false, IsVisible: true }
+                || !LayoutReady || !WasInLastFrame() || field.WasInLastFrame() || _keyboardReveals > 10)
+            {
+                _keyboardReveals = 0;
+                return;
+            }
+
+            if (_keyboardReveals++ == 0)
+                Superview?.AccessibilityManager.Reveal(field);
+            AdaptToKeyboard();
         }
 
         #endregion

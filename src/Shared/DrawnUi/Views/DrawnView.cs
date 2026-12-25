@@ -2726,6 +2726,8 @@ namespace DrawnUi.Views
                             }
                         }
 
+                        CheckKeyboardAfterResize(destination.Size);
+
                         var postExecuted = ExecutePostAnimators(context);
 
                         if (_keyboardFocusNode != null)

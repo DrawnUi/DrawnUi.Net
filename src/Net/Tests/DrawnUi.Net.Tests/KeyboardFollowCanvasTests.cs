@@ -21,7 +21,9 @@ public class KeyboardFollowCanvasTests
 
     sealed class PageCanvas : Canvas
     {
-        protected override double GetBottomOnScreen() => 800;
+        public double BottomOnScreen = 800;
+
+        protected override double GetBottomOnScreen() => BottomOnScreen;
     }
 
     static readonly MethodInfo SetKeyboardTop =
@@ -129,6 +131,50 @@ public class KeyboardFollowCanvasTests
             _out.WriteLine($"offset {lifted} -> {scroll.ViewportOffsetY}, bottom {bottom} -> {Bottom(first)}");
             Assert.Equal(lifted, scroll.ViewportOffsetY, 1);
             Assert.Equal(bottom, Bottom(first), 1);
+        }
+        finally
+        {
+            Keyboard(double.NaN);
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void PhoneTurns_FocusedFieldStaysAboveTheKeyboard(bool keyboardFirst)
+    {
+        // the keyboard's new edge arrives before the canvas has its new size, or after it
+        var (host, scroll, _, second) = Form(auto: true);
+        using var _ = host;
+        try
+        {
+            second.IsFocused = true;
+            Settle(host);
+            Keyboard(500);
+            Settle(host);
+
+            foreach (var (width, height, keyboard) in new[] { (800, 400, 200d), (400, 800, 500d) })
+            {
+                if (keyboardFirst)
+                {
+                    Keyboard(keyboard);
+                    Settle(host);
+                }
+
+                ((PageCanvas)host.Canvas).BottomOnScreen = height;
+                host.Resize(width, height);
+                Settle(host);
+
+                if (!keyboardFirst)
+                {
+                    Keyboard(keyboard);
+                    Settle(host);
+                }
+
+                _out.WriteLine($"{width} x {height}: bottom {Bottom(second)}, covered {scroll.AdaptToKeyboardSize}");
+                Assert.InRange(Bottom(second), 44, keyboard - 14);
+                Assert.Equal(height - keyboard, scroll.AdaptToKeyboardSize, 1);
+            }
         }
         finally
         {
