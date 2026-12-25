@@ -70,20 +70,32 @@ A counter: a label that shows your state and a button that changes it.
 use drawnui::prelude::*;
 
 #[derive(Default)]
-struct App { count: i32 }
+struct App {
+    count: i32,
+}
 
 fn build(_app: &mut App) -> Build<SkiaLayout> {
-    SkiaLayout::column().spacing(16).padding(24).children((
-        SkiaLabel::new("").font_size(24).text_color(Color::WHITE)
-            .observe(|me, app: &App| me.set_text(format!("Count {}", app.count))),
-        SkiaButton::new("Tap me").on_tapped(|_me, app: &mut App, _cx| app.count += 1),
-    ))
+    SkiaLayout::column()
+        .spacing(16)
+        .horizontal_options(LayoutOptions::Center)
+        .vertical_options(LayoutOptions::Center)
+        .children((
+            SkiaLabel::new("Hello World").font_size(32).text_color(Color::WHITE),
+            SkiaLabel::new("")
+                .text_color(Color::WHITE)
+                .observe(|me, app: &App| me.set_text(format!("Tapped {} times", app.count))),
+            SkiaButton::new("Tap me").on_tapped(|_me, app: &mut App, _cx| app.count += 1),
+        ))
 }
 
 fn main() {
-    drawnui::run("Counter", || Box::new(Ui::new(App::default(), build).font("Default", "assets/OpenSans-Regular.ttf")));
+    drawnui::run("MyApp", || {
+        Box::new(Ui::new(App::default(), build).background(Color::from_rgb(18, 18, 24)))
+    });
 }
 ```
+
+Text uses the system font here. To ship your own, add `.font("Default", "assets/OpenSans-Regular.ttf")` to `Ui::new(...)` and put the file in `assets`; a browser build always needs one.
 
 The tree is built with builders in the style of DrawnUI's [fluent C# API](../fluent-extensions.md): compose the controls, `observe` your app state to update a control, handle a tap in one line.
 
