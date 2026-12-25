@@ -38,6 +38,10 @@
   <Folder Name="/Lib/WASM/">
     <Project Path="Wasm/DrawnUi/DrawnUi.Wasm.csproj" />
   </Folder>
+  <Folder Name="/Lib/WinUI/">
+    <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
+    <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
+  </Folder>
   <Folder Name="/Lib/WPF/">
     <Project Path="Wpf/Drawnui.Wpf/DrawnUi.Wpf.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
@@ -87,6 +91,12 @@
   <Folder Name="/Samples/Wasm/">
     <Project Path="Wasm/Samples/Add3dGalleryWeb/Add3dGalleryWeb.csproj" />
     <Project Path="Wasm/Samples/PongWeb/PongWeb.csproj" />
+  </Folder>
+  <Folder Name="/Samples/WinUI/">
+    <Project Path="WinUI/Samples/HelloWinUI/HelloWinUI.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/Samples/WPF/">
     <Project Path="Wpf/Samples/Add3dGalleryWpf/Add3dGalleryWpf.csproj" />
