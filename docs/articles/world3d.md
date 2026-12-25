@@ -327,6 +327,64 @@ let points = Scatter2D::new(7, [-100., -50.], [100., 50.], 2.0)?
 
 Each point carries its position and a few random values of its own, handy for size and rotation.
 
+### Change weather while you drive
+
+Clear sky turns to rain, day turns to night. The new look needs shaders the scene has not used yet, and building them takes time. Ask for the new look ahead: World3D gets it ready in the background while the current one keeps drawing, and you switch when it is there.
+
+Put your change in one method and use it twice, first to prepare, then for real.
+
+# [.NET](#tab/net)
+
+```csharp
+bool rainWanted;
+PreparedState3D? rain;
+
+void OnFrame(SkiaWorld3D view, float seconds)
+{
+    if (rainWanted && rain == null)
+        rain = view.PrepareState(ApplyRain);
+
+    if (rain == null || !view.IsStateReady(rain))
+        return;
+
+    ApplyRain(view.World!);
+    rain.Dispose();
+    rain = null;
+    rainWanted = false;
+}
+
+void ApplyRain(World3DGl world)
+{
+    world.SetVolumetricFog(new VolumetricFog3D(Density: .018f, Distance: 60));
+    world.SetEmissive(lamps, new Vector3(1f, .72f, .38f), strength: 2.2f);
+}
+```
+
+`OnFrame` is the `Frame` callback of your `SkiaWorld3D`. Set `rainWanted` whenever you like.
+
+# [Rust](#tab/rust)
+
+```rust
+// when the player asks for rain
+self.rain = Some(world.prepare_state(apply_rain));
+
+// in each frame
+if self.rain.as_ref().is_some_and(|state| world.is_state_ready(state)) {
+    apply_rain(world);
+    self.rain = None;
+}
+```
+
+---
+
+The first call changes only a copy, so the picture on screen stays as it is. It works the same for time of day or another quality level. The method can change lights, fog, effects, materials and what is visible. Add new objects, pictures and particles before it.
+
+In .NET, some settings live on the control itself, such as `DisabledFeatures` or `Smaa`. Inside the method set them on `world`, and when the look is ready set them on the control.
+
+Background preparation runs on Android today. On other platforms the answer is "ready" at once, so the same code works everywhere.
+
+Android has one more switch, off by default: `SpecializedShaders = true` on the control, `world.specialized_shaders = true` in Rust. World3D then makes a smaller shader for each material while the scene draws. The picture stays the same, and each frame costs the GPU a little less.
+
 ## Mistakes and weak devices
 
 In .NET, a mistake in your own code stops right away with a message that names it: a camera with a field of view or near and far planes that cannot work, a camera looking straight up or down, a transform that is not a number, an error inside your Build or Frame callback, an empty scene. You find these while you build the app.
