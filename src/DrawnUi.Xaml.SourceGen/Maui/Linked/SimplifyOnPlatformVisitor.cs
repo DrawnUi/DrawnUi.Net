@@ -8,8 +8,10 @@ namespace Microsoft.Maui.Controls.Xaml;
 
 class SimplifyOnPlatformVisitor : IXamlNodeVisitor
 {
-	public SimplifyOnPlatformVisitor(string targetFramework)
+	public SimplifyOnPlatformVisitor(string targetFramework, string platform = null)
 	{
+		if (!string.IsNullOrEmpty(platform) && platform != "Web")
+			Target = platform;
 
 		if (string.IsNullOrEmpty(targetFramework))
 			return;

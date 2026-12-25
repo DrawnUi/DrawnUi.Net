@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RestoreAdditionalProjectSources Condition="Exists('C:\Nugets')">C:\Nugets</RestoreAdditionalProjectSources>
+
+    <DrawnXamlTarget>WinUI</DrawnXamlTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\Board.cs" Link="Shared\Board.cs" />
+    <DrawnXaml Include="..\Shared\App.xaml" Link="Shared\App.xaml" />
+    <DrawnXaml Include="..\Shared\BoardScreen.xaml" Link="Shared\BoardScreen.xaml" />
+  </ItemGroup>
+
+  <!-- read beside the exe -->
+  <ItemGroup>
+    <Content Include="icon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="fonts\OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\DrawnUi.Xaml.targets" />
+
+</Project>

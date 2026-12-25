@@ -3,7 +3,8 @@
 usage: python -I dev/import-maui.py <checkout of dotnet/maui at tag 10.0.80>
 
 Every Microsoft.Maui.* type name the generator looks up or writes becomes:
-  - the DrawnUI type of the same name when the web package has one (dev/webtypes.txt)
+  - the DrawnUI type of the same name when the web package has one (dev/webtypes.txt);
+    the desktop packages have the same names
   - DrawnUi.Xaml.<Type> otherwise (written by hand in src/DrawnUi.Xaml)
 Files under src/DrawnUi.Xaml.SourceGen/Maui are output: change this script, never them.
 """
@@ -75,15 +76,22 @@ PATCHES = {
         ("\t\tif (!xmlnsCache.ClrNamespacesForXmlns.TryGetValue(xmlType.NamespaceUri, out var namespaces))",
          "\t\tif (DrawnTypes.TryReplace(xmlType, compilation, typeCache, out symbol))\n\t\t\treturn true;\n\n\t\tif (xmlType.NamespaceUri == XamlParser.MauiUri)\n\t\t\treturn DrawnTypes.TryResolve(xmlType, compilation, typeCache, out symbol);\n\n\t\tif (!xmlnsCache.ClrNamespacesForXmlns.TryGetValue(xmlType.NamespaceUri, out var namespaces))"),
     ],
+    "ProjectItem.cs": [
+        ("\tpublic string? TargetPath\n",
+         "\t/// <summary>DrawnXamlTarget of the project: empty or Web, WinUI...</summary>\n\tpublic string? DrawnTarget\n\t\t=> Options.GetValueOrNull(\"build_property.DrawnXamlTarget\");\n\n\tpublic string? TargetPath\n"),
+    ],
     "InitializeComponentCodeWriter.cs": [
+        ("new SimplifyOnPlatformVisitor(visitorContext.ProjectItem.TargetFramework)", "new SimplifyOnPlatformVisitor(visitorContext.ProjectItem.TargetFramework, visitorContext.ProjectItem.DrawnTarget)"),
         # native classes stop the build; an empty method keeps the C# compiler from adding noise
         ("\t\t\tstring accessModifier = \"public\";",
          "\t\t\tvar valid = DrawnValidator.Validate(root, xamlItem.ProjectItem, compilation, sourceProductionContext, xmlnsCache, typeCache);\n\n\t\t\tstring accessModifier = \"public\";"),
         ("\t\t\t\t\tVisit(root, sgcontext);", "\t\t\t\t\tif (valid)\n\t\t\t\t\t\tVisit(root, sgcontext);"),
         ("codeWriter.WriteLine(\"#nullable enable\");", "codeWriter.WriteLine(\"#nullable enable\");\n\t\t\tcodeWriter.WriteLine(\"using DrawnUi.Xaml;\");"),
     ],
-    # no platform matches in a browser: Default is taken
+    # no platform matches in a browser: Default is taken; a desktop target takes its own value first
     "Linked/SimplifyOnPlatformVisitor.cs": [
+        ("public SimplifyOnPlatformVisitor(string targetFramework)\n\t{\n",
+         "public SimplifyOnPlatformVisitor(string targetFramework, string platform = null)\n\t{\n\t\tif (!string.IsNullOrEmpty(platform) && platform != \"Web\")\n\t\t\tTarget = platform;\n"),
         ("public string Target { get; }", "public string Target { get; } = \"Browser\";"),
     ],
     "Visitors/SetPropertiesVisitor.cs": [

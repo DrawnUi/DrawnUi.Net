@@ -1,0 +1,33 @@
+@using Departures
+@using DrawnUi
+@using DrawnUi.Draw
+@using DrawnUi.Views
+
+<div class="drawn-host">
+    <Canvas @ref="_canvas"
+            Content="_screen"
+            BackgroundColor="_background"
+            RenderingMode="RenderingModeType.Accelerated"
+            Gestures="GesturesMode.Lock"
+            HorizontalOptions="LayoutOptions.Fill"
+            VerticalOptions="LayoutOptions.Fill" />
+</div>
+
+@code {
+    readonly Color _background = Color.Parse("#10161F");
+    readonly SkiaControl _screen = CreateScreen();
+    Canvas _canvas;
+
+    static SkiaControl CreateScreen()
+    {
+        _ = new Departures.App();
+        return new BoardScreen();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        // on the canvas, not on the screen: the canvas hands its own context to what it draws
+        if (firstRender)
+            _canvas.BindingContext = new Board();
+    }
+}

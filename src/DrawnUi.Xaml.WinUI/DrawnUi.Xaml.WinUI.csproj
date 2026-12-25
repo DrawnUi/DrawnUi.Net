@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- the runtime files of DrawnUi.Xaml for apps drawing with DrawnUi.WinUI -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>DrawnUi.Xaml</AssemblyName>
+    <RootNamespace>DrawnUi.Xaml</RootNamespace>
+    <DefineConstants>$(DefineConstants);DESKTOP;WINUI</DefineConstants>
+    <!-- DrawnUi.WinUI is only in the local feed so far -->
+    <RestoreAdditionalProjectSources Condition="Exists('C:\Nugets')">C:\Nugets</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\DrawnUi.Xaml\AddGestures.cs" Link="AddGestures.cs" />
+    <Compile Include="..\DrawnUi.Xaml\Application.cs" Link="Application.cs" />
+    <Compile Include="..\DrawnUi.Xaml\Attributes.cs" Link="Attributes.cs" />
+    <Compile Include="..\DrawnUi.Xaml\Bindings.cs" Link="Bindings.cs" />
+    <Compile Include="..\DrawnUi.Xaml\MarkupExtensions.cs" Link="MarkupExtensions.cs" />
+    <Compile Include="..\DrawnUi.Xaml\PlainProperties.cs" Link="PlainProperties.cs" />
+    <Compile Include="..\DrawnUi.Xaml\ResourceExtensions.cs" Link="ResourceExtensions.cs" />
+    <Compile Include="..\DrawnUi.Xaml\Resources.cs" Link="Resources.cs" />
+    <Compile Include="..\DrawnUi.Xaml\Services.cs" Link="Services.cs" />
+    <Compile Include="..\DrawnUi.Xaml\Triggers.cs" Link="Triggers.cs" />
+    <Compile Include="..\DrawnUi.Xaml\XamlValue.cs" Link="XamlValue.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DrawnUi.WinUI" Version="1.10.9.17-winui3" />
+  </ItemGroup>
+
+</Project>

@@ -75,6 +75,10 @@ record ProjectItem(AdditionalText AdditionalText, AnalyzerConfigOptions Options)
 	public string? TargetFramework
 		=> Options.GetValueOrNull("build_property.targetFramework");
 
+	/// <summary>DrawnXamlTarget of the project: empty or Web, WinUI...</summary>
+	public string? DrawnTarget
+		=> Options.GetValueOrNull("build_property.DrawnXamlTarget");
+
 	public string? TargetPath
 		=> Options.GetValueOrDefault("build_metadata.additionalfiles.TargetPath", AdditionalText.Path);
 

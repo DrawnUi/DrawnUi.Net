@@ -42,7 +42,7 @@ sealed class Dispatcher : IDispatcher
 
 public interface IActivationState;
 
-/// <summary>The browser tab: one window whose page is the drawn shell.</summary>
+/// <summary>The browser tab or the app's window: one window whose page is the drawn shell.</summary>
 public class Window(Application app)
 {
     public SkiaShell Page => app.MainPage;
@@ -66,7 +66,20 @@ public class Application : BindableObject
     // ponytail: read once by each AppThemeBinding when it is applied; raise a change here when an app switches theme live
     public AppTheme UserAppTheme { get; set; } = AppTheme.Unspecified;
 
-    public AppTheme RequestedTheme => UserAppTheme == AppTheme.Unspecified ? AppTheme.Light : UserAppTheme;
+    public AppTheme RequestedTheme => UserAppTheme == AppTheme.Unspecified ? HostTheme : UserAppTheme;
+
+#if WINUI
+
+    // read here, on the UI thread: a cell made on another thread asks for it too
+    AppTheme HostTheme { get; } = Microsoft.UI.Xaml.Application.Current?.RequestedTheme == Microsoft.UI.Xaml.ApplicationTheme.Dark
+        ? AppTheme.Dark
+        : AppTheme.Light;
+
+#else
+
+    const AppTheme HostTheme = AppTheme.Light;
+
+#endif
 
     public IReadOnlyList<Window> Windows { get; }
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="Departures.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Card">#1B2431</Color>
+            <Color x:Key="CardHover">#243043</Color>
+            <Color x:Key="Accent">#FFC24B</Color>
+            <Color x:Key="Late">#FF7A66</Color>
+
+            <Style x:Key="Heading" TargetType="draw:SkiaLabel">
+                <Setter Property="FontFamily" Value="FontTextTitle" />
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+            <Style x:Key="Strong" TargetType="draw:SkiaLabel">
+                <Setter Property="FontFamily" Value="FontTextTitle" />
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+            <Style x:Key="Small" TargetType="draw:SkiaLabel">
+                <Setter Property="FontFamily" Value="FontText" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="#9FB0C6" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

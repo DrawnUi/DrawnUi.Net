@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- the checks of tests\DrawnUi.Xaml.Tests on the WinUI runtime -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RestoreAdditionalProjectSources Condition="Exists('C:\Nugets')">C:\Nugets</RestoreAdditionalProjectSources>
+    <DrawnXamlTarget>WinUI</DrawnXamlTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="DrawnUi.Xaml" />
+    <Compile Include="..\DrawnUi.Xaml.Tests\Program.cs" Link="Program.cs" />
+    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\App.xaml" Link="App.xaml" />
+    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
+    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Screen.xaml" Link="Screen.xaml" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\DrawnUi.Xaml.targets" />
+
+</Project>

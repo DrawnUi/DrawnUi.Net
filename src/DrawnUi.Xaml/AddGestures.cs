@@ -75,7 +75,19 @@ public static class AddGestures
     }
 
     static void Run(ICommand command, object parameter, SkiaControl control)
-        => Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () => command.Execute(parameter ?? control.BindingContext));
+        => Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () => OnUiThread(() => command.Execute(parameter ?? control.BindingContext)));
+
+#if DESKTOP
+
+    // the delay ends on a pool thread, a command may touch native controls
+    static void OnUiThread(Action action) => MainThread.BeginInvokeOnMainThread(action);
+
+#else
+
+    // the browser has one thread
+    static void OnUiThread(Action action) => action();
+
+#endif
 
     static void Play(SkiaControl control, SkiaTouchAnimation animation, SkiaGesturesParameters args, GestureEventProcessingInfo apply)
     {

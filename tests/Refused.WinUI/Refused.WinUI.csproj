@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- must NOT build, as tests\Refused: the same native classes, for WinUI -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RestoreAdditionalProjectSources Condition="Exists('C:\Nugets')">C:\Nugets</RestoreAdditionalProjectSources>
+    <DrawnXamlTarget>WinUI</DrawnXamlTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="DrawnUi.Xaml" />
+    <Compile Include="..\Refused\Native.xaml.cs" Link="Native.xaml.cs" />
+    <DrawnXaml Include="..\Refused\Native.xaml" Link="Native.xaml" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\DrawnUi.Xaml.targets" />
+
+</Project>

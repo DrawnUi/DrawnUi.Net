@@ -1,10 +1,19 @@
 <Project>
   <!--
-    Import at the end of a DrawnUI web project, then list the XAML files:
+    Import at the end of a DrawnUI project, then list the XAML files:
       <DrawnXaml Include="Content\Screen.xaml" />
     A file outside the project folder takes the path it has in its own app through Link:
       <DrawnXaml Include="..\Client\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
+
+    DrawnXamlTarget, set in the project before the import, says what it draws with: Web (default) or WinUI.
+    A target is a project src\DrawnUi.Xaml.<target> that compiles the runtime files against that head's package.
   -->
+  <PropertyGroup>
+    <DrawnXamlTarget Condition="'$(DrawnXamlTarget)' == ''">Web</DrawnXamlTarget>
+    <_DrawnXamlRuntime>$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml\DrawnUi.Xaml.csproj</_DrawnXamlRuntime>
+    <_DrawnXamlRuntime Condition="'$(DrawnXamlTarget)' != 'Web'">$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml.$(DrawnXamlTarget)\DrawnUi.Xaml.$(DrawnXamlTarget).csproj</_DrawnXamlRuntime>
+  </PropertyGroup>
+
   <PropertyGroup>
     <!-- x:Reference is resolved at build time, no runtime name scopes -->
     <DefineConstants>$(DefineConstants);_MAUIXAML_SG_NAMESCOPE_DISABLE</DefineConstants>
@@ -12,13 +21,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml\DrawnUi.Xaml.csproj" />
+    <ProjectReference Include="$(_DrawnXamlRuntime)" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml.SourceGen\DrawnUi.Xaml.SourceGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" />
-    <Using Include="DrawnUi.Xaml" />
+    <!-- WinUI has its own Application, Window, Binding...: there a file that needs these types names the namespace itself -->
+    <Using Include="DrawnUi.Xaml" Condition="'$(DrawnXamlTarget)' != 'WinUI'" />
   </ItemGroup>
 
   <ItemGroup>
-    <CompilerVisibleProperty Include="Configuration;TargetFramework;EnableMauiXamlDiagnostics;MauiXamlLineInfo;MauiXamlNoWarn" />
+    <CompilerVisibleProperty Include="Configuration;TargetFramework;DrawnXamlTarget;EnableMauiXamlDiagnostics;MauiXamlLineInfo;MauiXamlNoWarn" />
     <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="GenKind" />
     <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="Inflator" />
     <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="ManifestResourceName" />
@@ -28,8 +38,15 @@
 
   <ItemGroup>
     <None Remove="@(DrawnXaml)" />
+    <!-- the framework's own XAML compiler never sees these files -->
+    <Page Remove="@(DrawnXaml)" />
+    <ApplicationDefinition Remove="@(DrawnXaml)" />
     <AdditionalFiles Include="@(DrawnXaml->HasMetadata('Link'))" XamlPath="%(Link)" GenKind="Xaml" />
     <AdditionalFiles Include="@(DrawnXaml)" Exclude="@(DrawnXaml->HasMetadata('Link'))" XamlPath="%(Identity)" GenKind="Xaml" />
     <AdditionalFiles Update="@(DrawnXaml)" Inflator="SourceGen" RelativePath="%(XamlPath)" TargetPath="%(XamlPath)" ManifestResourceName="$(AssemblyName).$([System.String]::Copy('%(XamlPath)').Replace('\','.').Replace('/','.'))" />
   </ItemGroup>
+
+  <Target Name="CheckDrawnXamlTarget" BeforeTargets="CollectPackageReferences;ResolveProjectReferences">
+    <Error Condition="!Exists('$(_DrawnXamlRuntime)')" Text="DrawnXamlTarget '$(DrawnXamlTarget)' is not known. Use Web or WinUI." />
+  </Target>
 </Project>
