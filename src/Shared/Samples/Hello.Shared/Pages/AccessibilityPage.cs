@@ -175,7 +175,7 @@ public class AccessibilityPage : SkiaLayer
                             new SkiaLabel("Heading level text") { FontSize = 16, FontFamily = "FontTextBold", TextColor = Colors.White, AccessibilityRole = Aria.RoleHeading }),
 
                         Card("How it works",
-                            new SkiaLabel("• Controls with an AccessibilityRole register with the canvas' SkiaAccessibilityManager; the snapshot is rebuilt at most once per second from the arranged rects.\n• Same property names on every head: AccessibilityRole, AccessibilityLabel, AccessibilityHint, AccessibilityCanInteract, AccessibilityIsPressed, AccessibilityLive.\n• Blazor / React mirror the snapshot into an aria overlay; WPF, OpenTK and MAUI Windows publish it to UI Automation, OpenTK on Linux to AT-SPI.")
+                            new SkiaLabel("• Controls with an AccessibilityRole register with the canvas' SkiaAccessibilityManager; the snapshot is rebuilt at most once per second from the arranged rects.\n• Same property names on every head: AccessibilityRole, AccessibilityLabel, AccessibilityHint, AccessibilityCanInteract, AccessibilityIsPressed, AccessibilityLive.\n• Blazor / React mirror the snapshot into an aria overlay; WPF, WinUI 3, OpenTK and MAUI Windows publish it to UI Automation, OpenTK on Linux to AT-SPI.")
                             {
                                 FontSize = 13, TextColor = Color.Parse("#ADB5BD"), HorizontalOptions = LayoutOptions.Fill,
                             }),

@@ -10,14 +10,19 @@ namespace DrawnUi.Draw
         /// </summary>
         internal static void AttachFullscreen(Microsoft.UI.Xaml.Window window)
         {
-            var appWindow = window?.AppWindow;
-            if (appWindow == null)
+            if (window?.AppWindow == null)
                 return;
 
+            AttachFullscreen(window.AppWindow, window.DispatcherQueue);
+            window.Closed += (_, _) => FullscreenHost = null;
+        }
+
+        internal static void AttachFullscreen(AppWindow appWindow, Microsoft.UI.Dispatching.DispatcherQueue dispatcher)
+        {
             AppWindowPresenter windowed = null;
             void Report() => ReportFullscreen(appWindow.Presenter?.Kind == AppWindowPresenterKind.FullScreen);
 
-            FullscreenHost = on => window.DispatcherQueue.TryEnqueue(() =>
+            FullscreenHost = on => dispatcher.TryEnqueue(() =>
             {
                 var full = appWindow.Presenter?.Kind == AppWindowPresenterKind.FullScreen;
                 if (on && !full)
@@ -40,7 +45,6 @@ namespace DrawnUi.Draw
                 if (e.DidPresenterChange)
                     Report();
             };
-            window.Closed += (_, _) => FullscreenHost = null;
         }
     }
 }

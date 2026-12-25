@@ -112,7 +112,7 @@ internal static class EnvReader
 
     /// <summary>The heads that draw with GL or WebGL2 only: the blurred levels and bands are drawn on the GPU (a few ms) instead of
     /// filtered here (about 0.2 s on a desktop, more than a minute in the browser's interpreter). Metal and Vulkan take them from here.</summary>
-#if OPENTK || BROWSER || WPF
+#if OPENTK || BROWSER || WPF || WINUI
     internal const bool OnGpu = true;
 #else
     internal const bool OnGpu = false;

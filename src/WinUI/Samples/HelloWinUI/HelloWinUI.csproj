@@ -1,0 +1,133 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <Platforms>x64;ARM64</Platforms>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+        <SelfContained>false</SelfContained>
+        <UseWinUI>true</UseWinUI>
+        <!-- a plain exe: no MSIX package, the Windows App SDK files ship beside it -->
+        <WindowsPackageType>None</WindowsPackageType>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>HelloWinUI</RootNamespace>
+        <AssemblyName>HelloWinUI</AssemblyName>
+        <ApplicationIcon>icon.ico</ApplicationIcon>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.WinUI\DrawnUi.WinUI.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.WinUI.Game\DrawnUi.WinUI.Game.csproj" />
+    </ItemGroup>
+
+    <!-- the screens every .NET Hello app shows, and the game of the Pong page -->
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+    <!-- title bar and taskbar icon, read beside the exe -->
+    <ItemGroup>
+        <Content Include="icon.ico" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <!-- the HelloWpf assets, copied next to the exe: DrawnUI resolves "fonts/..." and "images/..." there -->
+    <ItemGroup Label="fonts">
+        <Content Include="$(HelloAssets)fonts\NotoColorEmoji-Subset-COLRv0.ttf" Link="fonts\NotoColorEmoji-Subset-COLRv0.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)fonts\NotoSansMathSymbols-Subset.ttf" Link="fonts\NotoSansMathSymbols-Subset.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)fonts\NotoSansSymbols2-Subset.ttf" Link="fonts\NotoSansSymbols2-Subset.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)fonts\OpenSans-Regular.ttf" Link="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)fonts\OpenSans-Semibold.ttf" Link="fonts\OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)fonts\Orbitron-Regular.ttf" Link="fonts\Orbitron-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup Label="images">
+        <Content Include="$(HelloAssets)images\8.jpg" Link="images\8.jpg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\baboon.jpg" Link="images\baboon.jpg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\banana.gif" Link="images\banana.gif" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\drawnui.svg" Link="images\drawnui.svg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\dungeon.jpg" Link="images\dungeon.jpg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\glass2.jpg" Link="images\glass2.jpg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\hugrobot2.jpg" Link="images\hugrobot2.jpg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)images\nebula.jpg" Link="images\nebula.jpg" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup Label="lottie">
+        <Content Include="$(HelloAssets)lottie\ok.json" Link="lottie\ok.json" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)lottie\shield.json" Link="lottie\shield.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup Label="anims">
+        <Content Include="$(HelloAssets)anims\BlueWarrior\Warrior_Attack1.png" Link="anims\BlueWarrior\Warrior_Attack1.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\BlueWarrior\Warrior_Attack2.png" Link="anims\BlueWarrior\Warrior_Attack2.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\BlueWarrior\Warrior_Guard.png" Link="anims\BlueWarrior\Warrior_Guard.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\BlueWarrior\Warrior_Idle.png" Link="anims\BlueWarrior\Warrior_Idle.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\BlueWarrior\Warrior_Run.png" Link="anims\BlueWarrior\Warrior_Run.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\RedWarrior\Warrior_Attack1.png" Link="anims\RedWarrior\Warrior_Attack1.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\RedWarrior\Warrior_Attack2.png" Link="anims\RedWarrior\Warrior_Attack2.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\RedWarrior\Warrior_Guard.png" Link="anims\RedWarrior\Warrior_Guard.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\RedWarrior\Warrior_Idle.png" Link="anims\RedWarrior\Warrior_Idle.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\RedWarrior\Warrior_Run.png" Link="anims\RedWarrior\Warrior_Run.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\Trees\Tree1.png" Link="anims\Trees\Tree1.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)anims\Trees\Tree2.png" Link="anims\Trees\Tree2.png" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup Label="shaders">
+        <Content Include="$(HelloAssets)shaders\blit.sksl" Link="shaders\blit.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\ripples.sksl" Link="shaders\ripples.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\bookflip.sksl" Link="shaders\transitions\bookflip.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\bounce.sksl" Link="shaders\transitions\bounce.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\bowtiehorizontal.sksl" Link="shaders\transitions\bowtiehorizontal.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\bowtievertical.sksl" Link="shaders\transitions\bowtievertical.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\butterflywavescrawler.sksl" Link="shaders\transitions\butterflywavescrawler.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\circlecrop.sksl" Link="shaders\transitions\circlecrop.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\circleopen.sksl" Link="shaders\transitions\circleopen.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\colorphase.sksl" Link="shaders\transitions\colorphase.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\crosshatch.sksl" Link="shaders\transitions\crosshatch.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\crosswarp.sksl" Link="shaders\transitions\crosswarp.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\crosszoom.sksl" Link="shaders\transitions\crosszoom.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\cube.sksl" Link="shaders\transitions\cube.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\doorway.sksl" Link="shaders\transitions\doorway.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\dreamy.sksl" Link="shaders\transitions\dreamy.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\dreamyzoom.sksl" Link="shaders\transitions\dreamyzoom.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\edgetransition.sksl" Link="shaders\transitions\edgetransition.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\fade.sksl" Link="shaders\transitions\fade.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\fadecolor.sksl" Link="shaders\transitions\fadecolor.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\fadegrayscale.sksl" Link="shaders\transitions\fadegrayscale.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\filmburn.sksl" Link="shaders\transitions\filmburn.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\flyeye.sksl" Link="shaders\transitions\flyeye.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\heart.sksl" Link="shaders\transitions\heart.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\kaleidoscope.sksl" Link="shaders\transitions\kaleidoscope.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\linearblur.sksl" Link="shaders\transitions\linearblur.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\morph.sksl" Link="shaders\transitions\morph.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\mosaic.sksl" Link="shaders\transitions\mosaic.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\pagecurl.sksl" Link="shaders\transitions\pagecurl.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\pagecurlbtm.sksl" Link="shaders\transitions\pagecurlbtm.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\pixelize.sksl" Link="shaders\transitions\pixelize.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\radial.sksl" Link="shaders\transitions\radial.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\rectangle.sksl" Link="shaders\transitions\rectangle.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\rectanglecrop.sksl" Link="shaders\transitions\rectanglecrop.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\rolls.sksl" Link="shaders\transitions\rolls.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\scalein.sksl" Link="shaders\transitions\scalein.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\squeeze.sksl" Link="shaders\transitions\squeeze.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\squeezewire.sksl" Link="shaders\transitions\squeezewire.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\stereoviewer.sksl" Link="shaders\transitions\stereoviewer.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\swap.sksl" Link="shaders\transitions\swap.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\swirl.sksl" Link="shaders\transitions\swirl.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\tangentmotionblur.sksl" Link="shaders\transitions\tangentmotionblur.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\tvstatic.sksl" Link="shaders\transitions\tvstatic.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\waterdrop.sksl" Link="shaders\transitions\waterdrop.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\wind.sksl" Link="shaders\transitions\wind.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\windowblinds.sksl" Link="shaders\transitions\windowblinds.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\windowslice.sksl" Link="shaders\transitions\windowslice.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\wipedown.sksl" Link="shaders\transitions\wipedown.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\wipeleft.sksl" Link="shaders\transitions\wipeleft.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\wiperight.sksl" Link="shaders\transitions\wiperight.sksl" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="$(HelloAssets)shaders\transitions\wipeup.sksl" Link="shaders\transitions\wipeup.sksl" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>
