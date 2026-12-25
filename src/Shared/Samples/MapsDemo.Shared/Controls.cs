@@ -190,7 +190,7 @@ public class StopCard : Pressable
             {
                 FontFamily = Look.Text,
                 FontSize = 13,
-                MaxLines = 3,
+                MaxLines = withDetails ? 3 : 5,
                 LineBreakMode = LineBreakMode.TailTruncation,
                 TextColor = Look.Now.Muted,
                 AccessibilityRole = Aria.RolePresentation,
