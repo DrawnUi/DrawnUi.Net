@@ -59,6 +59,12 @@
   <ItemGroup Condition="('$(MSBuildProjectName)' == 'DrawnUi.OpenTk.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Wpf.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.WinUI.Add3d' or '$(MSBuildProjectName)' == 'DrawnUi.Maui.Add3d')">
     <None Condition="'$(Add3DWorldWinArm64)' != ''" Include="$(Add3DWorldWinArm64)" Pack="true" PackagePath="runtimes/win-arm64/native/drawnui_add3d.dll" Visible="false" />
     <None Condition="'$(Add3DWorldWinX64)' != ''" Include="$(Add3DWorldWinX64)" Pack="true" PackagePath="runtimes/win-x64/native/drawnui_add3d.dll" Visible="false" />
+    <!-- The Windows library needs the Visual C++ runtime, which a clean Windows lacks: put these files from the Visual Studio redistributable folder next to the library. -->
+    <None Condition="'$(Add3DWorldWinArm64)' != ''" Include="$([System.IO.Path]::GetDirectoryName('$(Add3DWorldWinArm64)'))/msvcp140.dll" Pack="true" PackagePath="runtimes/win-arm64/native/msvcp140.dll" Visible="false" />
+    <None Condition="'$(Add3DWorldWinArm64)' != ''" Include="$([System.IO.Path]::GetDirectoryName('$(Add3DWorldWinArm64)'))/vcruntime140.dll" Pack="true" PackagePath="runtimes/win-arm64/native/vcruntime140.dll" Visible="false" />
+    <None Condition="'$(Add3DWorldWinX64)' != ''" Include="$([System.IO.Path]::GetDirectoryName('$(Add3DWorldWinX64)'))/msvcp140.dll" Pack="true" PackagePath="runtimes/win-x64/native/msvcp140.dll" Visible="false" />
+    <None Condition="'$(Add3DWorldWinX64)' != ''" Include="$([System.IO.Path]::GetDirectoryName('$(Add3DWorldWinX64)'))/vcruntime140.dll" Pack="true" PackagePath="runtimes/win-x64/native/vcruntime140.dll" Visible="false" />
+    <None Condition="'$(Add3DWorldWinX64)' != ''" Include="$([System.IO.Path]::GetDirectoryName('$(Add3DWorldWinX64)'))/vcruntime140_1.dll" Pack="true" PackagePath="runtimes/win-x64/native/vcruntime140_1.dll" Visible="false" />
   </ItemGroup>
   <!-- macOS desktop (OpenTK): World3D on the window's OpenGL 4.1 core context. -->
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'DrawnUi.OpenTk.Add3d'">

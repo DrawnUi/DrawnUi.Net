@@ -38,8 +38,8 @@ try {
     } elseif($zip.GetEntry('buildTransitive/native/drawnui_add3d.xcframework/Info.plist')){
         throw 'Unexpected Apple World3D archive. Supply matching Add3DWorldApple.'
     }
-    if($Add3DWorldWinX64){Assert-PackageEntry $zip 'runtimes/win-x64/native/drawnui_add3d.dll' $Add3DWorldWinX64}
-    if($Add3DWorldWinArm64){Assert-PackageEntry $zip 'runtimes/win-arm64/native/drawnui_add3d.dll' $Add3DWorldWinArm64}
+    if($Add3DWorldWinX64){Assert-PackageEntry $zip 'runtimes/win-x64/native/drawnui_add3d.dll' $Add3DWorldWinX64; foreach($file in 'msvcp140.dll','vcruntime140.dll','vcruntime140_1.dll'){Assert-PackageEntry $zip "runtimes/win-x64/native/$file" (Join-Path (Split-Path $Add3DWorldWinX64) $file)}}
+    if($Add3DWorldWinArm64){Assert-PackageEntry $zip 'runtimes/win-arm64/native/drawnui_add3d.dll' $Add3DWorldWinArm64; foreach($file in 'msvcp140.dll','vcruntime140.dll'){Assert-PackageEntry $zip "runtimes/win-arm64/native/$file" (Join-Path (Split-Path $Add3DWorldWinArm64) $file)}}
     if($Add3DWorldAndroidArm64){
         foreach($net in 'net9.0','net10.0'){
             $entries=@($zip.Entries | Where-Object FullName -Like "lib/$net-android*/DrawnUi.Maui.Add3d.aar")
