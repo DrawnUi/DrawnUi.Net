@@ -111,8 +111,8 @@ public partial class SkiaControl
     private HashSet<SkiaControl> _compositionClipped;
 
     /// <summary>
-    /// During a partial composite record with changes deeper than the direct children, the union of the erased
-    /// areas: children in <see cref="RenderCompositionChild"/> draw only inside it. Null otherwise.
+    /// During a partial composite record that redraws children only in part (a change deep inside one, a sibling the
+    /// change reaches), the union of the erased areas: children in <see cref="RenderCompositionChild"/> draw only inside it. Null otherwise.
     /// </summary>
     protected SKPath CompositionClip { get; private set; }
 
@@ -192,8 +192,8 @@ public partial class SkiaControl
     /// <summary>
     /// Sets up a partial record of an <see cref="SkiaCacheType.ImageComposite"/> cache: decides which children are
     /// redrawn and erases their areas in the previous image, and sets IsRenderingWithComposition = true if it can be
-    /// partial. A child that changed itself is redrawn whole (its old area erased) together with the siblings it
-    /// overlaps. A change that came from deeper inside a child (a card inside an uncached stack) erases only that
+    /// partial. A child that changed itself is redrawn whole (its old area erased), and the siblings it overlaps are
+    /// drawn again there. A change that came from deeper inside a child (a card inside an uncached stack) erases only that
     /// control's area and redraws the child clipped to it.
     /// </summary>
     /// <param name="ctx"></param>
@@ -209,17 +209,8 @@ public partial class SkiaControl
             areas.Add(drawn);
     }
 
-    static bool ChildAreasIntersect(SkiaControl child, SKRect bounds)
+    static bool IntersectsAny(List<SKRect> areas, SKRect bounds)
     {
-        if (child.GetTransformedDirtyBounds().IntersectsWith(bounds))
-            return true;
-        return child.TryGetDrawnDirtyBounds(out var drawn) && drawn.IntersectsWith(bounds);
-    }
-
-    static bool IntersectsAny(SKRect[] areas, SKRect bounds)
-    {
-        if (areas == null)
-            return false;
         foreach (var area in areas)
             if (area.IntersectsWith(bounds))
                 return true;
@@ -321,28 +312,36 @@ public partial class SkiaControl
                 }
                 else
                 {
-                    //make intersecting children dirty too
-                    foreach (var cell in asSpan)
+                    // Siblings that reach into an erased area are drawn again. One that is a bitmap only inside the
+                    // erased areas: the rest of it stays, so nothing else is erased. Any other whole, its own area
+                    // erased too (a backdrop in it reads what is around), which can reach further siblings.
+                    bool found;
+                    do
                     {
-                        //use full transform-aware bounds (handles rotation, scale, skew, perspective)
-                        if (!DirtyChildrenInternal.Contains(cell.Control) &&
-                            (DirtyChildrenInternal.Any(dirtyChild =>
-                                 ChildAreasIntersect(dirtyChild, cell.Control.GetTransformedDirtyBounds()))
-                             || IntersectsAny(removedAreas, cell.Control.GetTransformedDirtyBounds())))
+                        found = false;
+                        foreach (var cell in asSpan)
                         {
-                            DirtyChildrenInternal.Add(cell.Control);
-                        }
-                    }
+                            var sibling = cell.Control;
+                            if (DirtyChildrenInternal.Contains(sibling)
+                                || !IntersectsAny(areas, sibling.GetTransformedDirtyBounds()))
+                                continue;
 
-                    // the overlapping siblings are erased and redrawn whole as well
-                    areas.Clear();
-                    foreach (var dirtyChild in DirtyChildrenInternal)
-                        AddChildAreas(areas, dirtyChild);
-                    if (removedAreas != null)
-                        areas.AddRange(removedAreas);
+                            DirtyChildrenInternal.Add(sibling);
+                            if (sibling.IsCacheImage)
+                            {
+                                (_compositionClipped ??= new()).Add(sibling);
+                            }
+                            else
+                            {
+                                AddChildAreas(areas, sibling);
+                                found = true;
+                            }
+                        }
+                    } while (found);
                 }
 
-                if (deep)
+                var clipped = _compositionClipped is { Count: > 0 };
+                if (clipped)
                 {
                     _compositionClip ??= new();
                     _compositionClip.Reset();
@@ -356,11 +355,12 @@ public partial class SkiaControl
                     //clip.Inflate(0.4f, 0.4f);
 
                     previousCache.Surface.Canvas.DrawRect(clip, PaintErase);
-                    _compositionClip?.AddRect(clip);
+                    if (clipped)
+                        _compositionClip.AddRect(clip);
                     erased[i] = clip;
                 }
 
-                if (deep)
+                if (clipped)
                     CompositionClip = _compositionClip;
 
                 LastCompositeRecord = new(true, DirtyChildrenInternal.ToArray())
