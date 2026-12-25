@@ -131,7 +131,7 @@ class Program
     static void TakePicture(World3DGl world, string[] args)
     {
         int width=int.Parse(args[2]), height=int.Parse(args[3]);
-        world.Smaa=args[4]=="auto" ? null : args[4]=="smaa";
+        world.Smaa=args[4] is "auto" or "msaa" ? null : args[4]=="smaa"; // auto, msaa: the app says nothing about SMAA
         world.MsaaSamples=4;
         SKImage image=null;
         for(int i=0;i<=120;i++)
