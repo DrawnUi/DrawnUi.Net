@@ -19,6 +19,8 @@ class Program
     {
         // --picture <file.png> <width> <height> <smaa|msaa|none>: one picture to lay beside Rust's worldcheck
         var picture = args.Length == 5 && args[0] == "--picture" ? args : null;
+        // --still: nobody asks for a redraw, the shader warm-up has to finish on its own
+        var still = args is ["--still"];
         var app = new Application();
         Super.UseDrawnUi().Build();
         using var host = new DrawnUiElement { RenderingMode=RenderingModeType.Accelerated };
@@ -36,6 +38,9 @@ class Program
         int frames=0;
         float initialWidth=0;
         scene.Frame=(s,t)=>{
+            if (still)
+                return;
+
             if(picture!=null)
             {
                 if(!ready.IsCompletedSuccessfully || frames++>0)
@@ -121,7 +126,14 @@ class Program
             if(ready.IsFaulted || ++ticks>160){
                 Console.Error.WriteLine(ready.Exception?.ToString()??$"Timed out after {frames} frames, {ready.Status}, {scene.DrawingRect}, {host.ActualWidth}, {host.Canvas.RenderingMode}");
                 app.Shutdown(1);
-            }else scene.Update();
+            }
+            else if (!still)
+                scene.Update();
+            else if (ready.IsCompletedSuccessfully)
+            {
+                Console.WriteLine($"Still canvas: {ready.Result}");
+                app.Shutdown(0);
+            }
         };
         timer.Start();
         return app.Run(window);
