@@ -32,6 +32,8 @@ Start separately with `--ez lod true` for 5 camera steps. Hidden template contri
 
 Start with `--ez pace true` for combined mode without periodic stats logging. After 90 frames it measures 360 render-thread callback intervals and reports median, p95, maximum in milliseconds and GC collection count deltas. Compare against concurrent SurfaceFlinger samples. Callback timing includes scheduling and waits between frames.
 
+Start with `--ez weather true` for a street that goes from dry to rain to night. Add `--ez prepare true` to get each change ready with PrepareState first, `--ez specialized true` for SpecializedShaders. Clear the app data before each run, so no program comes from the cache of the last one. The log gives the median and longest frame around each change. On BV8800 the change to rain takes 250 to 260 ms in one frame at once and no longer than a usual rain frame when prepared. The change to night builds nothing new here. Compare the last picture of each run.
+
 Counts represent managed updates. Measure presented FPS separately. Smoke does not simulate device loss.
 
 Android Vulkan fallback on add3d-alpha. World3D requires Vulkan. If DrawnView switches to GL after failure, World3D skips drawing, logs once and rejects new WarmUpAsync requests with PlatformNotSupportedException. Provide 2D fallback. No automatic recovery of World3D on GL.
