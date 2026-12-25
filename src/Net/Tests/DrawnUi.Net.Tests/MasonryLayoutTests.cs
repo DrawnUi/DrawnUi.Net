@@ -53,6 +53,48 @@ public class MasonryLayoutTests
     };
 
     [Fact]
+    public void ColumnsFromMinimumWidth_MeasuredWithoutAWidth_IsOneColumn()
+    {
+        using var host = new HeadlessCanvasHost(700, 600, scale: 1f, background: Colors.Black);
+        SkiaLayout masonry = null;
+        host.Canvas.Content = new SkiaLayer
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            Children =
+            {
+                // a centered stack asks its Fill children for their own width first: a measure without a width
+                new SkiaStack
+                {
+                    HorizontalOptions = LayoutOptions.Center,
+                    MaximumWidthRequest = 640,
+                    Children =
+                    {
+                        new SkiaMasonry
+                        {
+                            Split = 0,
+                            MinimumColumnWidth = 300,
+                            Spacing = 0,
+                            Children = Heights.Select(h => (SkiaControl)new SkiaShape
+                            {
+                                WidthRequest = 310,
+                                HeightRequest = h,
+                            }).ToList()
+                        }.Assign(out masonry)
+                    }
+                }
+            }
+        };
+        host.RenderFrame();
+        host.RenderFrame();
+
+        var unbounded = masonry.Measure(float.PositiveInfinity, float.PositiveInfinity, 1f);
+        _output.WriteLine($"unbounded {unbounded.Pixels}, drawn {masonry.DrawingRect}");
+        Assert.Equal(640, masonry.DrawingRect.Width); // drawn with the room there is: two columns
+        Assert.Equal(Heights.Sum(), unbounded.Pixels.Height);
+    }
+
+    [Fact]
     public void Children_FillTheShortestColumn()
     {
         using var host = new HeadlessCanvasHost(200, 400, scale: 1f, background: Colors.Black);
