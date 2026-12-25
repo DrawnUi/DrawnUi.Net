@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--using Directory.Build.props-->
+
+    <PropertyGroup>
+        <Title>Maps for DrawnUI for OpenTK</Title>
+        <PackageId>DrawnUi.OpenTk.Maps</PackageId>
+        <Description>SkiaMap: an interactive map drawn with SkiaSharp, OpenStreetMap or any tile server, for DrawnUI for OpenTK</Description>
+        <PackageTags>opentk drawnui skia skiasharp draw map maps openstreetmap desktop linux windows</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);OPENTK</DefineConstants>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)'=='Release'">
+        <WarningsAsErrors>$(WarningsAsErrors);CS0108</WarningsAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi\DrawnUi.OpenTk.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedMaps\SharedMaps.projitems" Label="Shared" />
+
+</Project>

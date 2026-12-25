@@ -605,8 +605,17 @@ public partial class SkiaImageManager : IDisposable
 
         if (filename.SafeContainsInLower(NativeFilePrefix))
         {
-            TraceLog($"[BlazorSkiaImageManager] Native file loading is not supported in browser for {filename}");
-            return null;
+            // a file the app wrote itself: .NET in the browser keeps those in memory
+            try
+            {
+                using var stream = await OpenStreamAsync(filename, cancel);
+                return SKBitmap.Decode(stream);
+            }
+            catch (Exception e)
+            {
+                Super.Log(e);
+                return null;
+            }
         }
 
         var cacheKey = NormalizeFilePath(filename);

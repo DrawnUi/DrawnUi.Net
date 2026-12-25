@@ -7,16 +7,21 @@
   <Folder Name="/Addons/">
     <Project Path="Blazor/Addons/DrawnUi.Blazor.Add3d/DrawnUi.Blazor.Add3d.csproj" />
     <Project Path="Blazor/Addons/DrawnUi.Blazor.Game/DrawnUi.Blazor.Game.csproj" />
+    <Project Path="Blazor/Addons/DrawnUi.Blazor.Maps/DrawnUi.Blazor.Maps.csproj" />
     <Project Path="Maui/Addons/DrawnUi.Maui.Add3d/DrawnUi.Maui.Add3d.csproj" />
     <Project Path="Maui/Addons/DrawnUi.Maui.Game/DrawnUi.Maui.Game.csproj" />
+    <Project Path="Maui/Addons/DrawnUi.Maui.Maps/DrawnUi.Maui.Maps.csproj" />
     <Project Path="Maui/Addons/DrawnUi.Maui.MapsUi/DrawnUi.Maui.MapsUi.csproj" />
     <Project Path="Maui/Addons/DrawnUi.MauiGraphics/DrawnUi.MauiGraphics.csproj" />
     <Project Path="OpenTk/Addons/DrawnUi.OpenTk.Add3d/DrawnUi.OpenTk.Add3d.csproj" />
     <Project Path="OpenTk/Addons/DrawnUi.OpenTk.Game/DrawnUi.OpenTk.Game.csproj" />
+    <Project Path="OpenTk/Addons/DrawnUi.OpenTk.Maps/DrawnUi.OpenTk.Maps.csproj" />
     <Project Path="SharedAdd3d/SharedAdd3d.shproj" />
     <Project Path="SharedGame/SharedGame.shproj" />
+    <Project Path="SharedMaps/SharedMaps.shproj" />
     <Project Path="Wasm/Addons/DrawnUi.Wasm.Add3d/DrawnUi.Wasm.Add3d.csproj" />
     <Project Path="Wasm/Addons/DrawnUi.Wasm.Game/DrawnUi.Wasm.Game.csproj" />
+    <Project Path="Wasm/Addons/DrawnUi.Wasm.Maps/DrawnUi.Wasm.Maps.csproj" />
   </Folder>
   <Folder Name="/Lib/" />
   <Folder Name="/Lib/Blazor/">
@@ -41,11 +46,13 @@
   <Folder Name="/Lib/WinUI/">
     <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
+    <Project Path="WinUI/Addons/DrawnUi.WinUI.Maps/DrawnUi.WinUI.Maps.csproj" />
   </Folder>
   <Folder Name="/Lib/WPF/">
     <Project Path="Wpf/Drawnui.Wpf/DrawnUi.Wpf.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Game/DrawnUi.Wpf.Game.csproj" />
+    <Project Path="Wpf/Addons/DrawnUi.Wpf.Maps/DrawnUi.Wpf.Maps.csproj" />
   </Folder>
   <Folder Name="/Samples/" />
   <Folder Name="/Samples/Blazor/">
@@ -61,6 +68,9 @@
       <Deploy Solution="*|Any CPU" />
     </Project>
     <Project Path="Maui/Samples/HelloMaui/HelloMaui.csproj">
+      <Deploy Solution="Debug|Any CPU" />
+    </Project>
+    <Project Path="Maui/Samples/MapsDemoMaui/MapsDemoMaui.csproj">
       <Deploy Solution="Debug|Any CPU" />
     </Project>
     <Project Path="Maui/Samples/MauiPong/MauiPong.csproj">
@@ -86,14 +96,20 @@
   </Folder>
   <Folder Name="/Samples/Shared/">
     <Project Path="Shared/Samples/Add3dGallery.Shared/Add3dGallery.Shared.shproj" />
+    <Project Path="Shared/Samples/MapsDemo.Shared/MapsDemo.Shared.shproj" />
     <Project Path="Shared/Samples/Pong.Shared/Pong.Shared.shproj" />
   </Folder>
   <Folder Name="/Samples/Wasm/">
     <Project Path="Wasm/Samples/Add3dGalleryWeb/Add3dGalleryWeb.csproj" />
+    <Project Path="Wasm/Samples/MapsDemoWeb/MapsDemoWeb.csproj" />
     <Project Path="Wasm/Samples/PongWeb/PongWeb.csproj" />
   </Folder>
   <Folder Name="/Samples/WinUI/">
     <Project Path="WinUI/Samples/HelloWinUI/HelloWinUI.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
+    <Project Path="WinUI/Samples/MapsDemoWinUI/MapsDemoWinUI.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|*" Project="x64" />
     </Project>

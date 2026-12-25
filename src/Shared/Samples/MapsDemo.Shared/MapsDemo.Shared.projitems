@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>2FD844B3-1510-4BC8-9734-273625BA9DF5</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>MapsDemo</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)MapPage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Look.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Walk.cs" />
+  </ItemGroup>
+  <!-- The photos of the stops, their pins and the number badges of the pins, inside the app: read by name as resource://Assets.se.jpg -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\comercio.jpg" LogicalName="$(AssemblyName).Assets.comercio.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\se.jpg" LogicalName="$(AssemblyName).Assets.se.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\sol.jpg" LogicalName="$(AssemblyName).Assets.sol.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\castelo.jpg" LogicalName="$(AssemblyName).Assets.castelo.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\justa.jpg" LogicalName="$(AssemblyName).Assets.justa.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\carmo.jpg" LogicalName="$(AssemblyName).Assets.carmo.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\alcantara.jpg" LogicalName="$(AssemblyName).Assets.alcantara.jpg" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-comercio.png" LogicalName="$(AssemblyName).Assets.pin-comercio.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-se.png" LogicalName="$(AssemblyName).Assets.pin-se.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-sol.png" LogicalName="$(AssemblyName).Assets.pin-sol.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-castelo.png" LogicalName="$(AssemblyName).Assets.pin-castelo.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-justa.png" LogicalName="$(AssemblyName).Assets.pin-justa.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-carmo.png" LogicalName="$(AssemblyName).Assets.pin-carmo.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\pin-alcantara.png" LogicalName="$(AssemblyName).Assets.pin-alcantara.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-comercio.png" LogicalName="$(AssemblyName).Assets.badge-comercio.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-se.png" LogicalName="$(AssemblyName).Assets.badge-se.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-sol.png" LogicalName="$(AssemblyName).Assets.badge-sol.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-castelo.png" LogicalName="$(AssemblyName).Assets.badge-castelo.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-justa.png" LogicalName="$(AssemblyName).Assets.badge-justa.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-carmo.png" LogicalName="$(AssemblyName).Assets.badge-carmo.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Assets\badge-alcantara.png" LogicalName="$(AssemblyName).Assets.badge-alcantara.png" />
+  </ItemGroup>
+  <!-- Licences of the photos, the route and the font; the font itself is taken by each head in its own way. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" />
+    <None Include="$(MSBuildThisFileDirectory)Assets\PHOTOS-LICENSE.txt" />
+    <None Include="$(MSBuildThisFileDirectory)Assets\DMSerifDisplay-OFL.txt" />
+    <None Include="$(MSBuildThisFileDirectory)Assets\DMSerifDisplay-Regular.ttf" />
+  </ItemGroup>
+</Project>

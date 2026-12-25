@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>c3f6965d-bdb5-4ae9-9d7b-90f733a28cb1</SharedGUID>
+  </PropertyGroup>
+  <!-- MapsVersion packs the add-on under its own number on an existing DrawnUi version (-p:Version) -->
+  <PropertyGroup Condition="'$(MapsVersion)' != ''">
+    <PackageVersion>$(MapsVersion)</PackageVersion>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>SharedMaps</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)MapLayers.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MapMath.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MapPin.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MapTiles.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PinIcon.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkiaMap.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TileSource.cs" />
+  </ItemGroup>
+</Project>

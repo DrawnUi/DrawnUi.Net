@@ -32,9 +32,15 @@ namespace DrawnUi.Draw
         public void ApplyStyles()
         {
             UpdateLocks++;
-            LockUpdate(true);
-            ApplyStyle(Style);
-            UpdateLocks--;
+            try
+            {
+                ApplyStyle(Style);
+            }
+            finally
+            {
+                UpdateLocks--;
+            }
+
             Invalidate();
             Update();
         }
@@ -45,17 +51,23 @@ namespace DrawnUi.Draw
         public void ApplyInitialStyles()
         {
             UpdateLocks++;
-            
-            var resolved = _resolvedStylesCache.GetOrAdd(this.GetType(), ResolveStylesForType);
+            try
+            {
+                var resolved = _resolvedStylesCache.GetOrAdd(this.GetType(), ResolveStylesForType);
 
-            foreach (var s in resolved.Inherited)
-                ApplyStyle(s);
+                foreach (var s in resolved.Inherited)
+                    ApplyStyle(s);
 
-            if (resolved.Exact != null)
-                ApplyStyle(resolved.Exact);
+                if (resolved.Exact != null)
+                    ApplyStyle(resolved.Exact);
 
-            ApplyStyle(Style);
-            UpdateLocks--;
+                ApplyStyle(Style);
+            }
+            finally
+            {
+                UpdateLocks--;
+            }
+
             Invalidate();
             Update();
         }

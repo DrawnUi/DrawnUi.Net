@@ -14,6 +14,8 @@ dotnet add package DrawnUi.WinUI
 
 For games add `DrawnUi.WinUI.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
 
+For maps add `DrawnUi.WinUI.Maps`: `SkiaMap`, an interactive map with OpenStreetMap or any tile server, pins, lines and areas.
+
 ## Startup
 
 Register fonts once, in `App.OnLaunched` before the window is created. Fonts, images, Lottie and
@@ -95,5 +97,7 @@ An idle canvas draws nothing. Call `Dispose()` on an element you remove for good
 ## Samples
 
 [HelloWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/HelloWinUI): the full demo, one page per feature.
+
+[MapsDemoWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/MapsDemoWinUI): a city walk on a map, with photo pins, a route, day and night colors.
 
 Docs: https://drawnui.net

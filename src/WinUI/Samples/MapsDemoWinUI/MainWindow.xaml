@@ -1,0 +1,10 @@
+<Window x:Class="MapsDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:drawn="using:DrawnUi.WinUI"
+        Title="Lisbon on foot">
+
+    <Grid Background="#FBF8F3">
+        <drawn:DrawnUiElement x:Name="Drawn" />
+    </Grid>
+</Window>
