@@ -285,7 +285,7 @@ public class SkiaDrawingContext
 
     public static IServiceProvider Services
         =>
-#if WINDOWS10_0_19041_0_OR_GREATER
+#if WINDOWS10_0_19041_0_OR_GREATER && !WINUI
             MauiWinUIApplication.Current.Services;
 #elif ANDROID
             MauiApplication.Current.Services;

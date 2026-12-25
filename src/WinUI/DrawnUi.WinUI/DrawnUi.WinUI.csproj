@@ -1,0 +1,103 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net10.0-windows10.0.19041.0</TargetFrameworks>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <UseWinUI>true</UseWinUI>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Title>DrawnUI for WinUI 3</Title>
+        <PackageId>DrawnUi.WinUI</PackageId>
+        <Description>WinUI 3 host for DrawnUI: GPU canvas for Windows App SDK apps, side by side with native controls. No MAUI needed.</Description>
+        <PackageTags>drawnui winui winui3 windowsappsdk skia skiasharp desktop windows</PackageTags>
+        <PackageIcon>icon128.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <CreatePackage>false</CreatePackage>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);WINUI;NET;DRAWNUI_NET</DefineConstants>
+        <!-- WINDOWS and ONPLATFORM mean "the MAUI Windows head" in shared code: both are removed here, as on the WPF head -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <!-- the SDK targets append WINDOWS after the project body -->
+    <Target Name="DrawnUiStripMauiWindowsDefine" BeforeTargets="XamlPreCompile;CoreCompile">
+        <PropertyGroup>
+            <DefineConstants>;$(DefineConstants);</DefineConstants>
+            <DefineConstants>$(DefineConstants.Replace(';WINDOWS;', ';'))</DefineConstants>
+        </PropertyGroup>
+    </Target>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702;CsWinRT1028;CsWinRT1030</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+        <None Include="..\README.md" Link="README.md">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.11" />
+        <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
+        <PackageReference Include="CommonMark.NET" Version="0.15.1" />
+        <PackageReference Include="EasyCaching.InMemory" Version="1.9.2" />
+        <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.6" />
+        <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+        <PackageReference Include="SkiaSharp.HarfBuzz" Version="4.148.0" />
+        <PackageReference Include="SkiaSharp.Skottie" Version="4.148.0" />
+        <PackageReference Include="SkiaSharp.Views.WinUI" Version="4.148.0" />
+        <PackageReference Include="Svg.Skia" Version="4.9.0" />
+    </ItemGroup>
+
+    <!-- Net platform files (the same set DrawnUi.Net.csproj, the WPF and the OpenTK heads compile) -->
+    <ItemGroup>
+        <Compile Include="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\**\*.cs" Exclude="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\obj\**\*.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\Shared\DrawnUi\Shared.projitems" Label="Shared" />
+    <Import Project="..\..\SharedNet\SharedNet.projitems" Label="SharedNet" />
+
+    <ItemGroup>
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Features\Pdf\Pdf.cs" />
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Draw\Base\VisualTreeHandler.cs" />
+        <!-- replaced by the GPU view in Views/SkiaViewAccelerated.WinUI.cs -->
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\Views\SkiaViewAccelerated.Net.cs" />
+    </ItemGroup>
+
+    <!-- WinUI files shared with the MAUI Windows head -->
+    <ItemGroup>
+        <Compile Include="..\..\Maui\DrawnUi\Features\Keyboard\KeyboardManager.Windows.cs" Link="SharedWindows\KeyboardManager.Windows.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Accessibility\MauiWindowsAutomationPeer.cs" Link="SharedWindows\MauiWindowsAutomationPeer.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\SkiaEditor.Windows.cs" Link="SharedWindows\SkiaEditor.Windows.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Super.Fullscreen.Windows.cs" Link="SharedWindows\Super.Fullscreen.Windows.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Views\DrawnSwapChainPanel.cs" Link="SharedWindows\DrawnSwapChainPanel.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Views\Gles\Egl.cs" Link="SharedWindows\Gles\Egl.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Views\Gles\Gles.cs" Link="SharedWindows\Gles\Gles.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Views\Gles\GlesContext.cs" Link="SharedWindows\Gles\GlesContext.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Views\OpenGles.cs" Link="SharedWindows\OpenGles.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Windows\Views\SKSwapChainPanelRetained.cs" Link="SharedWindows\SKSwapChainPanelRetained.cs" />
+    </ItemGroup>
+
+    <!-- desktop files shared with the WPF head -->
+    <ItemGroup>
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Views\Canvas.Touch.Wpf.cs" Link="SharedWpf\Canvas.Touch.Wpf.cs" />
+    </ItemGroup>
+
+</Project>

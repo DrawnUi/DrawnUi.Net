@@ -14,6 +14,19 @@ namespace DrawnUi.Draw
     public partial class SkiaEditor : SkiaShape, ISkiaGestureListener
     {
         private TextBox _hiddenTextBox;
+
+        // the native element of the canvas, the hidden text box lives in it
+
+#if WINUI
+
+        private Panel NativeHost => Superview?.NativeHost;
+
+#else
+
+        private Panel NativeHost => (Panel)Superview?.Handler?.PlatformView;
+
+#endif
+
         private bool _updatingText;
         private bool _suppressSelectionChanged;
         // the box's text as Text last took it (or wrote it): a different one is a change its TextChanged has not
@@ -70,7 +83,7 @@ namespace DrawnUi.Draw
                     _hiddenTextBox.Loaded -= HiddenTextBox_Loaded;
                     _hiddenTextBox.LostFocus -= HiddenTextBox_LostFocus;
 
-                    var layout = (Panel)Superview?.Handler?.PlatformView;
+                    var layout = NativeHost;
                     if (layout != null)
                     {
                         layout.Children.Remove(_hiddenTextBox);
@@ -119,7 +132,7 @@ namespace DrawnUi.Draw
             if (_hiddenTextBox != null)
                 return;
 
-            var layout = (Panel)Superview?.Handler?.PlatformView;
+            var layout = NativeHost;
             Debug.WriteLine($"[SkiaEditor] EnsureTextBox layout={layout?.GetType().Name ?? "NULL"} superview={Superview?.GetType().Name ?? "NULL"}");
             if (layout == null)
                 return;
