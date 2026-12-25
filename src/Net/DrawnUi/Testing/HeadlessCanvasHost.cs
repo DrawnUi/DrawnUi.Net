@@ -18,7 +18,7 @@ public sealed class HeadlessCanvasHost : IDisposable
     private static readonly object _superLock = new();
     private static bool _superInitialized;
 
-    private readonly SKSurface _surface;
+    private SKSurface _surface;
     private readonly HeadlessDrawable _drawable;
     private long _frameNanos;
 
@@ -59,6 +59,17 @@ public sealed class HeadlessCanvasHost : IDisposable
 
         if (scale > 0)
             Canvas.RenderingScale = scale;
+    }
+
+    /// <summary>The canvas changes size (pixels), as when a phone turns; the next <see cref="RenderFrame"/> draws it.</summary>
+    public void Resize(int width, int height)
+    {
+        _surface.Dispose();
+        _surface = SKSurface.Create(new SKImageInfo(width, height));
+        _drawable.SetSurface(_surface);
+        Canvas.WidthRequest = width / Canvas.RenderingScale;
+        Canvas.HeightRequest = height / Canvas.RenderingScale;
+        Canvas.Update();
     }
 
     /// <summary>The hosted canvas. Set <see cref="Canvas.Content"/> or <c>Children</c> then call <see cref="RenderFrame"/>.</summary>
@@ -264,20 +275,25 @@ public sealed class HeadlessCanvasHost : IDisposable
     {
         public HeadlessDrawable(SKSurface surface)
         {
-            Surface = surface;
-            CanvasSize = new SKSize(surface.Canvas.DeviceClipBounds.Width, surface.Canvas.DeviceClipBounds.Height); // LocalClipBounds is outset by 1 px for antialiasing
+            SetSurface(surface);
             OnDraw = static (_, _) => false;
         }
 
+        public void SetSurface(SKSurface surface)
+        {
+            Surface = surface;
+            CanvasSize = new SKSize(surface.Canvas.DeviceClipBounds.Width, surface.Canvas.DeviceClipBounds.Height); // LocalClipBounds is outset by 1 px for antialiasing
+        }
+
         public Func<SKSurface, SKRect, bool> OnDraw { get; set; }
-        public SKSurface Surface { get; }
+        public SKSurface Surface { get; private set; }
         public bool IsHardwareAccelerated => false;
         public double FPS => 60;
         public bool IsDrawing { get; private set; }
         public bool HasDrawn { get; private set; }
         public long FrameTime { get; private set; }
         public Guid Uid { get; } = Guid.NewGuid();
-        public SKSize CanvasSize { get; }
+        public SKSize CanvasSize { get; private set; }
 
         public bool Update(long nanos = 0)
         {
