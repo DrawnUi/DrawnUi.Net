@@ -140,6 +140,9 @@ internal static class Egl
 	public static extern int eglDestroyContext(nint dpy, nint ctx);
 
 	[DllImport("libEGL.dll")]
+	public static extern nint eglGetCurrentContext();
+
+	[DllImport("libEGL.dll")]
 	public static extern int eglTerminate(nint dpy);
 
 	[DllImport("libEGL.dll")]

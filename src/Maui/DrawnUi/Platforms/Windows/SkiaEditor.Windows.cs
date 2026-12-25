@@ -149,6 +149,13 @@ namespace DrawnUi.Draw
                 Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(1, 0, 0, 0))
             };
 
+#if WINUI
+
+            // the element is the Tab stop between native controls, never its hidden boxes; see SetFocusNative
+            _hiddenTextBox.IsTabStop = false;
+
+#endif
+
             // Exclude from AT navigation — our drawn virtual peer is the a11y representative.
             // The TextBox still receives WinUI keyboard focus for text input; Narrator ignores it.
             // This is the same pattern Flutter/Uno use for hidden native input sinks.
@@ -208,6 +215,12 @@ namespace DrawnUi.Draw
 
                     if (_hiddenTextBox == null)
                         return;
+
+#if WINUI
+
+                    _hiddenTextBox.IsTabStop = true; // WinUI focuses only a Tab stop
+
+#endif
 
                     // Suppress SelectionChanged during the whole focus sequence so text sync
                     // and selection-reset from Focus() don't race back into CursorPosition.
@@ -296,8 +309,30 @@ namespace DrawnUi.Draw
         private void HiddenTextBox_LostFocus(object sender, RoutedEventArgs e)
         {
             Debug.WriteLine($"[LostFocus] IsFocused={IsFocused} FocusState={_hiddenTextBox?.FocusState}");
+#if WINUI
+
+            if (!IsFocused && _hiddenTextBox != null)
+                _hiddenTextBox.IsTabStop = false;
+
+#endif
+
             if (!IsFocused || _hiddenTextBox == null)
                 return;
+
+#if WINUI
+
+            // a native control beside the canvas took the keyboard: the drawn editor lets go, as any text box would
+            if (Superview?.NativeHost?.IsFocusElsewhere == true)
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    if (IsFocused && Superview?.NativeHost?.IsFocusElsewhere == true)
+                        IsFocused = false;
+                });
+                return;
+            }
+
+#endif
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
