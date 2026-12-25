@@ -141,7 +141,7 @@ namespace DrawnUi.Draw
             {
                 IsReadOnly = false,
                 AcceptsReturn = true,
-                TextWrapping = TextWrapping.Wrap,
+                TextWrapping = TextWrapping.NoWrap, // 1 px wide: wrapping made Home / End stop at every word
                 Width = 1,
                 Height = 1,
                 Visibility = Visibility.Visible,
