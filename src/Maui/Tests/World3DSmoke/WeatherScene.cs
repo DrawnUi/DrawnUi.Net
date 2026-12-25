@@ -63,11 +63,11 @@ static class WeatherScene
 
         // a dry road mirrors nothing
         w.DisabledFeatures = rain ? WorldFeatures3D.None : WorldFeatures3D.Ssr;
-        w.SetVolumetricFog(rain ? new VolumetricFog3D(Density: .03f, Distance: 60, Divisor: 3) : null);
-        w.SetPostProcessing(night ? new PostProcessing3D(Bloom: .8f, Threshold: .6f, Contrast: 1.05f) : null);
+        w.SetVolumetricFog(rain ? new VolumetricFog3D(Density: .018f, Distance: 60, Divisor: 3, Color: night ? new(.05f, .07f, .12f) : null, SunColor: night ? new(.08f, .1f, .16f) : null) : null);
+        w.SetPostProcessing(night ? new PostProcessing3D(Bloom: .35f, Threshold: .75f, Contrast: 1.05f) : null);
         w.SetRainState(_rain, default, 0, rain ? 1 : 0);
-        w.SetEmissive(_bulbs, new(1, .72f, .38f), night ? 6 : 0);
-        w.SetEmissive(_windows, new(1, .6f, .25f), night ? .8f : 0);
+        w.SetEmissive(_bulbs, new(1, .72f, .38f), night ? 2.2f : 0);
+        w.SetEmissive(_windows, new(1, .6f, .25f), night ? .45f : 0);
         if (!night)
         {
             w.SetPointLights([]);
@@ -76,7 +76,7 @@ static class WeatherScene
 
         Span<PointLight3D> lamps = stackalloc PointLight3D[6];
         for (var i = 0; i < 6; i++)
-            lamps[i] = new(new(i % 2 == 0 ? -3.6f : 3.6f, 3.5f, 4.5f - i / 2 * 8f), new(1, .7f, .4f), 14, 9);
+            lamps[i] = new(new(i % 2 == 0 ? -3.6f : 3.6f, 3.5f, 4.5f - i / 2 * 8f), new(1, .7f, .4f), .9f, 7);
         w.SetPointLights(lamps);
     }
 
