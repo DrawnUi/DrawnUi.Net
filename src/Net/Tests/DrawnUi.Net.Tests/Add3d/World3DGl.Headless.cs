@@ -66,7 +66,8 @@ public sealed class World3DGl : IDisposable
     {
         CreateError = null;
         FrameFails = WarmupFails = false;
-        Created = Frames = Disposed = 0;
+        StatesReady = false;
+        Created = Frames = Disposed = StatesFreed = 0;
     }
 
     public void Add() => Count++;
@@ -98,6 +99,24 @@ public sealed class World3DGl : IDisposable
 
         return null;
     }
+
+    /// <summary>What the native side answers for a state being prepared.</summary>
+    public static bool StatesReady;
+
+    public static int StatesFreed;
+
+    public (bool Msaa, bool ScreenReflections) StateArguments;
+
+    public PreparedState3D PrepareState(Action<World3DGl> change, bool msaa, bool screenReflections)
+    {
+        change(this);
+        StateArguments = (msaa, screenReflections);
+        return new(this, 1);
+    }
+
+    public bool IsStateReady(PreparedState3D state) => !state.BelongsTo(this) || StatesReady;
+
+    internal void Free(PreparedState3D state) => StatesFreed++;
 
     internal void Abandon() => Disposed++;
 

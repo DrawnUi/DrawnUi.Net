@@ -370,44 +370,7 @@ public class SkiaWorld3D : SkiaControl
         float seconds = (frameTimeNanos - start) * 1e-9f;
         Frame?.Invoke(this, seconds);
         var (rw,rh) = Add3dSettings.Scaled(w,h);
-        if (DisabledFeatures != WorldFeatures3D.None || appliedFeatures)
-        {
-            World.DisabledFeatures = DisabledFeatures;
-            appliedFeatures = DisabledFeatures != WorldFeatures3D.None;
-        }
-        if (MirrorY.HasValue || appliedMirror)
-        {
-            World.MirrorY = MirrorY;
-            appliedMirror = MirrorY.HasValue;
-        }
-        if (VisibilityDistance.HasValue || appliedVisibility)
-        {
-            World.VisibilityDistance = VisibilityDistance;
-            appliedVisibility = VisibilityDistance.HasValue;
-        }
-        if (OrthoHeight.HasValue || appliedOrtho)
-        {
-            World.OrthoHeight = OrthoHeight;
-            appliedOrtho = OrthoHeight.HasValue;
-        }
-        var shadowSamples = ShadowSamples ?? Add3dSettings.ShadowSamples;
-        if ((shadowSamples.HasValue || World.ShadowSamples.HasValue) && shadowSamples != World.ShadowSamples && !(shadowRefused && shadowSamples == refusedShadowSamples))
-        {
-            try
-            {
-                World.ShadowSamples = shadowSamples;
-                shadowRefused = false;
-            }
-            catch (InvalidOperationException e)
-            {
-                // the native world refused it: keep drawing with the samples it has, ask again only for another value
-                (shadowRefused, refusedShadowSamples) = (true, shadowSamples);
-                Super.Log($"[SkiaWorld3D] shadow samples {shadowSamples?.ToString() ?? "default"} not applied: {e.Message}");
-            }
-        }
-        World.MsaaSamples = MsaaSamples;
-        World.Smaa = Smaa;
-        World.SpecializedShaders = SpecializedShaders;
+        ApplySettings(World);
         if(!Prepared(World,rw,rh)) { lastSample = 0; return null; }
         if (AdaptiveResolution)
         {
@@ -429,6 +392,86 @@ public class SkiaWorld3D : SkiaControl
         var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
         warmupLogged = false;
         return image;
+    }
+
+    /// <summary>What this control sets, handed to its world before it draws or prepares a state.</summary>
+    void ApplySettings(World3DGl world)
+    {
+        if (DisabledFeatures != WorldFeatures3D.None || appliedFeatures)
+        {
+            world.DisabledFeatures = DisabledFeatures;
+            appliedFeatures = DisabledFeatures != WorldFeatures3D.None;
+        }
+        if (MirrorY.HasValue || appliedMirror)
+        {
+            world.MirrorY = MirrorY;
+            appliedMirror = MirrorY.HasValue;
+        }
+        if (VisibilityDistance.HasValue || appliedVisibility)
+        {
+            world.VisibilityDistance = VisibilityDistance;
+            appliedVisibility = VisibilityDistance.HasValue;
+        }
+        if (OrthoHeight.HasValue || appliedOrtho)
+        {
+            world.OrthoHeight = OrthoHeight;
+            appliedOrtho = OrthoHeight.HasValue;
+        }
+        var shadowSamples = ShadowSamples ?? Add3dSettings.ShadowSamples;
+        if ((shadowSamples.HasValue || world.ShadowSamples.HasValue) && shadowSamples != world.ShadowSamples && !(shadowRefused && shadowSamples == refusedShadowSamples))
+        {
+            try
+            {
+                world.ShadowSamples = shadowSamples;
+                shadowRefused = false;
+            }
+            catch (InvalidOperationException e)
+            {
+                // the native world refused it: keep drawing with the samples it has, ask again only for another value
+                (shadowRefused, refusedShadowSamples) = (true, shadowSamples);
+                Super.Log($"[SkiaWorld3D] shadow samples {shadowSamples?.ToString() ?? "default"} not applied: {e.Message}");
+            }
+        }
+        world.MsaaSamples = MsaaSamples;
+        world.Smaa = Smaa;
+        world.SpecializedShaders = SpecializedShaders;
+    }
+
+    /// <summary>
+    /// Makes a coming state of the scene ready while the current one keeps drawing, so the change itself does not pause
+    /// (weather, time of day, a quality level). Call it from <see cref="Frame"/>. The change runs at once on a copy of the
+    /// world; when <see cref="IsStateReady"/> says so, make the same change for real. See
+    /// <see cref="World3DGl.PrepareState"/> for what it can change.
+    /// <para>What is set on this control (<see cref="DisabledFeatures"/>, <see cref="Smaa"/> and the others) is set on the
+    /// world inside the change, and on this control when the state is ready.</para>
+    /// </summary>
+    /// <param name="change">What the state changes, made on the world it gets.</param>
+    /// <param name="msaa">MSAA the state will be drawn with. Null: <see cref="Msaa"/>.</param>
+    /// <param name="screenReflections">Screen reflections the state will be drawn with. Null: <see cref="ScreenReflections"/>.</param>
+    /// <returns>The state, to dispose once the change is made. Null while there is no world: nothing to wait for.</returns>
+    public PreparedState3D? PrepareState(Action<World3DGl> change, bool? msaa = null, bool? screenReflections = null)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        if (World == null)
+            return null;
+
+        ApplySettings(World);
+        var state = World.PrepareState(change, msaa ?? Msaa, screenReflections ?? ScreenReflections);
+        Update();
+        return state;
+    }
+
+    /// <summary>
+    /// The state can be drawn without a pause. Ask from <see cref="Frame"/>; while the answer is false this control keeps
+    /// drawing, preparation moves on with its frames. True for null, and for a state of a world that is gone.
+    /// </summary>
+    public bool IsStateReady(PreparedState3D? state)
+    {
+        if (state == null || World == null || World.IsStateReady(state))
+            return true;
+
+        Update();
+        return false;
     }
 
     DrawnUi.Views.DrawnView? watched;

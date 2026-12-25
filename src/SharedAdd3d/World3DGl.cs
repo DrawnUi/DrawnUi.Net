@@ -139,7 +139,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
     public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false, bool msaa=false)
     {
-        Check();
+        CheckLive();
         SendSettings();
 #if ANDROID
         var poses = new Matrix4x4[Count];
@@ -166,7 +166,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Cancel pending preparation on owning render thread. Completed programs remain cached.</summary>
     public void CancelShaderWarmup()
     {
-        Check();
+        CheckLive();
 #if ANDROID
         if(dui_world_cancel_vulkan_v1(_id)==0)throw new World3DDeviceException("World3D Vulkan owner unavailable.");
 #else
@@ -220,7 +220,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// for optional unlit sky. Peak limits reflected radiance before shared-range packing.</summary>
     public Texture3D SetEnvironmentHdr(byte[] hdr, float exposure = 1, int side = 256, float peak = 8)
     {
-        Check();
+        CheckLive();
         var (at, w, h) = EnvReader.Header(hdr);
         if (h < 8 || h > 2048 || w != 2*h) throw new ArgumentException("Expected 2:1 HDR, maximum 4096 x 2048.");
         var rgb = new float[w*h*3];
@@ -325,6 +325,14 @@ public sealed unsafe class World3DGl : IDisposable
     static extern uint dui_world_reflected_v1(ulong id, nuint index, uint reflected);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_batches_v1(ulong id);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_prepare_begin_v1(ulong id);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern ulong dui_world_prepare_end_v1(ulong id, uint msaa, uint screenReflections);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_state_ready_v1(ulong id, ulong state);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_state_free_v1(ulong id, ulong state);
 
     float? _mirrorY;
     /// <summary>World-space horizontal capture plane. Null removes it. Use SeaMirror exclusion for temporary occlusion.</summary>
@@ -420,6 +428,96 @@ public sealed unsafe class World3DGl : IDisposable
         }
     }
 
+    /// <summary>Between the begin and the end of <see cref="PrepareState"/>: setters go to a copy of the world.</summary>
+    bool _preparing;
+
+    /// <summary>States disposed on any thread, freed on the render thread.</summary>
+    readonly System.Collections.Concurrent.ConcurrentQueue<ulong> _statesToFree = new();
+
+    /// <summary>
+    /// Makes a coming state of the scene ready while the current one keeps drawing, so the change itself does not pause
+    /// (weather, time of day, a quality level). The change runs at once on a copy of the world: this world keeps what it
+    /// has. When <see cref="IsStateReady"/> says so, make the same change on this world. Render thread.
+    /// <para>The change can set visibility, lighting, fog, effects, material values and uniforms, <see cref="Smaa"/>,
+    /// <see cref="MsaaSamples"/> and the other settings of this world. It cannot add objects or upload pictures: do that
+    /// before. For a fade prepare both its middle and its end, one state per frame.</para>
+    /// <para>Android (Vulkan) prepares in the background. On the other platforms a state is ready at once.</para>
+    /// Same as DrawnUI for Rust's <c>World3D::prepare_state</c>.
+    /// </summary>
+    /// <param name="change">What the state changes, made on the world it gets.</param>
+    /// <param name="msaa">MSAA the state will be drawn with.</param>
+    /// <param name="screenReflections">Screen reflections the state will be drawn with.</param>
+    /// <returns>The state to ask <see cref="IsStateReady"/> about. Dispose it once the change is made.</returns>
+    public PreparedState3D PrepareState(Action<World3DGl> change, bool msaa = false, bool screenReflections = false)
+    {
+        CheckLive();
+        ArgumentNullException.ThrowIfNull(change);
+        SendSettings();
+        FreeStates();
+
+        // the native setters change the copy, so what this side knows of the live world comes back afterwards
+        var live = (_mirrorY, _disabledFeatures, _smaaSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+            shutter, Smaa, SpecializedShaders, MsaaSamples);
+
+        if (dui_world_prepare_begin_v1(_id) == 0)
+            throw new World3DDeviceException("World3D could not begin a prepared state.");
+
+        ulong state = 0;
+        var changed = false;
+        _preparing = true;
+        try
+        {
+            change(this);
+            SendSettings();
+            changed = true;
+        }
+        finally
+        {
+            state = dui_world_prepare_end_v1(_id, (uint)FrameSamples(msaa), screenReflections ? 1u : 0u);
+            _preparing = false;
+            (_mirrorY, _disabledFeatures, _smaaSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+                shutter, Smaa, SpecializedShaders, MsaaSamples) = live;
+
+            if (!changed && state != 0)
+                dui_world_state_free_v1(_id, state);
+        }
+
+        if (state == 0)
+            throw new World3DDeviceException("World3D could not prepare the state.");
+
+        return new PreparedState3D(this, state);
+    }
+
+    /// <summary>
+    /// The state can be drawn without a pause. Ask once per frame while the world keeps drawing: preparation moves on with
+    /// its frames. True as well for a disposed state, for a state of another world, and when preparing took too long.
+    /// Render thread.
+    /// </summary>
+    public bool IsStateReady(PreparedState3D state)
+    {
+        CheckLive();
+        ArgumentNullException.ThrowIfNull(state);
+        FreeStates();
+        return !state.BelongsTo(this) || dui_world_state_ready_v1(_id, state.Id) != 0;
+    }
+
+    /// <summary>A disposed state: any thread.</summary>
+    internal void Free(PreparedState3D state) => _statesToFree.Enqueue(state.Id);
+
+    void FreeStates()
+    {
+        while (_statesToFree.TryDequeue(out var state))
+            dui_world_state_free_v1(_id, state);
+    }
+
+    /// <summary>For what needs the drawn world itself: frames, new objects, uploads.</summary>
+    void CheckLive([System.Runtime.CompilerServices.CallerMemberName] string member = "")
+    {
+        Check();
+        if (_preparing)
+            throw new InvalidOperationException($"World3D: {member} cannot be used inside PrepareState. Call it before.");
+    }
+
     float? _visibilityDistance;
     /// <summary>Cap view depth for main and reflected scenery. Null restores camera range.</summary>
     public float? VisibilityDistance
@@ -508,7 +606,7 @@ public sealed unsafe class World3DGl : IDisposable
 
     public int AddRain(Vector3 center,in Rain3D rain)
     {
-        Check();
+        CheckLive();
         var c=rain.Color??new Vector4(.78f,.87f,1,.42f);
         var wind=rain.Wind??new Vector2(1.6f,.35f);
         float* data=stackalloc float[]{center.X,center.Y,center.Z,rain.HalfWidth,rain.HalfDepth,
@@ -528,7 +626,7 @@ public sealed unsafe class World3DGl : IDisposable
 
     public int AddParticles(Vector3 origin,in ParticleSystem3D p,int? parent=null)
     {
-        Check();
+        CheckLive();
         var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
         float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
             a.X,a.Y,a.Z,p.Lifetime,p.StartSize,p.EndSize,p.Aspect,c.X,c.Y,c.Z,c.W,p.Additive?1:0};
@@ -595,7 +693,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// to move, turn or hide them together. Returns its index.</summary>
     public int AddGroup()
     {
-        Check();
+        CheckLive();
         if (Count >= 1_000_000) throw new InvalidOperationException("Too many copies.");
         if (dui_world_group_v1(_id)==0) throw new InvalidOperationException("World3D rejected group.");
         return Count++;
@@ -606,7 +704,7 @@ public sealed unsafe class World3DGl : IDisposable
     public int AddRibbon(int capacity, Vector3 linearRgb, float metallic = 0, float roughness = .5f,
         float coat = 0, float coatRoughness = .1f, float reflection = 0)
     {
-        Check();
+        CheckLive();
         if (capacity < 2 || capacity > 1_000_000) throw new ArgumentOutOfRangeException(nameof(capacity));
         if (Count >= 1_000_000) throw new InvalidOperationException("Too many copies.");
         float* args = stackalloc float[] {linearRgb.X,linearRgb.Y,linearRgb.Z,metallic,roughness,coat,coatRoughness,reflection};
@@ -619,7 +717,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// interpolated along length. Excess oldest points drop; fewer than 2 distinct points hide it.</summary>
     public void UpdateRibbon(int index, ReadOnlySpan<Vector3> points, Vector3 normal, float tailWidth, float headWidth)
     {
-        Check();
+        CheckLive();
         if (!(tailWidth >= 0 && headWidth >= 0 && float.IsFinite(tailWidth) && float.IsFinite(headWidth)))
             throw new ArgumentOutOfRangeException(nameof(tailWidth));
         float* args = stackalloc float[] {normal.X,normal.Y,normal.Z,tailWidth,headWidth};
@@ -631,7 +729,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Enable a local reflection zone, or null to restore the original shader.</summary>
     public void SetLocalEnvironment(LocalEnvironment3D? environment)
     {
-        Check();
+        CheckLive();
         if (environment is not { } e)
         {
             dui_world_local_environment_v1(_id,null,null,0);
@@ -750,7 +848,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Attach to mesh instance or world. Returned glow index is independent of Transforms.</summary>
     public int AddGlow(Vector3 position, in Glow3D glow, int? parent=null)
     {
-        Check();
+        CheckLive();
         if (parent.HasValue && (uint)parent.Value >= (uint)Count)
             throw new ArgumentOutOfRangeException(nameof(parent));
         var c=glow.Color;
@@ -837,7 +935,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Copy RGBA once per material group. Replacements must preserve dimensions and wrapping.</summary>
     public void SetMap(int index, Map slot, Texture3D texture, bool repeat = true)
     {
-        Check();
+        CheckLive();
         ArgumentNullException.ThrowIfNull(texture);
         var bytes = texture.Pixels.Rgba;
         fixed (byte* p = bytes)
@@ -906,7 +1004,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Choose reflected instance indices. Empty selection disables planar capture.</summary>
     public void SetPlane(ReadOnlySpan<int> indices, float y=0, int divisor=2)
     {
-        Check();
+        CheckLive();
         float* data = stackalloc float[] {y,0,0,0};
         fixed(int* p=indices)
             if (dui_world_capture_v1(_id,0,p,indices.Length,data,divisor,0)==0)
@@ -916,7 +1014,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Replace local cubemap. Avoid changing selection each frame. Empty selection disables probe.</summary>
     public void SetProbe(ReadOnlySpan<int> indices, Vector3 center, float radius, int size=64, int facesPerFrame=2)
     {
-        Check();
+        CheckLive();
         float* data = stackalloc float[] {center.X,center.Y,center.Z,radius};
         fixed(int* p=indices)
             if (dui_world_capture_v1(_id,1,p,indices.Length,data,size,facesPerFrame)==0)
@@ -983,7 +1081,7 @@ public sealed unsafe class World3DGl : IDisposable
 
     public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
     {
-        Check();
+        CheckLive();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
         SendSettings();
         World3DChecks.Camera(camera,seconds);
@@ -1003,7 +1101,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// independently of camera and MSAA. Only screen reflections affect program selection.</summary>
     public WorldShaderWarmup PollShaderWarmup(int width,int height,in Camera3D camera,ReadOnlySpan<Matrix4x4> transforms,float seconds,bool msaa,bool screenReflections)
     {
-        Check();
+        CheckLive();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
         SendSettings();
 #if WORLD_METAL
@@ -1058,7 +1156,7 @@ public sealed unsafe class World3DGl : IDisposable
     public int Add(Mesh3D mesh, Vector3 linearRgb, int copies = 1, float metallic = 0, float roughness = .5f,
         float coat = 0, float coatRoughness = .1f, float reflection = 0)
     {
-        Check();
+        CheckLive();
         ArgumentNullException.ThrowIfNull(mesh);
         if (copies < 1 || copies > 1_000_000 - Count) throw new ArgumentOutOfRangeException(nameof(copies));
         int n = mesh.Positions.Count;
@@ -1094,9 +1192,10 @@ public sealed unsafe class World3DGl : IDisposable
     public SKImage Render(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms,
         float seconds = 0, bool msaa = false, bool screenReflections = false)
     {
-        Check();
+        CheckLive();
         if (transforms.Length != Count || Count == 0) throw new ArgumentException("Provide one matrix per copy.");
         SendSettings();
+        FreeStates();
         if (width <= 0 || height <= 0 || width > 16384 || height > 16384) throw new ArgumentOutOfRangeException(nameof(width));
         World3DChecks.Camera(camera, seconds);
         var eye = camera.Position;

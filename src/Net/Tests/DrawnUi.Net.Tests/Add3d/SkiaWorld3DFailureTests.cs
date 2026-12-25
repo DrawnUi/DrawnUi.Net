@@ -164,4 +164,34 @@ public class SkiaWorld3DFailureTests
         Draw(view, Context());
         Assert.Equal(2, World3DGl.Created);
     }
+
+    [Fact]
+    public void A_prepared_state_belongs_to_its_world_and_takes_the_controls_settings()
+    {
+        var view = World();
+        Assert.Null(view.PrepareState(_ => { }));
+        Assert.True(view.IsStateReady(null));
+
+        var gr = Context();
+        Draw(view, gr);
+        view.Msaa = true;
+        view.OrthoHeight = 7;
+        float? seen = null;
+        var state = view.PrepareState(world => seen = world.OrthoHeight, screenReflections: true);
+        Assert.Equal(7, seen);
+        Assert.Equal((true, true), view.World!.StateArguments);
+        Assert.False(view.IsStateReady(state));
+
+        World3DGl.StatesReady = true;
+        Assert.True(view.IsStateReady(state));
+
+        // a new GPU context makes a new world: nothing left to wait for
+        World3DGl.StatesReady = false;
+        Draw(view, Context());
+        Assert.True(view.IsStateReady(state));
+
+        state!.Dispose();
+        state.Dispose();
+        Assert.Equal(1, World3DGl.StatesFreed);
+    }
 }
