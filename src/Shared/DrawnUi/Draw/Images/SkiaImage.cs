@@ -1285,11 +1285,10 @@ public class SkiaImage : SkiaControl
     public virtual void OnSuccess(string source)
     {
         HasError = false;
-        if (_retrySource != null)
+        if (Interlocked.Exchange(ref _retrySource, null) is { } retried)
         {
             SkiaImageManager.Instance.CanReload -= OnCanReloadSource;
-            ImageRetries.Loaded(_retrySource);
-            _retrySource = null;
+            ImageRetries.Loaded(retried);
         }
         else if (source != null)
             ImageRetries.Loaded(source); // controls waiting to retry this source take it now
@@ -1304,11 +1303,11 @@ public class SkiaImage : SkiaControl
 
     void LeaveRetry()
     {
-        if (_retrySource == null)
+        // taken once: the end of a load on a loader thread and a new source on another can both leave it
+        if (Interlocked.Exchange(ref _retrySource, null) is not { } source)
             return;
         SkiaImageManager.Instance.CanReload -= OnCanReloadSource;
-        ImageRetries.Leave(_retrySource, this);
-        _retrySource = null;
+        ImageRetries.Leave(source, this);
     }
 
     /// <summary>
