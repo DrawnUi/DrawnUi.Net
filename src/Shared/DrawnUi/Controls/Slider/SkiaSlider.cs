@@ -1614,14 +1614,7 @@ public class SkiaSlider : SkiaLayout
         {
             if (Width > -1)
             {
-                if (EnableRange)
-                {
-                    StepValue = (Max - Min) / (Width + AvailableWidthAdjustment - SliderHeight);
-                }
-                else
-                {
-                    StepValue = (Max - Min) / (Width + AvailableWidthAdjustment * 2 - SliderHeight);
-                }
+                StepValue = (Max - Min) / ThumbTravel;
 
                 //if (!TouchBusy)
                 //{
@@ -1639,12 +1632,12 @@ public class SkiaSlider : SkiaLayout
                     var mask = "{0:" + ValueStringFormat + "}";
                     if (EnableRange)
                     {
-                        var maybe = PositionFromValue(Start) + AvailableWidthAdjustment;
+                        var maybe = PositionFromValue(Start);
                         SetStartOffsetClamped(maybe);
                         StartDesc = string.Format(mask, Start).Trim();
                     }
 
-                    var maybeEnd = PositionFromValue(End) - AvailableWidthAdjustment;
+                    var maybeEnd = PositionFromValue(End);
                     SetEndOffsetClamped(maybeEnd);
                     EndDesc = string.Format(mask, End).Trim();
                 }
@@ -1916,27 +1909,39 @@ public class SkiaSlider : SkiaLayout
         }
     }
 
+    /// <summary>
+    /// Sets the value of the thumb the finger moves from its position; the other thumb's value stays as it is.
+    /// </summary>
     protected virtual void ConvertOffsetsToValues()
     {
-        if (EnableRange)
+        if (EnableRange && touchArea != RangeZone.End)
         {
-            Start = AdjustToStepValue(ValueFromPosition(this.StartThumbX + AvailableWidthAdjustment), Min, Step);
-            End = AdjustToStepValue(ValueFromPosition(this.EndThumbX - AvailableWidthAdjustment), Min, Step);
+            Start = AdjustToStepValue(ValueFromPosition(StartThumbX), Min, Step);
         }
-        else
+
+        if (!EnableRange || touchArea != RangeZone.Start)
         {
-            End = AdjustToStepValue(ValueFromPosition(this.EndThumbX + AvailableWidthAdjustment), Min, Step);
+            End = AdjustToStepValue(ValueFromPosition(EndThumbX), Min, Step);
         }
     }
 
+    /// <summary>
+    /// Points a thumb travels between Min and Max: from -AvailableWidthAdjustment to
+    /// Width + AvailableWidthAdjustment - SliderHeight, the limits of SetStartOffsetClamped and SetEndOffsetClamped.
+    /// </summary>
+    private double ThumbTravel => Width + AvailableWidthAdjustment * 2 - SliderHeight;
+
     #region Invert
 
-    private double ValueFromPosition(double position)
+    /// <summary>
+    /// The value at a thumb position (StartThumbX or EndThumbX), the inverse of <see cref="PositionFromValue"/>.
+    /// </summary>
+    private double ValueFromPosition(double thumbX)
     {
-        double totalLength = Width + AvailableWidthAdjustment * 2 - SliderHeight;
+        double totalLength = ThumbTravel;
         if (totalLength <= 0) return Min; // Avoid division by zero
 
-        double ratio = position / totalLength;
+        double ratio = (thumbX + AvailableWidthAdjustment) / totalLength;
         if (Invert)
         {
             return Max - ratio * (Max - Min);
@@ -1947,9 +1952,12 @@ public class SkiaSlider : SkiaLayout
         }
     }
 
+    /// <summary>
+    /// The thumb position (StartThumbX or EndThumbX) of a value, the inverse of <see cref="ValueFromPosition"/>.
+    /// </summary>
     private double PositionFromValue(double value)
     {
-        double totalLength = Width + AvailableWidthAdjustment - SliderHeight;
+        double totalLength = ThumbTravel;
         if (totalLength <= 0) return 0; // Avoid division by zero
 
         double ratio;
@@ -1962,7 +1970,7 @@ public class SkiaSlider : SkiaLayout
             ratio = (value - Min) / (Max - Min);
         }
 
-        return ratio * totalLength;
+        return ratio * totalLength - AvailableWidthAdjustment;
     }
 
     private double GetStartThumbMinPosition()
