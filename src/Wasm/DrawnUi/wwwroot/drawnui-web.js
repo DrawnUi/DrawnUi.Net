@@ -745,6 +745,11 @@ export function a11yFocus(id) {
     _a11y?.map.get(id)?.focus({ preventScroll: true });
 }
 
+/** The node's list row went to another item: the page focus leaves its element. */
+export function a11yBlur(id) {
+    _a11y?.map.get(id)?.blur();
+}
+
 /** A live region changed: its new text at once, the snapshot follows within a second. */
 export function a11yLive(id, text) {
     const el = _a11y?.map.get(id);
@@ -1084,7 +1089,7 @@ if (_first) {
     getBaseUrl = _first.getBaseUrl; requestAnimationFrameLegacy = _first.requestAnimationFrameLegacy;
     applyGestureStyle = _first.applyGestureStyle; a11yAttach = _first.a11yAttach;
     watchSystemTheme = _first.watchSystemTheme; watchWindowFocus = _first.watchWindowFocus;
-    a11yDetach = _first.a11yDetach; a11yUpdate = _first.a11yUpdate; a11yFocus = _first.a11yFocus;
+    a11yDetach = _first.a11yDetach; a11yUpdate = _first.a11yUpdate; a11yFocus = _first.a11yFocus; a11yBlur = _first.a11yBlur;
     a11yLive = _first.a11yLive; showLoader = _first.showLoader; hideLoader = _first.hideLoader;
     showError = _first.showError; setModuleExports = _first.setModuleExports;
     textInputAttach = _first.textInputAttach; textInputFocus = _first.textInputFocus;
@@ -1094,7 +1099,7 @@ if (_first) {
     globalThis.__drawnuiWeb = {
         initGL, initRaster, deinit, requestAnimationFrame, setEnableRenderLoop, putImageData, initCanvas,
         getCanvasWidth, getCanvasHeight, getDevicePixelRatio, getBaseUrl, requestAnimationFrameLegacy,
-        applyGestureStyle, a11yAttach, watchSystemTheme, watchWindowFocus, a11yDetach, a11yUpdate, a11yFocus,
+        applyGestureStyle, a11yAttach, watchSystemTheme, watchWindowFocus, a11yDetach, a11yUpdate, a11yFocus, a11yBlur,
         a11yLive, showLoader, hideLoader, showError, setModuleExports, textInputAttach, textInputFocus, keyboardWatch, getCanvasBottom,
         watchFullscreen, setPageFullscreen,
     };

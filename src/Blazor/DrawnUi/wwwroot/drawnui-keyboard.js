@@ -412,6 +412,12 @@ export function textInputHasFocus() {
     return !!state.textInput && (state.textInputFocusing || document.activeElement === state.textInput);
 }
 
+// A list row went to another item while its overlay element had the page focus: the focus leaves it.
+export function blurOverlayElement(id) {
+    const a = document.activeElement;
+    if (a && a.getAttribute("data-a11y-id") === String(id)) a.blur();
+}
+
 // Called when a drawn text editor (SkiaEditor) gains focus. A drawn editor has no DOM
 // element, so DOM focus stays on whatever page text input (e.g. a Monaco code editor)
 // last held it — the browser keeps delivering physical keys there. Blur that external

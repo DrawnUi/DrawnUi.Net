@@ -286,6 +286,7 @@ namespace DrawnUi.Views
             AccessibilityManager.RebuildSkipped   -= OnA11yRebuildSkipped;
             AccessibilityManager.RebuildSkipped   += OnA11yRebuildSkipped;
             AccessibilityManager.FocusChanged     += OnA11yFocusChanged;
+            AccessibilityManager.RowFocusLost     += OnA11yRowFocusLost;
             AccessibilityManager.ReaderRefocusRequested -= OnA11yReaderRefocus;
             AccessibilityManager.ReaderRefocusRequested += OnA11yReaderRefocus;
             AccessibilityManager.LiveRegionUpdated += OnA11yLiveRegionUpdated;
@@ -520,9 +521,14 @@ namespace DrawnUi.Views
             }
             else if (peer.FocusedPeer == null)
             {
+                // the focused list item was scrolled away: the keys go on from it
+                if (AccessibilityManager.MoveFromLostRow(KeyboardManager.MapToMaui(key)))
+                {
+                    e.Handled = true;
+                }
                 // no drawn node holds keyboard focus: the key is not ours (the app still gets it from KeyboardManager),
                 // except an arrow that starts keyboard navigation as Tab does, when the app asked for it
-                if (ArrowStartsNavigation(KeyboardManager.MapToMaui(key)) is { } forward)
+                else if (ArrowStartsNavigation(KeyboardManager.MapToMaui(key)) is { } forward)
                 {
                     var started = peer.MoveFocusToNext(forward);
                     KeyboardFocusNode = peer.FocusedPeer?.Source;
@@ -673,6 +679,13 @@ namespace DrawnUi.Views
                 MainThread.BeginInvokeOnMainThread(() => AccessibilityManager.NotifyFocused(source));
         }
 
+        // the row of the focused list item went to another item: the peer lets go of it, or Enter would act on that one
+        private void OnA11yRowFocusLost(DrawnUi.Draw.ISkiaAccessibilityNode node) => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (_a11yHost?.A11yPeer is DrawnUi.Draw.DrawnUiAutomationPeer peer && ReferenceEquals(peer.FocusedPeer?.Source, node))
+                peer.ClearVirtualFocus();
+        });
+
         private void OnA11yFocusChanged(DrawnUi.Draw.ISkiaAccessibilityNode? focused)
         {
             AccessibilityManager.NotifyReaderFocused(focused);
@@ -781,6 +794,7 @@ namespace DrawnUi.Views
             _a11yRefresh?.Dispose();
             _a11yRefresh = null;
             AccessibilityManager.FocusChanged     -= OnA11yFocusChanged;
+            AccessibilityManager.RowFocusLost     -= OnA11yRowFocusLost;
             AccessibilityManager.ReaderRefocusRequested -= OnA11yReaderRefocus;
             AccessibilityManager.LiveRegionUpdated -= OnA11yLiveRegionUpdated;
             var canvasElem = GetCanvasPlatformElement();

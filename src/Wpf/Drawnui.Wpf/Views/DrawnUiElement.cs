@@ -443,6 +443,13 @@ public class DrawnUiElement : FrameworkElement, IDisposable
                 return true;
         }
 
+        // the focused list item was scrolled away: the keys go on from it
+        if (peer.FocusedPeer == null && Canvas.AccessibilityManager.MoveFromLostRow(KeyboardManager.MapKey(e.Key)))
+        {
+            _keyboardNavigating = true;
+            return true;
+        }
+
         // nothing in focus yet: an arrow starts keyboard navigation as Tab does, when the app asked for it
         if (peer.FocusedPeer == null && Canvas.ArrowStartsNavigation(KeyboardManager.MapKey(e.Key)) is { } forward)
         {

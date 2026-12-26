@@ -127,6 +127,114 @@ public class KeyboardListNavigationTests
     }
 
     /// <summary>
+    /// The focus belongs to the item, not to its row. Scrolled away with the wheel, its row goes to another item: that one
+    /// never has the focus (Enter would act on it), no neighbour takes it, nothing scrolls the list back, and the keys go
+    /// on from the item.
+    /// </summary>
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(0, true)] // the web heads cannot know: they count on a reader
+    [InlineData(1000, false)] // the default: the snapshot is up to a second behind
+    [InlineData(1000, true)]
+    public void RecycledList_FocusedItemScrolledAway_LosesTheFocus_AndTheKeysGoOnFromIt(int snapshotIntervalMs, bool reader)
+    {
+        var (host, scroll, stack) = TemplatedList(400);
+        using var _ = host;
+        Focus(host, Cell(stack, 0));
+        Press(host, InputKey.ArrowDown);
+        Press(host, InputKey.ArrowDown);
+        Assert.Equal("item 2", FocusedLabel(host));
+        host.Canvas.AccessibilityManager.MinUpdateIntervalMs = snapshotIntervalMs;
+        host.Canvas.AccessibilityManager.IsScreenReaderRunning = () => reader;
+        host.Canvas.AccessibilityManager.NotifyReaderFocused(host.Canvas.AccessibilityManager.FocusedNode);
+        var readerSentTo = 0;
+        host.Canvas.AccessibilityManager.ReaderRefocusRequested += _ => readerSentTo++;
+        // as the web heads: an element whose node left the snapshot is dropped, which takes the focus off it
+        host.Canvas.AccessibilityManager.Changed += () =>
+        {
+            var manager = host.Canvas.AccessibilityManager;
+            if (reader && manager.FocusedNode is { } node && manager.Snapshot.All(n => n.Id != node.AccessibilityId))
+                manager.NotifyFocused(null);
+        };
+
+        var row = Cell(stack, 2);
+        var reused = false;
+        for (var i = 0; i < 80; i++)
+        {
+            if (i < 25)
+                host.Canvas.HandleDesktopWheel(150, 150, -120, 300, 300);
+            var before = scroll.ViewportOffsetY;
+            host.AdvanceFrames(1);
+            Assert.True(FocusedLabel(host) is null or "item 2", $"frame {i}: the focus went to {FocusedLabel(host)}");
+            var ring = host.Canvas.KeyboardFocusNode?.AccessibilityLabel;
+            Assert.True(ring is null or "item 2", $"frame {i}: the ring went to {ring}");
+            Assert.True(scroll.ViewportOffsetY <= before + 1, $"frame {i}: scrolled back from {before} to {scroll.ViewportOffsetY}");
+            reused |= row.AccessibilityLabel != "item 2";
+        }
+
+        Assert.True(reused, "the row was never given to another item: this run proves nothing");
+        Assert.True(scroll.ViewportOffsetY < -25 * 150 + 50, $"the wheel did not get its way: {scroll.ViewportOffsetY}");
+        Assert.Null(FocusedLabel(host));
+        Assert.Equal(0, readerSentTo);
+
+        var stays = scroll.ViewportOffsetY;
+        Assert.False(host.Canvas.HandleKeyboardNavigation(InputKey.Enter, false)); // nothing the user cannot see
+        host.AdvanceFrames(5);
+        Assert.Equal(stays, scroll.ViewportOffsetY);
+
+        Assert.True(host.Canvas.HandleKeyboardNavigation(InputKey.ArrowDown, false));
+        host.AdvanceFrames(60);
+        Assert.Equal("item 3", FocusedLabel(host));
+        AssertFocusedOnScreen(host);
+    }
+
+    /// <summary>After the focused item was scrolled away, Tab enters its list at a row on screen, not where the item was.</summary>
+    [Fact]
+    public void RecycledList_FocusedItemScrolledAway_TabTakesARowOnScreen()
+    {
+        var (host, scroll, stack) = TemplatedList(400);
+        using var _ = host;
+        Focus(host, Cell(stack, 0));
+        Press(host, InputKey.ArrowDown);
+        for (var i = 0; i < 80; i++)
+        {
+            if (i < 25)
+                host.Canvas.HandleDesktopWheel(150, 150, -120, 300, 300);
+            host.AdvanceFrames(1);
+        }
+
+        var stays = scroll.ViewportOffsetY;
+        host.Canvas.HandleKeyboardNavigation(InputKey.Tab, false);
+        host.AdvanceFrames(40);
+        AssertFocusedOnScreen(host);
+        Assert.InRange(scroll.ViewportOffsetY, stays - 45, stays + 45); // at most the cut first row comes in whole
+
+        // the focus is there now: the arrows go on from it, not from the item that was scrolled away
+        var at = int.Parse(FocusedLabel(host).Split(' ')[1]);
+        Assert.True(at > 50);
+        Press(host, InputKey.ArrowDown);
+        Assert.Equal($"item {at + 1}", FocusedLabel(host));
+    }
+
+    /// <summary>Rows added above, the focused item still on screen: the focus follows the item to its new row.</summary>
+    [Fact]
+    public void RecycledList_ItemsAddedAbove_TheFocusFollowsItsItem()
+    {
+        var (host, scroll, stack) = TemplatedList(64);
+        using var _ = host;
+        var items = new System.Collections.ObjectModel.ObservableCollection<string>(Enumerable.Range(0, 64).Select(i => $"item {i}"));
+        stack.ItemsSource = items;
+        host.AdvanceFrames(10);
+        Focus(host, Cell(stack, 2));
+
+        items.Insert(0, "new");
+        host.AdvanceFrames(20);
+        Assert.Equal("item 2", FocusedLabel(host));
+        Press(host, InputKey.ArrowDown);
+        Assert.Equal("item 3", FocusedLabel(host));
+    }
+
+    /// <summary>
     /// Fast key repeat: each press targets the next item before the previous scroll finished; focus ends exactly on the
     /// item pressed to and the list stays there. (On MAUI Windows a ScrollToIndex order left pending pulled the list back
     /// and rebound cells gave extra moves; both were seen only on the device, this checks the contract.)

@@ -918,6 +918,10 @@ namespace DrawnUi.Views
             if (AccessibilityManager.IsOutsideModal(current))
                 current = null; // a control behind a dialog (tapped before it opened): navigation starts in the dialog
 
+            // the focused list item was scrolled away: the keys go on from it
+            if (current == null && AccessibilityManager.MoveFromLostRow(key))
+                return true;
+
             // nothing in focus yet: an arrow starts keyboard navigation as Tab does, when the app asked for it
             if (current == null && ArrowStartsNavigation(key) is { } forward)
             {
@@ -2729,6 +2733,8 @@ namespace DrawnUi.Views
                         CheckKeyboardAfterResize(destination.Size);
 
                         var postExecuted = ExecutePostAnimators(context);
+
+                        AccessibilityManager.CheckFocusedRow(context.Scale);
 
                         if (_keyboardFocusNode != null)
                         {

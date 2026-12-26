@@ -71,7 +71,9 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
         if (focusable.Count == 0)
             focusable = _cachedChildren;
 
-        int current = FocusedPeer == null ? (forward ? -1 : focusable.Count) : focusable.IndexOf(FocusedPeer);
+        int current = FocusedPeer == null
+            ? manager?.TabStart(focusable.Select(p => p.Source), forward) ?? (forward ? -1 : focusable.Count)
+            : focusable.IndexOf(FocusedPeer);
         int next    = forward ? current + 1 : current - 1;
         if (manager?.KeyboardScope != null || manager?.ActiveModal != null)
             next = (next + focusable.Count) % focusable.Count; // inside an open popup Tab goes round, it never leaves

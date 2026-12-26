@@ -35,6 +35,9 @@ internal static partial class WebAccessibility
     [JSImport("a11yFocus", "drawnui-web")]
     private static partial void JsFocus(int id);
 
+    [JSImport("a11yBlur", "drawnui-web")]
+    private static partial void JsBlur(int id);
+
     [JSImport("a11yLive", "drawnui-web")]
     private static partial void JsLive(int id, string text);
 
@@ -47,6 +50,7 @@ internal static partial class WebAccessibility
         var manager = canvas.AccessibilityManager;
         manager.Changed += Push;
         manager.KeyboardFocusRequested += OnKeyboardFocusRequested;
+        manager.RowFocusLost += OnRowFocusLost;
         manager.ReaderRefocusRequested += OnReaderRefocus;
         manager.LiveRegionUpdated += OnLiveRegionUpdated;
         manager.RebuildSkipped += OnRebuildSkipped;
@@ -66,6 +70,7 @@ internal static partial class WebAccessibility
         var manager = canvas.AccessibilityManager;
         manager.Changed -= Push;
         manager.KeyboardFocusRequested -= OnKeyboardFocusRequested;
+        manager.RowFocusLost -= OnRowFocusLost;
         manager.ReaderRefocusRequested -= OnReaderRefocus;
         manager.LiveRegionUpdated -= OnLiveRegionUpdated;
         manager.RebuildSkipped -= OnRebuildSkipped;
@@ -234,6 +239,9 @@ internal static partial class WebAccessibility
             _pointerFocus = false;
         }
     }
+
+    // the row of the focused list item went to another item: its element lets go of the page focus
+    private static void OnRowFocusLost(ISkiaAccessibilityNode node) => JsBlur(node.AccessibilityId);
 
     // arrow keys in a group moved keyboard focus to another node
     private static void OnKeyboardFocusRequested(ISkiaAccessibilityNode node)

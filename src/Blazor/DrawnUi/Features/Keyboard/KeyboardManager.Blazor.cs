@@ -97,6 +97,19 @@ public partial class KeyboardManager
         }
     }
 
+    /// <summary>Takes the page focus off the overlay element of an accessibility node, when it has it.</summary>
+    internal static void BlurOverlayElement(int id)
+    {
+        try
+        {
+            (_module as IJSInProcessObjectReference)?.InvokeVoid("blurOverlayElement", id);
+        }
+        catch (JSException e)
+        {
+            Super.Log(e);
+        }
+    }
+
     /// <summary>A tap gave the on-screen keyboard to a text field (true), or a mouse or Tab focused one (false).</summary>
     [JSInvokable]
     public static void HandleSoftKeyboard(bool soft) => SoftKeyboardInput = soft;
