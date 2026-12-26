@@ -163,11 +163,11 @@ Use `Density3D` only when Min is below Max.
 
 # [.NET](#tab/net)
 
-For native **Off**, set `AdaptiveResolution = false` and global `RenderScale = 1`. Set both sliders to 100% yourself. Disabling adaptive resolution bypasses `MinimumScale` and `MaximumScale`. For **Fixed 70%**, keep `AdaptiveResolution = true`, set both bounds to `0.70f` and clear `Density`. Restore preset density when range opens again.
+To render at native resolution, set `AdaptiveResolution = false` and global `RenderScale = 1`. If your app has Min and Max sliders, set both to 100%. `MinimumScale`, `MaximumScale` and `Density` apply only when adaptive resolution is enabled. For **Fixed 70%**, keep `AdaptiveResolution = true`, set both bounds to `0.70f` and clear `Density`. Restore preset density when range opens again.
 
 # [Rust](#tab/rust)
 
-For native **Off**, set `world.resolution.target_ms = None` and `world.resolution.scale = 1.0`. Clearing target alone freezes current scale, which may still be below native resolution.
+To render at native resolution, set `world.resolution.target_ms = None` and `world.resolution.scale = 1.0`. Clearing target alone freezes current scale, which may still be below native resolution.
 
 ---
 
