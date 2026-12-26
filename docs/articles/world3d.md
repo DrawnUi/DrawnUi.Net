@@ -391,13 +391,15 @@ In .NET, a mistake in your own code stops right away with a message that names i
 
 A device that cannot draw the scene, because of its driver, its GPU memory or a shader it cannot build, is handled for you. World3D writes one line to `Super.Log`, leaves its own area empty, and the rest of the screen keeps working. It tries again when the canvas gets a new GPU context. `WarmUpAsync` reports such a failure through its task, so you can choose what to show.
 
+A new GPU context always means a new world, on every platform: your `Build` callback runs again and makes the scene from the start. Keep game state, such as score and positions, outside of `Build`.
+
 If the page needs something in that place, put a picture under the 3D control: it shows wherever the scene does not.
 
 ## Where it runs
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan, or OpenGL ES where Vulkan is not available, and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone with Vulkan and with OpenGL ES, on a Mac, and on a real iPhone.
 
-On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs. Your `Build` callback then runs again on the new canvas, so keep game state, such as score and positions, outside of it.
+On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs.
 
 ## Getting it
 
