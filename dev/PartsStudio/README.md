@@ -1,6 +1,6 @@
 # Parts Studio • private Alpha evaluation
 
-Use .NET 11 SDK. Extract whole folder. Bundled feed contains matched private WPF and Blazor (interaction.9) packages. OpenTK uses interaction.9. WinUI 3 uses matching 1.11.0.14-interaction.1 packages. MAUI requires interaction.10 for Windows lifecycle fixes and combined Apple archive. Other dependencies restore from NuGet.org.
+Use .NET 11 SDK. Extract whole folder. Bundled feed contains matched private WPF and Blazor (interaction.9) packages. OpenTK uses interaction.9. WinUI 3 uses matching 1.11.0.14-interaction.2 packages. MAUI requires interaction.10 for Windows lifecycle fixes and combined Apple archive. Other dependencies restore from NuGet.org.
 
 Windows x64 • from Wpf folder run `dotnet run -c Release`. For scripted camera and vase checks append ` -- --check`.
 
