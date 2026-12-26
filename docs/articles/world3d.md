@@ -1,11 +1,11 @@
 ---
-description: "World3D for DrawnUI (alpha): whole 3D worlds inside a DrawnUI screen, with weather, time of day, reflections and lamps, in Rust and .NET."
+description: "World3D for DrawnUI (preview): whole 3D worlds inside a DrawnUI screen, with weather, time of day, reflections and lamps, in Rust and .NET."
 ---
 
-# World3D (alpha)
+# World3D (preview)
 
 > [!NOTE]
-> World3D is in alpha and not in a released package yet. Names can still change. For a single model or 3D characters on a 2D field, see [3D](add3d.md).
+> World3D is a preview: .NET apps get it in version 11.0.1-pre10 of the 3D packages, for Rust it is in development. Names can still change. For a single model or 3D characters on a 2D field, see [3D](add3d.md).
 
 Open [3D cars](https://3dcars.drawnui.net/) and add `?weather=rain&time=night` to the address. You get a coast road at night in the rain. Street lamps glow, the wet asphalt reflects the headlights, and passing cars blur a little as they go by. That whole scene is one World3D inside an ordinary DrawnUI screen, so anything you put on top of it is plain DrawnUI.
 
@@ -13,7 +13,7 @@ That is what World3D is for. The 3D add-on shows one model or a few characters. 
 
 ## One engine, two languages
 
-World3D is written in Rust. Rust apps use it directly as `World3D` from `drawnui-add3d`. .NET apps get the same engine through the `SkiaWorld3D` control, which you put on a page like any other control. Settings carry the same names in both, so a sample in one language reads fine in the other.
+World3D is written in Rust. Rust apps will use it directly as `World3D` from `drawnui-add3d`. .NET apps get the same engine through the `SkiaWorld3D` control, which you put on a page like any other control. Settings carry the same names in both, so a sample in one language reads fine in the other.
 
 Fog shows it well. Real fog has depth: it hangs low, thins out higher up, and drifts with the wind. One line turns it on:
 
@@ -76,7 +76,7 @@ lamp.set_emissive(Vec3::ONE, 0.)?; // off
 
 ---
 
-An emissive map picks which parts of the surface glow. A glowing material does not light what is around it: add bloom for a halo and a lamp for light. Current preview includes native support on Windows x64 and ARM64, Android ARM64, iOS, Mac Catalyst ARM64 and the browser.
+An emissive map picks which parts of the surface glow. A glowing material does not light what is around it: add bloom for a halo and a lamp for light.
 
 ## How far to draw
 
@@ -171,9 +171,9 @@ For native **Off**, set `world.resolution.target_ms = None` and `world.resolutio
 
 ---
 
-## Coming next (development preview)
+## More for your world
 
-These pieces are in development preview, in both .NET and Rust.
+Smaller pieces, each useful by itself. Pick what your scene needs.
 
 ### Groups without a model
 
@@ -222,7 +222,7 @@ For marks on the ground, pass the ground's normal. For a line that always faces 
 
 ### Local light and reflections
 
-Inside a garage or under a bridge the light is different from the open sky. A local zone gives a box of the world its own ground and sky light, fading at the edges, and can add a bright strip that shows in reflections, like a row of ceiling lamps on a car's paint. Runs on OpenGL and WebGL2.
+Inside a garage or under a bridge the light is different from the open sky. A local zone gives a box of the world its own ground and sky light, fading at the edges, and can add a bright strip that shows in reflections, like a row of ceiling lamps on a car's paint. We have run it on OpenGL so far.
 
 # [.NET](#tab/net)
 
@@ -403,4 +403,14 @@ On Android the choice between Vulkan and OpenGL ES is made for you, also when it
 
 ## Getting it
 
-World3D comes in version 1.11.0.10-alpha1 of the 3D packages listed on the [3D](add3d.md#install) page, `DrawnUi.<Head>.Add3d` for .NET and `drawnui-add3d` for Rust. In a .NET project add `<Add3DEnableWorld>true</Add3DEnableWorld>` to the project file. The samples are the best place to start: Isles for .NET and Coast for Rust.
+In .NET, World3D is part of the 3D package for your app, listed on the [3D](add3d.md#install) page. Install preview version 11.0.1-pre10, for example for MAUI:
+
+```bash
+dotnet add package DrawnUi.Maui.Add3d --version 11.0.1-pre10
+```
+
+A browser app also needs `<Add3DEnableWorld>true</Add3DEnableWorld>` in its project file.
+
+For a whole scene to read, open [Isles](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Isles), a boat ride between tropical islands, with its [Blazor app](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/IslesBlazor).
+
+For Rust, World3D comes with a later release of `drawnui-add3d`. [3D cars](https://3dcars.drawnui.net/) shows it in your browser today.

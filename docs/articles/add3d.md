@@ -95,6 +95,14 @@ The controls, properties and methods have the same names in every framework, in 
 
 The text below uses the C# names; every example comes in all three languages.
 
+Some parts of this page are marked **Preview**. In .NET they come in version 11.0.1-pre10 of the same packages, and names can still change. Install it by version, for example for WPF:
+
+```bash
+dotnet add package DrawnUi.Wpf.Add3d --version 11.0.1-pre10
+```
+
+In DrawnUI for Rust they are in development and come with a later release of `drawnui-add3d`.
+
 On .NET desktop heads the canvas draws with `RenderingMode = RenderingModeType.Accelerated`: the 3D pass uses the canvas's GPU context.
 
 ## Samples
@@ -155,14 +163,14 @@ For a full 3D world with a free camera, physics and shadows, use a game engine. 
 - **`SkiaModel3D`**: one model framed by its own camera.
 - **`SkiaScene3D`**: one 3D layer over 2D content. Objects are placed in the layer's points like sprites, each with its own animation, and the whole layer draws in one pass.
 
-## Whole worlds: World3D (alpha)
+## Whole worlds: World3D (preview)
 
 > [!NOTE]
-> World3D is in alpha. Names can still change.
+> **Preview**: .NET packages 11.0.1-pre10. In development for Rust.
 
 The two controls above put 3D into a 2D screen. World3D goes the other way: a whole place you move through, with DrawnUI controls on top. In the Isles sample you steer a small boat between tropical islands. Navigation lights glow on the rails, buoys blink, the hull leaves a wake, spray flies off the bow, and rain and fog roll in when the weather turns. The steering wheel and buttons over it are ordinary DrawnUI controls.
 
-World3D ships inside the same packages as the 3D controls. In a .NET project, switch it on with one property:
+World3D ships inside the same packages as the 3D controls. MAUI, WPF and OpenTK apps have it with nothing to add. A .NET browser app switches it on with one property:
 
 ```xml
 <PropertyGroup>
@@ -170,7 +178,7 @@ World3D ships inside the same packages as the 3D controls. In a .NET project, sw
 </PropertyGroup>
 ```
 
-Then put a `SkiaWorld3D` on a page and build the world in its `Build` callback. Rust apps use `World3D` from the `drawnui-add3d` crate. The full story, with weather, lights, reflections and draw distance, is on the [World3D](world3d.md) page.
+Then put a `SkiaWorld3D` on a page and build the world in its `Build` callback. Rust apps will use `World3D` from the `drawnui-add3d` crate. The full story, with weather, lights, reflections and draw distance, is on the [World3D](world3d.md) page.
 
 ## Showing a model
 
@@ -392,7 +400,7 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 
 ### Objects in full 3D
 
-> **In development** (DrawnUi.Net branch add3d-daylight, not in a release yet).
+> **Preview**: .NET packages 11.0.1-pre10.
 
 Besides objects on the 2D field, `SkiaScene3D` places objects in world units (y up, as in glTF) with a camera the app sets:
 
@@ -482,7 +490,7 @@ model.GlowShader = """
 
 ### Post passes and depth of field
 
-> **In development** (DrawnUi.Net branch add3d-daylight; DrawnUI for Rust has same features in development). OpenGL and WebGL2 only for now.
+> **Preview**: .NET packages 11.0.1-pre10. In development for Rust.
 
 `PostChain` on `SkiaModel3D` and `SkiaScene3D` runs 1 to 16 SkSL passes over finished 3D image, in order:
 
@@ -500,14 +508,14 @@ scene.DepthOfField = new DepthOfField(FocusDistance: 2.4f, FocusRange: .4f);
 - `Divisor` 1, 2 or 4 runs pass at lower resolution; last pass runs at full size.
 - Final color includes built-in effects, before bloom and tone mapping. `null` turns chain off.
 - `DepthOfField(FocusDistance, FocusRange = .36, Aperture = .087, MaxBlur = .035)`: focus distance and sharp range in scene units, aperture and maximum blur as fractions of image height. `null` turns it off. Sharp foreground over blurred background keeps hard edge.
-- Not on Vulkan or Metal yet.
+- We have run it on desktop and in browser so far.
 
-Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with `src/OpenTk/Samples/AtelierOpenTk` and `src/Wasm/Samples/AtelierWeb` uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
+Watch sample [Atelier](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Atelier), with a [desktop](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/AtelierOpenTk) and a [browser](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wasm/Samples/AtelierWeb) app, uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
 
-## In development: materials, loading and animation
+## More materials, loading and animation (preview)
 
 > [!NOTE]
-> In development, not in a released package yet. Rust names first, .NET names where the .NET side has them.
+> **Preview**: .NET packages 11.0.1-pre10. In development for Rust. Rust names first, .NET names where the .NET side has them.
 
 ### Materials
 
@@ -530,7 +538,7 @@ Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with
 
 ### Smaller downloads
 
-Coming in the Add3D alpha. Models exported with compression load as they are, so a scene comes down faster.
+Models exported with compression load as they are, so a scene comes down faster.
 
 Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download. Rust apps and .NET phone and desktop apps have them with nothing to add; a .NET browser app adds one line to its project file, shown below. The KTX2 package turns that line on for you.
 
@@ -543,7 +551,7 @@ Compressed textures (KTX2 / Basis) are optional, so only apps that use them carr
 <Add3DEnableWorld>true</Add3DEnableWorld>
 
 <!-- optional: compressed textures -->
-<PackageReference Include="DrawnUi.Add3d.Ktx2" Version="<same as Add3D>" />
+<PackageReference Include="DrawnUi.Add3d.Ktx2" Version="11.0.1-pre10" />
 ```
 
 # [Rust](#tab/rust)
@@ -562,7 +570,7 @@ KTX2 reads 2D ETC1S and UASTC LDR textures with sides in multiples of 4, up to 8
 
 - **Curved keyframes**: glTF `CUBICSPLINE` for translation, rotation and scale.
 - **Shape blends (morph targets)**: resting weights are applied on load; animated weights play on the GPU, up to 8 targets per mesh, before skinning. In .NET they also play on Vulkan on Android and Metal on iPhone.
-- **Freeze a moment**: `pose_at(clip, seconds)` on a model, `pose_at(object, clip, seconds)` on a scene: the main clip holds that time while other layers keep playing. `PoseAt` in .NET.
+- **Freeze a moment**: `pose_at(clip, seconds)` on a model, `pose_at(object, clip, seconds)` on a scene: the main clip holds that time while other layers keep playing. `SkiaScene3D.PoseAt` in .NET.
 
 ### Fewer draws
 
