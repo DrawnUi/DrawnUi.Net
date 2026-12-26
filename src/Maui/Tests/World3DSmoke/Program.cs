@@ -15,9 +15,10 @@ namespace WorldSmoke;
     MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
-    internal static bool Reflections, Combined, Lod, Pace, Fallback, Visibility, Adaptive, Weather, Prepare, Specialized;
+    internal static bool Reflections, Combined, Lod, Pace, Fallback, Visibility, Adaptive, Weather, Prepare, Specialized, Post;
     protected override void OnCreate(Android.OS.Bundle state)
     {
+        Post=Intent?.GetBooleanExtra("post",false)==true;
         Weather=Intent?.GetBooleanExtra("weather",false)==true;
         Prepare=Intent?.GetBooleanExtra("prepare",false)==true;
         Specialized=Intent?.GetBooleanExtra("specialized",false)==true;
@@ -47,6 +48,7 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
 {
     protected override Window CreateWindow(IActivationState activationState)
     {
+        if(MainActivity.Post) return new Window(new PostRun());
         bool combined=MainActivity.Combined;
         // Match full-resolution Rust fixture, including its even-pixel layout on BV8800.
         if(combined) Add3dSettings.RenderScale=1;

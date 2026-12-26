@@ -34,6 +34,16 @@ Start with `--ez pace true` for combined mode without periodic stats logging. Af
 
 Start with `--ez weather true` for a street that goes from dry to rain to night. Add `--ez prepare true` to get each change ready with PrepareState first, `--ez specialized true` for SpecializedShaders. Clear the app data before each run, so no program comes from the cache of the last one. The log gives the median and longest frame around each change. On BV8800 the change to rain takes 250 to 260 ms in one frame at once and no longer than a usual rain frame when prepared. The change to night builds nothing new here. Compare the last picture of each run.
 
+Depth of field and custom post passes of SkiaModel3D and SkiaScene3D: `--ez post true` draws 6 pictures of 512 px with Vulkan, switches the canvas to OpenGL ES and draws them again, about 5 s, then logs `post done`. No World3D bridge needed. The OpenGL reference comes from the OpenTK test PostSceneTests.
+
+```powershell
+$env:DRAWNUI_POST_PICTURES = 'C:/temp/post/gl'
+dotnet test src/OpenTk/Tests/DrawnUi.OpenTk.Add3d.Tests --filter PostSceneTests
+adb shell am start -S -W -n net.drawnui.worldsmoke/.MainActivity --ez post true
+adb pull /sdcard/Android/data/net.drawnui.worldsmoke/files C:/temp/post/phone
+python src/Maui/Tests/World3DSmoke/compare_post.py C:/temp/post/gl C:/temp/post/phone/vulkan C:/temp/post/phone/gl
+```
+
 Counts represent managed updates. Measure presented FPS separately. Smoke does not simulate device loss.
 
 Android Vulkan fallback. When Vulkan fails while the app runs, DrawnView switches its canvas to OpenGL ES and World3D is built again there. --ez fallback true calls the private host failure handler after 60 frames, in the test process only, then checks that warm-up completes and the world draws (log line fallback=MauiSKGLTextureView ... batches=N). Add --ez weather true --ez prepare true to change the weather on the OpenGL canvas. This simulates the failure, not an actual GPU loss. Force-stop the test process before retesting Vulkan.

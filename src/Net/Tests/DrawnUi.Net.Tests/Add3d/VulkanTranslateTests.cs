@@ -87,6 +87,31 @@ public class VulkanTranslateTests
         Assert.Contains(finish.Textures, t => t.Name == "u_dofed");
     }
 
+    /// <summary>The passes of the phone's picture test (World3DSmoke) and the built-in ones around them.</summary>
+    [TranslatorFact]
+    public void Vulkan_post_passes_translate()
+    {
+        foreach (var pass in WorldSmoke.PostScene.Chain().Passes)
+            foreach (bool intermediate in new[] { true, false })
+            {
+                var program = Glsl3D.Translate(Programs3D.PostVs, Programs3D.PostFragment(pass.Shader, intermediate, new()), null);
+                Assert.NotEmpty(program.Fs);
+                if (pass.Shader.Contains("dui_depth("))
+                    Assert.Contains(program.Textures, t => t.Name == "u_dof_depth");
+                if (pass.Shader.Contains("dui_previous("))
+                    Assert.Contains(program.Textures, t => t.Name == "u_previous");
+                if (pass.Shader.Contains("dui_input("))
+                    Assert.Contains(program.Textures, t => t.Name == "u_input");
+                if (pass.Shader.Contains("uSweep"))
+                    Assert.True(program.Blocks[Glsl3D.FsBlock].TryGet("uSweep", out _));
+            }
+
+        var gather = Glsl3D.Translate(Programs3D.PostVs, Programs3D.PostDofFs, null);
+        Assert.True(gather.Blocks[Glsl3D.FsBlock].TryGet("u_dof", out _));
+        var finish = Glsl3D.Translate(Programs3D.PostVs, Programs3D.PostChainFs, null);
+        Assert.Contains(finish.Textures, t => t.Name == "u_dofed");
+    }
+
     [TranslatorFact]
     public void Every_kind_of_program_translates()
     {
