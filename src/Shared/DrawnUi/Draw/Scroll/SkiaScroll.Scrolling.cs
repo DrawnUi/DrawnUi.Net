@@ -1208,7 +1208,10 @@ public partial class SkiaScroll
             if (Content is SkiaLayout layout)
             {
                 if (layout.HasPendingStructureChanges)
+                {
+                    RepaintNextFrame(); // they are applied by drawing
                     return false;
+                }
 
                 // MeasureVisible: the target's geometry is REAL only once measurement has passed it
                 // (LastMeasuredIndexLocal); before that its Destination and the content bounds are estimates.
