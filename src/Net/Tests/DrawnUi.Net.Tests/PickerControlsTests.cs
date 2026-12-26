@@ -2,13 +2,15 @@ using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Testing;
 using DrawnUi.Views;
+using SkiaSharp;
 using Xunit;
 
 namespace DrawnUi.Net.Tests;
 
 /// <summary>
-/// SkiaTabsSelector and SkiaWheelPicker do what their properties say: an index past the end selects
-/// the last tab, a tab asked for before the tabs exist is reported once, the wheel takes its colors and VisibleItems.
+/// SkiaTabsSelector, SkiaWheelPicker and SkiaSpinner do what their properties say: an index past the end selects
+/// the last tab, a tab asked for before the tabs exist is reported once, the wheel takes its colors and VisibleItems,
+/// the spinner draws its slices inside the wheel in both directions.
 /// </summary>
 public class PickerControlsTests
 {
@@ -123,5 +125,80 @@ public class PickerControlsTests
         var (host, picker) = Wheel(p => p.TextColor = Colors.White);
         using var _ = host;
         Assert.Equal(Colors.White, LabelOf(picker, "Item 4").TextColor);
+    }
+
+    /// <summary>White text pixels between two rows of the canvas.</summary>
+    static int Ink(HeadlessCanvasHost host, int top, int bottom)
+    {
+        using var image = host.Snapshot();
+        using var bitmap = SKBitmap.FromImage(image);
+        var sum = 0;
+        for (var y = top; y < bottom; y++)
+            for (var x = 0; x < bitmap.Width; x++)
+                sum += bitmap.GetPixel(x, y).Green;
+        return sum / 255;
+    }
+
+    [Fact]
+    public void Wheel_rests_exactly_on_an_item_after_a_drag_and_draws_it_as_at_the_start()
+    {
+        var (host, picker) = Wheel(p =>
+        {
+            p.ItemsSource = Enumerable.Repeat("08:45", 12).ToList();
+            p.HeightRequest = 198; // items 60.33 px apart: they do not rest on whole pixels
+            p.VisibleItems = 5;
+            p.TextColor = Colors.White;
+            p.LinesColor = Colors.Transparent;
+        });
+        using var _ = host;
+        var first = Ink(host, 75, 123);
+
+        new GestureRobot(host).Pan(100, 99, 100, 39, 600, 20);
+        host.AdvanceFrames(200);
+        Assert.Equal(5, picker.SelectedIndex);
+        Assert.InRange(Ink(host, 75, 123), first - 5, first + 5);
+    }
+
+    static SKColor[] SpinnerAround(int items, bool inverse)
+    {
+        using var host = new HeadlessCanvasHost(240, 240, 1f, Colors.White);
+        var spinner = new SkiaSpinner
+        {
+            WidthRequest = 240,
+            HeightRequest = 240,
+            InverseVisualRotation = inverse,
+            SidePosition = inverse ? SidePosition.Left : SidePosition.Right,
+        };
+        if (items > 0)
+            spinner.ItemsSource = Enumerable.Range(0, items).Select(i => $"{i}").ToList();
+        host.Canvas.Content = spinner;
+        host.AdvanceFrames(20);
+        using var image = host.Snapshot();
+        using var bitmap = SKBitmap.FromImage(image);
+        // near the rim, in the middle of each slice
+        return Enumerable.Range(0, Math.Max(1, items)).Select(i =>
+        {
+            var angle = i * 2 * Math.PI / Math.Max(1, items);
+            return bitmap.GetPixel((int)(120 + 105 * Math.Cos(angle)), (int)(120 + 105 * Math.Sin(angle)));
+        }).ToArray();
+    }
+
+    [Theory]
+    [InlineData(6, false)]
+    [InlineData(6, true)]
+    [InlineData(4, false)]
+    [InlineData(3, true)]
+    [InlineData(2, false)]
+    [InlineData(2, true)]
+    [InlineData(1, false)]
+    public void Spinner_draws_every_slice_inside_the_wheel(int items, bool inverse)
+    {
+        Assert.All(SpinnerAround(items, inverse), color => Assert.NotEqual(SKColors.Black, color));
+    }
+
+    [Fact]
+    public void Spinner_without_items_draws_its_wheel()
+    {
+        Assert.Equal(SKColors.Black, SpinnerAround(0, false)[0]);
     }
 }

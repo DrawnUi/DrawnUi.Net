@@ -704,7 +704,17 @@ namespace DrawnUi.Controls
             if (changed)
             {
                 //Debug.WriteLine($"{offsetPixels} - {InternalViewportOffset.Pixels.Y}");
-                WheelScrollingOffset = -InternalViewportOffset.Pixels.Y;
+                var wheelOffset = -InternalViewportOffset.Pixels.Y;
+                if (!IsUserPanning && !IsScrolling)
+                {
+                    // At rest the scroll stops on a whole pixel. An item is rarely a whole number of pixels high, so the
+                    // selected one would stand a fraction off the center, turned a little in 3D: put it exactly there.
+                    var exact = GetScrollOffsetForIndex(GetIndexAtScrollOffset(wheelOffset, true, true));
+                    if (Math.Abs(exact - wheelOffset) < 1f)
+                        wheelOffset = exact;
+                }
+
+                WheelScrollingOffset = wheelOffset;
             }
 
             return changed;
