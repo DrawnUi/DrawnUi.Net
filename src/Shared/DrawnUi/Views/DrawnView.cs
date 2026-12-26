@@ -3076,11 +3076,13 @@ namespace DrawnUi.Views
         protected virtual void OnChildAdded(SkiaControl child)
         {
             InvalidateViewsList();
+            Update(); // an idle canvas draws only when asked
         }
 
         protected virtual void OnChildRemoved(SkiaControl child)
         {
             InvalidateViewsList();
+            Update(); // an idle canvas draws only when asked
         }
 
         #endregion
