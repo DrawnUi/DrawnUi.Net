@@ -62,6 +62,8 @@ namespace DrawnUi.Controls
 
                 AttachScroller(scroller);
 
+                ApplyProperties(); // what was set before the wheel existed
+
                 SyncItemsSource();
             }
         }
@@ -241,6 +243,9 @@ namespace DrawnUi.Controls
             typeof(SkiaWheelPicker),
             defaultValue: Colors.Gray, propertyChanged: NeedInvalidateScroller);
 
+        /// <summary>
+        /// Text color of the items in the default cell.
+        /// </summary>
         public Color TextColor
         {
             get { return (Color)GetValue(TextColorProperty); }
@@ -253,6 +258,10 @@ namespace DrawnUi.Controls
             typeof(SkiaWheelPicker),
             defaultValue: Colors.Red, propertyChanged: NeedInvalidateScroller);
 
+        /// <summary>
+        /// Text color of the selected item in the default cell. Until it is set the selected item keeps
+        /// <see cref="TextColor"/> and is shown in bold.
+        /// </summary>
         public Color TextSelectedColor
         {
             get { return (Color)GetValue(TextSelectedColorProperty); }
@@ -306,7 +315,7 @@ namespace DrawnUi.Controls
         {
             return new DataTemplate(() =>
             {
-                var cell = new SkiaWheelPickerCell(this.TextColor);
+                var cell = new SkiaWheelPickerCell(this);
 
                 return cell;
             });

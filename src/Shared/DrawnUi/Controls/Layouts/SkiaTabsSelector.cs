@@ -140,7 +140,15 @@ public class SkiaTabsSelector : SkiaLayout
         if (child.GetType() == TabType)
         {
             SelectableTabs.Add(new TabEntry { VIew = child });
-            ApplySelectedIndex(true, SelectedIndex);
+            _isAddingTab = true;
+            try
+            {
+                ApplySelectedIndex(true, SelectedIndex);
+            }
+            finally
+            {
+                _isAddingTab = false;
+            }
         }
     }
 
@@ -183,6 +191,7 @@ public class SkiaTabsSelector : SkiaLayout
 
     protected List<TabEntry> SelectableTabs = new();
 
+    private bool _isAddingTab;
     private bool _trackingReselection;
     int _lastTapIndex;
 
@@ -233,7 +242,9 @@ public class SkiaTabsSelector : SkiaLayout
         {
             selectedIndex = 0;
         }
-        if (selectedIndex > SelectableTabs.Count)
+
+        var pastTheEnd = SelectableTabs.Count > 0 && selectedIndex >= SelectableTabs.Count;
+        if (pastTheEnd)
         {
             selectedIndex = SelectableTabs.Count - 1;
         }
@@ -242,6 +253,12 @@ public class SkiaTabsSelector : SkiaLayout
         for (int index = 0; index < SelectableTabs.Count; index++)
         {
             SelectableTabs[index].IsSelected = selectedIndex == index;
+        }
+
+        // tabs come one by one: the one asked for is not here yet, report the selection when it is
+        if (pastTheEnd && _isAddingTab)
+        {
+            return;
         }
 
         //selected and reselected events

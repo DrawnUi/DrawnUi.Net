@@ -3,6 +3,15 @@ namespace DrawnUi.Controls
     public class SkiaWheelPickerCell : SkiaLayout, IWheelPickerCell
     {
         private readonly SkiaLabel _label;
+        private readonly SkiaWheelPicker _picker;
+
+        /// <summary>
+        /// A cell that takes its text colors from the picker, also when they change later.
+        /// </summary>
+        public SkiaWheelPickerCell(SkiaWheelPicker picker) : this(picker.TextColor)
+        {
+            _picker = picker;
+        }
 
         public SkiaWheelPickerCell(Color textColor)
         {
@@ -63,6 +72,13 @@ namespace DrawnUi.Controls
             else
             {
                 _label.FontAttributes = FontAttributes.None;
+            }
+
+            if (_picker != null)
+            {
+                _label.TextColor = ctx.IsSelected && _picker.IsSet(SkiaWheelPicker.TextSelectedColorProperty)
+                    ? _picker.TextSelectedColor
+                    : _picker.TextColor;
             }
         }
     }
