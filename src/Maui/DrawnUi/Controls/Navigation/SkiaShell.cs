@@ -1864,11 +1864,15 @@ namespace DrawnUi.Controls
             {
                 TextColor = ToastTextColor,
                 Text = text,
-                FontFamily = ToastTextFont,
                 FontWeight = ToastTextFontWeight,
                 FontSize = ToastTextSize,
                 Margin = new Thickness(ToastTextMargins),
             };
+
+            if (ToastTextFont != null)
+            {
+                content.FontFamily = ToastTextFont; // none: the app's label style decides
+            }
 
             ShowToast(content, msShowTime);
         }
