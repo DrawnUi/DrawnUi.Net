@@ -578,6 +578,8 @@ namespace DrawnUi.Views
         /// </summary>
         public ISkiaAccessibilityNode? StopAfterGone(ISkiaAccessibilityNode gone)
         {
+            if (IsScrolledAway(_rowFocus) && IsDescendantOrSelf(gone, _rowFocus!.Cell))
+                return null; // a list item scrolled off the screen: nothing takes its focus over
             var listed = Array.Find(Snapshot, n => ReferenceEquals(n.Source, gone));
             if (listed is { CanInteract: true } && IsTabStop(gone))
                 return null;
@@ -738,9 +740,162 @@ namespace DrawnUi.Views
         /// <summary>Remembers where keyboard focus is inside its group, so the next Tab into the group lands there.</summary>
         internal void NoteFocus(ISkiaAccessibilityNode? node)
         {
+            _rowFocus = RowOf(node as SkiaControl);
+            if (node != null)
+                _rowLost = null; // the focus is somewhere again
             if (node is SkiaControl control && TryFindGroup(control, out var group, out _))
                 _groupFocus.AddOrUpdate(group, node);
         }
+
+        #region Focus inside a recycled row
+
+        // The focus belongs to the item of a templated list, not to the row that shows it (drawnui-cross: same in Rust and
+        // React). Scrolled away, the row goes to another item: the focus leaves it, no neighbour takes it, nothing scrolls,
+        // and the arrow keys go on from the item.
+        private sealed class RowFocus
+        {
+            public SkiaLayout List = null!;
+            public SkiaControl Cell = null!;
+            public object? Item;
+            public int Index;
+        }
+
+        private RowFocus? _rowFocus; // the row that holds the focus
+        private RowFocus? _rowLost; // the row that held it until it went to another item
+
+        /// <summary>
+        /// The node that had the focus sits in a list row that went to another item: heads with a focus element of their
+        /// own (the browser's, the MAUI Windows peer) take it off that node.
+        /// </summary>
+        internal event Action<ISkiaAccessibilityNode>? RowFocusLost;
+
+        private static RowFocus? RowOf(SkiaControl? control)
+        {
+            for (var child = control; child?.Parent is SkiaControl parent; child = parent)
+            {
+                if (parent is SkiaLayout { IsTemplated: true } list)
+                    return new RowFocus { List = list, Cell = child, Item = child.BindingContext, Index = IndexOf(list, child) };
+            }
+
+            return null;
+        }
+
+        /// <summary>Where the row's item is in its list now, -1 when it was removed.</summary>
+        private static int IndexInSource(RowFocus row)
+        {
+            var source = row.List.ItemsWindow?.Source ?? row.List.EffectiveItemsSource;
+            if (source == null)
+                return -1;
+            try
+            {
+                return row.Index >= 0 && row.Index < source.Count && Equals(source[row.Index], row.Item)
+                    ? row.Index
+                    : source.IndexOf(row.Item);
+            }
+            catch (ArgumentOutOfRangeException) // the app is changing the list on its own thread
+            {
+                return -1;
+            }
+        }
+
+        /// <summary>After the rows were drawn, before the focus ring is: the focus leaves a row that shows another item now.</summary>
+        internal void CheckFocusedRow(float scale)
+        {
+            var row = _rowFocus;
+            if (row == null)
+                return;
+
+            if (Equals(row.Cell.BindingContext, row.Item))
+                return; // also a row waiting unused with its old item: RebuildLocked decides once it left the snapshot
+
+            var index = IndexInSource(row);
+            if (index < 0)
+            {
+                _rowFocus = RowOf(row.Cell) ?? row; // the item was removed: the focus stays at its place in the list
+                return;
+            }
+
+            row.Index = index;
+            // the rows were dealt again with the item still on screen (one added above it): the focus follows it
+            var moved = ItemAt(row.List, index);
+            if (moved != null && !ReferenceEquals(moved, row.Cell) && Equals(moved.BindingContext, row.Item)
+                && moved.WasInLastFrame() && FindTarget(moved) is { } node)
+            {
+                var ring = row.List.Superview?.KeyboardFocusNode != null;
+                FocusFromKeyboard(node, scale);
+                if (!ring && row.List.Superview is { } canvas)
+                    canvas.KeyboardFocusNode = null;
+                return;
+            }
+
+            LoseRow(row);
+        }
+
+        /// <summary>The focused row was scrolled off the screen: its item is still in the list, and the list is still shown.</summary>
+        private static bool IsScrolledAway(RowFocus? row) =>
+            row is { Cell: { IsVisible: true, Opacity: > 0 } } && !row.Cell.WasInLastFrame() && row.List.WasInLastFrame()
+            && IndexInSource(row) >= 0;
+
+        private void LoseRow(RowFocus row)
+        {
+            _rowFocus = null;
+            _rowLost = row;
+            _groupFocus.Remove(row.List); // Tab into the list lands on a row that is on screen
+
+            var canvas = row.List.Superview;
+            var ring = canvas?.KeyboardFocusNode;
+            var focused = FocusedNode;
+            var node = focused ?? ring;
+            if (ring != null && IsDescendantOrSelf(ring, row.Cell))
+                canvas!.KeyboardFocusNode = null;
+            if (ReaderNode is { } reader && IsDescendantOrSelf(reader, row.Cell))
+                ReaderNode = null; // the reader is not sent to the top of the page either
+            if (focused != null && IsDescendantOrSelf(focused, row.Cell))
+            {
+                FocusedNode = null;
+                focused.OnAccessibilityFocused(false); // a text field lets go of the caret
+                FocusChanged?.Invoke(null);
+            }
+
+            if (node != null)
+                RowFocusLost?.Invoke(node);
+        }
+
+        /// <summary>
+        /// Arrow keys, Home / End, PageUp / PageDown while nothing has the focus because its list item was scrolled away: they
+        /// go on from that item, which its list scrolls in. False when there is no such item: the key is not ours.
+        /// </summary>
+        public bool MoveFromLostRow(InputKey key)
+        {
+            var row = _rowLost;
+            if (row == null || row.List.IsDisposed || !DrawnUi.Models.Aria.IsCompositeRole(row.List.AccessibilityRole)
+                || !row.List.WasInLastFrame() || IsOutsideModal(row.List))
+                return false;
+
+            var index = IndexInSource(row);
+            return MoveFrom(row.List, row.Cell, index >= 0 ? index : Math.Min(row.Index, ItemCount(row.List) - 1), key);
+        }
+
+        /// <summary>
+        /// For the heads: where Tab starts among <paramref name="stops"/> while nothing has the focus. Before the first stop
+        /// (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away.
+        /// </summary>
+        public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward)
+        {
+            var list = stops.ToList();
+            if (_rowLost is { } row)
+            {
+                bool Inside(ISkiaAccessibilityNode? node) => node != null && IsDescendantOrSelf(node, row.List);
+
+                var at = forward ? list.FindIndex(Inside) : list.FindLastIndex(Inside);
+                if (at >= 0)
+                    return forward ? at - 1 : at + 1;
+            }
+
+            return forward ? -1 : list.Count;
+        }
+
+        #endregion
 
         /// <summary>
         /// Whether Tab / Shift+Tab stop on this node. A group of items (<see cref="TryFindGroup"/>) is one Tab stop,
@@ -797,7 +952,7 @@ namespace DrawnUi.Views
 
             var current = from == null ? -1 : stops.IndexOf(from);
             if (current < 0)
-                current = forward ? -1 : stops.Count;
+                current = TabStart(stops, forward);
             var next = forward ? current + 1 : current - 1;
             if ((KeyboardScope != null || ActiveModal != null) && stops.Count > 0)
                 next = (next + stops.Count) % stops.Count; // inside an open popup Tab goes round, it never leaves
@@ -898,14 +1053,23 @@ namespace DrawnUi.Views
             if (!TryFindGroup(focused, out var group, out var item))
                 return false;
 
+            return MoveFrom(group, item, IndexOf(group, item), key);
+        }
+
+        /// <param name="group">The arrow-key group.</param>
+        /// <param name="item">One of its items, for the size of a row.</param>
+        /// <param name="current">The index the key goes on from.</param>
+        /// <param name="key">The key.</param>
+        private bool MoveFrom(SkiaControl group, SkiaControl item, int current, InputKey key)
+        {
             var scroll = FindScroll(group);
             var axis = AxisOf(group);
             var count = ItemCount(group);
 
-            int current;
             lock (_groupRequestLock)
             {
-                current = _groupRequest != null && ReferenceEquals(_groupRequest.Group, group) ? _groupRequest.Index : IndexOf(group, item);
+                if (_groupRequest != null && ReferenceEquals(_groupRequest.Group, group))
+                    current = _groupRequest.Index;
             }
             if (current < 0 || count < 1)
                 return false;
@@ -1416,6 +1580,8 @@ namespace DrawnUi.Views
             // while things move, so the snapshot just before may already be without it)
             if (FocusedNode is { } held && Array.FindIndex(snapshot, n => ReferenceEquals(n.Source, held)) >= 0)
                 _focusOrder = snapshot;
+            else if (FocusedNode != null && IsScrolledAway(_rowFocus))
+                LoseRow(_rowFocus!); // before the heads drop its element: with a screen reader or without
             Changed?.Invoke();
 
             if (!IsScreenReaderRunning())

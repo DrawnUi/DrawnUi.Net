@@ -330,6 +330,7 @@
             AccessibilityManager.Changed += OnA11yChanged;
             AccessibilityManager.RebuildSkipped += OnA11yRebuildSkipped;
             AccessibilityManager.KeyboardFocusRequested += OnA11yKeyboardFocusRequested;
+            AccessibilityManager.RowFocusLost += OnA11yRowFocusLost;
             AccessibilityManager.ReaderRefocusRequested += OnA11yReaderRefocus;
             KeyboardManager.KeyDown += OnArrowStartsNavigation;
             FocusedItemChanged += OnFocusedItemChangedA11y;
@@ -1091,6 +1092,7 @@
         AccessibilityManager.Changed -= OnA11yChanged;
         AccessibilityManager.RebuildSkipped -= OnA11yRebuildSkipped;
         AccessibilityManager.KeyboardFocusRequested -= OnA11yKeyboardFocusRequested;
+        AccessibilityManager.RowFocusLost -= OnA11yRowFocusLost;
         AccessibilityManager.ReaderRefocusRequested -= OnA11yReaderRefocus;
         FocusedItemChanged -= OnFocusedItemChangedA11y;
         KeyboardManager.KeyDown -= OnArrowStartsNavigation;
@@ -1112,7 +1114,13 @@
             _pointerFocus = null;
             _ = InvokeAsync(StateHasChanged);
         }
-        if (!KeyboardManager.IsKeyForOtherElement && HasNoKeyboardFocus && ArrowStartsNavigation(key) is { } forward)
+        if (KeyboardManager.IsKeyForOtherElement || !HasNoKeyboardFocus)
+            return;
+
+        // the focused list item was scrolled away: the keys go on from it, the page does not scroll by them
+        if (AccessibilityManager.MoveFromLostRow(key))
+            KeyboardManager.MarkKeyHandled(key);
+        else if (ArrowStartsNavigation(key) is { } forward)
             AccessibilityManager.FocusFirstTabStop(forward, (float)RenderingScale);
     }
 
@@ -1180,6 +1188,9 @@
 
     private readonly Dictionary<int, ElementReference> _a11yElements = new();
     private int? _pendingA11yFocusId;
+
+    // the row of the focused list item went to another item: its element lets go of the page focus
+    private void OnA11yRowFocusLost(ISkiaAccessibilityNode node) => KeyboardManager.BlurOverlayElement(node.AccessibilityId);
 
     // list navigation (arrow keys) moved keyboard focus to another node: move DOM focus to its overlay element
     // once the overlay rendered the new snapshot

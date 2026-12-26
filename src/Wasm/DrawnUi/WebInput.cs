@@ -294,9 +294,15 @@ public static partial class WebInput
     {
         var key = MapCode(code);
 
-        // nothing in focus yet: an arrow starts keyboard navigation as Tab does, when the app asked for it
-        if (!forOtherElement && TargetCanvas is { HasNoKeyboardFocus: true } canvas && canvas.ArrowStartsNavigation(key) is { } forward)
-            usedByCanvas = canvas.AccessibilityManager.FocusFirstTabStop(forward, (float)canvas.RenderingScale);
+        if (!forOtherElement && TargetCanvas is { HasNoKeyboardFocus: true } canvas)
+        {
+            // the focused list item was scrolled away: the keys go on from it. Nothing in focus yet: an arrow starts
+            // keyboard navigation as Tab does, when the app asked for it
+            if (canvas.AccessibilityManager.MoveFromLostRow(key))
+                usedByCanvas = true;
+            else if (canvas.ArrowStartsNavigation(key) is { } forward)
+                usedByCanvas = canvas.AccessibilityManager.FocusFirstTabStop(forward, (float)canvas.RenderingScale);
+        }
 
         if (usedByCanvas)
             KeyboardManager.MarkKeyHandled(key);
