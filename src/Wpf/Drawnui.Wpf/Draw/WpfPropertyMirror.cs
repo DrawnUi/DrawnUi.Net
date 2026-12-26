@@ -121,6 +121,29 @@ internal static class WpfPropertyMirror
                 // without a mirror and is still usable from code.
             }
         }
+
+        RegisterAttached(typeof(AddGestures));
+    }
+
+    /// <summary>
+    /// Attached properties (<c>draw:AddGestures.CommandTapped</c>): gives each one a DependencyProperty of its own
+    /// that forwards to the engine's, so XAML can bind them too.
+    /// </summary>
+    private static void RegisterAttached(Type owner)
+    {
+        foreach (var field in owner.GetFields(BindingFlags.Public | BindingFlags.Static))
+        {
+            if (field.GetValue(null) is not BindableProperty bindable)
+                continue;
+
+            var type = bindable.ReturnType;
+            var takesWpfValues = WpfValues.HasTwin(type);
+            DependencyProperty.RegisterAttached(bindable.PropertyName, takesWpfValues ? typeof(object) : type, owner,
+                new FrameworkPropertyMetadata(bindable.DefaultValue, FrameworkPropertyMetadataOptions.None,
+                    (d, e) => (d as BindableObject)?.SetValue(bindable, e.NewValue),
+                    takesWpfValues ? (_, value) => WpfValues.Convert(value, type) : null),
+                takesWpfValues ? value => WpfValues.CanConvert(value, type) : null);
+        }
     }
 
     /// <summary>
@@ -205,6 +228,15 @@ internal static class WpfPropertyMirror
     /// </summary>
     private static DependencyProperty Register(PropertyInfo clr, Type owner, BindableProperty bindable)
     {
+        // WPF's own DataTemplate, Color, Thickness, CornerRadius and Brush are taken as well: the coerce step hands
+        // the engine its own type
+        var takesWpfValues = WpfValues.HasTwin(clr.PropertyType);
+        var registeredType = takesWpfValues ? typeof(object) : clr.PropertyType;
+        ValidateValueCallback validate = takesWpfValues ? value => WpfValues.CanConvert(value, clr.PropertyType) : null;
+        CoerceValueCallback coerce = takesWpfValues
+            ? (d, value) => WpfValues.Convert(Touch(d, clr.Name, value), clr.PropertyType)
+            : (d, value) => Touch(d, clr.Name, value);
+
         var typeDefault = clr.PropertyType.IsValueType ? Activator.CreateInstance(clr.PropertyType) : null;
         var engineDefault = bindable != null ? bindable.DefaultValue : clr.GetValue(ViewDefaults.Value);
         var useEngine = engineDefault != null
@@ -215,8 +247,9 @@ internal static class WpfPropertyMirror
         {
             try
             {
-                return DependencyProperty.RegisterAttached(clr.Name, clr.PropertyType, owner,
-                    new FrameworkPropertyMetadata(engineDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged));
+                return DependencyProperty.RegisterAttached(clr.Name, registeredType, owner,
+                    new FrameworkPropertyMetadata(engineDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged, coerce),
+                    validate);
             }
             catch (ArgumentException)
             {
@@ -224,8 +257,9 @@ internal static class WpfPropertyMirror
             }
         }
 
-        return DependencyProperty.RegisterAttached(clr.Name, clr.PropertyType, owner,
-            new FrameworkPropertyMetadata(typeDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged));
+        return DependencyProperty.RegisterAttached(clr.Name, registeredType, owner,
+            new FrameworkPropertyMetadata(typeDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged, coerce),
+            validate);
     }
 
     private static PropertyInfo MostDerived(IEnumerable<PropertyInfo> group)
@@ -262,11 +296,6 @@ internal static class WpfPropertyMirror
         if (!GetEntries(bindable.GetType()).TryGetValue(e.Property.Name, out var entry))
             return;
 
-        // From now on this property has a WPF-side consumer (binding, style, trigger, local value),
-        // so engine writes to it are worth publishing back. Everything else stays engine-only and
-        // never touches the property system.
-        (bindable.WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(e.Property.Name);
-
         bindable.SyncingFromMirror = true;
         try
         {
@@ -276,7 +305,60 @@ internal static class WpfPropertyMirror
         {
             bindable.SyncingFromMirror = false;
         }
+
+        // a gradient, bevel... written as the value of a property resolves names and resources through its control
+        if (e.OldValue is BindableObject previous and not SkiaControl)
+            previous.LeaveWpfTree(bindable);
+
+        if (e.NewValue is BindableObject part and not SkiaControl)
+            part.JoinWpfTree(bindable);
     }
+
+    /// <summary>
+    /// From now on the property has a WPF-side consumer (binding, style, trigger, local value), so engine writes to
+    /// it are worth publishing back. Everything else stays engine-only and never touches the property system.
+    /// WPF asks to coerce every value it takes, also one equal to the default, which raises no change: a two-way
+    /// binding that starts at the default counts too.
+    /// </summary>
+    private static object Touch(DependencyObject d, string name, object value)
+    {
+        if (d is BindableObject { SyncingFromMirror: false, } bindable)
+            (bindable.WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(name);
+
+        return value;
+    }
+
+    /// <summary>
+    /// Shows WPF the collections the engine makes per control (gradient colors, shadows, effects), so XAML can write
+    /// items straight into them. Called when XAML starts an element.
+    /// </summary>
+    public static void ShowCollections(BindableObject bindable)
+    {
+        foreach (var name in Collections.GetOrAdd(bindable.GetType(), FindCollections))
+            PushToWpf(bindable, name);
+    }
+
+    /// <summary>Lists of parts XAML may have written inside the element: shadows, effects, text spans.</summary>
+    public static IEnumerable<System.Collections.IEnumerable> PartsOf(BindableObject bindable)
+    {
+        var entries = GetEntries(bindable.GetType());
+        foreach (var name in Collections.GetOrAdd(bindable.GetType(), FindCollections))
+        {
+            if (entries[name].Get(bindable) is IEnumerable<BindableObject> parts)
+                yield return parts;
+        }
+
+        if (bindable is SkiaLabel label)
+            yield return label.Spans;
+    }
+
+    private static readonly ConcurrentDictionary<Type, string[]> Collections = new();
+
+    private static string[] FindCollections(Type type) => GetEntries(type)
+        .Where(pair => pair.Value.Bindable?.DefaultValueCreator != null
+                       && typeof(System.Collections.IEnumerable).IsAssignableFrom(pair.Value.Clr.PropertyType))
+        .Select(pair => pair.Key)
+        .ToArray();
 
     /// <summary>
     /// Publishes an engine-side value onto the DependencyProperty, so a TwoWay binding reads it back.

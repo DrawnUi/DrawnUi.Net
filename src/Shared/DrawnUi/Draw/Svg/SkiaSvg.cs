@@ -11,7 +11,7 @@ using Svg.Skia;
 namespace DrawnUi.Draw
 {
     [ContentProperty("SvgString")]
-    public class SkiaSvg : SkiaControl
+    public partial class SkiaSvg : SkiaControl
     {
         public static readonly BindableProperty TintColorProperty = BindableProperty.Create(nameof(TintColor),
             typeof(Color), typeof(SkiaSvg),

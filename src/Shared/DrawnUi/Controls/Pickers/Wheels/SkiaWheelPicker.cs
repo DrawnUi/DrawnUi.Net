@@ -1,7 +1,7 @@
 namespace DrawnUi.Controls
 {
     [ContentProperty("ItemTemplate")]
-    public class SkiaWheelPicker : SkiaLayout
+    public partial class SkiaWheelPicker : SkiaLayout
     {
         public SkiaWheelScroll Scroller { get; private set; }
 

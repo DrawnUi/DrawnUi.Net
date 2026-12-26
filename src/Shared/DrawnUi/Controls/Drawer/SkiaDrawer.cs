@@ -5,7 +5,7 @@ using System.Windows.Input;
 namespace DrawnUi.Controls
 {
     [ContentProperty("Content")]
-    public class SkiaDrawer : SnappingLayout, IVisibilityAware
+    public partial class SkiaDrawer : SnappingLayout, IVisibilityAware
     {
         public SkiaDrawer()
         {

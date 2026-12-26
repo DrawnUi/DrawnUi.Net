@@ -26,7 +26,8 @@ namespace DrawnUi.Draw
         public event EventHandler SizeChanged;
 
         /// <summary>
-        /// ToDo
+        /// False: the control and its children take no input. Read by the WPF head; the others switch input off with
+        /// RespondsToGestures or InputTransparent.
         /// </summary>
         public bool IsEnabled
         {
@@ -41,7 +42,7 @@ namespace DrawnUi.Draw
                 field = value;
                 OnPropertyChanged();
             }
-        }
+        } = true;
 
         public IList<object> Effects { get; } = new List<object>();
 
