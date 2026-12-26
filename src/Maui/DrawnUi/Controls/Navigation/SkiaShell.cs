@@ -2703,7 +2703,7 @@ namespace DrawnUi.Controls
 
         public virtual void OnLayoutInvalidated()
         {
-            TopInsets = Super.Screen.BottomInset; //WTF is this???
+            TopInsets = Super.Screen.TopInset;
             
             BottomInsets = Super.Screen.BottomInset;
             StatusBarHeight = Super.StatusBarHeight;
