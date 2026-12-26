@@ -172,6 +172,7 @@ public class SkiaShell : SkiaLayer
     private readonly List<Overlay> _modals = new();
     private readonly List<Overlay> _toasts = new();
     private readonly List<SkiaLabel> _tabLabels = new();
+    private string _tabFont; // what the app's styles give a label: the font of the tabs not selected
     private readonly List<SkiaShape> _tabMarkers = new();
     private SkiaControl _rootContent;
     private SkiaLayer _tabBar;
@@ -976,7 +977,11 @@ public class SkiaShell : SkiaLayer
                                     FontSize = 13,
                                     HorizontalOptions = LayoutOptions.Center,
                                     VerticalOptions = LayoutOptions.Center,
-                                }.Adapt(l => _tabLabels.Add(l)),
+                                }.Adapt(l =>
+                                {
+                                    _tabFont = l.FontFamily;
+                                    _tabLabels.Add(l);
+                                }),
                                 new SkiaShape
                                 {
                                     Type = ShapeType.Rectangle,
@@ -1007,7 +1012,7 @@ public class SkiaShell : SkiaLayer
         {
             var selected = i == _selectedTab;
             _tabLabels[i].TextColor = selected ? TabSelectedColor : TabColor;
-            _tabLabels[i].FontFamily = selected ? "FontTextBold" : null;
+            _tabLabels[i].FontFamily = selected ? "FontTextBold" : _tabFont;
             _tabMarkers[i].IsVisible = selected;
         }
     }
