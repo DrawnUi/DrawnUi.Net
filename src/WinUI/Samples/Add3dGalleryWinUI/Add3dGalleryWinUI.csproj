@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <Platforms>x64;ARM64</Platforms>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+        <SelfContained>false</SelfContained>
+        <UseWinUI>true</UseWinUI>
+        <!-- a plain exe: no MSIX package, the Windows App SDK files ship beside it -->
+        <WindowsPackageType>None</WindowsPackageType>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Title>DrawnUI 3D for WinUI 3</Title>
+        <RootNamespace>Add3dGallery</RootNamespace>
+        <AssemblyName>Add3dGalleryWinUI</AssemblyName>
+        <ApplicationIcon>icon.ico</ApplicationIcon>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.WinUI\DrawnUi.WinUI.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.WinUI.Game\DrawnUi.WinUI.Game.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.WinUI.Add3d\DrawnUi.WinUI.Add3d.csproj" />
+    </ItemGroup>
+
+    <!-- title bar and taskbar icon, and the fonts: read beside the exe -->
+    <ItemGroup>
+        <Content Include="icon.ico" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\..\..\Maui\Samples\Add3dGalleryMaui\Resources\Fonts\OpenSans-Regular.ttf" Link="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\..\..\Maui\Samples\Add3dGalleryMaui\Resources\Fonts\OpenSans-Semibold.ttf" Link="fonts\OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <!-- The app itself (pages and models), shared with the web, MAUI, WPF and OpenTK heads. -->
+    <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
+
+</Project>
