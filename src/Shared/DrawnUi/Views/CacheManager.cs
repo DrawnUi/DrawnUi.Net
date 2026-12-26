@@ -70,7 +70,7 @@ public class CacheManager
     {
         if (obj.Surface != null)
         {
-            _owner.ReturnSurface(obj.Surface);
+            _owner.ReturnSurface(obj.Surface, obj.IsOnGpu);
             obj.Surface = null;
         }
         _owner.DisposeObject(obj);
