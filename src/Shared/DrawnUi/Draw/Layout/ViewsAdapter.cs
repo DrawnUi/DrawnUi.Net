@@ -273,7 +273,8 @@ namespace DrawnUi.Draw
 
             bool CheckTemplateChanged()
             {
-                var ret = _templatedViewsPool.CreateTemplate != template
+                // the function is the same method for every template of the list: compare the template too
+                var ret = _templatedViewsPool.CreateTemplate != template || _forTemplate != _parent.ItemTemplate
                     //|| _parent.SplitMax != _forColumns || _parent.MaxRows != _forRows
                     ;
                 return ret;
@@ -325,6 +326,7 @@ namespace DrawnUi.Draw
                     _wrappers.Clear();
                     _forScale = _parent.RenderingScale;
                     _forSplit = _parent.Split;
+                    _forTemplate = _parent.ItemTemplate;
                     _dataContexts = null;
                     _dataContextsSource = null;
                     AddedMore = 0;
@@ -1951,6 +1953,7 @@ namespace DrawnUi.Draw
         private bool _templatesInvalidated;
         private float _forScale;
         private int _forSplit;
+        private DataTemplate _forTemplate;
 
 
         public void UpdateViews(IEnumerable<SkiaControl> views = null)
