@@ -39,6 +39,28 @@ public class FrameRequestedTests
     }
 
     [Fact]
+    public void ContentReplaced_OnAnIdleCanvas_IsDrawn()
+    {
+        using var host = new HeadlessCanvasHost(200, 200);
+        host.Canvas.Content = new SkiaLabel("first");
+        for (var i = 0; i < 10 && host.NeedsFrame; i++)
+            host.RenderFrame(16);
+        Assert.False(host.NeedsFrame);
+
+        var requests = 0;
+        host.Canvas.FrameRequested += (_, _) => requests++;
+        var next = new SkiaLabel("second");
+        host.Canvas.Content = next;
+        Assert.Equal(1, requests);
+        for (var i = 0; i < 10 && host.NeedsFrame; i++)
+            host.RenderFrame(16);
+        Assert.True(next.DrawingRect.Width > 0 && next.DrawingRect.Height > 0);
+
+        host.Canvas.Content = null;
+        Assert.True(host.NeedsFrame, "the removed content stays on screen");
+    }
+
+    [Fact]
     public void UpdateFromAnotherThread_WhileAFrameDraws_GetsTheNextFrame()
     {
         // A background bake (ImageDoubleBuffered) publishes its pixels and updates while the UI thread draws:
