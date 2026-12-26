@@ -93,6 +93,11 @@ internal sealed unsafe class VulkanRenderer3D
         public VkLevel[] Down, Up;
         /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
         public VkLevel Blurred, Blocks, Tiles, Near;
+        /// <summary>The app's passes (<see cref="PostChain3D"/>): an image per slot of the chain, and the slots' divisors.</summary>
+        public VkLevel[] Extra = [];
+        public int[] Scales = [];
+        /// <summary>Depth of field: the scene gathered over each pixel's blur circle (half size); no frame when off.</summary>
+        public VkLevel Gather;
         /// <summary>The post images and frames, freed with the target.</summary>
         public readonly List<(ulong Image, ulong Memory, ulong View)> PostImages = new();
         /// <summary>The frame has thin glass: its samples and depth outlive a pass, and what is behind the glass is copied into <see cref="Behind"/> with its mipmaps.</summary>
@@ -623,18 +628,21 @@ internal sealed unsafe class VulkanRenderer3D
             // make the control's image; with motion blur a velocity image is drawn with the scene.
             var s = style;
             // Ambient occlusion: the depth as a second target, shaded and blurred at half size.
-            var hdr = s.WantsPost && _hdr;
-            if (!_hdr && s.WantsPost && !_saidNoHdr)
+            // The app's passes and depth of field read the same depth.
+            var readDepth = s.PostChain != null || s.DepthOfField.HasValue;
+            var wantsPost = s.WantsPost || readDepth;
+            var hdr = wantsPost && _hdr;
+            if (!_hdr && wantsPost && !_saidNoHdr)
             {
                 _saidNoHdr = true;
                 if (Add3dSettings.LogEnabled)
-                    Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom, motion blur and ambient occlusion are off");
+                    Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; the effects after the scene are off");
             }
             if (hdr && PostPrograms() == null)
             {
                 // ponytail: a pass that did not build turns bloom off on this device; its error is in the log.
                 _hdr = hdr = false;
-                Super.Log("[SkiaModel3D] the passes after the scene did not build; bloom and motion blur are off");
+                Super.Log("[SkiaModel3D] the passes after the scene did not build; the effects after the scene are off");
             }
             // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
             var down = hdr && Add3dSettings.HdrSamples < s.Samples;
@@ -644,8 +652,9 @@ internal sealed unsafe class VulkanRenderer3D
             s.Velocity = hdr && s.MotionBlur != null;
             var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
             var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
-            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts);
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, Finish3D.HasGlass(items, count), down);
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts || (hdr && readDepth));
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, Finish3D.HasGlass(items, count), down,
+                hdr ? s.PostChain : null, hdr && s.DepthOfField.HasValue);
             Render(t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
@@ -688,6 +697,8 @@ internal sealed unsafe class VulkanRenderer3D
         _ao = null;
         _shafts = null;
         _bloom = null;
+        _postStages.Clear();
+        _gather = _focused = null;
         _envBack = null;
         lock (_released)
             _released.Clear();
@@ -1854,9 +1865,11 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Frames
 
-    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool glass, bool down)
+    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool glass, bool down,
+        PostChain3D chain, bool lens)
     {
         var samples = (int)SampleCount(samplesWanted, hdr, down);
+        var scales = chain?.Scales ?? [];
         var t = target.Native as VkTarget;
         var old = t;
         if (t != null && t.Owner != this)
@@ -1868,7 +1881,8 @@ internal sealed unsafe class VulkanRenderer3D
         // A new window draws with a new Skia context on the same device: the image made for the old context is
         // made again for this one (its own Vulkan images are made again with it).
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null
-            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts && t.Glass == glass)
+            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts && t.Glass == glass
+            && (t.Gather.Frame != 0) == lens && t.Scales.AsSpan().SequenceEqual(scales))
             return t;
         // A pick the old target still waited for: the CPU ray answers it.
         if (old?.Pending is { } lost)
@@ -1906,12 +1920,13 @@ internal sealed unsafe class VulkanRenderer3D
         t.Shafts = shafts;
         t.Glass = glass;
         t.SceneImage = t.Color;
-        // The depth for ambient occlusion and light shafts.
-        var depth = ao || shafts;
+        t.Scales = scales;
+        // The depth for ambient occlusion, light shafts, depth of field and the app's passes.
+        var depth = ao || shafts || lens || chain != null;
         t.Kind = !hdr ? 0 : motion && depth ? 3 : motion || depth ? 2 : 1;
         var views = stackalloc ulong[5];
         if (hdr)
-            PostFrames(t, w, h, (uint)samples, motion, ao, shafts);
+            PostFrames(t, w, h, (uint)samples, motion, ao, shafts, lens);
         else
         {
             if (msaa)
@@ -1975,7 +1990,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// the target's) with the velocity image for motion blur, the chain's levels, each half the one before, down to 4
     /// pixels or <see cref="Renderer3D.BloomLevels"/> of them, motion blur's levels, and the last pass's frame into Color.
     /// </summary>
-    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao, bool shafts)
+    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao, bool shafts, bool lens)
     {
         const uint usage = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT;
         var transient = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | (t.Glass ? 0 : IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT);
@@ -2051,6 +2066,9 @@ internal sealed unsafe class VulkanRenderer3D
             t.ShaftsRaw = Level(qw, qh);
             t.ShaftsSmooth = Level(qw, qh);
         }
+        t.Extra = t.Scales.Select(by => Level(Math.Max(1, w / by), Math.Max(1, h / by))).ToArray();
+        if (lens)
+            t.Gather = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
     }
 
     /// <summary>The target's shadow maps: <paramref name="count"/> of <paramref name="size"/>, made again when the size changed.</summary>
@@ -2721,7 +2739,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
     void Post(Program p, bool level, ulong frame, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
         string n0, ulong v0, string n1 = null, ulong v1 = 0, string n2 = null, ulong v2 = 0, string n3 = null, ulong v3 = 0, string n4 = null, ulong v4 = 0,
-        string n5 = null, ulong v5 = 0)
+        string n5 = null, ulong v5 = 0, ulong depth = 0, ulong previous = 0, ulong input = 0, ulong focused = 0)
     {
         var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
         var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
@@ -2731,7 +2749,15 @@ internal sealed unsafe class VulkanRenderer3D
         var start = _textureCount;
         foreach (var x in p.T.Textures)
         {
-            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 : 0;
+            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 :
+                x.Name switch
+                {
+                    "u_dof_depth" => depth,
+                    "u_previous" => previous,
+                    "u_input" => input,
+                    "u_dofed" => focused,
+                    _ => 0ul,
+                };
             AddTexture(view != 0 ? view : _white.View, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, _childSampler);
         }
         _postDraws.Add(new PostDraw { Program = p, Level = level, Frame = frame, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
@@ -2741,6 +2767,123 @@ internal sealed unsafe class VulkanRenderer3D
     {
         Span<float> v = stackalloc float[] { x, y };
         Put(p, vs, fs, name, float.IsNaN(y) ? v[..1] : v);
+    }
+
+    /// <summary>The app's passes built on this device, the ones used last at the end. One that failed stays, so it is not built again every frame.</summary>
+    readonly List<(string Source, bool Intermediate, Program Program)> _postStages = new();
+
+    /// <summary>Depth of field: its gathering pass, and the last pass that mixes it in without an app's pass.</summary>
+    Program _gather, _focused;
+
+    /// <summary>The program of an app's pass, started on its thread the first time; null when its text did not translate.</summary>
+    Program PostStage(string source, bool intermediate)
+    {
+        for (var i = 0; i < _postStages.Count; i++)
+        {
+            var entry = _postStages[i];
+            if (entry.Source != source || entry.Intermediate != intermediate)
+                continue;
+            _postStages.RemoveAt(i);
+            _postStages.Add(entry);
+            return entry.Program;
+        }
+        Program program = null;
+        try
+        {
+            program = Build(Programs3D.PostVs, Programs3D.PostFragment(source, intermediate, new List<Decl>()), false, intermediate ? 2 : 3);
+        }
+        catch (Exception error)
+        {
+            Super.Log($"[SkiaModel3D] Vulkan post shader: {error.Message}");
+        }
+        // More than a chain's 16 passes, so the frame being drawn never loses one of its own.
+        if (_postStages.Count >= 32)
+        {
+            if (_postStages[0].Program is { } old)
+            {
+                Ready(old);
+                vkQueueWaitIdle(_queue);
+                Destroy(old);
+            }
+            _postStages.RemoveAt(0);
+        }
+        _postStages.Add((source, intermediate, program));
+        return program;
+    }
+
+    void Destroy(Program p)
+    {
+        foreach (var pipeline in p.Pipelines.Values)
+            vkDestroyPipeline(_device, pipeline, IntPtr.Zero);
+        p.Pipelines.Clear();
+        vkDestroyPipelineLayout(_device, p.Layout, IntPtr.Zero);
+        vkDestroyDescriptorSetLayout(_device, p.SetLayout, IntPtr.Zero);
+        vkDestroyShaderModule(_device, p.Vs, IntPtr.Zero);
+        vkDestroyShaderModule(_device, p.Fs, IntPtr.Zero);
+    }
+
+    /// <summary>What an app's pass and depth of field read: the standard uniforms, the app's own, the camera and the lens.</summary>
+    static void PostInputs(Program p, Span<byte> vs, Span<byte> fs, ShaderInputs shaders, int width, int height, Matrix4x4 inverse, bool motion, DepthOfField? lens)
+    {
+        Put(p, vs, fs, "iResolution", width, height);
+        Put(p, vs, fs, "iImageResolution", width, height);
+        if (shaders != null)
+        {
+            Put(p, vs, fs, "iTime", shaders.Time);
+            foreach (var (name, values) in shaders.Uniforms)
+                if (Array.IndexOf(Standard, name) < 0)
+                    Put(p, vs, fs, name, values);
+        }
+        Put(p, vs, fs, "u_dof_inverse", MemoryMarshal.CreateReadOnlySpan(ref inverse.M11, 16));
+        Put(p, vs, fs, "u_dof_ba", motion ? 1 : 0);
+        Put(p, vs, fs, "u_dof_on", lens.HasValue ? 1 : 0);
+        if (lens is { } d)
+        {
+            var v = Vector4.Max(Vector4.Zero, new Vector4(d.FocusDistance, d.FocusRange, d.Aperture, d.MaxBlur));
+            Put(p, vs, fs, "u_dof", MemoryMarshal.CreateReadOnlySpan(ref v.X, 4));
+        }
+    }
+
+    /// <summary>
+    /// Depth of field's gathering and the app's passes before the last one (as GL's RunPost); returns the program of the
+    /// last pass, null for the usual one. A pass that did not build ends the chain there.
+    /// </summary>
+    Program RunPost(VkTarget t, PostChain3D chain, ref DepthOfField? lens, ShaderInputs shaders, Matrix4x4 inverse, out ulong previous, out ulong input)
+    {
+        previous = input = t.Scene;
+        // Every pass starts building before the first one is waited for.
+        var stages = chain?.Passes.Select((pass, i) => PostStage(pass.Shader, i < chain.Slots.Length)).ToArray();
+        if (lens.HasValue)
+        {
+            _gather ??= Build(Programs3D.PostVs, Programs3D.PostDofFs, false, 2);
+            if (Ready(_gather).Error != null)
+                lens = null;
+            else
+            {
+                var level = t.Gather;
+                var focus = lens;
+                Post(_gather, true, level.Frame, level.W, level.H, (p, vs, fs) => PostInputs(p, vs, fs, shaders, level.W, level.H, inverse, t.Motion, focus),
+                    "u_scene", t.Scene, depth: t.Second);
+            }
+        }
+        for (var i = 0; i < (stages?.Length ?? 0); i++)
+        {
+            var stage = stages[i];
+            if (stage == null || Ready(stage).Error != null)
+                break;
+            input = chain.Inputs[i] < 0 ? t.Scene : t.Extra[chain.Inputs[i]].View;
+            if (i == chain.Slots.Length)
+                return stage;
+            var level = t.Extra[chain.Slots[i]];
+            var focus = lens;
+            Post(stage, true, level.Frame, level.W, level.H, (p, vs, fs) => PostInputs(p, vs, fs, shaders, level.W, level.H, inverse, t.Motion, focus),
+                "u_scene", t.Scene, depth: t.Second, previous: previous, input: input);
+            previous = level.View;
+        }
+        if (!lens.HasValue)
+            return null;
+        _focused ??= Build(Programs3D.PostVs, Programs3D.PostChainFs, false, 3);
+        return Ready(_focused).Error == null ? _focused : null;
     }
 
     /// <summary>
@@ -2862,8 +3005,17 @@ internal sealed unsafe class VulkanRenderer3D
         var exposure = style.Exposure;
         // Smoothing asked but the scene drawn single sampled: FXAA in the last pass.
         var aa = style.Samples > 1 && t.Samples <= 1 ? 1 : 0;
-        Post(last, false, t.Output, w, h, (p, vs, fs) =>
+        var lens = style.DepthOfField;
+        var shaders = style.Shaders;
+        var worldFromClip = Matrix4x4.Identity;
+        ulong previous = 0, input = 0;
+        Program final = null;
+        if ((lens.HasValue || style.PostChain != null) && Matrix4x4.Invert(viewProj, out worldFromClip))
+            final = RunPost(t, style.PostChain, ref lens, shaders, worldFromClip, out previous, out input);
+        Post(final ?? last, false, t.Output, w, h, (p, vs, fs) =>
         {
+            if (final != null)
+                PostInputs(p, vs, fs, shaders, w, h, worldFromClip, t.Motion, lens);
             Put(p, vs, fs, "u_strength", strength);
             Put(p, vs, fs, "u_tone", tone);
             Put(p, vs, fs, "u_exposure", exposure);
@@ -2874,7 +3026,8 @@ internal sealed unsafe class VulkanRenderer3D
             var color = rays.Color;
             Put(p, vs, fs, "u_shafts_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
         }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].View : t.Scene, "u_blurred", blurred ? t.Blurred.View : t.Scene, "u_near", blurred ? t.Near.View : t.Scene,
-            "u_ao", ao ? t.AoRaw.View : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.View : t.Scene);
+            "u_ao", ao ? t.AoRaw.View : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.View : t.Scene,
+            depth: t.Second, previous: previous, input: input, focused: t.Gather.View);
     }
 
     /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
