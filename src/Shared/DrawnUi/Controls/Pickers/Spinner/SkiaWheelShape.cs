@@ -163,7 +163,7 @@ public class SkiaWheelShape : SkiaShape
     /// <returns>Number of rendered items</returns>
     protected override int RenderViewsList(DrawingContext context, IEnumerable<SkiaControl> skiaControls)
     {
-        if (skiaControls == null)
+        if (skiaControls == null || ItemsSource == null)
             return 0;
 
         var total = ItemsSource.Count;
@@ -195,9 +195,12 @@ public class SkiaWheelShape : SkiaShape
 
                 var angleInRadians = itemAngle * Math.PI / 180.0;
 
-                // Calculate offset from center
-                var offsetXPixels = Math.Cos(angleInRadians) * textRadius + radius / 2;
-                var offsetYPixels = Math.Sin(angleInRadians) * textRadius;
+                // The slice turns around its left edge. Normal: that edge sits at the wheel center and the slice reaches
+                // out to the rim, readable on the right. Inverted: it sits at the rim and the slice, turned by 180,
+                // reaches in to the center, readable on the left.
+                var rim = InverseVisualRotation ? textRadius : 0;
+                var offsetXPixels = Math.Cos(angleInRadians) * rim + radius / 2;
+                var offsetYPixels = Math.Sin(angleInRadians) * rim;
 
                 // Convert pixels to units using the scale factor
                 var scale = child.MeasuredSize.Scale;
@@ -225,10 +228,16 @@ public class SkiaWheelShape : SkiaShape
                     path.Reset();
 
                     var halfAngle = anglePerItem / 2.0;
+                    if (halfAngle >= 90)
+                    {
+                        // one or two items: a slice is the whole half of the wheel it is drawn over
+                        path.AddRect(childRect);
+                        return;
+                    }
+
                     var tanHalfAngle = Math.Tan(halfAngle * Math.PI / 180.0);
                     var centerY = childRect.MidY;
 
-                    // Create a triangle/trapezoid from right (center direction) to left (outer edge)
                     var leftX = childRect.Left;
                     var rightX = childRect.Right;
                     var width = childRect.Width;
@@ -236,11 +245,13 @@ public class SkiaWheelShape : SkiaShape
                     // Calculate how much the triangle should "spread" based on the angle
                     var spread = (float)(width * tanHalfAngle);
 
-                    // Create triangle pointing toward wheel center (right side is the point)
-                    path.MoveTo(rightX, centerY);                   // Point toward center
-                    path.LineTo(leftX, centerY - spread);           // Top left  
-                    path.LineTo(leftX, centerY + spread);           // Bottom left
-                    path.Close();                                   // Back to center point
+                    // Create triangle pointing toward the wheel center: the left side, inverted the right side
+                    var pointX = InverseVisualRotation ? rightX : leftX;
+                    var baseX = InverseVisualRotation ? leftX : rightX;
+                    path.MoveTo(pointX, centerY);
+                    path.LineTo(baseX, centerY - spread);
+                    path.LineTo(baseX, centerY + spread);
+                    path.Close();
                 };
 
                 child.Render(context);
