@@ -2332,7 +2332,18 @@ namespace DrawnUi.Views
         {
             if (surface != null)
             {
-                if (surface.Context != null)
+                // not surface.Context: the surface may outlive its GPU context, see CachedObject.GpuContext
+                using var pixels = surface.PeekPixels();
+                ReturnSurface(surface, pixels == null);
+            }
+        }
+
+        /// <summary>As <see cref="ReturnSurface(SKSurface)"/> when it is known where the surface lives.</summary>
+        internal void ReturnSurface(SKSurface surface, bool isGpu)
+        {
+            if (surface != null)
+            {
+                if (isGpu)
                 {
                     DisposeManager.EnqueueDisposable(surface, FrameNumber);
                 }

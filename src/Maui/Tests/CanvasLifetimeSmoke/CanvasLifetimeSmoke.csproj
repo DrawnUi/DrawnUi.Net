@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-    <!-- Opens and closes pages with a DrawnUI canvas on MAUI Windows and checks that each canvas is freed.
-         Run: dotnet run (exit code 0 = all freed). -->
+    <!-- Opens and closes pages with a DrawnUI canvas on MAUI Windows and checks that each canvas is freed,
+         then moves a canvas between two parents and checks that it keeps drawing.
+         Run: dotnet run (exit code 0 = passed). -->
     <PropertyGroup>
         <TargetFrameworks>net11.0-windows10.0.19041.0</TargetFrameworks>
         <OutputType>Exe</OutputType>
