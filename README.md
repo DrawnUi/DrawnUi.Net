@@ -110,7 +110,11 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.12
+## What's New 1.11.0.13
+
+  * Mac Catalyst: UseDrawnUi() works without startup settings
+
+### 1.11.0.12
 
   * Focused text field stays above keyboard when phone turns
   * Text inside outlined shapes gets its full height
