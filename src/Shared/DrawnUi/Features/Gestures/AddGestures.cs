@@ -89,7 +89,7 @@ public static partial class AddGestures
                     var parameter = GetCommandLongPressingParameter(_parent);
                     if (parameter == null)
                         parameter = _parent.BindingContext;
-                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () => { command?.Execute(parameter); });
+                    RunCommand(command, parameter);
                     return this;
                 }
             }
@@ -120,7 +120,7 @@ public static partial class AddGestures
                     //Trace.WriteLine($"[CommandTapped] ctx - {_parent.BindingContext} - {parameter}");
                     if (parameter == null)
                         parameter = _parent.BindingContext;
-                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () => { command?.Execute(parameter); });
+                    RunCommand(command, parameter);
                     return this;
                 }
             }
@@ -174,7 +174,24 @@ public static partial class AddGestures
         }
     }
 
+    /// <summary>Lets the ripple start before the command does its work.</summary>
     public static int CommandDelayMs = 6;
+
+    static void RunCommand(ICommand command, object parameter)
+    {
+        Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () =>
+        {
+#if DRAWNUI_NET || BROWSER
+
+            MainThread.BeginInvokeOnMainThread(() => command.Execute(parameter));
+
+#else
+
+            command.Execute(parameter);
+
+#endif
+        });
+    }
 
     /// <summary>
     /// The gesture listener of every control that uses these attached properties, held weakly: a page dropped without
@@ -369,7 +386,7 @@ public static partial class AddGestures
             "AnimationTapped",
             typeof(SkiaTouchAnimation),
             typeof(AddGestures),
-            null,
+            SkiaTouchAnimation.None,
             propertyChanged: OnAttachableChanged);
 
     public static SkiaTouchAnimation GetAnimationTapped(BindableObject view)
@@ -415,7 +432,7 @@ public static partial class AddGestures
             "AnimationPressed",
             typeof(SkiaTouchAnimation),
             typeof(AddGestures),
-            null,
+            SkiaTouchAnimation.None,
             propertyChanged: OnAttachableChanged);
 
     public static SkiaTouchAnimation GetAnimationPressed(BindableObject view)
@@ -458,7 +475,7 @@ public static partial class AddGestures
             "LockPanning",
             typeof(bool),
             typeof(AddGestures),
-            null,
+            false,
             propertyChanged: OnAttachableChanged);
 
     public static bool GetLockPanning(BindableObject view)

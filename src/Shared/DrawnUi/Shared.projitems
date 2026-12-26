@@ -377,6 +377,7 @@
     <!-- Scroll types moved from Maui -->
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Scroll\ScrollToIndexOrder.cs" />
     <!-- Gesture types moved from Maui -->
+    <Compile Include="$(MSBuildThisFileDirectory)Features\Gestures\AddGestures.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Gestures\SkiaGesturesParameters.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Gestures\ZoomEventArgs.cs" />
     <!-- Effect implementations moved from Maui (no Color dependency) -->
