@@ -119,9 +119,28 @@ public class SkiaScrollBar : SkiaLayout, IScrollBar
     public double MinThumbSize { get; set; } = 32;
 
     /// <summary>
-    /// Whether the bar fades out after scrolling stops. Default is true.
+    /// Whether the bar fades out after scrolling stops. Default is true: the bar also waits hidden for the first
+    /// scroll. False keeps it visible from the start, whenever the content is longer than the viewport.
     /// </summary>
-    public bool AutoHide { get; set; } = true;
+    public bool AutoHide
+    {
+        get => _autoHide;
+        set
+        {
+            if (_autoHide == value)
+                return;
+            _autoHide = value;
+            _ctsHide?.Cancel();
+            if (!_hasTravel)
+                return;
+            if (value)
+                ScheduleHide();
+            else
+                _ = this.FadeToAsync(1, 150);
+        }
+    }
+
+    private bool _autoHide = true;
 
     /// <summary>
     /// Delay in seconds after scrolling stops before the bar fades out.
@@ -161,7 +180,7 @@ public class SkiaScrollBar : SkiaLayout, IScrollBar
         HorizontalOptions = LayoutOptions.Fill;
         VerticalOptions = LayoutOptions.Fill;
         InputTransparent = true; // display only, gestures pass through
-        Opacity = 0; // hidden until first scroll
+        Opacity = 0; // hidden until the first scroll, or until measured when it does not auto-hide
 
         Children = new List<SkiaControl>
         {
@@ -270,7 +289,9 @@ public class SkiaScrollBar : SkiaLayout, IScrollBar
         // changes: take the geometry now, so a bar shown by hover or keyboard focus before any scroll is right
         if (_pendingProgress is { } p && ApplyScrollProgress(p.Orientation, p.Progress, p.Ratio, p.Overscroll))
         {
-            if (_keepVisible)
+            if (!AutoHide)
+                Opacity = 1;
+            else if (_keepVisible)
                 _ = this.FadeToAsync(1, 150);
             Update();
         }
