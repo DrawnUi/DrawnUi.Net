@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using AppoMobi.Specials;
 using DrawnUi.Draw;
 using DrawnUi.Testing;
 using DrawnUi.Views;
@@ -45,6 +46,47 @@ public class InsertThenScrollTests
             Settle(host);
 
         Assert.True(list.LastVisibleIndex == items.Count - 1, $"{list.FirstVisibleIndex}..{list.LastVisibleIndex} offset {scroll.ViewportOffsetY}");
+    }
+
+    /// <summary>Rows trimmed above the visible ones: the space they took goes without another reason to draw.</summary>
+    [Theory]
+    [InlineData(MeasuringStrategy.MeasureVisible)]
+    [InlineData(MeasuringStrategy.MeasureFirst)]
+    public void Rows_removed_at_the_top_give_their_space_back_on_a_still_list(MeasuringStrategy strategy)
+    {
+        var host = new HeadlessCanvasHost(300, 400, 1f, Colors.Black);
+        var items = new ObservableRangeCollection<int>();
+        items.AddRange(Enumerable.Range(0, 200));
+        SkiaLayout list = null;
+        SkiaScroll scroll = null;
+        host.Canvas.Content = new SkiaScroll
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            Content = new SkiaStack
+            {
+                MeasureItemsStrategy = strategy,
+                Spacing = 2,
+                ItemTemplate = new DataTemplate(() => new SkiaLayer { HeightRequest = 40, }),
+                ItemsSource = items,
+            }.Assign(out list),
+        }.Assign(out scroll);
+        for (var i = 0; i < 12 && list.LastMeasuredIndex < 120; i++)
+            Settle(host);
+        scroll.ScrollToIndex(100, false);
+        for (var i = 0; i < 12 && list.FirstVisibleIndex < 95; i++)
+            Settle(host);
+        Assert.True(list.FirstVisibleIndex >= 95, $"first {list.FirstVisibleIndex}");
+
+        items.RemoveRange(items.Take(50).ToList());
+        Settle(host);
+        Settle(host);
+        Assert.False(list.HeadRemoveInFlight, "the space is not given back");
+
+        scroll.ScrollToIndex(120, false);
+        for (var i = 0; i < 12 && list.FirstVisibleIndex < 115; i++)
+            Settle(host);
+        Assert.True(list.FirstVisibleIndex >= 115, $"jump: first {list.FirstVisibleIndex}");
     }
 
     /// <summary>Frames as an app draws them: only when asked for.</summary>

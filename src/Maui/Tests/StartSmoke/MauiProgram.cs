@@ -21,6 +21,8 @@ public class App : Application
         Content = new Canvas
         {
             RenderingMode = RenderingModeType.Accelerated,
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
             Content = new SkiaLabel("UseDrawnUi() without settings")
             {
                 FontSize = 24,

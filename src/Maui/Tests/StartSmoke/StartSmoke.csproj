@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <!-- A Mac Catalyst app that calls UseDrawnUi() without settings: it must stay open once its window is in front.
          Check: start-check.swift beside this file. In the background the window never becomes the main one,
-         so a start there proves nothing. -->
+         so a start there proves nothing.
+         To test a package: DrawnUi.Maui as PackageReference, with a direct one to Microsoft.Maui.Controls (NU1605 without). -->
     <PropertyGroup>
         <TargetFrameworks>net10.0-maccatalyst;net11.0-maccatalyst</TargetFrameworks>
         <OutputType>Exe</OutputType>
