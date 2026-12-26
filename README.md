@@ -96,7 +96,11 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.16
+## What's New 1.10.9.18
+
+  * Mac Catalyst: UseDrawnUi() works without startup settings
+
+### 1.10.9.16
 
   * Shell: pages, popups and modals get OnAppearing, OnAppeared, OnDisappearing, OnDisappeared and OnRemoved; quick tab changes always end on the tab you picked. See [Page lifecycle](https://drawnui.net/articles/page-lifecycle.html)
   * Images: a failed load is tried again with RetryLoading (default 1; 0 turns it off; -1 keeps trying until the source changes), waiting 1 s, 4 s, then 15 s. Images showing the same address share one timer, and on MAUI apps, failed images load again when the network comes back. See [Image loading and retry](https://drawnui.net/articles/images-retry.html)
