@@ -53,14 +53,26 @@ public class PathShapeClipTests
         using var host = new HeadlessCanvasHost((int)(220 * scale), (int)(180 * scale), scale, Colors.Black);
         host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = { shape } };
         host.AdvanceFrames(5);
-        for (var i = 0; i < 100 && host.NonBackgroundFraction(Colors.Black) < 0.001; i++)
+        if (cache == SkiaCacheType.ImageDoubleBuffered)
         {
-            Thread.Sleep(20); // a double-buffered picture is baked on a worker thread
-            host.AdvanceFrames(3);
+            // baked on a worker thread, a gray placeholder stands in until then
+            for (var i = 0; i < 100 && !IsRed(host); i++)
+            {
+                Thread.Sleep(20);
+                host.AdvanceFrames(3);
+            }
         }
 
         using var image = host.Snapshot();
         return SKBitmap.FromImage(image);
+    }
+
+    static bool IsRed(HeadlessCanvasHost host)
+    {
+        using var image = host.Snapshot();
+        using var bitmap = SKBitmap.FromImage(image);
+        var middle = bitmap.GetPixel(bitmap.Width / 2, bitmap.Height / 2);
+        return middle.Red > 200 && middle.Green < 50;
     }
 
     [Theory]
