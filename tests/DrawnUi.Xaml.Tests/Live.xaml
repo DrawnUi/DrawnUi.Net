@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<draw:SkiaLayout
+    x:Class="Sample.Live"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:local="clr-namespace:Sample"
+    Tag="root"
+    x:DataType="local:Model"
+    BackgroundColor="{DynamicResource Page}">
+
+    <draw:SkiaLabel x:Name="Theme" Text="t" TextColor="{AppThemeBinding Light=Red, Dark=Blue}" />
+    <draw:SkiaLabel x:Name="Resource" Text="{DynamicResource Missing}" TextColor="{DynamicResource Page}" />
+    <draw:SkiaLabel x:Name="Styled" Style="{StaticResource Themed}" />
+    <draw:SkiaLabel x:Name="StyledOwn" Style="{StaticResource Themed}" Text="own" TextColor="White" />
+    <draw:SkiaLabel x:Name="StyledChild" Style="{StaticResource ThemedChild}" />
+    <draw:SkiaLabel x:Name="States" Style="{StaticResource Stateful}" Text="s" TextColor="White" />
+    <draw:SkiaLabel x:Name="StatesTwin" Style="{StaticResource Stateful}" Text="s" TextColor="White" />
+
+    <draw:SkiaLabel x:Name="Own" Opacity="0.8" Text="s">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="Common">
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Property="FontSize" Value="20" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                    <VisualState.Setters>
+                        <Setter Property="Opacity" Value="0.2" />
+                        <Setter Property="Text" Value="{Binding Speed, StringFormat='{0}!'}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+    </draw:SkiaLabel>
+
+    <draw:SkiaLayout x:Name="Panel" Tag="panel">
+        <draw:SkiaLabel
+            x:Name="Ancestor"
+            Text="{Binding Source={RelativeSource AncestorType={x:Type draw:SkiaLayout}}, Path=Tag}" />
+        <draw:SkiaLabel
+            x:Name="Second"
+            Text="{Binding Source={RelativeSource Mode=FindAncestor, AncestorType={x:Type draw:SkiaLayout}, AncestorLevel=2}, Path=Tag}" />
+        <draw:SkiaLabel
+            x:Name="Context"
+            Text="{Binding Source={RelativeSource AncestorType={x:Type local:Model}}, Path=Speed}" />
+        <draw:SkiaLabel x:Name="Triggered" Text="a" TextColor="White">
+            <draw:SkiaControl.Triggers>
+                <DataTrigger Binding="{Binding Ready}" TargetType="draw:SkiaLabel" Value="True">
+                    <Setter Property="TextColor" Value="{AppThemeBinding Light=Red, Dark=Blue}" />
+                    <Setter Property="Text" Value="{Binding Speed}" />
+                </DataTrigger>
+            </draw:SkiaControl.Triggers>
+        </draw:SkiaLabel>
+    </draw:SkiaLayout>
+</draw:SkiaLayout>

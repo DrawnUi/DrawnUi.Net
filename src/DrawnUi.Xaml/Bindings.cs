@@ -31,6 +31,14 @@ public abstract class BindingBase
 
     /// <summary>The objects along the path with the property that is read from each.</summary>
     internal abstract IEnumerable<(object Part, string Property)> Parts(object source);
+
+    /// <summary>True when the value comes from the BindingContext of the target.</summary>
+    internal virtual bool FollowsContext => Source == null;
+
+    /// <summary>Called once per target for values the whole app shares.</summary>
+    internal virtual void Watch(BindingExpression expression)
+    {
+    }
 }
 
 /// <summary>What {Binding} with x:DataType becomes: typed getter and setter, no reflection.</summary>
@@ -207,10 +215,39 @@ public sealed class RelativeBindingSource(RelativeBindingSourceMode mode, Type a
 
     public int AncestorLevel { get; } = ancestorLevel;
 
-    // ponytail: ancestors are looked up nowhere yet; walk SkiaControl.Parent and follow ParentChanged when a screen needs it
-    internal object Resolve(BindableObject target) => Mode == RelativeBindingSourceMode.Self
-        ? target
-        : throw new NotSupportedException($"RelativeSource {Mode} is not supported.");
+    /// <param name="passed">Takes every control passed on the way up: a change of its parent or context may change the source.</param>
+    internal object Resolve(BindableObject target, List<BindableObject> passed)
+    {
+        if (Mode == RelativeBindingSourceMode.Self)
+            return target;
+
+        if (Mode == RelativeBindingSourceMode.TemplatedParent)
+            throw new NotSupportedException("RelativeSource TemplatedParent is not supported: drawn controls have no ControlTemplate.");
+
+        if (AncestorType == null)
+            throw new InvalidOperationException($"RelativeSource {Mode} needs an AncestorType.");
+
+        var level = 0;
+        var parent = ParentOf(target);
+        while (parent != null)
+        {
+            passed.Add(parent);
+            var found = Mode == RelativeBindingSourceMode.FindAncestor ? parent : parent.BindingContext;
+            if (AncestorType.IsInstanceOfType(found) && ++level >= AncestorLevel)
+                return found;
+
+            parent = ParentOf(parent);
+        }
+
+        return null;
+    }
+
+    static BindableObject ParentOf(BindableObject item) => item switch
+    {
+        SkiaControl control => control.Parent as BindableObject,
+        SkiaEffect effect => effect.Parent,
+        _ => null
+    };
 }
 
 public sealed class AppThemeBinding : BindingBase
@@ -220,6 +257,10 @@ public sealed class AppThemeBinding : BindingBase
     public object Dark { get; set; }
 
     public object Default { get; set; }
+
+    internal override bool FollowsContext => false;
+
+    internal override void Watch(BindingExpression expression) => Application.ThemeFollowers.Add(expression);
 
     public object Current => (Application.Current?.RequestedTheme == AppTheme.Dark ? Dark : Light) ?? Default;
 
@@ -254,6 +295,8 @@ public static class BindingExtensions
     public static void SetBinding(this BindableObject target, BindableProperty property, BindingBase binding)
     {
         target.RemoveBinding(property);
+        if (target is SkiaControl)
+            target.RemoveBinding(LiveSetter.StandIn(property)); // the control's own binding beats the one of its style
 
         var mode = binding.Mode != BindingMode.Default ? binding.Mode : TwoWay.Contains(property) ? BindingMode.TwoWay : BindingMode.OneWay;
         Active.GetOrCreateValue(target)[property] = new BindingExpression(target, binding, mode, property.ReturnType,
@@ -263,6 +306,22 @@ public static class BindingExtensions
     public static void SetBinding(this BindableObject target, BindableProperty property, string path, BindingMode mode = BindingMode.Default,
         IValueConverter converter = null, string stringFormat = null)
         => target.SetBinding(property, new Binding(path, mode, converter, null, stringFormat));
+
+    /// <summary>Connects a binding from a style. False when it is at work already or the control has its own.</summary>
+    internal static bool ConnectStyled(this SkiaControl target, BindableProperty standIn, BindableProperty property, BindingBase binding)
+    {
+        if (Active.TryGetValue(target, out var expressions)
+            && (expressions.ContainsKey(property) || (expressions.TryGetValue(standIn, out var current) && ReferenceEquals(current.Binding, binding))))
+            return false;
+
+        target.RemoveBinding(standIn);
+        Active.GetOrCreateValue(target)[standIn] = new BindingExpression(target, binding, BindingMode.OneWay, property.ReturnType,
+            value => LiveSetter.Set(target, property, value), property);
+        return true;
+    }
+
+    internal static BindingBase GetBinding(this BindableObject target, BindableProperty property)
+        => Active.TryGetValue(target, out var expressions) && expressions.TryGetValue(property, out var expression) ? expression.Binding : null;
 
     public static void RemoveBinding(this BindableObject target, BindableProperty property)
     {
@@ -281,6 +340,7 @@ sealed class BindingExpression : IDisposable
     readonly Action<object> _apply;
     readonly BindableProperty _property;
     readonly List<Subscription> _subscriptions = new();
+    List<BindableObject> _ancestors;
     object _source;
     bool _busy;
 
@@ -288,14 +348,68 @@ sealed class BindingExpression : IDisposable
     public BindingExpression(BindableObject target, BindingBase binding, BindingMode mode, Type type, Action<object> apply, BindableProperty property = null)
     {
         (_target, _binding, _mode, _type, _apply, _property) = (target, binding, mode, type, apply, property);
-        _target.PropertyChanged += OnTargetChanged;
+
+        // a value nobody on the target can change needs no look at the target's changes
+        if (_binding.FollowsContext || SeeksAncestor || _mode is BindingMode.TwoWay or BindingMode.OneWayToSource)
+            _target.PropertyChanged += OnTargetChanged;
+
+        _binding.Watch(this);
         Connect();
     }
 
+    public BindingBase Binding => _binding;
+
+    public bool Disposed { get; private set; }
+
+    bool SeeksAncestor => _binding.Source is RelativeBindingSource { Mode: not RelativeBindingSourceMode.Self };
+
     public void Dispose()
     {
+        Disposed = true;
         _target.PropertyChanged -= OnTargetChanged;
         Unsubscribe(0);
+        LeaveAncestors();
+    }
+
+    /// <summary>The theme or a resource changed.</summary>
+    public void Changed() => Refresh();
+
+    object FindSource(RelativeBindingSource relative)
+    {
+        LeaveAncestors();
+        var passed = new List<BindableObject>();
+        var source = relative.Resolve(_target, passed);
+        if (passed.Count > 0)
+        {
+            _ancestors = passed;
+            foreach (var ancestor in passed)
+                ancestor.PropertyChanged += OnAncestorChanged;
+        }
+
+        return source;
+    }
+
+    void LeaveAncestors()
+    {
+        if (_ancestors == null)
+            return;
+
+        foreach (var ancestor in _ancestors)
+            ancestor.PropertyChanged -= OnAncestorChanged;
+
+        _ancestors = null;
+    }
+
+    void OnAncestorChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(SkiaControl.Parent) or nameof(BindableObject.BindingContext))
+            Seek();
+    }
+
+    void Seek()
+    {
+        if (!ReferenceEquals(FindSource((RelativeBindingSource)_binding.Source), _source))
+            Connect();
     }
 
     void Connect()
@@ -303,7 +417,7 @@ sealed class BindingExpression : IDisposable
         _source = _binding.Source switch
         {
             null => _target.BindingContext,
-            RelativeBindingSource relative => relative.Resolve(_target),
+            RelativeBindingSource relative => FindSource(relative),
             var source => source
         };
 
@@ -311,15 +425,19 @@ sealed class BindingExpression : IDisposable
 
         if (_mode == BindingMode.OneWayToSource)
             WriteSource();
-        else if (_source != null || _binding.Source != null || _binding is AppThemeBinding || _binding.FallbackValue != null)
+        else if (_source != null || (_binding.Source != null && !SeeksAncestor) || !_binding.FollowsContext && _binding.Source == null || _binding.FallbackValue != null)
             Refresh();
     }
 
     void OnTargetChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(BindableObject.BindingContext))
+        if (e.PropertyName == nameof(SkiaControl.Parent) && SeeksAncestor)
         {
-            if (_binding.Source == null && !ReferenceEquals(_source, _target.BindingContext))
+            Seek();
+        }
+        else if (e.PropertyName == nameof(BindableObject.BindingContext))
+        {
+            if (_binding.FollowsContext && !ReferenceEquals(_source, _target.BindingContext))
                 Connect();
         }
         else if (_property != null && e.PropertyName == _property.PropertyName && !_busy && _mode is BindingMode.TwoWay or BindingMode.OneWayToSource)
@@ -351,6 +469,8 @@ sealed class BindingExpression : IDisposable
     void Refresh()
     {
         var found = _binding.TryRead(_source, out var value);
+        if (!found && _binding is DynamicResource)
+            return;
 
         if (found && _binding.Converter != null)
             value = _binding.Converter.Convert(value, _type, _binding.ConverterParameter, CultureInfo.CurrentUICulture);

@@ -10,6 +10,11 @@ public enum AppTheme
     Dark
 }
 
+public sealed class AppThemeChangedEventArgs(AppTheme requestedTheme) : EventArgs
+{
+    public AppTheme RequestedTheme { get; } = requestedTheme;
+}
+
 public interface IDispatcher
 {
     bool Dispatch(Action action);
@@ -61,12 +66,49 @@ public class Application : BindableObject
 
     public static Application Current { get; set; }
 
-    public ResourceDictionary Resources { get; set; } = new();
+    ResourceDictionary _resources = new();
 
-    // ponytail: read once by each AppThemeBinding when it is applied; raise a change here when an app switches theme live
-    public AppTheme UserAppTheme { get; set; } = AppTheme.Unspecified;
+    public ResourceDictionary Resources
+    {
+        get => _resources;
+        set
+        {
+            _resources = value;
+            DynamicResource.Changed(null);
+        }
+    }
+
+    internal static Watchers ThemeFollowers { get; } = new();
+
+    AppTheme _userAppTheme = AppTheme.Unspecified;
+
+    /// <summary>The theme the app chose itself; Unspecified follows the host. Every AppThemeBinding follows it live.</summary>
+    public AppTheme UserAppTheme
+    {
+        get => _userAppTheme;
+        set
+        {
+            var old = RequestedTheme;
+            _userAppTheme = value;
+            OnPropertyChanged();
+            ReportTheme(old);
+        }
+    }
 
     public AppTheme RequestedTheme => UserAppTheme == AppTheme.Unspecified ? HostTheme : UserAppTheme;
+
+    /// <summary>Raised after the theme changed, with the new one.</summary>
+    public event EventHandler<AppThemeChangedEventArgs> RequestedThemeChanged;
+
+    void ReportTheme(AppTheme old)
+    {
+        if (RequestedTheme == old)
+            return;
+
+        OnPropertyChanged(nameof(RequestedTheme));
+        ThemeFollowers.Notify();
+        RequestedThemeChanged?.Invoke(this, new AppThemeChangedEventArgs(RequestedTheme));
+    }
 
 #if WINUI
 
@@ -78,9 +120,28 @@ public class Application : BindableObject
 #elif WPF
 
     // WPF names no theme of its own: the app theme chosen in Windows, as the canvas reads it
-    AppTheme HostTheme { get; } = DrawnUi.Views.DrawnView.ReadWindowsSystemTheme() == DrawnUi.Views.SystemTheme.Dark
+    AppTheme HostTheme { get; set; } = ReadHostTheme();
+
+    static AppTheme ReadHostTheme() => DrawnUi.Views.DrawnView.ReadWindowsSystemTheme() == DrawnUi.Views.SystemTheme.Dark
         ? AppTheme.Dark
         : AppTheme.Light;
+
+    // raised by Windows on a thread of its own
+    static void OnWindowsSettingsChanged(object sender, Microsoft.Win32.UserPreferenceChangedEventArgs e)
+    {
+        var theme = ReadHostTheme();
+        if (Current is not { } app || app.HostTheme == theme)
+            return;
+
+        app.Dispatcher.Dispatch(() =>
+        {
+            var old = app.RequestedTheme;
+            app.HostTheme = theme;
+            app.ReportTheme(old);
+        });
+    }
+
+    static Application() => Microsoft.Win32.SystemEvents.UserPreferenceChanged += OnWindowsSettingsChanged;
 
 #else
 

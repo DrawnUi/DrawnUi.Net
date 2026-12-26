@@ -21,12 +21,15 @@
     <Compile Include="..\DrawnUi.Xaml\Application.cs" Link="Application.cs" />
     <Compile Include="..\DrawnUi.Xaml\Attributes.cs" Link="Attributes.cs" />
     <Compile Include="..\DrawnUi.Xaml\Bindings.cs" Link="Bindings.cs" />
+    <Compile Include="..\DrawnUi.Xaml\DynamicResources.cs" Link="DynamicResources.cs" />
+    <Compile Include="..\DrawnUi.Xaml\LiveValues.cs" Link="LiveValues.cs" />
     <Compile Include="..\DrawnUi.Xaml\MarkupExtensions.cs" Link="MarkupExtensions.cs" />
     <Compile Include="..\DrawnUi.Xaml\PlainProperties.cs" Link="PlainProperties.cs" />
     <Compile Include="..\DrawnUi.Xaml\ResourceExtensions.cs" Link="ResourceExtensions.cs" />
     <Compile Include="..\DrawnUi.Xaml\Resources.cs" Link="Resources.cs" />
     <Compile Include="..\DrawnUi.Xaml\Services.cs" Link="Services.cs" />
     <Compile Include="..\DrawnUi.Xaml\Triggers.cs" Link="Triggers.cs" />
+    <Compile Include="..\DrawnUi.Xaml\VisualStates.cs" Link="VisualStates.cs" />
     <Compile Include="..\DrawnUi.Xaml\XamlValue.cs" Link="XamlValue.cs" />
   </ItemGroup>
 

@@ -30,6 +30,8 @@ public static class PlainProperties
 
     public static bool GetIsEnabled(BindableObject view) => (bool)view.GetValue(IsEnabledProperty);
 
+    public static void SetIsEnabled(BindableObject view, bool value) => view.SetValue(IsEnabledProperty, value);
+
     public static bool GetIsVisible(BindableObject view) => ((View)view).IsVisible;
 
     public static IList<TriggerBase> GetTriggers(BindableObject view) => (IList<TriggerBase>)view.GetValue(TriggersProperty);

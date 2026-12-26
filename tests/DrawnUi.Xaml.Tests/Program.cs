@@ -123,6 +123,29 @@ public partial class Screen : SkiaGrid
     public TapShape TapShape => Button;
 }
 
+public partial class Live : SkiaLayout
+{
+    public Live() => InitializeComponent();
+
+    public SkiaLabel this[string name] => name switch
+    {
+        nameof(Theme) => Theme,
+        nameof(Resource) => Resource,
+        nameof(Styled) => Styled,
+        nameof(StyledOwn) => StyledOwn,
+        nameof(StyledChild) => StyledChild,
+        nameof(States) => States,
+        nameof(StatesTwin) => StatesTwin,
+        nameof(Own) => Own,
+        nameof(Ancestor) => Ancestor,
+        nameof(Second) => Second,
+        nameof(Context) => Context,
+        _ => Triggered
+    };
+
+    public SkiaLayout Inner => Panel;
+}
+
 static class Program
 {
     static int _failed;
@@ -134,6 +157,132 @@ static class Program
             _failed++;
         static object Show(object value) => value is Color color ? color.ToHexRgba() : value;
         Console.WriteLine($"{(ok ? "ok  " : "FAIL")} {what}: {Show(actual)}{(ok ? "" : $", expected {Show(expected)}")}");
+    }
+
+    static void LiveValues(App app)
+    {
+        var page = Color.Parse("#101010");
+        app.UserAppTheme = AppTheme.Light;
+        var live = new Live();
+        var model = new Model();
+
+        void Share(SkiaLayout layout)
+        {
+            layout.BindingContext = model;
+            foreach (var child in layout.Views)
+            {
+                child.BindingContext = model;
+                if (child is SkiaLayout inner)
+                    Share(inner);
+            }
+        }
+
+        Share(live);
+
+        Check("theme", live["Theme"].TextColor, Colors.Red);
+        Check("theme in a style", live["Styled"].TextColor, Colors.Red);
+        Check("theme in a trigger", live["Triggered"].TextColor, Colors.Red);
+        app.UserAppTheme = AppTheme.Dark;
+        Check("theme live", live["Theme"].TextColor, Colors.Blue);
+        Check("theme live in a style", live["Styled"].TextColor, Colors.Blue);
+        Check("theme live in a trigger", live["Triggered"].TextColor, Colors.Blue);
+        Check("own value beats the style's theme", live["StyledOwn"].TextColor, Colors.White);
+        Check("derived style beats the base theme", live["StyledChild"].TextColor, Colors.Green);
+
+        Check("dynamic resource", live["Resource"].TextColor, page);
+        Check("dynamic resource on the root", live.BackgroundColor, page);
+        Check("dynamic resource in a style", live["Styled"].BackgroundColor, page);
+        app.Resources["Page"] = Colors.Pink;
+        Check("dynamic resource live", live["Resource"].TextColor, Colors.Pink);
+        Check("dynamic resource live in a style", live["Styled"].BackgroundColor, Colors.Pink);
+        Check("dynamic resource live in a state", live["States"].TextColor, Colors.Pink);
+        app.Resources.Remove("Page");
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            ["Page"] = Colors.Orange,
+            ["Missing"] = "found",
+        });
+        Check("merged dictionary live", live["Resource"].TextColor, Colors.Orange);
+        Check("resource that came later", live["Resource"].Text, "found");
+
+        Check("binding in a style", live["Styled"].Text, "100");
+        model.Speed = 7;
+        Check("binding in a style live", live["Styled"].Text, "7");
+        model.Speed = 8;
+        Check("binding in a style again", live["Styled"].Text, "8");
+        Check("own value beats the style's binding", live["StyledOwn"].Text, "own");
+        Check("binding in a trigger live", live["Triggered"].Text, "8");
+        Check("binding of a base style", live["StyledChild"].Text, "8");
+
+        Check("state trigger over the own value", live["States"].TextColor, Colors.Orange);
+        model.Speed = 7;
+        model.Ready = false;
+        Check("plain property from a style's binding", live["Styled"].IsVisible, false);
+        Check("trigger left, own value back", live["Triggered"].TextColor, Colors.White);
+        Check("trigger left, own text back", live["Triggered"].Text, "a");
+        Check("compare state trigger", live["States"].TextColor, Colors.Yellow);
+        model.Speed = 9;
+        Check("no state, own value back", live["States"].TextColor, Colors.White);
+
+        Check("normal state", live["States"].Opacity, 0.9);
+        PlainProperties.SetIsEnabled(live["States"], false);
+        Check("disabled state from a style", live["States"].Opacity, 0.3);
+        Check("each control has its own state", live["StatesTwin"].Opacity, 0.9);
+        PlainProperties.SetIsEnabled(live["States"], true);
+        Check("normal state again", live["States"].Opacity, 0.9);
+
+        Check("own normal state", live["Own"].FontSize, 20.0);
+        Check("go to a state", VisualStateManager.GoToState(live["Own"], "Selected"), true);
+        Check("state value", live["Own"].Opacity, 0.2);
+        Check("binding in a state", live["Own"].Text, "9!");
+        model.Speed = 10;
+        Check("binding in a state live", live["Own"].Text, "10!");
+        Check("unknown state", VisualStateManager.GoToState(live["Own"], "Nope"), false);
+        VisualStateManager.GoToState(live["Own"], "Normal");
+        Check("left the state", live["Own"].Opacity, 0.8);
+        Check("left the state's binding", live["Own"].Text, "s");
+
+        Check("ancestor", live["Ancestor"].Text, "panel");
+        Check("second ancestor", live["Second"].Text, "root");
+        Check("ancestor's context", live["Context"].Text, "10");
+        model.Speed = 11;
+        Check("ancestor's context live", live["Context"].Text, "11");
+        var other = new SkiaLayout
+        {
+            Tag = "other",
+        };
+        live.RemoveSubView(live.Inner);
+        other.AddSubView(live.Inner);
+        Check("ancestor followed after a move", live["Second"].Text, "other");
+
+        var label = live["Styled"];
+        model.Ready = true;
+        label.Style = (Style)app.Resources["ThemedChild"];
+        app.UserAppTheme = AppTheme.Light;
+        Check("the old style's theme stopped", label.TextColor, Colors.Green);
+        label.Style = (Style)app.Resources["Themed"];
+        Check("and is back with the style", label.TextColor, Colors.Red);
+        label.TextColor = Colors.Black;
+        app.UserAppTheme = AppTheme.Dark;
+        Check("a value set in code stays", label.TextColor, Colors.Black);
+
+        Check("closed screens are freed", Freed(), true);
+        app.UserAppTheme = AppTheme.Unspecified;
+    }
+
+    static bool Freed()
+    {
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static WeakReference Make() => new(new Live());
+
+        var screen = Make();
+        for (var i = 0; i < 5 && screen.IsAlive; i++)
+        {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+
+        return !screen.IsAlive;
     }
 
     static int Main()
@@ -210,6 +359,8 @@ static class Program
         Check("tap runs the command", model.Taps, 1);
         Check("a command makes a button", screen.TapShape.AccessibilityCanInteract, true);
         Check("no command, no button", screen.TitleLabel.AccessibilityCanInteract, false);
+
+        LiveValues(app);
 
         Console.WriteLine(_failed == 0 ? "all passed" : $"{_failed} failed");
         return _failed;

@@ -97,10 +97,10 @@ PATCHES = {
     "Visitors/SetPropertiesVisitor.cs": [
         (".LoadTemplate = () =>", ".CreateContent = () =>"),
     ],
-    # a style's value can be an AppThemeBinding, the web Setter takes plain values
+    # a style's value can be a binding, a dynamic resource or a theme value: the engine's Setter takes plain ones
     "SetterValueProvider.cs": [
-        ("Value = {lvalue.ValueAccessor}}}", "Value = global::DrawnUi.Xaml.XamlValue.ForSetter({lvalue.ValueAccessor}, {bpName})}}"),
-        ("Value = {variable.ValueAccessor}}}", "Value = global::DrawnUi.Xaml.XamlValue.ForSetter({variable.ValueAccessor}, {bpName})}}"),
+        ("Property = {bpName}, Value = {lvalue.ValueAccessor}}}", "Property = global::DrawnUi.Xaml.XamlValue.SetterProperty({bpName}, {lvalue.ValueAccessor}), Value = global::DrawnUi.Xaml.XamlValue.ForSetter({lvalue.ValueAccessor}, {bpName})}}"),
+        ("Property = {bpName}, Value = {variable.ValueAccessor}}}", "Property = global::DrawnUi.Xaml.XamlValue.SetterProperty({bpName}, {variable.ValueAccessor}), Value = global::DrawnUi.Xaml.XamlValue.ForSetter({variable.ValueAccessor}, {bpName})}}"),
     ],
     # properties that are plain CLR ones on the web (IsVisible...) are bindable through DrawnUi.Xaml.PlainProperties
     "ITypeSymbolExtensions.Maui.cs": [
@@ -115,6 +115,8 @@ PATCHES = {
         ("f.IsPublic() && f.IsStatic && f.IsReadOnly && ", "f.DeclaredAccessibility == Accessibility.Public && f.IsStatic && "),
     ],
     "SetPropertyHelpers.cs": [
+        # an extension method, controls have no such interface
+        ("((global::DrawnUi.Xaml.IDynamicResourceHandler){parentVar.ValueAccessor}).SetDynamicResource(", "{parentVar.ValueAccessor}.SetDynamicResource("),
         ("\t\tif (bpFieldSymbol != null)\n\t\t{\n\t\t\t// Normal BP case", "\t\t// a plain value goes straight to the CLR property\n\t\tif (PlainProperties.IsPlain(bpFieldSymbol) && node is ValueNode)\n\t\t\treturn false;\n\n\t\tif (bpFieldSymbol != null)\n\t\t{\n\t\t\t// Normal BP case"),
     ],
     "Visitors/SetNamescopesAndRegisterNames.cs": [

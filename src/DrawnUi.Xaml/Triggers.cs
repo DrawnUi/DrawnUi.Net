@@ -16,7 +16,7 @@ public sealed class DataTrigger([Parameter("TargetType")] Type targetType) : Tri
     public IList<Setter> Setters { get; } = new List<Setter>();
 
     internal bool Matches(object bound)
-        => Equals(bound, Value) || (bound != null && XamlValue.TryConvert(Value, bound.GetType(), out var converted) && Equals(bound, converted));
+        => XamlValue.Matches(bound, Value);
 }
 
 /// <summary>
@@ -26,21 +26,7 @@ public sealed class DataTrigger([Parameter("TargetType")] Type targetType) : Tri
 public sealed class TriggerCollection(BindableObject owner) : Collection<TriggerBase>
 {
     readonly HashSet<DataTrigger> _active = new();
-    readonly Dictionary<BindableProperty, object> _held = new();
     readonly List<BindingExpression> _conditions = new();
-
-    /// <summary>Keeps a value written by a binding for later when a trigger owns the property now.</summary>
-    internal static bool Hold(BindableObject target, BindableProperty property, object value)
-    {
-        // reading Triggers would create the collection for every bound control
-        if (!Owners.TryGetValue(target, out var triggers) || !triggers._held.ContainsKey(property))
-            return false;
-
-        triggers._held[property] = value;
-        return true;
-    }
-
-    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BindableObject, TriggerCollection> Owners = new();
 
     protected override void InsertItem(int index, TriggerBase item)
     {
@@ -51,7 +37,7 @@ public sealed class TriggerCollection(BindableObject owner) : Collection<Trigger
             throw new InvalidOperationException($"A trigger for {trigger.TargetType.Name} is set on {owner.GetType().Name}.");
 
         base.InsertItem(index, item);
-        Owners.AddOrUpdate(owner, this);
+        Overrides.Of(owner).Triggers = Winner;
         _conditions.Add(new BindingExpression(owner, trigger.Binding, BindingMode.OneWay, typeof(object), bound => Update(trigger, trigger.Matches(bound))));
     }
 
@@ -61,28 +47,77 @@ public sealed class TriggerCollection(BindableObject owner) : Collection<Trigger
             return;
 
         foreach (var setter in trigger.Setters)
-            Apply(setter.Property);
+            Overrides.Of(owner).Apply(LiveSetter.Real(setter.Property));
     }
 
-    void Apply(BindableProperty property)
+    Setter Winner(BindableProperty property)
     {
         Setter winner = null;
         foreach (var item in this)
             if (item is DataTrigger trigger && _active.Contains(trigger))
-                winner = trigger.Setters.LastOrDefault(setter => setter.Property == property) ?? winner;
+                winner = trigger.Setters.LastOrDefault(setter => LiveSetter.Real(setter.Property) == property) ?? winner;
+        return winner;
+    }
+}
 
-        object value;
-        if (winner != null)
+/// <summary>
+/// What triggers and visual states put over the values of one control. The value underneath waits and comes back.
+/// </summary>
+sealed class Overrides(BindableObject owner)
+{
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BindableObject, Overrides> Owners = new();
+
+    readonly Dictionary<BindableProperty, object> _held = new();
+    readonly Dictionary<BindableProperty, (Setter Setter, BindingExpression Live)> _live = new();
+
+    /// <summary>The trigger setter that wins for a property, null for none.</summary>
+    public Func<BindableProperty, Setter> Triggers { get; set; }
+
+    /// <summary>The visual state setter that wins for a property: it beats the triggers, as on MAUI.</summary>
+    public Func<BindableProperty, Setter> States { get; set; }
+
+    public static Overrides Of(BindableObject owner) => Owners.GetValue(owner, static target => new Overrides(target));
+
+    /// <summary>Keeps a value written by a binding for later when a trigger or a state owns the property now.</summary>
+    public static bool Hold(BindableObject target, BindableProperty property, object value)
+    {
+        if (!Owners.TryGetValue(target, out var overrides) || !overrides._held.ContainsKey(property))
+            return false;
+
+        overrides._held[property] = value;
+        return true;
+    }
+
+    public void Apply(BindableProperty property)
+    {
+        var winner = States?.Invoke(property) ?? Triggers?.Invoke(property);
+        if (_live.TryGetValue(property, out var live))
         {
-            if (!_held.ContainsKey(property))
-                _held[property] = PlainProperties.Read(owner, property);
-            value = winner.Value;
+            if (ReferenceEquals(live.Setter, winner))
+                return;
+
+            _live.Remove(property);
+            live.Live.Dispose();
         }
-        else if (!_held.Remove(property, out value))
+
+        if (winner == null)
         {
+            if (_held.Remove(property, out var value))
+                Write(property, value);
             return;
         }
 
+        if (!_held.ContainsKey(property))
+            _held[property] = PlainProperties.Read(owner, property);
+
+        if (winner.Value is BindingBase binding)
+            _live[property] = (winner, new BindingExpression(owner, binding, BindingMode.OneWay, property.ReturnType, value => Write(property, value), property));
+        else
+            Write(property, winner.Value);
+    }
+
+    void Write(BindableProperty property, object value)
+    {
         if (property == SkiaControl.StyleProperty && owner is SkiaControl control)
             StyleSwitch.Apply(control, (Style)value);
         else

@@ -90,12 +90,12 @@ internal class SetterValueProvider : IKnownMarkupValueProvider
 		else if (getNodeValue != null)
 		{
 			var lvalue = getNodeValue(valueNode, bpType ?? context.Compilation.ObjectType);
-			value = $"new global::DrawnUi.Draw.Setter {{{targetsetter}Property = {bpName}, Value = global::DrawnUi.Xaml.XamlValue.ForSetter({lvalue.ValueAccessor}, {bpName})}}";
+			value = $"new global::DrawnUi.Draw.Setter {{{targetsetter}Property = global::DrawnUi.Xaml.XamlValue.SetterProperty({bpName}, {lvalue.ValueAccessor}), Value = global::DrawnUi.Xaml.XamlValue.ForSetter({lvalue.ValueAccessor}, {bpName})}}";
 			return true;
 		}
 		else if (context.Variables.TryGetValue(valueNode, out var variable))
 		{
-			value = $"new global::DrawnUi.Draw.Setter {{{targetsetter}Property = {bpName}, Value = global::DrawnUi.Xaml.XamlValue.ForSetter({variable.ValueAccessor}, {bpName})}}";
+			value = $"new global::DrawnUi.Draw.Setter {{{targetsetter}Property = global::DrawnUi.Xaml.XamlValue.SetterProperty({bpName}, {variable.ValueAccessor}), Value = global::DrawnUi.Xaml.XamlValue.ForSetter({variable.ValueAccessor}, {bpName})}}";
 			return true;
 		}
 

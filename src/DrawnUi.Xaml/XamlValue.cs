@@ -104,15 +104,19 @@ public static class XamlValue
         return true;
     }
 
-    /// <summary>Style and trigger setters hold plain values: a theme value is taken when the dictionary loads.</summary>
+    /// <summary>True when a bound value equals the one written in XAML.</summary>
+    internal static bool Matches(object bound, object value)
+        => Equals(bound, value) || (bound != null && TryConvert(value, bound.GetType(), out var converted) && Equals(bound, converted));
+
+    /// <summary>The property a setter with this value names: a stand-in for a value that changes later.</summary>
+    public static BindableProperty SetterProperty(BindableProperty property, object value)
+        => value is BindingBase ? LiveSetter.StandIn(property) : property;
+
+    /// <summary>The value of a style, trigger or visual state setter.</summary>
     public static object ForSetter(object value, BindableProperty property)
     {
-        value = value switch
-        {
-            AppThemeBinding theme => theme.Current,
-            BindingBase => throw new NotSupportedException("A Binding as the Value of a Setter is not supported."),
-            _ => value
-        };
+        if (value is BindingBase)
+            return value;
 
         return TryConvert(value, property.ReturnType, out var converted) ? converted : value;
     }
@@ -122,7 +126,7 @@ public static class XamlValue
     /// </summary>
     internal static void Set(BindableObject target, BindableProperty property, object value)
     {
-        if (!TriggerCollection.Hold(target, property, value))
+        if (!Overrides.Hold(target, property, value))
             Write(target, property, value);
     }
 

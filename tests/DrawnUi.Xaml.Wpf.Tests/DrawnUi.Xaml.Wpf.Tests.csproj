@@ -15,6 +15,7 @@
     <Using Include="DrawnUi.Xaml" />
     <Compile Include="..\DrawnUi.Xaml.Tests\Program.cs" Link="Program.cs" />
     <DrawnXaml Include="..\DrawnUi.Xaml.Tests\App.xaml" Link="App.xaml" />
+    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Live.xaml" Link="Live.xaml" />
     <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
     <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Screen.xaml" Link="Screen.xaml" />
   </ItemGroup>

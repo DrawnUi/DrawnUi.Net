@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <DrawnXaml Include="App.xaml" />
+    <DrawnXaml Include="Live.xaml" />
     <DrawnXaml Include="Resources\Colors.xaml" />
     <DrawnXaml Include="Screen.xaml" />
   </ItemGroup>

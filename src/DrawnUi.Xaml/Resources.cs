@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using DrawnUi.Draw;
 
@@ -10,6 +11,7 @@ public class ResourceDictionary : IDictionary<string, object>
 
     readonly Dictionary<string, object> _values = new(StringComparer.Ordinal);
     ResourceDictionary _source;
+    bool _followed;
 
     /// <summary>The generator's mark for the text to dictionary conversion of <see cref="Source"/>.</summary>
     public sealed class RDSourceTypeConverter : TypeConverter;
@@ -17,7 +19,58 @@ public class ResourceDictionary : IDictionary<string, object>
     [TypeConverter(typeof(RDSourceTypeConverter))]
     public Uri Source { get; set; }
 
-    public IList<ResourceDictionary> MergedDictionaries { get; } = new List<ResourceDictionary>();
+    public IList<ResourceDictionary> MergedDictionaries { get; }
+
+    public ResourceDictionary() => MergedDictionaries = new Merged(this);
+
+    /// <summary>Dynamic resources read this dictionary: their controls get its changes.</summary>
+    sealed class Merged(ResourceDictionary owner) : Collection<ResourceDictionary>
+    {
+        protected override void InsertItem(int index, ResourceDictionary item)
+        {
+            base.InsertItem(index, item);
+            owner.Changed(null);
+        }
+
+        protected override void SetItem(int index, ResourceDictionary item)
+        {
+            base.SetItem(index, item);
+            owner.Changed(null);
+        }
+
+        protected override void RemoveItem(int index)
+        {
+            base.RemoveItem(index);
+            owner.Changed(null);
+        }
+
+        protected override void ClearItems()
+        {
+            // a theme switch clears the old colors and adds the new ones: nothing to read in between
+            base.ClearItems();
+        }
+    }
+
+    void Changed(string key)
+    {
+        if (_followed)
+            DynamicResource.Changed(key);
+    }
+
+    /// <summary>Reads a value for a dynamic resource: later changes of the dictionaries looked at are reported.</summary>
+    internal bool TryGetFollowed(string key, out object value)
+    {
+        Follow();
+        return TryGetValue(key, out value);
+    }
+
+    void Follow()
+    {
+        _followed = true;
+        _source?.Follow();
+        foreach (var dictionary in MergedDictionaries)
+            dictionary.Follow();
+    }
 
     [EditorBrowsable(EditorBrowsableState.Never)]
     public void SetAndCreateSource<T>(Uri value) where T : ResourceDictionary, new()
@@ -58,6 +111,8 @@ public class ResourceDictionary : IDictionary<string, object>
                 // a control names a style with a key itself, so it also fits derived controls, as on MAUI
                 style.ApplyToDerivedTypes = true;
             }
+
+            Changed(key);
         }
     }
 
