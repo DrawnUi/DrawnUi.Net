@@ -394,8 +394,7 @@ public class SkiaShaderCarousel : SkiaCarousel
         // ignored entirely: mid-flight it works off an arbitrary finger position, and in the looped
         // virtual zone its pseudo-anchor mapping can even flip the direction. Deterministic instead:
         // a flick (velocity over the base's 100 units/s threshold) moves one slide in the flick
-        // direction, a flick against the finger's own drag takes the drag back and stays; a slow drag
-        // snaps to the nearest slide within one step of the origin.
+        // direction; a slow drag snaps to the nearest slide within one step of the origin.
         var step = SnapPoints[1] - SnapPoints[0];
         var stepAxis = IsVertical ? step.Y : step.X;
         if (stepAxis != 0)
@@ -405,8 +404,7 @@ public class SkiaShaderCarousel : SkiaCarousel
             int k;
             if (Math.Abs(vel) >= 100)
             {
-                var dragged = IsVertical ? _panningOffset.Y - _panningStartOffset.Y : _panningOffset.X - _panningStartOffset.X;
-                k = vel * dragged < 0 ? 0 : Math.Sign(vel) * Math.Sign(stepAxis);
+                k = Math.Sign(vel) * Math.Sign(stepAxis);
             }
             else
             {
