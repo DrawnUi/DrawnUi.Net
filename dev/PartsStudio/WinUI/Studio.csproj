@@ -16,7 +16,7 @@
     <Compile Include="../Shared/*.cs" />
     <EmbeddedResource Include="../Shared/*.glb;../Checks/rejected.glb" LogicalName="%(Filename)%(Extension)" />
 
-    <PackageReference Include="DrawnUi.WinUI" Version="[1.11.0.14-interaction.1]" />
-    <PackageReference Include="DrawnUi.WinUI.Add3d" Version="[1.11.0.14-interaction.1]" />
+    <PackageReference Include="DrawnUi.WinUI" Version="[1.11.0.14-interaction.2]" />
+    <PackageReference Include="DrawnUi.WinUI.Add3d" Version="[1.11.0.14-interaction.2]" />
   </ItemGroup>
 </Project>

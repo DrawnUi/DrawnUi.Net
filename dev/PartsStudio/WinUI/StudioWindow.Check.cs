@@ -89,6 +89,8 @@ public sealed partial class StudioWindow
                 await SelectCenter();
             }
             await CacheCheck.Run(Report);
+            await CacheCheck.Run(Report, 1);
+            Report("Reopened secondary window");
             Report("PASS");
         }
         catch (Exception ex) { Report("FAIL " + ex); Environment.ExitCode = 1; }

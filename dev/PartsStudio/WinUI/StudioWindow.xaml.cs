@@ -100,6 +100,7 @@ public sealed partial class StudioWindow : Window
         if (Parts.SelectedItem != null) Parts.ScrollIntoView(Parts.SelectedItem);
         Finish.IsChecked = item.Warm;
         Finish.Content = item.Catalog ? "Warm finish   + $25" : "Warm tint";
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(Finish, (string)Finish.Content);
         Price.Text = item.Catalog ? item.Price : "";
         Orbit.Value = item.Angle;
         Zoom.Value = item.Zoom * 100;
@@ -117,6 +118,7 @@ public sealed partial class StudioWindow : Window
     {
         if (active is not { } item) return;
         item.Finish(Finish.IsChecked == true);
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(Finish, (string)Finish.Content);
         Price.Text = item.Catalog ? item.Price : "";
     }
 

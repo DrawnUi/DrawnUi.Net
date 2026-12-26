@@ -11,7 +11,7 @@ namespace PartsStudio;
 // survive both immediate and delayed reattachment to a different parent.
 internal static class CacheCheck
 {
-    public static async Task Run(Action<string> report)
+    public static async Task Run(Action<string> report, int moves = 20)
     {
         var left = new Grid();
         var right = new Grid();
@@ -33,7 +33,7 @@ internal static class CacheCheck
         try
         {
             await Task.Delay(400);
-            for (int i = 0; i < 20; ++i)
+            for (int i = 0; i < moves; ++i)
             {
                 var from = i % 2 == 0 ? left : right;
                 var to = i % 2 == 0 ? right : left;
