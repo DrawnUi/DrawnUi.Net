@@ -113,6 +113,13 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 ## What's New 1.11.0.13
 
   * Mac Catalyst: UseDrawnUi() works without startup settings
+  * Content replaced on a still canvas shows at once
+  * Range slider: a drag moves only the thumb under your finger
+  * GPU caches keep drawing after the browser or the system resets graphics
+  * MAUI on Windows: a canvas keeps drawing when it moves to another place in the page
+  * Lists: ScrollToIndex reaches rows added at the top and the end in one go
+  * Controls with their own Style show every later property change
+  * WPF and OpenTK free memory of closed canvases and windows
 
 ### 1.11.0.12
 
