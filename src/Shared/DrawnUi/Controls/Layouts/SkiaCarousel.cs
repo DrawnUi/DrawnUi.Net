@@ -63,30 +63,22 @@ public class SkiaCarousel : SnappingLayout
             velocity.Y = 0;
         }
 
-        if (_releaseHome is { } home && SnapPoints.Count > 1)
+        if (ApplyLoopedLogic && _releaseHome is { } home && SnapPoints.Count > 1)
         {
-            // A finger release: one slide at most from the slide the gesture started on, which is the slide a running
-            // snap goes to when the finger caught it. A flick goes one slide its way, a slow drag to the nearest of
-            // that slide and its two neighbours. Counted from the slide nearest the release instead, a swipe that
-            // caught a snap halfway was lost. A flick against the finger's own drag takes the drag back: it stays.
-            // Looped: counted along the strip, so across the edge it is the virtual slot next to it; otherwise the
-            // first and the last slide are the ends.
+            // A finger release on a looped carousel: one slide at most from the slide the gesture started on, counted
+            // along the strip, so across the edge it is the virtual slot next to it. A flick goes one slide its way, a
+            // slow drag to the nearest of that slide and its two neighbours. Measured from the slide nearest the
+            // release instead, a drag past the middle went one slide too far or the wrong way at the wrap.
             var step = SnapPoints[1] - SnapPoints[0];
             var stepAxis = IsVertical ? step.Y : step.X;
-            var homeIndex = SnapPoints.IndexOf(home);
-            if (stepAxis != 0 && (ApplyLoopedLogic || homeIndex >= 0))
+            if (stepAxis != 0)
             {
                 var vel = IsVertical ? velocity.Y : velocity.X;
                 var moved = IsVertical ? location.Y - home.Y : location.X - home.X;
-                var dragged = IsVertical ? _panningOffset.Y - _panningStartOffset.Y : _panningOffset.X - _panningStartOffset.X;
-                var k = vel == 0
-                    ? Math.Clamp((int)Math.Round(moved / stepAxis), -1, 1)
-                    : vel * dragged < 0
-                        ? 0
-                        : Math.Sign(vel) * Math.Sign(stepAxis);
-                var target = ApplyLoopedLogic
-                    ? home + step * k
-                    : SnapPoints[Math.Clamp(homeIndex + k, 0, SnapPoints.Count - 1)];
+                var k = vel != 0
+                    ? Math.Sign(vel) * Math.Sign(stepAxis)
+                    : Math.Clamp((int)Math.Round(moved / stepAxis), -1, 1);
+                var target = home + step * k;
                 if (Vector2.Distance(location, target) >= 0.5)
                     ScrollToOffset(target, velocity, CanAnimate);
                 else

@@ -10,7 +10,7 @@ namespace DrawnUi.Net.Tests;
 
 /// <summary>
 /// SkiaShaderCarousel with slides given directly in Children: the transition blends the pictures of the two slides,
-/// looped or not. And a flick against the finger's own drag goes back to the slide the drag started on.
+/// looped or not.
 /// </summary>
 public class ShaderCarouselStaticSlidesTests
 {
@@ -122,26 +122,5 @@ public class ShaderCarouselStaticSlidesTests
         }
 
         Assert.Empty(errors);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void A_flick_back_after_a_drag_past_the_middle_returns_to_the_start(bool looped)
-    {
-        var (host, carousel, robot, _) = Create(looped, false);
-        using var __ = host;
-        carousel.SelectedIndex = 1;
-        host.AdvanceFrames(80);
-
-        robot.PointerDown(330, 150);
-        for (var x = 318f; x >= 138; x -= 12)
-            robot.PointerMoveTo(x, 150);
-        for (var x = 150f; x <= 174; x += 12)
-            robot.PointerMoveTo(x, 150, 8);
-        robot.PointerUp(8);
-        host.AdvanceFrames(120);
-        Assert.Equal(1, carousel.SelectedIndex);
-        Near(Expected[1], Middle(host));
     }
 }
