@@ -223,6 +223,39 @@ public class KeyboardListNavigationTests
         }
     }
 
+    /// <summary>
+    /// End or PageDown moves through a long list while the old row is already recycled: whatever has the focus after a
+    /// frame, which Enter would activate, is the item the key left or the one it goes to, never one passed on the way.
+    /// </summary>
+    [Theory]
+    [InlineData(InputKey.End)]
+    [InlineData(InputKey.PageDown)]
+    [InlineData(InputKey.Home)]
+    public void RecycledList_KeyOnItsWay_NoPassedItemHasTheFocus(InputKey key)
+    {
+        var (host, scroll, stack) = TemplatedList(400);
+        using var _ = host;
+        Focus(host, Cell(stack, 2));
+        host.AdvanceFrames(3);
+        if (key == InputKey.Home)
+            Press(host, InputKey.End);
+
+        var from = FocusedLabel(host);
+        Assert.True(host.Canvas.HandleKeyboardNavigation(key, false));
+        var seen = new List<string>();
+        for (var i = 0; i < 80; i++)
+        {
+            host.AdvanceFrames(1);
+            seen.Add(FocusedLabel(host));
+        }
+
+        var target = seen[^1];
+        Assert.NotNull(target);
+        Assert.NotEqual(from, target);
+        Assert.All(seen, label => Assert.True(label == null || label == from || label == target, $"{key}: {label} had the focus"));
+        AssertFocusedOnScreen(host);
+    }
+
     /// <summary>Rows added above, the focused item still on screen: the focus follows the item to its new row.</summary>
     [Fact]
     public void RecycledList_ItemsAddedAbove_TheFocusFollowsItsItem()
