@@ -166,7 +166,8 @@ public class DrawnUiElement : FrameworkElement, IDisposable
         EnsureSuperInitialized();
 
         // Copy of a selected SkiaLabel text goes to the Windows clipboard, on the UI thread.
-        Super.SetClipboardText ??= text => Dispatcher.Invoke(() => Clipboard.SetText(text));
+        var uiDispatcher = Dispatcher;
+        Super.SetClipboardText ??= text => uiDispatcher.Invoke(() => Clipboard.SetText(text));
 
         Canvas = createCanvas() ?? throw new InvalidOperationException("The canvas factory returned null");
         Canvas.Gestures = Gestures;
@@ -199,9 +200,10 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
         _superInitialized = true;
 
+        var uiDispatcher = Dispatcher;
         MainThread.Configure(
-            action => Dispatcher.BeginInvoke(action),
-            () => Dispatcher.CheckAccess());
+            action => uiDispatcher.BeginInvoke(action),
+            () => uiDispatcher.CheckAccess());
 
         AppPackageServices.EnsureInstalled(); // relative "package" paths resolve to files next to the exe
         Super.Init();
@@ -212,7 +214,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        if (_running)
+        if (_disposed || _running)
             return;
 
         _running = true;
@@ -506,6 +508,8 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
         _disposed = true;
         _running = false;
+        // Dispose may run before Unloaded, which then skips its normal detach.
+        AttachWindowMessages(false);
         Super.RemoveHotReloadListener(this);
         AttachRendering(false);
         Canvas.FrameRequested -= OnCanvasFrameRequested;
