@@ -248,6 +248,15 @@ public partial class SkiaPicker : SkiaLayout
 
         var fontSize = ResolveDouble(FontSize, BaseFontSize, style.FontSize);
         var rowHeight = Math.Max(36, Math.Ceiling(fontSize * 1.4) + 14);
+        var height = Math.Min(ListMaxHeight, options.Count * rowHeight);
+        if (canvas.PopupWindowHost == null)
+        {
+            // drawn inside the canvas: as tall as the larger side of the field leaves, so the field stays visible
+            var field = _frame.GetAccessibilityPixelRect();
+            var room = Math.Max(field.Top, canvas.DrawingRect.Bottom - field.Bottom) / RenderingScale - 6;
+            height = Math.Min(height, Math.Max(room, 3 * rowHeight));
+        }
+
         var hovered = textColor.WithAlpha(0.08f);
         var selected = textColor.WithAlpha(0.14f);
 
@@ -303,7 +312,7 @@ public partial class SkiaPicker : SkiaLayout
                 new SkiaScroll
                 {
                     HorizontalOptions = LayoutOptions.Fill,
-                    HeightRequest = Math.Min(ListMaxHeight, options.Count * rowHeight),
+                    HeightRequest = height,
                     Content = new SkiaStack
                     {
                         Spacing = 0,

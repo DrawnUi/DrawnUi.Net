@@ -275,6 +275,20 @@ public class PickerControlsTests
     }
 
     [Fact]
+    public void Picker_list_takes_the_larger_side_and_leaves_the_field_visible()
+    {
+        var (host, picker) = Dropdown(30);
+        using var _ = host;
+        picker.Margin = new Thickness(20, 300, 20, 0);
+        host.AdvanceFrames(5);
+        picker.OpenSelectionAsync();
+        host.AdvanceFrames(20);
+        var popup = host.Canvas.TopPopupWindow.GetAccessibilityPixelRect();
+        Assert.InRange(popup.Bottom, 250, picker.DrawingRect.Top);
+        Assert.InRange(popup.Top, 0, 20);
+    }
+
+    [Fact]
     public void Picker_texts_for_a_native_sheet_are_all_different()
     {
         var method = typeof(SkiaPicker).GetMethod("MakeDistinct", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
