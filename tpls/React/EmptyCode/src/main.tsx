@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Aria, Canvas, Super } from "drawnui-react";
-import { SkiaButton, SkiaLabel } from "drawnui-react/core";
+import { SkiaButton, SkiaEditor, SkiaLabel } from "drawnui-react/core";
 import MainPage from "./MainPage";
 
 // Same startup shape as DrawnUI for .NET: fonts and styles first, then the canvas.
@@ -16,7 +16,8 @@ await Super.UseDrawnUi()
   // Labels and button captions without a FontFamily draw in FontText.
   .ConfigureStyles((styles) => styles
     .AddStyle({ TargetType: SkiaLabel, ApplyToDerivedTypes: true, Setters: { FontFamily: "FontText" } })
-    .AddStyle({ TargetType: SkiaButton, ApplyToDerivedTypes: true, Setters: { FontFamily: "FontText" } }))
+    .AddStyle({ TargetType: SkiaButton, ApplyToDerivedTypes: true, Setters: { FontFamily: "FontText" } })
+    .AddStyle({ TargetType: SkiaEditor, ApplyToDerivedTypes: true, Setters: { FontFamily: "FontText" } }))
   .BuildAsync();
 
 // Screen readers: every label is read as text and every button is a button.
