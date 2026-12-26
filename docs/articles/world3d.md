@@ -381,9 +381,9 @@ The first call changes only a copy, so the picture on screen stays as it is. It 
 
 In .NET, some settings live on the control itself, such as `DisabledFeatures` or `Smaa`. Inside the method set them on `world`, and when the look is ready set them on the control.
 
-Background preparation runs on Android today. On other platforms the answer is "ready" at once, so the same code works everywhere.
+Same code works on every platform. Vulkan, Metal and most OpenGL drivers and browsers build shaders in the background. An OpenGL driver that cannot do this builds them one per frame, and a big one can hold a frame. If your app has a loading screen, prepare the looks you know you will need there.
 
-Android has one more switch, off by default: `SpecializedShaders = true` on the control, `world.specialized_shaders = true` in Rust. World3D then makes a smaller shader for each material while the scene draws. The picture stays the same, and each frame costs the GPU a little less.
+There is one more switch, off by default: `SpecializedShaders = true` on the control, `world.specialized_shaders = true` in Rust. World3D then makes a smaller shader for each material while the scene draws. The picture stays the same, and each frame costs the GPU a little less.
 
 ## Mistakes and weak devices
 
@@ -395,9 +395,9 @@ If the page needs something in that place, put a picture under the 3D control: i
 
 ## Where it runs
 
-In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
+In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan, or OpenGL ES where Vulkan is not available, and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone with Vulkan and with OpenGL ES, on a Mac, and on a real iPhone.
 
-On Android, World3D needs a Vulkan canvas (`UseVulkan = true`). Plan a 2D screen for phones that don't have one.
+On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs.
 
 ## Getting it
 

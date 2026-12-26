@@ -76,7 +76,7 @@ Add the package for your framework and head, then use the controls. There is no 
 
 | Framework | Head | Package | Draws with |
 |---|---|---|---|
-| DrawnUI for .NET | .NET MAUI: Android, iOS, Mac Catalyst, Windows | `DrawnUi.Maui.Add3d` | Vulkan on Android, Metal on iOS and Mac, ANGLE on Windows |
+| DrawnUI for .NET | .NET MAUI: Android, iOS, Mac Catalyst, Windows | `DrawnUi.Maui.Add3d` | Vulkan or OpenGL ES on Android, Metal on iOS and Mac, ANGLE on Windows |
 | | WPF | `DrawnUi.Wpf.Add3d` | ANGLE |
 | | OpenTK: Windows, Linux | `DrawnUi.OpenTk.Add3d` | OpenGL 3.3 or newer |
 | | Blazor WebAssembly | `DrawnUi.Blazor.Add3d` | WebGL2 |
