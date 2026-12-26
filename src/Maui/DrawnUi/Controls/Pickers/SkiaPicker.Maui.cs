@@ -13,21 +13,10 @@ public partial class SkiaPicker
             return null;
         }
 
-        var result = await page.DisplayActionSheet(title, cancelText, null, options.ToArray());
-        if (string.IsNullOrWhiteSpace(result) || result == cancelText)
-        {
-            return -1;
-        }
-
-        for (var index = 0; index < options.Count; index++)
-        {
-            if (string.Equals(options[index], result, StringComparison.Ordinal))
-            {
-                return index;
-            }
-        }
-
-        return -1;
+        // the sheet returns the chosen text: with two equal texts only a difference tells which one it was
+        var texts = MakeDistinct(options, cancelText);
+        var result = await page.DisplayActionSheet(title, cancelText, null, texts);
+        return Array.IndexOf(texts, result);
     }
 
     private static Page? GetCurrentPage(Page? page)

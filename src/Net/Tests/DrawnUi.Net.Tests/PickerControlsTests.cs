@@ -8,7 +8,7 @@ using Xunit;
 namespace DrawnUi.Net.Tests;
 
 /// <summary>
-/// SkiaTabsSelector, SkiaWheelPicker and SkiaSpinner do what their properties say: an index past the end selects
+/// SkiaTabsSelector, SkiaWheelPicker, SkiaSpinner and SkiaPicker do what their properties say: an index past the end selects
 /// the last tab, a tab asked for before the tabs exist is reported once, the wheel takes its colors and VisibleItems,
 /// the spinner draws its slices inside the wheel in both directions.
 /// </summary>
@@ -200,5 +200,88 @@ public class PickerControlsTests
     public void Spinner_without_items_draws_its_wheel()
     {
         Assert.Equal(SKColors.Black, SpinnerAround(0, false)[0]);
+    }
+
+    static (HeadlessCanvasHost Host, SkiaPicker Picker) Dropdown(int items, int selected = -1)
+    {
+        var host = new HeadlessCanvasHost(320, 500, 1f, Colors.White);
+        var picker = new SkiaPicker
+        {
+            Margin = new Thickness(20),
+            Items = Enumerable.Range(0, items).Select(i => $"City {i}").ToList(),
+            SelectedIndex = selected,
+        };
+        host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = { picker } };
+        host.AdvanceFrames(5);
+        return (host, picker);
+    }
+
+    static SkiaControl Option(HeadlessCanvasHost host, string text)
+    {
+        SkiaControl Find(SkiaControl root) => root.AccessibilityRole == DrawnUi.Models.Aria.RoleOption && root.AccessibilityLabel == text
+            ? root
+            : root.Views.Select(Find).FirstOrDefault(v => v != null);
+        return Find(host.Canvas.TopPopupWindow);
+    }
+
+    [Fact]
+    public void Picker_tap_opens_a_list_and_a_row_tap_selects_it()
+    {
+        var (host, picker) = Dropdown(5);
+        using var _ = host;
+        var changes = new List<int>();
+        picker.SelectedIndexChanged += (_, index) => changes.Add(index);
+        var robot = new GestureRobot(host);
+
+        robot.Tap(100, 44);
+        host.AdvanceFrames(10);
+        Assert.NotNull(host.Canvas.TopPopupWindow);
+        Assert.Equal(picker.DrawingRect.Width, host.Canvas.TopPopupWindow.DrawingRect.Width, 2.0);
+
+        var row = Option(host, "City 3").GetAccessibilityPixelRect();
+        robot.Tap(row.MidX, row.MidY);
+        host.AdvanceFrames(10);
+        Assert.Null(host.Canvas.TopPopupWindow);
+        Assert.Equal(3, picker.SelectedIndex);
+        Assert.Equal("City 3", picker.SelectedItem);
+        Assert.Equal(new[] { 3 }, changes);
+    }
+
+    [Fact]
+    public async Task Picker_closed_by_a_press_outside_keeps_its_selection()
+    {
+        var (host, picker) = Dropdown(5, 1);
+        using var _ = host;
+        var open = picker.OpenSelectionAsync();
+        host.AdvanceFrames(10);
+        new GestureRobot(host).Tap(160, 480);
+        host.AdvanceFrames(10);
+        Assert.Null(host.Canvas.TopPopupWindow);
+        Assert.False(await open.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.Equal(1, picker.SelectedIndex);
+    }
+
+    [Fact]
+    public void Picker_with_a_long_list_opens_on_the_selected_row()
+    {
+        var (host, picker) = Dropdown(60, 40);
+        using var _ = host;
+        picker.OpenSelectionAsync();
+        host.AdvanceFrames(20);
+        var popup = host.Canvas.TopPopupWindow.GetAccessibilityPixelRect();
+        var row = Option(host, "City 40").GetAccessibilityPixelRect();
+        Assert.InRange(popup.Height, 200, 330);
+        Assert.InRange(row.MidY, popup.Top, popup.Bottom);
+    }
+
+    [Fact]
+    public void Picker_texts_for_a_native_sheet_are_all_different()
+    {
+        var method = typeof(SkiaPicker).GetMethod("MakeDistinct", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        var texts = (string[])method.Invoke(null, [new[] { "Springfield", "Paris", "Springfield", "Cancel", "Springfield" }, "Cancel"]);
+        Assert.Equal(5, texts.Append("Cancel").Distinct().Count() - 1);
+        Assert.Equal("Springfield", texts[0]);
+        Assert.Equal("Springfield", texts[2].TrimEnd('\u200B'));
+        Assert.Equal("Cancel", texts[3].TrimEnd('\u200B'));
     }
 }
