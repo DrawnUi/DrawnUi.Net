@@ -467,7 +467,7 @@ public partial class SkiaControl
                         if (value == null || value.Surface.Handle != _renderObjectPrevious.Surface.Handle)
                         {
                             //recycle surface
-                            ReturnSurface(kill.Surface);
+                            ReturnSurface(kill.Surface, kill.IsOnGpu);
                         }
 
                         kill.Surface = null;
@@ -542,6 +542,18 @@ public partial class SkiaControl
         }
     }
 
+    internal void ReturnSurface(SKSurface surface, bool isGpu)
+    {
+        if (Superview is DrawnView view)
+        {
+            view.ReturnSurface(surface, isGpu);
+        }
+        else
+        {
+            DisposeObject(surface);
+        }
+    }
+
     CachedObject _renderObjectPrevious;
 
     /// <summary>
@@ -605,7 +617,7 @@ public partial class SkiaControl
                         {
                             if (_renderObject.Surface != null && Superview is DrawnView view)
                             {
-                                view.ReturnSurface(_renderObject.Surface);
+                                view.ReturnSurface(_renderObject.Surface, _renderObject.IsOnGpu);
                                 _renderObject.Surface = null;
                             }
 
@@ -793,12 +805,12 @@ public partial class SkiaControl
 
             //check hardware context maybe changed
             if (IsCacheGPU && cache.Surface != null &&
-                cache.Surface.Context != null &&
+                cache.IsOnGpu &&
                 context.Superview != null)
             {
                 //hardware context might change if we returned from background or the WebGL context was restored..
                 var gpu = context.Superview.GetGRContext();
-                if (gpu == null || gpu.Handle != cache.Surface.Context.Handle)
+                if (gpu == null || gpu.Handle != cache.GpuContextHandle)
                 {
                     CacheValidity = CacheValidityType.GraphicContextMismatch;
                     return false;
@@ -1415,7 +1427,7 @@ public partial class SkiaControl
             return;
 
         if (prepared.Surface != null && !ReferenceEquals(prepared.Surface, RenderObjectPreparing?.Surface))
-            ReturnSurface(prepared.Surface);
+            ReturnSurface(prepared.Surface, prepared.IsOnGpu);
         prepared.Surface = null;
         DisposeObject(prepared);
     }

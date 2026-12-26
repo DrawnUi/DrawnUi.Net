@@ -212,13 +212,6 @@ public class CachedObject : ISkiaDisposable
             {
                 DrawImage(canvas, x, y, paint, sampling);
                 LastDrawnAt = new(x, y, Bounds.Width + x, Bounds.Height + y);
-
-
-                if (Surface != null && Surface.Context != null)
-                {
-                    //GPU
-                    //canvas.Flush();
-                }
             }
         }
         catch (Exception e)
@@ -258,6 +251,7 @@ public class CachedObject : ISkiaDisposable
         }
         else
             _image = snapshot;
+        GpuContext = surface.Context;
     }
 
     // An Image cache drawn into a bigger surface: the whole snapshot, its own pixels (_pixels) at the top-left. The blit
@@ -314,14 +308,31 @@ public class CachedObject : ISkiaDisposable
     SKImage CopyOwnPixels()
     {
         var info = new SKImageInfo(_pixels.Width, _pixels.Height, SKColorType.Rgba8888, SKAlphaType.Premul);
-        var context = Surface?.Context;
-        using var surface = (context != null ? SKSurface.Create(context, false, info) : null) ?? SKSurface.Create(info);
+        using var surface = (HasLiveGpuContext ? SKSurface.Create(GpuContext, false, info) : null) ?? SKSurface.Create(info);
         if (surface == null)
             return null;
         surface.Canvas.Clear(SKColors.Transparent);
         surface.Canvas.DrawImage(_surfaceImage, 0, 0);
         return surface.Snapshot();
     }
+
+    /// <summary>
+    /// The GPU context the surface lives on, Zero for a CPU surface and once that context is destroyed.
+    /// </summary>
+    public IntPtr GpuContextHandle => GpuContext?.Handle ?? IntPtr.Zero;
+
+    /// <summary>
+    /// The GPU context the surface was made on, null for a CPU surface. Compare contexts by its Handle, which is Zero
+    /// once it is destroyed (a new one can get the old address). Never read Surface.Context later instead: SkiaSharp then
+    /// registers a stale object for the old address and hands it to the next context made there, releasing that one. It also
+    /// looks the object up in its handle table on every read, too much for a validity check per cached control per frame.
+    /// </summary>
+    internal GRRecordingContext GpuContext { get; }
+
+    /// <summary>The surface was made on a GPU context, which may be destroyed by now.</summary>
+    internal bool IsOnGpu => GpuContext != null;
+
+    private bool HasLiveGpuContext => GpuContextHandle != IntPtr.Zero;
 
     /// <summary>
     /// Image-only cache (no surface, no picture) — e.g. a plane rasterized OFF-thread into a worker-owned
