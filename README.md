@@ -110,12 +110,26 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.10
+## What's New 1.11.0.12
+
+  * Focused text field stays above keyboard when phone turns
+  * Text inside outlined shapes gets its full height
+  * SkiaMasonry sizes itself without a set width
+  * Rows beside a changed row stay complete in cached lists
+  * Browser: two fingers zoom maps, 3D viewers and zoomable content
+  * Windows: Home and End move to start and end of line in text fields
+  * MAUI apps on Windows free memory of closed canvases
+  * OpenTK release builds write log messages
+
+### 1.11.0.10
 
   * Taps react to the left mouse button, a finger and a pen; a right click opens the context menu without pressing buttons
   * Images that leave the screen with a failed load stop trying until they are shown again
   * A right-to-left single-line label wider than its box starts at the right edge
   * Blazor: a control clicked or tapped shows no focus ring; the keyboard still shows it
+
+### 1.11.0.9
+
   * Shell: pages, popups and modals get OnAppearing, OnAppeared, OnDisappearing, OnDisappeared and OnRemoved; quick tab changes always end on the tab you picked. See [Page lifecycle](https://drawnui.net/articles/page-lifecycle.html)
   * Images: a failed load is tried again with RetryLoading (default 1; 0 turns it off; -1 keeps trying until the source changes), waiting 1 s, 4 s, then 15 s. Images showing the same address share one timer, and on MAUI apps, failed images load again when the network comes back. See [Image loading and retry](https://drawnui.net/articles/images-retry.html)
   * Maps: OpenStreetMap tiles in one line with CustomizeDownloadedTiles.CreateOpenStreetMapLayer("MyApp/1.2 (+https://myapp.com)"), with your app's User-Agent and tiles cached on disk. See [Maps](https://drawnui.net/articles/maps.html)
