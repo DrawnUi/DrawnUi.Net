@@ -130,7 +130,15 @@ public class DrawnSwapChainPanel : SwapChainPanel
 			return;
 		}
 		isLoaded = true;
-		ContentsScale = RealDpi;
+		var dpi = RealDpi;
+		// Reattachment can change monitors before CompositionScaleChanged arrives.
+		// Keep EGL and Skia paired, but rebuild the window surface at its new DPI.
+		if (glesContext.HasSurface && (lastCompositionScaleX != dpi || lastCompositionScaleY != dpi))
+		{
+			pendingSizeChange = true;
+			DestroyRenderSurface();
+		}
+		ContentsScale = dpi;
 		lastCompositionScaleX = ContentsScale;
 		lastCompositionScaleY = ContentsScale;
 		EnsureRenderSurface();
