@@ -84,6 +84,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Draw\SkiaBackdrop.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\FrameworkImageSourceConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\ImageSourceResourceStream.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SyncWait.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImage.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.Budget.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Images\SkiaImageManager.DiskCache.cs" />
@@ -423,6 +424,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Views\DrawnView.TextSelection.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Views\DrawnView.Popups.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Views\DrawnView.SystemTheme.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Views\DrawnView.Lights.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Features\Lights\Lights.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Views\SKAutoCanvasRestoreFixed.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Views\DisposableManager.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Views\CacheManager.cs" />

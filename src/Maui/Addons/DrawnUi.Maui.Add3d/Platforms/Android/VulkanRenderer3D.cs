@@ -1,6 +1,7 @@
 #nullable disable
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
@@ -9,26 +10,53 @@ using static DrawnUi.Add3d.Vk3d;
 namespace DrawnUi.Add3d;
 
 /// <summary>
-/// The 3D renderer on a canvas drawing with Vulkan (DrawnUi.Maui on Android by default): the same shaders as the GL
-/// renderer (Platforms/Android/Shaders, compiled to SPIR-V), drawn on the canvas's own device and queue. Each control
-/// records one command buffer into its own image with a depth buffer and submits it on the canvas's render thread
-/// while the canvas draws, so it runs before the work Skia submits for that frame; Skia then samples the image.
-/// The render pass moves the image UNDEFINED -> COLOR_ATTACHMENT_OPTIMAL -> SHADER_READ_ONLY_OPTIMAL, the layout Skia
-/// is told.
+/// The 3D renderer on a canvas drawing with Vulkan (DrawnUi.Maui on Android by default): the same drawing as the GL
+/// renderer from the same shader texts (<see cref="Programs3D"/>), every program (the plain one, each set of SkSL
+/// slots, the shadow floor) translated to SPIR-V while the app runs (<see cref="Glsl3D"/>, the translator of DrawnUI
+/// for Rust), as DrawnUI for Rust draws on Vulkan. Programs are built on a thread of their own; translated programs and
+/// the pipeline cache are kept in the app's cache folder, so a later launch starts warm.
+/// Clip space stays GL's: the image comes out bottom-up as on GL, and GL's counter-clockwise front faces read as
+/// clockwise here. Each draw records one command buffer, submitted at once on the canvas's queue while it draws (before
+/// Skia's work of that frame): the shadow maps first (each a depth-only pass), then the control's frame.
 /// </summary>
 internal sealed unsafe class VulkanRenderer3D
 {
-    const int MaxJoints = 64, DrawBlockSize = 256, JointsBlockSize = MaxJoints * 64, Slots = 32;
-
-    /// <summary>The uniform block of one draw, std140 (model.vert / model.frag "Draw").</summary>
-    struct DrawBlock
-    {
-        public Matrix4x4 Model, ViewProj;
-        public Vector4 Color, Light, OutlineColor, Params;
-        public int Skinned, Textured, Look, OutlinePass;
-        /// <summary>The eye for the highlight (<see cref="Renderer3D.Eye"/>); X of Material = roughness.</summary>
-        public Vector4 Eye, Material;
-    }
+    const int MaxJoints = Programs3D.MaxJoints, JointBytes = MaxJoints * 64, SubmissionCount = 32;
+    /// <summary>The range each stage's uniform block is bound with (Vulkan guarantees 16 KB).</summary>
+    const int BlockRange = 16 * 1024;
+    /// <summary>
+    /// Where a uniform block may start in the buffer: the device's minUniformBufferOffsetAlignment (16 on Mali), 256
+    /// (the largest Vulkan allows) until it is read. A crowd's blocks padded to 256 doubled the bytes sent per frame.
+    /// </summary>
+    int _align = 256;
+    /// <summary>The vertex streams: positions, normals, texture coordinates, joints, weights, outline normals, tangents.</summary>
+    const int Streams = 7;
+    static readonly uint[] Strides = { 12, 12, 8, 16, 16, 12, 16 };
+    static readonly uint[] Formats = { FORMAT_R32G32B32_SFLOAT, FORMAT_R32G32B32_SFLOAT, FORMAT_R32G32_SFLOAT, FORMAT_R32G32B32A32_SFLOAT, FORMAT_R32G32B32A32_SFLOAT, FORMAT_R32G32B32_SFLOAT, FORMAT_R32G32B32A32_SFLOAT };
+    /// <summary>
+    /// Bytes per object in an instanced draw (GL's InstanceFloats): its matrix's 3 rows, its color, its field space's
+    /// place, its matrix the frame before; per input its location and offset (formats: vec4, the field's place vec3).
+    /// </summary>
+    const uint InstanceStride = 144;
+    /// <summary>The streams of <see cref="Slots.OwnStreams"/>, four floats each: vertex colors, the texture coordinates of the normal and metal maps, of the glow and occlusion maps (locations 7 to 9).</summary>
+    const int OwnStreams = 3;
+    static readonly (uint Location, uint Offset)[] InstanceInputs = { (7, 0), (8, 16), (9, 32), (10, 48), (15, 64), (11, 80), (12, 96), (13, 112), (14, 128) };
+    const uint VERTEX_INPUT_RATE_INSTANCE = 1;
+    /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
+    static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
+    /// <summary>
+    /// The frame's opaque surfaces write their depth first, then each pixel is lit once: a tiled phone GPU otherwise
+    /// lights every surface behind the nearest one (City on a Mali-G57: 12 fps without, 36 with).
+    /// DRAWNUI_3D_DEBUG=noprepass turns it off (measurement).
+    /// </summary>
+    static readonly bool Prepass = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noprepass") != true;
+    /// <summary>
+    /// Shadow maps read with 4 compared taps (each a hardware 2 x 2 filter) over the 16-tap footprint, as phone engines
+    /// do (City on a Mali-G57: +27%). DRAWNUI_3D_DEBUG=taps16 reads all 16 (measurement).
+    /// </summary>
+    static readonly bool Taps4 = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("taps16") != true;
+    /// <summary>SkSL inputs the draw sets itself: an app uniform of the same name is not written over them.</summary>
+    static readonly string[] Standard = { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
 
     /// <summary>A control's frame on Vulkan, in <see cref="RenderTarget.Native"/>.</summary>
     sealed class VkTarget
@@ -41,57 +69,327 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>Smooth edges on: the multisampled color drawn into and resolved into Color; 0 when off.</summary>
         public ulong MsaaColor, MsaaColorMemory, MsaaColorView;
         public int Samples = 1;
+        /// <summary>With shadows: per casting light a depth map and the frame drawing into it.</summary>
+        public readonly List<(GpuTexture Map, ulong Frame)> ShadowMaps = new();
+        public int ShadowSize;
+        /// <summary>A pick's float pixel and its depth, their frame, and the buffer its two pixels are copied to; made the first time the control is picked on.</summary>
+        public ulong PickColor, PickColorMemory, PickColorView, PickDepth, PickDepthMemory, PickDepthView, PickFrame, PickBuffer, PickBufferMemory;
+        public byte* PickMapped;
+        /// <summary>A pick whose pixels the GPU is still writing: nothing waits for it.</summary>
+        public Picking Pending;
+        /// <summary>
+        /// Bloom, motion blur or ambient occlusion: the scene is drawn in half floats into <see cref="Framebuffer"/>
+        /// (resolved into <see cref="Scene"/>, and <see cref="Second"/>: the velocity, the depth or both), the passes after
+        /// it read it and the last one draws into Color through <see cref="Output"/>.
+        /// </summary>
+        public bool Hdr, Motion, Ao, Shafts;
+        public ulong Output, Scene, Second;
+        /// <summary>The scene's pass (<see cref="ScenePass"/>): 0 the control's image, 1 half floats, 2 with a second target of two half floats, 3 of four.</summary>
+        public int Kind;
+        /// <summary>Ambient occlusion (half size): the light reaching each pixel, then blurred (rows into AoBlurred, columns back).</summary>
+        public VkLevel AoRaw, AoBlurred;
+        /// <summary>Light shafts (a quarter of the size): the sun's light along each ray, then smoothed along it.</summary>
+        public VkLevel ShaftsRaw, ShaftsSmooth;
+        public VkLevel[] Down, Up;
+        /// <summary>Motion blur: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
+        public VkLevel Blurred, Blocks, Tiles, Near;
+        /// <summary>The post images and frames, freed with the target.</summary>
+        public readonly List<(ulong Image, ulong Memory, ulong View)> PostImages = new();
+        /// <summary>The frame has thin glass: its samples and depth outlive a pass, and what is behind the glass is copied into <see cref="Behind"/> with its mipmaps.</summary>
+        public bool Glass;
+        /// <summary>The scene's resolved image, copied from.</summary>
+        public ulong SceneImage;
+        public ulong Behind, BehindView;
+        public uint BehindLevels;
+        public readonly List<ulong> PostFrames = new();
     }
+
+    /// <summary>A level of the passes after the scene: a half-float image and the frame drawing into it.</summary>
+    struct VkLevel
+    {
+        public ulong View, Frame;
+        public int W, H;
+    }
+
+    /// <summary>One pass after the scene: a triangle over the whole of a level (or of the control's image).</summary>
+    struct PostDraw
+    {
+        public Program Program;
+        /// <summary>Into a half-float level; false = into the control's image.</summary>
+        public bool Level;
+        public ulong Frame;
+        public int W, H;
+        public uint VsOffset, FsOffset;
+        public int TexStart, TexCount;
+    }
+
+    /// <summary>A pick on its way back: what it asked, the surfaces its first pass numbered, and the submission that draws it.</summary>
+    sealed record Picking(PickRequest Request, List<(int Item, int Node, int Primitive)> Surfaces, Submission Slot, ulong Serial);
 
     sealed class GpuTexture
     {
-        public ulong Image, Memory, View, Set;
+        public ulong Image, Memory, View;
     }
 
-    /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each attribute.</summary>
+    /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each stream.</summary>
     sealed class GpuModel
     {
         public ulong Buffer, Memory;
-        public ulong[][][] Offsets; // [mesh][primitive][0..5 attributes, 6 indices]
+        public ulong[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
         public int[][] Counts;
         public GpuTexture[] Textures;
+        /// <summary>The changes of each primitive with animated shapes (<see cref="Primitive3D.Deltas"/>); null = the model has none.</summary>
+        public Dictionary<Primitive3D, GpuTexture> Morph;
+        /// <summary>Per mesh, per primitive its levels of detail on the device (<see cref="Lod3D"/>), uploaded once made.</summary>
+        public LodBuffer[][] Lods;
     }
 
-    /// <summary>One submission: its command buffer, its fence and the uniform data its draws read.</summary>
-    sealed class Slot
+    /// <summary>A primitive's levels of detail: their indices in one buffer, per level its offset and count.</summary>
+    sealed class LodBuffer
+    {
+        public ulong Buffer, Memory;
+        public ulong[] Offsets;
+        public int[] Counts;
+    }
+
+    /// <summary>One submission: its command buffer, its fence, the uniforms its draws read and the pools of their texture sets.</summary>
+    sealed class Submission
     {
         public IntPtr Commands;
         public ulong Fence, Buffer, Memory, Set;
         public byte* Mapped;
         public ulong Size;
+        public readonly List<ulong> Pools = new();
+        /// <summary>GPU times (DRAWNUI_3D_DEBUG=gputimes): its timestamp pool and how many stamps its last frame wrote.</summary>
+        public ulong Times;
+        public int Stamped;
+        /// <summary>Counts the slot's submissions: a pick knows its own is finished once the slot moved on.</summary>
+        public ulong Serial;
     }
+
+    /// <summary>Where a uniform is in each stage's block (a uniform both stages read is written in both).</summary>
+    struct At
+    {
+        public bool InVs, InFs, InDraw;
+        public Glsl3D.Member Vs, Fs, Draw;
+    }
+
+    /// <summary>A program on the device: its two shaders, its blocks and textures, the layout of its textures (set 1) and its pipelines.</summary>
+    sealed class Program
+    {
+        /// <summary>A pipeline of this program failed and the log has it: one line per program, not one per pass and sample count.</summary>
+        public bool PipelineSaid;
+        /// <summary>It reads vertex colors and the maps' own texture coordinates in place of the instance rows (<see cref="Slots.OwnStreams"/>).</summary>
+        public bool OwnStreams;
+        public Task Built;
+        /// <summary>Why it did not build; null = it did (or is not finished).</summary>
+        public string Error;
+        public Glsl3D.Program T;
+        public ulong Vs, Fs, SetLayout, Layout;
+        /// <summary>An alpha slot: drawn with the blended surfaces.</summary>
+        public bool Blend;
+        public readonly Dictionary<int, ulong> Pipelines = new();
+        public At Model, ViewProj, Pick, PickId, OutlinePass, Outline, Color, Rough, Cut, Maps, NormalScale, Metal, Coat, Aniso, Transmission, TransmitVp, MorphCount, MorphWeights, Emissive, Occlusion, Textured,
+            Mouse, Field, MaterialIndex, MaterialImageResolution, Before, Velocity, Instanced;
+        /// <summary>A slot reads iMaterialImage (made from the surface's color: the color is shared by an instanced draw).</summary>
+        public bool ReadsMaterialImage;
+        /// <summary>What it reads for one pass (GL's glUseProgram): its blocks' bytes, made once per pass.</summary>
+        public byte[] TemplateVs, TemplateFs, TemplateDraw;
+        public int TemplateRun = -1;
+        /// <summary>Where the pass's stage blocks went, once a surface used them (<see cref="TemplateRun"/>'s).</summary>
+        public uint TemplateVsAt, TemplateFsAt;
+        public int TemplatePushed = -1;
+        /// <summary>Its surfaces write a stage block (a translator older than the draw block, a name the stages declare
+        /// differently): each surface then copies the stage blocks.</summary>
+        public bool SurfaceInStages;
+
+        public At Find(string name)
+        {
+            var at = new At();
+            if (T.Blocks[Glsl3D.VsBlock].TryGet(name, out var m))
+            {
+                at.InVs = true;
+                at.Vs = m;
+            }
+            if (T.Blocks[Glsl3D.FsBlock].TryGet(name, out m))
+            {
+                at.InFs = true;
+                at.Fs = m;
+            }
+            if (T.Blocks[Glsl3D.Draw].TryGet(name, out m))
+            {
+                at.InDraw = true;
+                at.Draw = m;
+            }
+            return at;
+        }
+    }
+
+    /// <summary>One surface drawn: its program, its pipeline, its uniform offsets, its textures and what it draws.</summary>
+    readonly List<DrawCall> _depthDraws = new();
+
+    struct DrawCall
+    {
+        public Program Program;
+        /// <summary>The shadow map it draws into; -1 = the frame.</summary>
+        public int Map;
+        /// <summary>0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick's pixel.</summary>
+        public int Kind;
+        /// <summary>The pick pass it draws in (1, 2); 0 = none.</summary>
+        public int Pick;
+        public bool Blend;
+        public uint Cull;
+        /// <summary>In a mirror floor's view: its triangles are turned.</summary>
+        public bool Mirrored;
+        public uint VsOffset, FsOffset, JointsOffset, DrawOffset;
+        public int TexStart, TexCount;
+        public GpuModel Model;
+        public int Mesh, Primitive;
+        /// <summary>Its level of detail: 0 = in full, k = the primitive's level k - 1.</summary>
+        public int Level;
+        /// <summary>The floor's corners: their offset in the slot's buffer.</summary>
+        public uint Corners;
+        /// <summary>How many corners it draws (0 = the floor's 4).</summary>
+        public uint Count;
+        /// <summary>Its objects' rows (<see cref="InstanceStride"/> each): their offset in the slot's buffer and count.</summary>
+        public uint Instances, Copies;
+        public InstanceStream3D Stream;
+        /// <summary>A cut surface (its fragments can be discarded): no depth pre-pass.</summary>
+        public bool Cut;
+        /// <summary>A depth pre-pass draw: 1 + the index of the draw it repeats (its textures); 0 = none.</summary>
+        public int Twin;
+    }
+
+    /// <summary>What surfaces drawn in one instanced call share (GL's BatchKey; the view follows from the group's list).</summary>
+    readonly record struct InstanceKey(Program Program, GpuModel Model, int Mesh, int Primitive, int Level, float Cut, float Rough, Vector4 Finish, object Image, Vector4 Color, Vector4 Mouse, Matrix4x4 Turn)
+    {
+        // Looked up per object per pass (2000 barrels: thousands a frame): hashed by what tells groups apart, not all 44 numbers.
+        public override int GetHashCode() => HashCode.Combine(RuntimeHelpers.GetHashCode(Program), RuntimeHelpers.GetHashCode(Model), Mesh, Primitive, Level);
+    }
+
+    /// <summary>The instanced draws of the view being listed: per key its draw and its objects' rows.</summary>
+    readonly Dictionary<InstanceKey, (int Draw, List<float> Rows)> _groups = new();
+    InstanceKey _lastKey;
+    /// <summary>The frame's camera and size: what every pass's levels of detail are measured with.</summary>
+    Matrix4x4 _frameVp;
+    int _frameW, _frameH;
+    Frustum3D _frustum;
+    Matrix4x4 _frustumOf;
+    bool _frustumMade;
+    List<float> _lastRows;
+    readonly Stack<List<float>> _rowLists = new();
+    /// <summary>The row a draw of one object reads (never used: u_instanced is off there).</summary>
+    uint _oneRow;
 
     IntPtr _device, _physical, _queue;
     uint _family;
-    uint _depthFormat;
-    ulong _renderPass, _setLayoutDraw, _setLayoutTexture, _pipelineLayout, _pool, _descriptorPool, _sampler;
-    readonly ulong[] _pipelines = new ulong[6]; // cull (none, back, front) * 2 + blend
-    /// <summary>Smooth edges: the most samples per pixel (at most 4) the device offers for our color and depth; 1 = none.</summary>
-    uint _msaaSamples = 1;
-    /// <summary>The multisampled render pass and pipelines, made the first time a control turns smooth edges on.</summary>
-    ulong _renderPassMsaa;
-    readonly ulong[] _pipelinesMsaa = new ulong[6];
-    /// <summary>The pipelines of the frame being recorded.</summary>
-    ulong[] _drawPipelines;
-    Slot[] _slots;
+    uint _depthFormat, _shadowFormat;
+    ulong _renderPass, _shadowPass, _pickPass, _uniformsLayout, _pool, _descriptorPool, _sampler, _childSampler, _shadowSampler, _cache;
+    /// <summary>Smooth edges: the sample counts (2, 4 as bits) the device offers for our color and depth.</summary>
+    uint _msaaCounts;
+    /// <summary>The multisampled render passes, 2 then 4 samples, each made the first time something asks for that count.</summary>
+    readonly ulong[] _renderPassMsaa = new ulong[2];
+    /// <summary>The scene's passes in half floats: 1, 2, 4 samples, then the same with a second target of two half floats, then of four; made when first asked for.</summary>
+    readonly ulong[] _scenePasses = new ulong[9];
+    /// <summary>The scene's passes of a frame with thin glass: before its blended surfaces and from them on (<see cref="GlassPass"/>).</summary>
+    readonly ulong[] _glassPasses = new ulong[24];
+    /// <summary>The frame's blended surfaces start at this draw; a surface of them is thin glass: the frame before them is copied for it.</summary>
+    int _blendedFrom;
+    bool _glassDrawn;
+    /// <summary>The device draws and blends half floats: bloom and motion blur can be on. Their passes into a level and into the control's image.</summary>
+    bool _hdr;
+    uint _hdrMsaa;
+    ulong _postLevelPass, _postOutputPass, _envSampler, _behindSampler;
+    /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
+    Program[] _post;
+    /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
+    Program[] _ao;
+    Program _shafts;
+    /// <summary>Bloom built ahead (<see cref="ShaderSet.Bloom"/>): its passes and the scene's half-float pipelines.</summary>
+    Task _bloom;
+    Program _envBack;
+    readonly List<PostDraw> _postDraws = new();
+    /// <summary>The panoramas on the device by their id: their levels with mipmaps and their rough bands.</summary>
+    readonly Dictionary<long, (GpuTexture Levels, GpuTexture Rough)> _envs = new();
+    /// <summary>The frame's panorama (null: none).</summary>
+    (GpuTexture Levels, GpuTexture Rough) _env;
+    static bool _saidNoHdr;
+    Submission[] _slots;
     int _nextSlot;
-    GpuTexture _white;
+    GpuTexture _white, _blankDepth;
     uint[] _memoryTypes;
     ConditionalWeakTable<Scene3D, GpuModel> _models = new();
     /// <summary>Images put on materials from code (Texture3D), by their pixels: uploaded once per device.</summary>
     ConditionalWeakTable<Image3D, GpuTexture> _images = new();
-    /// <summary>Every model and texture uploaded on the device (the white texture aside), freed with <see cref="FreeUploads"/>.</summary>
+    /// <summary>1 x 1 textures of a color (sRGB), for iMaterialImage on surfaces without a texture.</summary>
+    readonly Dictionary<uint, GpuTexture> _colorTextures = new();
+    /// <summary>Every model and texture uploaded on the device (the blank ones aside), freed with <see cref="FreeUploads"/>.</summary>
     readonly List<GpuModel> _uploadedModels = new();
+
+    // An immutable stream can be shared by all submissions. Retire it only after
+    // the fence of the last submission using it has been waited on.
+    sealed class UploadedStream
+    {
+        public WeakReference<InstanceStream3D> Owner;
+        public ulong Buffer, Memory, Serial;
+        public Submission Last;
+    }
+
+    readonly List<UploadedStream> _streams = new();
+
+    ulong InstanceBuffer(InstanceStream3D stream, Submission slot)
+    {
+        foreach (var upload in _streams)
+            if (upload.Owner.TryGetTarget(out var current) && current == stream)
+            {
+                upload.Last = slot;
+                upload.Serial = slot.Serial;
+                return upload.Buffer;
+            }
+        var size = (ulong)stream.Rows.Length * sizeof(float);
+        var buffer = HostBuffer(size, BUFFER_USAGE_VERTEX_BUFFER_BIT, out var memory, out var mapped);
+        fixed (float* src = stream.Rows)
+            Buffer.MemoryCopy(src, mapped, size, size);
+        _streams.Add(new UploadedStream { Owner = new(stream), Buffer = buffer, Memory = memory, Last = slot, Serial = slot.Serial });
+        return buffer;
+    }
+
+    void FreeStreams(bool all)
+    {
+        for (int i = _streams.Count - 1; i >= 0; i--)
+        {
+            var upload = _streams[i];
+            if (!all && (upload.Last.Serial == upload.Serial || upload.Owner.TryGetTarget(out _)))
+                continue;
+            vkDestroyBuffer(_device, upload.Buffer, IntPtr.Zero);
+            vkFreeMemory(_device, upload.Memory, IntPtr.Zero);
+            _streams.RemoveAt(i);
+        }
+    }
     readonly List<GpuTexture> _uploadedTextures = new();
     readonly List<RenderTarget> _released = new();
-    readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
-    static readonly Vector3 Light = Vector3.Normalize(new Vector3(0.4f, 0.8f, 0.6f));
+    /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
+    readonly Dictionary<Slots, Program> _programs = new();
+    /// <summary>The programs of scenes with a mirror floor: only they keep its clipping. Scenes without one draw programs
+    /// with no mirror clipping (as the Metal and GL renderers): a discard, even behind a uniform branch, can turn off
+    /// early depth tests on tiled GPUs (Mali, Adreno).</summary>
+    readonly Dictionary<Slots, Program> _mirrorPrograms = new();
+    bool _mirrorScene;
+    /// <summary>The shadow floor's programs by taps per side (<see cref="Slots.ShadowGrid"/>); [0] = the default filter.</summary>
+    readonly Program[] _grounds = new Program[5];
+    Program _ground => _grounds[0];
+    /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
+    Program _blob;
+    // A frame's draws, uniforms and texture descriptors before they go to its slot (kept: no allocation per frame).
+    readonly List<DrawCall> _draws = new();
+    byte[] _staging = new byte[64 * 1024];
+    int _used;
+    DescriptorImageInfo[] _textures = new DescriptorImageInfo[256];
+    int _textureCount;
+    int _run;
     bool _failed;
+    /// <summary>An unskinned draw's joints, never read: one matrix (the frame's buffer has room past it).</summary>
+    static readonly float[] Identity = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
 
     /// <summary>
     /// One renderer per Vulkan device. A device belongs to one canvas at a time, and a closed window's device is kept for
@@ -100,6 +398,10 @@ internal sealed unsafe class VulkanRenderer3D
     /// draws with it now.
     /// </summary>
     static readonly Dictionary<IntPtr, VulkanRenderer3D> Renderers = new();
+
+    /// <summary>The renderer each Skia context draws through, for the calls that only know the context (programs asked ahead).</summary>
+    static readonly ConditionalWeakTable<GRContext, VulkanRenderer3D> ByContext = new();
+
 
     /// <summary>Frees a control's images at the next draw of its canvas (on that canvas's render thread).</summary>
     public static void Release(RenderTarget target)
@@ -144,46 +446,165 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>Frees every uploaded model and texture (the queue is idle): the next draw uploads what it needs again.</summary>
     void FreeUploads()
     {
+        FreeStreams(true);
         foreach (var texture in _uploadedTextures)
-        {
-            var set = texture.Set;
-            if (set != 0)
-                vkFreeDescriptorSets(_device, _descriptorPool, 1, &set);
-            vkDestroyImageView(_device, texture.View, IntPtr.Zero);
-            vkDestroyImage(_device, texture.Image, IntPtr.Zero);
-            vkFreeMemory(_device, texture.Memory, IntPtr.Zero);
-        }
+            FreeTexture(texture);
         foreach (var model in _uploadedModels)
         {
             vkDestroyBuffer(_device, model.Buffer, IntPtr.Zero);
             vkFreeMemory(_device, model.Memory, IntPtr.Zero);
+            if (model.Lods != null)
+                foreach (var lods in model.Lods)
+                    foreach (var lod in lods)
+                        if (lod != null)
+                        {
+                            vkDestroyBuffer(_device, lod.Buffer, IntPtr.Zero);
+                            vkFreeMemory(_device, lod.Memory, IntPtr.Zero);
+                        }
         }
         _uploadedTextures.Clear();
         _uploadedModels.Clear();
+        _colorTextures.Clear();
+        _envs.Clear();
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, GpuTexture>();
+    }
+
+    /// <summary>A primitive's levels of detail on the device, uploaded the first time they are asked for once made; null before.</summary>
+    LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
+    {
+        if (model.Lods[mesh][prim] is { } done)
+            return done;
+        if (p.Levels is not { Length: > 0 } levels)
+            return null;
+        ulong total = 0;
+        foreach (var l in levels)
+            total += (ulong)l.Indices.Length * 4 + 16;
+        var buffer = HostBuffer(total, BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
+        var lod = new LodBuffer { Buffer = buffer, Memory = memory, Offsets = new ulong[levels.Length], Counts = new int[levels.Length] };
+        ulong at = 0;
+        for (var l = 0; l < levels.Length; l++)
+        {
+            var indices = levels[l].Indices;
+            fixed (uint* src = indices)
+                Buffer.MemoryCopy(src, mapped + at, indices.Length * 4L, indices.Length * 4L);
+            (lod.Offsets[l], lod.Counts[l]) = (at, indices.Length);
+            at = (at + (ulong)indices.Length * 4 + 15) & ~15ul;
+        }
+        return model.Lods[mesh][prim] = lod;
+    }
+
+    void FreeTexture(GpuTexture texture)
+    {
+        vkDestroyImageView(_device, texture.View, IntPtr.Zero);
+        vkDestroyImage(_device, texture.Image, IntPtr.Zero);
+        vkFreeMemory(_device, texture.Memory, IntPtr.Zero);
     }
 
     /// <summary>Draws the objects into the control's image on the canvas's Vulkan device; null when it cannot.</summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
-        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SkiaVulkanTextureView view)
+        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SkiaVulkanTextureView view
+            || view.VkDevice is var device && device == IntPtr.Zero)
+        {
+            target.NoView = true;
             return null;
-        var device = view.VkDevice;
-        if (device == IntPtr.Zero)
-            return null;
+        }
+
         VulkanRenderer3D renderer;
         lock (Renderers)
             if (!Renderers.TryGetValue(device, out renderer))
                 Renderers[device] = renderer = new VulkanRenderer3D();
+        ByContext.AddOrUpdate(gr, renderer);
         lock (renderer._gate)
             return renderer.DrawOn(view, gr, target, items, count, style, viewProj, w, h);
+    }
+
+    /// <summary>Starts building the program of these slots on its own thread; true when it started just now.</summary>
+    public static bool PrepareSlots(GRContext gr, Slots slots)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return false;
+        lock (r._gate)
+        {
+            if (r._device == IntPtr.Zero || r._failed || r._programs.ContainsKey(slots))
+                return false;
+            r.Start(slots);
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// Bloom ready before its first frame (<see cref="ShaderSet.Bloom"/>): its passes and the half-float pipelines of the
+    /// plain program and the shadow floor at the app's antialias level, built on a thread; true when it started just now.
+    /// </summary>
+    public static bool PrepareBloom(GRContext gr)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return false;
+        lock (r._gate)
+        {
+            if (r._device == IntPtr.Zero || r._failed || !r._hdr || r._bloom != null)
+                return false;
+            var post = r.StartPost();
+            var (plain, ground) = (r.Start(Slots.Empty), r._ground);
+            var asked = Add3dSettings.Samples(null);
+            var samples = r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), true, Add3dSettings.HdrSamples < asked);
+            var (device, cache) = (r._device, r._cache);
+            r._bloom = Task.Run(() =>
+            {
+                Task.WaitAll(post.Select(p => p.Built).Append(plain.Built).Append(ground.Built).ToArray());
+                if (plain.Error != null || ground.Error != null)
+                    return;
+                foreach (var s in samples > 1 ? new[] { 1u, samples } : new[] { 1u })
+                {
+                    foreach (var b in new[] { false, true })
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
+                            r.Pipeline(plain, 0, s, b, cull, 1);
+                    if (Prepass)
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
+                            r.Pipeline(plain, 7, s, false, cull, 1);
+                    r.Pipeline(ground, 2, s, true, CULL_MODE_NONE, 1);
+                }
+                r.SavePipelines(device, cache);
+            });
+            return true;
+        }
+    }
+
+    /// <summary>Waits for <see cref="PrepareBloom"/>'s thread.</summary>
+    public static void BuildBloom(GRContext gr)
+    {
+        Task bloom = null;
+        if (gr != null && ByContext.TryGetValue(gr, out var r))
+            lock (r._gate)
+                bloom = r._bloom;
+        bloom?.Wait();
+    }
+
+    /// <summary>Builds the program of these slots now (waits for its thread); why it failed, null when it built.</summary>
+    public static string BuildSlots(GRContext gr, Slots slots)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return null;
+        lock (r._gate)
+            return r._device == IntPtr.Zero || r._failed ? null : r.Get(slots).Error;
+    }
+
+    /// <summary>Why the program of these slots did not build; null when it did or is not finished.</summary>
+    public static string SlotsError(GRContext gr, Slots slots)
+    {
+        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+            return null;
+        lock (r._gate)
+            return r._programs.TryGetValue(slots, out var p) && p.Built.IsCompleted ? p.Error : null;
     }
 
     SKImage DrawOn(SkiaVulkanTextureView view, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
         if (_failed)
             return null;
+        (_frameVp, _frameW, _frameH) = (viewProj, w, h);
         var device = view.VkDevice;
         if (device == IntPtr.Zero)
             return null;
@@ -193,8 +614,39 @@ internal sealed unsafe class VulkanRenderer3D
                 Init(view);
             if (_released.Count > 0)
                 DeleteReleased();
-            var t = EnsureTarget(gr, target, w, h, style.Samples);
-            Render(t, items, count, style, viewProj, w, h);
+            if (Get(Slots.Empty).Error != null || Ready(_ground).Error != null)
+            {
+                _failed = true;
+                return null;
+            }
+            // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it
+            // make the control's image; with motion blur a velocity image is drawn with the scene.
+            var s = style;
+            // Ambient occlusion: the depth as a second target, shaded and blurred at half size.
+            var hdr = s.WantsPost && _hdr;
+            if (!_hdr && s.WantsPost && !_saidNoHdr)
+            {
+                _saidNoHdr = true;
+                if (Add3dSettings.LogEnabled)
+                    Super.Log("[SkiaModel3D] this GPU cannot draw into half-float targets; bloom, motion blur and ambient occlusion are off");
+            }
+            if (hdr && PostPrograms() == null)
+            {
+                // ponytail: a pass that did not build turns bloom off on this device; its error is in the log.
+                _hdr = hdr = false;
+                Super.Log("[SkiaModel3D] the passes after the scene did not build; bloom and motion blur are off");
+            }
+            // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
+            var down = hdr && Add3dSettings.HdrSamples < s.Samples;
+            if (hdr)
+                s.Samples = Math.Min(s.Samples, Add3dSettings.HdrSamples);
+            s.Hdr = hdr;
+            s.Velocity = hdr && s.MotionBlur != null;
+            var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
+            var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
+            s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts);
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, Finish3D.HasGlass(items, count), down);
+            Render(t, target, items, count, s, viewProj, w, h);
             return target.Image;
         }
         catch (Exception e)
@@ -217,17 +669,35 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>A new device (the first one, or the canvas made a new one): everything is made again on it.</summary>
     void Init(SkiaVulkanTextureView view)
     {
-        // The objects of an old device died with it.
+        // The objects of an old device died with it; its programs' threads finish on it and are dropped.
         _device = view.VkDevice;
         _physical = view.VkPhysicalDevice;
         _queue = view.VkQueue;
         _family = view.VkQueueFamily;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
         _images = new ConditionalWeakTable<Image3D, GpuTexture>();
+        _streams.Clear();
         _uploadedModels.Clear();
         _uploadedTextures.Clear();
+        _colorTextures.Clear();
+        _envs.Clear();
+        _programs.Clear();
+        _mirrorPrograms.Clear();
+        Array.Clear(_grounds);
+        _post = null;
+        _ao = null;
+        _shafts = null;
+        _bloom = null;
+        _envBack = null;
         lock (_released)
             _released.Clear();
+
+        // VkPhysicalDeviceProperties: limits at 296, minUniformBufferOffsetAlignment at 320 in them.
+        var device = stackalloc byte[1024];
+        vkGetPhysicalDeviceProperties(_physical, device);
+        var align = *(ulong*)(device + 296 + 320);
+        _tickNs = *(float*)(device + 296 + 424);
+        _align = align is >= 1 and <= 256 && (align & (align - 1)) == 0 ? (int)align : 256;
 
         var props = stackalloc byte[520];
         vkGetPhysicalDeviceMemoryProperties(_physical, props);
@@ -236,51 +706,119 @@ internal sealed unsafe class VulkanRenderer3D
         for (var i = 0; i < typeCount; i++)
             _memoryTypes[i] = *(uint*)(props + 4 + i * 8);
 
-        _depthFormat = FORMAT_D16_UNORM;
-        foreach (var f in new[] { FORMAT_D32_SFLOAT, FORMAT_X8_D24_UNORM_PACK32 })
+        uint Features(uint format)
         {
             FormatProperties fp;
-            vkGetPhysicalDeviceFormatProperties(_physical, f, &fp);
-            if ((fp.optimalTilingFeatures & FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT) != 0)
+            vkGetPhysicalDeviceFormatProperties(_physical, format, &fp);
+            return fp.optimalTilingFeatures;
+        }
+        _depthFormat = FORMAT_D16_UNORM;
+        foreach (var f in new[] { FORMAT_D32_SFLOAT, FORMAT_X8_D24_UNORM_PACK32, FORMAT_D24_UNORM_S8_UINT })
+            if ((Features(f) & FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT) != 0)
             {
                 _depthFormat = f;
                 break;
             }
-        }
+        // A shadow map is drawn into and read, a 2 x 2 comparison per read where the device filters it.
+        const uint map = FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT | FORMAT_FEATURE_SAMPLED_IMAGE_BIT;
+        var shadowFormats = new[] { FORMAT_D16_UNORM, FORMAT_D32_SFLOAT, FORMAT_X8_D24_UNORM_PACK32 };
+        _shadowFormat = shadowFormats.FirstOrDefault(f => (Features(f) & (map | FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT)) == (map | FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT),
+            shadowFormats.FirstOrDefault(f => (Features(f) & map) == map, FORMAT_D16_UNORM));
+        var linearShadows = (Features(_shadowFormat) & FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT) != 0;
 
+        _msaaCounts = MsaaCounts(FORMAT_R8G8B8A8_UNORM);
         _renderPass = MakeRenderPass(1);
-        MakeLayouts();
-        MakePipelines(_renderPass, 1, _pipelines);
-        _renderPassMsaa = 0;
-        _msaaSamples = MsaaSamples();
+        Array.Clear(_renderPassMsaa);
+        Array.Clear(_scenePasses);
+        Array.Clear(_glassPasses);
+        // Bloom and motion blur: the scene drawn (and blended) in half floats, the chain read linearly.
+        const uint hdrNeeds = FORMAT_FEATURE_COLOR_ATTACHMENT_BIT | FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT | FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+        _hdr = (Features(FORMAT_R16G16B16A16_SFLOAT) & hdrNeeds) == hdrNeeds && (Features(FORMAT_R16G16_SFLOAT) & hdrNeeds) == hdrNeeds;
+        _hdrMsaa = _hdr ? MsaaCounts(FORMAT_R16G16B16A16_SFLOAT) & MsaaCounts(FORMAT_R16G16_SFLOAT) : 0;
+        _postLevelPass = _hdr ? MakeColorPass(FORMAT_R16G16B16A16_SFLOAT) : 0;
+        _postOutputPass = _hdr ? MakeColorPass(FORMAT_R8G8B8A8_UNORM) : 0;
+        _shadowPass = MakeShadowPass();
+        // A pick reads the point and the normal as they are: into a float pixel, where the device can draw one.
+        _pickPass = (Features(FORMAT_R32G32B32A32_SFLOAT) & FORMAT_FEATURE_COLOR_ATTACHMENT_BIT) != 0 ? MakePickPass() : 0;
+
+        var uniforms = stackalloc DescriptorSetLayoutBinding[4];
+        for (uint b = 0; b < 4; b++)
+            uniforms[b] = new DescriptorSetLayoutBinding { binding = b, descriptorType = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = 1, stageFlags = SHADER_STAGE_VERTEX_BIT | SHADER_STAGE_FRAGMENT_BIT };
+        var lInfo = new DescriptorSetLayoutCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, bindingCount = 4, pBindings = uniforms };
+        fixed (ulong* p = &_uniformsLayout)
+            Check(vkCreateDescriptorSetLayout(_device, &lInfo, IntPtr.Zero, p), "set layout");
+
+        // The pipelines an earlier launch built (the driver ignores data of another device or driver).
+        var saved = ReadPipelines();
+        fixed (byte* data = saved)
+        {
+            var cInfo = new PipelineCacheCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO, initialDataSize = (nuint)(saved?.Length ?? 0), pInitialData = data };
+            fixed (ulong* p = &_cache)
+                Check(vkCreatePipelineCache(_device, &cInfo, IntPtr.Zero, p), "pipeline cache");
+        }
 
         var poolInfo = new CommandPoolCreateInfo { sType = STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO, flags = COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT, queueFamilyIndex = _family };
         fixed (ulong* p = &_pool)
             Check(vkCreateCommandPool(_device, &poolInfo, IntPtr.Zero, p), "command pool");
 
-        var sizes = stackalloc DescriptorPoolSize[2];
-        sizes[0] = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = Slots * 2 };
-        sizes[1] = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, descriptorCount = 1024 };
-        var dpInfo = new DescriptorPoolCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO, flags = DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT, maxSets = Slots + 1024, poolSizeCount = 2, pPoolSizes = sizes };
+        var size = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = SubmissionCount * 4 };
+        var dpInfo = new DescriptorPoolCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO, maxSets = SubmissionCount, poolSizeCount = 1, pPoolSizes = &size };
         fixed (ulong* p = &_descriptorPool)
             Check(vkCreateDescriptorPool(_device, &dpInfo, IntPtr.Zero, p), "descriptor pool");
 
+        // Materials' textures: repeat, mipmaps, anisotropic. Text and fine lines on a surface at an angle (a tilted card)
+        // stay sharp, as on GL and Metal: up to 8 samples where the device has the feature on.
         var sInfo = new SamplerCreateInfo
         {
             sType = STRUCTURE_TYPE_SAMPLER_CREATE_INFO, magFilter = FILTER_LINEAR, minFilter = FILTER_LINEAR, mipmapMode = SAMPLER_MIPMAP_MODE_LINEAR,
             addressModeU = SAMPLER_ADDRESS_MODE_REPEAT, addressModeV = SAMPLER_ADDRESS_MODE_REPEAT, addressModeW = SAMPLER_ADDRESS_MODE_REPEAT,
-            maxLod = 16,
-            // Text and fine lines on a surface at an angle (a tilted card) stay sharp, as on GL and Metal: up to 8 samples
-            // where the device has the feature on (a GPU that has it offers at least 16).
-            anisotropyEnable = view.VkSamplerAnisotropy ? 1u : 0u,
-            maxAnisotropy = view.VkSamplerAnisotropy ? 8 : 1,
+            maxLod = 16, anisotropyEnable = view.VkSamplerAnisotropy ? 1u : 0u, maxAnisotropy = view.VkSamplerAnisotropy ? 8 : 1,
         };
         fixed (ulong* p = &_sampler)
             Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
+        // The slots' children, as 2D effects sample: linear, clamped, no mipmaps.
+        sInfo = new SamplerCreateInfo
+        {
+            sType = STRUCTURE_TYPE_SAMPLER_CREATE_INFO, magFilter = FILTER_LINEAR, minFilter = FILTER_LINEAR, mipmapMode = SAMPLER_MIPMAP_MODE_NEAREST,
+            addressModeU = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, addressModeV = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, addressModeW = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+        };
+        fixed (ulong* p = &_childSampler)
+            Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
+        // The shadow maps, compared.
+        var filter = linearShadows ? FILTER_LINEAR : FILTER_NEAREST;
+        sInfo = new SamplerCreateInfo
+        {
+            sType = STRUCTURE_TYPE_SAMPLER_CREATE_INFO, magFilter = filter, minFilter = filter, mipmapMode = SAMPLER_MIPMAP_MODE_NEAREST,
+            addressModeU = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, addressModeV = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, addressModeW = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+            compareEnable = 1, compareOp = COMPARE_OP_LESS_OR_EQUAL,
+        };
+        fixed (ulong* p = &_shadowSampler)
+            Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
+        // A panorama: around in x (the seam), clamped at the poles, its mipmaps blended.
+        sInfo = new SamplerCreateInfo
+        {
+            sType = STRUCTURE_TYPE_SAMPLER_CREATE_INFO, magFilter = FILTER_LINEAR, minFilter = FILTER_LINEAR, mipmapMode = SAMPLER_MIPMAP_MODE_LINEAR,
+            addressModeU = SAMPLER_ADDRESS_MODE_REPEAT, addressModeV = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, addressModeW = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+            maxLod = 16,
+        };
+        fixed (ulong* p = &_envSampler)
+            Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
+        // What thin glass shows behind it: clamped, its mipmaps blended (rough glass reads the small ones).
+        sInfo.addressModeU = SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+        fixed (ulong* p = &_behindSampler)
+            Check(vkCreateSampler(_device, &sInfo, IntPtr.Zero, p), "sampler");
 
-        _slots = new Slot[Slots];
+        _slots = new Submission[SubmissionCount];
         _nextSlot = 0;
-        _white = UploadTexture(new Image3D { Width = 1, Height = 1, Rgba = new byte[] { 255, 255, 255, 255 } });
+        // The plain program and the shadow floor's, built on their own threads while the rest is made.
+        Start(Slots.Empty);
+        // the floor with the default filter, and with 4 and 9 samples: built ahead, so switching never waits
+        GroundOf(0);
+        GroundOf(Grid(2));
+        GroundOf(Grid(3));
+        _blob = Build(Programs3D.BlobVs, Programs3D.BlobFs, false, 1);
+        _white = UploadTexture(new Image3D(1, 1, [255, 255, 255, 255]));
+        _blankDepth = DepthMap(1);
     }
 
     uint MemoryType(uint bits, uint flags)
@@ -319,17 +857,60 @@ internal sealed unsafe class VulkanRenderer3D
         return buffer;
     }
 
-    /// <summary>The most samples per pixel (4, 2 or 1) both our color and our depth format can be drawn with.</summary>
-    uint MsaaSamples()
+    /// <summary>The sample counts (2, 4 as bits) both this color format and our depth format can be drawn with.</summary>
+    uint MsaaCounts(uint format)
     {
         ImageFormatProperties color, depth;
         var usage = IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT;
-        if (vkGetPhysicalDeviceImageFormatProperties(_physical, FORMAT_R8G8B8A8_UNORM, IMAGE_TYPE_2D, IMAGE_TILING_OPTIMAL, IMAGE_USAGE_COLOR_ATTACHMENT_BIT | usage, 0, &color) != SUCCESS
+        if (vkGetPhysicalDeviceImageFormatProperties(_physical, format, IMAGE_TYPE_2D, IMAGE_TILING_OPTIMAL, IMAGE_USAGE_COLOR_ATTACHMENT_BIT | usage, 0, &color) != SUCCESS
             || vkGetPhysicalDeviceImageFormatProperties(_physical, _depthFormat, IMAGE_TYPE_2D, IMAGE_TILING_OPTIMAL, IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | usage, 0, &depth) != SUCCESS)
-            return 1;
-        var both = color.sampleCounts & depth.sampleCounts;
-        var max = (both & 64) != 0 ? 64 : (both & 32) != 0 ? 32 : (both & 16) != 0 ? 16 : (both & 8) != 0 ? 8 : (both & 4) != 0 ? 4 : (both & 2) != 0 ? 2 : 1;
-        return (uint)Math.Max(1, Math3D.MsaaSamples(max));
+            return 0;
+        return color.sampleCounts & depth.sampleCounts & 6;
+    }
+
+    /// <summary>The sample count the device offers for <paramref name="wanted"/> (0, 2, 4): itself, else the other
+    /// multisampled one, else 1.</summary>
+    uint SampleCount(int wanted, bool hdr = false, bool down = false) => (uint)Math3D.SampleChoice(hdr ? _hdrMsaa : _msaaCounts, wanted, down);
+
+    /// <summary>The scene's pass at a sample count: <paramref name="target"/> 0 into the control's image, 1 in half
+    /// floats, 2 in half floats with a second target of two half floats (velocity or depth), 3 of four (both); made the
+    /// first time it is asked for.</summary>
+    ulong ScenePass(uint samples, int target)
+    {
+        if (target == 0)
+            return samples > 1 ? RenderPassMsaa(samples) : _renderPass;
+        var i = (target - 1) * 3 + (samples == 1 ? 0 : samples == 2 ? 1 : 2);
+        lock (_scenePasses)
+        {
+            if (_scenePasses[i] == 0)
+                _scenePasses[i] = MakeRenderPass(samples, target);
+            return _scenePasses[i];
+        }
+    }
+
+    /// <summary>
+    /// The scene's pass in a frame with thin glass, in two parts around the copy of what is behind the glass:
+    /// <paramref name="part"/> 1 keeps color and depth, 2 goes on from them. Compatible with <see cref="ScenePass"/>: the
+    /// same framebuffers and pipelines.
+    /// </summary>
+    ulong GlassPass(uint samples, int target, int part)
+    {
+        ref var pass = ref _glassPasses[(target * 3 + (samples == 1 ? 0 : samples == 2 ? 1 : 2)) * 2 + part - 1];
+        if (pass == 0)
+            pass = MakeRenderPass(samples, target, part);
+        return pass;
+    }
+
+    /// <summary>The multisampled render pass of a sample count (2 or 4), made the first time it is asked for.</summary>
+    ulong RenderPassMsaa(uint samples)
+    {
+        var i = samples == 2 ? 0 : 1;
+        lock (_renderPassMsaa)
+        {
+            if (_renderPassMsaa[i] == 0)
+                _renderPassMsaa[i] = MakeRenderPass(samples);
+            return _renderPassMsaa[i];
+        }
     }
 
     /// <summary>
@@ -361,15 +942,18 @@ internal sealed unsafe class VulkanRenderer3D
 
     /// <summary>
     /// The render pass: one sample, the color stored for Skia; or multisampled, the samples resolved into that color
-    /// at the end (attachments: multisampled color, depth, then the resolved color).
+    /// at the end (attachments: multisampled color, depth, then the resolved color). <paramref name="target"/> 1: the
+    /// color in half floats, read by the passes after it; 2: the same plus the velocity image (and its resolve) after them.
+    /// <paramref name="part"/>: 0 the whole scene, 1 and 2 its two parts around thin glass (<see cref="GlassPass"/>).
     /// </summary>
-    ulong MakeRenderPass(uint samples)
+    ulong MakeRenderPass(uint samples, int target = 0, int part = 0)
     {
         var msaa = samples > 1;
-        var attachments = stackalloc AttachmentDescription[3];
+        var format = target == 0 ? FORMAT_R8G8B8A8_UNORM : FORMAT_R16G16B16A16_SFLOAT;
+        var attachments = stackalloc AttachmentDescription[5];
         attachments[0] = new AttachmentDescription
         {
-            format = FORMAT_R8G8B8A8_UNORM, samples = samples, loadOp = ATTACHMENT_LOAD_OP_CLEAR,
+            format = format, samples = samples, loadOp = ATTACHMENT_LOAD_OP_CLEAR,
             storeOp = msaa ? ATTACHMENT_STORE_OP_DONT_CARE : ATTACHMENT_STORE_OP_STORE,
             stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
             initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = msaa ? IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL : IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -382,27 +966,62 @@ internal sealed unsafe class VulkanRenderer3D
         };
         attachments[2] = new AttachmentDescription
         {
-            format = FORMAT_R8G8B8A8_UNORM, samples = 1, loadOp = ATTACHMENT_LOAD_OP_DONT_CARE, storeOp = ATTACHMENT_STORE_OP_STORE,
+            format = format, samples = 1, loadOp = ATTACHMENT_LOAD_OP_DONT_CARE, storeOp = ATTACHMENT_STORE_OP_STORE,
             stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
             initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
         };
-        var color = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+        var count = msaa ? 3u : 2u;
+        var colors = stackalloc AttachmentReference[2];
+        var resolves = stackalloc AttachmentReference[2];
+        colors[0] = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+        resolves[0] = new AttachmentReference { attachment = 2, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
         var depth = new AttachmentReference { attachment = 1, layout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL };
-        var resolve = new AttachmentReference { attachment = 2, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+        // The second color (velocity, depth; multisampled: resolved as the color is): two half floats, four for both.
+        var velocity = target >= 2;
+        if (velocity)
+        {
+            var second = target == 3 ? FORMAT_R16G16B16A16_SFLOAT : FORMAT_R16G16_SFLOAT;
+            colors[1] = new AttachmentReference { attachment = count, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+            attachments[count++] = attachments[0] with { format = second };
+            if (msaa)
+            {
+                resolves[1] = new AttachmentReference { attachment = count, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+                attachments[count++] = attachments[2] with { format = second };
+            }
+        }
+        // Around thin glass only what is loaded, stored and left where changes: the rest has to stay equal for the passes
+        // to share framebuffers and pipelines, so the copy between them brings its own barriers (CopyBehind).
+        if (part == 1)
+        {
+            for (var i = 0; i < count; i++)
+                if (attachments[i].loadOp == ATTACHMENT_LOAD_OP_CLEAR)
+                {
+                    attachments[i].storeOp = ATTACHMENT_STORE_OP_STORE;
+                    if (i != 1)
+                        attachments[i].finalLayout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+                }
+            attachments[msaa ? 2 : 0].finalLayout = IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        }
+        else if (part == 2)
+            for (var i = 0; i < count; i++)
+                if (attachments[i].loadOp == ATTACHMENT_LOAD_OP_CLEAR)
+                {
+                    attachments[i].loadOp = ATTACHMENT_LOAD_OP_LOAD;
+                    attachments[i].initialLayout = i == 1 ? IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL : IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+                }
+
         var subpass = new SubpassDescription
         {
-            pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount = 1, pColorAttachments = &color, pDepthStencilAttachment = &depth,
-            pResolveAttachments = msaa ? &resolve : null,
+            pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount = velocity ? 2u : 1u, pColorAttachments = colors, pDepthStencilAttachment = &depth,
+            pResolveAttachments = msaa ? resolves : null,
         };
+        var draw = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
         var deps = stackalloc SubpassDependency[2];
-        // Before: Skia's reads of the last frame and our last depth writes are done.
+        // Before: the previous frame's reads of the image (Skia sampling it) end before it is drawn again.
         deps[0] = new SubpassDependency
         {
-            srcSubpass = SUBPASS_EXTERNAL, dstSubpass = 0,
-            srcStageMask = PIPELINE_STAGE_FRAGMENT_SHADER_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT,
-            dstStageMask = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT,
-            srcAccessMask = ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
-            dstAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+            srcSubpass = SUBPASS_EXTERNAL, dstSubpass = 0, srcStageMask = PIPELINE_STAGE_FRAGMENT_SHADER_BIT | draw, dstStageMask = draw,
+            dstAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
         };
         // After: Skia's fragment shaders read what we wrote.
         deps[1] = new SubpassDependency
@@ -413,7 +1032,7 @@ internal sealed unsafe class VulkanRenderer3D
         };
         var info = new RenderPassCreateInfo
         {
-            sType = STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, attachmentCount = msaa ? 3u : 2u, pAttachments = attachments, subpassCount = 1, pSubpasses = &subpass,
+            sType = STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, attachmentCount = count, pAttachments = attachments, subpassCount = 1, pSubpasses = &subpass,
             dependencyCount = 2, pDependencies = deps,
         };
         ulong pass;
@@ -421,112 +1040,474 @@ internal sealed unsafe class VulkanRenderer3D
         return pass;
     }
 
-    void MakeLayouts()
+    /// <summary>A pass into one color image drawn over whole (a pass after the scene), left for the next pass or Skia to read.</summary>
+    ulong MakeColorPass(uint format)
     {
-        var draw = stackalloc DescriptorSetLayoutBinding[2];
-        draw[0] = new DescriptorSetLayoutBinding { binding = 0, descriptorType = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = 1, stageFlags = SHADER_STAGE_VERTEX_BIT | SHADER_STAGE_FRAGMENT_BIT };
-        draw[1] = new DescriptorSetLayoutBinding { binding = 1, descriptorType = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, descriptorCount = 1, stageFlags = SHADER_STAGE_VERTEX_BIT };
-        var info = new DescriptorSetLayoutCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, bindingCount = 2, pBindings = draw };
-        fixed (ulong* p = &_setLayoutDraw)
-            Check(vkCreateDescriptorSetLayout(_device, &info, IntPtr.Zero, p), "set layout");
-        var tex = new DescriptorSetLayoutBinding { binding = 0, descriptorType = DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, descriptorCount = 1, stageFlags = SHADER_STAGE_FRAGMENT_BIT };
-        info = new DescriptorSetLayoutCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, bindingCount = 1, pBindings = &tex };
-        fixed (ulong* p = &_setLayoutTexture)
-            Check(vkCreateDescriptorSetLayout(_device, &info, IntPtr.Zero, p), "set layout");
-        var layouts = stackalloc ulong[] { _setLayoutDraw, _setLayoutTexture };
-        var pInfo = new PipelineLayoutCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO, setLayoutCount = 2, pSetLayouts = layouts };
-        fixed (ulong* p = &_pipelineLayout)
-            Check(vkCreatePipelineLayout(_device, &pInfo, IntPtr.Zero, p), "pipeline layout");
+        var color = new AttachmentDescription
+        {
+            format = format, samples = 1, loadOp = ATTACHMENT_LOAD_OP_DONT_CARE, storeOp = ATTACHMENT_STORE_OP_STORE,
+            stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+        };
+        var colorRef = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+        var subpass = new SubpassDescription { pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount = 1, pColorAttachments = &colorRef };
+        var deps = stackalloc SubpassDependency[2];
+        // Earlier reads of the image (the previous frame's passes, Skia) end before it is drawn again.
+        deps[0] = new SubpassDependency
+        {
+            srcSubpass = SUBPASS_EXTERNAL, dstSubpass = 0, srcStageMask = PIPELINE_STAGE_FRAGMENT_SHADER_BIT | PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+            dstStageMask = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, dstAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+        };
+        // Drawn before the next pass or Skia samples it.
+        deps[1] = new SubpassDependency
+        {
+            srcSubpass = 0, dstSubpass = SUBPASS_EXTERNAL, srcStageMask = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, dstStageMask = PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+            srcAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT, dstAccessMask = ACCESS_SHADER_READ_BIT,
+        };
+        var info = new RenderPassCreateInfo
+        {
+            sType = STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, attachmentCount = 1, pAttachments = &color, subpassCount = 1, pSubpasses = &subpass,
+            dependencyCount = 2, pDependencies = deps,
+        };
+        ulong pass;
+        Check(vkCreateRenderPass(_device, &info, IntPtr.Zero, &pass), "post pass");
+        return pass;
     }
 
-    ulong ShaderModule(string name)
+    /// <summary>
+    /// A pass into a pick's one float pixel and its depth, the pixel left ready to copy to the CPU's buffer; drawn twice
+    /// per pick, each waiting for the copy of the one before.
+    /// </summary>
+    ulong MakePickPass()
     {
-        using var stream = typeof(VulkanRenderer3D).Assembly.GetManifestResourceStream(name)
-                           ?? throw new InvalidOperationException($"no shader {name}");
-        var code = new byte[stream.Length];
-        stream.ReadExactly(code);
-        fixed (byte* p = code)
+        var attachments = stackalloc AttachmentDescription[2];
+        attachments[0] = new AttachmentDescription
         {
-            var info = new ShaderModuleCreateInfo { sType = STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, codeSize = (nuint)code.Length, pCode = (uint*)p };
+            format = FORMAT_R32G32B32A32_SFLOAT, samples = 1, loadOp = ATTACHMENT_LOAD_OP_CLEAR, storeOp = ATTACHMENT_STORE_OP_STORE,
+            stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+        };
+        attachments[1] = new AttachmentDescription
+        {
+            format = _depthFormat, samples = 1, loadOp = ATTACHMENT_LOAD_OP_CLEAR, storeOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
+        };
+        var color = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+        var depth = new AttachmentReference { attachment = 1, layout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL };
+        var subpass = new SubpassDescription { pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount = 1, pColorAttachments = &color, pDepthStencilAttachment = &depth };
+        var draw = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+        var deps = stackalloc SubpassDependency[2];
+        // Before: the copy of the pass before has read the pixel.
+        deps[0] = new SubpassDependency
+        {
+            srcSubpass = SUBPASS_EXTERNAL, dstSubpass = 0, srcStageMask = PIPELINE_STAGE_TRANSFER_BIT | draw, dstStageMask = draw,
+            dstAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+        };
+        // After: the pixel is written before it is copied.
+        deps[1] = new SubpassDependency
+        {
+            srcSubpass = 0, dstSubpass = SUBPASS_EXTERNAL, srcStageMask = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, dstStageMask = PIPELINE_STAGE_TRANSFER_BIT,
+            srcAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT, dstAccessMask = ACCESS_TRANSFER_READ_BIT,
+        };
+        var info = new RenderPassCreateInfo
+        {
+            sType = STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, attachmentCount = 2, pAttachments = attachments, subpassCount = 1, pSubpasses = &subpass,
+            dependencyCount = 2, pDependencies = deps,
+        };
+        ulong pass;
+        Check(vkCreateRenderPass(_device, &info, IntPtr.Zero, &pass), "pick pass");
+        return pass;
+    }
+
+    /// <summary>A depth-only pass into a shadow map, left ready for the frame's fragment shaders to read.</summary>
+    ulong MakeShadowPass()
+    {
+        var depth = new AttachmentDescription
+        {
+            format = _shadowFormat, samples = 1, loadOp = ATTACHMENT_LOAD_OP_CLEAR, storeOp = ATTACHMENT_STORE_OP_STORE,
+            stencilLoadOp = ATTACHMENT_LOAD_OP_DONT_CARE, stencilStoreOp = ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout = IMAGE_LAYOUT_UNDEFINED, finalLayout = IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
+        };
+        var depthRef = new AttachmentReference { attachment = 0, layout = IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL };
+        var subpass = new SubpassDescription { pipelineBindPoint = PIPELINE_BIND_POINT_GRAPHICS, pDepthStencilAttachment = &depthRef };
+        var tests = PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+        var deps = stackalloc SubpassDependency[2];
+        // The previous frame's reads of the map end before it is drawn again.
+        deps[0] = new SubpassDependency
+        {
+            srcSubpass = SUBPASS_EXTERNAL, dstSubpass = 0, srcStageMask = PIPELINE_STAGE_FRAGMENT_SHADER_BIT, dstStageMask = tests,
+            dstAccessMask = ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+        };
+        // The map is written before the frame reads it.
+        deps[1] = new SubpassDependency
+        {
+            srcSubpass = 0, dstSubpass = SUBPASS_EXTERNAL, srcStageMask = tests, dstStageMask = PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+            srcAccessMask = ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT, dstAccessMask = ACCESS_SHADER_READ_BIT,
+        };
+        var info = new RenderPassCreateInfo
+        {
+            sType = STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, attachmentCount = 1, pAttachments = &depth, subpassCount = 1, pSubpasses = &subpass,
+            dependencyCount = 2, pDependencies = deps,
+        };
+        ulong pass;
+        Check(vkCreateRenderPass(_device, &info, IntPtr.Zero, &pass), "shadow pass");
+        return pass;
+    }
+
+    #endregion
+
+    #region Programs
+
+    /// <summary>Where translated programs and the pipeline cache are kept: the app's cache folder; null = nothing kept.</summary>
+    static readonly Lazy<string> CacheDir = new(() =>
+    {
+        try
+        {
+            var dir = Path.Combine(Microsoft.Maui.Storage.FileSystem.Current.CacheDirectory, "drawnui-3d");
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+        catch
+        {
+            return null;
+        }
+    });
+
+    const string PipelinesFile = "pipelines.bin";
+    static readonly object Saving = new();
+
+    static byte[] ReadPipelines()
+    {
+        try
+        {
+            var path = CacheDir.Value == null ? null : Path.Combine(CacheDir.Value, PipelinesFile);
+            return path != null && File.Exists(path) ? File.ReadAllBytes(path) : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>Writes the pipeline cache to its file (after each build, so the next launch starts warm).</summary>
+    void SavePipelines(IntPtr device, ulong cache)
+    {
+        if (CacheDir.Value == null)
+            return;
+        lock (Saving)
+        {
+            try
+            {
+                nuint size;
+                if (vkGetPipelineCacheData(device, cache, &size, null) != SUCCESS || size == 0)
+                    return;
+                var data = new byte[(int)size];
+                fixed (byte* p = data)
+                    if (vkGetPipelineCacheData(device, cache, &size, p) != SUCCESS)
+                        return;
+                var path = Path.Combine(CacheDir.Value, PipelinesFile);
+                File.WriteAllBytes(path + ".tmp", data.AsSpan(0, (int)size).ToArray());
+                File.Move(path + ".tmp", path, true);
+            }
+            catch (Exception e)
+            {
+                if (Add3dSettings.LogEnabled)
+                    Super.Log($"[SkiaModel3D] pipeline cache: {e.Message}");
+            }
+        }
+    }
+
+    /// <summary>Starts building the program of these slots on a thread of its own.</summary>
+    Program Start(Slots slots, bool mirror = false)
+    {
+        var programs = mirror ? _mirrorPrograms : _programs;
+        if (programs.TryGetValue(slots, out var program))
+            return program;
+        var (vs, fs, _) = Programs3D.SlotTexts(slots);
+        if (!mirror)
+            fs = fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
+        program = Build(vs, fs, slots[Slot.Alpha] != null, 0, mirror);
+        programs[slots] = program;
+        return program;
+    }
+
+    /// <summary>The program of these slots, built (waits for its thread the first time).</summary>
+    Program Get(Slots slots, bool mirror = false) => Ready(Start(slots ?? Slots.Empty, mirror));
+
+    /// <summary>Taps per side as a program key: the default filter's own count is 0, so it is never built twice.</summary>
+    static int Grid(int grid) => Taps4 ? (grid == 2 ? 0 : grid) : (grid == 4 ? 0 : grid);
+
+    /// <summary>The shadow floor with this filter (taps per side as <see cref="Grid"/> gives), started on its own thread the first time.</summary>
+    Program GroundOf(int grid) => _grounds[grid] ??= Build(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), false, 1);
+
+    /// <summary>Starts the 4- and 9-sample programs of these slots next to the one drawn, so switching between them never waits for a compile.</summary>
+    void Ahead(Slots slots)
+    {
+        if (slots.Shadows == 0)
+            return;
+        Start(slots.Variant(slots.Skinned, slots.Shadows, Grid(2)), _mirrorScene);
+        Start(slots.Variant(slots.Skinned, slots.Shadows, Grid(3)), _mirrorScene);
+    }
+
+    static Program Ready(Program p)
+    {
+        if (!p.Built.IsCompleted)
+            p.Built.Wait();
+        return p;
+    }
+
+    /// <summary>
+    /// The program of these texts, translated and built on a thread of its own with the pipelines a draw asks for:
+    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 a pass after the scene into a level, 3 the last
+    /// one into the control's image.
+    /// </summary>
+    Program Build(string vs, string fs, bool blend, int prebuild, bool mirror = false)
+    {
+        var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
+        var device = _device;
+        var cache = _cache;
+        var samples = SampleCount(Add3dSettings.Samples(null));
+        program.Built = Task.Run(() =>
+        {
+            try
+            {
+                // the default filter here: 4 taps (2 per side), unless the program carries its own count
+                if (Taps4 && !Programs3D.HasShadowGrid(fs))
+                    fs = fs.Replace("#version 300 es", "#version 300 es\n" + Programs3D.ShadowGridDefines(2).TrimEnd('\n'));
+                // The depth pre-pass and the lit pass compute the same position: invariant, or a driver may
+                // compile the two pipelines differently and the lit pass misses its own depth (speckles).
+                var t = Glsl3D.Translate(Programs3D.WithJoints(vs, MaxJoints).Replace("#version 300 es", "#version 300 es\ninvariant gl_Position;"), fs, CacheDir.Value);
+                if (t.Blocks[Glsl3D.VsBlock].Size > BlockRange || t.Blocks[Glsl3D.FsBlock].Size > BlockRange || t.Blocks[Glsl3D.Draw].Size > BlockRange)
+                    throw new InvalidOperationException($"the uniforms take more than {BlockRange / 1024} KB");
+                program.T = t;
+                program.Vs = Module(device, t.Vs);
+                program.Fs = Module(device, t.Fs);
+                MakeLayouts(device, program);
+                Find(program);
+                // The pipelines a draw asks for at the app's antialias level, made now.
+                if (prebuild >= 2)
+                    Pipeline(program, prebuild + 2, 1, false, CULL_MODE_NONE);
+                var counts = prebuild >= 2 ? Array.Empty<uint>() : samples > 1 ? new[] { 1u, samples } : new[] { 1u };
+                foreach (var s in counts)
+                {
+                    if (prebuild == 1)
+                    {
+                        Pipeline(program, 2, s, true, CULL_MODE_NONE);
+                        continue;
+                    }
+                    foreach (var b in new[] { false, true })
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
+                            Pipeline(program, 0, s, b, cull);
+                    if (mirror)
+                        foreach (var b in new[] { false, true })
+                            Pipeline(program, 0, s, b, CULL_MODE_BACK_BIT, 0, true);
+                    if (Prepass)
+                        foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
+                            Pipeline(program, 7, s, false, cull);
+                }
+                if (prebuild == 0)
+                    foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
+                        Pipeline(program, 1, 1, false, cull);
+                SavePipelines(device, cache);
+            }
+            catch (Exception e)
+            {
+                program.Error = e.Message;
+                Super.Log($"[SkiaModel3D] shader: {e.Message}");
+            }
+        });
+        return program;
+    }
+
+    static ulong Module(IntPtr device, uint[] words)
+    {
+        fixed (uint* p = words)
+        {
+            var info = new ShaderModuleCreateInfo { sType = STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, codeSize = (nuint)(words.Length * 4), pCode = p };
             ulong module;
-            Check(vkCreateShaderModule(_device, &info, IntPtr.Zero, &module), "shader module");
+            Check(vkCreateShaderModule(device, &info, IntPtr.Zero, &module), "shader module");
             return module;
         }
     }
 
-    /// <summary>The six pipelines (cull none / back / front, blend off / on) of a render pass and sample count.</summary>
-    void MakePipelines(ulong renderPass, uint samples, ulong[] into)
+    /// <summary>The program's textures (set 1: each an image and, at the next binding, its sampler) and its pipeline layout.</summary>
+    void MakeLayouts(IntPtr device, Program program)
     {
-        var vs = ShaderModule("model.vert.spv");
-        var fs = ShaderModule("model.frag.spv");
+        var textures = program.T.Textures;
+        var bindings = stackalloc DescriptorSetLayoutBinding[Math.Max(1, textures.Length * 2)];
+        for (var i = 0; i < textures.Length; i++)
+        {
+            var stages = SHADER_STAGE_VERTEX_BIT | SHADER_STAGE_FRAGMENT_BIT;
+            bindings[2 * i] = new DescriptorSetLayoutBinding { binding = textures[i].Binding, descriptorType = DESCRIPTOR_TYPE_SAMPLED_IMAGE, descriptorCount = 1, stageFlags = stages };
+            bindings[2 * i + 1] = new DescriptorSetLayoutBinding { binding = textures[i].Binding + 1, descriptorType = DESCRIPTOR_TYPE_SAMPLER, descriptorCount = 1, stageFlags = stages };
+        }
+        var info = new DescriptorSetLayoutCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, bindingCount = (uint)textures.Length * 2, pBindings = bindings };
+        ulong setLayout;
+        Check(vkCreateDescriptorSetLayout(device, &info, IntPtr.Zero, &setLayout), "set layout");
+        program.SetLayout = setLayout;
+        var layouts = stackalloc ulong[] { _uniformsLayout, setLayout };
+        var pInfo = new PipelineLayoutCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO, setLayoutCount = 2, pSetLayouts = layouts };
+        ulong layout;
+        Check(vkCreatePipelineLayout(device, &pInfo, IntPtr.Zero, &layout), "pipeline layout");
+        program.Layout = layout;
+    }
+
+    static void Find(Program p)
+    {
+        p.Model = p.Find("u_model");
+        p.ViewProj = p.Find("u_view_proj");
+        p.Pick = p.Find("u_pick");
+        p.PickId = p.Find("u_pick_id");
+        p.OutlinePass = p.Find("u_outline_pass");
+        p.Outline = p.Find("u_outline");
+        p.Color = p.Find("u_color");
+        p.Rough = p.Find("u_rough");
+        p.Cut = p.Find("u_cut");
+        p.Maps = p.Find("u_maps");
+        p.NormalScale = p.Find("u_normal_scale");
+        p.Metal = p.Find("u_metal");
+        p.Coat = p.Find("u_clearcoat");
+        p.Aniso = p.Find("u_anisotropy");
+        p.Transmission = p.Find("u_transmission");
+        p.TransmitVp = p.Find("u_transmit_vp");
+        p.MorphCount = p.Find("u_morph_count");
+        p.MorphWeights = p.Find("u_morph_weights");
+        p.Emissive = p.Find("u_emissive");
+        p.Occlusion = p.Find("u_occlusion_strength");
+        p.Textured = p.Find("u_textured");
+        p.Mouse = p.Find("iMouse");
+        p.Field = p.Find(p.T.FieldName);
+        p.Instanced = p.Find("u_instanced");
+        p.ReadsMaterialImage = p.T.Textures.Any(x => x.Name == "iMaterialImage");
+        p.MaterialIndex = p.Find("iMaterialIndex");
+        p.MaterialImageResolution = p.Find("iMaterialImageResolution");
+        p.Before = p.Find("u_before");
+        p.Velocity = p.Find("u_velocity");
+        p.SurfaceInStages = new[]
+        {
+            p.Model, p.Color, p.Rough, p.Cut, p.Maps, p.NormalScale, p.Metal, p.Emissive, p.Occlusion, p.Textured, p.Mouse, p.Field, p.Instanced,
+            p.MaterialIndex, p.MaterialImageResolution, p.Before, p.Velocity, p.PickId,
+        }.Any(a => a.InVs || a.InFs);
+    }
+
+    static int PipelineKey(int kind, uint samples, bool blend, uint cull, int target, bool mirrored) => kind | (int)samples << 3 | (blend ? 1 << 6 : 0) | (int)cull << 7 | target << 9 | (mirrored ? 1 << 11 : 0);
+
+    /// <summary>
+    /// The pipeline of a program for a pass (0 the frame, 1 a shadow map, 2 the shadow floor, 3 a pick, 4 a pass after
+    /// the scene into a half-float level, 5 the last one into the control's image) at a sample count, blended or not,
+    /// with a cull mode, into the scene's <paramref name="target"/> (<see cref="ScenePass"/>): made the first time it is asked for.
+    /// <paramref name="mirrored"/>: a mirror floor's view, which turns the triangles.
+    /// </summary>
+    ulong Pipeline(Program program, int kind, uint samples, bool blend, uint cull, int target = 0, bool mirrored = false)
+    {
+        var key = PipelineKey(kind, samples, blend, cull, target, mirrored);
+        lock (program.Pipelines)
+            if (program.Pipelines.TryGetValue(key, out var made))
+                return made;
+        var post = kind is 4 or 5;
+        // 6: the environment under a mirror floor's reflection, drawn where it left the frame uncovered, at any depth.
+        var under = kind == 6;
+        var renderPass = kind switch { 1 => _shadowPass, 3 => _pickPass, 4 => _postLevelPass, 5 => _postOutputPass, _ => ScenePass(samples, target) };
+        if (renderPass == 0)
+            return 0;
         var main = stackalloc byte[] { (byte)'m', (byte)'a', (byte)'i', (byte)'n', 0 };
         var stages = stackalloc PipelineShaderStageCreateInfo[2];
-        stages[0] = new PipelineShaderStageCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, stage = SHADER_STAGE_VERTEX_BIT, module = vs, pName = main };
-        stages[1] = new PipelineShaderStageCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, stage = SHADER_STAGE_FRAGMENT_BIT, module = fs, pName = main };
-
-        // One buffer per attribute, as the GL renderer: position, normal, uv, joints, weights, outline normal.
-        var bindings = stackalloc VertexInputBindingDescription[6];
-        var attributes = stackalloc VertexInputAttributeDescription[6];
-        var sizes = stackalloc uint[] { 3, 3, 2, 4, 4, 3 };
-        for (uint i = 0; i < 6; i++)
+        stages[0] = new PipelineShaderStageCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, stage = SHADER_STAGE_VERTEX_BIT, module = program.Vs, pName = main };
+        stages[1] = new PipelineShaderStageCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, stage = SHADER_STAGE_FRAGMENT_BIT, module = program.Fs, pName = main };
+        var ground = kind is 2 or 6;
+        // A pass after the scene: a triangle made from the vertex index, over the whole frame, no depth.
+        var streams = post ? 0u : ground ? 1u : Streams;
+        var bindings = stackalloc VertexInputBindingDescription[Streams + OwnStreams];
+        var attributes = stackalloc VertexInputAttributeDescription[Streams + 9];
+        for (uint i = 0; i < streams; i++)
         {
-            bindings[i] = new VertexInputBindingDescription { binding = i, stride = sizes[i] * 4 };
-            attributes[i] = new VertexInputAttributeDescription
+            bindings[i] = new VertexInputBindingDescription { binding = i, stride = Strides[i] };
+            attributes[i] = new VertexInputAttributeDescription { location = i, binding = i, format = Formats[i] };
+        }
+        var bindingCount = streams;
+        var attributeCount = streams;
+        // A mesh's objects: one row each (InstanceInputs), one row for a draw of one.
+        if (streams == Streams && program.OwnStreams)
+        {
+            for (uint i = Streams; i < Streams + OwnStreams; i++)
             {
-                location = i, binding = i,
-                format = sizes[i] == 2 ? FORMAT_R32G32_SFLOAT : sizes[i] == 3 ? FORMAT_R32G32B32_SFLOAT : FORMAT_R32G32B32A32_SFLOAT,
-            };
+                bindings[bindingCount++] = new VertexInputBindingDescription { binding = i, stride = 16 };
+                attributes[attributeCount++] = new VertexInputAttributeDescription { location = i, binding = i, format = FORMAT_R32G32B32A32_SFLOAT };
+            }
+        }
+        else if (streams == Streams)
+        {
+            bindings[bindingCount++] = new VertexInputBindingDescription { binding = Streams, stride = InstanceStride, inputRate = VERTEX_INPUT_RATE_INSTANCE };
+            foreach (var (location, offset) in InstanceInputs)
+                attributes[attributeCount++] = new VertexInputAttributeDescription
+                {
+                    location = location, binding = Streams, format = location == 15 ? FORMAT_R32G32B32_SFLOAT : FORMAT_R32G32B32A32_SFLOAT, offset = offset,
+                };
         }
         var vertexInput = new PipelineVertexInputStateCreateInfo
         {
-            sType = STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO, vertexBindingDescriptionCount = 6, pVertexBindingDescriptions = bindings,
-            vertexAttributeDescriptionCount = 6, pVertexAttributeDescriptions = attributes,
+            sType = STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO, vertexBindingDescriptionCount = bindingCount, pVertexBindingDescriptions = bindings,
+            vertexAttributeDescriptionCount = attributeCount, pVertexAttributeDescriptions = attributes,
         };
-        var assembly = new PipelineInputAssemblyStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO, topology = PRIMITIVE_TOPOLOGY_TRIANGLE_LIST };
+        var assembly = new PipelineInputAssemblyStateCreateInfo
+        {
+            sType = STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO, topology = ground ? PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP : PRIMITIVE_TOPOLOGY_TRIANGLE_LIST,
+        };
         var viewport = new PipelineViewportStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO, viewportCount = 1, scissorCount = 1 };
-        var multisample = new PipelineMultisampleStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO, rasterizationSamples = samples };
+        var shadow = kind == 1;
+        // The image keeps GL's row order (shown bottom-left first), so GL's counter-clockwise front faces are clockwise
+        // in Vulkan's framebuffer space (counter-clockwise in a mirror floor's view: the shaders light the side they are told is the front). A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
+        var raster = new PipelineRasterizationStateCreateInfo
+        {
+            sType = STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO, cullMode = cull, frontFace = mirrored ? FRONT_FACE_COUNTER_CLOCKWISE : FRONT_FACE_CLOCKWISE, lineWidth = 1,
+            depthBiasEnable = shadow ? 1u : 0u, depthBiasConstantFactor = 4, depthBiasSlopeFactor = 1.5f,
+        };
+        var multisample = new PipelineMultisampleStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO, rasterizationSamples = shadow || post ? 1 : samples };
+        var depth = new PipelineDepthStencilStateCreateInfo
+        {
+            sType = STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO, depthTestEnable = post || under ? 0u : 1u, depthWriteEnable = blend || post ? 0u : 1u, depthCompareOp = Prepass && kind == 0 ? COMPARE_OP_LESS_OR_EQUAL : COMPARE_OP_LESS,
+            maxDepthBounds = 1,
+        };
+        // Motion blur's frame: the velocity image blends as the color (a blended surface writes none: 0 with alpha 0).
+        var attachments = stackalloc PipelineColorBlendAttachmentState[2];
+        attachments[0] = attachments[1] = new PipelineColorBlendAttachmentState
+        {
+            blendEnable = blend ? 1u : 0u, srcColorBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstColorBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, colorBlendOp = BLEND_OP_ADD,
+            srcAlphaBlendFactor = under ? BLEND_FACTOR_ONE_MINUS_DST_ALPHA : BLEND_FACTOR_ONE, dstAlphaBlendFactor = under ? BLEND_FACTOR_ONE : BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, alphaBlendOp = BLEND_OP_ADD, colorWriteMask = kind == 7 ? 0u : COLOR_COMPONENT_ALL,
+        };
+        var colorBlend = new PipelineColorBlendStateCreateInfo
+        {
+            sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = shadow ? 0u : target >= 2 && kind is 0 or 2 or 6 or 7 ? 2u : 1u, pAttachments = attachments,
+        };
         var dynamic = stackalloc uint[] { DYNAMIC_STATE_VIEWPORT, DYNAMIC_STATE_SCISSOR };
         var dynamicState = new PipelineDynamicStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO, dynamicStateCount = 2, pDynamicStates = dynamic };
-
-        for (var cull = 0; cull < 3; cull++)
-        for (var blend = 0; blend < 2; blend++)
+        var info = new GraphicsPipelineCreateInfo
         {
-            // The image keeps GL's row order (shown bottom-left first), so GL's counter-clockwise front faces are
-            // clockwise in Vulkan's framebuffer space.
-            var raster = new PipelineRasterizationStateCreateInfo
-            {
-                sType = STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO,
-                cullMode = cull == 0 ? CULL_MODE_NONE : cull == 1 ? CULL_MODE_BACK_BIT : CULL_MODE_FRONT_BIT,
-                frontFace = FRONT_FACE_CLOCKWISE, lineWidth = 1,
-            };
-            var depth = new PipelineDepthStencilStateCreateInfo
-            {
-                sType = STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO, depthTestEnable = 1, depthWriteEnable = blend == 0 ? 1u : 0u,
-                depthCompareOp = COMPARE_OP_LESS, maxDepthBounds = 1,
-            };
-            var attachment = new PipelineColorBlendAttachmentState
-            {
-                blendEnable = (uint)blend, srcColorBlendFactor = BLEND_FACTOR_ONE, dstColorBlendFactor = BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, colorBlendOp = BLEND_OP_ADD,
-                srcAlphaBlendFactor = BLEND_FACTOR_ONE, dstAlphaBlendFactor = BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, alphaBlendOp = BLEND_OP_ADD, colorWriteMask = COLOR_COMPONENT_ALL,
-            };
-            var colorBlend = new PipelineColorBlendStateCreateInfo { sType = STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO, attachmentCount = 1, pAttachments = &attachment };
-            var info = new GraphicsPipelineCreateInfo
-            {
-                sType = STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, stageCount = 2, pStages = stages, pVertexInputState = &vertexInput,
-                pInputAssemblyState = &assembly, pViewportState = &viewport, pRasterizationState = &raster, pMultisampleState = &multisample,
-                pDepthStencilState = &depth, pColorBlendState = &colorBlend, pDynamicState = &dynamicState, layout = _pipelineLayout,
-                renderPass = renderPass, basePipelineIndex = -1,
-            };
-            fixed (ulong* p = &into[cull * 2 + blend])
-                Check(vkCreateGraphicsPipelines(_device, 0, 1, &info, IntPtr.Zero, p), "pipeline");
+            sType = STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, stageCount = kind == 7 ? 1u : 2u, pStages = stages, pVertexInputState = &vertexInput,
+            pInputAssemblyState = &assembly, pViewportState = &viewport, pRasterizationState = &raster, pMultisampleState = &multisample,
+            pDepthStencilState = &depth, pColorBlendState = &colorBlend, pDynamicState = &dynamicState, layout = program.Layout,
+            renderPass = renderPass, basePipelineIndex = -1,
+        };
+        ulong pipeline;
+        var result = vkCreateGraphicsPipelines(_device, _cache, 1, &info, IntPtr.Zero, &pipeline);
+        if (result != SUCCESS)
+        {
+            if (!program.PipelineSaid)
+                Super.Log($"[SkiaModel3D] pipeline failed ({result})");
+            program.PipelineSaid = true;
+            pipeline = 0;
         }
+        lock (program.Pipelines)
+            program.Pipelines[key] = pipeline;
+        return pipeline;
     }
 
     #endregion
 
     #region Uploads
 
-    /// <summary>Records, submits and waits for one command buffer: model uploads only, never per frame.</summary>
+    /// <summary>Records, submits and waits for one command buffer: uploads only, never per frame.</summary>
     void OneShot(Action<IntPtr> record)
     {
         var slot = NextSlot();
@@ -547,6 +1528,7 @@ internal sealed unsafe class VulkanRenderer3D
         var staging = HostBuffer((ulong)source.Rgba.Length, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
         fixed (byte* p = source.Rgba)
             Buffer.MemoryCopy(p, mapped, source.Rgba.Length, source.Rgba.Length);
+        GC.KeepAlive(source);
 
         OneShot(cb =>
         {
@@ -558,44 +1540,181 @@ internal sealed unsafe class VulkanRenderer3D
                 imageExtent = new Extent3D { width = w, height = h, depth = 1 },
             };
             vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
-            // Mipmaps, each level blitted from the one above, as glGenerateMipmap.
-            int mw = (int)w, mh = (int)h;
-            for (uint level = 1; level < levels; level++)
-            {
-                Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                    ACCESS_TRANSFER_WRITE_BIT, ACCESS_TRANSFER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_TRANSFER_BIT);
-                var blit = new ImageBlit
-                {
-                    srcSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level - 1, layerCount = 1 },
-                    src1 = new Offset3D { x = mw, y = mh, z = 1 },
-                    dstSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level, layerCount = 1 },
-                    dst1 = new Offset3D { x = Math.Max(1, mw / 2), y = Math.Max(1, mh / 2), z = 1 },
-                };
-                vkCmdBlitImage(cb, image, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, FILTER_LINEAR);
-                Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
-                    ACCESS_TRANSFER_READ_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
-                mw = Math.Max(1, mw / 2);
-                mh = Math.Max(1, mh / 2);
-            }
-            Barrier(cb, image, levels - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
-                ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+            Mipmaps(cb, image, (int)w, (int)h, levels);
         });
         vkDestroyBuffer(_device, staging, IntPtr.Zero);
         vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
+        return new GpuTexture { Image = image, Memory = memory, View = view };
+    }
 
-        var texture = new GpuTexture { Image = image, Memory = memory, View = view };
-        var layout = _setLayoutTexture;
-        var alloc = new DescriptorSetAllocateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO, descriptorPool = _descriptorPool, descriptorSetCount = 1, pSetLayouts = &layout };
-        ulong set;
-        Check(vkAllocateDescriptorSets(_device, &alloc, &set), "texture set");
-        var imageInfo = new DescriptorImageInfo { sampler = _sampler, imageView = view, imageLayout = IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL };
-        var write = new WriteDescriptorSet
+    /// <summary>The changes of a primitive's animated shapes as a texture the vertex shader reads texel by texel, 2048 wide (<see cref="Primitive3D.Deltas"/>).</summary>
+    GpuTexture UploadDeltas(Vector4[] deltas)
+    {
+        var (w, h) = (2048u, (uint)(deltas.Length / 2048));
+        var (image, memory, view) = Image(w, h, 1, FORMAT_R32G32B32A32_SFLOAT, IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT, IMAGE_ASPECT_COLOR_BIT);
+        var bytes = (long)w * h * sizeof(Vector4);
+        var staging = HostBuffer((ulong)bytes, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
+        fixed (Vector4* source = deltas)
+            Buffer.MemoryCopy(source, mapped, bytes, bytes);
+        OneShot(cb =>
         {
-            sType = STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, dstSet = set, descriptorCount = 1, descriptorType = DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, pImageInfo = &imageInfo,
-        };
-        vkUpdateDescriptorSets(_device, 1, &write, 0, IntPtr.Zero);
-        texture.Set = set;
-        return texture;
+            Barrier(cb, image, 0, 1, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
+                PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+            var copy = new BufferImageCopy
+            {
+                imageSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 },
+                imageExtent = new Extent3D { width = w, height = h, depth = 1 },
+            };
+            vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+            Barrier(cb, image, 0, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_VERTEX_SHADER_BIT);
+        });
+        vkDestroyBuffer(_device, staging, IntPtr.Zero);
+        vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
+        return new GpuTexture { Image = image, Memory = memory, View = view };
+    }
+
+    /// <summary>A panorama's textures (half floats: its levels as mipmaps, its rough bands), uploaded the first time; null = none.</summary>
+    (GpuTexture Levels, GpuTexture Rough) EnvTextures(EnvData data)
+    {
+        if (data == null)
+            return default;
+        if (_envs.TryGetValue(data.Id, out var have))
+            return have;
+        GpuTexture Upload((int W, int H, ushort[] Px)[] levels)
+        {
+            var count = (uint)levels.Length;
+            var (image, memory, view) = Image((uint)levels[0].W, (uint)levels[0].H, count, FORMAT_R16G16B16A16_SFLOAT,
+                IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT, IMAGE_ASPECT_COLOR_BIT);
+            var bytes = 0L;
+            foreach (var l in levels)
+                bytes += l.Px.Length * 2L;
+            var staging = HostBuffer((ulong)bytes, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
+            var copies = new BufferImageCopy[count];
+            var at = 0L;
+            for (var k = 0; k < levels.Length; k++)
+            {
+                var n = levels[k].Px.Length * 2L;
+                fixed (ushort* px = levels[k].Px)
+                    Buffer.MemoryCopy(px, mapped + at, n, n);
+                copies[k] = new BufferImageCopy
+                {
+                    bufferOffset = (ulong)at, imageSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = (uint)k, layerCount = 1 },
+                    imageExtent = new Extent3D { width = (uint)levels[k].W, height = (uint)levels[k].H, depth = 1 },
+                };
+                at += n;
+            }
+            OneShot(cb =>
+            {
+                Barrier(cb, image, 0, count, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
+                    PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+                fixed (BufferImageCopy* c = copies)
+                    vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, count, c);
+                Barrier(cb, image, 0, count, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                    ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+            });
+            vkDestroyBuffer(_device, staging, IntPtr.Zero);
+            vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
+            var texture = new GpuTexture { Image = image, Memory = memory, View = view };
+            _uploadedTextures.Add(texture);
+            return texture;
+        }
+        return _envs[data.Id] = (Upload(data.Levels), Upload([data.Rough]));
+    }
+
+    /// <summary>The program of the environment behind the scene (drawn as the shadow floor is), built the first time; null when it did not build.</summary>
+    Program EnvBackground()
+    {
+        _envBack ??= Build(Programs3D.EnvBackgroundVs, Programs3D.EnvBackgroundFs, false, 1);
+        return Ready(_envBack).Error == null ? _envBack : null;
+    }
+
+    /// <summary>The passes after the scene, started on their threads the first time (the last one draws into the control's image).</summary>
+    Program[] StartPost() => _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
+        .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
+
+    /// <summary>Ambient occlusion's passes (shade, blur), built the first time; null when one did not build.</summary>
+    Program[] AoPrograms()
+    {
+        if (PostPrograms() == null)
+            return null;
+        _ao ??= new[] { Build(Programs3D.PostVs, Programs3D.PostAoFs, false, 2), Build(Programs3D.PostVs, Programs3D.PostAoBlurFs, false, 2) };
+        foreach (var p in _ao)
+            if (Ready(p).Error != null)
+                return null;
+        return _ao;
+    }
+
+    /// <summary>Light shafts' pass, built the first time; null when it did not build.</summary>
+    Program ShaftsProgram()
+    {
+        if (PostPrograms() == null)
+            return null;
+        _shafts ??= Build(Programs3D.PostVs, Programs3D.PostShaftsFs, false, 2);
+        return Ready(_shafts).Error != null ? null : _shafts;
+    }
+
+    /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
+    Program[] PostPrograms()
+    {
+        foreach (var p in StartPost())
+            if (Ready(p).Error != null)
+                return null;
+        return _post;
+    }
+
+    /// <summary>A square shadow map, cleared to far and ready to be read (what a map not drawn shows).</summary>
+    GpuTexture DepthMap(int size)
+    {
+        var (image, memory, view) = Image((uint)size, (uint)size, 1, _shadowFormat,
+            IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT, IMAGE_ASPECT_DEPTH_BIT);
+        OneShot(cb =>
+        {
+            var range = new ImageSubresourceRange { aspectMask = IMAGE_ASPECT_DEPTH_BIT, levelCount = 1, layerCount = 1 };
+            var barrier = new ImageMemoryBarrier
+            {
+                sType = STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER, dstAccessMask = ACCESS_TRANSFER_WRITE_BIT, oldLayout = IMAGE_LAYOUT_UNDEFINED,
+                newLayout = IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, srcQueueFamilyIndex = QUEUE_FAMILY_IGNORED, dstQueueFamilyIndex = QUEUE_FAMILY_IGNORED,
+                image = image, subresourceRange = range,
+            };
+            vkCmdPipelineBarrier(cb, PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT, 0, 0, IntPtr.Zero, 0, IntPtr.Zero, 1, &barrier);
+            var far = new ClearDepthStencilValue { depth = 1 };
+            vkCmdClearDepthStencilImage(cb, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &far, 1, &range);
+            barrier.srcAccessMask = ACCESS_TRANSFER_WRITE_BIT;
+            barrier.dstAccessMask = ACCESS_SHADER_READ_BIT;
+            barrier.oldLayout = IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            barrier.newLayout = IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL;
+            vkCmdPipelineBarrier(cb, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, IntPtr.Zero, 0, IntPtr.Zero, 1, &barrier);
+        });
+        return new GpuTexture { Image = image, Memory = memory, View = view };
+    }
+
+    /// <summary>
+    /// An image's mipmaps, each level blitted from the one above, as glGenerateMipmap: from all levels ready to be written
+    /// (the first one written) to all ready to be read.
+    /// </summary>
+    static void Mipmaps(IntPtr cb, ulong image, int w, int h, uint levels)
+    {
+        int mw = w, mh = h;
+        for (uint level = 1; level < levels; level++)
+        {
+            Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                ACCESS_TRANSFER_WRITE_BIT, ACCESS_TRANSFER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+            var blit = new ImageBlit
+            {
+                srcSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level - 1, layerCount = 1 },
+                src1 = new Offset3D { x = mw, y = mh, z = 1 },
+                dstSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, mipLevel = level, layerCount = 1 },
+                dst1 = new Offset3D { x = Math.Max(1, mw / 2), y = Math.Max(1, mh / 2), z = 1 },
+            };
+            vkCmdBlitImage(cb, image, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, FILTER_LINEAR);
+            Barrier(cb, image, level - 1, 1, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                ACCESS_TRANSFER_READ_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+            mw = Math.Max(1, mw / 2);
+            mh = Math.Max(1, mh / 2);
+        }
+        Barrier(cb, image, levels - 1, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+            ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
     }
 
     static void Barrier(IntPtr cb, ulong image, uint level, uint levels, uint from, uint to, uint srcAccess, uint dstAccess, uint srcStage, uint dstStage)
@@ -620,15 +1739,15 @@ internal sealed unsafe class VulkanRenderer3D
         for (var i = 0; i < scene.Images.Length; i++)
             model.Textures[i] = UploadTexture(scene.Images[i]);
 
-        // All vertex and index data of the model in one buffer; attributes a primitive lacks get the values GL's
-        // generic attributes give (uv and joints 0, weight 1 on the first joint).
-        static ulong Align(ulong v) => (v + 15) & ~15ul;
+        // All vertex and index data of the model in one buffer; streams a primitive lacks get the values GL's generic
+        // attributes give (uv, joints and tangents 0, weight 1 on the first joint).
+        static ulong Align16(ulong v) => (v + 15) & ~15ul;
         ulong total = 0;
         foreach (var primitives in scene.Meshes)
         foreach (var p in primitives)
         {
             var n = (ulong)p.Positions.Length;
-            total += Align(n * 12) * 3 + Align(n * 8) + Align(n * 16) * 2 + Align((ulong)p.Indices.Length * 4);
+            total += Align16(n * 12) * 3 + Align16(n * 8) + Align16(n * 16) * 3 + Align16((ulong)p.Indices.Length * 4) + (p.HasOwnStreams ? Align16(n * 16) * OwnStreams : 0);
         }
         var buffer = HostBuffer(Math.Max(16, total), BUFFER_USAGE_VERTEX_BUFFER_BIT | BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
         ulong at = 0;
@@ -642,7 +1761,7 @@ internal sealed unsafe class VulkanRenderer3D
             else
                 for (var i = 0; i < count; i++)
                     dst[i] = fill;
-            at = Align(at + (ulong)(count * sizeof(T)));
+            at = Align16(at + (ulong)(count * sizeof(T)));
             return start;
         }
         for (var m = 0; m < scene.Meshes.Length; m++)
@@ -662,17 +1781,30 @@ internal sealed unsafe class VulkanRenderer3D
                     Put(p.Joints, n, Vector4.Zero),
                     Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
                     Put(p.OutlineDirections(), n, Vector3.Zero),
+                    Put(p.Tangents, n, Vector4.Zero),
                     Put(p.Indices, p.Indices.Length, 0u),
                 };
+                if (p.HasOwnStreams)
+                    model.Offsets[m][k] =
+                    [
+                        .. model.Offsets[m][k],
+                        Put(p.Colors, n, Vector4.One),
+                        Put(p.NormalMetalUvs, n, Vector4.Zero),
+                        Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+                    ];
                 model.Counts[m][k] = p.Indices.Length;
+                if (p.TargetCount > 0)
+                    (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
             }
         }
+        model.Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray();
+        Lod3D.Start(scene);
         model.Buffer = buffer;
         model.Memory = memory;
         return model;
     }
 
-    /// <summary>The texture of an image put on a material, uploaded the first time it is drawn.</summary>
+    /// <summary>The texture of an image put on a material or given to a slot, uploaded the first time it is drawn.</summary>
     GpuTexture ImageTexture(Image3D image)
     {
         if (!_images.TryGetValue(image, out var texture))
@@ -684,6 +1816,26 @@ internal sealed unsafe class VulkanRenderer3D
         return texture;
     }
 
+    /// <summary>A linear color as 8-bit sRGB (how images are stored), alpha as it is, packed RGBA.</summary>
+    static uint Srgb8(Vector4 c)
+    {
+        static uint E(float v) => (uint)MathF.Round(MathF.Pow(Math.Clamp(v, 0, 1), 1 / 2.2f) * 255);
+        return E(c.X) | E(c.Y) << 8 | E(c.Z) << 16 | (uint)MathF.Round(Math.Clamp(c.W, 0, 1) * 255) << 24;
+    }
+
+    /// <summary>A 1 x 1 texture of this color (sRGB), made the first time.</summary>
+    GpuTexture ColorTexture(Vector4 color)
+    {
+        var key = Srgb8(color);
+        if (!_colorTextures.TryGetValue(key, out var t))
+        {
+            t = UploadTexture(new Image3D(1, 1, BitConverter.GetBytes(key)));
+            _uploadedTextures.Add(t);
+            _colorTextures[key] = t;
+        }
+        return t;
+    }
+
     GpuModel Model(Scene3D scene)
     {
         if (!_models.TryGetValue(scene, out var model))
@@ -691,6 +1843,8 @@ internal sealed unsafe class VulkanRenderer3D
             model = Upload(scene);
             _uploadedModels.Add(model);
             _uploadedTextures.AddRange(model.Textures);
+            if (model.Morph != null)
+                _uploadedTextures.AddRange(model.Morph.Values);
             _models.AddOrUpdate(scene, model);
         }
         return model;
@@ -700,10 +1854,11 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Frames
 
-    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
+    VkTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool glass, bool down)
     {
-        var samples = samplesWanted > 1 ? (int)_msaaSamples : 1;
+        var samples = (int)SampleCount(samplesWanted, hdr, down);
         var t = target.Native as VkTarget;
+        var old = t;
         if (t != null && t.Owner != this)
         {
             // The control moved to another canvas: its old objects are freed by the old canvas.
@@ -713,8 +1868,14 @@ internal sealed unsafe class VulkanRenderer3D
         // A new window draws with a new Skia context on the same device: the image made for the old context is
         // made again for this one (its own Vulkan images are made again with it).
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null
-            && target.Context == gr)
+            && target.Context == gr && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts && t.Glass == glass)
             return t;
+        // A pick the old target still waited for: the CPU ray answers it.
+        if (old?.Pending is { } lost)
+        {
+            old.Pending = null;
+            Renderer3D.Picks.Answered.Add((lost.Request, true, null));
+        }
         target.Image?.Dispose();
         target.Image = null;
         if (t != null && t.Device == _device)
@@ -726,6 +1887,7 @@ internal sealed unsafe class VulkanRenderer3D
         t = new VkTarget { Owner = this, Device = _device };
         target.Native = t;
         target.Context = gr;
+        target.ShadowKey = null;
         (t.Color, t.ColorMemory, t.ColorView) = Image((uint)w, (uint)h, 1, FORMAT_R8G8B8A8_UNORM,
             IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT | IMAGE_USAGE_TRANSFER_DST_BIT, IMAGE_ASPECT_COLOR_BIT);
         MemoryRequirements req;
@@ -733,36 +1895,47 @@ internal sealed unsafe class VulkanRenderer3D
         t.ColorSize = req.size;
         t.Samples = samples;
         var msaa = samples > 1;
-        if (msaa && _renderPassMsaa == 0)
-        {
-            _renderPassMsaa = MakeRenderPass(_msaaSamples);
-            MakePipelines(_renderPassMsaa, _msaaSamples, _pipelinesMsaa);
-        }
         (t.Depth, t.DepthMemory, t.DepthView) = Image((uint)w, (uint)h, 1, _depthFormat,
-            IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | (msaa ? IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT : 0), IMAGE_ASPECT_DEPTH_BIT, (uint)samples);
-        if (msaa)
+            IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | (msaa && !glass ? IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT : 0), IMAGE_ASPECT_DEPTH_BIT, (uint)samples);
+        if (msaa && !hdr)
             (t.MsaaColor, t.MsaaColorMemory, t.MsaaColorView) = Image((uint)w, (uint)h, 1, FORMAT_R8G8B8A8_UNORM,
-                IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT, IMAGE_ASPECT_COLOR_BIT, (uint)samples);
-        var views = stackalloc ulong[3];
-        if (msaa)
-        {
-            views[0] = t.MsaaColorView;
-            views[1] = t.DepthView;
-            views[2] = t.ColorView;
-        }
+                IMAGE_USAGE_COLOR_ATTACHMENT_BIT | (glass ? 0 : IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT), IMAGE_ASPECT_COLOR_BIT, (uint)samples);
+        t.Hdr = hdr;
+        t.Motion = motion;
+        t.Ao = ao;
+        t.Shafts = shafts;
+        t.Glass = glass;
+        t.SceneImage = t.Color;
+        // The depth for ambient occlusion and light shafts.
+        var depth = ao || shafts;
+        t.Kind = !hdr ? 0 : motion && depth ? 3 : motion || depth ? 2 : 1;
+        var views = stackalloc ulong[5];
+        if (hdr)
+            PostFrames(t, w, h, (uint)samples, motion, ao, shafts);
         else
         {
-            views[0] = t.ColorView;
-            views[1] = t.DepthView;
+            if (msaa)
+            {
+                views[0] = t.MsaaColorView;
+                views[1] = t.DepthView;
+                views[2] = t.ColorView;
+            }
+            else
+            {
+                views[0] = t.ColorView;
+                views[1] = t.DepthView;
+            }
+            t.Framebuffer = Frame(ScenePass((uint)samples, 0), views, msaa ? 3u : 2u, w, h);
         }
-        var info = new FramebufferCreateInfo
+        if (glass)
         {
-            sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = msaa ? _renderPassMsaa : _renderPass, attachmentCount = msaa ? 3u : 2u,
-            pAttachments = views, width = (uint)w, height = (uint)h, layers = 1,
-        };
-        ulong framebuffer;
-        Check(vkCreateFramebuffer(_device, &info, IntPtr.Zero, &framebuffer), "framebuffer");
-        t.Framebuffer = framebuffer;
+            // The glass shader reads up to level 6, at full roughness.
+            t.BehindLevels = Math.Min(7, (uint)Math.Floor(Math.Log2(Math.Max(w, h))) + 1);
+            var behind = Image((uint)w, (uint)h, t.BehindLevels, hdr ? FORMAT_R16G16B16A16_SFLOAT : FORMAT_R8G8B8A8_UNORM,
+                IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT, IMAGE_ASPECT_COLOR_BIT);
+            t.PostImages.Add(behind);
+            (t.Behind, t.BehindView) = (behind.image, behind.view);
+        }
         target.Width = w;
         target.Height = h;
 
@@ -786,6 +1959,135 @@ internal sealed unsafe class VulkanRenderer3D
         return t;
     }
 
+    ulong Frame(ulong pass, ulong* views, uint count, int w, int h)
+    {
+        var info = new FramebufferCreateInfo
+        {
+            sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = pass, attachmentCount = count, pAttachments = views, width = (uint)w, height = (uint)h, layers = 1,
+        };
+        ulong frame;
+        Check(vkCreateFramebuffer(_device, &info, IntPtr.Zero, &frame), "framebuffer");
+        return frame;
+    }
+
+    /// <summary>
+    /// Bloom's and motion blur's frames: the scene in half floats (multisampled with <paramref name="samples"/>, its depth
+    /// the target's) with the velocity image for motion blur, the chain's levels, each half the one before, down to 4
+    /// pixels or <see cref="Renderer3D.BloomLevels"/> of them, motion blur's levels, and the last pass's frame into Color.
+    /// </summary>
+    void PostFrames(VkTarget t, int w, int h, uint samples, bool motion, bool ao, bool shafts)
+    {
+        const uint usage = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT;
+        var transient = IMAGE_USAGE_COLOR_ATTACHMENT_BIT | (t.Glass ? 0 : IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT);
+        ulong Make(int iw, int ih, uint format, uint use, uint s = 1)
+        {
+            var made = Image((uint)iw, (uint)ih, 1, format, use, IMAGE_ASPECT_COLOR_BIT, s);
+            t.PostImages.Add(made);
+            return made.view;
+        }
+        VkLevel Level(int lw, int lh)
+        {
+            var view = Make(lw, lh, FORMAT_R16G16B16A16_SFLOAT, usage);
+            var frame = Frame(_postLevelPass, &view, 1, lw, lh);
+            t.PostFrames.Add(frame);
+            return new VkLevel { View = view, Frame = frame, W = lw, H = lh };
+        }
+        var msaa = samples > 1;
+        var views = stackalloc ulong[5];
+        var n = 0u;
+        t.Scene = Make(w, h, FORMAT_R16G16B16A16_SFLOAT, usage | (t.Glass ? IMAGE_USAGE_TRANSFER_SRC_BIT : 0));
+        t.SceneImage = t.PostImages[^1].Image;
+        if (msaa)
+        {
+            views[n++] = Make(w, h, FORMAT_R16G16B16A16_SFLOAT, transient, samples);
+            views[n++] = t.DepthView;
+            views[n++] = t.Scene;
+        }
+        else
+        {
+            views[n++] = t.Scene;
+            views[n++] = t.DepthView;
+        }
+        // The second target: the velocity, the depth (two half floats) or both (four).
+        if (t.Kind >= 2)
+        {
+            var format = t.Kind == 3 ? FORMAT_R16G16B16A16_SFLOAT : FORMAT_R16G16_SFLOAT;
+            t.Second = Make(w, h, format, usage);
+            if (msaa)
+                views[n++] = Make(w, h, format, transient, samples);
+            views[n++] = t.Second;
+        }
+        t.Framebuffer = Frame(ScenePass(samples, t.Kind), views, n, w, h);
+        var color = t.ColorView;
+        t.Output = Frame(_postOutputPass, &color, 1, w, h);
+        var down = new List<VkLevel>();
+        // The chain starts at a quarter of the size: the bright pass's 4 reads cover 4 x 4.
+        int sw = w / 2, sh = h / 2;
+        while (down.Count < Renderer3D.BloomLevels && sw >= 4 && sh >= 4)
+        {
+            sw /= 2;
+            sh /= 2;
+            down.Add(Level(sw, sh));
+        }
+        t.Down = down.ToArray();
+        t.Up = down.Take(Math.Max(0, down.Count - 1)).Select(l => Level(l.W, l.H)).ToArray();
+        if (motion)
+        {
+            const int tile = Renderer3D.BlurTile, block = Renderer3D.BlurBlock;
+            int tw = (w + tile - 1) / tile, th = (h + tile - 1) / tile;
+            t.Blurred = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+            t.Blocks = Level((w + block - 1) / block, (h + block - 1) / block);
+            t.Tiles = Level(tw, th);
+            t.Near = Level(tw, th);
+        }
+        if (ao)
+        {
+            t.AoRaw = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+            t.AoBlurred = Level(Math.Max(1, w / 2), Math.Max(1, h / 2));
+        }
+        if (shafts)
+        {
+            var (qw, qh) = Shafts.Size(w, h);
+            t.ShaftsRaw = Level(qw, qh);
+            t.ShaftsSmooth = Level(qw, qh);
+        }
+    }
+
+    /// <summary>The target's shadow maps: <paramref name="count"/> of <paramref name="size"/>, made again when the size changed.</summary>
+    void EnsureShadowMaps(VkTarget t, RenderTarget target, int count, int size)
+    {
+        if (t.ShadowSize != size && t.ShadowMaps.Count > 0)
+        {
+            vkQueueWaitIdle(_queue);
+            DestroyShadowMaps(t);
+        }
+        t.ShadowSize = size;
+        while (t.ShadowMaps.Count < count)
+        {
+            var map = DepthMap(size);
+            var view = map.View;
+            var info = new FramebufferCreateInfo
+            {
+                sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = _shadowPass, attachmentCount = 1, pAttachments = &view,
+                width = (uint)size, height = (uint)size, layers = 1,
+            };
+            ulong frame;
+            Check(vkCreateFramebuffer(_device, &info, IntPtr.Zero, &frame), "shadow framebuffer");
+            t.ShadowMaps.Add((map, frame));
+            target.ShadowKey = null;
+        }
+    }
+
+    void DestroyShadowMaps(VkTarget t)
+    {
+        foreach (var (map, frame) in t.ShadowMaps)
+        {
+            vkDestroyFramebuffer(_device, frame, IntPtr.Zero);
+            FreeTexture(map);
+        }
+        t.ShadowMaps.Clear();
+    }
+
     void Destroy(VkTarget t)
     {
         vkDestroyFramebuffer(_device, t.Framebuffer, IntPtr.Zero);
@@ -801,6 +2103,54 @@ internal sealed unsafe class VulkanRenderer3D
             vkDestroyImage(_device, t.MsaaColor, IntPtr.Zero);
             vkFreeMemory(_device, t.MsaaColorMemory, IntPtr.Zero);
         }
+        DestroyShadowMaps(t);
+        foreach (var frame in t.PostFrames)
+            vkDestroyFramebuffer(_device, frame, IntPtr.Zero);
+        if (t.Output != 0)
+            vkDestroyFramebuffer(_device, t.Output, IntPtr.Zero);
+        foreach (var (image, memory, view) in t.PostImages)
+        {
+            vkDestroyImageView(_device, view, IntPtr.Zero);
+            vkDestroyImage(_device, image, IntPtr.Zero);
+            vkFreeMemory(_device, memory, IntPtr.Zero);
+        }
+        t.PostFrames.Clear();
+        t.PostImages.Clear();
+        t.Output = 0;
+        if (t.PickFrame != 0)
+        {
+            vkDestroyFramebuffer(_device, t.PickFrame, IntPtr.Zero);
+            vkDestroyImageView(_device, t.PickColorView, IntPtr.Zero);
+            vkDestroyImage(_device, t.PickColor, IntPtr.Zero);
+            vkFreeMemory(_device, t.PickColorMemory, IntPtr.Zero);
+            vkDestroyImageView(_device, t.PickDepthView, IntPtr.Zero);
+            vkDestroyImage(_device, t.PickDepth, IntPtr.Zero);
+            vkFreeMemory(_device, t.PickDepthMemory, IntPtr.Zero);
+            vkDestroyBuffer(_device, t.PickBuffer, IntPtr.Zero);
+            vkFreeMemory(_device, t.PickBufferMemory, IntPtr.Zero);
+            t.PickFrame = 0;
+        }
+    }
+
+    /// <summary>The target's pick pixel, made the first time; false where the device cannot draw one.</summary>
+    bool PickTarget(VkTarget t)
+    {
+        if (t.PickFrame != 0)
+            return true;
+        if (_pickPass == 0)
+            return false;
+        (t.PickColor, t.PickColorMemory, t.PickColorView) = Image(1, 1, 1, FORMAT_R32G32B32A32_SFLOAT, IMAGE_USAGE_COLOR_ATTACHMENT_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT, IMAGE_ASPECT_COLOR_BIT);
+        (t.PickDepth, t.PickDepthMemory, t.PickDepthView) = Image(1, 1, 1, _depthFormat, IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, IMAGE_ASPECT_DEPTH_BIT);
+        var views = stackalloc ulong[] { t.PickColorView, t.PickDepthView };
+        var info = new FramebufferCreateInfo
+        {
+            sType = STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, renderPass = _pickPass, attachmentCount = 2, pAttachments = views, width = 1, height = 1, layers = 1,
+        };
+        ulong frame;
+        Check(vkCreateFramebuffer(_device, &info, IntPtr.Zero, &frame), "pick framebuffer");
+        t.PickBuffer = HostBuffer(32, BUFFER_USAGE_TRANSFER_DST_BIT, out t.PickBufferMemory, out t.PickMapped);
+        t.PickFrame = frame;
+        return true;
     }
 
     void DeleteReleased()
@@ -824,15 +2174,15 @@ internal sealed unsafe class VulkanRenderer3D
         }
     }
 
-    /// <summary>The next slot, its last submission finished; its command buffer reset and begun.</summary>
-    Slot NextSlot()
+    /// <summary>The next slot, its last submission finished, its texture sets' pools emptied; its command buffer reset and begun.</summary>
+    Submission NextSlot()
     {
         var index = _nextSlot;
-        _nextSlot = (_nextSlot + 1) % Slots;
+        _nextSlot = (_nextSlot + 1) % SubmissionCount;
         var slot = _slots[index];
         if (slot == null)
         {
-            slot = new Slot();
+            slot = new Submission();
             var alloc = new CommandBufferAllocateInfo { sType = STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO, commandPool = _pool, commandBufferCount = 1 };
             IntPtr cb;
             Check(vkAllocateCommandBuffers(_device, &alloc, &cb), "command buffer");
@@ -846,13 +2196,75 @@ internal sealed unsafe class VulkanRenderer3D
         var fence = slot.Fence;
         vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue);
         vkResetFences(_device, 1, &fence);
+        if (GpuTimes && slot.Stamped > 0)
+            ReadTimes(slot);
+        slot.Serial++;
+        FreeStreams(false);
+        foreach (var pool in slot.Pools)
+            vkResetDescriptorPool(_device, pool, 0);
         vkResetCommandBuffer(slot.Commands, 0);
         var begin = new CommandBufferBeginInfo { sType = STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, flags = COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT };
         Check(vkBeginCommandBuffer(slot.Commands, &begin), "begin");
         return slot;
     }
 
-    void Submit(Slot slot)
+    /// <summary>DRAWNUI_3D_DEBUG=gputimes: the GPU time of each pass, averaged over 60 frames, in the log (as Rust's debug.drawnui.gputimes).</summary>
+    static readonly bool GpuTimes = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("gputimes") == true;
+    const int TimeStamps = 8;
+    float _tickNs;
+    /// <summary>A tick in ms; devices that report no period (0) get thousands of ticks.</summary>
+    double Tick => _tickNs > 0 ? _tickNs / 1e6 : 1e-3;
+    readonly double[] _timeSums = new double[TimeStamps];
+    int _timeFrames;
+
+    /// <summary>Writes a stamp after the work recorded so far (the first: before any).</summary>
+    void Stamp(IntPtr cb, Submission slot)
+    {
+        if (!GpuTimes)
+            return;
+        if (slot.Stamped == 0)
+        {
+            if (slot.Times == 0)
+            {
+                var info = stackalloc byte[32];
+                new Span<byte>(info, 32).Clear();
+                *(uint*)info = 11; // VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO
+                *(uint*)(info + 20) = 2; // VK_QUERY_TYPE_TIMESTAMP
+                *(uint*)(info + 24) = TimeStamps;
+                ulong pool;
+                Check(vkCreateQueryPool(_device, info, IntPtr.Zero, &pool), "query pool");
+                slot.Times = pool;
+            }
+            vkCmdResetQueryPool(cb, slot.Times, 0, TimeStamps);
+            vkCmdWriteTimestamp(cb, 0x1, slot.Times, 0); // top of pipe
+            slot.Stamped = 1;
+            return;
+        }
+        if (slot.Stamped < TimeStamps)
+            vkCmdWriteTimestamp(cb, 0x2000, slot.Times, (uint)slot.Stamped++); // bottom of pipe
+    }
+
+    void ReadTimes(Submission slot)
+    {
+        var stamps = stackalloc ulong[TimeStamps];
+        if (vkGetQueryPoolResults(_device, slot.Times, 0, (uint)slot.Stamped, (nuint)(slot.Stamped * 8), stamps, 8, 1) == 0)
+        {
+            for (var k = 1; k < slot.Stamped; k++)
+                _timeSums[k] += (stamps[k] - stamps[k - 1]) * Tick;
+            _timeSums[0] += (stamps[slot.Stamped - 1] - stamps[0]) * Tick;
+            if (++_timeFrames == 60)
+            {
+                if (Add3dSettings.LogEnabled)
+                    DrawnUi.Draw.Super.Log($"[Add3d gputimes] {(_tickNs > 0 ? "ms" : "k ticks")}: total {_timeSums[0] / 60:0.00} | shadows {_timeSums[1] / 60:0.00} | scene {_timeSums[2] / 60:0.00} | after {_timeSums[3] / 60:0.00}");
+
+                Array.Clear(_timeSums);
+                _timeFrames = 0;
+            }
+        }
+        slot.Stamped = 0;
+    }
+
+    void Submit(Submission slot)
     {
         var cb = slot.Commands;
         var submit = new SubmitInfo { sType = STRUCTURE_TYPE_SUBMIT_INFO, commandBufferCount = 1, pCommandBuffers = &cb };
@@ -860,7 +2272,7 @@ internal sealed unsafe class VulkanRenderer3D
     }
 
     /// <summary>A slot's uniform buffer holds at least <paramref name="size"/> bytes (grows, rarely, between submissions).</summary>
-    void EnsureUniforms(Slot slot, ulong size)
+    void EnsureUniforms(Submission slot, ulong size)
     {
         if (slot.Size >= size)
             return;
@@ -869,196 +2281,1252 @@ internal sealed unsafe class VulkanRenderer3D
             vkDestroyBuffer(_device, slot.Buffer, IntPtr.Zero);
             vkFreeMemory(_device, slot.Memory, IntPtr.Zero);
         }
-        var grown = Math.Max(size, slot.Size * 2);
-        slot.Buffer = HostBuffer(grown, BUFFER_USAGE_UNIFORM_BUFFER_BIT, out var uniformMemory, out var uniformMapped);
+        var grown = Math.Max(Math.Max(size, slot.Size * 2), 64 * 1024);
+        slot.Buffer = HostBuffer(grown, BUFFER_USAGE_UNIFORM_BUFFER_BIT | BUFFER_USAGE_VERTEX_BUFFER_BIT, out var uniformMemory, out var uniformMapped);
         slot.Memory = uniformMemory;
         slot.Mapped = uniformMapped;
         slot.Size = grown;
         if (slot.Set == 0)
         {
-            var layout = _setLayoutDraw;
+            var layout = _uniformsLayout;
             var alloc = new DescriptorSetAllocateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO, descriptorPool = _descriptorPool, descriptorSetCount = 1, pSetLayouts = &layout };
             ulong set;
-            Check(vkAllocateDescriptorSets(_device, &alloc, &set), "draw set");
+            Check(vkAllocateDescriptorSets(_device, &alloc, &set), "uniforms set");
             slot.Set = set;
         }
-        var infos = stackalloc DescriptorBufferInfo[2];
-        infos[0] = new DescriptorBufferInfo { buffer = slot.Buffer, range = DrawBlockSize };
-        infos[1] = new DescriptorBufferInfo { buffer = slot.Buffer, range = JointsBlockSize };
-        var writes = stackalloc WriteDescriptorSet[2];
-        for (uint i = 0; i < 2; i++)
+        var infos = stackalloc DescriptorBufferInfo[4];
+        infos[Glsl3D.VsBlock] = new DescriptorBufferInfo { buffer = slot.Buffer, range = BlockRange };
+        infos[Glsl3D.FsBlock] = new DescriptorBufferInfo { buffer = slot.Buffer, range = BlockRange };
+        infos[Glsl3D.Joints] = new DescriptorBufferInfo { buffer = slot.Buffer, range = JointBytes };
+        infos[Glsl3D.Draw] = new DescriptorBufferInfo { buffer = slot.Buffer, range = BlockRange };
+        var writes = stackalloc WriteDescriptorSet[4];
+        for (uint i = 0; i < 4; i++)
             writes[i] = new WriteDescriptorSet
             {
                 sType = STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, dstSet = slot.Set, dstBinding = i, descriptorCount = 1,
                 descriptorType = DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, pBufferInfo = &infos[i],
             };
-        vkUpdateDescriptorSets(_device, 2, writes, 0, IntPtr.Zero);
+        vkUpdateDescriptorSets(_device, 4, writes, 0, IntPtr.Zero);
     }
 
-    /// <summary>The bytes a skin's joint matrices take in the uniform buffer, 256-aligned (the largest offset alignment
-    /// Vulkan allows).</summary>
-    static uint JointsBytes(int joints) => (uint)((Math.Min(joints, MaxJoints) * 64 + 255) & ~255);
-
-    /// <summary>Upper bound of the uniform bytes a frame of these objects writes: per pass, a draw block per primitive and
-    /// the joints of each skinned node; then a whole joints block of slack, the range every joints binding covers.</summary>
-    static ulong UniformBytes(RenderItem[] items, int count, int passes)
+    /// <summary>A texture set of <paramref name="layout"/> for the slot, from its pools (a new pool when they are full).</summary>
+    ulong TextureSet(Submission slot, ulong layout)
     {
-        ulong perPass = 0;
+        var info = new DescriptorSetAllocateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO, descriptorSetCount = 1, pSetLayouts = &layout };
+        ulong set;
+        if (slot.Pools.Count > 0)
+        {
+            info.descriptorPool = slot.Pools[^1];
+            if (vkAllocateDescriptorSets(_device, &info, &set) == SUCCESS)
+                return set;
+        }
+        var sizes = stackalloc DescriptorPoolSize[2];
+        sizes[0] = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_SAMPLED_IMAGE, descriptorCount = 2048 };
+        sizes[1] = new DescriptorPoolSize { type = DESCRIPTOR_TYPE_SAMPLER, descriptorCount = 2048 };
+        var pInfo = new DescriptorPoolCreateInfo { sType = STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO, maxSets = 256, poolSizeCount = 2, pPoolSizes = sizes };
+        ulong pool;
+        Check(vkCreateDescriptorPool(_device, &pInfo, IntPtr.Zero, &pool), "texture pool");
+        slot.Pools.Add(pool);
+        info.descriptorPool = pool;
+        Check(vkAllocateDescriptorSets(_device, &info, &set), "texture set");
+        return set;
+    }
+
+    #endregion
+
+    #region Drawing
+
+    /// <summary>Appends <paramref name="count"/> bytes at the next offset a uniform block may start at; their offset.</summary>
+    uint Push(int count)
+    {
+        var at = Reserve(count);
+        _staging.AsSpan(at, count).Clear();
+        return (uint)at;
+    }
+
+    uint Push(ReadOnlySpan<byte> data)
+    {
+        var at = Reserve(data.Length);
+        data.CopyTo(_staging.AsSpan(at));
+        return (uint)at;
+    }
+
+    /// <summary>As <see cref="Push(int)"/>, the bytes left as they are: for the caller to write them all.</summary>
+    int Reserve(int count)
+    {
+        var at = (_used + _align - 1) & ~(_align - 1);
+        if (at + count > _staging.Length)
+            Array.Resize(ref _staging, Math.Max(_staging.Length * 2, at + count));
+        _used = at + count;
+        return at;
+    }
+
+    /// <summary>For programs without a draw block (the floor, blobs, the environment, post passes).</summary>
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, ReadOnlySpan<float> values) => Put(vs, fs, default, at, values);
+
+    /// <summary>Writes a uniform into each block that declares it: the stages' and the surface's draw block.</summary>
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, ReadOnlySpan<float> values)
+    {
+        if (at.InVs)
+            Glsl3D.Write(vs, at.Vs, values);
+        if (at.InFs)
+            Glsl3D.Write(fs, at.Fs, values);
+        if (at.InDraw)
+            Glsl3D.Write(draw, at.Draw, values);
+    }
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, float value) => Put(vs, fs, draw, at, MemoryMarshal.CreateReadOnlySpan(ref value, 1));
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, Vector3 value) => Put(vs, fs, draw, at, MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, Vector4 value) => Put(vs, fs, draw, at, MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, Span<byte> draw, in At at, Matrix4x4 value) => Put(vs, fs, draw, at, MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, float value) => Put(vs, fs, at, MemoryMarshal.CreateReadOnlySpan(ref value, 1));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, Vector3 value) => Put(vs, fs, at, MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, Vector4 value) => Put(vs, fs, at, MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Span<byte> vs, Span<byte> fs, in At at, Matrix4x4 value) => Put(vs, fs, at, MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref value, 1)));
+
+    static void Put(Program p, Span<byte> vs, Span<byte> fs, string name, ReadOnlySpan<float> values)
+    {
+        var at = p.Find(name);
+        Put(vs, fs, at, values);
+    }
+
+    void AddTexture(ulong view, uint layout, ulong sampler)
+    {
+        if (_textureCount + 2 > _textures.Length)
+            Array.Resize(ref _textures, _textures.Length * 2);
+        _textures[_textureCount++] = new DescriptorImageInfo { imageView = view, imageLayout = layout };
+        _textures[_textureCount++] = new DescriptorImageInfo { sampler = sampler };
+    }
+
+    /// <summary>One view of a frame: into the frame (<c>Map</c> -1) or into the shadow map of caster <c>Map</c>.</summary>
+    struct View
+    {
+        public Matrix4x4 ViewProj;
+        /// <summary>GL's u_pick: 0 the frame, 1 and 2 a pick's passes, 3 a shadow map.</summary>
+        public int Pick;
+        public bool Outline, Blend;
+        public int Map;
+        /// <summary>The frame's blended surfaces: thin glass shows what is drawn before them. Its mirror image, picks and shadow maps have none (as on GL).</summary>
+        public bool Glass;
+        /// <summary>The mirror floor's views: the camera mirrored across the floor; null = any other view.</summary>
+        public Mirror? Mirror;
+    }
+
+    void Render(VkTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    {
+        var shaders = style.Shaders;
+        var shadows = style.Shadows;
+        var casters = shadows?.Casters ?? Array.Empty<Caster>();
+        var casting = Math.Min(casters.Length, Shadows3D.MaxCasters);
+        // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
+        var skins = false;
+        for (var o = 0; o < count && !skins; o++)
+            skins = items[o].Scene.Skins.Length > 0;
+        var grid = Grid(shadows?.Grid ?? 0);
+        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting, grid);
+        _mirrorScene = style.Mirror != null;
+        // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
+        if (target.HasFinish)
+            Start(slots.WithFinish(), _mirrorScene);
+        if (t.Glass)
+            Start(slots.WithFinish(glass: true), _mirrorScene);
+        var plain = Get(Slots.Empty.Variant(false, casting, grid), _mirrorScene);
+        var baseProgram = Get(slots, _mirrorScene);
+        if (skins)
+            Get(slots.Variant(true, casting, grid), _mirrorScene);
+        if (casting > 0)
+        {
+            Ahead(Slots.Empty.Variant(false, casting, grid));
+            Ahead(slots);
+            if (skins)
+                Ahead(slots.Variant(true, casting, grid));
+        }
+        if (baseProgram.Error != null)
+            baseProgram = plain;
+        // Models and images first: an upload submits and waits on its own command buffer.
+        _env = EnvTextures(style.Env);
+        var envBack = style.Env != null && style.Environment is { Background: true } ? EnvBackground() : null;
+        var post = t.Hdr ? PostPrograms() : null;
+        if (shaders != null)
+            foreach (var (_, image) in shaders.Images)
+                ImageTexture(image.Pixels);
+        var readsImage = Reads(slots);
         for (var o = 0; o < count; o++)
         {
             var scene = items[o].Scene;
-            foreach (var node in scene.Nodes)
+            Model(scene);
+            if (items[o].Materials != null)
+                foreach (var m in items[o].Materials)
+                {
+                    if (m.Image != null)
+                        ImageTexture(m.Image.Pixels);
+                    if (m.Shaders != null && !m.Shaders.IsEmpty)
+                    {
+                        Get(slots.With(m.Shaders), _mirrorScene);
+                        if (skins)
+                            Get(slots.With(m.Shaders).Variant(true, casting, grid), _mirrorScene);
+                        readsImage |= Reads(m.Shaders);
+                    }
+                }
+        }
+        // iMaterialImage on surfaces without a texture: a 1 x 1 of the color they draw.
+        if (readsImage)
+            for (var o = 0; o < count; o++)
             {
-                if (node.Mesh < 0 || node.Mesh >= scene.Meshes.Length)
-                    continue;
-                perPass += (ulong)scene.Meshes[node.Mesh].Length * DrawBlockSize;
-                if (node.Skin >= 0 && node.Skin < scene.Skins.Length)
-                    perPass += JointsBytes(scene.Skins[node.Skin].Joints.Length);
+                var scene = items[o].Scene;
+                for (var i = 0; i < scene.Materials.Length; i++)
+                {
+                    var changed = items[o].Materials != null && i < items[o].Materials.Length ? items[o].Materials[i] : default;
+                    ColorTexture(changed.HasColor ? changed.Color : scene.Materials[i].Color);
+                }
+                ColorTexture(new Vector4(0.8f, 0.8f, 0.8f, 1));
+            }
+
+        // Shadows: per casting light a depth map, drawn again only when what it shows changed.
+        var drawMaps = false;
+        if (casting > 0)
+        {
+            EnsureShadowMaps(t, target, casting, shadows.Map);
+            // Movement and alpha slots can change them every frame: with those, drawn every frame.
+            static bool Moving(Slots s) => s != null && (s[Slot.Movement] != null || s[Slot.Alpha] != null);
+            var still = !Moving(slots);
+            for (var o = 0; o < count && still; o++)
+                // snow and rain cast no shadow: their slots never redraw the maps
+                if (items[o].Materials != null && items[o].Key != Particles3D.Key)
+                    foreach (var m in items[o].Materials)
+                        still &= !Moving(m.Shaders);
+            long? key = still ? Renderer3D.ShadowKey(casters, items, count) : null;
+            drawMaps = key == null || key != target.ShadowKey;
+            target.ShadowKey = key;
+        }
+
+        _run++;
+        _eye = Renderer3D.Eye(viewProj);
+        _draws.Clear();
+        _used = 0;
+        _textureCount = 0;
+        // The joints of unskinned draws: identities at 0.
+        var noJoints = Push(MemoryMarshal.AsBytes(Identity.AsSpan()));
+        _oneRow = Push((int)InstanceStride);
+        var imageSize = shaders?.Size ?? new Vector2(512, 512);
+        if (shaders != null)
+            foreach (var (name, image) in shaders.Images)
+                if (name == "iImage1")
+                    imageSize = new Vector2(image.Width, image.Height);
+
+        // A pick drawn earlier: answered once its submission finished, never waited for.
+        var picks = Renderer3D.Picks;
+        if (t.Pending is { } pending && (pending.Slot.Serial != pending.Serial || vkGetFenceStatus(_device, pending.Slot.Fence) == SUCCESS))
+        {
+            t.Pending = null;
+            new ReadOnlySpan<float>(t.PickMapped, 8).CopyTo(_pickRead);
+            picks.Answered.Add((pending.Request, false, Picked.From(pending.Surfaces, _pickRead)));
+        }
+        // A pick asked now: drawn after the frame into one float pixel. Busy with an earlier one: the control asks again
+        // next frame; no float pixel here: the CPU ray answers it.
+        PickRequest? pick = null;
+        if (style.Pick is { } request)
+        {
+            if (t.Pending != null)
+                picks.Taken = false;
+            else if (!PickTarget(t))
+            {
+                picks.Taken = true;
+                picks.Answered.Add((request, true, null));
+            }
+            else
+                pick = request;
+        }
+        _pickSurfaces = pick != null ? new List<(int, int, int)>() : null;
+
+        var views = 0;
+        Span<View> list = stackalloc View[Shadows3D.MaxCasters + 10];
+        if (drawMaps)
+            for (var k = 0; k < casting; k++)
+                list[views++] = new View { ViewProj = casters[k].ViewProj, Pick = 3, Map = k };
+        // The mirror floor first: the scene mirrored across the floor, faded, over nothing (as on GL).
+        var mirrorViews = 0;
+        if (style.Mirror is { } mirror && mirror.ViewProj(viewProj, out var mirrorVp))
+        {
+            if (style.Outline > 0)
+                list[views++] = new View { ViewProj = mirrorVp, Outline = true, Map = -1, Mirror = mirror };
+            list[views++] = new View { ViewProj = mirrorVp, Map = -1, Mirror = mirror };
+            list[views++] = new View { ViewProj = mirrorVp, Blend = true, Map = -1, Mirror = mirror };
+            mirrorViews = views;
+        }
+        if (style.Outline > 0)
+            list[views++] = new View { ViewProj = viewProj, Outline = true, Map = -1 };
+        var opaqueView = views;
+        list[views++] = new View { ViewProj = viewProj, Map = -1 };
+        list[views++] = new View { ViewProj = viewProj, Blend = true, Map = -1, Glass = t.Glass };
+        // The picked pixel made the whole 1 x 1 target (as on GL); opaque then blended, unblended.
+        if (pick is { } asked)
+        {
+            float nx = (asked.X + 0.5f) / w * 2 - 1, ny = 1 - (asked.Y + 0.5f) / h * 2;
+            var vp = viewProj * Matrix4x4.CreateTranslation(-nx, -ny, 0) * Matrix4x4.CreateScale(w, h, 1);
+            for (var mode = 1; mode <= 2; mode++)
+            {
+                list[views++] = new View { ViewProj = vp, Pick = mode, Map = -1 };
+                list[views++] = new View { ViewProj = vp, Pick = mode, Blend = true, Map = -1 };
             }
         }
-        return JointsBlockSize + perPass * (ulong)passes + JointsBlockSize;
-    }
 
-    void Render(VkTarget t, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
-    {
-        // Models and images first: an upload submits and waits on its own command buffer.
-        for (var o = 0; o < count; o++)
+        // The environment behind everything: first in the frame, no depth written (drawn as the shadow floor is); with a
+        // mirror floor, after its reflection and under it (kind 6).
+        var envAt = -1;
+        if (envBack != null)
         {
-            Model(items[o].Scene);
-            foreach (var m in items[o].Materials)
-                if (m.Image != null)
-                    ImageTexture(m.Image.Pixels);
+            var b = envBack;
+            var vsAt = Push((int)b.T.Blocks[Glsl3D.VsBlock].Size);
+            var fsAt = Push((int)b.T.Blocks[Glsl3D.FsBlock].Size);
+            var vs = _staging.AsSpan((int)vsAt, (int)b.T.Blocks[Glsl3D.VsBlock].Size);
+            var fs = _staging.AsSpan((int)fsAt, (int)b.T.Blocks[Glsl3D.FsBlock].Size);
+            var look = style.Env.Look(style.Environment.Value);
+            Put(b, vs, fs, "u_env_look", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref look, 1)));
+            Matrix4x4.Invert(viewProj, out var inverse);
+            Put(b, vs, fs, "u_inverse", MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref inverse, 1)));
+            Put(b, vs, fs, "u_hdr", stackalloc float[] { style.Hdr ? 1 : 0 });
+            Put(b, vs, fs, "u_tone", stackalloc float[] { style.Tone == ToneMapping.AcesFilmic ? 1 : 0 });
+            Put(b, vs, fs, "u_exposure", stackalloc float[] { style.Exposure });
+            Span<Vector3> strip = stackalloc Vector3[] { new(-1, -1, 0), new(1, -1, 0), new(-1, 1, 0), new(1, 1, 0) };
+            var corners = Push(MemoryMarshal.AsBytes(strip));
+            var start = _textureCount;
+            foreach (var _ in b.T.Textures)
+                AddTexture(_env.Levels.View, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, _envSampler);
+            envAt = _draws.Count;
+            _draws.Add(new DrawCall
+            {
+                Program = b, Map = -1, Kind = 2, Blend = true, Cull = CULL_MODE_NONE, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
+                TexStart = start, TexCount = _textureCount - start, Corners = corners,
+            });
         }
 
-        var firstPass = style.Outline > 0 ? 0 : 1;
-        var slot = NextSlot();
-        EnsureUniforms(slot, UniformBytes(items, count, 3 - firstPass));
-        var cb = slot.Commands;
-
-        var msaa = t.Samples > 1;
-        _drawPipelines = msaa ? _pipelinesMsaa : _pipelines;
-        var clears = stackalloc ClearValue[3];
-        clears[0] = default;
-        clears[1] = new ClearValue { r = 1 };
-        clears[2] = default;
-        var begin = new RenderPassBeginInfo
+        var firstOpaque = -1;
+        (_blendedFrom, _glassDrawn) = (0, false);
+        for (var v = 0; v < views; v++)
         {
-            sType = STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO, renderPass = msaa ? _renderPassMsaa : _renderPass, framebuffer = t.Framebuffer,
-            width = (uint)w, height = (uint)h, clearValueCount = msaa ? 3u : 2u, pClearValues = clears,
-        };
-        vkCmdBeginRenderPass(cb, &begin, SUBPASS_CONTENTS_INLINE);
-        var vp = new Viewport { width = w, height = h, maxDepth = 1 };
-        vkCmdSetViewport(cb, 0, 1, &vp);
-        var scissor = new Rect2D { width = (uint)w, height = (uint)h };
-        vkCmdSetScissor(cb, 0, 1, &scissor);
-
-        var frame = new DrawBlock
-        {
-            ViewProj = viewProj,
-            Light = new Vector4(Light, 0),
-            OutlineColor = style.OutlineColor,
-            Params = new Vector4(0, w, h, 0),
-            Look = (int)style.Look,
-            Eye = Renderer3D.Eye(viewProj),
-        };
-        // The joints block at 0 stays bound for unskinned draws.
-        ulong used = JointsBlockSize;
-        var pipeline = -1;
-        ulong boundTexture = 0;
-        for (var pass = firstPass; pass < 3; pass++)
-        {
-            var outlinePass = pass == 0;
-            var blendPass = pass == 2;
-            frame.OutlinePass = outlinePass ? 1 : 0;
-            frame.Params.X = outlinePass ? style.Outline : 0;
+            if (v == opaqueView + 1)
+                _blendedFrom = _draws.Count;
+            if (v == mirrorViews && envAt >= 0 && mirrorViews > 0)
+            {
+                var env = _draws[envAt];
+                _draws.RemoveAt(envAt);
+                env.Kind = 6;
+                _draws.Add(env);
+            }
             for (var o = 0; o < count; o++)
-                DrawItem(cb, slot, items[o], outlinePass, blendPass, ref frame, ref used, ref pipeline, ref boundTexture);
+                // Snow and rain are never picked: a tap goes through them.
+            {
+                if (v == opaqueView && o == 0)
+                    firstOpaque = _draws.Count;
+                if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
+                    Surfaces(t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+            }
+            // The view's instanced draws read their objects' rows.
+            foreach (var (d, rows) in _groups.Values)
+            {
+                var call = _draws[d];
+                call.Instances = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(rows)));
+                call.Copies = (uint)(rows.Count / (InstanceStride / 4));
+                _draws[d] = call;
+                rows.Clear();
+                _rowLists.Push(rows);
+            }
+            _groups.Clear();
+            _lastRows = null;
+            // The depth pre-pass: the view's opaque surfaces again, before them, depth only (the same uniforms and rows).
+            if (Prepass && v == opaqueView && firstOpaque >= 0)
+            {
+                var end = _draws.Count;
+                _depthDraws.Clear();
+                for (var k = firstOpaque; k < end; k++)
+                    if (_draws[k] is { Kind: 0, Cut: false } d)
+                        _depthDraws.Add(d with { Kind = 7, Twin = k + 1 });
+                for (var j = 0; j < _depthDraws.Count; j++)
+                    _depthDraws[j] = _depthDraws[j] with { Twin = _depthDraws[j].Twin + _depthDraws.Count };
+                _draws.InsertRange(firstOpaque, _depthDraws);
+            }
         }
 
-        vkCmdEndRenderPass(cb);
-        Check(vkEndCommandBuffer(cb), "end");
-        Submit(slot);
+        // The floor showing the shadows, over what is drawn, under nothing that stands on it.
+        if (casting > 0 && shadows.Ground > 0 && Ready(GroundOf(grid)).Error == null)
+        {
+            var g = GroundOf(grid);
+            var vsAt = Push((int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fsAt = Push((int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            var vs = _staging.AsSpan((int)vsAt, (int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fs = _staging.AsSpan((int)fsAt, (int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            var vp = viewProj;
+            Put(vs, fs, g.ViewProj, vp);
+            var toWorld = shadows.GroundToWorld;
+            Put(g, vs, fs, "u_ground_to_world", MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref toWorld, 1)));
+            var darkness = shadows.Ground;
+            Put(g, vs, fs, "u_ground", MemoryMarshal.CreateReadOnlySpan(ref darkness, 1));
+            ShadowValues(g, vs, fs, shadows, casting);
+            // GL's fan 0 1 2 3 as a strip.
+            var q = shadows.GroundQuad;
+            Span<Vector3> strip = stackalloc Vector3[] { q[0], q[1], q[3], q[2] };
+            var corners = Push(MemoryMarshal.AsBytes(strip));
+            var start = _textureCount;
+            foreach (var x in g.T.Textures)
+            {
+                var k = x.Name == "u_shadow1" ? 1 : 0;
+                AddTexture(k < casting ? t.ShadowMaps[k].Map.View : _blankDepth.View, IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL, _shadowSampler);
+            }
+            _draws.Add(new DrawCall
+            {
+                Program = g, Map = -1, Kind = 2, Blend = true, Cull = CULL_MODE_NONE, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
+                TexStart = start, TexCount = _textureCount - start, Corners = corners,
+            });
+        }
+        // Blob shadows, as the floor: over what is drawn, under nothing that stands on them.
+        if (style.Blobs is { Corners: > 0 } blobs && Ready(_blob).Error == null)
+        {
+            var g = _blob;
+            var vsAt = Push((int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fsAt = Push((int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            var vs = _staging.AsSpan((int)vsAt, (int)g.T.Blocks[Glsl3D.VsBlock].Size);
+            var fs = _staging.AsSpan((int)fsAt, (int)g.T.Blocks[Glsl3D.FsBlock].Size);
+            Put(vs, fs, g.ViewProj, viewProj);
+            var toWorld = blobs.GroundToWorld;
+            Put(g, vs, fs, "u_ground_to_world", MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref toWorld, 1)));
+            var z = blobs.Z;
+            Put(g, vs, fs, "u_blob_z", MemoryMarshal.CreateReadOnlySpan(ref z, 1));
+            var corners = Push(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(blobs.Strip)));
+            _draws.Add(new DrawCall
+            {
+                Program = g, Map = -1, Kind = 2, Blend = true, Cull = CULL_MODE_NONE, VsOffset = vsAt, FsOffset = fsAt, JointsOffset = noJoints,
+                TexStart = _textureCount, TexCount = 0, Corners = corners, Count = (uint)blobs.Corners,
+            });
+        }
+
+        _postDraws.Clear();
+        if (post != null)
+            PostPasses(t, post, style, viewProj, w, h);
+        Record(t, casting, drawMaps, w, h, pick != null);
+        if (pick is { } taken)
+        {
+            t.Pending = new Picking(taken, _pickSurfaces, _slots[(_nextSlot + SubmissionCount - 1) % SubmissionCount], _slots[(_nextSlot + SubmissionCount - 1) % SubmissionCount].Serial);
+            picks.Taken = true;
+        }
     }
 
-    void DrawItem(IntPtr cb, Slot slot, in RenderItem item, bool outlinePass, bool blendPass, ref DrawBlock block, ref ulong used,
-        ref int pipeline, ref ulong boundTexture)
+    /// <summary>A pass after the scene: its uniforms written by <paramref name="values"/>, its textures by name (none matching: blank).</summary>
+    void Post(Program p, bool level, ulong frame, int w, int h, Action<Program, Span<byte>, Span<byte>> values,
+        string n0, ulong v0, string n1 = null, ulong v1 = 0, string n2 = null, ulong v2 = 0, string n3 = null, ulong v3 = 0, string n4 = null, ulong v4 = 0,
+        string n5 = null, ulong v5 = 0)
+    {
+        var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
+        var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
+        var vsAt = Push(vsSize);
+        var fsAt = Push(fsSize);
+        values?.Invoke(p, _staging.AsSpan((int)vsAt, vsSize), _staging.AsSpan((int)fsAt, fsSize));
+        var start = _textureCount;
+        foreach (var x in p.T.Textures)
+        {
+            var view = x.Name == n0 ? v0 : x.Name == n1 ? v1 : x.Name == n2 ? v2 : x.Name == n3 ? v3 : x.Name == n4 ? v4 : x.Name == n5 ? v5 : 0;
+            AddTexture(view != 0 ? view : _white.View, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, _childSampler);
+        }
+        _postDraws.Add(new PostDraw { Program = p, Level = level, Frame = frame, W = w, H = h, VsOffset = vsAt, FsOffset = fsAt, TexStart = start, TexCount = _textureCount - start });
+    }
+
+    static void Put(Program p, Span<byte> vs, Span<byte> fs, string name, float x, float y = float.NaN)
+    {
+        Span<float> v = stackalloc float[] { x, y };
+        Put(p, vs, fs, name, float.IsNaN(y) ? v[..1] : v);
+    }
+
+    /// <summary>
+    /// After the scene (as GL's PostPasses): motion blur along the velocity image, the glow's chain down and back up,
+    /// then the scene plus its glow, tone mapped, into the control's image.
+    /// </summary>
+    void PostPasses(VkTarget t, Program[] programs, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    {
+        var (down, up, last, tiles, near, gather) = (programs[0], programs[1], programs[2], programs[3], programs[4], programs[5]);
+        var blurred = style.MotionBlur != null && t.Motion;
+        if (blurred)
+        {
+            var mb = style.MotionBlur.Value;
+            var shutter = Math.Clamp(mb.Shutter, 0, 2);
+            const int tile = Renderer3D.BlurTile, block = Renderer3D.BlurBlock;
+            // The largest move in each block, then in each tile, then in each tile's neighbourhood.
+            Post(tiles, true, t.Blocks.Frame, t.Blocks.W, t.Blocks.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_scale", w * shutter, h * shutter);
+                Put(p, vs, fs, "u_size", w, h);
+                Put(p, vs, fs, "u_tile", block);
+                Put(p, vs, fs, "u_step", 2);
+                Put(p, vs, fs, "u_max", tile);
+            }, "u_velocity", t.Second);
+            var blocks = t.Blocks;
+            Post(tiles, true, t.Tiles.Frame, t.Tiles.W, t.Tiles.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_scale", 1, 1);
+                Put(p, vs, fs, "u_size", blocks.W, blocks.H);
+                Put(p, vs, fs, "u_tile", tile / block);
+                Put(p, vs, fs, "u_step", 1);
+                Put(p, vs, fs, "u_max", tile);
+            }, "u_velocity", t.Blocks.View);
+            Post(near, true, t.Near.Frame, t.Near.W, t.Near.H, null, "u_tiles", t.Tiles.View);
+            Post(gather, true, t.Blurred.Frame, t.Blurred.W, t.Blurred.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_shutter", shutter);
+                Put(p, vs, fs, "u_samples", Math.Clamp(mb.Samples, 2, 32));
+                Put(p, vs, fs, "u_size", w, h);
+            }, "u_scene", t.Scene, "u_velocity", t.Second, "u_near", t.Near.View);
+        }
+        // Ambient occlusion from the depth in the second target (.ba after the velocity), then blurred with the depth
+        // kept apart: along the rows into AoBlurred, then along its columns back into AoRaw.
+        var ao = style.AmbientOcclusion != null && t.Ao && _ao != null;
+        if (ao)
+        {
+            var reach = MathF.Max(style.AoRadius, 1e-6f);
+            var intensity = MathF.Max(style.AmbientOcclusion.Value.Intensity, 0);
+            var ba = t.Motion ? 1 : 0;
+            Matrix4x4.Invert(viewProj, out var inverse);
+            Post(_ao[0], true, t.AoRaw.Frame, t.AoRaw.W, t.AoRaw.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_inverse", MemoryMarshal.CreateReadOnlySpan(ref inverse.M11, 16));
+                Put(p, vs, fs, "u_radius", reach);
+                Put(p, vs, fs, "u_intensity", intensity);
+                Put(p, vs, fs, "u_ba", ba);
+            }, "u_depth", t.Second);
+            Post(_ao[1], true, t.AoBlurred.Frame, t.AoBlurred.W, t.AoBlurred.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_apart", reach * 0.5f);
+                Put(p, vs, fs, "u_dir", 1, 0);
+            }, "u_ao", t.AoRaw.View);
+            Post(_ao[1], true, t.AoRaw.Frame, t.AoRaw.W, t.AoRaw.H, (p, vs, fs) =>
+            {
+                Put(p, vs, fs, "u_apart", reach * 0.5f);
+                Put(p, vs, fs, "u_dir", 0, 1);
+            }, "u_ao", t.AoBlurred.View);
+        }
+        // Light shafts: the sun's light along each ray toward it at a quarter of the size, then smoothed along the ray.
+        var rays = style.LightShafts is { } ls && t.Shafts && _shafts != null ? Shafts.Of(ls, style.Shaders.Lights, style.LightsToWorld, viewProj) : default;
+        if (rays.Seen)
+        {
+            var (ba, aspect) = (t.Motion ? 1 : 0, w / (float)Math.Max(h, 1));
+            foreach (var (into, from, index) in new[] { (t.ShaftsRaw, t.Second, 0), (t.ShaftsSmooth, t.ShaftsRaw.View, 1) })
+                Post(_shafts, true, into.Frame, into.W, into.H, (p, vs, fs) =>
+                {
+                    Put(p, vs, fs, "u_ba", ba);
+                    Put(p, vs, fs, "u_sun", rays.Sun.X, rays.Sun.Y);
+                    Put(p, vs, fs, "u_disc", rays.Disc);
+                    Put(p, vs, fs, "u_aspect", aspect);
+                    Put(p, vs, fs, "u_length", rays.Length);
+                    Put(p, vs, fs, "u_pass", index);
+                }, "u_depth", t.Second, "u_src", from);
+        }
+        // The glow reads the scene as drawn.
+        var bloom = style.Bloom ?? default;
+        var n = style.Bloom != null ? t.Down.Length : 0;
+        var radius = Math.Clamp(bloom.Radius, 0, 1);
+        float Factor(int i) => Renderer3D.BloomFactors[i] + (1.2f - 2 * Renderer3D.BloomFactors[i]) * radius;
+        if (n >= 2)
+        {
+            for (var i = 0; i < n; i++)
+            {
+                var (from, fw, fh) = i == 0 ? (t.Scene, w, h) : (t.Down[i - 1].View, t.Down[i - 1].W, t.Down[i - 1].H);
+                var threshold = i == 0 ? MathF.Max(bloom.Threshold, 0) : -1;
+                Post(down, true, t.Down[i].Frame, t.Down[i].W, t.Down[i].H, (p, vs, fs) =>
+                {
+                    Put(p, vs, fs, "u_texel", 1f / fw, 1f / fh);
+                    Put(p, vs, fs, "u_threshold", threshold);
+                }, "u_src", from);
+            }
+            for (var i = n - 2; i >= 0; i--)
+            {
+                // The smallest level's own bright parts, or the glow gathered below this level.
+                var (from, gain) = i == n - 2 ? (t.Down[n - 1], Factor(n - 1)) : (t.Up[i + 1], 1f);
+                var levelGain = Factor(i);
+                Post(up, true, t.Up[i].Frame, t.Up[i].W, t.Up[i].H, (p, vs, fs) =>
+                {
+                    Put(p, vs, fs, "u_texel", 1f / from.W, 1f / from.H);
+                    Put(p, vs, fs, "u_small_gain", gain);
+                    Put(p, vs, fs, "u_level_gain", levelGain);
+                }, "u_small", from.View, "u_level", t.Down[i].View);
+            }
+        }
+        // A control too small for the chain shows the scene alone.
+        var glow = n >= 2 && t.Up.Length > 0;
+        var strength = glow ? MathF.Max(bloom.Strength, 0) : 0;
+        var tone = style.Tone == ToneMapping.AcesFilmic ? 1 : 0;
+        var exposure = style.Exposure;
+        // Smoothing asked but the scene drawn single sampled: FXAA in the last pass.
+        var aa = style.Samples > 1 && t.Samples <= 1 ? 1 : 0;
+        Post(last, false, t.Output, w, h, (p, vs, fs) =>
+        {
+            Put(p, vs, fs, "u_strength", strength);
+            Put(p, vs, fs, "u_tone", tone);
+            Put(p, vs, fs, "u_exposure", exposure);
+            Put(p, vs, fs, "u_blur", blurred ? 1 : 0);
+            Put(p, vs, fs, "u_aa", aa);
+            Put(p, vs, fs, "u_ao_on", !ao ? 0 : Renderer3D.AoShowFlag ? 2 : 1);
+            Put(p, vs, fs, "u_shafts_on", !rays.Seen ? 0 : Renderer3D.ShaftsShowFlag ? 2 : 1);
+            var color = rays.Color;
+            Put(p, vs, fs, "u_shafts_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
+        }, "u_scene", t.Scene, "u_bloom", glow ? t.Up[0].View : t.Scene, "u_blurred", blurred ? t.Blurred.View : t.Scene, "u_near", blurred ? t.Near.View : t.Scene,
+            "u_ao", ao ? t.AoRaw.View : t.Scene, "u_shafts", rays.Seen ? t.ShaftsSmooth.View : t.Scene);
+    }
+
+    /// <summary>The surfaces a pick's first pass numbers (u_pick_id = place + 1).</summary>
+    List<(int Item, int Node, int Primitive)> _pickSurfaces;
+    readonly float[] _pickRead = new float[8];
+
+    static bool Reads(Slots s) => s != null && s.Reads("iMaterialImage");
+
+    /// <summary>The shadow values a program reads in the frame (none: no shadows, as in a shadow map).</summary>
+    static void ShadowValues(Program p, Span<byte> vs, Span<byte> fs, Shadows3D shadows, int casting)
+    {
+        float n = casting;
+        Put(p, vs, fs, "u_shadow_count", MemoryMarshal.CreateReadOnlySpan(ref n, 1));
+        if (casting == 0)
+            return;
+        Span<float> vp = stackalloc float[16 * Shadows3D.MaxCasters];
+        Span<float> light = stackalloc float[Shadows3D.MaxCasters];
+        Span<float> bias = stackalloc float[Shadows3D.MaxCasters];
+        for (var k = 0; k < casting; k++)
+        {
+            var m = shadows.Casters[k].ViewProj;
+            MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref m, 1)).CopyTo(vp.Slice(16 * k));
+            light[k] = shadows.Casters[k].Light;
+            bias[k] = shadows.Casters[k].Bias;
+        }
+        Put(p, vs, fs, "u_shadow_vp", vp.Slice(0, 16 * casting));
+        Put(p, vs, fs, "u_shadow_light", light.Slice(0, casting));
+        Put(p, vs, fs, "u_shadow_bias", bias.Slice(0, casting));
+        var soft = shadows.Soft;
+        Put(p, vs, fs, "u_shadow_soft", MemoryMarshal.CreateReadOnlySpan(ref soft, 1));
+    }
+
+    /// <summary>What a program reads for one view (GL's glUseProgram), made once per program and view of the frame.</summary>
+    void Template(Program p, in View view, int index, in RenderStyle style, Vector2 imageSize, int w, int h, int casting)
+    {
+        var run = _run * 16 + index;
+        if (p.TemplateRun == run)
+            return;
+        p.TemplateRun = run;
+        var vsSize = (int)p.T.Blocks[Glsl3D.VsBlock].Size;
+        var fsSize = (int)p.T.Blocks[Glsl3D.FsBlock].Size;
+        if (p.TemplateVs?.Length != vsSize)
+            p.TemplateVs = new byte[vsSize];
+        if (p.TemplateFs?.Length != fsSize)
+            p.TemplateFs = new byte[fsSize];
+        var drawSize = (int)p.T.Blocks[Glsl3D.Draw].Size;
+        if (p.TemplateDraw?.Length != drawSize)
+            p.TemplateDraw = new byte[drawSize];
+        Span<byte> vs = p.TemplateVs, fs = p.TemplateFs;
+        vs.Clear();
+        fs.Clear();
+        p.TemplateDraw.AsSpan().Clear();
+        Put(vs, fs, p.Pick, view.Pick);
+        Put(vs, fs, p.OutlinePass, view.Outline ? 1 : 0);
+        Put(vs, fs, p.Outline, view.Outline ? style.Outline : 0);
+        Put(vs, fs, p.ViewProj, view.ViewProj);
+        if (view.Glass)
+            Put(vs, fs, p.TransmitVp, view.ViewProj);
+        void Set(string name, ReadOnlySpan<float> values) => Put(p.TemplateVs, p.TemplateFs, p.TemplateDraw, p.Find(name), values);
+        var light = Shadows3D.OwnLight;
+        Set("u_light", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref light, 1)));
+        // The camera's eye in every view, shadow maps included (as on GL).
+        var eye = view.Mirror != null ? Renderer3D.Eye(view.ViewProj) : _eye;
+        Set("u_eye", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref eye, 1)));
+        if (view.Mirror is { } mirror)
+        {
+            var plane = mirror.Plane;
+            Set("u_mirror", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref plane, 1)));
+            var fade = mirror.Fade;
+            Set("u_mirror_fade", MemoryMarshal.Cast<Vector2, float>(MemoryMarshal.CreateReadOnlySpan(ref fade, 1)));
+        }
+        Set("u_look", stackalloc float[] { (int)style.Look });
+        Set("u_tone", stackalloc float[] { style.Tone == ToneMapping.AcesFilmic ? 1 : 0 });
+        Set("u_exposure", stackalloc float[] { style.Exposure });
+        var fog = style.Fog;
+        var c = fog.Color;
+        var color = c == null ? Vector3.Zero : new Vector3(MathF.Pow(c.Red, 2.2f), MathF.Pow(c.Green, 2.2f), MathF.Pow(c.Blue, 2.2f));
+        Set("u_fog", stackalloc float[] { (int)fog.Kind });
+        Set("u_fog_color", MemoryMarshal.Cast<Vector3, float>(MemoryMarshal.CreateReadOnlySpan(ref color, 1)));
+        if (fog.Kind == FogKind.Linear)
+            Set("u_fog_range", stackalloc float[] { fog.Near, fog.Far });
+        else
+            Set("u_fog_range", stackalloc float[] { fog.Density, 0 });
+        Set("u_viewport", stackalloc float[] { w, h });
+        var outlineColor = style.OutlineColor;
+        Set("u_outline_color", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref outlineColor, 1)));
+        var shaders = style.Shaders;
+        if (shaders != null)
+        {
+            Set("u_shader_size", stackalloc float[] { shaders.Size.X, shaders.Size.Y });
+            Set("iTime", stackalloc float[] { shaders.Time });
+            Set("iResolution", stackalloc float[] { shaders.Size.X, shaders.Size.Y });
+            Set("iImageResolution", stackalloc float[] { imageSize.X, imageSize.Y });
+            Set("iOffset", stackalloc float[] { 0, 0 });
+            // An environment lights from all around in place of the lights' sky.
+            foreach (var (name, values) in shaders.Uniforms)
+                if (Array.IndexOf(Standard, name) < 0 && !(style.Env != null && name is "iSkyTop" or "iSkyBottom"))
+                    Set(name, values);
+        }
+        // With bloom: light out as it is (linear, brighter than white kept), the last pass tone maps it.
+        Set("u_hdr", stackalloc float[] { style.Hdr ? 1 : 0 });
+        if (style.Env is { } env)
+        {
+            Set("u_env_on", stackalloc float[] { 1 });
+            Set("u_env_sh", env.Sh);
+            var look = env.Look(style.Environment.Value);
+            Set("u_env_look", MemoryMarshal.Cast<Vector4, float>(MemoryMarshal.CreateReadOnlySpan(ref look, 1)));
+        }
+        ShadowValues(p, vs, fs, style.Shadows, view.Pick == 0 ? casting : 0);
+    }
+
+    /// <summary>The camera's eye of the frame being drawn (<see cref="Renderer3D.Eye"/>).</summary>
+    Vector4 _eye;
+
+    /// <summary>The surfaces of one object in one view: their uniforms, textures and draws.</summary>
+    void Surfaces(VkTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots, Program baseProgram, Program plain, Vector2 imageSize, int casting, int w, int h)
     {
         var scene = item.Scene;
         var gpu = Model(scene);
         var nodes = scene.Nodes;
-        var buffers = stackalloc ulong[6];
-        var offsets = stackalloc ulong[6];
-        var dynamicOffsets = stackalloc uint[2];
+        var shaders = style.Shaders;
+        // Surfaces outside the view's frustum (the camera's, a light's for a shadow map) are not drawn.
+        // One frustum per pass, not per object (its planes are normalized).
+        if (!_frustumMade || _frustumOf != view.ViewProj)
+            (_frustum, _frustumOf, _frustumMade) = (new Frustum3D(view.ViewProj), view.ViewProj, true);
+        var frustum = _frustum;
+        var kept = Frustum3D.Kept(item, slots);
         for (var i = 0; i < nodes.Length; i++)
         {
             var node = nodes[i];
-            if (node.Mesh < 0 || node.Mesh >= gpu.Offsets.Length || item.Hidden[i])
+            if (node.Mesh < 0 || node.Mesh >= gpu.Offsets.Length || item.Hidden[i] || view.Outline && !style.Outlines(item.Key, i))
                 continue;
             var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
             var primitives = scene.Meshes[node.Mesh];
-            uint jointsOffset = 0;
-            var jointsSet = false;
+            // A skinned mesh is placed by its joints only (glTF ignores its node's transform); the object's place is in
+            // the joints' world matrices.
+            var model = skinned ? Matrix4x4.Identity : item.Pose[i];
+            var joints = uint.MaxValue;
             for (var k = 0; k < primitives.Length; k++)
             {
                 var p = primitives[k];
                 var materialIndex = p.Material;
                 var material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
-                var changed = materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
-                if (changed.Hidden || (material?.Blend ?? false) != blendPass)
-                    continue;
-                if (!jointsSet)
+                var changed = item.Materials != null && materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
+                var program = baseProgram;
+                var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? slots.With(changed.Shaders) : slots;
+                var cut = Shaders3D.CutOf(material, changed, scene, keyed);
+                if (cut > 0)
+                    keyed = keyed.WithCut(true);
+                var skinVariant = skinned && p.Joints.Length > 0;
+                keyed = keyed.Variant(skinVariant, slots.Shadows, slots.ShadowGrid);
+                // Clear coat and brushing show in the frame only: shadow maps and picks keep one group whatever the finish.
+                var finish = view.Map < 0 && view.Pick == 0 ? Finish3D.Of(material, changed) : default;
+                if (finish != default)
+                    keyed = keyed.WithFinish();
+                // Thin glass is drawn with the blended surfaces in every view.
+                var trans = Finish3D.GlassOf(material, changed);
+                var glass = view.Glass && trans.X > 0;
+                if (glass)
+                    keyed = keyed.WithFinish(glass: true);
+                if (p.HasOwnStreams)
+                    keyed = keyed.WithOwnStreams();
+                if (p.TargetCount > 0)
+                    keyed = keyed.WithMorph();
+                if (keyed != slots)
                 {
-                    jointsSet = true;
-                    block.Model = skinned ? Matrix4x4.Identity : item.Pose[i];
+                    program = Get(keyed, _mirrorScene);
+                    if (program.Error != null)
+                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows, slots.ShadowGrid), _mirrorScene) : plain;
+                }
+                var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
+                if (changed.Hidden || blend != view.Blend)
+                    continue;
+                if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
+                    continue;
+                var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
+                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
+                if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
+                    level = 0;
+                // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.
+                var instanced = !NoInstancing && !style.DisableAutoInstance && !(view.Outline && style.OutlineTarget != null) && !skinned && p.TargetCount == 0 && !blend && view.Pick is 0 or 3 && program.T.Instances;
+                List<float> rows = null;
+                if (item.Batch != null)
+                {
+                    if (view.Pick is 1 or 2) continue;
+                    if (!program.T.Instances)
+                        throw new NotSupportedException("InstancedMesh3D requires an instancing-capable shader translator.");
+                    instanced = true;
+                    model = item.Batch.Parameters;
+                }
+                else if (instanced)
+                {
+                    var f = item.Field;
+                    var key = new InstanceKey(program, gpu, node.Mesh, k, level, cut, changed.HasRoughness ? changed.Roughness : float.NaN, finish, changed.Image,
+                        program.ReadsMaterialImage ? color : default, item.Mouse,
+                        new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
+                    // Copies of one model come in a row: the group of the surface before, without a lookup.
+                    if (_lastRows != null && key.Equals(_lastKey))
+                    {
+                        Row(_lastRows, model, color, f, BeforeOf(style, view, item, i, model, false));
+                        continue;
+                    }
+                    if (_groups.TryGetValue(key, out var group))
+                    {
+                        (_lastKey, _lastRows) = (key, group.Rows);
+                        Row(group.Rows, model, color, f, BeforeOf(style, view, item, i, model, false));
+                        continue;
+                    }
+                    rows = _rowLists.Count > 0 ? _rowLists.Pop() : new List<float>();
+                    Row(rows, model, color, f, BeforeOf(style, view, item, i, model, false));
+                    _groups[key] = (_draws.Count, rows);
+                    (_lastKey, _lastRows) = (key, rows);
+                }
+                if (joints == uint.MaxValue)
+                {
+                    joints = 0;
                     if (skinned)
                     {
-                        var n = scene.JointMatrices(node.Skin, item.Pose, _joints);
-                        jointsOffset = (uint)used;
-                        fixed (Matrix4x4* j = _joints)
-                            Buffer.MemoryCopy(j, slot.Mapped + used, JointsBlockSize, n * 64);
-                        used += JointsBytes(n);
+                        // Only the skin's joints, made in place: glTF's joint indices stay below the skin's count,
+                        // so the rest of the bound range is never read.
+                        scene.OverJoints(node.Skin, MaxJoints);
+                        var n = Math.Min(scene.Skins[node.Skin].Joints.Length, MaxJoints);
+                        var at = Reserve(n * 64);
+                        scene.JointMatrices(node.Skin, item.Pose, MemoryMarshal.Cast<byte, Matrix4x4>(_staging.AsSpan(at, n * 64)));
+                        joints = (uint)at;
                     }
                 }
-                block.Color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
-                block.Material.X = changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1;
+                Template(program, view, index, style, imageSize, w, h, casting);
+                // The pass's stage blocks once per program, each surface its draw block (a program whose surfaces
+                // write a stage block, a surface with a finish, glass or animated shapes, whose values are in a stage block: its own copy of them).
+                uint vsAt, fsAt;
+                if (program.SurfaceInStages || finish != default || glass || p.TargetCount > 0)
+                {
+                    vsAt = Push(program.TemplateVs);
+                    fsAt = Push(program.TemplateFs);
+                }
+                else
+                {
+                    if (program.TemplatePushed != program.TemplateRun)
+                    {
+                        program.TemplatePushed = program.TemplateRun;
+                        program.TemplateVsAt = Push(program.TemplateVs);
+                        program.TemplateFsAt = Push(program.TemplateFs);
+                    }
+                    vsAt = program.TemplateVsAt;
+                    fsAt = program.TemplateFsAt;
+                }
+                var drawSize = program.TemplateDraw.Length;
+                var drawAt = drawSize > 0 ? Push(program.TemplateDraw) : 0;
+                var vs = _staging.AsSpan((int)vsAt, program.TemplateVs.Length);
+                var fs = _staging.AsSpan((int)fsAt, program.TemplateFs.Length);
+                var dr = _staging.AsSpan((int)drawAt, drawSize);
+
                 // An image put on the material from code, else the file's own.
+                var image = changed.Image?.Pixels ?? (material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture] : null);
                 var texture = changed.Image != null ? ImageTexture(changed.Image.Pixels)
                     : material != null && material.Texture >= 0 && material.Texture < gpu.Textures.Length ? gpu.Textures[material.Texture] : null;
-                block.Textured = texture != null ? 1 : 0;
-                block.Skinned = skinned && p.Joints.Length > 0 ? 1 : 0;
-                var drawOffset = (uint)used;
-                *(DrawBlock*)(slot.Mapped + used) = block;
-                used += DrawBlockSize;
+                GpuTexture MapOf(int imageIndex) => material != null && imageIndex >= 0 && imageIndex < gpu.Textures.Length ? gpu.Textures[imageIndex] : null;
+                var normalMap = MapOf(material?.NormalMap ?? -1);
+                var mrMap = MapOf(material?.MetalRoughMap ?? -1);
+                var emissiveMap = MapOf(material?.EmissiveMap ?? -1);
+                var occlusionMap = MapOf(material?.OcclusionMap ?? -1);
+                var maps = view.Pick == 0 ? (normalMap != null ? 1 : 0) | (mrMap != null ? 2 : 0) | (emissiveMap != null ? 4 : 0) | (occlusionMap != null ? 8 : 0) | (material is { Unlit: true } ? 16 : 0) | (program.OwnStreams && p.NormalMetalUvs != null ? 32 : 0) : 0;
+                Put(vs, fs, dr, program.Model, model);
+                Put(vs, fs, dr, program.Color, color);
+                Put(vs, fs, dr, program.Rough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
+                Put(vs, fs, dr, program.Cut, cut);
+                Put(vs, fs, dr, program.Maps, maps);
+                Put(vs, fs, dr, program.NormalScale, material?.NormalScale ?? 1);
+                Put(vs, fs, dr, program.Metal, material?.Metallic ?? 0);
+                if (finish != default)
+                {
+                    Put(vs, fs, dr, program.Coat, [finish.X, finish.Y]);
+                    Put(vs, fs, dr, program.Aniso, [finish.Z, MathF.Cos(finish.W), MathF.Sin(finish.W)]);
+                }
 
-                var cull = outlinePass ? 2 : (material?.DoubleSided ?? false) ? 0 : 1;
-                var want = cull * 2 + (blendPass ? 1 : 0);
-                if (pipeline != want)
+                if (glass)
                 {
-                    vkCmdBindPipeline(cb, PIPELINE_BIND_POINT_GRAPHICS, _drawPipelines[want]);
-                    pipeline = want;
+                    Put(vs, fs, dr, program.Transmission, trans);
+                    _glassDrawn = true;
                 }
-                dynamicOffsets[0] = drawOffset;
-                dynamicOffsets[1] = jointsOffset;
-                var set = slot.Set;
-                vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, _pipelineLayout, 0, 1, &set, 2, dynamicOffsets);
-                var textureSet = (texture ?? _white).Set;
-                if (boundTexture != textureSet)
+
+                if (p.TargetCount > 0)
                 {
-                    vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, _pipelineLayout, 1, 1, &textureSet, 0, null);
-                    boundTexture = textureSet;
+                    var weights = item.Morph == null ? node.Rest.Morph : item.Morph[i];
+                    Put(vs, fs, dr, program.MorphCount, p.TargetCount);
+                    Put(vs, fs, dr, program.MorphWeights, new ReadOnlySpan<float>(&weights, p.TargetCount));
                 }
-                var at = gpu.Offsets[node.Mesh][k];
-                for (var a = 0; a < 6; a++)
+
+                Put(vs, fs, dr, program.Emissive, material?.Emissive ?? Vector3.Zero);
+                Put(vs, fs, dr, program.Occlusion, material?.OcclusionStrength ?? 1);
+                Put(vs, fs, dr, program.Textured, texture != null ? 1 : 0);
+                Put(vs, fs, dr, program.Mouse, item.Mouse);
+                Put(vs, fs, dr, program.Field, item.Field);
+                Put(vs, fs, dr, program.Instanced, instanced ? 1 : 0);
+                Put(vs, fs, dr, program.MaterialIndex, materialIndex);
+                Put(vs, fs, dr, program.MaterialImageResolution, new Vector4(image?.Width ?? 1, image?.Height ?? 1, 0, 0));
+                if (style.SecondOut != 0 && view.Map < 0 && view.Pick == 0)
                 {
-                    buffers[a] = gpu.Buffer;
-                    offsets[a] = at[a];
+                    // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the camera's
+                    // move only; a new object: where it is now, no blur). Blended surfaces leave the move and depth under them.
+                    if (style.Velocity)
+                        Put(vs, fs, dr, program.Before, BeforeOf(style, view, item, i, model, skinned));
+                    Put(vs, fs, dr, program.Velocity, view.Blend ? 0 : style.SecondOut);
                 }
-                vkCmdBindVertexBuffers(cb, 0, 6, buffers, offsets);
-                vkCmdBindIndexBuffer(cb, gpu.Buffer, at[6], INDEX_TYPE_UINT32);
-                vkCmdDrawIndexed(cb, (uint)gpu.Counts[node.Mesh][k], 1, 0, 0, 0);
+
+                // The textures the program declares, from what this surface has.
+                var start = _textureCount;
+                var blank = _white.View;
+                const uint read = IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, depthRead = IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL;
+                foreach (var x in program.T.Textures)
+                    switch (x.Name)
+                    {
+                        case "u_texture": AddTexture(texture?.View ?? blank, read, _sampler); break;
+                        case "u_normal_map": AddTexture(normalMap?.View ?? blank, read, _sampler); break;
+                        case "u_mr_map": AddTexture(mrMap?.View ?? blank, read, _sampler); break;
+                        case "u_emissive_map": AddTexture(emissiveMap?.View ?? blank, read, _sampler); break;
+                        case "u_occlusion_map": AddTexture(occlusionMap?.View ?? blank, read, _sampler); break;
+                        case "u_env": AddTexture(_env.Levels?.View ?? blank, read, _envSampler); break;
+                        case "u_env_rough": AddTexture(_env.Rough?.View ?? blank, read, _envSampler); break;
+                        case "u_shadow0": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 0 ? t.ShadowMaps[0].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
+                        case "u_shadow1": AddTexture(view.Map < 0 && view.Pick == 0 && casting > 1 ? t.ShadowMaps[1].Map.View : _blankDepth.View, depthRead, _shadowSampler); break;
+                        case "u_transmit_map": AddTexture(glass ? t.BehindView : blank, read, glass ? _behindSampler : _sampler); break;
+                        case "u_morph_data": AddTexture(gpu.Morph != null && gpu.Morph.TryGetValue(p, out var deltas) ? deltas.View : blank, read, _sampler); break;
+                        case "iMaterialImage":
+                            AddTexture((texture ?? (_colorTextures.TryGetValue(Srgb8(color), out var own) ? own : null))?.View ?? blank, read, _childSampler);
+                            break;
+                        default:
+                            GpuTexture child = null;
+                            if (shaders != null)
+                                foreach (var (name, img) in shaders.Images)
+                                    if (name == x.Name)
+                                        child = ImageTexture(img.Pixels);
+                            AddTexture(child?.View ?? blank, read, _childSampler);
+                            break;
+                    }
+                if (view.Pick == 1)
+                {
+                    _pickSurfaces.Add((item.Key, i, k));
+                    Put(vs, fs, dr, program.PickId, (float)_pickSurfaces.Count);
+                }
+                var picking = view.Pick is 1 or 2;
+                var cull = !view.Outline && (material?.DoubleSided ?? false) ? CULL_MODE_NONE : view.Outline ? CULL_MODE_FRONT_BIT : CULL_MODE_BACK_BIT;
+                _draws.Add(new DrawCall
+                {
+                    Program = program, Map = view.Map, Kind = view.Map >= 0 ? 1 : picking ? 3 : 0, Cut = cut > 0, Pick = picking ? view.Pick : 0, Blend = blend && !picking, Cull = cull, Mirrored = view.Mirror != null, VsOffset = vsAt, FsOffset = fsAt, DrawOffset = drawAt,
+                    JointsOffset = skinned ? joints : 0, TexStart = start, TexCount = _textureCount - start, Model = gpu, Mesh = node.Mesh, Primitive = k, Level = level,
+                    Stream = item.Batch?.Stream,
+                    Instances = item.Batch == null ? _oneRow : 0, Copies = (uint)(item.Batch?.Count ?? 1),
+                });
             }
+        }
+    }
+
+    /// <summary>
+    /// Where a node was the frame before, as the frame's camera sees it: its camera, its matrix then (a skinned mesh: the
+    /// camera's move only; a new object: where it is now, no blur). Identity outside the motion-blurred frame.
+    /// </summary>
+    static Matrix4x4 BeforeOf(in RenderStyle style, in View view, in RenderItem item, int node, in Matrix4x4 model, bool skinned)
+    {
+        if (!(style.Velocity && view.Map < 0 && view.Pick == 0))
+            return Matrix4x4.Identity;
+        var camera = style.Before is { } b ? (view.Mirror is { } m ? m.Matrix * b : b) : view.ViewProj;
+        return skinned ? camera : item.Before != null && node < item.Before.Length ? item.Before[node] * camera : model * view.ViewProj;
+    }
+
+    /// <summary>An object's row of an instanced draw (<see cref="InstanceStride"/>): GL reads matrices by columns, so its rows are System.Numerics' columns.</summary>
+    static void Row(List<float> rows, in Matrix4x4 m, Vector4 color, in Matrix4x4 field, in Matrix4x4 before)
+    {
+        Span<float> r = stackalloc float[20]
+        {
+            m.M11, m.M21, m.M31, m.M41, m.M12, m.M22, m.M32, m.M42, m.M13, m.M23, m.M33, m.M43,
+            color.X, color.Y, color.Z, color.W, field.M41, field.M42, field.M43, field.M44,
+        };
+        rows.AddRange(r);
+        rows.AddRange(MemoryMarshal.Cast<Matrix4x4, float>(MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in before), 1)));
+    }
+
+    /// <summary>
+    /// Records the frame into the next slot and submits it: the shadow maps to draw, the control's frame, then with
+    /// <paramref name="picking"/> a pick's two passes, each copied to the target's buffer.
+    /// </summary>
+    void Record(VkTarget t, int casting, bool drawMaps, int w, int h, bool picking)
+    {
+        var slot = NextSlot();
+        // Room for the last block's whole bound range.
+        EnsureUniforms(slot, (ulong)(_used + Math.Max(BlockRange, JointBytes)));
+        fixed (byte* src = _staging)
+            Buffer.MemoryCopy(src, slot.Mapped, (long)slot.Size, _used);
+        var cb = slot.Commands;
+
+        // Each draw's textures (set 1); a draw with the same program and textures as the one before keeps its set.
+        var count = _draws.Count;
+        var sets = count <= 512 ? stackalloc ulong[count] : new ulong[count];
+        var writes = stackalloc WriteDescriptorSet[64];
+        for (var k = 0; k < count; k++)
+        {
+            var d = _draws[k];
+            if (d.TexCount == 0 || d.Twin > 0)
+                continue;
+            if (k > 0 && _draws[k - 1].Twin == 0 && _draws[k - 1].Program == d.Program && SameTextures(_draws[k - 1], d))
+            {
+                sets[k] = sets[k - 1];
+                continue;
+            }
+            sets[k] = WriteSet(slot, d.Program, d.TexStart, writes);
+        }
+        for (var k = 0; k < count; k++)
+            if (_draws[k].Twin > 0)
+                sets[k] = sets[_draws[k].Twin - 1];
+
+        var clears = stackalloc ClearValue[5];
+        clears[0] = clears[2] = clears[3] = clears[4] = default;
+        clears[1] = new ClearValue { r = 1 };
+        Stamp(cb, slot);
+        if (drawMaps)
+            for (var k = 0; k < casting; k++)
+            {
+                var size = (uint)t.ShadowSize;
+                Begin(cb, _shadowPass, t.ShadowMaps[k].Frame, size, size, 1, clears + 1);
+                DrawAll(cb, slot, sets, k, 0, 1);
+                vkCmdEndRenderPass(cb);
+            }
+        Stamp(cb, slot);
+        var msaa = t.Samples > 1;
+        var target = t.Kind;
+        var clearCount = (msaa ? 3u : 2u) + (target >= 2 ? msaa ? 2u : 1u : 0u);
+        if (_glassDrawn)
+        {
+            Begin(cb, GlassPass((uint)t.Samples, target, 1), t.Framebuffer, (uint)w, (uint)h, clearCount, clears);
+            DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target, 0, _blendedFrom);
+            vkCmdEndRenderPass(cb);
+            CopyBehind(cb, t, w, h);
+            Begin(cb, GlassPass((uint)t.Samples, target, 2), t.Framebuffer, (uint)w, (uint)h, 0, null);
+            DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target, _blendedFrom);
+        }
+        else
+        {
+            Begin(cb, ScenePass((uint)t.Samples, target), t.Framebuffer, (uint)w, (uint)h, clearCount, clears);
+            DrawAll(cb, slot, sets, -1, 0, (uint)t.Samples, target);
+        }
+
+        vkCmdEndRenderPass(cb);
+        Stamp(cb, slot);
+        // The passes after the scene: each a triangle over its whole level, the last into the control's image.
+        var dynamicOffsets = stackalloc uint[4];
+        var uniforms = slot.Set;
+        foreach (var d in _postDraws)
+        {
+            var pipeline = Pipeline(d.Program, d.Level ? 4 : 5, 1, false, CULL_MODE_NONE);
+            Begin(cb, d.Level ? _postLevelPass : _postOutputPass, d.Frame, (uint)d.W, (uint)d.H, 0, null);
+            if (pipeline != 0)
+            {
+                vkCmdBindPipeline(cb, PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+                dynamicOffsets[Glsl3D.VsBlock] = d.VsOffset;
+                dynamicOffsets[Glsl3D.FsBlock] = d.FsOffset;
+                dynamicOffsets[Glsl3D.Joints] = 0;
+                dynamicOffsets[Glsl3D.Draw] = 0;
+                vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 0, 1, &uniforms, 4, dynamicOffsets);
+                if (d.TexCount > 0)
+                {
+                    var set = WriteSet(slot, d.Program, d.TexStart, writes);
+                    vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 1, 1, &set, 0, null);
+                }
+                vkCmdDraw(cb, 3, 1, 0, 0);
+            }
+            vkCmdEndRenderPass(cb);
+        }
+        if (picking)
+        {
+            for (var mode = 1; mode <= 2; mode++)
+            {
+                Begin(cb, _pickPass, t.PickFrame, 1, 1, 2, clears);
+                DrawAll(cb, slot, sets, -1, mode, 1);
+                vkCmdEndRenderPass(cb);
+                var region = new BufferImageCopy
+                {
+                    bufferOffset = (ulong)(mode - 1) * 16, imageSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 },
+                    imageExtent = new Extent3D { width = 1, height = 1, depth = 1 },
+                };
+                vkCmdCopyImageToBuffer(cb, t.PickColor, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, t.PickBuffer, 1, &region);
+            }
+            // The CPU reads the two pixels once the submission finished.
+            var toHost = new BufferMemoryBarrier
+            {
+                sType = STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER, srcAccessMask = ACCESS_TRANSFER_WRITE_BIT, dstAccessMask = ACCESS_HOST_READ_BIT,
+                srcQueueFamilyIndex = QUEUE_FAMILY_IGNORED, dstQueueFamilyIndex = QUEUE_FAMILY_IGNORED, buffer = t.PickBuffer, size = ~0ul,
+            };
+            vkCmdPipelineBarrier(cb, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_HOST_BIT, 0, 0, IntPtr.Zero, 1, (IntPtr)(&toHost), 0, null);
+        }
+        Stamp(cb, slot);
+        Check(vkEndCommandBuffer(cb), "end");
+        Submit(slot);
+    }
+
+    /// <summary>Copies the scene drawn so far into <see cref="VkTarget.Behind"/> with its mipmaps, between the two parts of the scene's pass (GL's CopyBehind).</summary>
+    static void CopyBehind(IntPtr cb, VkTarget t, int w, int h)
+    {
+        const uint draw = PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+        // What the first part drew, before the copy reads it and the second part goes on over it.
+        var drawn = new MemoryBarrier
+        {
+            sType = STRUCTURE_TYPE_MEMORY_BARRIER, srcAccessMask = ACCESS_COLOR_ATTACHMENT_WRITE_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+            dstAccessMask = ACCESS_TRANSFER_READ_BIT | ACCESS_COLOR_ATTACHMENT_READ_BIT | ACCESS_COLOR_ATTACHMENT_WRITE_BIT
+                | ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+        };
+        vkCmdPipelineBarrier(cb, PIPELINE_STAGE_FRAGMENT_SHADER_BIT | draw, PIPELINE_STAGE_TRANSFER_BIT | draw, 0, 1, (IntPtr)(&drawn), 0, IntPtr.Zero, 0, null);
+        // The frame before may still read the old copy.
+        Barrier(cb, t.Behind, 0, t.BehindLevels, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
+            PIPELINE_STAGE_FRAGMENT_SHADER_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+        var layers = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 };
+        var end = new Offset3D { x = w, y = h, z = 1 };
+        var whole = new ImageBlit { srcSubresource = layers, src1 = end, dstSubresource = layers, dst1 = end };
+        vkCmdBlitImage(cb, t.SceneImage, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, t.Behind, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &whole, FILTER_NEAREST);
+        Mipmaps(cb, t.Behind, w, h, t.BehindLevels);
+        // One sample: the second part draws on into this image; multisampled: it resolves into it again.
+        if (t.Samples == 1)
+            Barrier(cb, t.SceneImage, 0, 1, IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, 0,
+                ACCESS_COLOR_ATTACHMENT_READ_BIT | ACCESS_COLOR_ATTACHMENT_WRITE_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+        else
+            Barrier(cb, t.SceneImage, 0, 1, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, 0,
+                ACCESS_COLOR_ATTACHMENT_WRITE_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+    }
+
+    /// <summary>A texture set of the program for the slot, written from the frame's descriptors at <paramref name="texStart"/>.</summary>
+    ulong WriteSet(Submission slot, Program program, int texStart, WriteDescriptorSet* writes)
+    {
+        var set = TextureSet(slot, program.SetLayout);
+        var textures = program.T.Textures;
+        fixed (DescriptorImageInfo* infos = _textures)
+        {
+            var n = 0;
+            for (var i = 0; i < textures.Length && n + 2 <= 64; i++)
+            {
+                writes[n++] = new WriteDescriptorSet
+                {
+                    sType = STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, dstSet = set, dstBinding = textures[i].Binding, descriptorCount = 1,
+                    descriptorType = DESCRIPTOR_TYPE_SAMPLED_IMAGE, pImageInfo = infos + texStart + 2 * i,
+                };
+                writes[n++] = new WriteDescriptorSet
+                {
+                    sType = STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, dstSet = set, dstBinding = textures[i].Binding + 1, descriptorCount = 1,
+                    descriptorType = DESCRIPTOR_TYPE_SAMPLER, pImageInfo = infos + texStart + 2 * i + 1,
+                };
+            }
+            vkUpdateDescriptorSets(_device, (uint)n, writes, 0, IntPtr.Zero);
+        }
+        return set;
+    }
+
+    bool SameTextures(in DrawCall a, in DrawCall b)
+    {
+        if (a.TexCount != b.TexCount)
+            return false;
+        for (var i = 0; i < a.TexCount; i++)
+        {
+            ref var x = ref _textures[a.TexStart + i];
+            ref var y = ref _textures[b.TexStart + i];
+            if (x.imageView != y.imageView || x.sampler != y.sampler || x.imageLayout != y.imageLayout)
+                return false;
+        }
+        return true;
+    }
+
+    static void Begin(IntPtr cb, ulong pass, ulong frame, uint w, uint h, uint clearCount, ClearValue* clears)
+    {
+        var begin = new RenderPassBeginInfo
+        {
+            sType = STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO, renderPass = pass, framebuffer = frame, width = w, height = h, clearValueCount = clearCount, pClearValues = clears,
+        };
+        vkCmdBeginRenderPass(cb, &begin, SUBPASS_CONTENTS_INLINE);
+        var vp = new Viewport { width = w, height = h, maxDepth = 1 };
+        vkCmdSetViewport(cb, 0, 1, &vp);
+        var scissor = new Rect2D { width = w, height = h };
+        vkCmdSetScissor(cb, 0, 1, &scissor);
+    }
+
+    void DrawAll(IntPtr cb, Submission slot, Span<ulong> sets, int map, int pick, uint samples, int target = 0, int from = 0, int to = int.MaxValue)
+    {
+        ulong bound = 0;
+        var buffers = stackalloc ulong[Streams + OwnStreams];
+        var offsets = stackalloc ulong[Streams + OwnStreams];
+        var dynamicOffsets = stackalloc uint[4];
+        var uniforms = slot.Set;
+        to = Math.Min(to, _draws.Count);
+        for (var k = from; k < to; k++)
+        {
+            var d = _draws[k];
+            if (d.Map != map || d.Pick != pick)
+                continue;
+            var frame = d.Kind is not (1 or 3);
+            var pipeline = Pipeline(d.Program, d.Kind, frame ? samples : 1, d.Blend, d.Cull, frame ? target : 0, d.Mirrored);
+            if (pipeline == 0)
+                continue;
+            if (pipeline != bound)
+            {
+                vkCmdBindPipeline(cb, PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+                bound = pipeline;
+            }
+            dynamicOffsets[Glsl3D.VsBlock] = d.VsOffset;
+            dynamicOffsets[Glsl3D.FsBlock] = d.FsOffset;
+            dynamicOffsets[Glsl3D.Joints] = d.JointsOffset;
+            dynamicOffsets[Glsl3D.Draw] = d.DrawOffset;
+            vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 0, 1, &uniforms, 4, dynamicOffsets);
+            if (sets[k] != 0)
+            {
+                var set = sets[k];
+                vkCmdBindDescriptorSets(cb, PIPELINE_BIND_POINT_GRAPHICS, d.Program.Layout, 1, 1, &set, 0, null);
+            }
+            if (d.Model == null)
+            {
+                var buffer = slot.Buffer;
+                ulong at = d.Corners;
+                vkCmdBindVertexBuffers(cb, 0, 1, &buffer, &at);
+                vkCmdDraw(cb, d.Count == 0 ? 4 : d.Count, 1, 0, 0);
+                continue;
+            }
+            var streams = d.Model.Offsets[d.Mesh][d.Primitive];
+            for (var a = 0; a < Streams; a++)
+            {
+                buffers[a] = d.Model.Buffer;
+                offsets[a] = streams[a];
+            }
+            var bindings = Streams + 1u;
+            if (d.Program.OwnStreams)
+            {
+                // After the indices' offset.
+                bindings = Streams + OwnStreams;
+                for (var a = Streams; a < Streams + OwnStreams; a++)
+                {
+                    buffers[a] = d.Model.Buffer;
+                    offsets[a] = streams[a + 1];
+                }
+            }
+            else
+            {
+                buffers[Streams] = d.Stream == null ? slot.Buffer : InstanceBuffer(d.Stream, slot);
+                offsets[Streams] = d.Instances;
+            }
+
+            vkCmdBindVertexBuffers(cb, 0, bindings, buffers, offsets);
+            if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
+            {
+                vkCmdBindIndexBuffer(cb, lod.Buffer, lod.Offsets[d.Level - 1], INDEX_TYPE_UINT32);
+                vkCmdDrawIndexed(cb, (uint)lod.Counts[d.Level - 1], d.Copies, 0, 0, 0);
+                continue;
+            }
+            vkCmdBindIndexBuffer(cb, d.Model.Buffer, streams[Streams], INDEX_TYPE_UINT32);
+            vkCmdDrawIndexed(cb, (uint)d.Model.Counts[d.Mesh][d.Primitive], d.Copies, 0, 0, 0);
         }
     }
 
     #endregion
 }
+

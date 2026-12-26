@@ -13,8 +13,34 @@ namespace DrawnUi.Add3d;
 /// </summary>
 public sealed class Mesh3D
 {
+    /// <summary>Copy triangle streams for procedural geometry. UVs may be empty.</summary>
+    public static Mesh3D FromIndexed(ReadOnlySpan<Vector3> positions, ReadOnlySpan<Vector3> normals,
+        ReadOnlySpan<uint> indices, ReadOnlySpan<Vector2> uv = default)
+    {
+        if (positions.Length < 3 || positions.Length != normals.Length ||
+            (!uv.IsEmpty && uv.Length != positions.Length) || indices.IsEmpty || indices.Length % 3 != 0)
+            throw new ArgumentException("Invalid triangle streams.");
+        var mesh = new Mesh3D();
+        for (int i = 0; i < positions.Length; i++)
+        {
+            if (!float.IsFinite(positions[i].LengthSquared()) || !float.IsFinite(normals[i].LengthSquared()) ||
+                normals[i].LengthSquared() < 1e-16f || (!uv.IsEmpty && !float.IsFinite(uv[i].LengthSquared())))
+                throw new ArgumentException("Invalid vertex.");
+            mesh.Positions.Add(positions[i]);
+            mesh.Normals.Add(Vector3.Normalize(normals[i]));
+            if (!uv.IsEmpty) mesh.Uvs.Add(uv[i]);
+        }
+        foreach (uint index in indices)
+        {
+            if (index >= positions.Length) throw new ArgumentOutOfRangeException(nameof(indices));
+            mesh.Indices.Add(index);
+        }
+        return mesh;
+    }
+
     internal readonly List<Vector3> Positions = new();
     internal readonly List<Vector3> Normals = new();
+    internal readonly List<Vector4> Tangents = new();
     internal readonly List<uint> Indices = new();
     /// <summary>Outline directions per vertex; empty = the normals averaged per position.</summary>
     internal readonly List<Vector3> Outline = new();
@@ -39,6 +65,31 @@ public sealed class Mesh3D
         Uvs.AddRange(uvs);
         Indices.AddRange(new[] { at, at + 1, at + 2, at, at + 2, at + 3 });
     }
+
+    /// <summary>
+    /// <paramref name="count"/> particles for <see cref="Particles3D"/>: one quad each, its four corners all at 0 and
+    /// facing up (all lit alike); the movement slot spreads them toward the camera. The texture coordinates hold both
+    /// the particle and the corner: particle i owns the cell (i % grid, i / grid) of a grid x grid square
+    /// (<see cref="ParticleGrid"/>), its corners inside it.
+    /// </summary>
+    internal static Mesh3D Particles(int count)
+    {
+        var mesh = new Mesh3D();
+        var grid = ParticleGrid(count);
+        // Inside the cell, clear of its edges: the cell is found again with floor() on the GPU.
+        const float lo = 0.05f, hi = 0.95f;
+        for (var i = 0; i < count; i++)
+        {
+            float cx = i % grid, cy = i / grid;
+            Vector2 At(float u, float v) => new((cx + u) / grid, (cy + v) / grid);
+            // bottom left, bottom right, top right, top left (v down)
+            mesh.Quad(Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.UnitY, new[] { At(lo, hi), At(hi, hi), At(hi, lo), At(lo, lo) });
+        }
+        return mesh;
+    }
+
+    /// <summary>The side of the square of cells <see cref="Particles"/> gives its particles.</summary>
+    internal static int ParticleGrid(int count) => Math.Max(1, (int)MathF.Ceiling(MathF.Sqrt(Math.Max(1, count))));
 
     /// <summary>
     /// A profile turned around the vertical axis: (radius, height) points from bottom to top (a cup, a vase, a coin's
@@ -76,11 +127,40 @@ public sealed class Mesh3D
                 mesh.Positions.Add(new Vector3(r1 * cos, y1, r1 * sin));
                 mesh.Normals.Add(new Vector3(nr * cos, ny, nr * sin));
                 mesh.Uvs.Add(new Vector2(1 - u, v1));
+                // U decreases around azimuth. Keep brush direction continuous around rings.
+                var tangent = new Vector4(sin, 0, -cos, -1);
+                mesh.Tangents.Add(tangent);
+                mesh.Tangents.Add(tangent);
             }
             for (uint s = 0; s < segments; s++)
             {
                 uint a = at + s * 2, b = at + s * 2 + 1, c = at + s * 2 + 3, d = at + s * 2 + 2;
                 mesh.Indices.AddRange(new[] { a, b, c, a, c, d });
+            }
+        }
+        return mesh;
+    }
+
+    /// <summary>Revolve a continuous curved profile, sharing normals between bands.
+    /// Use Lathe for sharp corners. Endpoints at radius zero meet on axis.</summary>
+    public static Mesh3D LatheSmooth(IReadOnlyList<(float Radius, float Height)> profile, int segments)
+    {
+        var mesh = Lathe(profile, segments);
+        int stride = 2 * (Math.Max(segments, 3) + 1);
+        var normals = mesh.Normals;
+        for (int i=0; i+1<profile.Count; i++)
+        {
+            for (int j=0; j<stride; j+=2)
+            {
+                int a = stride*i+j, b = a+1;
+                if (i == 0 && profile[i].Radius == 0)
+                    normals[a] = MathF.CopySign(1, normals[a].Y) * Vector3.UnitY;
+                if (profile[i+1].Radius == 0)
+                    normals[b] = MathF.CopySign(1, normals[b].Y) * Vector3.UnitY;
+                if (i+2 >= profile.Count) continue;
+                int next = a+stride;
+                var n = normals[b]+normals[next];
+                if (n.LengthSquared() > 1e-16f) normals[b] = normals[next] = Vector3.Normalize(n);
             }
         }
         return mesh;
@@ -220,30 +300,78 @@ public sealed class Mesh3D
         return mesh;
     }
 
-    // ponytail: contours are filled as solids, holes (an O, a ring) are not cut; draw a ring with Torus or Lathe
-    // until a shape needs a hole.
     /// <summary>
-    /// A 2D path pushed into depth (a star, a heart, a check mark, a logo, a digit), <paramref name="depth"/> thick,
-    /// facing the viewer, centered on the path's bounds; path units, y down as in Skia. Each closed contour is its own
-    /// solid. An image lies on the front over the path's bounds (mirrored on the back) and runs once around the walls.
+    /// A 2D path pushed into depth (a star, a heart, a check mark, a logo, a digit, text), <paramref name="depth"/>
+    /// thick, facing the viewer, centered on the path's bounds; path units, y down as in Skia. The path's fill type
+    /// decides what is solid, as Skia fills it (nonzero or even-odd): a contour around a hole (the inside of an O, a D,
+    /// a ring) cuts it through the front and the back and gives it its own inner walls. An image lies on the front over
+    /// the path's bounds (mirrored on the back) and runs once around each contour's walls.
     /// </summary>
     public static Mesh3D Extrude(SKPath path, float depth)
     {
         var bounds = path.Bounds;
         var center = new Vector2(bounds.MidX, bounds.MidY);
-        var mesh = new Mesh3D();
-        foreach (var raw in Contours(path))
+        var evenOdd = path.FillType is SKPathFillType.EvenOdd or SKPathFillType.InverseEvenOdd;
+        var all = Contours(path)
+            .Select(c => c.Select(p => new Vector2(p.X - center.X, center.Y - p.Y)).ToList())
+            .Where(c => c.Count >= 3 && MathF.Abs(SignedArea(c)) > 1e-9f)
+            .ToList();
+        // Which side of each contour is filled: winding of the others at its first point, plus its own turn just
+        // inside it. Solid inside only = an outline, outside only = a hole's edge; the same on both sides = no edge at
+        // all (a contour inside another, turning the same way).
+        bool Filled(int w) => evenOdd ? w % 2 != 0 : w != 0;
+        var outlines = new List<List<Vector2>>();
+        var holes = new List<List<Vector2>>();
+        for (var i = 0; i < all.Count; i++)
         {
-            var contour = raw.Select(p => new Vector2(p.X - center.X, center.Y - p.Y)).ToList();
-            if (SignedArea(contour) < 0)
-                contour.Reverse();
-            var n = contour.Count;
-            if (n < 3)
-                continue;
-            // The outline follows the 2D shape: at each corner, between its two edges' normals.
+            var c = all[i].ToList();
+            var around = 0;
+            for (var j = 0; j < all.Count; j++)
+            {
+                if (j != i)
+                    around += Winding(all[i][0], all[j]);
+            }
+            var area = SignedArea(c);
+            var turn = area > 0 ? 1 : -1;
+            bool inside = Filled(around + turn), outside = Filled(around);
+            if (inside && !outside)
+            {
+                // Counter-clockwise: each wall's outward side is to its right.
+                if (area < 0)
+                    c.Reverse();
+                outlines.Add(c);
+            }
+            else if (!inside && outside)
+            {
+                // Clockwise: the hole's walls face into the hole.
+                if (area > 0)
+                    c.Reverse();
+                holes.Add(c);
+            }
+        }
+        // Each hole belongs to the smallest outline around it.
+        var owned = outlines.Select(_ => new List<int>()).ToList();
+        for (var h = 0; h < holes.Count; h++)
+        {
+            var owner = -1;
+            for (var o = 0; o < outlines.Count; o++)
+            {
+                if (Winding(holes[h][0], outlines[o]) != 0 && (owner < 0 || SignedArea(outlines[o]) < SignedArea(outlines[owner])))
+                    owner = o;
+            }
+            if (owner >= 0)
+                owned[owner].Add(h);
+        }
+        var mesh = new Mesh3D();
+        float front = depth / 2, back = -depth / 2;
+        var size = Vector2.Max(new Vector2(bounds.Width, bounds.Height), new Vector2(1e-6f));
+        // The outline follows the 2D shape: at each corner, between its two edges' normals.
+        static Vector3[] Corners(List<Vector2> c)
+        {
+            var n = c.Count;
             Vector2 EdgeNormal(int i)
             {
-                var e = contour[(i + 1) % n] - contour[i];
+                var e = c[(i + 1) % n] - c[i];
                 return NormalizeOrZero(new Vector2(e.Y, -e.X));
             }
             var corner = new Vector3[n];
@@ -252,52 +380,170 @@ public sealed class Mesh3D
                 var v = NormalizeOrZero(EdgeNormal((i + n - 1) % n) + EdgeNormal(i));
                 corner[i] = new Vector3(v.X, v.Y, 0);
             }
-            float front = depth / 2, back = -depth / 2;
-            var size = Vector2.Max(new Vector2(bounds.Width, bounds.Height), new Vector2(1e-6f));
-            var triangles = EarClip(contour);
+            return corner;
+        }
+        for (var o = 0; o < outlines.Count; o++)
+        {
+            var rings = new List<List<Vector2>> { outlines[o] };
+            rings.AddRange(owned[o].Select(h => holes[h]));
+            var points = rings.SelectMany(r => r).ToList();
+            var order = Bridged(rings);
+            var triangles = EarClip(order.Select(k => points[k]).ToList());
+            var outlineOf = rings.SelectMany(Corners).ToList();
             foreach (var (z, normal, flip) in new[] { (front, Vector3.UnitZ, false), (back, -Vector3.UnitZ, true) })
             {
                 var at = (uint)mesh.Positions.Count;
-                for (var i = 0; i < n; i++)
+                for (var k = 0; k < points.Count; k++)
                 {
-                    mesh.Positions.Add(new Vector3(contour[i].X, contour[i].Y, z));
+                    var p = points[k];
+                    mesh.Positions.Add(new Vector3(p.X, p.Y, z));
                     mesh.Normals.Add(normal);
-                    mesh.Outline.Add(corner[i]);
-                    mesh.Uvs.Add(new Vector2(contour[i].X / size.X + 0.5f, 0.5f - contour[i].Y / size.Y));
+                    mesh.Outline.Add(outlineOf[k]);
+                    mesh.Uvs.Add(new Vector2(p.X / size.X + 0.5f, 0.5f - p.Y / size.Y));
                 }
-                foreach (var (a, b, c) in triangles)
+                foreach (var (ta, tb, tc) in triangles)
                 {
+                    uint a = (uint)order[(int)ta], b = (uint)order[(int)tb], c = (uint)order[(int)tc];
                     mesh.Indices.Add(at + a);
                     mesh.Indices.Add(at + (flip ? c : b));
                     mesh.Indices.Add(at + (flip ? b : c));
                 }
             }
-            var perimeter = 0f;
-            for (var i = 0; i < n; i++)
-                perimeter += Vector2.Distance(contour[i], contour[(i + 1) % n]);
-            perimeter = MathF.Max(perimeter, 1e-6f);
-            var along = 0f;
-            for (var i = 0; i < n; i++)
+            foreach (var ring in rings)
             {
-                var a = contour[i];
-                var b = contour[(i + 1) % n];
-                var edge = b - a;
-                if (edge.LengthSquared() < 1e-12f)
-                    continue;
-                var normal = Vector3.Normalize(new Vector3(edge.Y, -edge.X, 0));
-                float u0 = along / perimeter, u1 = (along + edge.Length()) / perimeter;
-                along += edge.Length();
-                mesh.Quad(new Vector3(a.X, a.Y, back), new Vector3(b.X, b.Y, back), new Vector3(b.X, b.Y, front), new Vector3(a.X, a.Y, front), normal,
-                    new[] { new Vector2(u0, 1), new Vector2(u1, 1), new Vector2(u1, 0), new Vector2(u0, 0) });
-                var ca = corner[i];
-                var cb = corner[(i + 1) % n];
-                mesh.Outline.Add(ca);
-                mesh.Outline.Add(cb);
-                mesh.Outline.Add(cb);
-                mesh.Outline.Add(ca);
+                var n = ring.Count;
+                var corner = Corners(ring);
+                var perimeter = 0f;
+                for (var i = 0; i < n; i++)
+                    perimeter += Vector2.Distance(ring[i], ring[(i + 1) % n]);
+                perimeter = MathF.Max(perimeter, 1e-6f);
+                var along = 0f;
+                for (var i = 0; i < n; i++)
+                {
+                    var a = ring[i];
+                    var b = ring[(i + 1) % n];
+                    var edge = b - a;
+                    if (edge.LengthSquared() < 1e-12f)
+                        continue;
+                    var normal = Vector3.Normalize(new Vector3(edge.Y, -edge.X, 0));
+                    float u0 = along / perimeter, u1 = (along + edge.Length()) / perimeter;
+                    along += edge.Length();
+                    mesh.Quad(new Vector3(a.X, a.Y, back), new Vector3(b.X, b.Y, back), new Vector3(b.X, b.Y, front), new Vector3(a.X, a.Y, front), normal,
+                        new[] { new Vector2(u0, 1), new Vector2(u1, 1), new Vector2(u1, 0), new Vector2(u0, 0) });
+                    var ca = corner[i];
+                    var cb = corner[(i + 1) % n];
+                    mesh.Outline.Add(ca);
+                    mesh.Outline.Add(cb);
+                    mesh.Outline.Add(cb);
+                    mesh.Outline.Add(ca);
+                }
             }
         }
         return mesh;
+    }
+
+    /// <summary>How many times <paramref name="polygon"/> turns around <paramref name="p"/> (counter-clockwise positive); 0 = outside.</summary>
+    internal static int Winding(Vector2 p, IReadOnlyList<Vector2> polygon)
+    {
+        var n = polygon.Count;
+        var w = 0;
+        for (var i = 0; i < n; i++)
+        {
+            Vector2 a = polygon[i], b = polygon[(i + 1) % n];
+            var side = Cross(a, b, p);
+            if (a.Y <= p.Y)
+            {
+                if (b.Y > p.Y && side > 0)
+                    w++;
+            }
+            else if (b.Y <= p.Y && side < 0)
+                w--;
+        }
+        return w;
+    }
+
+    /// <summary>
+    /// One polygon walking <paramref name="rings"/> (an outline, counter-clockwise, then its holes, clockwise) as
+    /// indices into their points laid end to end: each hole joined to the outline by a slit from its rightmost point to
+    /// the nearest point it sees, walked there and back, so ear clipping fills around it.
+    /// </summary>
+    static List<int> Bridged(List<List<Vector2>> rings)
+    {
+        var starts = new List<int> { 0 };
+        foreach (var r in rings)
+            starts.Add(starts[^1] + r.Count);
+        Vector2 Point(int k)
+        {
+            var r = starts.FindLastIndex(s => s <= k);
+            return rings[r][k - starts[r]];
+        }
+        var order = Enumerable.Range(0, rings[0].Count).ToList();
+        // Holes from the right: a later hole's slit never crosses an earlier one's walk.
+        var holes = Enumerable.Range(1, rings.Count - 1).OrderByDescending(h => rings[h].Max(p => p.X)).ToList();
+        static bool Crosses(Vector2 p, Vector2 q, Vector2 a, Vector2 b)
+        {
+            var shared = Vector2.DistanceSquared(a, p) < 1e-12f || Vector2.DistanceSquared(a, q) < 1e-12f
+                         || Vector2.DistanceSquared(b, p) < 1e-12f || Vector2.DistanceSquared(b, q) < 1e-12f;
+            return !shared && Cross(p, q, a) * Cross(p, q, b) < 0 && Cross(a, b, p) * Cross(a, b, q) < 0;
+        }
+        for (var done = 0; done < holes.Count; done++)
+        {
+            var h = holes[done];
+            var hole = rings[h];
+            var m = 0;
+            for (var i = 1; i < hole.Count; i++)
+            {
+                if (hole[i].X > hole[m].X)
+                    m = i;
+            }
+            var from = hole[m];
+            bool EdgesClear(Vector2 to)
+            {
+                for (var i = 0; i < order.Count; i++)
+                {
+                    if (Crosses(from, to, Point(order[i]), Point(order[(i + 1) % order.Count])))
+                        return false;
+                }
+                for (var k = done; k < holes.Count; k++)
+                {
+                    var ring = rings[holes[k]];
+                    for (var i = 0; i < ring.Count; i++)
+                    {
+                        if (Crosses(from, to, ring[i], ring[(i + 1) % ring.Count]))
+                            return false;
+                    }
+                }
+                return true;
+            }
+            bool MidInside(Vector2 to)
+            {
+                var mid = (from + to) / 2;
+                if (Winding(mid, rings[0]) == 0)
+                    return false;
+                for (var r = 1; r < rings.Count; r++)
+                {
+                    if (Winding(mid, rings[r]) != 0)
+                        return false;
+                }
+                return true;
+            }
+            var candidates = Enumerable.Range(0, order.Count).OrderBy(i => Vector2.DistanceSquared(Point(order[i]), from)).ToList();
+            // ponytail: no point seen (a degenerate path): the nearest one, which may leave a sliver.
+            var at = candidates[0];
+            foreach (var i in candidates)
+            {
+                var to = Point(order[i]);
+                if (EdgesClear(to) && MidInside(to))
+                {
+                    at = i;
+                    break;
+                }
+            }
+            var walk = Enumerable.Range(0, hole.Count + 1).Select(i => starts[h] + (m + i) % hole.Count).ToList();
+            walk.Add(order[at]);
+            order.InsertRange(at + 1, walk);
+        }
+        return order;
     }
 
     /// <summary>The number of triangles.</summary>
@@ -394,8 +640,11 @@ public sealed class Mesh3D
     /// <summary>Triangles of a simple counter-clockwise polygon, by clipping ears.</summary>
     internal static List<(uint A, uint B, uint C)> EarClip(IReadOnlyList<Vector2> polygon)
     {
-        // Strictly inside: a point on an edge (two points of the outline in a line) does not block an ear.
-        static bool Inside(Vector2 p, Vector2 a, Vector2 b, Vector2 c) => Cross(a, b, p) > 1e-9f && Cross(b, c, p) > 1e-9f && Cross(c, a, p) > 1e-9f;
+        // Inside, or on the cut c to a (cutting there would pinch the outline): blocks an ear. A point on the outline's
+        // own edges a b, b c does not, nor one on top of a corner (a hole's slit).
+        static bool Inside(Vector2 p, Vector2 a, Vector2 b, Vector2 c) =>
+            Vector2.DistanceSquared(a, p) >= 1e-12f && Vector2.DistanceSquared(b, p) >= 1e-12f && Vector2.DistanceSquared(c, p) >= 1e-12f
+            && Cross(a, b, p) > 1e-9f && Cross(b, c, p) > 1e-9f && Cross(c, a, p) >= -1e-9f;
         var left = Enumerable.Range(0, polygon.Count).ToList();
         var result = new List<(uint, uint, uint)>();
         var guard = 0;
@@ -403,6 +652,20 @@ public sealed class Mesh3D
         {
             guard++;
             var n = left.Count;
+            // A point on top of its neighbour or on the straight line through both encloses nothing and is never an
+            // ear: it leaves without a triangle.
+            var flat = -1;
+            for (var i = 0; i < n && flat < 0; i++)
+            {
+                Vector2 a = polygon[left[(i + n - 1) % n]], b = polygon[left[i]], c = polygon[left[(i + 1) % n]];
+                if (MathF.Abs(Cross(a, b, c)) <= 1e-9f && Vector2.Dot(b - a, c - b) >= 0)
+                    flat = i;
+            }
+            if (flat >= 0)
+            {
+                left.RemoveAt(flat);
+                continue;
+            }
             var ear = -1;
             for (var i = 0; i < n && ear < 0; i++)
             {
@@ -464,6 +727,8 @@ public sealed class Model3D
         public Quaternion Rotation = Quaternion.Identity;
         public Vector3 Scale = Vector3.One;
         public string Parent;
+        public Vector3 Emissive;
+        public float Metallic, Roughness = 1;
     }
 
     readonly List<PartInfo> _parts = new();
@@ -497,6 +762,27 @@ public sealed class Model3D
     /// <summary>Hangs the last part under another one by name: it moves, turns and hides with it.</summary>
     public Model3D Inside(string parent) => Last(p => p.Parent = parent);
 
+    /// <summary>
+    /// Makes the last part give off light in <paramref name="color"/>, <paramref name="strength"/> times as bright (glTF
+    /// emissiveFactor and KHR_materials_emissive_strength): a lamp, a screen, embers. Over 1 it is brighter than white,
+    /// which <see cref="Bloom"/> turns into a glow.
+    /// </summary>
+    public Model3D Emissive(Color color, float strength) => Last(p =>
+    {
+        var linear = Math3D.Linear(color);
+        p.Emissive = new Vector3(linear.X, linear.Y, linear.Z) * MathF.Max(strength, 0);
+    });
+
+    /// <summary>
+    /// The last part's surface, as glTF says it: <paramref name="metallic"/> 0 (paint, plastic, stone) to 1 (bare metal, in
+    /// its own color), <paramref name="roughness"/> 0 (polished, mirrors what is around it) to 1 (matte, the default).
+    /// </summary>
+    public Model3D Surface(float metallic, float roughness) => Last(p =>
+    {
+        p.Metallic = Math.Clamp(metallic, 0, 1);
+        p.Roughness = Math.Clamp(roughness, 0, 1);
+    });
+
     /// <summary>The scene of these parts, made once and shared by every control that shows this model.</summary>
     internal Scene3D ToScene()
     {
@@ -525,6 +811,7 @@ public sealed class Model3D
                     Normals = p.Mesh.Normals.ToArray(),
                     // Only a mesh that gave one for every vertex keeps its own outline directions.
                     OutlineNormals = p.Mesh.Outline.Count == n ? p.Mesh.Outline.ToArray() : null,
+                    Tangents = p.Mesh.Tangents.Count == n ? p.Mesh.Tangents.ToArray() : Array.Empty<Vector4>(),
                     Uvs = p.Mesh.Uvs.Count == n ? p.Mesh.Uvs.ToArray() : new Vector2[n],
                     Indices = p.Mesh.Indices.ToArray(),
                     Material = i,
@@ -536,6 +823,9 @@ public sealed class Model3D
                 Name = p.Name,
                 Color = Math3D.Linear(color),
                 Blend = color.Alpha < 1,
+                Emissive = p.Emissive,
+                Metallic = p.Metallic,
+                Roughness = p.Roughness,
             };
         }
         return _scene = Scene3D.Assemble(nodes, meshes, materials);

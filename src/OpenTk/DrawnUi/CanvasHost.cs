@@ -119,14 +119,22 @@ public class CanvasHost : IDisposable
         return true;
     }
 
+    /// <summary>Call from OnUnload on the rendering thread with the host GL context current.</summary>
     public void Dispose()
     {
         Super.OnFrame -= OnSuperFrame;
-        MainThread.Reset();
-        _surface?.Dispose();
-        _renderTarget?.Dispose();
-        _grContext?.Dispose();
-        _canvas.Dispose();
+        try
+        {
+            // Children still need the live Skia context to release their GPU resources.
+            _canvas.Dispose();
+        }
+        finally
+        {
+            MainThread.Reset();
+            _surface?.Dispose();
+            _renderTarget?.Dispose();
+            _grContext?.Dispose();
+        }
     }
 
     private void DrainMainThreadActions()

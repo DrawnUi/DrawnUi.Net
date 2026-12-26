@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>Isles</RootNamespace>
+        <AssemblyName>IslesBlazor</AssemblyName>
+        <!-- Links native Skia into dotnet.native.wasm; needs the wasm-tools workload. -->
+        <WorldBridge Condition="'$(WorldBridge)'==''">$(MSBuildProjectDirectory)/../../../../../DrawnUi.Rust/target/wasm32-unknown-emscripten/release/drawnui_add3d.a</WorldBridge>
+        <EmccExtraLDFlags>$(EmccExtraLDFlags) -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1</EmccExtraLDFlags>
+        <WasmBuildNative>true</WasmBuildNative>
+        <!-- Content-hashed js/css names in index.html, so a redeploy is never served stale. -->
+        <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <!-- English only, numbers formatted with the invariant culture: no ICU data to download at start (~0.5 MB). -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">false</RunAOTCompilation>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.Wasm\DrawnUi.Blazor.Wasm.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Blazor.Game\DrawnUi.Blazor.Game.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Blazor.Add3d\DrawnUi.Blazor.Add3d.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="..\..\..\Shared\Samples\Isles\Assets\*" LogicalName="Isles.%(Filename)%(Extension)" />
+        <Compile Include="..\..\..\Shared\Samples\Isles\*.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <WasmOptConfigurationFlags Include="--enable-nontrapping-float-to-int" />
+        <NativeFileReference Include="$(WorldBridge)" />
+        <TrimmerRootAssembly Include="SkiaSharp" />
+    </ItemGroup>
+
+    <!-- .NET 10.0.15 can reuse runtime.o after P/Invoke signatures change.
+         runtime.c includes generated managed-to-native dispatch table. -->
+    <Target Name="RefreshWorldDispatch" BeforeTargets="_WasmCompileNativeSourceFiles"
+            Condition="'$(_WasmIntermediateOutputPath)' != '' and Exists('$(_WasmIntermediateOutputPath)wasm_m2n_invoke.g.h')"
+            Inputs="$(_WasmIntermediateOutputPath)wasm_m2n_invoke.g.h"
+            Outputs="$(_WasmIntermediateOutputPath)runtime.o">
+        <Delete Files="$(_WasmIntermediateOutputPath)runtime.o" />
+    </Target>
+</Project>

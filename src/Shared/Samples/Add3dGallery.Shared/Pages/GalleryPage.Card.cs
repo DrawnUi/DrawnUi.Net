@@ -122,7 +122,6 @@ public partial class GalleryPage
                         Pitch = 0,
                         // Leans toward the mouse or the finger, up to 14 degrees at the stage's edge.
                         TiltToPointer = 14,
-                        Antialias = true,
                         HorizontalOptions = LayoutOptions.Fill,
                         VerticalOptions = LayoutOptions.Fill,
                     }

@@ -1,0 +1,10 @@
+// Paired linear taps for Gaussian spread at half resolution.
+uniform float2 iResolution;
+half4 post(float2 uv, half4 color) {
+    float2 stepUV = float2(1.0, 0.0) / iResolution;
+    float2 a = stepUV * 1.3846154;
+    float2 b = stepUV * 3.2307692;
+    return color * 0.227027
+        + (dui_previous(uv + a) + dui_previous(uv - a)) * 0.316216
+        + (dui_previous(uv + b) + dui_previous(uv - b)) * 0.070270;
+}

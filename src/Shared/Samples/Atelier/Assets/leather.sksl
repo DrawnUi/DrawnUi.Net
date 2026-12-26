@@ -1,0 +1,41 @@
+// Shallow irregular stress lines in leather. Keep albedo, vertex wear and grain intact.
+uniform float2 iResolution;
+uniform float3 iPosition;
+
+float2 hideCell(float2 p) {
+    float3 q = fract(float3(p.x, p.y, p.x) * float3(0.1031,0.1030,0.0973));
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.xx + q.yz) * q.zy);
+}
+
+half4 main(float2 fragCoord) {
+    float2 uv = fragCoord / max(iResolution, float2(1.0));
+    float2 p = uv * float2(11.0, 22.0);
+    p += float2(0.13 * sin(p.y * 2.7), 0.14 * sin(2.3 * p.x + 0.7 * p.y));
+    p.y += 0.037 * sin(p.x * 10.0 + p.y * 3.0) + 0.012 * sin(p.x * 28.0);
+    p.x += step(0.0,iPosition.y) * 23.4;
+    float2 cell = floor(p);
+    float2 f = fract(p);
+    float nearest = 8.0;
+    float second = 8.0;
+    float2 firstV = float2(0.0);
+    float2 secondV = float2(0.0);
+    for(int y=-1;y<=1;y++) {
+        for(int x=-1;x<=1;x++) {
+            float2 b = float2(float(x),float(y));
+            float2 v = b + 0.16 + 0.68 * hideCell(cell+b) - f;
+            float d = dot(v,v);
+            if(d < nearest) {
+                second = nearest; secondV = firstV;
+                nearest = d; firstV = v;
+            } else if(d < second) {second = d; secondV = v;}
+        }
+    }
+    float2 delta = secondV-firstV;
+    float dist = 0.5*(second-nearest)/max(0.001,length(delta));
+    float wear = 0.46 + 0.36*sin(p.y*0.9+sin(p.x*1.5))+0.18*sin(p.x*4.3+p.y*3.2);
+    float strength = (1.0-smoothstep(0.0,0.074,dist)) * wear;
+    float2 slope = normalize(delta) * float2(0.16,0.255) * strength;
+    float3 n = normalize(float3(slope,1.0));
+    return half4(n*0.5+0.5,1.0);
+}

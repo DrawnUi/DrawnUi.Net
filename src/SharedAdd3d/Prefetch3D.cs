@@ -52,9 +52,9 @@ internal static class Prefetch3D
         if (canvas == null || waiting.Controls.Count == 0)
             return;
         var gr = canvas.GetGRContext();
-        // ponytail: GL only (web, desktop, Android GL); Vulkan and Metal render on first sight, add a prefetch there
-        // when their first frames show up in measurements.
-        if (gr == null || gr.Backend != GRBackend.OpenGL)
+        // ponytail: GL and Vulkan; Metal renders on first sight, add a prefetch there when its first frames show up in
+        // measurements.
+        if (gr == null || gr.Backend != GRBackend.OpenGL && gr.Backend != GRBackend.Vulkan)
             return;
         // The 3D program compiles in the GPU driver while the next frames go on (its status is read at the first draw):
         // nothing is rendered ahead in the frame that starts it, which would wait for the compile.

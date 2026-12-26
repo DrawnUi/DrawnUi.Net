@@ -86,6 +86,28 @@ namespace DrawnUi.Views
         /// </summary>
         private Microsoft.UI.Xaml.Window _activationWindow;
 
+        // The very objects the handlers were added to. Asking the window for them again after a GC can give new
+        // wrappers that do not know the handlers: nothing would be removed and the window would keep the canvas.
+        private Microsoft.UI.Windowing.AppWindow _activationAppWindow;
+        private Microsoft.UI.Input.InputNonClientPointerSource _nonClientSource;
+
+        private void DetachWindowEvents()
+        {
+            if (_activationWindow == null)
+                return;
+
+            _activationWindow.Activated -= OnPlatformWindowActivated;
+            _activationWindow = null;
+
+            if (_activationAppWindow != null)
+                _activationAppWindow.Changed -= OnPlatformWindowChanged;
+            _activationAppWindow = null;
+
+            if (_nonClientSource != null)
+                _nonClientSource.EnteringMoveSize -= OnNonClientEnteringMoveSize;
+            _nonClientSource = null;
+        }
+
         // the window moved or was resized: menus and the tooltip in windows of their own close, as desktop menus do
         private void OnPlatformWindowChanged(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowChangedEventArgs e)
         {
@@ -94,14 +116,12 @@ namespace DrawnUi.Views
         }
 
         // a press on the title bar or a window edge, also without a move: menus and the tooltip close, as desktop menus do
-        private void NonClientPointer(Microsoft.UI.Xaml.Window window, bool attach)
+        private void AttachNonClientPointer(Microsoft.UI.Windowing.AppWindow window)
         {
             try
             {
-                var source = Microsoft.UI.Input.InputNonClientPointerSource.GetForWindowId(window.AppWindow.Id);
-                source.EnteringMoveSize -= OnNonClientEnteringMoveSize;
-                if (attach)
-                    source.EnteringMoveSize += OnNonClientEnteringMoveSize;
+                _nonClientSource = Microsoft.UI.Input.InputNonClientPointerSource.GetForWindowId(window.Id);
+                _nonClientSource.EnteringMoveSize += OnNonClientEnteringMoveSize;
             }
             catch (Exception e)
             {
@@ -135,16 +155,12 @@ namespace DrawnUi.Views
             // popups and the tooltip close when the app's window stops being the active one
             if (Handler?.MauiContext?.GetPlatformWindow() is { } platformWindow && !ReferenceEquals(platformWindow, _activationWindow))
             {
-                if (_activationWindow != null)
-                {
-                    _activationWindow.Activated -= OnPlatformWindowActivated;
-                    _activationWindow.AppWindow.Changed -= OnPlatformWindowChanged;
-                    NonClientPointer(_activationWindow, false);
-                }
+                DetachWindowEvents();
                 _activationWindow = platformWindow;
+                _activationAppWindow = platformWindow.AppWindow;
                 platformWindow.Activated += OnPlatformWindowActivated;
-                platformWindow.AppWindow.Changed += OnPlatformWindowChanged;
-                NonClientPointer(platformWindow, true);
+                _activationAppWindow.Changed += OnPlatformWindowChanged;
+                AttachNonClientPointer(_activationAppWindow);
             }
 
             (double X, double Y) CanvasOrigin()
@@ -904,13 +920,7 @@ namespace DrawnUi.Views
                 TeardownWindowsAccessibility();
                 SubscribeVisibilityCheck(false);
                 // the app window lives on: its Activated event must not keep this canvas
-                if (_activationWindow != null)
-                {
-                    _activationWindow.Activated -= OnPlatformWindowActivated;
-                    _activationWindow.AppWindow.Changed -= OnPlatformWindowChanged;
-                    NonClientPointer(_activationWindow, false);
-                    _activationWindow = null;
-                }
+                DetachWindowEvents();
                 if (Handler?.PlatformView is FrameworkElement element)
                 {
                     element.EffectiveViewportChanged -= ElementOnEffectiveViewportChanged;

@@ -14,6 +14,8 @@
         <InvariantGlobalization>true</InvariantGlobalization>
         <!-- index.html's import map gets each script's fingerprinted name: a new deploy never runs an old cached copy -->
         <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+        <!-- A 3D showcase runs compiled ahead of time: the interpreter could not keep a 5000-object scene moving. -->
+        <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
     </PropertyGroup>
 
     <PropertyGroup>

@@ -14,6 +14,19 @@ namespace DrawnUi.Draw
     public partial class SkiaEditor : SkiaShape, ISkiaGestureListener
     {
         private TextBox _hiddenTextBox;
+
+        // the native element of the canvas, the hidden text box lives in it
+
+#if WINUI
+
+        private Panel NativeHost => Superview?.NativeHost;
+
+#else
+
+        private Panel NativeHost => (Panel)Superview?.Handler?.PlatformView;
+
+#endif
+
         private bool _updatingText;
         private bool _suppressSelectionChanged;
         // the box's text as Text last took it (or wrote it): a different one is a change its TextChanged has not
@@ -70,7 +83,7 @@ namespace DrawnUi.Draw
                     _hiddenTextBox.Loaded -= HiddenTextBox_Loaded;
                     _hiddenTextBox.LostFocus -= HiddenTextBox_LostFocus;
 
-                    var layout = (Panel)Superview?.Handler?.PlatformView;
+                    var layout = NativeHost;
                     if (layout != null)
                     {
                         layout.Children.Remove(_hiddenTextBox);
@@ -119,7 +132,7 @@ namespace DrawnUi.Draw
             if (_hiddenTextBox != null)
                 return;
 
-            var layout = (Panel)Superview?.Handler?.PlatformView;
+            var layout = NativeHost;
             Debug.WriteLine($"[SkiaEditor] EnsureTextBox layout={layout?.GetType().Name ?? "NULL"} superview={Superview?.GetType().Name ?? "NULL"}");
             if (layout == null)
                 return;
@@ -128,13 +141,20 @@ namespace DrawnUi.Draw
             {
                 IsReadOnly = false,
                 AcceptsReturn = true,
-                TextWrapping = TextWrapping.Wrap,
+                TextWrapping = TextWrapping.NoWrap, // 1 px wide: wrapping made Home / End stop at every word
                 Width = 1,
                 Height = 1,
                 Visibility = Visibility.Visible,
                 Name = "HiddenTextBox" + GenerateUniqueId(),
                 Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(1, 0, 0, 0))
             };
+
+#if WINUI
+
+            // the element is the Tab stop between native controls, never its hidden boxes; see SetFocusNative
+            _hiddenTextBox.IsTabStop = false;
+
+#endif
 
             // Exclude from AT navigation — our drawn virtual peer is the a11y representative.
             // The TextBox still receives WinUI keyboard focus for text input; Narrator ignores it.
@@ -195,6 +215,12 @@ namespace DrawnUi.Draw
 
                     if (_hiddenTextBox == null)
                         return;
+
+#if WINUI
+
+                    _hiddenTextBox.IsTabStop = true; // WinUI focuses only a Tab stop
+
+#endif
 
                     // Suppress SelectionChanged during the whole focus sequence so text sync
                     // and selection-reset from Focus() don't race back into CursorPosition.
@@ -283,8 +309,30 @@ namespace DrawnUi.Draw
         private void HiddenTextBox_LostFocus(object sender, RoutedEventArgs e)
         {
             Debug.WriteLine($"[LostFocus] IsFocused={IsFocused} FocusState={_hiddenTextBox?.FocusState}");
+#if WINUI
+
+            if (!IsFocused && _hiddenTextBox != null)
+                _hiddenTextBox.IsTabStop = false;
+
+#endif
+
             if (!IsFocused || _hiddenTextBox == null)
                 return;
+
+#if WINUI
+
+            // a native control beside the canvas took the keyboard: the drawn editor lets go, as any text box would
+            if (Superview?.NativeHost?.IsFocusElsewhere == true)
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    if (IsFocused && Superview?.NativeHost?.IsFocusElsewhere == true)
+                        IsFocused = false;
+                });
+                return;
+            }
+
+#endif
 
             MainThread.BeginInvokeOnMainThread(() =>
             {

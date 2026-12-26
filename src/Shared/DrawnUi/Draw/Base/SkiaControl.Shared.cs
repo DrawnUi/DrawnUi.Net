@@ -2197,6 +2197,16 @@ namespace DrawnUi.Draw
         public static bool IsPrimaryPointer(SkiaGesturesParameters args)
             => (args?.Event?.Pointer?.Button ?? AppoMobi.Gestures.MouseButton.Left) == AppoMobi.Gestures.MouseButton.Left;
 
+        /// <summary>
+        /// A tap made with the right, middle or another non-primary mouse button. Canvases do not deliver it: taps react
+        /// to a finger, a pen and the left button only, as in DrawnUI for Rust and React. Down, Up and the context menu
+        /// of that button still arrive.
+        /// </summary>
+        public static bool IsSecondaryTap(TouchActionResult action, TouchActionEventArgs args)
+            => action == TouchActionResult.Tapped
+               && args?.Pointer is { DeviceType: AppoMobi.Gestures.PointerDeviceType.Mouse } pointer
+               && pointer.Button != AppoMobi.Gestures.MouseButton.Left;
+
         protected bool SendTapped(object listener, SkiaGesturesParameters args, GestureEventProcessingInfo apply,
             bool useMainThread)
         {

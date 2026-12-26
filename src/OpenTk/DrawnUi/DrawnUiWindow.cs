@@ -190,7 +190,7 @@ public class DrawnUiWindow : GameWindow
             GLFW.SetWindowContentScaleCallback(WindowPtr, _contentScaleCallback);
         }
 
-        RecreateSurface(ClientSize.X, ClientSize.Y);
+        RecreateSurface(FramebufferSize.X, FramebufferSize.Y);
         PositionWindow();
 
         if (OperatingSystem.IsWindows())
@@ -256,14 +256,23 @@ public class DrawnUiWindow : GameWindow
 
     private unsafe float ReadContentScale()
     {
+        // macOS: the window is sized in points and its framebuffer in pixels, their ratio is the scale it draws at
+        if (OperatingSystem.IsMacOS() && ClientSize.X > 0 && FramebufferSize.X > 0)
+            return FramebufferSize.X / (float)ClientSize.X;
         GLFW.GetWindowContentScale(WindowPtr, out var x, out var y);
         return x > 0 && float.IsFinite(x) ? x : 1f;
     }
 
+    // Window coordinates (points on macOS) to framebuffer pixels, the canvas's units; the same on Windows and Linux.
+    private OpenTK.Mathematics.Vector2 ToPixels(OpenTK.Mathematics.Vector2 position) =>
+        ClientSize.X > 0 && ClientSize.Y > 0
+            ? new OpenTK.Mathematics.Vector2(position.X * FramebufferSize.X / ClientSize.X, position.Y * FramebufferSize.Y / ClientSize.Y)
+            : position;
+
     private unsafe void OnContentScaleChanged(Window* window, float x, float y)
     {
         if (x > 0 && float.IsFinite(x))
-            ApplyContentScale(x);
+            ApplyContentScale(ReadContentScale());
     }
 
     // the window keeps its size in points: its pixels change by the ratio of the scales
@@ -275,7 +284,8 @@ public class DrawnUiWindow : GameWindow
         ContentScale = scale;
         Super.Screen.Density = scale;
         // ponytail: min / max window sizes stay in pixels; scale them here if an app sets them
-        if (WindowState == WindowState.Normal)
+        // macOS sizes the window in points already: only its framebuffer follows the scale
+        if (WindowState == WindowState.Normal && !OperatingSystem.IsMacOS())
             ClientSize = new Vector2i((int)Math.Round(ClientSize.X * ratio), (int)Math.Round(ClientSize.Y * ratio));
         _canvas.Repaint();
     }
@@ -355,8 +365,8 @@ public class DrawnUiWindow : GameWindow
     {
         base.OnResize(e);
         Super.ReportFullscreen(WindowState == WindowState.Fullscreen); // F11, Escape, the system
-        GL.Viewport(0, 0, e.Width, e.Height);
-        RecreateSurface(e.Width, e.Height);
+        GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
+        RecreateSurface(FramebufferSize.X, FramebufferSize.Y);
         UpdateAtSpiWindow();
         _canvas?.OnWindowMoved();
 
@@ -364,6 +374,18 @@ public class DrawnUiWindow : GameWindow
         // and picks up the Repaint from RecreateSurface, so an extra (vsync-blocking) frame here would only add lag.
         if (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS())
             RenderDuringModalLoop();
+    }
+
+    // macOS: the framebuffer changes alone when the window moves between a Retina and a normal display
+    protected override void OnFramebufferResize(FramebufferResizeEventArgs e)
+    {
+        base.OnFramebufferResize(e);
+        if (_renderTarget != null && (_renderTarget.Width != e.Width || _renderTarget.Height != e.Height))
+        {
+            if (OperatingSystem.IsMacOS())
+                ApplyContentScale(ReadContentScale());
+            RecreateSurface(e.Width, e.Height);
+        }
     }
 
     protected override void OnRefresh()
@@ -424,11 +446,12 @@ public class DrawnUiWindow : GameWindow
         // a paced frame: animations step with its slot on the refresh grid, not with the moment the wake-up came
         var slot = _pacing?.Frame(Stopwatch.GetTimestamp());
         var frameTime = slot is { } ticks ? (long)(1_000_000_000.0 * ticks / Stopwatch.Frequency) : GetFrameTimestampNanos();
-        _drawable!.CanvasSize = new SKSize(ClientSize.X, ClientSize.Y);
+        var pixels = FramebufferSize;
+        _drawable!.CanvasSize = new SKSize(pixels.X, pixels.Y);
         _drawable.SignalFrame(frameTime);
 
         // Restore GL state Skia left dirty from the previous frame's overlay rendering.
-        GL.Viewport(0, 0, ClientSize.X, ClientSize.Y);
+        GL.Viewport(0, 0, pixels.X, pixels.Y);
         GL.Disable(EnableCap.StencilTest);
         GL.DepthMask(true);
         GL.ColorMask(true, true, true, true);
@@ -439,9 +462,9 @@ public class DrawnUiWindow : GameWindow
         _grContext?.ResetContext();
 
         // the canvas in points: its rendering scale is the display's
-        _canvas.WidthRequest = ClientSize.X / ContentScale;
-        _canvas.HeightRequest = ClientSize.Y / ContentScale;
-        _canvas.RenderExternalSurface(_surface!, new SKRect(0, 0, ClientSize.X, ClientSize.Y), frameTime);
+        _canvas.WidthRequest = pixels.X / ContentScale;
+        _canvas.HeightRequest = pixels.Y / ContentScale;
+        _canvas.RenderExternalSurface(_surface!, new SKRect(0, 0, pixels.X, pixels.Y), frameTime);
 
         _surface!.Canvas.Flush();
         _grContext!.Flush();
@@ -469,21 +492,21 @@ public class DrawnUiWindow : GameWindow
     {
         base.OnMouseDown(e);
         if (_surface == null) return;
-        _gestures.OnMouseDown(e, MousePosition, ClientSize, MouseState);
+        _gestures.OnMouseDown(e, ToPixels(MousePosition), FramebufferSize, MouseState);
     }
 
     protected override void OnMouseMove(MouseMoveEventArgs e)
     {
         base.OnMouseMove(e);
         if (_surface == null) return;
-        _gestures.OnMouseMove(e, MousePosition, MouseState.IsAnyButtonDown, ClientSize, MouseState);
+        _gestures.OnMouseMove(e, ToPixels(MousePosition), MouseState.IsAnyButtonDown, FramebufferSize, MouseState);
     }
 
     protected override void OnMouseUp(MouseButtonEventArgs e)
     {
         base.OnMouseUp(e);
         if (_surface == null) return;
-        _gestures.OnMouseUp(e, MousePosition, ClientSize, MouseState);
+        _gestures.OnMouseUp(e, ToPixels(MousePosition), FramebufferSize, MouseState);
     }
 
     protected override void OnMouseLeave()
@@ -497,7 +520,7 @@ public class DrawnUiWindow : GameWindow
     {
         base.OnMouseWheel(e);
         if (_surface == null) return;
-        _gestures.OnMouseWheel(e, MousePosition, ClientSize);
+        _gestures.OnMouseWheel(e, ToPixels(MousePosition), FramebufferSize);
     }
 
     protected override void OnTextInput(TextInputEventArgs e)
@@ -521,7 +544,7 @@ public class DrawnUiWindow : GameWindow
                 ToggleFullscreen(); return;
             case Keys.Menu:
             case Keys.F10 when shift:
-                _gestures.OnContextMenuKey(ClientSize); return;
+                _gestures.OnContextMenuKey(FramebufferSize); return;
         }
 
         // Keyboard navigation, the rules of the other desktop heads (DrawnView.HandleKeyboardNavigation): Tab / Shift+Tab
@@ -586,13 +609,22 @@ public class DrawnUiWindow : GameWindow
             _atSpiProvider = null;
         }
 
-        MainThread.Reset();
-        if (Current == this)
-            Current = null;
-        _surface?.Dispose();
-        _renderTarget?.Dispose();
-        _grContext?.Dispose();
-        _canvas.Dispose();
+        // Children release GPU resources synchronously on this window's GL thread.
+        if (!Context.IsCurrent)
+            MakeCurrent();
+        try
+        {
+            _canvas.Dispose();
+        }
+        finally
+        {
+            MainThread.Reset();
+            if (Current == this)
+                Current = null;
+            _surface?.Dispose();
+            _renderTarget?.Dispose();
+            _grContext?.Dispose();
+        }
         base.OnUnload();
     }
 

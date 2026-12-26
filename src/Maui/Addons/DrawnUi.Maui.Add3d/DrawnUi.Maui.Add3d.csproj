@@ -21,16 +21,72 @@
         <ProjectReference Include="..\..\DrawnUi\DrawnUi.Maui.csproj" />
     </ItemGroup>
 
-    <!-- Vulkan shaders: Platforms/Android/Shaders/model.vert and model.frag compiled with the NDK's glslc
-         (shader-tools folder, option -O, target env vulkan1.0) and checked in, so building needs no shader tools. -->
+    <!-- The GL ES to SPIR-V translator of DrawnUI for Rust (drawnui-add3d-glsl), prebuilt by dev/build-add3d-glsl.ps1 from
+         the DrawnUi.Rust commit in Platforms/Android/Native/SOURCE.txt: the 3D programs with the app's SkSL slots are
+         translated while the app runs, as in DrawnUI for Rust. -->
     <ItemGroup Condition="$(TargetFramework.Contains('android'))">
-        <EmbeddedResource Include="Platforms\Android\Shaders\*.spv" LogicalName="%(Filename)%(Extension)" />
+        <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidArm64)' != ''" Include="$(Add3DWorldAndroidArm64)" Abi="arm64-v8a" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidArm)' != ''" Include="$(Add3DWorldAndroidArm)" Abi="armeabi-v7a" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidX64)' != ''" Include="$(Add3DWorldAndroidX64)" Abi="x86_64" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidX86)' != ''" Include="$(Add3DWorldAndroidX86)" Abi="x86" />
+        <AndroidNativeLibrary Include="Platforms\Android\Native\arm64-v8a\libdrawnui_add3d_glsl.so" Abi="arm64-v8a" />
+        <AndroidNativeLibrary Include="Platforms\Android\Native\armeabi-v7a\libdrawnui_add3d_glsl.so" Abi="armeabi-v7a" />
+        <AndroidNativeLibrary Include="Platforms\Android\Native\x86_64\libdrawnui_add3d_glsl.so" Abi="x86_64" />
+        <AndroidNativeLibrary Include="Platforms\Android\Native\x86\libdrawnui_add3d_glsl.so" Abi="x86" />
+        <None Remove="Platforms\Android\Native\**" />
     </ItemGroup>
+
+    <!-- __Internal P/Invokes require native symbols even if an app only uses Model/Scene. -->
+    <PropertyGroup Condition="('$(WorldBridge)' != '' Or '$(Add3DWorldApple)' != '') And ($(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst')))">
+        <DefineConstants>$(DefineConstants);WORLD3D_METAL</DefineConstants>
+    </PropertyGroup>
 
     <!-- The Metal renderer: iOS and Mac Catalyst only. -->
     <ItemGroup Condition="!$(TargetFramework.Contains('-ios')) And !$(TargetFramework.Contains('maccatalyst'))">
         <Compile Remove="Apple\**" />
     </ItemGroup>
+
+    <!-- The same translator to Metal MSL, a static xcframework built on a Mac by dev/build-add3d-glsl-apple.sh from the
+         DrawnUi.Rust commit in Apple/Native/SOURCE.txt. -->
+    <ItemGroup Condition="$(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst'))">
+        <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+        <!-- World3D uses the host architecture's Rust net-world static library. -->
+        <NativeReference Include="$(WorldBridge)" Condition="'$(WorldBridge)' != ''">
+            <Kind>Static</Kind>
+            <SmartLink>true</SmartLink>
+            <Frameworks>Metal QuartzCore</Frameworks>
+        </NativeReference>
+        <NativeReference Include="Apple\Native\drawnui_add3d_glsl.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <SmartLink>true</SmartLink>
+        </NativeReference>
+    </ItemGroup>
+    <ItemGroup>
+        <None Remove="Apple\Native\**" />
+    </ItemGroup>
+
+    <!-- A library NativeReference does not reach the final app through NuGet.
+         Ship each XCFramework once and let the Apple SDK choose the correct slice. -->
+    <ItemGroup>
+        <None Include="buildTransitive/DrawnUi.Maui.Add3d.targets" Pack="true" PackagePath="buildTransitive/" />
+        <None Include="Apple/Native/drawnui_add3d_glsl.xcframework/**/*" Pack="true"
+              PackagePath="buildTransitive/native/drawnui_add3d_glsl.xcframework/%(RecursiveDir)%(Filename)%(Extension)" />
+        <None Include="$(Add3DWorldApple)/Info.plist;$(Add3DWorldApple)/**/libdrawnui_add3d.a"
+              Condition="'$(Add3DWorldApple)' != ''" Pack="true"
+              PackagePath="buildTransitive/native/drawnui_add3d.xcframework/%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <Target Name="ValidateAppleWorldPackage" BeforeTargets="GenerateNuspec">
+        <Error Condition="'$(WorldBridge)' != ''"
+               Text="WorldBridge is a single-architecture project reference. For NuGet packing use Add3DWorldApple with a complete XCFramework instead." />
+        <ItemGroup Condition="'$(Add3DWorldApple)' != ''">
+            <_AppleWorldSlice Include="$(Add3DWorldApple)/**/libdrawnui_add3d.a" />
+        </ItemGroup>
+        <Error Condition="'$(Add3DWorldApple)' != '' And (!Exists('$(Add3DWorldApple)/Info.plist') Or '@(_AppleWorldSlice)' == '')"
+               Text="Add3DWorldApple must point to an XCFramework containing Info.plist and libdrawnui_add3d.a." />
+    </Target>
 
     <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
 

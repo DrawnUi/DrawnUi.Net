@@ -101,6 +101,24 @@ public class Model3DSceneTests
     }
 
     [Fact]
+    public void An_unlit_material_keeps_its_color_as_it_is()
+    {
+        var scene = Scene3D.Load("""{"asset":{"version":"2.0"},"extensionsUsed":["KHR_materials_unlit"],"materials":[{"extensions":{"KHR_materials_unlit":{}}},{}]}"""u8.ToArray());
+        Assert.True(scene.Materials[0].Unlit);
+        Assert.False(scene.Materials[1].Unlit);
+    }
+
+    [Fact]
+    public void A_skin_over_the_cap_is_told_once()
+    {
+        var scene = Scene3D.Assemble(System.Array.Empty<Node3D>(), System.Array.Empty<Primitive3D[]>(), System.Array.Empty<Material3D>());
+        scene.Skins = new[] { new Skin3D { Joints = new int[300] }, new Skin3D { Joints = new int[88] } };
+        Assert.True(scene.OverJoints(0, 256));
+        Assert.False(scene.OverJoints(0, 256));
+        Assert.False(scene.OverJoints(1, 256));
+    }
+
+    [Fact]
     public void The_same_bytes_are_read_once()
     {
         var a = Scene3D.Shared(Add3dAssets.Dragon, out _);
@@ -137,22 +155,23 @@ public class Model3DSceneTests
         Assert.Equal(0, Math3D.MsaaSamples(0));
     }
 
-    /// <summary>Smooth 3D edges are opt-in on both 3D controls: off until asked, switchable at any time (as Rust's smooth_edges_are_off_until_asked).</summary>
+    /// <summary>Smooth 3D edges follow the app's level (4x by default) on both 3D controls; a control's own choice wins
+    /// (as Rust's smooth_edges_are_on_by_default_and_a_control_can_choose_its_own).</summary>
     [Fact]
-    public void Smooth_edges_are_off_until_asked()
+    public void Smooth_edges_follow_the_app_level_and_a_control_can_choose_its_own()
     {
-        Assert.False(new SkiaScene3D().Antialias);
-        Assert.True(new SkiaScene3D { Antialias = true }.Antialias);
-        Assert.True(new SkiaModel3D(new Model3D().Part("p", Mesh3D.Sphere(1), Colors.White)) { Antialias = true }.Antialias);
+        Assert.Equal(Antialias3D.X4, Add3dSettings.Antialias);
+        Assert.True(new SkiaScene3D().Antialias);
+        Assert.False(new SkiaScene3D { Antialias = false }.Antialias);
+        Assert.False(new SkiaModel3D(new Model3D().Part("p", Mesh3D.Sphere(1), Colors.White)) { Antialias = false }.Antialias);
         using var s = new Scene();
-        Assert.False(s.Boss.Antialias);
-        Assert.False(new SkiaModel3D(new Model3D().Part("box", Mesh3D.Cuboid(1, 1, 1), Colors.White)).Antialias);
-        s.Boss.Antialias = true;
-        s.Frames(0.05f);
         Assert.True(s.Boss.Antialias);
         s.Boss.Antialias = false;
         s.Frames(0.05f);
         Assert.False(s.Boss.Antialias);
+        Assert.Equal(4, Add3dSettings.Samples(null));
+        Assert.Equal(4, Add3dSettings.Samples(true));
+        Assert.Equal(0, Add3dSettings.Samples(false));
     }
 
     /// <summary>Vertices at one position (a hard edge) share one outline direction, the average of their normals.</summary>

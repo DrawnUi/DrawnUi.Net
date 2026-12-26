@@ -132,6 +132,44 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
         }
     }
 
+    /// <summary>Register cleanup on Vulkan render thread. Disposing returned lease from
+    /// another thread schedules cleanup before next frame, or before device teardown.</summary>
+    public IDisposable OnVulkanRelease(Action release)
+    {
+        ArgumentNullException.ThrowIfNull(release);
+        if (Thread.CurrentThread != _thread || _gpu == null)
+            throw new InvalidOperationException("Register Vulkan resources during paint.");
+        var lease = new RenderLease(this, release);
+        _leases.Add(lease);
+        return lease;
+    }
+
+    private readonly List<RenderLease> _leases = new();
+    private sealed class RenderLease(SkiaVulkanTextureView owner, Action release) : IDisposable
+    {
+        public volatile bool Pending;
+        private Action _release = release;
+        public void Dispose()
+        {
+            Pending = true;
+            if (Thread.CurrentThread == owner._thread) Release();
+            else owner.RequestRender();
+        }
+        public void Release() => Interlocked.Exchange(ref _release, null)?.Invoke();
+    }
+
+    private void ReleaseLeases(bool all)
+    {
+        for (int i = _leases.Count - 1; i >= 0; i--)
+        {
+            var lease = _leases[i];
+            if (!all && !lease.Pending) continue;
+            _leases.RemoveAt(i);
+            try { lease.Release(); }
+            catch (Exception e) { Super.Log(e); }
+        }
+    }
+
     public void RequestRender()
     {
         lock (_sync)
@@ -322,6 +360,7 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
                     render = true;
                 }
 
+                ReleaseLeases(false);
                 if (render && !RenderFrame())
                     return;
             }
@@ -333,6 +372,7 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
         }
         finally
         {
+            ReleaseLeases(true);
             DestroyAll();
             lock (_sync)
             {

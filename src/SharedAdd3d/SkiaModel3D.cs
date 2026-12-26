@@ -17,7 +17,7 @@ namespace DrawnUi.Add3d;
 /// (<see cref="Tapped3D"/>). Drag to turn it. Needs an accelerated canvas (RenderingMode Accelerated), and no
 /// image cache on it or above it.
 /// </summary>
-public class SkiaModel3D : SkiaControl, IPrefetch3D
+public partial class SkiaModel3D : SkiaControl, IPrefetch3D
 {
     /// <summary>A node's own transform set from code: it replaces what the file and the animations give that part.</summary>
     struct NodeOverride
@@ -29,7 +29,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
 
     Scene3D _scene;
     Player3D _player;
-    readonly RenderTarget _target = new();
+    readonly RenderTarget _target = new(nameof(SkiaModel3D));
     NodeOverride[] _nodes;
     MaterialOverride[] _materials;
     NodeTransform[] _locals;
@@ -42,7 +42,8 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     bool _tiltOn;
     /// <summary>The view at the last <see cref="ViewChanged"/>.</summary>
     float _shownYaw = float.NaN, _shownPitch, _shownZoom;
-    readonly RenderItem[] _items = new RenderItem[1];
+    readonly RenderItem[] _items = new RenderItem[1 + Particles3D.MaxKinds];
+    readonly Before3D _before = new();
     bool _hiddenDirty = true;
     ActionOnTickAnimator _loop;
     long _lastNanos;
@@ -77,7 +78,8 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     /// <summary>Something changed since the last 3D render (every change calls Update); false = its image can be shown again.</summary>
     bool _stale = true;
     Look _look;
-    bool _antialias;
+    /// <summary>Smooth edges: this control's own choice; null = the app's level.</summary>
+    bool? _antialias;
     Color _outlineColor = Colors.Black;
 
     /// <summary>
@@ -101,6 +103,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     SkiaModel3D(Scene3D scene, string error)
     {
         _player = new Player3D(null);
+        Add3dSettings.Follow(this);
         Attach(scene);
         Error = error;
         if (error != null)
@@ -112,6 +115,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     {
         var old = _player;
         _scene = scene;
+        _target.HasFinish = scene != null && Finish3D.HasFinish(scene);
         _player = new Player3D(scene) { Playing = old.Playing, Speed = old.Speed, Fade = old.Fade };
         var nodes = scene?.Nodes.Length ?? 0;
         _nodes = new NodeOverride[nodes];
@@ -163,9 +167,42 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         LoadStateChanged?.Invoke(this, state);
     }
 
-    async Task Load(string source, int version)
+    /// <summary>Tests: the thread that read the last file from <see cref="Source"/>.</summary>
+    internal static int ReadThread;
+
+    static Scene3D Read(byte[] bytes, out string problem)
     {
-        SetLoadState(LoadState3D.Loading);
+        ReadThread = System.Environment.CurrentManagedThreadId;
+        return Scene3D.Shared(bytes, out problem);
+    }
+
+    /// <summary>Files being read now: views that ask for the same one meanwhile wait for it and share its scene.</summary>
+    static readonly Dictionary<string, Task<(Scene3D Scene, string Problem)>> Reading = new();
+
+    static Task<(Scene3D Scene, string Problem)> ReadSource(string source)
+    {
+        // nothing to share: it says at once that there is no file
+        if (source == null)
+            return ReadFile(null);
+        lock (Reading)
+        {
+            if (Reading.TryGetValue(source, out var running))
+                return running;
+            var task = ReadFile(source);
+            if (task.IsCompleted)
+                return task;
+            Reading[source] = task;
+            task.ContinueWith(_ =>
+            {
+                lock (Reading)
+                    Reading.Remove(source);
+            }, TaskContinuationOptions.ExecuteSynchronously);
+            return task;
+        }
+    }
+
+    static async Task<(Scene3D Scene, string Problem)> ReadFile(string source)
+    {
         byte[] bytes = null;
         string problem = null;
         try
@@ -190,7 +227,23 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         }
         Scene3D scene = null;
         if (bytes != null)
-            scene = Scene3D.Shared(bytes, out problem);
+        {
+            // Read on a pool thread, never the UI thread (a city's textures take most of a second on a phone);
+            // the browser has one thread and reads in place.
+            if (OperatingSystem.IsBrowser())
+                scene = Read(bytes, out problem);
+            else
+                (scene, problem) = await Task.Run(() => (Read(bytes, out var why), why));
+            if (scene != null)
+                scene.Name = source;
+        }
+        return (scene, problem);
+    }
+
+    async Task Load(string source, int version)
+    {
+        SetLoadState(LoadState3D.Loading);
+        var (scene, problem) = await ReadSource(source);
         // The scene goes in before the next frame draws, on the drawing thread.
         SafeAction(() =>
         {
@@ -451,13 +504,14 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     }
 
     /// <summary>
-    /// Smooth 3D edges (4x multisampling, or the most the GPU offers), off by default. On, the control's GPU frame
-    /// takes about four times the memory (a 300 x 200 point control at 3x: about 13 MB more); off, nothing extra is
-    /// allocated. Can be switched at any time.
+    /// Smooth 3D edges for this control only, on (4x multisampling, or the most the GPU offers) or off, whatever the
+    /// app's level (<see cref="Add3dSettings.Antialias"/>, 4x by default). Reads true when this control draws smooth
+    /// edges. On desktop and in the browser smoothing takes GPU memory (a 300 x 200 point control at 3x and 4x: about
+    /// 13 MB more). Can be switched at any time.
     /// </summary>
     public bool Antialias
     {
-        get => _antialias;
+        get => Add3dSettings.Samples(_antialias) > 0;
         set
         {
             if (_antialias == value)
@@ -537,6 +591,55 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     public void StopLayer(string name) => WithAnimation(name, 4);
 
     /// <summary>
+    /// Limits the layer playing this animation to these nodes (bones) and everything under them: a wing flap on the
+    /// wings while the main animation walks. No nodes lifts the limit. Set before or while it plays. False when the
+    /// scene has no such animation or a node is missing.
+    /// </summary>
+    public bool SetLayerMask(string name, params string[] nodes)
+    {
+        var scene = _scene;
+        var animation = scene?.AnimationNamed(name) ?? -1;
+        if (animation < 0)
+            return false;
+        bool[] mask = null;
+        if (nodes is { Length: > 0 })
+        {
+            var own = new bool[scene.Nodes.Length];
+            foreach (var node in nodes)
+            {
+                var i = scene.NodeNamed(node);
+                if (i < 0)
+                    return false;
+                own[i] = true;
+            }
+            mask = new bool[own.Length];
+            scene.Hidden(own, mask);
+        }
+        _player.Mix(animation).Mask = mask;
+        Changed();
+        return true;
+    }
+
+    /// <summary>How much of the layer playing this animation shows over what plays below, 0 to 1 (1 = all).</summary>
+    public bool SetLayerWeight(string name, float weight) => WithMix(name, m => m.Weight = weight);
+
+    /// <summary>
+    /// Adds the layer playing this animation to what plays below: its change from its own first frame (a breath or a
+    /// lean over any walk), as three.js' additive clips.
+    /// </summary>
+    public bool SetLayerAdditive(string name, bool additive) => WithMix(name, m => m.Additive = additive);
+
+    bool WithMix(string name, Action<LayerMix> set)
+    {
+        var i = _scene?.AnimationNamed(name) ?? -1;
+        if (i < 0)
+            return false;
+        set(_player.Mix(i));
+        Changed();
+        return true;
+    }
+
+    /// <summary>
     /// Glides the view (turn, tilt, zoom) back to the one the app set last through <see cref="Yaw"/>, <see cref="Pitch"/>
     /// and <see cref="Zoom"/>, in 300 ms; drags and pinches never change that home view.
     /// </summary>
@@ -562,7 +665,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         var (w, h) = SizeInPoints();
         if (w <= 0 || h <= 0)
             return null;
-        var camera = Camera(w, h);
+        var camera = ViewCamera(w, h);
         var clip = Vector4.Transform(new Vector4(point, 1), camera);
         if (clip.W <= 1e-6f)
             return null;
@@ -731,7 +834,13 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         Update();
     }
 
-    bool WantsFrames => _scene != null && (_autoRotate != 0 || _reset < 1 || _player.Busy || TiltMoving || _flingYaw != 0 || _flingPitch != 0);
+    bool WantsFrames => _scene != null && (_autoRotate != 0 || _reset < 1 || _player.Busy || TiltMoving || _flingYaw != 0 || _flingPitch != 0
+                                         // a slot reading iTime moves with time
+                                         || _surface != null && _surface.Animates(_materials)
+                                         // snow or rain falling
+                                         || _particles != null
+                                         // picks waiting for the GPU, or answers for the next frame
+                                         || _picks.Busy);
 
     /// <summary>The lean toward the pointer has not reached where the pointer says.</summary>
     bool TiltMoving
@@ -780,6 +889,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         var delta = _lastNanos == 0 ? 0 : (nanos - _lastNanos) / 1_000_000_000f;
         _lastNanos = nanos;
         Advance(delta);
+        HandlePicks();
         Update();
         if (!WantsFrames)
             _loop?.Stop();
@@ -854,8 +964,10 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     }
 
     // a view nobody turns (no drag, no tilt, no auto turn) is fitted exactly as it is seen
-    Matrix4x4 Camera(float width, float height)
+    Matrix4x4 ViewCamera(float width, float height)
     {
+        if (_camera is { } app)
+            return app.ViewProj(width / MathF.Max(height, 1));
         var aspect = width / MathF.Max(height, 1);
         var (min, max) = FrameBox();
         if (!_orbit && _tilt == 0 && _autoRotate == 0)
@@ -959,10 +1071,10 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         if (w <= 0 || h <= 0)
             return null;
         ComputePose();
-        var (from, dir) = Scene3D.Ray(Camera(w, h), x / w, y / h);
-        if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t))
+        var (from, dir) = Scene3D.Ray(ViewCamera(w, h), x / w, y / h);
+        if (!_scene.RayHit(_pose, _hidden, _materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv, _player.Morph))
             return null;
-        return new ModelHit(_scene.Nodes[node].Name, _scene.MaterialOf(node, primitive), from + dir * t);
+        return new ModelHit(_scene.Nodes[node].Name, _scene.MaterialOf(node, primitive), from + dir * t) { Normal = normal, Uv = uv };
     }
 
     (float W, float H) SizeInPoints()
@@ -1011,6 +1123,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     {
         if (_scene != null)
         {
+            PointerForSlots(args, apply);
             if (args.Type is TouchActionResult.Down or TouchActionResult.Up)
                 _pinch = 0;
             if (args.Type == TouchActionResult.Down)
@@ -1035,6 +1148,24 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
                 _multiTouch = false;
             switch (args.Type)
             {
+                // An app camera: only taps hit, the rest goes to the page around.
+                case TouchActionResult.Down when _camera != null && Tapped3D != null:
+                    base.ProcessGestures(args, apply);
+                    return this;
+                case TouchActionResult.Tapped when _camera != null && Tapped3D != null:
+                    {
+                        var p = PointInside(apply);
+                        if (TapOnGpu(p))
+                            return this;
+                        if (HitTest(p.X, p.Y) is { } h3)
+                        {
+                            Tapped3D.Invoke(this, h3);
+                            return this;
+                        }
+                        break;
+                    }
+                case not TouchActionResult.Tapped when _camera != null:
+                    break;
                 case TouchActionResult.Pointer or TouchActionResult.Down or TouchActionResult.Panning when _tilt > 0:
                     {
                         if (args.Type == TouchActionResult.Down)
@@ -1133,6 +1264,8 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
                     if (Tapped3D == null)
                         return this;
                     var at = PointInside(apply);
+                    if (TapOnGpu(at))
+                        return this;
                     var hit = HitTest(at.X, at.Y);
                     if (hit != null)
                     {
@@ -1157,6 +1290,7 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
             return;
         _drawn = true;
         _painted = true;
+        _frameNanos = ctx.Context.FrameTimeNanos;
         if (WantsFrames && _loop is not { IsRunning: true })
             UpdateTicking();
         if (_yaw != _shownYaw || _pitch != _shownPitch || _zoom != _shownZoom)
@@ -1172,14 +1306,20 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         // Nothing changed since the last render (a parent redraws: the page scrolls, a sibling changes): its image
         // again, no 3D pass. Every renderer (GL, Vulkan, Metal) keeps one image per control until a resize or a new
         // device, and records the context it belongs to.
-        if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == w && _target.Height == h)
+        var (rw, rh) = Add3dSettings.Scaled(w, h);
+        if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == rw && _target.Height == rh)
         {
-            ctx.Context.Canvas.DrawImage(_target.Image, SKRect.Create(dest.Left, dest.Top, w, h));
+            Renderer3D.Show(ctx.Context.Canvas, _target.Image, dest.Left, dest.Top, w, h);
             return;
         }
-        var image = Render(gr, w, h, ctx.Scale);
+        var image = Render(gr, rw, rh, ctx.Scale * rw / w);
         if (image != null)
-            ctx.Context.Canvas.DrawImage(image, SKRect.Create(dest.Left, dest.Top, w, h));
+            Renderer3D.Show(ctx.Context.Canvas, image, dest.Left, dest.Top, w, h);
+        else if (_target.NoView)
+        {
+            _target.NoView = false;
+            _target.Missing.AskAgain(this);
+        }
     }
 
     SKImage Render(GRContext gr, int w, int h, float scale)
@@ -1187,9 +1327,40 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         _stale = false;
         _gpuReady = true;
         ComputePose();
-        _items[0] = new RenderItem { Scene = _scene, Pose = _pose, Hidden = _hidden, Materials = _materials };
-        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = _antialias ? 4 : 1 };
-        return Renderer3D.Draw(Superview, gr, _target, _items, 1, style, Camera(w, h), w, h);
+        var style = DaylightStyle(_look, _outlineWidth * scale, _outlineColor, _antialias, w, h, out var field);
+        // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
+        var pick = _picks.Next(w, h);
+        style.Pick = pick;
+        var viewProj = ViewCamera(w, h);
+        // Motion blur: where the surfaces were the frame before (none yet = where they are).
+        var blur = _surface?.MotionBlur != null;
+        style.Before = blur && _before.Pose != null ? _before.ViewProj : null;
+        _items[0] = new RenderItem { Morph = _player.Morph, Scene = _scene, Pose = _pose, Before = blur ? _before.Pose : null, Hidden = _hidden, Materials = _materials, Field = field, Mouse = _mouse };
+        var count = 1;
+        if (_particles != null)
+        {
+            // Snow, rain, fire...: one more object per kind over the scene, falling through the box around it.
+            for (var i = 0; i < _particles.Sets; i++)
+            {
+                var b = _builtParticles[i] = _particles.Set(i).Build(_scene.BoundsMin, _scene.BoundsMax, _builtParticles[i], i);
+                b.Face(viewProj);
+                b.Apply(Surface.Shaders);
+                _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.MaterialsAt(i), Field = field, Key = Particles3D.Key };
+            }
+        }
+        var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
+        // A move blurred this frame: one more once it stops, so the still image is sharp.
+        if (_before.Keep(blur, viewProj, _pose))
+        {
+            _stale = true;
+            Update();
+        }
+        // Nothing asked or in flight: no answers to take (no delegates made per frame).
+        if (pick != null || _picks.Busy)
+            AfterPick(pick, w, h);
+        _surface?.Drawn(gr, _scene.Materials.Select((m, i) => ($"material '{m.Name}'", _materials[i]))
+            .Concat(_particles != null ? _particles.Materials.Select(m => ("particles", m)) : Enumerable.Empty<(string, MaterialOverride)>()));
+        return image;
     }
 
     bool _gpuReady, _queued;
@@ -1200,7 +1371,12 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
     {
         int w = (int)MathF.Round(MeasuredSize.Pixels.Width), h = (int)MathF.Round(MeasuredSize.Pixels.Height);
         if (_scene != null && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
-            Render(gr, w, h, RenderingScale);
+        {
+            // Its programs start compiling first: the driver builds them side by side.
+            _surface?.Prepare(gr, _particles != null ? _materials.Concat(_particles.Materials) : _materials);
+            var (rw, rh) = Add3dSettings.Scaled(w, h);
+            Render(gr, rw, rh, RenderingScale * rw / w);
+        }
     }
 
     /// <inheritdoc />
@@ -1239,12 +1415,14 @@ public class SkiaModel3D : SkiaControl, IPrefetch3D
         base.SuperViewChanged();
         // its GPU images go the moment its canvas leaves the screen
         (_watch ??= new CanvasWatch(_target, () => _stale = true)).Follow(Superview);
+        _surface?.Follow(Superview);
     }
 
     /// <inheritdoc />
     public override void OnDisposing()
     {
         _watch?.Follow(null);
+        _surface?.Follow(null);
         _loop?.Dispose();
         _loop = null;
         Renderer3D.Release(_target);

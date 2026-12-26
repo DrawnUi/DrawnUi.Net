@@ -67,7 +67,7 @@ public partial class GalleryPage
         return Tile("Product box", "Any image applied as texture. Tap to switch design.",
                     Shaded(ProductBox(), 28, 18)
                         // smooth edges (multisampling): the box's straight edges show steps without it
-                        .Adapt(me => { me.AutoRotate = 40; me.Antialias = true; })
+                        .Adapt(me => { me.AutoRotate = 40; })
                         .MaterialImage("box", _labels[0])
                         .View3D("Product box").Assign(out _product)
                         .OnTapped3D((me, _) => NextImage(me, "box", _labels, ref _label)),

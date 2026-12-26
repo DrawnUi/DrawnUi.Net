@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net9.0-windows10.0.19041.0;net10.0-windows10.0.19041.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <WindowsPackageType>None</WindowsPackageType>
+    <RootNamespace>WorldSmoke</RootNamespace>
+    <ApplicationId>net.drawnui.worldwin</ApplicationId>
+    <ApplicationTitle>World3D Windows smoke</ApplicationTitle>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <WorldBridge Condition="'$(WorldBridge)'==''">$(MSBuildProjectDirectory)/../../../../../DrawnUi.Rust/target/release/drawnui_add3d.dll</WorldBridge>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Addons/DrawnUi.Maui.Add3d/DrawnUi.Maui.Add3d.csproj" />
+    <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

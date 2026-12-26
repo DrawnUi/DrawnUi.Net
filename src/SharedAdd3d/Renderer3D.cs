@@ -1,145 +1,217 @@
 #nullable disable
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
+using static DrawnUi.Add3d.Programs3D;
 
 namespace DrawnUi.Add3d;
 
 /// <summary>
-/// The GPU side: one shader program and one copy of each model per GL context (one renderer each, used only on that
-/// context's thread), shared by every control of that context; each control
-/// draws its objects in one pass into its own texture, which Skia then shows. GL calls go through the head's
-/// <c>Gl</c> binding; the shaders are the ones of DrawnUI for Rust, so both engines draw the same.
+/// The GPU side: shader programs and one copy of each model per GL context (one renderer each, used only on that
+/// context's thread), shared by every control of that context; each control draws its objects in one pass into its
+/// own texture, which Skia then shows. GL calls go through the head's <c>Gl</c> binding; the shader texts are the ones
+/// of DrawnUI for Rust (render.rs), so both engines draw the same. One program per distinct set of SkSL slots
+/// (<see cref="Slots"/>; none = the plain program).
 /// </summary>
-internal sealed unsafe class Renderer3D
+internal sealed unsafe partial class Renderer3D
 {
-    /// <summary>Joint matrices a skinned mesh may use (WebGL2 guarantees 256 vertex uniform vectors).</summary>
-    const int MaxJoints = 64;
+    static readonly Vector3 Light = Shadows3D.OwnLight;
 
-    const string Vs = """
-#version 300 es
-layout(location=0) in vec3 a_pos;
-layout(location=1) in vec3 a_nrm;
-layout(location=2) in vec2 a_uv;
-layout(location=3) in vec4 a_joints;
-layout(location=4) in vec4 a_weights;
-layout(location=5) in vec3 a_outline_nrm;
-uniform mat4 u_model;
-uniform mat4 u_view_proj;
-uniform mat4 u_joints[64];
-uniform bool u_skinned;
-uniform float u_outline;
-uniform vec2 u_viewport;
-out vec3 v_nrm;
-out vec2 v_uv;
-out vec3 v_wpos;
-void main() {
-    mat4 skin = mat4(1.0);
-    if (u_skinned) {
-        skin = a_weights.x * u_joints[int(a_joints.x)] + a_weights.y * u_joints[int(a_joints.y)]
-             + a_weights.z * u_joints[int(a_joints.z)] + a_weights.w * u_joints[int(a_joints.w)];
-    }
-    mat4 m = u_model * skin;
-    v_nrm = mat3(m) * a_nrm;
-    v_uv = a_uv;
-    vec4 world = m * vec4(a_pos, 1.0);
-    v_wpos = world.xyz;
-    gl_Position = u_view_proj * world;
-    if (u_outline > 0.0) {
-        // The outline pass: the back faces pushed out along their smoothed normals (one per
-        // position, so hard edges do not split), a fixed number of pixels on screen.
-        vec4 n = u_view_proj * vec4(mat3(m) * a_outline_nrm, 0.0);
-        vec2 dir = normalize(n.xy + vec2(1e-6));
-        gl_Position.xy += dir * u_outline * 2.0 / u_viewport * gl_Position.w;
-        // A little behind: where it meets a surface at the same depth, the surface wins.
-        gl_Position.z += 0.002 * gl_Position.w;
-    }
-}
-""";
+    /// <summary>
+    /// Where the light's highlight is seen from, for the shader: the eye as a point (w = 1) for a perspective camera,
+    /// else the direction toward the viewer (w = 0, orthographic: SkiaScene3D). The same rule as DrawnUI for Rust.
+    /// </summary>
+    internal static Vector4 Eye(in Matrix4x4 viewProj) => Math3D.Eye(viewProj);
 
-    const string Fs = """
-#version 300 es
-precision highp float;
-in vec3 v_nrm;
-in vec2 v_uv;
-in vec3 v_wpos;
-uniform vec4 u_color;
-uniform float u_roughness;
-uniform vec4 u_eye;
-uniform bool u_textured;
-uniform sampler2D u_texture;
-uniform vec3 u_light;
-uniform int u_look;
-uniform bool u_outline_pass;
-uniform vec4 u_outline_color;
-out vec4 o_color;
-void main() {
-    if (u_outline_pass) { o_color = vec4(u_outline_color.rgb * u_outline_color.a, u_outline_color.a); return; }
-    vec4 c = u_color;
-    // glTF colors are linear; textures are sRGB: light in linear, show in sRGB.
-    if (u_textured) { vec4 t = texture(u_texture, v_uv); c *= vec4(pow(t.rgb, vec3(2.2)), t.a); }
-    if (c.a < 0.02) discard;
-    vec3 n = normalize(v_nrm);
-    if (!gl_FrontFacing) n = -n;
-    float sun = max(dot(n, u_light), 0.0);
-    float sky = 0.5 + 0.5 * n.y;
-    vec3 lit;
-    if (u_look == 2) lit = c.rgb;                                  // flat: the color as it is
-    else if (u_look == 1) lit = c.rgb * (sun > 0.35 ? 1.0 : 0.62);  // toon: lit and shade, two tones
-    else {
-        // Lit (DrawnUI for Rust's render.rs): a key light, a soft fill from the other side, the sky, and a
-        // highlight that only glossy materials get (roughness below 1).
-        float fill = max(dot(n, normalize(vec3(-u_light.x, 0.3, -u_light.z))), 0.0);
-        lit = c.rgb * (0.24 + 0.20 * sky + 0.68 * sun + 0.22 * fill);
-        float gloss = 1.0 - clamp(u_roughness, 0.0, 1.0);
-        if (gloss > 0.01 && sun > 0.0) {
-            vec3 v = u_eye.w > 0.5 ? normalize(u_eye.xyz - v_wpos) : normalize(u_eye.xyz);
-            float s = pow(max(dot(n, normalize(u_light + v)), 0.0), mix(6.0, 90.0, gloss * gloss));
-            lit += 0.55 * gloss * gloss * s;
-        }
-    }
-    o_color = vec4(pow(lit, vec3(1.0 / 2.2)) * c.a, c.a);
-}
-""";
+    [ThreadStatic] static PickReport _picks;
+
+    /// <summary>What the last Draw on this thread did with its pick (RenderStyle.Pick) and the picks answered since.</summary>
+    internal static PickReport Picks => _picks ??= new PickReport();
 
 #if !(IOS || MACCATALYST)
     // Apple heads draw with Metal only (MetalRenderer3D): no GL code is compiled there, so the app links no OpenGLES
     // (Mac Catalyst has none).
-    const uint ARRAY_BUFFER = 0x8892, ELEMENT_ARRAY_BUFFER = 0x8893, STATIC_DRAW = 0x88E4;
+    const uint ARRAY_BUFFER = 0x8892, ELEMENT_ARRAY_BUFFER = 0x8893, STATIC_DRAW = 0x88E4, DYNAMIC_DRAW = 0x88E8, STREAM_DRAW = 0x88E0;
     const uint FLOAT = 0x1406, UNSIGNED_BYTE = 0x1401, UNSIGNED_INT = 0x1405;
-    const uint TEXTURE_2D = 0x0DE1, RGBA = 0x1908, RGBA8 = 0x8058;
+    const uint TEXTURE_2D = 0x0DE1, RGBA = 0x1908, RGBA8 = 0x8058, DEPTH_COMPONENT = 0x1902;
     const uint FRAMEBUFFER = 0x8D40, RENDERBUFFER = 0x8D41, COLOR_ATTACHMENT0 = 0x8CE0, DEPTH_ATTACHMENT = 0x8D00, DEPTH_COMPONENT24 = 0x81A6;
-    const uint DEPTH_TEST = 0x0B71, CULL_FACE = 0x0B44, BLEND = 0x0BE2, SCISSOR_TEST = 0x0C11, STENCIL_TEST = 0x0B90;
-    const uint TRIANGLES = 0x0004, LESS = 0x0201, BACK = 0x0405, FRONT = 0x0404, CCW = 0x0901;
-    const uint ONE = 1, ONE_MINUS_SRC_ALPHA = 0x0303, TEXTURE0 = 0x84C0, UNPACK_ALIGNMENT = 0x0CF5;
+    const uint DEPTH_TEST = 0x0B71, CULL_FACE = 0x0B44, BLEND = 0x0BE2, SCISSOR_TEST = 0x0C11, STENCIL_TEST = 0x0B90, POLYGON_OFFSET_FILL = 0x8037;
+    const uint TRIANGLES = 0x0004, TRIANGLE_FAN = 0x0006, TRIANGLE_STRIP = 0x0005, LESS = 0x0201, LEQUAL = 0x0203, BACK = 0x0405, FRONT = 0x0404, CCW = 0x0901;
+    const uint ONE = 1, ONE_MINUS_SRC_ALPHA = 0x0303, ONE_MINUS_DST_ALPHA = 0x0305, CW = 0x0900, TEXTURE0 = 0x84C0, UNPACK_ALIGNMENT = 0x0CF5;
     const uint COLOR_BUFFER_BIT = 0x4000, DEPTH_BUFFER_BIT = 0x0100;
-    const uint TEXTURE_MIN_FILTER = 0x2801, TEXTURE_MAG_FILTER = 0x2800, LINEAR = 0x2601, LINEAR_MIPMAP_LINEAR = 0x2703;
+    const uint TEXTURE_MIN_FILTER = 0x2801, TEXTURE_MAG_FILTER = 0x2800, TEXTURE_WRAP_S = 0x2802, TEXTURE_WRAP_T = 0x2803, CLAMP_TO_EDGE = 0x812F;
+    const uint LINEAR = 0x2601, LINEAR_MIPMAP_LINEAR = 0x2703, TEXTURE_COMPARE_MODE = 0x884C, COMPARE_REF_TO_TEXTURE = 0x884E, TEXTURE_COMPARE_FUNC = 0x884D;
     const uint READ_FRAMEBUFFER = 0x8CA8, DRAW_FRAMEBUFFER = 0x8CA9, NEAREST = 0x2600, MAX_SAMPLES = 0x8D57;
     const uint VERTEX_SHADER = 0x8B31, FRAGMENT_SHADER = 0x8B30, COMPILE_STATUS = 0x8B81, LINK_STATUS = 0x8B82;
 
+    /// <summary>The first texture unit of a material's maps: normal, metallic-roughness, emissive, occlusion.</summary>
+    // ponytail: below ShadowUnit, above the slots' children while a slot reads at most 6 images.
+    const uint MapUnit = 10;
+
+    /// <summary>The environment's panorama (<c>u_env</c>) and its rough bands (<c>u_env_rough</c>), under the maps and over the slots' children.</summary>
+    const uint EnvUnit = 9, EnvRoughUnit = 8;
+    /// <summary>The units under the environment's, from 1, for the slots' children: their images, then an empty unit (a child without an image), then iMaterialImage when a slot reads it.</summary>
+    internal const uint ChildUnits = EnvRoughUnit - 1;
+
+    // Every fixed unit keeps its own place within GL ES 3's 16 fragment units (a broken layout does not compile).
+    const byte UnitsInPlace = ChildUnits + 1 == EnvRoughUnit && EnvUnit == EnvRoughUnit + 1 && MapUnit == EnvUnit + 1
+        && MapUnit + 4 <= ShadowUnit && ShadowUnit + Shadows3D.MaxCasters <= 16 ? 0 : 256;
+
+    /// <summary>A slot reads iMaterialImage (its own unit, after the children's).</summary>
+    static bool ReadsMaterialImage(Slots s) => s != null && s.Texts.Any(t => t != null && t.Contains("iMaterialImage"));
+
+    /// <summary>The first texture unit of the shadow maps: above the material's, the slots' children and iMaterialImage.</summary>
+    const uint ShadowUnit = 14;
+
     struct Uniforms
     {
-        public int Model, ViewProj, Joints, Skinned, Color, Textured, Texture, Light, Look, Outline, Viewport, OutlinePass, OutlineColor, Roughness, Eye;
+        public int Coat, Aniso, Transmission, TransmitMap, TransmitVp;
+        public int Model, ViewProj, Joints, Color, Textured, Texture, Light, Rough, Cut, Eye, Look, Tone, Exposure, Hdr, Velocity, Before, Fog, FogColor, FogRange;
+        public int Outline, Viewport, OutlinePass, OutlineColor, Field, Pick, PickId, Material, MaterialImage, MaterialImageResolution, Mouse;
+        public int ShadowCount, ShadowVp, ShadowLight, ShadowBias, ShadowSoft, Shadow0, Shadow1;
+        public int MorphData, MorphWeights, MorphCount;
+        public int Maps, NormalMap, NormalScale, MrMap, Metal, Emissive, EmissiveMap, OcclusionMap, OcclusionStrength;
+        public int Env, EnvRough, EnvOn, EnvSh, EnvLook;
+        public int Instanced, JointRows, Mirror, MirrorFade;
+    }
+
+    /// <summary>One program: the plain one (no slots) or one set of SkSL slots, and where its SkSL's inputs are (-1: not declared).</summary>
+    sealed class Program3D
+    {
+        public uint Id, Vs, Fs;
+        /// <summary>The same program without the per-copy inputs (<c>DUI_INSTANCING</c>), for surfaces drawn one at a time:
+        /// ANGLE (D3D11) fetches every declared vertex input per vertex, even one whose array is off. Started with this one.</summary>
+        public Program3D Single;
+        public bool Ready;
+        /// <summary>Why it did not compile; null = it did (or is not built yet).</summary>
+        public string Error;
+        public List<Decl> Decls;
+        public Uniforms U;
+        public int Size, Time, Resolution, ImageResolution, Offset;
+        public (string Name, int At, int Components, bool Ints, int Length)[] Values = Array.Empty<(string, int, int, bool, int)>();
+        public (string Name, int At)[] Children = Array.Empty<(string, int)>();
+        /// <summary>An alpha slot: its surfaces go to the blended pass.</summary>
+        public bool Blend;
+        /// <summary>The run that last wrote its per-run uniforms.</summary>
+        public int Primed;
+        // The values its per-surface uniforms hold now: written again only when they change (a crowd of one model
+        // repeats the same materials object after object, and each write is a call into the driver).
+        public Vector3 LastTransmission = new(float.NaN);
+        public Vector2 LastCoat = new(float.NaN), LastAniso = new(float.NaN);
+        public Vector4 LastColor = new(float.NaN);
+        public float LastRough = float.NaN, LastCut = float.NaN, LastNormalScale = float.NaN, LastMetal = float.NaN, LastOcclusion = float.NaN;
+        public int LastMaps = int.MinValue, LastMaterial = int.MinValue;
+        public Vector3 LastEmissive = new(float.NaN);
+        public Matrix4x4 LastField = new(float.NaN, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        public Vector4 LastMouse = new(float.NaN);
     }
 
     /// <summary>One model on the GPU: per mesh, per primitive its vertex array and index count; its textures.</summary>
     sealed class GpuModel
     {
+        public Dictionary<Primitive3D,uint> Morph;
         public uint[][] Vaos;
         public int[][] Counts;
         public uint[] Textures;
+        /// <summary>Per mesh, per primitive its index buffer (bound back after a level of detail is drawn).</summary>
+        public uint[][] Elements;
+        /// <summary>Per mesh, per primitive its levels of detail (<see cref="Lod3D"/>): their indices in one buffer, per level its byte offset and count; uploaded once made.</summary>
+        public LodBuffer[][] Lods;
+    }
+
+    sealed class LodBuffer
+    {
+        public uint Buffer;
+        public int[] Offsets, Counts;
+    }
+
+    /// <summary>The frame's camera and size: what every pass's levels of detail are measured with.</summary>
+    Matrix4x4 _frameVp;
+    int _frameW, _frameH;
+
+    /// <summary>A primitive's levels of detail on the GPU, uploaded the first time they are asked for once made; null before.</summary>
+    /// <summary>The most indices a surface's level may have to be drawn instanced on ANGLE (Direct3D), as in DrawnUI for Rust.</summary>
+    // ponytail: one cut between the two measured meshes (1700 fine, 9000 slow); measure more GPUs to move it.
+    const int AngleBatchMax = 4096;
+
+    bool? _angleD3d;
+
+#if BROWSER
+    /// <summary>
+    /// The context is ANGLE on Direct3D. WebGL masks GL_RENDERER ("WebKit WebGL"): the browser's unmasked renderer
+    /// (WEBGL_debug_renderer_info) tells it, read from a context of its own.
+    /// </summary>
+    bool AngleD3d => _angleD3d ??= UnmaskedRenderer().Contains("Direct3D");
+
+    [System.Runtime.InteropServices.JavaScript.JSImport("globalThis.eval")]
+    private static partial string Eval(string code);
+
+    static string UnmaskedRenderer()
+    {
+        try
+        {
+            return Eval("(()=>{try{const g=document.createElement('canvas').getContext('webgl2'),e=g&&g.getExtension('WEBGL_debug_renderer_info'),r=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g&&g.getExtension('WEBGL_lose_context')?.loseContext();return String(r||'')}catch(_){return ''}})()") ?? "";
+        }
+        catch
+        {
+            return "";
+        }
+    }
+#else
+    /// <summary>The context is ANGLE on Direct3D (GL_RENDERER "ANGLE (... Direct3D11 ...)").</summary>
+    bool AngleD3d => _angleD3d ??= System.Runtime.InteropServices.Marshal.PtrToStringAnsi((nint)Gl.glGetString(0x1F01))?.Contains("Direct3D") == true;
+#endif
+
+    static LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
+    {
+        if (model.Lods[mesh][prim] is { } done)
+            return done;
+        if (p.Levels is not { Length: > 0 } levels)
+            return null;
+        var all = new List<uint>();
+        var lod = new LodBuffer { Offsets = new int[levels.Length], Counts = new int[levels.Length] };
+        for (var l = 0; l < levels.Length; l++)
+        {
+            (lod.Offsets[l], lod.Counts[l]) = (all.Count * 4, levels[l].Indices.Length);
+            all.AddRange(levels[l].Indices);
+        }
+        // Not through a vertex array: an element buffer bound under one would become its own.
+        Gl.glBindVertexArray(0);
+        lod.Buffer = Buffer(ELEMENT_ARRAY_BUFFER, all.ToArray());
+        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, 0);
+        return model.Lods[mesh][prim] = lod;
     }
 
     /// <summary>One renderer per GL context: two canvases (each with its own context, maybe its own thread) never share GL objects.</summary>
     static readonly ConditionalWeakTable<GRContext, Renderer3D> Renderers = new();
 
-    uint _program;
-    Uniforms _u;
+    /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
+    readonly Dictionary<Slots, Program3D> _programs = new();
+    /// <summary>The programs of scenes with a mirror floor: only they keep its clipping (see <see cref="_mirrorScene"/>).</summary>
+    readonly Dictionary<Slots, Program3D> _mirrorPrograms = new();
+    /// <summary>The scene being drawn has a mirror floor. Scenes without one draw programs with no mirror clipping:
+    /// a discard, even behind a uniform branch, can turn off early depth tests on tiled GPUs (Apple, Mali, Adreno).</summary>
+    bool _mirrorScene;
+    bool _ready;
     /// <summary>The most samples per pixel this context offers (GL_MAX_SAMPLES).</summary>
     int _maxSamples = 1;
+    /// <summary>The sampler the slots' children read through (linear, clamped), as 2D effects sample.</summary>
+    uint _childSampler;
+    /// <summary>A 1 x 1 depth texture on the shadow units of surfaces drawn without shadows.</summary>
+    uint _noShadow;
+    /// <summary>The floors showing the shadows, one per shadow filter (<see cref="Slots.ShadowGrid"/> 0 to 4): program, vertex array and buffer.</summary>
+    readonly (uint Program, Uniforms U, int ToWorld, int Darkness, uint Vao, uint Vbo)[] _grounds = new (uint, Uniforms, int, int, uint, uint)[5];
+    /// <summary>Blob shadows' program (Blobs3D), made the first time a frame has blobs; it draws as the floor does.</summary>
+    uint _blobProgram, _blobVao, _blobVbo;
+    Uniforms _blobU;
+    int _blobToWorld, _blobZ;
+    /// <summary>1 x 1 textures of a color (sRGB), for iMaterialImage on surfaces without a texture.</summary>
+    readonly Dictionary<uint, uint> _colorTextures = new();
+    int _run;
 
     // ponytail: a model whose scene is gone keeps its GL buffers until the context goes; delete them when apps load
     // and drop many different models.
@@ -160,38 +232,154 @@ void main() {
 
     readonly Matrix4x4[] _joints = new Matrix4x4[MaxJoints];
 
+    static int _glJoints;
+
+    /// <summary>
+    /// Joint matrices the GL joints array holds: as many as the device's vertex uniforms keep past the other uniforms
+    /// (128 vectors for them), 64 at least, 256 at most (224 at 1024 vectors, 256 at 4096), as DrawnUI for Rust.
+    /// </summary>
+    static int GlJoints()
+    {
+        if (_glJoints == 0)
+        {
+            int components;
+            Gl.glGetIntegerv(0x8B4A, &components); // MAX_VERTEX_UNIFORM_COMPONENTS
+            _glJoints = Math.Clamp((Math.Max(components, 0) / 4 - 128) / 4, 64, MaxJoints);
+        }
+        return _glJoints;
+    }
+
+    // Instancing (DrawnUI for Rust's): equal surfaces of several objects (same model, primitive, program and material
+    // values but their place and color) drawn in one call per pass.
+    /// <summary>Floats per object in the instance buffer: its matrix's 3 rows, its color, its field space's place (and one unused), its matrix the frame before.</summary>
+    const int InstanceFloats = 36;
+    /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
+    static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
+    /// <summary>The texture unit of the joint rows, read by the vertex shader (above the shadow maps).</summary>
+    const uint JointUnit = 16, MorphUnit = 17;
+    /// <summary>Texels a row of the joint texture holds (a joint matrix is 4 of them), and the rows it may have (the least every GL ES 3 device has).</summary>
+    const int JointRow = 1024, JointRowsMax = 2048;
+    uint _instanceBuffer, _jointTexture;
+
+    readonly List<(WeakReference<InstanceStream3D> Owner, uint Buffer, int Version)> _streams = new();
+
+    uint InstanceBuffer(InstanceStream3D stream)
+    {
+        for (int i = _streams.Count - 1; i >= 0; i--)
+        {
+            var (owner, id, version) = _streams[i];
+            if (!owner.TryGetTarget(out var live))
+            {
+                Gl.glDeleteBuffers(1, &id);
+                _streams.RemoveAt(i);
+            }
+            else if (live == stream)
+            {
+                if (version != stream.UploadedVersion)
+                {
+                    Gl.glBindBuffer(ARRAY_BUFFER, id);
+                    fixed (float* data = stream.Rows)
+                        Gl.glBufferData(ARRAY_BUFFER, stream.Rows.Length * sizeof(float), data, STREAM_DRAW);
+                    _streams[i] = (owner,id,stream.UploadedVersion);
+                }
+                return id;
+            }
+        }
+        var buffer = Buffer(ARRAY_BUFFER, stream.Rows);
+        _streams.Add((new(stream), buffer, stream.UploadedVersion));
+        return buffer;
+    }
+    int _jointHeight;
+    float[] _instances = new float[InstanceFloats * 256];
+    /// <summary>The skinned objects' joint matrices of the frame: where each (item, skin) starts (in joints), the floats, how many the texture holds.</summary>
+    float[] _jointData = new float[JointRow * 4];
+    int _jointFloats, _jointSent;
+    /// <summary>Keyed by <see cref="JointKey"/>.</summary>
+    readonly Dictionary<long, int> _jointAt = new();
+    /// <summary>The pass's instanced surfaces: per leading one its copies (start, count), the others count 0 (their leader draws them).</summary>
+    /// <summary>Keyed by <see cref="SurfaceKey"/>.</summary>
+    readonly Dictionary<long, (int Start, int Count)> _batch = new();
+    // Single-surface followers have nothing left to draw after batching.
+    bool[] _followers = Array.Empty<bool>();
+
+    /// <summary>An item's surface as one number (a value-tuple key allocates per lookup on the WebAssembly interpreter).</summary>
+    static long SurfaceKey(int item, int node, int primitive) => ((long)item << 40) | ((long)(uint)node << 20) | (uint)primitive;
+
+    /// <summary>An item's skin as one number.</summary>
+    static long JointKey(int item, int skin) => ((long)item << 32) | (uint)skin;
+    /// <summary>
+    /// The groups of one pass by their key: the first group with a key's hash, the keys and the next group with the same
+    /// hash. Looked up through BatchKey's own Equals: a dictionary keyed by the struct allocated on every lookup on the
+    /// WebAssembly interpreter (its generic comparer).
+    /// </summary>
+    readonly Dictionary<int, int> _groupOf = new();
+    BatchKey[] _groupKeys = new BatchKey[16];
+    int[] _groupNext = new int[16];
+
+    /// <summary>The group of <paramref name="key"/> among the first <paramref name="groups"/>, or a new one (true).</summary>
+    int GroupOf(in BatchKey key, ref int groups, out bool added)
+    {
+        // Consecutive copies normally share one group. Avoid a dictionary lookup for each.
+        if (groups > 0 && BatchKey.Same(_groupKeys[groups - 1], key))
+        {
+            added = false;
+            return groups - 1;
+        }
+        var hash = BatchKey.Hash(key);
+        var head = _groupOf.TryGetValue(hash, out var g) ? g : -1;
+        for (g = head; g >= 0; g = _groupNext[g])
+            if (BatchKey.Same(_groupKeys[g], key))
+            {
+                added = false;
+                return g;
+            }
+        g = groups++;
+        if (g == _groupKeys.Length)
+        {
+            Array.Resize(ref _groupKeys, g * 2);
+            Array.Resize(ref _groupNext, g * 2);
+        }
+        _groupKeys[g] = key;
+        _groupNext[g] = head;
+        _groupOf[hash] = g;
+        added = true;
+        return g;
+    }
+    /// <summary>Per group its surfaces and their colors (kept from the grouping: the instance rows need no second program lookup).</summary>
+    readonly List<List<(int Item, int Node, int Primitive, Vector4 Color)>> _groups = new();
+
+    /// <summary>What surfaces drawn in one instanced call share: all but their place and color (the color too when a slot reads it as iMaterialImage).</summary>
+    readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, int Level, Program3D Program, float Cut, float Rough, Vector2? Coat, Vector2? Aniso, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
+    {
+        // Written out (Math3D.Same): the generated equality allocates on the WebAssembly interpreter.
+        public bool Equals(BatchKey o) => Same(this, o);
+
+        public static bool Same(in BatchKey a, in BatchKey o) => ReferenceEquals(a.Scene, o.Scene) && a.Mesh == o.Mesh && a.Primitive == o.Primitive && a.Level == o.Level
+            && ReferenceEquals(a.Program, o.Program) && a.Cut.Equals(o.Cut) && a.Rough.Equals(o.Rough) && a.Coat == o.Coat && a.Aniso == o.Aniso && Equals(a.Image, o.Image) && a.Skin == o.Skin
+            && Math3D.Same(a.Color, o.Color) && Math3D.Same(a.Mouse, o.Mouse) && Math3D.Same(a.Turn, o.Turn);
+
+        /// <summary>The surface and its program only: keys that differ in color or place share a hash and are told apart by <see cref="Same"/>.</summary>
+        public override int GetHashCode() => Hash(this);
+
+        /// <summary>As <see cref="GetHashCode"/>, called directly: the interpreter boxed the key for the override's call.</summary>
+        public static int Hash(in BatchKey k) => Math3D.Mix(Math3D.Mix(Math3D.Mix(RuntimeHelpers.GetHashCode(k.Scene), k.Mesh), k.Primitive), RuntimeHelpers.GetHashCode(k.Program));
+    }
+    readonly Matrix4x4[] _shadowVp = new Matrix4x4[Shadows3D.MaxCasters];
+    readonly int[] _shadowLight = new int[Shadows3D.MaxCasters];
+    readonly float[] _shadowBias = new float[Shadows3D.MaxCasters];
+
     /// <summary>GL state set during one draw, 0 = not set yet (Skia's state is unknown after it ran).</summary>
     struct DrawState
     {
         /// <summary>1 = cull on, 2 = off.</summary>
         public int Cull;
-        /// <summary>The bound texture + 1.</summary>
+        /// <summary>The texture bound on unit 0 + 1.</summary>
         public uint Texture;
-        /// <summary>1 = skinned, 2 = not.</summary>
-        public int Skinned;
     }
 
     DrawState _state;
 #endif
 
-    static readonly Vector3 Light = Vector3.Normalize(new Vector3(0.4f, 0.8f, 0.6f));
-
-    /// <summary>
-    /// Where the light's highlight is seen from, for the shader: the eye as a point (w = 1) for a perspective camera,
-    /// else the direction toward the viewer (w = 0, orthographic: SkiaScene3D). The same rule as DrawnUI for Rust.
-    /// </summary>
-    internal static Vector4 Eye(in Matrix4x4 viewProj)
-    {
-        if (!Matrix4x4.Invert(viewProj, out var inverse))
-            return new Vector4(0, 0, 1, 0);
-        var e = Vector4.Transform(new Vector4(0, 0, 1, 0), inverse);
-        if (MathF.Abs(e.W) > 1e-6f)
-            return new Vector4(e.X / e.W, e.Y / e.W, e.Z / e.W, 1);
-        var toward = new Vector3(-e.X, -e.Y, -e.Z);
-        return new Vector4(toward.LengthSquared() > 0 ? Vector3.Normalize(toward) : Vector3.UnitZ, 0);
-    }
-
-    /// <summary>Frees a control's texture and buffers at the next draw.</summary>
     /// <summary>
     /// Frees a control's GPU images now, because its canvas left the screen (its window closed). On Vulkan they are
     /// destroyed at once; on Metal released at once (as <see cref="Release"/>); GL objects belong to the view's GL
@@ -211,6 +399,7 @@ void main() {
         Release(target);
     }
 
+    /// <summary>Frees a control's texture and buffers at the next draw.</summary>
     public static void Release(RenderTarget target)
     {
         if (target == null)
@@ -239,15 +428,56 @@ void main() {
     }
 
 #if IOS || MACCATALYST
-    /// <summary>Metal compiles its pipeline at the first draw: nothing to start ahead.</summary>
+    /// <summary>Metal builds the plain program with its device, at the first draw: nothing to start ahead before it.</summary>
     internal static bool StartProgram(GRContext gr) => false;
+
+    internal static bool PrepareSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal && MetalRenderer3D.PrepareSlots(gr, slots);
+
+    internal static string SlotsError(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.SlotsError(gr, slots) : null;
+
+    internal static string BuildSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.BuildSlots(gr, slots) : null;
+
+    internal static bool PrepareBloom(GRContext gr) => gr?.Backend == GRBackend.Metal && MetalRenderer3D.PrepareBloom(gr);
+
+    internal static void BuildBloom(GRContext gr)
+    {
+        if (gr?.Backend == GRBackend.Metal)
+            MetalRenderer3D.BuildBloom(gr);
+    }
 #else
+    /// <summary>
+    /// What desktop GLSL 330 lacks of GLSL ES 300. Half-float packing came with GLSL 4.20: drivers that keep strictly to
+    /// the version (Mesa on Linux) offer it as an extension, and where there is none (macOS) the two functions are written
+    /// out, for the normal range, which is what the shaders pack.
+    /// </summary>
+    // Quoted line by line: a GLSL #endif at the start of a line would end the C# #if around this code on the heads that skip it.
+    const string DesktopHeader =
+        "#version 330 core\n" +
+        "#extension GL_ARB_shading_language_packing : enable\n" +
+        "#ifndef GL_ARB_shading_language_packing\n" +
+        "uint dui_half(float f) {\n" +
+        "    uint bits = floatBitsToUint(f);\n" +
+        "    uint sign = (bits >> 16) & 0x8000u;\n" +
+        "    int e = int((bits >> 23) & 0xFFu) - 112;\n" +
+        "    if (e <= 0) return sign;\n" +
+        "    if (e >= 31) return sign | 0x7C00u;\n" +
+        "    return sign | (uint(e) << 10) | ((bits >> 13) & 0x3FFu);\n" +
+        "}\n" +
+        "float dui_unhalf(uint h) {\n" +
+        "    uint e = (h >> 10) & 31u;\n" +
+        "    if (e == 0u) return 0.0;\n" +
+        "    return uintBitsToFloat(((h & 0x8000u) << 16) | ((e + 112u) << 23) | ((h & 0x3FFu) << 13));\n" +
+        "}\n" +
+        "uint packHalf2x16(vec2 v) { return dui_half(v.x) | (dui_half(v.y) << 16); }\n" +
+        "vec2 unpackHalf2x16(uint p) { return vec2(dui_unhalf(p & 0xFFFFu), dui_unhalf(p >> 16)); }\n" +
+        "#endif";
+
     static uint Shader(uint kind, string source)
     {
         var s = Gl.glCreateShader(kind);
         // Desktop OpenGL compiles the same program as GLSL 330 core (precision qualifiers are accepted and ignored there).
         if (Gl.Desktop)
-            source = source.Replace("#version 300 es", "#version 330 core");
+            source = source.Replace("#version 300 es", DesktopHeader);
         var bytes = Encoding.UTF8.GetBytes(source);
         fixed (byte* p = bytes)
         {
@@ -259,95 +489,401 @@ void main() {
         return s;
     }
 
-    /// <summary>Logs a shader's compile errors; the first status query waits for the compile to end.</summary>
-    static void CheckShader(uint s)
+    /// <summary>A shader's compile log when it failed, null when it compiled; the first status query waits for the compile to end.</summary>
+    static string Failed(uint s)
     {
         int ok;
         Gl.glGetShaderiv(s, COMPILE_STATUS, &ok);
-        if (ok == 0)
-        {
-            var log = new byte[1024];
-            int n;
-            fixed (byte* p = log)
-                Gl.glGetShaderInfoLog(s, log.Length, &n, p);
-            Super.Log($"[SkiaModel3D] shader: {Encoding.UTF8.GetString(log, 0, Math.Max(0, n))}");
-        }
+        if (ok != 0)
+            return null;
+        var log = new byte[4096];
+        int n;
+        fixed (byte* p = log)
+            Gl.glGetShaderInfoLog(s, log.Length, &n, p);
+        return Encoding.UTF8.GetString(log, 0, Math.Max(0, n)).Trim();
     }
 
-    int Location(string name)
+    static int Location(uint program, string name)
     {
         var bytes = Encoding.UTF8.GetBytes(name + "\0");
         fixed (byte* p = bytes)
-            return Gl.glGetUniformLocation(_program, p);
+            return Gl.glGetUniformLocation(program, p);
     }
 
-    uint _vs, _fs;
-    bool _programReady;
+    // A uniform written only when its value changes; NaN / MinValue = never written.
+    static void Uniform(int at, ref float last, float value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform1f(at, value);
+    }
+
+    static void Uniform(int at, ref int last, int value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform1i(at, value);
+    }
+
+    static void Uniform(int at, ref Vector3 last, Vector3 value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform3fv(at, 1, (float*)&value);
+    }
+
+    static void Uniform(int at, ref Vector4 last, Vector4 value)
+    {
+        if (at < 0 || last == value)
+            return;
+        last = value;
+        Gl.glUniform4fv(at, 1, (float*)&value);
+    }
+
+    static uint Link(string vs, string fs, out uint v, out uint f)
+    {
+        v = Shader(VERTEX_SHADER, vs);
+        f = Shader(FRAGMENT_SHADER, fs);
+        var program = Gl.glCreateProgram();
+        Gl.glAttachShader(program, v);
+        Gl.glAttachShader(program, f);
+        Gl.glLinkProgram(program);
+        return program;
+    }
 
     /// <summary>
-    /// Starts compiling and linking the shader program without asking for its status: the driver (Chrome's GPU
-    /// process on the web) does the work in parallel and the first draw finds it done. Called after a frame once a 3D
-    /// control is on the canvas (<see cref="Prefetch3D"/>), else by the first draw.
+    /// Starts compiling and linking the program of these slots without asking for its status: the driver (Chrome's GPU
+    /// process on the web) does the work in parallel and the first draw finds it done.
     /// </summary>
-    void StartProgram()
+    // Keep ordinary draws on their existing program. Only animated surfaces fetch deltas.
+    readonly Dictionary<(Slots, bool), Program3D> _morphPrograms = new();
+    Program3D MorphProgram(Slots slots, bool mirror)
     {
-        if (_program != 0)
-            return;
-        _vs = Shader(VERTEX_SHADER, Vs);
-        _fs = Shader(FRAGMENT_SHADER, Fs);
-        _program = Gl.glCreateProgram();
-        Gl.glAttachShader(_program, _vs);
-        Gl.glAttachShader(_program, _fs);
-        Gl.glLinkProgram(_program);
+        if (_morphPrograms.TryGetValue((slots, mirror), out var cached)) return cached;
+        var (vs, fs, decls) = SlotTexts(slots, mirrorClip: mirror, glSurface: true);
+        vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
+        var program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
+        program.Id = Link(WithJoints(vs, GlJoints()), fs, out program.Vs, out program.Fs);
+        return _morphPrograms[(slots, mirror)] = Finish(program);
     }
 
-    /// <summary>Starts the program on this context ahead of the first 3D draw (GL only); true when it started just now.</summary>
-    internal static bool StartProgram(GRContext gr)
+    Program3D Start(Slots slots, bool mirror = false)
     {
+        var programs = mirror ? _mirrorPrograms : _programs;
+        if (programs.TryGetValue(slots, out var program))
+            return program;
+        var (vs, fs, decls) = SlotTexts(slots, instancing: true, mirrorClip: mirror, glSurface: true);
+        vs = WithJoints(vs, GlJoints());
+        program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
+        program.Id = Link(vs, fs, out program.Vs, out program.Fs);
+        var (vs1, fs1, decls1) = SlotTexts(slots, mirrorClip: mirror, glSurface: true);
+        var single = new Program3D { Decls = decls1, Blend = program.Blend };
+        single.Id = Link(WithJoints(vs1, GlJoints()), fs1, out single.Vs, out single.Fs);
+        program.Single = single;
+        programs[slots] = program;
+        return program;
+    }
+
+    /// <summary>The fragment text without its mirror clipping (as the Metal renderer's <c>MetalTexts</c>).</summary>
+
+    /// <summary>The program of these slots, built and its uniforms looked up (waits for the compile the first time).</summary>
+    Program3D Get(Slots slots, bool mirror = false)
+    {
+        var p = Start(slots ?? Slots.Empty, mirror);
+        // the lookups below capture p: kept in their own method, so the call on every draw allocates nothing
+        return p.Ready ? p : Finish(p);
+    }
+
+    static Program3D Finish(Program3D p)
+    {
+        p.Ready = true;
+        if (p.Single != null && Finish(p.Single).Error != null)
+            p.Single = null;
+        int ok;
+        Gl.glGetProgramiv(p.Id, LINK_STATUS, &ok);
+        if (ok == 0)
+        {
+            p.Error = Failed(p.Vs) ?? Failed(p.Fs) ?? "the program did not link";
+            Super.Log($"[SkiaModel3D] shader: {p.Error}");
+            return p;
+        }
+        p.U = Locations(p.Id);
+        int Loc(string name) => Location(p.Id, name);
+        p.Size = Loc("u_shader_size");
+        p.Time = Loc("iTime");
+        p.Resolution = Loc("iResolution");
+        p.ImageResolution = Loc("iImageResolution");
+        p.Offset = Loc("iOffset");
+        var standard = new[] { "iTime", "iResolution", "iImageResolution", "iOffset", "iMouse", "iPosition", "iNormal", "iViewDirection", "iMaterialIndex", "iMaterialImageResolution" };
+        p.Values = p.Decls.Where(d => !standard.Contains(d.Name) && Shaders3D.Kind(d.Type) != null)
+            .Select(d =>
+            {
+                var kind = Shaders3D.Kind(d.Type).Value;
+                return (d.Name, Loc(d.Name), kind.Components, kind.Ints, int.TryParse(d.Array.Trim('[', ']'), out var n) ? n : 1);
+            }).ToArray();
+        p.Children = p.Decls.Where(d => d.Type == "shader").Select(d => (d.Name, Loc(d.Name))).ToArray();
+        return p;
+    }
+
+    static Uniforms Locations(uint program)
+    {
+        int Loc(string name) => Location(program, name);
+        return new Uniforms
+        {
+            Model = Loc("u_model"),
+            ViewProj = Loc("u_view_proj"),
+            Joints = Loc("u_joints"),
+            Color = Loc("u_color"),
+            Textured = Loc("u_textured"),
+            Texture = Loc("u_texture"),
+            Light = Loc("u_light"),
+            Transmission = Loc("u_transmission"), TransmitMap = Loc("u_transmit_map"), TransmitVp = Loc("u_transmit_vp"),
+            Coat = Loc("u_clearcoat"), Aniso = Loc("u_anisotropy"),
+            Rough = Loc("u_rough"),
+            Cut = Loc("u_cut"),
+            Eye = Loc("u_eye"),
+            Look = Loc("u_look"),
+            Tone = Loc("u_tone"),
+            Exposure = Loc("u_exposure"),
+            Hdr = Loc("u_hdr"),
+            Velocity = Loc("u_velocity"),
+            Mirror = Loc("u_mirror"),
+            MirrorFade = Loc("u_mirror_fade"),
+            Before = Loc("u_before"),
+            Fog = Loc("u_fog"),
+            FogColor = Loc("u_fog_color"),
+            FogRange = Loc("u_fog_range"),
+            Outline = Loc("u_outline"),
+            Viewport = Loc("u_viewport"),
+            OutlinePass = Loc("u_outline_pass"),
+            OutlineColor = Loc("u_outline_color"),
+            // Instanced programs keep the field's turn in u_field_one (u_field is per copy there).
+            Field = Loc("u_field_one") is var one and >= 0 ? one : Loc("u_field"),
+            Instanced = Loc("u_instanced"),
+            JointRows = Loc("u_joint_rows"),
+            Pick = Loc("u_pick"),
+            PickId = Loc("u_pick_id"),
+            Material = Loc("iMaterialIndex"),
+            MaterialImage = Loc("iMaterialImage"),
+            MaterialImageResolution = Loc("iMaterialImageResolution"),
+            Mouse = Loc("iMouse"),
+            ShadowCount = Loc("u_shadow_count"),
+            ShadowVp = Loc("u_shadow_vp"),
+            ShadowLight = Loc("u_shadow_light"),
+            ShadowBias = Loc("u_shadow_bias"),
+            ShadowSoft = Loc("u_shadow_soft"),
+            Shadow0 = Loc("u_shadow0"),
+            Shadow1 = Loc("u_shadow1"),
+            Maps = Loc("u_maps"),
+            MorphData = Loc("u_morph_data"), MorphCount = Loc("u_morph_count"), MorphWeights = Loc("u_morph_weights[0]"),
+            NormalMap = Loc("u_normal_map"),
+            NormalScale = Loc("u_normal_scale"),
+            MrMap = Loc("u_mr_map"),
+            Metal = Loc("u_metal"),
+            Emissive = Loc("u_emissive"),
+            EmissiveMap = Loc("u_emissive_map"),
+            OcclusionMap = Loc("u_occlusion_map"),
+            OcclusionStrength = Loc("u_occlusion_strength"),
+            Env = Loc("u_env"),
+            EnvRough = Loc("u_env_rough"),
+            EnvOn = Loc("u_env_on"),
+            EnvSh = Loc("u_env_sh"),
+            EnvLook = Loc("u_env_look"),
+        };
+    }
+
+    /// <summary>
+    /// Starts the plain program on this context ahead of the first 3D draw, called after a frame once a 3D
+    /// control is on the canvas (<see cref="Prefetch3D"/>); true when it started just now.
+    /// </summary>
+    internal static bool StartProgram(GRContext gr) => PrepareSlots(gr, Slots.Empty);
+
+    /// <summary>Starts the program of these slots on this context ahead of the frame that first draws it; true when it started just now.</summary>
+    internal static bool PrepareSlots(GRContext gr, Slots slots)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.PrepareSlots(gr, slots);
+#endif
         if (gr?.Backend != GRBackend.OpenGL)
             return false;
         var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
-        if (renderer._program != 0)
+        if (renderer._programs.ContainsKey(slots))
             return false;
-        renderer.StartProgram();
+        renderer.Start(slots);
         return true;
     }
 
-    /// <summary>The program's status and uniform places, read at the first draw.</summary>
-    void FinishProgram()
+    /// <summary>Builds the program of these slots on this context now (waits for its compile); why it failed, null when it compiled.</summary>
+    internal static string BuildSlots(GRContext gr, Slots slots)
     {
-        StartProgram();
-        _programReady = true;
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.BuildSlots(gr, slots);
+#endif
+        return gr?.Backend == GRBackend.OpenGL ? Renderers.GetValue(gr, _ => new Renderer3D()).Get(slots).Error : null;
+    }
+
+    /// <summary>Starts bloom's passes on this context ahead of the frame that first draws it (<see cref="ShaderSet.Bloom"/>); true when they started just now.</summary>
+    internal static bool PrepareBloom(GRContext gr)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.PrepareBloom(gr);
+#endif
+        if (gr?.Backend != GRBackend.OpenGL)
+            return false;
+        var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
+        if (renderer._postLast != 0)
+            return false;
+        // GL's scene in half floats uses the same programs: the passes are all bloom adds.
+        renderer.PostPrograms();
+        return true;
+    }
+
+    /// <summary>Waits for what <see cref="PrepareBloom"/> started (GL links on the driver's side: nothing to wait for).</summary>
+    internal static void BuildBloom(GRContext gr)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            VulkanRenderer3D.BuildBloom(gr);
+#endif
+    }
+
+    /// <summary>Why the program of these slots did not compile on this context; null when it did or is not built yet.</summary>
+    internal static string SlotsError(GRContext gr, Slots slots)
+    {
+#if ANDROID
+        if (gr?.Backend == GRBackend.Vulkan)
+            return VulkanRenderer3D.SlotsError(gr, slots);
+#endif
+        return gr != null && Renderers.TryGetValue(gr, out var r) && r._programs.TryGetValue(slots, out var p) && p.Ready ? p.Error : null;
+    }
+
+    /// <summary>
+    /// The most samples <paramref name="format"/> takes as a renderbuffer, at most <paramref name="asked"/>; 0 = none.
+    /// A GPU may store a count it lacks with more samples (Mali: 2 as 4), so the HDR cap asks the list. Asked once per count.
+    /// </summary>
+    int CountsBelow(uint format, int asked)
+    {
+        if (_countsBelow.TryGetValue((format, asked), out var known))
+            return known;
+        const uint SAMPLES = 0x80A9, NUM_SAMPLE_COUNTS = 0x9380;
+        var n = 0;
+        var counts = stackalloc int[8];
+        try
+        {
+            Gl.glGetInternalformativ(RENDERBUFFER, format, NUM_SAMPLE_COUNTS, 1, &n);
+            n = Math.Clamp(n, 0, 8);
+            if (n > 0)
+                Gl.glGetInternalformativ(RENDERBUFFER, format, SAMPLES, n, counts);
+        }
+        catch (EntryPointNotFoundException)
+        {
+            n = 0;
+        }
+        var best = n == 0 ? asked : 0;
+        for (var i = 0; i < n; i++)
+            if (counts[i] <= asked)
+                best = Math.Max(best, counts[i]);
+        return _countsBelow[(format, asked)] = best;
+    }
+
+    readonly Dictionary<(uint, int), int> _countsBelow = new();
+
+    /// <summary>The context's own objects, made at the first draw.</summary>
+    void FirstDraw()
+    {
+        _ready = true;
         int max;
         Gl.glGetIntegerv(MAX_SAMPLES, &max);
         _maxSamples = Math.Max(1, max);
-        int ok;
-        Gl.glGetProgramiv(_program, LINK_STATUS, &ok);
-        if (ok == 0)
+        uint sampler;
+        Gl.glGenSamplers(1, &sampler);
+        Gl.glSamplerParameteri(sampler, TEXTURE_MIN_FILTER, (int)LINEAR);
+        Gl.glSamplerParameteri(sampler, TEXTURE_MAG_FILTER, (int)LINEAR);
+        Gl.glSamplerParameteri(sampler, TEXTURE_WRAP_S, (int)CLAMP_TO_EDGE);
+        Gl.glSamplerParameteri(sampler, TEXTURE_WRAP_T, (int)CLAMP_TO_EDGE);
+        _childSampler = sampler;
+        _noShadow = DepthTexture(1);
+    }
+
+    void GroundProgram(int grid)
+    {
+        if (_grounds[grid].Program == 0)
+            _grounds[grid] = FloorProgram(GroundVs, GroundFsOf(grid), "u_ground");
+    }
+
+    /// <summary>
+    /// Starts the 4- and 9-sample programs of these slots (2 and 3 taps per side) next to the one drawn, so a control or
+    /// the app switching between them never waits for a compile. Only programs reading shadow maps; started once.
+    /// </summary>
+    void Ahead(Slots slots)
+    {
+        if (slots.Shadows == 0)
+            return;
+        for (var grid = 2; grid <= 3; grid++)
         {
-            CheckShader(_vs);
-            CheckShader(_fs);
+            var other = slots.Variant(slots.Skinned, slots.Shadows, grid);
+            if (!(_mirrorScene ? _mirrorPrograms : _programs).ContainsKey(other))
+                Start(other, _mirrorScene);
         }
+    }
+
+    void BlobProgram() => (_blobProgram, _blobU, _blobToWorld, _blobZ, _blobVao, _blobVbo) = FloorProgram(BlobVs, BlobFs, "u_blob_z");
+
+    /// <summary>A program drawing points of the ground (a_pos, 3 floats): the shadow floor's, the blobs' (<paramref name="value"/> names its float uniform).</summary>
+    (uint Program, Uniforms U, int ToWorld, int Value, uint Vao, uint Vbo) FloorProgram(string vsText, string fsText, string value)
+    {
+        var program = Link(vsText, fsText, out var vs, out var fs);
+        int ok;
+        Gl.glGetProgramiv(program, LINK_STATUS, &ok);
         if (ok == 0)
-            Super.Log("[SkiaModel3D] the shader program did not link");
-        _u = new Uniforms
-        {
-            Model = Location("u_model"),
-            ViewProj = Location("u_view_proj"),
-            Joints = Location("u_joints"),
-            Skinned = Location("u_skinned"),
-            Color = Location("u_color"),
-            Textured = Location("u_textured"),
-            Texture = Location("u_texture"),
-            Light = Location("u_light"),
-            Look = Location("u_look"),
-            Outline = Location("u_outline"),
-            Viewport = Location("u_viewport"),
-            OutlinePass = Location("u_outline_pass"),
-            OutlineColor = Location("u_outline_color"),
-            Roughness = Location("u_roughness"),
-            Eye = Location("u_eye"),
-        };
+            Super.Log($"[SkiaModel3D] shader: {Failed(vs) ?? Failed(fs) ?? "the ground program did not link"}");
+        uint vao, vbo;
+        Gl.glGenVertexArrays(1, &vao);
+        Gl.glGenBuffers(1, &vbo);
+        Gl.glBindVertexArray(vao);
+        Gl.glBindBuffer(ARRAY_BUFFER, vbo);
+        Gl.glEnableVertexAttribArray(0);
+        Gl.glVertexAttribPointer(0, 3, FLOAT, 0, 12, 0);
+        Gl.glBindVertexArray(0);
+        Gl.glBindBuffer(ARRAY_BUFFER, 0);
+        return (program, Locations(program), Location(program, "u_ground_to_world"), Location(program, value), vao, vbo);
+    }
+
+    /// <summary>A square depth texture that texture() compares (sampler2DShadow, linear: a 2 x 2 comparison per read); unbound again after.</summary>
+    static uint DepthTexture(int size)
+    {
+        uint depth;
+        Gl.glGenTextures(1, &depth);
+        Gl.glBindTexture(TEXTURE_2D, depth);
+        Gl.glTexImage2D(TEXTURE_2D, 0, (int)DEPTH_COMPONENT24, size, size, 0, DEPTH_COMPONENT, UNSIGNED_INT, null);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, (int)CLAMP_TO_EDGE);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_T, (int)CLAMP_TO_EDGE);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_COMPARE_MODE, (int)COMPARE_REF_TO_TEXTURE);
+        Gl.glTexParameteri(TEXTURE_2D, TEXTURE_COMPARE_FUNC, (int)LEQUAL);
+        Gl.glBindTexture(TEXTURE_2D, 0);
+        return depth;
+    }
+
+    /// <summary>A depth map and the frame drawing into it (depth only); the frame is left bound.</summary>
+    static (uint Frame, uint Depth) ShadowMap(int size)
+    {
+        var depth = DepthTexture(size);
+        uint frame;
+        Gl.glGenFramebuffers(1, &frame);
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+        Gl.glFramebufferTexture2D(FRAMEBUFFER, DEPTH_ATTACHMENT, TEXTURE_2D, depth, 0);
+        // Depth only: no color to draw into (desktop GL calls a frame without one incomplete otherwise).
+        uint none = 0;
+        Gl.glDrawBuffers(1, &none);
+        return (frame, depth);
     }
 
     static uint Buffer<T>(uint target, T[] data) where T : unmanaged
@@ -378,6 +914,7 @@ void main() {
         Gl.glBindTexture(TEXTURE_2D, t);
         fixed (byte* p = image.Rgba)
             Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, image.Width, image.Height, 0, RGBA, UNSIGNED_BYTE, p);
+        GC.KeepAlive(image);
         Gl.glGenerateMipmap(TEXTURE_2D);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR_MIPMAP_LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
@@ -406,22 +943,41 @@ void main() {
         return _anisotropy;
     }
 
-    /// <summary>The texture of an image put on a material, uploaded the first time it is drawn in this context.</summary>
+    /// <summary>The texture of an image put on a material or given to a slot, uploaded the first time it is drawn in this context.</summary>
     uint ImageTexture(Image3D image)
     {
         if (!_images.TryGetValue(image, out var gpu))
         {
             gpu = new GpuImage { Texture = Texture(image) };
             _images.AddOrUpdate(image, gpu);
-            // The upload bound its own texture.
-            _state.Texture = 0;
         }
         return gpu.Texture;
     }
 
+    /// <summary>A linear color as 8-bit sRGB (how images are stored), alpha as it is, packed RGBA.</summary>
+    static uint Srgb8(Vector4 c)
+    {
+        static uint E(float v) => (uint)MathF.Round(MathF.Pow(Math.Clamp(v, 0, 1), 1 / 2.2f) * 255);
+        return E(c.X) | E(c.Y) << 8 | E(c.Z) << 16 | (uint)MathF.Round(Math.Clamp(c.W, 0, 1) * 255) << 24;
+    }
+
+    /// <summary>A 1 x 1 texture of this color (sRGB), made the first time.</summary>
+    uint ColorTexture(Vector4 color)
+    {
+        var key = Srgb8(color);
+        if (!_colorTextures.TryGetValue(key, out var t))
+        {
+            var rgba = BitConverter.GetBytes(key);
+            t = Texture(new Image3D(1, 1, rgba));
+            _colorTextures[key] = t;
+        }
+        return t;
+    }
+
     static GpuModel Upload(Scene3D scene)
     {
-        var model = new GpuModel { Textures = new uint[scene.Images.Length], Vaos = new uint[scene.Meshes.Length][], Counts = new int[scene.Meshes.Length][] };
+        var model = new GpuModel { Textures = new uint[scene.Images.Length], Vaos = new uint[scene.Meshes.Length][], Counts = new int[scene.Meshes.Length][],
+            Elements = new uint[scene.Meshes.Length][], Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray() };
         for (var i = 0; i < scene.Images.Length; i++)
             model.Textures[i] = Texture(scene.Images[i]);
         for (var m = 0; m < scene.Meshes.Length; m++)
@@ -429,24 +985,44 @@ void main() {
             var primitives = scene.Meshes[m];
             model.Vaos[m] = new uint[primitives.Length];
             model.Counts[m] = new int[primitives.Length];
+            model.Elements[m] = new uint[primitives.Length];
             for (var k = 0; k < primitives.Length; k++)
             {
                 var p = primitives[k];
                 uint vao;
                 Gl.glGenVertexArrays(1, &vao);
                 Gl.glBindVertexArray(vao);
+                if (p.TargetCount > 0)
+                {
+                    uint id;
+                    Gl.glGenTextures(1, &id);
+                    Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+                    Gl.glBindTexture(TEXTURE_2D, id);
+                    fixed (Vector4* ptr = p.Deltas)
+                        Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA32F, 2048, p.Deltas.Length / 2048, 0, RGBA, FLOAT, ptr);
+                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)NEAREST);
+                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
+                    Gl.glBindTexture(TEXTURE_2D, 0);
+                    Gl.glActiveTexture(TEXTURE0);
+                    (model.Morph ??= new())[p] = id;
+                }
                 Attribute(0, p.Positions, 3);
                 Attribute(1, p.Normals, 3);
                 Attribute(2, p.Uvs, 2);
                 Attribute(3, p.Joints, 4);
                 Attribute(4, p.Weights, 4);
                 Attribute(5, p.OutlineDirections(), 3);
-                Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
+                Attribute(6, p.Tangents, 4);
+                Attribute(7, p.Colors, 4);
+                Attribute(8, p.NormalMetalUvs, 4);
+                Attribute(9, p.EmissionOcclusionUvs, 4);
+                model.Elements[m][k] = Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
                 Gl.glBindVertexArray(0);
                 model.Vaos[m][k] = vao;
                 model.Counts[m][k] = p.Indices.Length;
             }
         }
+        Lod3D.Start(scene);
         return model;
     }
 
@@ -456,21 +1032,28 @@ void main() {
         {
             model = Upload(scene);
             _models.AddOrUpdate(scene, model);
-            // The upload bound its own textures.
-            _state.Texture = 0;
         }
         return model;
     }
 
-    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted)
+    void EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, uint second, bool down = false)
     {
         if (target.Context != gr)
         {
             // A new context: the old objects are left to the old one (deleted there, or gone with it).
             if (target.Context is GRContext old && Renderers.TryGetValue(old, out var owner))
                 lock (owner._released)
-                    owner._released.Add(new RenderTarget { Context = old, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor });
-            target.MsaaFrame = target.MsaaColor = 0;
+                    owner._released.Add(new RenderTarget { Context = old, Post = target.Post, Behind = target.Behind, Frame = target.Frame, Color = target.Color, Depth = target.Depth, MsaaFrame = target.MsaaFrame, MsaaColor = target.MsaaColor, MsaaVelocity = target.MsaaVelocity, ShadowFrames = target.ShadowFrames, ShadowDepths = target.ShadowDepths, PickPending = target.PickPending, PickBuffer = target.PickBuffer });
+            // A pick the old context was reading: the CPU answers it.
+            if (target.PickPending is PickPending lost)
+                Picks.Answered.Add((lost.Request, true, null));
+            target.PickPending = null;
+            target.PickBuffer = 0;
+            target.MsaaFrame = target.MsaaColor = target.MsaaVelocity = 0;
+            target.Post = target.Behind = null;
+            target.ShadowFrames = target.ShadowDepths = null;
+            target.ShadowMapSize = 0;
+            target.ShadowKey = null;
             target.Image?.Dispose();
             target.Image = null;
             target.Context = gr;
@@ -483,11 +1066,14 @@ void main() {
             target.Depth = id;
             target.Width = target.Height = 0;
         }
-        var samples = samplesWanted > 1 ? Math.Max(1, Math3D.MsaaSamples(_maxSamples)) : 1;
-        if (target.Width == w && target.Height == h && target.Samples == samples && target.Image != null)
+        var samples = samplesWanted > 1 ? Math.Max(1, Math.Min(samplesWanted, Math3D.MsaaSamples(_maxSamples))) : 1;
+        if (down && samples > 1)
+            samples = Math.Max(1, CountsBelow(RGBA16F, samples));
+        if (target.Width == w && target.Height == h && target.SamplesAsked == samples && target.Hdr == hdr && target.Second == second && target.Image != null)
             return;
         target.Image?.Dispose();
         target.Image = null;
+        target.SamplesAsked = samples;
         Gl.glBindTexture(TEXTURE_2D, target.Color);
         Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, w, h, 0, RGBA, UNSIGNED_BYTE, null);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
@@ -509,12 +1095,43 @@ void main() {
             Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, DEPTH_COMPONENT24, w, h);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, 0);
             Gl.glBindRenderbuffer(RENDERBUFFER, target.MsaaColor);
-            Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, RGBA8, w, h);
+            // With bloom the scene is half floats, resolved into the half-float scene frame.
+            Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, hdr ? RGBA16F : RGBA8, w, h);
             Gl.glBindFramebuffer(FRAMEBUFFER, target.MsaaFrame);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT0, RENDERBUFFER, target.MsaaColor);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, target.Depth);
+            // The second target (velocity, depth), multisampled as the color; averaged on the resolve.
+            if (second != 0)
+            {
+                if (target.MsaaVelocity == 0)
+                {
+                    Gl.glGenRenderbuffers(1, &id);
+                    target.MsaaVelocity = id;
+                }
+                Gl.glBindRenderbuffer(RENDERBUFFER, target.MsaaVelocity);
+                Gl.glRenderbufferStorageMultisample(RENDERBUFFER, samples, second, w, h);
+                Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT1, RENDERBUFFER, target.MsaaVelocity);
+                var both = stackalloc uint[] { COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+                Gl.glDrawBuffers(2, both);
+            }
+            else if (target.MsaaVelocity != 0)
+            {
+                Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT1, RENDERBUFFER, 0);
+                id = target.MsaaVelocity;
+                Gl.glDeleteRenderbuffers(1, &id);
+                target.MsaaVelocity = 0;
+                var one = COLOR_ATTACHMENT0;
+                Gl.glDrawBuffers(1, &one);
+            }
+            if (hdr && Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
+            {
+                // No multisampled half floats here: drawn without, the last pass smooths the edges (FXAA).
+                samples = 1;
+                Gl.glBindRenderbuffer(RENDERBUFFER, target.Depth);
+                Gl.glBindFramebuffer(FRAMEBUFFER, target.Frame);
+            }
         }
-        else
+        if (samples <= 1)
         {
             if (target.MsaaFrame != 0)
             {
@@ -523,7 +1140,10 @@ void main() {
                 Gl.glDeleteFramebuffers(1, &id);
                 id = target.MsaaColor;
                 Gl.glDeleteRenderbuffers(1, &id);
-                target.MsaaFrame = target.MsaaColor = 0;
+                id = target.MsaaVelocity;
+                if (id != 0)
+                    Gl.glDeleteRenderbuffers(1, &id);
+                target.MsaaFrame = target.MsaaColor = target.MsaaVelocity = 0;
             }
             Gl.glRenderbufferStorage(RENDERBUFFER, DEPTH_COMPONENT24, w, h);
             Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, target.Depth);
@@ -531,9 +1151,25 @@ void main() {
         target.Width = w;
         target.Height = h;
         target.Samples = samples;
+        target.Hdr = hdr;
+        target.Second = second;
         // The texture keeps its identity: one image wraps it until the next resize. The frame is imported bottom-left.
         using var backend = new GRBackendTexture(w, h, false, new GRGlTextureInfo(TEXTURE_2D, target.Color, RGBA8));
         target.Image = SKImage.FromTexture(gr, backend, GRSurfaceOrigin.BottomLeft, SKColorType.Rgba8888, SKAlphaType.Premul);
+    }
+
+    static void DeleteShadowMaps(RenderTarget t)
+    {
+        if (t.ShadowFrames == null)
+            return;
+        for (var i = 0; i < t.ShadowFrames.Length; i++)
+        {
+            uint id = t.ShadowFrames[i];
+            Gl.glDeleteFramebuffers(1, &id);
+            id = t.ShadowDepths[i];
+            Gl.glDeleteTextures(1, &id);
+        }
+        t.ShadowFrames = t.ShadowDepths = null;
     }
 
     void DeleteReleased(GRContext gr)
@@ -556,6 +1192,19 @@ void main() {
                     Gl.glDeleteFramebuffers(1, &id);
                     id = t.MsaaColor;
                     Gl.glDeleteRenderbuffers(1, &id);
+                    id = t.MsaaVelocity;
+                    if (id != 0)
+                        Gl.glDeleteRenderbuffers(1, &id);
+                }
+                DeleteShadowMaps(t);
+                FreePost(t);
+                if (t.Behind is Level behind) FreeLevel(behind);
+                if (t.PickPending is PickPending pending)
+                    Gl.glDeleteSync(pending.Fence);
+                if (t.PickBuffer != 0)
+                {
+                    id = t.PickBuffer;
+                    Gl.glDeleteBuffers(1, &id);
                 }
             }
             _released.Clear();
@@ -563,12 +1212,68 @@ void main() {
     }
 #endif
 
+    /// <summary>What the depth maps show: the lights' matrices, and per object its scene, the places of its nodes and what is hidden.</summary>
+    internal static long ShadowKey(Caster[] casters, RenderItem[] items, int count)
+    {
+        // FNV-1a over the raw bits: no generic calls, nothing allocated (the WebAssembly interpreter boxes
+        // HashCode.Add's values), one multiply per 4 bytes.
+        var h = 14695981039346656037UL;
+        static void Mix(ref ulong h, int v) => h = (h ^ (uint)v) * 1099511628211UL;
+        static void Bits(ref ulong h, ReadOnlySpan<int> bits)
+        {
+            foreach (var v in bits)
+                Mix(ref h, v);
+        }
+        foreach (var c in casters)
+            Bits(ref h, MemoryMarshal.Cast<Matrix4x4, int>(new ReadOnlySpan<Matrix4x4>(in c.ViewProj)));
+        for (var o = 0; o < count; o++)
+        {
+            ref readonly var item = ref items[o];
+            Mix(ref h, RuntimeHelpers.GetHashCode(item.Scene));
+            if (item.Morph != null)
+                foreach (var weights in item.Morph)
+                    for (int j=0; j<8; j++) Mix(ref h, BitConverter.SingleToInt32Bits(weights[j]));
+            Mix(ref h, item.Blob ? 1 : 0);
+            if (item.Batch is { } batch)
+            {
+                Mix(ref h, RuntimeHelpers.GetHashCode(batch.Stream));
+                Mix(ref h, batch.Stream.UploadedVersion);
+                Mix(ref h, BitConverter.SingleToInt32Bits(batch.Offset));
+                Mix(ref h, BitConverter.SingleToInt32Bits(batch.Left));
+                Mix(ref h, BitConverter.SingleToInt32Bits(batch.Width));
+            }
+            if (item.Pose != null)
+                Bits(ref h, MemoryMarshal.Cast<Matrix4x4, int>(item.Pose.AsSpan()));
+            if (item.Hidden != null)
+                foreach (var hidden in item.Hidden)
+                    Mix(ref h, hidden ? 1 : 0);
+            if (item.Materials != null)
+                foreach (var m in item.Materials)
+                    Mix(ref h, m.Hidden ? 1 : 0);
+        }
+        return (long)h;
+    }
+
     /// <summary>
     /// Draws the objects into the control's texture in one pass and returns the image Skia shows of it (null when
     /// nothing could be drawn). Skia's GL state is reset after the GL calls.
     /// </summary>
+    static readonly SKSamplingOptions Upscale = new(SKFilterMode.Linear);
+
+    /// <summary>A control's 3D image on its canvas at <paramref name="w"/> x <paramref name="h"/> pixels, smoothly
+    /// scaled up when it was drawn smaller (<see cref="Add3dSettings.RenderScale"/>).</summary>
+    public static void Show(SKCanvas canvas, SKImage image, float x, float y, int w, int h)
+    {
+        if (image.Width == w && image.Height == h)
+            canvas.DrawImage(image, SKRect.Create(x, y, w, h));
+        else
+            canvas.DrawImage(image, SKRect.Create(x, y, w, h), Upscale);
+    }
+
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
+        Picks.Clear();
+        Frustum3D.NewFrame();
         if (gr == null || w <= 0 || h <= 0)
             return null;
         if (gr.Backend != GRBackend.OpenGL)
@@ -597,15 +1302,113 @@ void main() {
         return Renderers.GetValue(gr, _ => new Renderer3D()).DrawOn(gr, target, items, count, style, viewProj, w, h);
     }
 
-    SKImage DrawOn(GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    SKImage DrawOn(GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle asked, in Matrix4x4 viewProj, int w, int h)
     {
-        if (!_programReady)
-            FinishProgram();
+        var style = asked;
+        if (!_ready)
+            FirstDraw();
         if (_released.Count > 0)
             DeleteReleased(gr);
-        EnsureTarget(gr, target, w, h, style.Samples);
+        var shaders = style.Shaders;
+        var shadows = style.Shadows;
+        var casters = shadows?.Casters ?? Array.Empty<Caster>();
+        // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
+        var maps = Math.Min(casters.Length, Shadows3D.MaxCasters);
+        // taps per side; 16 samples (4) is this renderer's default filter, so it keys the same program as 0
+        var grid = shadows?.Grid is int g and not 4 ? g : 0;
+        var skins = false;
+        for (var o = 0; o < count && !skins; o++)
+            skins = items[o].Scene.Skins.Length > 0;
+        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, maps, grid);
+        _mirrorScene = style.Mirror != null;
+        // Every program this draw uses, built now (the first time a set of slots is drawn on this context).
+        var plain = Get(Slots.Empty.Variant(false, maps, grid), _mirrorScene);
+        var baseProgram = Get(slots, _mirrorScene);
+        if (skins)
+            Get(slots.Variant(true, maps, grid), _mirrorScene);
+        if (maps > 0)
+        {
+            Ahead(Slots.Empty.Variant(false, maps, grid));
+            Ahead(slots);
+            if (skins)
+                Ahead(slots.Variant(true, maps, grid));
+        }
+        if (baseProgram.Error != null)
+            baseProgram = plain;
+        var glass = Finish3D.HasGlass(items, count);
+        var units = 0u;
+        if (shaders != null)
+        {
+            var readsMaterial = ReadsMaterialImage(shaders.Slots);
+            for (var o = 0; o < count && !readsMaterial; o++)
+                if (items[o].Materials != null)
+                    foreach (var m in items[o].Materials)
+                        readsMaterial |= ReadsMaterialImage(m.Shaders);
+            units = Math3D.ChildImages(shaders.Images.Count, readsMaterial, glass ? ChildUnits - 1 : ChildUnits);
+            foreach (var (_, image) in shaders.Images)
+                ImageTexture(image.Pixels);
+        }
+        for (var o = 0; o < count; o++)
+            if (items[o].Materials != null)
+                foreach (var m in items[o].Materials)
+                {
+                    if (m.Image != null)
+                        ImageTexture(m.Image.Pixels);
+                    if (m.Shaders != null && !m.Shaders.IsEmpty)
+                    {
+                        Get(slots.With(m.Shaders), _mirrorScene);
+                        if (skins)
+                            Get(slots.With(m.Shaders).Variant(true, maps, grid), _mirrorScene);
+                    }
+                }
+        if (shadows != null && shadows.Ground > 0 && casters.Length > 0)
+        {
+            GroundProgram(grid);
+            GroundProgram(2);
+            GroundProgram(3);
+        }
+        if (style.Blobs is { Corners: > 0 } && _blobProgram == 0)
+            BlobProgram();
+        for (var o = 0; o < count; o++)
+            Model(items[o].Scene);
+        // A panorama read without its blurred levels gets them drawn now, before the frame is bound (it draws with its own).
+        EnvTextures(style.Env);
+        // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
+        // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it make the
+        // control's texture; with motion blur a velocity image is drawn with the scene.
+        // Ambient occlusion: the depth drawn with the scene (the second target), darkened in the passes after it.
+        var readDepth = style.PostChain != null || style.DepthOfField.HasValue;
+        var hdr = (style.WantsPost || readDepth) && !_noHalfFloat;
+        var motion = hdr && style.MotionBlur != null;
+        var ao = hdr && style.AmbientOcclusion != null;
+        var shafts = hdr && style.LightShafts != null;
+        // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
+        var down = hdr && Add3dSettings.HdrSamples < style.Samples;
+        if (hdr)
+            style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
+        var second = SecondFormat(motion, ao || shafts || readDepth);
+        EnsureTarget(gr, target, w, h, style.Samples, hdr, second, down);
+        var post = EnsurePost(target, hdr, motion, ao, shafts, w, h, readDepth);
+        if (hdr && post == null)
+            EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = ao = shafts = false, second = 0);
+        style.Hdr = hdr;
+        style.Velocity = motion;
+        style.SecondOut = RenderStyle.Second(motion, ao || shafts || (hdr && readDepth));
+        var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
+        // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
+        var slotted = baseProgram != plain;
+        if (!slotted)
+            for (var o = 0; o < count && !slotted; o++)
+                if (items[o].Materials != null)
+                    foreach (var m in items[o].Materials)
+                        slotted |= m.Shaders != null && !m.Shaders.IsEmpty;
+        var imageSize = shaders?.Size ?? new Vector2(512, 512);
+        if (shaders != null)
+            foreach (var (name, image) in shaders.Images)
+                if (name == "iImage1")
+                    imageSize = new Vector2(image.Width, image.Height);
 
-        Gl.glBindFramebuffer(FRAMEBUFFER, target.MsaaFrame != 0 ? target.MsaaFrame : target.Frame);
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
         Gl.glViewport(0, 0, w, h);
         Gl.glDisable(SCISSOR_TEST);
         Gl.glDisable(STENCIL_TEST);
@@ -619,48 +1422,244 @@ void main() {
         Gl.glDepthFunc(LESS);
         Gl.glFrontFace(CCW);
         Gl.glCullFace(BACK);
-        Gl.glUseProgram(_program);
-        var vp = viewProj;
-        Gl.glUniformMatrix4fv(_u.ViewProj, 1, 0, (float*)&vp);
-        var light = Light;
-        Gl.glUniform3fv(_u.Light, 1, (float*)&light);
-        var eye = Eye(viewProj);
-        Gl.glUniform4fv(_u.Eye, 1, (float*)&eye);
-        Gl.glUniform1i(_u.Texture, 0);
-        Gl.glUniform1i(_u.Look, (int)style.Look);
-        Gl.glUniform2f(_u.Viewport, w, h);
-        var outlineColor = style.OutlineColor;
-        Gl.glUniform4fv(_u.OutlineColor, 1, (float*)&outlineColor);
+        if (slotted)
+            for (var k = 0u; k <= units; k++)
+            {
+                Gl.glActiveTexture(TEXTURE0 + 1 + k);
+                Gl.glBindSampler(1 + k, _childSampler);
+                Gl.glBindTexture(TEXTURE_2D, k < units ? ImageTexture(shaders.Images[(int)k].Image.Pixels) : 0);
+            }
+        for (var k = 0u; k < Shadows3D.MaxCasters; k++)
+        {
+            Gl.glActiveTexture(TEXTURE0 + ShadowUnit + k);
+            Gl.glBindSampler(ShadowUnit + k, 0);
+            Gl.glBindTexture(TEXTURE_2D, _noShadow);
+        }
+        for (var k = 0u; k < 4; k++)
+            Gl.glBindSampler(MapUnit + k, 0);
+        var env = EnvTextures(style.Env);
+        Gl.glActiveTexture(TEXTURE0 + EnvUnit);
+        Gl.glBindSampler(EnvUnit, 0);
+        Gl.glBindTexture(TEXTURE_2D, env.Levels);
+        Gl.glActiveTexture(TEXTURE0 + EnvRoughUnit);
+        Gl.glBindSampler(EnvRoughUnit, 0);
+        Gl.glBindTexture(TEXTURE_2D, env.Rough);
         Gl.glActiveTexture(TEXTURE0);
         // Skia samples its images through sampler objects and leaves one bound to the unit: a bound sampler overrides
         // the texture's own filtering, and the pictures on the model came out unfiltered (hard, stepped edges).
         Gl.glBindSampler(0, 0);
-        // Joints and weights of a primitive without a skin: no joint moves it (generic values, used where its vertex
-        // array has no such attribute).
+        // Joints and weights of a primitive without a skin: no joint moves it; no tangents: the normal map takes its
+        // frame from the texture coordinates (generic values, used where its vertex array has no such attribute).
         Gl.glVertexAttrib4f(3, 0, 0, 0, 0);
         Gl.glVertexAttrib4f(4, 1, 0, 0, 0);
+        Gl.glVertexAttrib4f(6, 0, 0, 0, 0);
+        Gl.glVertexAttrib4f(7, 1, 1, 1, 1);
+        // the GL state cache starts each draw empty: the last draw ended with culling and blending off
         _state = default;
+        _jointAt.Clear();
+        _jointFloats = _jointSent = 0;
+        (_frameVp, _frameW, _frameH) = (viewProj, w, h);
+        var camera = new Pass(this, style, viewProj, Eye(viewProj), w, h, units, imageSize, baseProgram, slots);
 
-        // The outline first (back faces pushed out), then opaque, then blended, each in tree order.
-        var firstPass = style.Outline > 0 ? 0 : 1;
-        for (var pass = firstPass; pass < 3; pass++)
+        // Shadows first: each casting light's depth map, the objects seen from the light.
+        if (casters.Length > 0)
         {
-            var outlinePass = pass == 0;
-            var blendPass = pass == 2;
-            Gl.glUniform1i(_u.OutlinePass, outlinePass ? 1 : 0);
-            Gl.glUniform1f(_u.Outline, outlinePass ? style.Outline : 0);
-            Gl.glCullFace(outlinePass ? FRONT : BACK);
-            if (blendPass)
+            var map = shadows.Map;
+            if (target.ShadowMapSize != map || target.ShadowFrames == null || target.ShadowFrames.Length < casters.Length)
+            {
+                DeleteShadowMaps(target);
+                target.ShadowFrames = new uint[casters.Length];
+                target.ShadowDepths = new uint[casters.Length];
+                for (var k = 0; k < casters.Length; k++)
+                    (target.ShadowFrames[k], target.ShadowDepths[k]) = ShadowMap(map);
+                target.ShadowMapSize = map;
+                target.ShadowKey = null;
+            }
+            // The depth maps stay while what they show stays (the lights, the objects' places, what is hidden): a still
+            // scene under a moving camera draws them once. Movement and alpha slots can change them every frame: with
+            // those, drawn every frame.
+            static bool Moving(Slots s) => s != null && (s[Slot.Movement] != null || s[Slot.Alpha] != null);
+            var still = !Moving(slots);
+            for (var o = 0; o < count && still; o++)
+                // snow and rain cast no shadow: their slots never redraw the maps
+                if (items[o].Materials != null && items[o].Key != Particles3D.Key)
+                    foreach (var m in items[o].Materials)
+                        still &= !Moving(m.Shaders);
+            long? key = still ? ShadowKey(casters, items, count) : null;
+            if (key == null || key != target.ShadowKey)
+            {
+                target.ShadowKey = key;
+                Gl.glColorMask(0, 0, 0, 0);
+                Gl.glEnable(POLYGON_OFFSET_FILL);
+                Gl.glPolygonOffset(1.5f, 4);
+                for (var k = 0; k < casters.Length; k++)
+                {
+                    Gl.glBindFramebuffer(FRAMEBUFFER, target.ShadowFrames[k]);
+                    Gl.glViewport(0, 0, map, map);
+                    Gl.glClear(DEPTH_BUFFER_BIT);
+                    new Pass(this, style, casters[k].ViewProj, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = 3 }.Run(items, count);
+                }
+                Gl.glDisable(POLYGON_OFFSET_FILL);
+                Gl.glColorMask(1, 1, 1, 1);
+            }
+            Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+            Gl.glViewport(0, 0, w, h);
+            for (var k = 0; k < casters.Length; k++)
+            {
+                Gl.glActiveTexture(TEXTURE0 + ShadowUnit + (uint)k);
+                Gl.glBindTexture(TEXTURE_2D, target.ShadowDepths[k]);
+            }
+            Gl.glActiveTexture(TEXTURE0);
+        }
+        // The mirror floor first: the scene mirrored across the floor (its winding turned), faded, over nothing.
+        var mirrored = false;
+        if (style.Mirror is { } floor && floor.ViewProj(viewProj, out var mirrorVp))
+        {
+            var reflection = Get(slots, mirror: true);
+            if (reflection.Error != null)
+                reflection = Get(Slots.Empty.Variant(false, maps, grid), mirror: true);
+            Gl.glFrontFace(CW);
+            new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, reflection, slots) { Mirror = floor }.Run(items, count);
+            Gl.glFrontFace(CCW);
+            mirrored = true;
+        }
+        // The environment behind everything: no depth, the scene draws over it (under the reflection, where one is drawn).
+        if (style.Env != null && style.Environment is { Background: true } e)
+        {
+            if (mirrored)
             {
                 Gl.glEnable(BLEND);
-                Gl.glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA);
-                Gl.glDepthMask(0);
+                Gl.glBlendFunc(ONE_MINUS_DST_ALPHA, ONE);
             }
-            for (var o = 0; o < count; o++)
-                DrawItem(items[o], outlinePass, blendPass);
+            EnvBackground(style.Env.Look(e), viewProj, style);
+            Gl.glDisable(BLEND);
+        }
+        if (target.Behind is Level old && (!glass || old.W != w || old.H != h || target.Hdr != target.BehindHdr))
+        {
+            FreeLevel(old);
+            target.Behind = null;
+        }
+        if (glass)
+        {
+            camera.GlassTarget = target;
+            camera.SourceFrame = frame;
+        }
+        camera.Run(items, count);
+        if (glass)
+        {
+            Gl.glActiveTexture(TEXTURE0 + ChildUnits);
+            Gl.glBindTexture(TEXTURE_2D, 0);
+        }
+
+        // The floor showing the shadows, over what is drawn, under nothing that stands on it.
+        if (shadows != null && shadows.Ground > 0 && casters.Length > 0 && _grounds[grid].Program != 0)
+        {
+            var ground = _grounds[grid];
+            Gl.glUseProgram(ground.Program);
+            var vp = viewProj;
+            Gl.glUniformMatrix4fv(ground.U.ViewProj, 1, 0, (float*)&vp);
+            var toWorld = shadows.GroundToWorld;
+            Gl.glUniformMatrix4fv(ground.ToWorld, 1, 0, (float*)&toWorld);
+            Gl.glUniform1f(ground.Darkness, shadows.Ground);
+            ShadowUniforms(ground.U, shadows);
+            Gl.glBindVertexArray(ground.Vao);
+            Gl.glBindBuffer(ARRAY_BUFFER, ground.Vbo);
+            fixed (Vector3* quad = shadows.GroundQuad)
+                Gl.glBufferData(ARRAY_BUFFER, 4 * sizeof(Vector3), quad, DYNAMIC_DRAW);
+            Gl.glEnable(BLEND);
+            Gl.glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA);
+            Gl.glDepthMask(0);
+            Gl.glDisable(CULL_FACE);
+            Gl.glDrawArrays(TRIANGLE_FAN, 0, 4);
+            Gl.glDepthMask(1);
+            Gl.glDisable(BLEND);
+        }
+        // Blob shadows, as the floor: over what is drawn, under nothing that stands on them.
+        if (style.Blobs is { Corners: > 0 } blobs && _blobProgram != 0)
+        {
+            Gl.glUseProgram(_blobProgram);
+            var vp = viewProj;
+            Gl.glUniformMatrix4fv(_blobU.ViewProj, 1, 0, (float*)&vp);
+            var toWorld = blobs.GroundToWorld;
+            Gl.glUniformMatrix4fv(_blobToWorld, 1, 0, (float*)&toWorld);
+            Gl.glUniform1f(_blobZ, blobs.Z);
+            Gl.glBindVertexArray(_blobVao);
+            Gl.glBindBuffer(ARRAY_BUFFER, _blobVbo);
+            fixed (float* strip = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(blobs.Strip))
+                Gl.glBufferData(ARRAY_BUFFER, blobs.Strip.Count * 4, strip, DYNAMIC_DRAW);
+            Gl.glEnable(BLEND);
+            Gl.glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA);
+            Gl.glDepthMask(0);
+            Gl.glDisable(CULL_FACE);
+            Gl.glDrawArrays(TRIANGLE_STRIP, 0, blobs.Corners);
+            Gl.glDepthMask(1);
+            Gl.glDisable(BLEND);
+        }
+
+        // A pick read earlier: answered once the GPU has its pixels (never waited for).
+        var picks = Picks;
+        if (target.PickPending is PickPending pending && ReadBack(pending.Fence, target.PickBuffer, _pickRead))
+        {
+            target.PickPending = null;
+            picks.Answered.Add((pending.Request, false, Picked.From(pending.Surfaces, _pickRead)));
+        }
+        if (style.Pick is { } request)
+        {
+            var taken = target.PickPending == null;
+            picks.Taken = taken;
+            var fbo = PickTarget();
+            if (taken && fbo == 0)
+                picks.Answered.Add((request, true, null));
+            else if (taken)
+            {
+                Gl.glDisable(BLEND);
+                Gl.glDepthMask(1);
+                Gl.glBindFramebuffer(FRAMEBUFFER, fbo);
+                Gl.glViewport(0, 0, 1, 1);
+                // The picked pixel made the whole 1 x 1 target.
+                float nx = (request.X + 0.5f) / w * 2 - 1, ny = 1 - (request.Y + 0.5f) / h * 2;
+                var vp = viewProj * Matrix4x4.CreateTranslation(-nx, -ny, 0) * Matrix4x4.CreateScale(w, h, 1);
+                var surfaces = new List<(int, int, int)>();
+                if (target.PickBuffer == 0)
+                {
+                    uint b;
+                    Gl.glGenBuffers(1, &b);
+                    target.PickBuffer = b;
+                }
+                // Respecified per pick: a fresh store, so the browser's readback copy starts clean.
+                Gl.glBindBuffer(PIXEL_PACK_BUFFER, target.PickBuffer);
+                Gl.glBufferData(PIXEL_PACK_BUFFER, 32, null, STREAM_READ);
+                for (var mode = 1; mode <= 2; mode++)
+                {
+                    Gl.glClearColor(0, 0, 0, 0);
+                    Gl.glClear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT);
+                    new Pass(this, style, vp, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = mode, Surfaces = surfaces }.Run(items, count);
+                    // Into the buffer (offset 0, then 16) without waiting.
+                    Gl.glReadPixels(0, 0, 1, 1, RGBA, FLOAT, (void*)((mode - 1) * 16));
+                }
+                Gl.glBindBuffer(PIXEL_PACK_BUFFER, 0);
+                target.PickPending = new PickPending(request, Gl.glFenceSync(SYNC_GPU_COMMANDS_COMPLETE, 0), surfaces);
+                Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+                Gl.glViewport(0, 0, w, h);
+            }
         }
 
         Gl.glBindVertexArray(0);
+        if (slotted)
+            for (var k = 0u; k <= units + 1; k++)
+            {
+                Gl.glActiveTexture(TEXTURE0 + 1 + k);
+                Gl.glBindTexture(TEXTURE_2D, 0);
+                Gl.glBindSampler(1 + k, 0);
+            }
+        Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+        Gl.glBindTexture(TEXTURE_2D, 0);
+        for (var unit = EnvRoughUnit; unit < ShadowUnit + Shadows3D.MaxCasters; unit++)
+        {
+            Gl.glActiveTexture(TEXTURE0 + unit);
+            Gl.glBindTexture(TEXTURE_2D, 0);
+        }
+        Gl.glActiveTexture(TEXTURE0);
         Gl.glBindTexture(TEXTURE_2D, 0);
         Gl.glUseProgram(0);
         Gl.glDisable(DEPTH_TEST);
@@ -670,8 +1669,29 @@ void main() {
         if (target.MsaaFrame != 0)
         {
             Gl.glBindFramebuffer(READ_FRAMEBUFFER, target.MsaaFrame);
-            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, target.Frame);
-            Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, post?.Frame ?? target.Frame);
+            if (second != 0)
+            {
+                // One target at a time: the color, then the velocity / depth.
+                var buffers = stackalloc uint[] { COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+                var secondOnly = stackalloc uint[] { 0, COLOR_ATTACHMENT1 };
+                Gl.glReadBuffer(COLOR_ATTACHMENT0);
+                Gl.glDrawBuffers(1, buffers);
+                Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+                Gl.glReadBuffer(COLOR_ATTACHMENT1);
+                Gl.glDrawBuffers(2, secondOnly);
+                Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+                Gl.glReadBuffer(COLOR_ATTACHMENT0);
+                Gl.glDrawBuffers(2, buffers);
+            }
+            else
+                Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+        }
+        if (post != null)
+        {
+            Matrix4x4.Invert(viewProj, out var inverse);
+            Shafts? rays = style.LightShafts is { } ls ? Add3d.Shafts.Of(ls, style.Shaders.Lights, style.LightsToWorld, viewProj) : null;
+            PostPasses(post, style.PostChain, style.DepthOfField, style.Shaders, style.Bloom, style.MotionBlur, style.AmbientOcclusion, style.AoRadius, inverse, rays, style.Tone, style.Exposure, target.Frame, style.Samples > 1 && target.Samples <= 1);
         }
         Gl.glBindFramebuffer(FRAMEBUFFER, 0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
@@ -679,76 +1699,825 @@ void main() {
         return target.Image;
     }
 
-    void DrawItem(in RenderItem item, bool outlinePass, bool blendPass)
+    const uint PIXEL_PACK_BUFFER = 0x88EB, STREAM_READ = 0x88E1, SYNC_GPU_COMMANDS_COMPLETE = 0x9117, RGBA32F = 0x8814;
+    const uint ALREADY_SIGNALED = 0x911A, CONDITION_SATISFIED = 0x911C, FRAMEBUFFER_COMPLETE = 0x8CD5, MAP_READ_BIT = 0x0001;
+
+    /// <summary>A pick being read back: what it asked, the fence after its reads, its surfaces by id.</summary>
+    sealed record PickPending(PickRequest Request, nint Fence, List<(int Item, int Node, int Primitive)> Surfaces);
+
+    readonly float[] _pickRead = new float[8];
+
+    /// <summary>The context's 1 x 1 pick target (a float color: points and normals as they are, and a depth); -1 = not made yet.</summary>
+    long _pickTarget = -1;
+
+    /// <summary>The 1 x 1 pick target, made once; 0 where the GL cannot draw into floats (WebGL2 without EXT_color_buffer_float): picks on the CPU.</summary>
+    uint PickTarget()
     {
-        var scene = item.Scene;
-        var gpu = Model(scene);
-        var nodes = scene.Nodes;
-        for (var i = 0; i < nodes.Length; i++)
+        if (_pickTarget >= 0)
+            return (uint)_pickTarget;
+        uint color, depth, fbo;
+        Gl.glGenRenderbuffers(1, &color);
+        Gl.glBindRenderbuffer(RENDERBUFFER, color);
+        Gl.glRenderbufferStorage(RENDERBUFFER, RGBA32F, 1, 1);
+        Gl.glGenRenderbuffers(1, &depth);
+        Gl.glBindRenderbuffer(RENDERBUFFER, depth);
+        Gl.glRenderbufferStorage(RENDERBUFFER, DEPTH_COMPONENT24, 1, 1);
+        Gl.glGenFramebuffers(1, &fbo);
+        Gl.glBindFramebuffer(FRAMEBUFFER, fbo);
+        Gl.glFramebufferRenderbuffer(FRAMEBUFFER, COLOR_ATTACHMENT0, RENDERBUFFER, color);
+        Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, depth);
+        if (Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
         {
-            var node = nodes[i];
-            if (node.Mesh < 0 || node.Mesh >= gpu.Vaos.Length || item.Hidden[i])
-                continue;
-            var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
-            var primitives = scene.Meshes[node.Mesh];
-            var vaos = gpu.Vaos[node.Mesh];
-            var counts = gpu.Counts[node.Mesh];
-            var jointsSet = false;
-            for (var k = 0; k < primitives.Length; k++)
+            Gl.glDeleteFramebuffers(1, &fbo);
+            Gl.glDeleteRenderbuffers(1, &color);
+            Gl.glDeleteRenderbuffers(1, &depth);
+            fbo = 0;
+        }
+        Gl.glBindRenderbuffer(RENDERBUFFER, 0);
+        _pickTarget = fbo;
+        return fbo;
+    }
+
+    /// <summary>The pick's two pixels into <paramref name="read"/> once <paramref name="fence"/> has passed (asked with no timeout: never waits), the fence then deleted.</summary>
+    static bool ReadBack(nint fence, uint buffer, float[] read)
+    {
+        var done = Gl.glClientWaitSync(fence, 0, 0);
+        if (done != ALREADY_SIGNALED && done != CONDITION_SATISFIED)
+            return false;
+        Gl.glDeleteSync(fence);
+        Gl.glBindBuffer(PIXEL_PACK_BUFFER, buffer);
+        fixed (float* to = read)
+        {
+#if BROWSER
+            Gl.glGetBufferSubData(PIXEL_PACK_BUFFER, 0, 32, to);
+#else
+            var at = (float*)Gl.glMapBufferRange(PIXEL_PACK_BUFFER, 0, 32, MAP_READ_BIT);
+            if (at != null)
             {
-                var p = primitives[k];
-                var materialIndex = p.Material;
-                var material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
-                var changed = materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
-                if (changed.Hidden || (material?.Blend ?? false) != blendPass)
-                    continue;
-                if (!jointsSet)
-                {
-                    // A skinned mesh is placed by its joints only (glTF ignores its node's transform); the object's
-                    // place is in the joints' world matrices.
-                    jointsSet = true;
-                    var model = skinned ? Matrix4x4.Identity : item.Pose[i];
-                    if (skinned)
+                for (var i = 0; i < 8; i++)
+                    to[i] = at[i];
+                Gl.glUnmapBuffer(PIXEL_PACK_BUFFER);
+            }
+#endif
+        }
+        Gl.glBindBuffer(PIXEL_PACK_BUFFER, 0);
+        return true;
+    }
+
+    /// <summary>The shadow maps a program reads (units <see cref="ShadowUnit"/> and after); none = no shadows.</summary>
+    void ShadowUniforms(in Uniforms u, Shadows3D shadows)
+    {
+        var n = shadows?.Casters.Length ?? 0;
+        Gl.glUniform1i(u.ShadowCount, n);
+        Gl.glUniform1i(u.Shadow0, (int)ShadowUnit);
+        Gl.glUniform1i(u.Shadow1, (int)ShadowUnit + 1);
+        if (n == 0)
+            return;
+        for (var k = 0; k < n; k++)
+        {
+            _shadowVp[k] = shadows.Casters[k].ViewProj;
+            _shadowLight[k] = shadows.Casters[k].Light;
+            _shadowBias[k] = shadows.Casters[k].Bias;
+        }
+        fixed (Matrix4x4* vp = _shadowVp)
+            Gl.glUniformMatrix4fv(u.ShadowVp, n, 0, (float*)vp);
+        fixed (int* light = _shadowLight)
+            Gl.glUniform1iv(u.ShadowLight, n, light);
+        fixed (float* bias = _shadowBias)
+            Gl.glUniform1fv(u.ShadowBias, n, bias);
+        Gl.glUniform1f(u.ShadowSoft, shadows.Soft);
+    }
+
+    /// <summary>Writes what the slots read: the standard inputs, the app's uniforms, the children's units.</summary>
+    static void SlotInputs(Program3D p, ShaderInputs shaders, Vector2 imageSize, uint units, bool skyOff = false)
+    {
+        if (shaders == null)
+            return;
+        var size = shaders.Size;
+        Gl.glUniform2f(p.Size, size.X, size.Y);
+        Gl.glUniform1f(p.Time, shaders.Time);
+        Gl.glUniform2f(p.Resolution, size.X, size.Y);
+        Gl.glUniform2f(p.ImageResolution, imageSize.X, imageSize.Y);
+        Gl.glUniform2f(p.Offset, 0, 0);
+        foreach (var (name, at, n, ints, length) in p.Values)
+        {
+            float[] v = null;
+            foreach (var (uname, values) in shaders.Uniforms)
+                if (uname == name)
+                    v = values;
+            if (v == null)
+                continue;
+            if (skyOff && name is "iSkyTop" or "iSkyBottom")
+                v = new float[v.Length];
+            var per = n < 0 ? n * n : n;
+            var count = Math.Min(v.Length / per, length);
+            if (count == 0)
+                continue;
+            if (ints)
+            {
+                var iv = new int[v.Length];
+                for (var i = 0; i < v.Length; i++)
+                    iv[i] = (int)v[i];
+                fixed (int* pi = iv)
+                    switch (n)
                     {
-                        var n = scene.JointMatrices(node.Skin, item.Pose, _joints);
-                        fixed (Matrix4x4* j = _joints)
-                            Gl.glUniformMatrix4fv(_u.Joints, n, 0, (float*)j);
+                        case 1: Gl.glUniform1iv(at, count, pi); break;
+                        case 2: Gl.glUniform2iv(at, count, pi); break;
+                        case 3: Gl.glUniform3iv(at, count, pi); break;
+                        default: Gl.glUniform4iv(at, count, pi); break;
                     }
-                    Gl.glUniformMatrix4fv(_u.Model, 1, 0, (float*)&model);
-                }
-                var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
-                // An image put on the material from code, else the file's own.
-                var texture = changed.Image != null ? ImageTexture(changed.Image.Pixels)
-                    : material != null && material.Texture >= 0 && material.Texture < gpu.Textures.Length ? gpu.Textures[material.Texture] : 0u;
-                // GL state set only when it changes: a crowd of one model repeats the same state per object.
-                var cull = !((material?.DoubleSided ?? false) && !outlinePass);
-                if (_state.Cull != (cull ? 1 : 2))
+                continue;
+            }
+            fixed (float* pf = v)
+                switch (n)
                 {
-                    if (cull)
-                        Gl.glEnable(CULL_FACE);
+                    case 1: Gl.glUniform1fv(at, count, pf); break;
+                    case 2: Gl.glUniform2fv(at, count, pf); break;
+                    case 3: Gl.glUniform3fv(at, count, pf); break;
+                    case 4: Gl.glUniform4fv(at, count, pf); break;
+                    case -2: Gl.glUniformMatrix2fv(at, count, 0, pf); break;
+                    case -3: Gl.glUniformMatrix3fv(at, count, 0, pf); break;
+                    default: Gl.glUniformMatrix4fv(at, count, 0, pf); break;
+                }
+        }
+        foreach (var (name, at) in p.Children)
+        {
+            // iMaterialImage: the surface's own texture, bound per surface on the unit after the empty one.
+            var unit = units;
+            if (name == "iMaterialImage")
+                unit = units + 1;
+            else
+                for (var k = 0; k < units; k++)
+                    if (shaders.Images[k].Name == name)
+                        unit = (uint)k;
+            Gl.glUniform1i(at, 1 + (int)unit);
+        }
+    }
+
+    /// <summary>
+    /// One draw of every item through one view: Kind 0 = the frame, 1-2 = a pick (one pixel, see the fragment shader's
+    /// pick block), 3 = a shadow map (opaque surfaces only, depth).
+    /// </summary>
+    sealed class Pass
+    {
+        readonly Renderer3D _r;
+        readonly RenderStyle _style;
+        readonly Matrix4x4 _viewProj;
+        readonly Frustum3D _frustum;
+        public readonly Vector4 Eye;
+        readonly int _w, _h;
+        readonly uint _units;
+        readonly Vector2 _imageSize;
+        readonly Program3D _base;
+        readonly Slots _slots;
+        readonly int _run;
+        public int Kind;
+        /// <summary>This pass draws the velocity image too: the camera's pass with motion blur on.</summary>
+        bool _velocity => Kind == 0 && _style.Velocity;
+        /// <summary>What opaque surfaces of this pass write into the second target (<see cref="RenderStyle.SecondOut"/>).</summary>
+        int _second => Kind == 0 ? _style.SecondOut : 0;
+        /// <summary>A pick's surfaces (Kind 1): item, node and primitive by their id, counted from 1.</summary>
+        public List<(int Item, int Node, int Primitive)> Surfaces;
+        /// <summary>The mirror floor's pass: the view mirrored across the floor; null = any other pass.</summary>
+        public Mirror? Mirror;
+        Program3D _current;
+        bool _outlinePass;
+        /// <summary>The camera of the frame before (mirrored in the mirror's pass); this frame's without one.</summary>
+        Matrix4x4 CameraBefore => _style.Before is { } b ? (Mirror is { } m ? m.Matrix * b : b) : _viewProj;
+        /// <summary>This pass draws some surfaces instanced (<see cref="Renderer3D._batch"/>).</summary>
+        bool _batched;
+
+        public Pass(Renderer3D r, in RenderStyle style, in Matrix4x4 viewProj, Vector4 eye, int w, int h, uint units, Vector2 imageSize, Program3D baseProgram, Slots slots)
+        {
+            _r = r;
+            _style = style;
+            _viewProj = viewProj;
+            _frustum = new Frustum3D(viewProj);
+            Eye = eye;
+            _w = w;
+            _h = h;
+            _units = units;
+            _imageSize = imageSize;
+            _base = baseProgram;
+            _slots = slots;
+            _run = ++r._run;
+        }
+
+        /// <summary>
+        /// Puts a program in use: what it reads for the whole pass the first time (a program keeps its uniforms), the
+        /// pass's own values each time.
+        /// </summary>
+        /// <summary>The level of detail a surface draws in this pass (0 = in full): none in a pick, one simpler in a shadow map.</summary>
+        int LevelOf(in RenderItem item, int node, Primitive3D p, int prim, bool skinned, GpuModel gpu, int mesh)
+        {
+            if (Kind is 1 or 2 || skinned)
+                return 0;
+            var level = Lod3D.Of(item, node, p, prim, _r._frameVp, _r._frameW, _r._frameH, Kind == 3);
+            if (level <= 0)
+                return 0;
+            if (gpu.Lods[mesh][prim] == null)
+            {
+                // Uploading indices unbinds the current VAO.
+                RestoreElements();
+                _vao = 0;
+            }
+            return LodOf(gpu, mesh, prim, p) != null ? level : 0;
+        }
+
+        public RenderTarget GlassTarget;
+        public uint SourceFrame;
+        // Resolve opaque color once per view. Keep depth, viewport and draw attachments intact.
+        void CopyBehind()
+        {
+            Gl.glActiveTexture(TEXTURE0 + ChildUnits);
+            Gl.glBindSampler(ChildUnits, 0);
+            if (GlassTarget.Behind is not Level dst)
+            {
+                dst = FloatLevel(_w, _h, GlassTarget.Hdr ? RGBA16F : RGBA8, RGBA);
+                GlassTarget.Behind = dst;
+                GlassTarget.BehindHdr = GlassTarget.Hdr;
+            }
+            Gl.glBindFramebuffer(READ_FRAMEBUFFER, SourceFrame);
+            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, dst.Frame);
+            Gl.glBlitFramebuffer(0,0,_w,_h,0,0,_w,_h,COLOR_BUFFER_BIT,NEAREST);
+            Gl.glBindFramebuffer(FRAMEBUFFER, SourceFrame);
+            Gl.glBindTexture(TEXTURE_2D, dst.Texture);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR_MIPMAP_LINEAR);
+            Gl.glGenerateMipmap(TEXTURE_2D);
+            Gl.glActiveTexture(TEXTURE0);
+        }
+
+        void Use(Program3D p)
+        {
+            _current = p;
+            var u = p.U;
+            Gl.glUseProgram(p.Id);
+            Gl.glUniform1i(u.Pick, Kind);
+            Gl.glUniform1i(u.OutlinePass, _outlinePass ? 1 : 0);
+            Gl.glUniform1f(u.Outline, _outlinePass ? _style.Outline : 0);
+            _r._state.Texture = 0;
+            if (p.Primed == _run)
+                return;
+            p.Primed = _run;
+            var vp = _viewProj;
+            Gl.glUniformMatrix4fv(u.ViewProj, 1, 0, (float*)&vp);
+            Gl.glUniformMatrix4fv(u.TransmitVp, 1, 0, (float*)&vp);
+            Gl.glUniform1i(u.TransmitMap, GlassTarget == null ? 0 : (int)ChildUnits);
+            var light = Light;
+            Gl.glUniform3fv(u.Light, 1, (float*)&light);
+            var eye = Eye;
+            Gl.glUniform4fv(u.Eye, 1, (float*)&eye);
+            Gl.glUniform1i(u.Texture, 0);
+            Gl.glUniform1i(u.JointRows, (int)JointUnit);
+            Gl.glUniform1i(u.NormalMap, (int)MapUnit);
+            Gl.glUniform1i(u.MrMap, (int)MapUnit + 1);
+            Gl.glUniform1i(u.EmissiveMap, (int)MapUnit + 2);
+            Gl.glUniform1i(u.OcclusionMap, (int)MapUnit + 3);
+            Gl.glUniform1i(u.Look, (int)_style.Look);
+            Gl.glUniform1i(u.Tone, _style.Tone == ToneMapping.AcesFilmic ? 1 : 0);
+            Gl.glUniform1f(u.Exposure, _style.Exposure);
+            // With bloom: light out as it is (linear, brighter than white kept), the last pass tone maps it.
+            Gl.glUniform1i(u.Hdr, _style.Hdr ? 1 : 0);
+            // Without a second target no surface writes into it (with it: per node, DrawItem).
+            if (_second == 0)
+                Gl.glUniform1i(u.Velocity, 0);
+            var mirror = Mirror is { } mf ? mf.Plane : Vector4.Zero;
+            Gl.glUniform4fv(u.Mirror, 1, (float*)&mirror);
+            var fade = Mirror?.Fade ?? Vector2.Zero;
+            Gl.glUniform2f(u.MirrorFade, fade.X, fade.Y);
+            var fog = _style.Fog;
+            var c = fog.Color;
+            var color = c == null ? Vector3.Zero : new Vector3(MathF.Pow(c.Red, 2.2f), MathF.Pow(c.Green, 2.2f), MathF.Pow(c.Blue, 2.2f));
+            Gl.glUniform1i(u.Fog, (int)fog.Kind);
+            Gl.glUniform3fv(u.FogColor, 1, (float*)&color);
+            if (fog.Kind == FogKind.Linear)
+                Gl.glUniform2f(u.FogRange, fog.Near, fog.Far);
+            else
+                Gl.glUniform2f(u.FogRange, fog.Density, 0);
+            Gl.glUniform2f(u.Viewport, _w, _h);
+            var outlineColor = _style.OutlineColor;
+            Gl.glUniform4fv(u.OutlineColor, 1, (float*)&outlineColor);
+            _r.ShadowUniforms(u, Kind == 0 ? _style.Shadows : null);
+            // An environment lights from all around in place of the lights' sky.
+            var env = _style.Env;
+            Gl.glUniform1i(u.Env, (int)EnvUnit);
+            Gl.glUniform1i(u.EnvRough, (int)EnvRoughUnit);
+            Gl.glUniform1i(u.EnvOn, env != null ? 1 : 0);
+            if (env != null)
+            {
+                fixed (float* sh = env.Sh)
+                    Gl.glUniform4fv(u.EnvSh, 9, sh);
+                var look = env.Look(_style.Environment.Value);
+                Gl.glUniform4fv(u.EnvLook, 1, (float*)&look);
+            }
+            SlotInputs(p, _style.Shaders, _imageSize, _units, env != null);
+        }
+
+        public void Run(RenderItem[] items, int count)
+        {
+            // The outline first (back faces pushed out), then opaque, then blended, each in tree order; a shadow map:
+            // what blocks the light, opaque surfaces only.
+            _vao = 0;
+            _mapsModel = null;
+            var first = Kind == 0 && _style.Outline > 0 ? 0 : 1;
+            var last = Kind == 3 ? 1 : 2;
+            for (var pass = first; pass <= last; pass++)
+            {
+                _outlinePass = pass == 0;
+                var blendPass = pass == 2;
+                _current = null;
+                Gl.glCullFace(_outlinePass ? FRONT : BACK);
+                if (blendPass && GlassTarget != null) CopyBehind();
+                if (blendPass && Kind == 0)
+                {
+                    Gl.glEnable(BLEND);
+                    Gl.glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA);
+                    Gl.glDepthMask(0);
+                }
+                // Equal surfaces of several objects: one instanced draw, led by the first of them.
+                _batched = !NoInstancing && !_style.DisableAutoInstance && !(_outlinePass && _style.OutlineTarget != null) && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
+                for (var o = 0; o < count; o++)
+                    // Snow and rain are never picked (a tap goes through them) and cast no shadow.
+                    if ((!_batched || !_r._followers[o]) && (Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
+                        DrawItem(o, items[o], blendPass);
+                RestoreElements();
+            }
+            Gl.glDisable(BLEND);
+            Gl.glDepthMask(1);
+        }
+
+        /// <summary>The program a surface draws with and its cut, as the draw loop picks them.</summary>
+        Program3D ProgramOf(in RenderItem item, Primitive3D p, bool skinned, out Material3D material, out MaterialOverride changed, out float cut)
+        {
+            var r = _r;
+            var scene = item.Scene;
+            var materialIndex = p.Material;
+            material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
+            changed = item.Materials != null && materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
+            var program = _base;
+            var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? _slots.With(changed.Shaders) : _slots;
+            cut = Shaders3D.CutOf(material, changed, scene, keyed);
+            if (cut > 0)
+                keyed = keyed.WithCut(true);
+            var skinVariant = skinned && p.Joints.Length > 0;
+            keyed = keyed.Variant(skinVariant, _slots.Shadows, _slots.ShadowGrid);
+            if (p.TargetCount > 0)
+            {
+                var morph = r.MorphProgram(keyed, r._mirrorScene);
+                if (morph.Error == null) return morph;
+            }
+            if (keyed != _slots)
+            {
+                // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
+                if (!ReferenceEquals(keyed, _lastSlots))
+                {
+                    _lastSlots = keyed;
+                    _lastProgram = r.Get(keyed, r._mirrorScene);
+                    if (_lastProgram.Error != null)
+                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows, _slots.ShadowGrid), r._mirrorScene);
+                }
+                program = _lastProgram;
+            }
+            return program;
+        }
+
+        Slots _lastSlots;
+        Program3D _lastProgram;
+
+        /// <summary>
+        /// Groups the opaque surfaces of this pass that can draw in one call (same skips as <see cref="DrawItem"/>),
+        /// fills the instance buffer and the joint rows texture (bound on <see cref="JointUnit"/>); true when some are.
+        /// </summary>
+        bool Batch(RenderItem[] items, int count)
+        {
+            var r = _r;
+            r._batch.Clear();
+            r._groupOf.Clear();
+            if (r._followers.Length < count)
+                r._followers = new bool[count];
+            else
+                Array.Clear(r._followers, 0, count);
+            var groups = 0;
+            for (var o = 0; o < count; o++)
+            {
+                ref readonly var item = ref items[o];
+                if (item.Batch != null || Kind != 0 && item.Key == Particles3D.Key || Kind == 3 && item.Blob)
+                    continue;
+                var scene = item.Scene;
+                var gpu = r.Model(scene);
+                var kept = Frustum3D.Kept(item, _slots);
+                for (var i = 0; i < scene.Nodes.Length; i++)
+                {
+                    var node = scene.Nodes[i];
+                    if (node.Mesh < 0 || node.Mesh >= gpu.Vaos.Length || item.Hidden[i])
+                        continue;
+                    var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
+                    var primitives = scene.Meshes[node.Mesh];
+                    for (var k = 0; k < primitives.Length; k++)
+                    {
+                        var p = primitives[k];
+                        var program = ProgramOf(item, p, skinned, out var material, out var changed, out var cut);
+                        if (p.TargetCount > 0 || p.Colors != null || p.NormalMetalUvs != null || changed.Hidden || (material?.Blend ?? false) || program.Blend || (changed.Transmission ?? material?.Transmission ?? default).X > 0)
+                            continue;
+                        if (!kept && p.TargetCount == 0 && !_frustum.MayShow(item, i, p, Kind == 3))
+                            continue;
+                        var f = item.Field;
+                        var color = SurfaceColor(material, changed);
+                        var level = LevelOf(item, i, p, k, skinned, gpu, node.Mesh);
+                        // On ANGLE (Direct3D) an instanced draw of a dense mesh costs more than the same copies drawn one at
+                        // a time (Intel Arc, 5000 barrels of 9000 indices: 22 vs 60 fps; at 1700 indices instanced holds 60).
+                        if (r.AngleD3d && (level > 0 ? LodOf(gpu, node.Mesh, k, p).Counts[level - 1] : gpu.Counts[node.Mesh][k]) > AngleBatchMax)
+                            continue;
+                        var key = new BatchKey(scene, node.Mesh, k, level, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Clearcoat, changed.Anisotropy, changed.Image,
+                            program.U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
+                            new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
+                        var g = r.GroupOf(key, ref groups, out var added);
+                        if (added)
+                        {
+                            if (g == r._groups.Count)
+                                r._groups.Add(new List<(int, int, int, Vector4)>());
+                            r._groups[g].Clear();
+                        }
+                        r._groups[g].Add((o, i, k, color));
+                    }
+                }
+            }
+            var copies = 0;
+            for (var g = 0; g < groups; g++)
+                if (r._groups[g].Count >= 2)
+                    copies += r._groups[g].Count;
+            if (copies == 0)
+                return false;
+            if (r._instances.Length < copies * InstanceFloats)
+                r._instances = new float[Math.Max(copies, r._instances.Length / InstanceFloats * 2) * InstanceFloats];
+            var at = 0;
+            var camera = CameraBefore;
+            for (var g = 0; g < groups; g++)
+            {
+                var group = r._groups[g];
+                if (group.Count < 2)
+                    continue;
+                var start = at / InstanceFloats;
+                for (var c = 0; c < group.Count; c++)
+                {
+                    var (o, i, k, color) = group[c];
+                    ref readonly var item = ref items[o];
+                    var scene = item.Scene;
+                    var node = scene.Nodes[i];
+                    var p = scene.Meshes[node.Mesh][k];
+                    var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
+                    // As the draw loop: a skinned mesh is placed by its joints, its blur is the camera's.
+                    var model = skinned ? Matrix4x4.Identity : item.Pose[i];
+                    Matrix4x4 before;
+                    if (!_velocity)
+                        before = Matrix4x4.Identity;
+                    else if (skinned)
+                        before = camera;
+                    else if (item.Before != null && i < item.Before.Length)
+                        Math3D.Multiply(in item.Before[i], in camera, out before);
                     else
-                        Gl.glDisable(CULL_FACE);
-                    _state.Cull = cull ? 1 : 2;
+                        Math3D.Multiply(in model, in _viewProj, out before);
+                    if (skinned && p.Joints.Length > 0)
+                    {
+                        if (!r._jointAt.TryGetValue(JointKey(o, node.Skin), out var row))
+                        {
+                            row = r._jointFloats / 16;
+                            scene.OverJoints(node.Skin, MaxJoints);
+                            var n = scene.JointMatrices(node.Skin, item.Pose, r._joints);
+                            if (r._jointData.Length < r._jointFloats + n * 16)
+                                Array.Resize(ref r._jointData, Math.Max(r._jointData.Length * 2, r._jointFloats + n * 16));
+                            MemoryMarshal.Cast<Matrix4x4, float>(r._joints.AsSpan(0, n)).CopyTo(r._jointData.AsSpan(r._jointFloats));
+                            r._jointFloats += n * 16;
+                            r._jointAt[JointKey(o, node.Skin)] = row;
+                        }
+                        // The first value of an identity matrix carries where its joints start.
+                        model.M11 = row;
+                    }
+                    if (c != 0 && scene.Nodes.Length == 1 && scene.Meshes[node.Mesh].Length == 1)
+                        r._followers[o] = true;
+                    else
+                        r._batch[SurfaceKey(o, i, k)] = (start, c == 0 ? group.Count : 0);
+                    ref readonly var f = ref item.Field;
+                    // GL reads the matrices by columns: the rows of GL's matrix are System.Numerics' columns. Written
+                    // value by value: spans and copies cost more than the values on the WebAssembly interpreter.
+                    var d = r._instances;
+                    d[at] = model.M11; d[at + 1] = model.M21; d[at + 2] = model.M31; d[at + 3] = model.M41;
+                    d[at + 4] = model.M12; d[at + 5] = model.M22; d[at + 6] = model.M32; d[at + 7] = model.M42;
+                    d[at + 8] = model.M13; d[at + 9] = model.M23; d[at + 10] = model.M33; d[at + 11] = model.M43;
+                    d[at + 12] = color.X; d[at + 13] = color.Y; d[at + 14] = color.Z; d[at + 15] = color.W;
+                    d[at + 16] = f.M41; d[at + 17] = f.M42; d[at + 18] = f.M43; d[at + 19] = f.M44;
+                    d[at + 20] = before.M11; d[at + 21] = before.M12; d[at + 22] = before.M13; d[at + 23] = before.M14;
+                    d[at + 24] = before.M21; d[at + 25] = before.M22; d[at + 26] = before.M23; d[at + 27] = before.M24;
+                    d[at + 28] = before.M31; d[at + 29] = before.M32; d[at + 30] = before.M33; d[at + 31] = before.M34;
+                    d[at + 32] = before.M41; d[at + 33] = before.M42; d[at + 34] = before.M43; d[at + 35] = before.M44;
+                    at += InstanceFloats;
                 }
-                Gl.glUniform4fv(_u.Color, 1, (float*)&color);
-                Gl.glUniform1f(_u.Roughness, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
-                if (_state.Texture != texture + 1)
+            }
+            // ponytail: more joints than one texture of JointRowsMax rows holds draws one at a time.
+            if (r._jointFloats / 4 > JointRow * JointRowsMax)
+            {
+                r._batch.Clear();
+                return false;
+            }
+            if (r._instanceBuffer == 0)
+            {
+                uint id;
+                Gl.glGenBuffers(1, &id);
+                r._instanceBuffer = id;
+            }
+            Gl.glBindBuffer(ARRAY_BUFFER, r._instanceBuffer);
+            fixed (float* d = r._instances)
+                Gl.glBufferData(ARRAY_BUFFER, at * 4, d, STREAM_DRAW);
+            Gl.glBindBuffer(ARRAY_BUFFER, 0);
+            if (r._jointSent < r._jointFloats)
+            {
+                var need = (r._jointFloats / 4 + JointRow - 1) / JointRow;
+                if (r._jointData.Length < need * JointRow * 4)
+                    Array.Resize(ref r._jointData, need * JointRow * 4);
+                if (r._jointTexture == 0)
                 {
-                    Gl.glUniform1i(_u.Textured, texture != 0 ? 1 : 0);
-                    Gl.glBindTexture(TEXTURE_2D, texture);
-                    _state.Texture = texture + 1;
+                    uint id;
+                    Gl.glGenTextures(1, &id);
+                    r._jointTexture = id;
                 }
-                var skin = skinned && p.Joints.Length > 0 ? 1 : 2;
-                if (_state.Skinned != skin)
+                Gl.glActiveTexture(TEXTURE0 + JointUnit);
+                Gl.glBindTexture(TEXTURE_2D, r._jointTexture);
+                if (need > r._jointHeight)
                 {
-                    Gl.glUniform1i(_u.Skinned, skin == 1 ? 1 : 0);
-                    _state.Skinned = skin;
+                    r._jointHeight = Math.Min((int)BitOperations.RoundUpToPowerOf2((uint)need), JointRowsMax);
+                    Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA32F, JointRow, r._jointHeight, 0, RGBA, FLOAT, null);
+                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)NEAREST);
+                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
                 }
-                Gl.glBindVertexArray(vaos[k]);
-                Gl.glDrawElements(TRIANGLES, counts[k], UNSIGNED_INT, 0);
+                fixed (float* j = r._jointData)
+                    Gl.glTexSubImage2D(TEXTURE_2D, 0, 0, 0, JointRow, need, RGBA, FLOAT, j);
+                r._jointSent = r._jointFloats;
+            }
+            if (r._jointTexture != 0)
+            {
+                Gl.glActiveTexture(TEXTURE0 + JointUnit);
+                // A sampler object's filtering would leave a float texture incomplete: texelFetch reads it as is.
+                Gl.glBindSampler(JointUnit, 0);
+                Gl.glBindTexture(TEXTURE_2D, r._jointTexture);
+            }
+            Gl.glActiveTexture(TEXTURE0);
+            return true;
+        }
+
+        static Vector4 SurfaceColor(Material3D material, in MaterialOverride changed) =>
+            changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
+
+        // Keep consecutive draws of one primitive on the same VAO and index buffer.
+        uint _vao, _lodBuffer, _originalElements;
+        GpuModel _mapsModel;
+        Material3D _mapsMaterial;
+        int _maps;
+
+        void RestoreElements()
+        {
+            if (_lodBuffer != 0)
+            {
+                Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, _originalElements);
+                _lodBuffer = 0;
+            }
+        }
+
+        void DrawItem(int o, in RenderItem item, bool blendPass)
+        {
+            var r = _r;
+            var scene = item.Scene;
+            var gpu = r.Model(scene);
+            var nodes = scene.Nodes;
+            // Surfaces outside the pass's frustum are not drawn.
+            var kept = Frustum3D.Kept(item, _slots);
+            for (var i = 0; i < nodes.Length; i++)
+            {
+                var node = nodes[i];
+                if (node.Mesh < 0 || node.Mesh >= gpu.Vaos.Length || item.Hidden[i] || _outlinePass && !_style.Outlines(item.Key, i))
+                    continue;
+                var skinned = node.Skin >= 0 && node.Skin < scene.Skins.Length;
+                var primitives = scene.Meshes[node.Mesh];
+                var vaos = gpu.Vaos[node.Mesh];
+                var counts = gpu.Counts[node.Mesh];
+                // The joints are posed once per node, at its first surface drawn in this pass (none in a pass that
+                // draws none of it, as the blended pass of an opaque crowd).
+                var jointCount = -1;
+                // The node's matrices go to the program of its first surface (again when a surface after it takes another program).
+                Program3D nodeSet = null;
+                for (var k = 0; k < primitives.Length; k++)
+                {
+                    var p = primitives[k];
+                    var materialIndex = p.Material;
+                    var program = ProgramOf(item, p, skinned, out var material, out var changed, out var cut);
+                    var trans = changed.Transmission ?? material?.Transmission ?? default;
+                    var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
+                    if (changed.Hidden || blend != blendPass)
+                        continue;
+                    if (!kept && p.TargetCount == 0 && !_frustum.MayShow(item, i, p, Kind == 3))
+                        continue;
+                    // Drawn by its group's leader.
+                    (int Start, int Count) lead = default;
+                    var instanced = _batched && r._batch.TryGetValue(SurfaceKey(o, i, k), out lead);
+                    if (item.Batch is { } batch)
+                    {
+                        if (Kind is 1 or 2) continue;
+                        instanced = true;
+                        lead = (0, batch.Count);
+                    }
+                    if (instanced && lead.Count == 0)
+                        continue;
+                    if (!instanced && program.Single != null)
+                        program = program.Single;
+                    if (_current != program)
+                    {
+                        Use(program);
+                        nodeSet = null;
+                    }
+                    var u = program.U;
+                    if (nodeSet != program)
+                    {
+                        // A skinned mesh is placed by its joints only (glTF ignores its node's transform); the object's
+                        // place is in the joints' world matrices.
+                        nodeSet = program;
+                        var model = skinned ? Matrix4x4.Identity : item.Pose[i];
+                        if (skinned && jointCount < 0)
+                        {
+                            scene.OverJoints(node.Skin, GlJoints());
+                            jointCount = scene.JointMatrices(node.Skin, item.Pose, r._joints);
+                        }
+                        if (skinned)
+                            fixed (Matrix4x4* j = r._joints)
+                                Gl.glUniformMatrix4fv(u.Joints, Math.Min(jointCount, GlJoints()), 0, (float*)j);
+                        if (item.Batch != null)
+                            model = item.Batch.Parameters;
+                        Gl.glUniformMatrix4fv(u.Model, 1, 0, (float*)&model);
+                        if (_velocity)
+                        {
+                            // Where the node was the frame before: its camera, its matrix then (a skinned mesh: the
+                            // camera's move only; a new object: where it is now, no blur).
+                            var camera = CameraBefore;
+                            var before = skinned ? camera
+                                : item.Before != null && i < item.Before.Length ? item.Before[i] * camera
+                                : model * _viewProj;
+                            Gl.glUniformMatrix4fv(u.Before, 1, 0, (float*)&before);
+                        }
+                        // Blended surfaces leave the move and depth of what is under them.
+                        if (_second != 0)
+                            Gl.glUniform1i(u.Velocity, blendPass ? 0 : _second);
+                        if (u.Mouse >= 0 && item.Mouse != program.LastMouse)
+                        {
+                            var mouse = item.Mouse;
+                            program.LastMouse = mouse;
+                            Gl.glUniform4fv(u.Mouse, 1, (float*)&mouse);
+                        }
+                        if (u.Field >= 0 && item.Field != program.LastField)
+                        {
+                            var field = item.Field;
+                            program.LastField = field;
+                            Gl.glUniformMatrix4fv(u.Field, 1, 0, (float*)&field);
+                        }
+                    }
+                    var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
+                    // An image put on the material from code, else the file's own.
+                    var image = changed.Image?.Pixels ?? (material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture] : null);
+                    var texture = changed.Image != null ? r.ImageTexture(changed.Image.Pixels)
+                        : material != null && material.Texture >= 0 && material.Texture < gpu.Textures.Length ? gpu.Textures[material.Texture] : 0u;
+                    // GL state set only when it changes: a crowd of one model repeats the same state per object.
+                    var cull = !((material?.DoubleSided ?? false) && !_outlinePass);
+                    if (r._state.Cull != (cull ? 1 : 2))
+                    {
+                        if (cull)
+                            Gl.glEnable(CULL_FACE);
+                        else
+                            Gl.glDisable(CULL_FACE);
+                        r._state.Cull = cull ? 1 : 2;
+                    }
+                    Uniform(u.Color, ref program.LastColor, color);
+                    Uniform(u.Transmission, ref program.LastTransmission, GlassTarget != null && blendPass ? trans : default);
+                    var coat = changed.Clearcoat ?? material?.Clearcoat ?? default;
+                    if (u.Coat >= 0 && program.LastCoat != coat)
+                    {
+                        Gl.glUniform2f(u.Coat, coat.X, coat.Y);
+                        program.LastCoat = coat;
+                    }
+                    var brush = changed.Anisotropy ?? material?.Anisotropy ?? default;
+                    if (u.Aniso >= 0 && program.LastAniso != brush)
+                    {
+                        Vector3 direction = new(brush.X, MathF.Cos(brush.Y), MathF.Sin(brush.Y));
+                        Gl.glUniform3fv(u.Aniso, 1, (float*)&direction);
+                        program.LastAniso = brush;
+                    }
+                    Uniform(u.Rough, ref program.LastRough, changed.HasRoughness ? changed.Roughness : material?.Roughness ?? 1);
+                    Uniform(u.Cut, ref program.LastCut, cut);
+                    Uniform(u.Material, ref program.LastMaterial, materialIndex);
+                    if (u.MaterialImage >= 0)
+                    {
+                        // The material's base texture, else a 1 x 1 of its color (sRGB, as images are).
+                        var own = texture != 0 ? texture : r.ColorTexture(color);
+                        if (u.MaterialImageResolution >= 0)
+                            Gl.glUniform2f(u.MaterialImageResolution, image?.Width ?? 1, image?.Height ?? 1);
+                        Gl.glActiveTexture(TEXTURE0 + 2 + _units);
+                        Gl.glBindSampler(2 + _units, r._childSampler);
+                        Gl.glBindTexture(TEXTURE_2D, own);
+                        Gl.glActiveTexture(TEXTURE0);
+                    }
+                    var maps = 0;
+                    if (Kind == 0 && material != null && ReferenceEquals(_mapsModel, gpu) && ReferenceEquals(_mapsMaterial, material))
+                        maps = _maps;
+                    else if (Kind == 0 && material != null)
+                    {
+                        int Map(uint unit, int imageIndex)
+                        {
+                            if (imageIndex < 0 || imageIndex >= gpu.Textures.Length)
+                                return 0;
+                            Gl.glActiveTexture(TEXTURE0 + MapUnit + unit);
+                            Gl.glBindTexture(TEXTURE_2D, gpu.Textures[imageIndex]);
+                            return 1 << (int)unit;
+                        }
+                        maps = Map(0, material.NormalMap) | Map(1, material.MetalRoughMap) | Map(2, material.EmissiveMap) | Map(3, material.OcclusionMap) | (material.Unlit ? 16 : 0);
+                        _mapsModel = gpu;
+                        _mapsMaterial = material;
+                        _maps = maps;
+                        if (maps != 0)
+                            Gl.glActiveTexture(TEXTURE0);
+                    }
+                    Uniform(u.Maps, ref program.LastMaps, p.NormalMetalUvs != null ? maps | 32 : maps);
+                    Uniform(u.NormalScale, ref program.LastNormalScale, material?.NormalScale ?? 1);
+                    Uniform(u.Metal, ref program.LastMetal, material?.Metallic ?? 0);
+                    Uniform(u.Emissive, ref program.LastEmissive, material?.Emissive ?? Vector3.Zero);
+                    Uniform(u.OcclusionStrength, ref program.LastOcclusion, material?.OcclusionStrength ?? 1);
+                    if (r._state.Texture != texture + 1)
+                    {
+                        Gl.glUniform1i(u.Textured, texture != 0 ? 1 : 0);
+                        Gl.glBindTexture(TEXTURE_2D, texture);
+                        r._state.Texture = texture + 1;
+                    }
+                    if (Kind == 1)
+                    {
+                        Surfaces.Add((item.Key, i, k));
+                        Gl.glUniform1f(u.PickId, Surfaces.Count);
+                    }
+                    if (p.TargetCount > 0 && u.MorphCount >= 0)
+                    {
+                        Gl.glUniform1i(u.MorphCount, p.TargetCount);
+                        Gl.glUniform1i(u.MorphData, (int)MorphUnit);
+                        Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+                        Gl.glBindSampler(MorphUnit, 0);
+                        Gl.glBindTexture(TEXTURE_2D, gpu.Morph[p]);
+                        Gl.glActiveTexture(TEXTURE0);
+                        var weights = item.Morph == null ? node.Rest.Morph : item.Morph[i];
+                        Gl.glUniform1fv(u.MorphWeights, p.TargetCount, (float*)&weights);
+                    }
+                    var level = LevelOf(item, i, p, k, skinned, gpu, node.Mesh);
+                    var lod = level > 0 ? gpu.Lods[node.Mesh][k] : null;
+                    var indexCount = lod != null ? lod.Counts[level - 1] : counts[k];
+                    var indexAt = lod != null ? lod.Offsets[level - 1] : 0;
+                    if (_vao != vaos[k])
+                    {
+                        RestoreElements();
+                        _vao = vaos[k];
+                        Gl.glBindVertexArray(_vao);
+                        _originalElements = gpu.Elements[node.Mesh][k];
+                    }
+                    var elements = lod?.Buffer ?? 0;
+                    if (_lodBuffer != elements)
+                    {
+                        _lodBuffer = elements;
+                        Gl.glBindBuffer(ELEMENT_ARRAY_BUFFER, _lodBuffer != 0 ? _lodBuffer : _originalElements);
+                    }
+                    if (instanced)
+                    {
+                        // Per copy: its matrix's 3 rows, its color, its field place and (motion blur only) its
+                        // matrix the frame before: (location, float in the copy) rows 7-9, color 10, field 15, before 11-14.
+                        Gl.glUniform1i(u.Instanced, 1);
+                        Gl.glBindBuffer(ARRAY_BUFFER, item.Batch != null ? r.InstanceBuffer(item.Batch.Stream) : r._instanceBuffer);
+                        void Attribute(uint at, int offset)
+                        {
+                            Gl.glEnableVertexAttribArray(at);
+                            Gl.glVertexAttribPointer(at, 4, FLOAT, 0, InstanceFloats * 4, (lead.Start * InstanceFloats + offset) * 4);
+                            Gl.glVertexAttribDivisor(at, 1);
+                        }
+                        Attribute(7, 0);
+                        Attribute(8, 4);
+                        Attribute(9, 8);
+                        Attribute(10, 12);
+                        Attribute(15, 16);
+                        if (item.Batch != null)
+                            Attribute(11, 20);
+                        else if (_velocity)
+                            for (var c = 0u; c < 4; c++)
+                                Attribute(11 + c, 20 + (int)c * 4);
+                        Gl.glDrawElementsInstanced(TRIANGLES, indexCount, UNSIGNED_INT, indexAt, lead.Count);
+                        for (var at = 7u; at < 16; at++)
+                            Gl.glDisableVertexAttribArray(at);
+                        Gl.glBindBuffer(ARRAY_BUFFER, 0);
+                        Gl.glUniform1i(u.Instanced, 0);
+                    }
+                    else
+                        Gl.glDrawElements(TRIANGLES, indexCount, UNSIGNED_INT, indexAt);
+                }
             }
         }
     }
 #endif
 }
-

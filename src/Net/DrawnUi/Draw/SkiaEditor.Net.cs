@@ -8,10 +8,14 @@ public partial class SkiaEditor
     // pinned to the selection's LEFT edge (the overlay renders [CursorPosition, +SelectionLength]).
     private int _selectionMovingEdge = -1;
 
+#if !WINUI // WinUI: SkiaEditor.Windows.cs, a native text box
+
     public void SetCursorPositionNative(int position, int stop = -1)
     {
         _stubSelectionStop = stop;
     }
+
+#endif
 
 #if WEB
     // The pure WebAssembly head has no host that types into the focused editor (OpenTK and WPF call the canvas's
@@ -94,7 +98,7 @@ public partial class SkiaEditor
             return;
         StubTypeText(text);
     }
-#else
+#elif !WINUI
     public void DisposePlatform()
     {
     }
@@ -103,6 +107,8 @@ public partial class SkiaEditor
     {
     }
 #endif
+
+#if !WINUI
 
     // No native text input here: keyboard type, password mode and IsSpellCheckEnabled
     // have no platform counterpart to apply.
@@ -117,6 +123,8 @@ public partial class SkiaEditor
     public void UpdateNativePosition()
     {
     }
+
+#endif
 
     public void StubTypeText(string value)
     {

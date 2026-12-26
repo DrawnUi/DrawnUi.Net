@@ -574,6 +574,74 @@ public class ViewerApiTests
     }
 
     [Fact]
+    public void Views_asking_for_the_same_file_together_share_one_load()
+    {
+        using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);
+        var models = Enumerable.Range(0, 3)
+            .Select(_ => new SkiaModel3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill })
+            .ToList();
+        host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = models.ToList<SkiaControl>() };
+        Frames(host, 2);
+        foreach (var model in models)
+            model.Source = "Assets/Add3d/dragon.glb";
+        Until(host, () => models.All(m => m.LoadState == LoadState3D.Ready));
+
+        var field = typeof(SkiaModel3D).GetField("_scene", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        var scenes = models.Select(m => field.GetValue(m)).ToList();
+        Assert.NotNull(scenes[0]);
+        Assert.Same(scenes[0], scenes[1]);
+        Assert.Same(scenes[0], scenes[2]);
+
+        // a later load reads the file again: it may have changed
+        models[0].Source = "Assets/Add3d/no-such-model.glb";
+        Until(host, () => models[0].LoadState == LoadState3D.Failed);
+        models[0].Source = "Assets/Add3d/dragon.glb";
+        Until(host, () => models[0].LoadState == LoadState3D.Ready);
+        Assert.Equal(LoadState3D.Ready, models[0].LoadState);
+    }
+
+    /// <summary>A UI thread's context: what it is handed runs only when the test thread pumps it.</summary>
+    sealed class UiContext : SynchronizationContext
+    {
+        readonly System.Collections.Concurrent.ConcurrentQueue<(SendOrPostCallback, object)> _queue = new();
+        public override void Post(SendOrPostCallback d, object state) => _queue.Enqueue((d, state));
+        public void Pump()
+        {
+            while (_queue.TryDequeue(out var work))
+                work.Item1(work.Item2);
+        }
+    }
+
+    [Fact]
+    public void Source_reads_the_file_off_the_ui_thread()
+    {
+        var before = SynchronizationContext.Current;
+        var ui = new UiContext();
+        SynchronizationContext.SetSynchronizationContext(ui);
+        try
+        {
+            using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);
+            var model = new SkiaModel3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill };
+            host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = { model } };
+            Frames(host, 2);
+            SkiaModel3D.ReadThread = 0;
+            model.Source = "Assets/Add3d/dragon.glb";
+            Until(host, () =>
+            {
+                ui.Pump();
+                return model.LoadState != LoadState3D.Loading;
+            });
+            Assert.Equal(LoadState3D.Ready, model.LoadState);
+            Assert.NotEqual(0, SkiaModel3D.ReadThread);
+            Assert.NotEqual(Environment.CurrentManagedThreadId, SkiaModel3D.ReadThread);
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(before);
+        }
+    }
+
+    [Fact]
     public void TiltToPointer_leans_toward_the_finger_and_glides_home()
     {
         using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);

@@ -1,0 +1,14 @@
+<Project>
+  <!-- Read before the targets of the Add3D packages, which link these libraries in place of their own. The app's project
+       file can still set Add3DEnableWorld to false. -->
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)native/drawnui_add3d.a')">
+    <DrawnUiAdd3dKtx2Wasm>$(MSBuildThisFileDirectory)native/drawnui_add3d.a</DrawnUiAdd3dKtx2Wasm>
+    <Add3DEnableWorld Condition="'$(Add3DEnableWorld)' == ''">true</Add3DEnableWorld>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a')">
+    <DrawnUiAdd3dKtx2WasmNet11>$(MSBuildThisFileDirectory)native/net11.0/drawnui_add3d.a</DrawnUiAdd3dKtx2WasmNet11>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework/Info.plist')">
+    <DrawnUiAdd3dKtx2Apple>$(MSBuildThisFileDirectory)native/drawnui_add3d.xcframework</DrawnUiAdd3dKtx2Apple>
+  </PropertyGroup>
+</Project>

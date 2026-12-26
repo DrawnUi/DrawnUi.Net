@@ -25,6 +25,20 @@ public partial class GalleryPage
     struct Walker
     {
         public float X, Y, Speed;
+
+        /// <summary>Seconds into a hop after a tap (<see cref="HopSeconds"/> long), 0 = on the ground.</summary>
+        public float Hop;
+    }
+
+    // A tapped mob's hop: how long and how high, points.
+    const float HopSeconds = 0.5f, HopHeight = 34;
+
+    /// <summary>A tapped mob jumps: its jump plays and it hops up and back down in an arc.</summary>
+    void Jump(string mob)
+    {
+        _field.PlayOnce(mob, "CharacterArmature|Jump");
+        if (mob.Length > 1 && int.TryParse(mob.AsSpan(1), out var i) && i < _mobs && _walkers[i].Hop == 0)
+            _walkers[i].Hop = float.Epsilon;
     }
 
     const int PieceCount = 28;
@@ -160,8 +174,10 @@ public partial class GalleryPage
                 w.X += FieldWidth + 80;
             else if (w.X > FieldWidth + 40)
                 w.X -= FieldWidth + 80;
+            var lift = w.Hop > 0 ? MathF.Sin(MathF.PI * w.Hop / HopSeconds) * HopHeight : 0;
+            w.Hop = w.Hop > 0 && w.Hop + delta < HopSeconds ? w.Hop + delta : 0;
             if (fieldShown)
-                _field.SetPosition(MobNames[i], w.X, w.Y);
+                _field.SetPosition(MobNames[i], w.X, w.Y - lift);
         }
     }
 }

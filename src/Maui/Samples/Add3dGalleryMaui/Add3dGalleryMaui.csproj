@@ -1,5 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- Android Release on the Mono runtime (-p:UseMonoRuntime=true; .NET 11 runs on CoreCLR by default): every method compiled ahead of time with LLVM, not only the startup ones (profiled AOT).
+         The per-object 3D work then runs about 2.5x faster than under the JIT (Crowd: 32 -> 12 ms per frame on a Mali-G57 phone). -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release' And $(TargetFramework.Contains('-android')) And '$(UseMonoRuntime)' == 'true'">
+        <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+        <EnableLLVM>true</EnableLLVM>
+    </PropertyGroup>
+
     <PropertyGroup>
         <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
@@ -49,4 +56,13 @@
     <!-- The app itself (pages and models), shared with the Blazor and pure WebAssembly samples. -->
     <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
 
+    <!-- The add-on's Metal MSL translator. A NativeReference does not flow through a ProjectReference,
+         so the app has to name the xcframework itself or the link fails on the dui_glsl_* symbols. -->
+    <ItemGroup Condition="$(TargetFramework.Contains('-ios')) Or $(TargetFramework.Contains('maccatalyst'))">
+        <NativeReference Include="..\..\Addons\DrawnUi.Maui.Add3d\Apple\Native\drawnui_add3d_glsl.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <SmartLink>true</SmartLink>
+        </NativeReference>
+    </ItemGroup>
 </Project>

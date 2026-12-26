@@ -47,6 +47,27 @@ namespace DrawnUi.Views
         }
 
         /// <summary>
+        /// After a frame: a canvas that changed size with the keyboard up (a phone turned) moved its fields, while the
+        /// keyboard told its new edge before or after that, so the focused field is placed again.
+        /// </summary>
+        void CheckKeyboardAfterResize(SKSize size)
+        {
+            if (size == _keyboardCanvas)
+                return;
+            _keyboardCanvas = size;
+            if (!double.IsNaN(Super.KeyboardTop) && KeyboardViews.TryGetValue(this, out _))
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    ApplyKeyboard();
+                    _keyboardScroll?.AdaptToKeyboard(); // also when the covered height stayed the same
+                });
+            }
+        }
+
+        SKSize _keyboardCanvas;
+
+        /// <summary>
         /// Measures the covered part and, when the focused editor sits in a scroll with
         /// <see cref="SkiaScroll.AdaptToKeyboardAuto"/>, hands that scroll the field and the covered height.
         /// </summary>

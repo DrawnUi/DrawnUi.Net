@@ -42,9 +42,13 @@ internal static unsafe class Vk3d
     public const uint STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO = 40;
     public const uint STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO = 42;
     public const uint STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO = 43;
+    public const uint STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER = 44;
     public const uint STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER = 45;
+    public const uint STRUCTURE_TYPE_MEMORY_BARRIER = 46;
 
     public const uint FORMAT_R8G8B8A8_UNORM = 37;
+    public const uint FORMAT_R16G16_SFLOAT = 83;
+    public const uint FORMAT_R16G16B16A16_SFLOAT = 97;
     public const uint FORMAT_R32G32_SFLOAT = 103;
     public const uint FORMAT_R32G32B32_SFLOAT = 106;
     public const uint FORMAT_R32G32B32A32_SFLOAT = 109;
@@ -52,6 +56,7 @@ internal static unsafe class Vk3d
     public const uint FORMAT_X8_D24_UNORM_PACK32 = 125;
     public const uint FORMAT_D32_SFLOAT = 126;
 
+    public const uint FORMAT_FEATURE_COLOR_ATTACHMENT_BIT = 0x80, FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT = 0x100;
     public const uint FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT = 0x200;
 
     public const uint IMAGE_USAGE_TRANSFER_SRC_BIT = 0x1;
@@ -63,6 +68,7 @@ internal static unsafe class Vk3d
     public const uint IMAGE_TYPE_2D = 1, IMAGE_TILING_OPTIMAL = 0;
 
     public const uint BUFFER_USAGE_TRANSFER_SRC_BIT = 0x1;
+    public const uint BUFFER_USAGE_TRANSFER_DST_BIT = 0x2;
     public const uint BUFFER_USAGE_UNIFORM_BUFFER_BIT = 0x10;
     public const uint BUFFER_USAGE_INDEX_BUFFER_BIT = 0x40;
     public const uint BUFFER_USAGE_VERTEX_BUFFER_BIT = 0x80;
@@ -86,9 +92,11 @@ internal static unsafe class Vk3d
     public const uint PIPELINE_STAGE_TOP_OF_PIPE_BIT = 0x1;
     public const uint PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT = 0x100;
     public const uint PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT = 0x200;
+    public const uint PIPELINE_STAGE_VERTEX_SHADER_BIT = 0x8;
     public const uint PIPELINE_STAGE_FRAGMENT_SHADER_BIT = 0x80;
     public const uint PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT = 0x400;
     public const uint PIPELINE_STAGE_TRANSFER_BIT = 0x1000;
+    public const uint PIPELINE_STAGE_HOST_BIT = 0x4000;
 
     public const uint ACCESS_SHADER_READ_BIT = 0x20;
     public const uint ACCESS_COLOR_ATTACHMENT_READ_BIT = 0x80;
@@ -97,6 +105,7 @@ internal static unsafe class Vk3d
     public const uint ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT = 0x400;
     public const uint ACCESS_TRANSFER_READ_BIT = 0x800;
     public const uint ACCESS_TRANSFER_WRITE_BIT = 0x1000;
+    public const uint ACCESS_HOST_READ_BIT = 0x2000;
 
     public const uint SUBPASS_EXTERNAL = ~0u;
 
@@ -112,9 +121,9 @@ internal static unsafe class Vk3d
     public const uint SHADER_STAGE_FRAGMENT_BIT = 0x10;
 
     public const uint CULL_MODE_NONE = 0, CULL_MODE_FRONT_BIT = 1, CULL_MODE_BACK_BIT = 2;
-    public const uint FRONT_FACE_CLOCKWISE = 1;
+    public const uint FRONT_FACE_COUNTER_CLOCKWISE = 0, FRONT_FACE_CLOCKWISE = 1;
     public const uint COMPARE_OP_LESS = 1;
-    public const uint BLEND_FACTOR_ONE = 1, BLEND_FACTOR_ONE_MINUS_SRC_ALPHA = 7;
+    public const uint BLEND_FACTOR_ONE = 1, BLEND_FACTOR_ONE_MINUS_SRC_ALPHA = 7, BLEND_FACTOR_ONE_MINUS_DST_ALPHA = 9;
     public const uint BLEND_OP_ADD = 0;
     public const uint COLOR_COMPONENT_ALL = 0xF;
     public const uint DYNAMIC_STATE_VIEWPORT = 0, DYNAMIC_STATE_SCISSOR = 1;
@@ -123,10 +132,18 @@ internal static unsafe class Vk3d
     public const uint FILTER_LINEAR = 1;
     public const uint SAMPLER_MIPMAP_MODE_LINEAR = 1;
     public const uint SAMPLER_ADDRESS_MODE_REPEAT = 0;
-    public const uint ATTACHMENT_LOAD_OP_CLEAR = 1, ATTACHMENT_LOAD_OP_DONT_CARE = 2;
+    public const uint ATTACHMENT_LOAD_OP_LOAD = 0, ATTACHMENT_LOAD_OP_CLEAR = 1, ATTACHMENT_LOAD_OP_DONT_CARE = 2;
     public const uint ATTACHMENT_STORE_OP_STORE = 0, ATTACHMENT_STORE_OP_DONT_CARE = 1;
     public const uint SUBPASS_CONTENTS_INLINE = 0;
     public const uint PIPELINE_BIND_POINT_GRAPHICS = 0;
+    public const uint STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO = 17;
+    public const uint FORMAT_D24_UNORM_S8_UINT = 129;
+    public const uint FORMAT_FEATURE_SAMPLED_IMAGE_BIT = 0x1, FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT = 0x1000;
+    public const uint IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL = 4;
+    public const uint DESCRIPTOR_TYPE_SAMPLER = 0, DESCRIPTOR_TYPE_SAMPLED_IMAGE = 2;
+    public const uint PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP = 4;
+    public const uint COMPARE_OP_LESS_OR_EQUAL = 3;
+    public const uint FILTER_NEAREST = 0, SAMPLER_MIPMAP_MODE_NEAREST = 0, SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE = 2;
 
     [StructLayout(LayoutKind.Sequential)]
     public struct MemoryRequirements { public ulong size, alignment; public uint memoryTypeBits; }
@@ -354,6 +371,12 @@ internal static unsafe class Vk3d
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    public struct PipelineCacheCreateInfo { public uint sType; public IntPtr pNext; public uint flags; public nuint initialDataSize; public void* pInitialData; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct ClearDepthStencilValue { public float depth; public uint stencil; }
+
+    [StructLayout(LayoutKind.Sequential)]
     public struct ClearValue { public float r, g, b, a; }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -377,6 +400,21 @@ internal static unsafe class Vk3d
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    public struct MemoryBarrier
+    {
+        public uint sType;
+        public IntPtr pNext;
+        public uint srcAccessMask, dstAccessMask;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct BufferMemoryBarrier
+    {
+        public uint sType; public IntPtr pNext; public uint srcAccessMask, dstAccessMask, srcQueueFamilyIndex, dstQueueFamilyIndex;
+        public ulong buffer, offset, size;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
     public struct BufferImageCopy
     {
         public ulong bufferOffset; public uint bufferRowLength, bufferImageHeight; public ImageSubresourceLayers imageSubresource;
@@ -390,6 +428,7 @@ internal static unsafe class Vk3d
     }
 
     [DllImport(Lib)] public static extern void vkGetPhysicalDeviceMemoryProperties(IntPtr physicalDevice, byte* properties);
+    [DllImport(Lib)] public static extern void vkGetPhysicalDeviceProperties(IntPtr physicalDevice, byte* properties);
     [DllImport(Lib)] public static extern void vkGetPhysicalDeviceFormatProperties(IntPtr physicalDevice, uint format, FormatProperties* properties);
     [DllImport(Lib)] public static extern int vkDeviceWaitIdle(IntPtr device);
     [DllImport(Lib)] public static extern int vkGetPhysicalDeviceImageFormatProperties(IntPtr physicalDevice, uint format, uint type, uint tiling, uint usage, uint flags, ImageFormatProperties* properties);
@@ -422,6 +461,14 @@ internal static unsafe class Vk3d
     [DllImport(Lib)] public static extern int vkFreeDescriptorSets(IntPtr device, ulong pool, uint count, ulong* sets);
     [DllImport(Lib)] public static extern void vkUpdateDescriptorSets(IntPtr device, uint writeCount, WriteDescriptorSet* writes, uint copyCount, IntPtr copies);
 
+    [DllImport(Lib)] public static extern int vkCreatePipelineCache(IntPtr device, PipelineCacheCreateInfo* info, IntPtr allocator, ulong* cache);
+    [DllImport(Lib)] public static extern int vkGetPipelineCacheData(IntPtr device, ulong cache, nuint* size, void* data);
+    [DllImport(Lib)] public static extern void vkDestroyPipeline(IntPtr device, ulong pipeline, IntPtr allocator);
+    [DllImport(Lib)] public static extern void vkDestroyShaderModule(IntPtr device, ulong module, IntPtr allocator);
+    [DllImport(Lib)] public static extern void vkDestroyPipelineLayout(IntPtr device, ulong layout, IntPtr allocator);
+    [DllImport(Lib)] public static extern void vkDestroyDescriptorSetLayout(IntPtr device, ulong layout, IntPtr allocator);
+    [DllImport(Lib)] public static extern int vkResetDescriptorPool(IntPtr device, ulong pool, uint flags);
+
     [DllImport(Lib)] public static extern int vkCreateCommandPool(IntPtr device, CommandPoolCreateInfo* info, IntPtr allocator, ulong* pool);
     [DllImport(Lib)] public static extern int vkAllocateCommandBuffers(IntPtr device, CommandBufferAllocateInfo* info, IntPtr* buffers);
     [DllImport(Lib)] public static extern int vkResetCommandBuffer(IntPtr commandBuffer, uint flags);
@@ -429,20 +476,28 @@ internal static unsafe class Vk3d
     [DllImport(Lib)] public static extern int vkEndCommandBuffer(IntPtr commandBuffer);
     [DllImport(Lib)] public static extern int vkCreateFence(IntPtr device, FenceCreateInfo* info, IntPtr allocator, ulong* fence);
     [DllImport(Lib)] public static extern int vkWaitForFences(IntPtr device, uint count, ulong* fences, uint waitAll, ulong timeout);
+    [DllImport(Lib)] public static extern int vkGetFenceStatus(IntPtr device, ulong fence);
     [DllImport(Lib)] public static extern int vkResetFences(IntPtr device, uint count, ulong* fences);
     [DllImport(Lib)] public static extern int vkQueueSubmit(IntPtr queue, uint count, SubmitInfo* submits, ulong fence);
 
     [DllImport(Lib)] public static extern void vkCmdBeginRenderPass(IntPtr cb, RenderPassBeginInfo* info, uint contents);
     [DllImport(Lib)] public static extern void vkCmdEndRenderPass(IntPtr cb);
+    [DllImport(Lib)] public static extern int vkCreateQueryPool(IntPtr device, byte* info, IntPtr allocator, ulong* pool);
+    [DllImport(Lib)] public static extern void vkCmdResetQueryPool(IntPtr cb, ulong pool, uint first, uint count);
+    [DllImport(Lib)] public static extern void vkCmdWriteTimestamp(IntPtr cb, uint stage, ulong pool, uint query);
+    [DllImport(Lib)] public static extern int vkGetQueryPoolResults(IntPtr device, ulong pool, uint first, uint count, nuint size, ulong* data, ulong stride, uint flags);
     [DllImport(Lib)] public static extern void vkCmdBindPipeline(IntPtr cb, uint bindPoint, ulong pipeline);
     [DllImport(Lib)] public static extern void vkCmdSetViewport(IntPtr cb, uint first, uint count, Viewport* viewports);
     [DllImport(Lib)] public static extern void vkCmdSetScissor(IntPtr cb, uint first, uint count, Rect2D* scissors);
     [DllImport(Lib)] public static extern void vkCmdBindDescriptorSets(IntPtr cb, uint bindPoint, ulong layout, uint firstSet, uint count, ulong* sets, uint dynamicOffsetCount, uint* dynamicOffsets);
     [DllImport(Lib)] public static extern void vkCmdBindVertexBuffers(IntPtr cb, uint firstBinding, uint count, ulong* buffers, ulong* offsets);
     [DllImport(Lib)] public static extern void vkCmdBindIndexBuffer(IntPtr cb, ulong buffer, ulong offset, uint indexType);
+    [DllImport(Lib)] public static extern void vkCmdDraw(IntPtr cb, uint vertexCount, uint instanceCount, uint firstVertex, uint firstInstance);
+    [DllImport(Lib)] public static extern void vkCmdClearDepthStencilImage(IntPtr cb, ulong image, uint layout, ClearDepthStencilValue* value, uint rangeCount, ImageSubresourceRange* ranges);
     [DllImport(Lib)] public static extern void vkCmdDrawIndexed(IntPtr cb, uint indexCount, uint instanceCount, uint firstIndex, int vertexOffset, uint firstInstance);
     [DllImport(Lib)] public static extern void vkCmdPipelineBarrier(IntPtr cb, uint srcStageMask, uint dstStageMask, uint dependencyFlags,
         uint memoryBarrierCount, IntPtr memoryBarriers, uint bufferBarrierCount, IntPtr bufferBarriers, uint imageBarrierCount, ImageMemoryBarrier* imageBarriers);
+    [DllImport(Lib)] public static extern void vkCmdCopyImageToBuffer(IntPtr cb, ulong image, uint layout, ulong buffer, uint count, BufferImageCopy* regions);
     [DllImport(Lib)] public static extern void vkCmdCopyBufferToImage(IntPtr cb, ulong buffer, ulong image, uint layout, uint count, BufferImageCopy* regions);
     [DllImport(Lib)] public static extern void vkCmdBlitImage(IntPtr cb, ulong src, uint srcLayout, ulong dst, uint dstLayout, uint count, ImageBlit* regions, uint filter);
 }

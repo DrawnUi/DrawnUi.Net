@@ -88,8 +88,7 @@ public partial class Super
         var ret = fallback;
         try
         {
-            RefreshRate = 60;
-
+            // Init owns the cached rate used by MaxFps. Queries must leave it unchanged.
             if (Platform.CurrentActivity?.WindowManager?.DefaultDisplay != null)
             {
                 var display = Platform.CurrentActivity.WindowManager.DefaultDisplay;

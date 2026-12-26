@@ -1,4 +1,4 @@
-#if WINDOWS
+#if WINDOWS || WINUI
 
 using Windows.System;
 using Microsoft.UI.Xaml;

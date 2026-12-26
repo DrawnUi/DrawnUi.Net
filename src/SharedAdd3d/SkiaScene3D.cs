@@ -14,8 +14,13 @@ namespace DrawnUi.Add3d;
 /// size its height. An object lower on the field is drawn in front. The view is straight on, each object tilted
 /// forward by <see cref="Tilt"/> degrees, so a game moves them as it moves 2D sprites. Needs an accelerated canvas.
 /// </summary>
-public class SkiaScene3D : SkiaControl, IPrefetch3D
+public partial class SkiaScene3D : SkiaControl, IPrefetch3D
 {
+    public SkiaScene3D()
+    {
+        Add3dSettings.Follow(this);
+    }
+
     /// <summary>A model the layer can place: its scene, the point it stands on and its height at rest.</summary>
     sealed class ModelEntry
     {
@@ -29,20 +34,95 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         public string Name;
         public ModelEntry Model;
+        public InstancedMesh3D Batch;
         public float X, Y, Size, Facing;
         public bool Visible = true;
         public Player3D Player;
         public MaterialOverride[] Materials;
         public Matrix4x4[] Pose;
+        /// <summary>Motion blur: its pose the frame before, null = it was not drawn then.</summary>
+        public Matrix4x4[] Before;
         public bool[] Hidden;
+        /// <summary>iMouse of its slots: only the touched object's slots see the pointer.</summary>
+        public Vector4 Mouse;
+        /// <summary>A blob shadow under it in place of its shadow in the maps (<see cref="SetBlobShadow"/>).</summary>
+        public bool Blob;
+        /// <summary>Placed in world units by <see cref="SetTransform"/> / <see cref="Attach"/>; null = it stands on the field.</summary>
+        public Spatial3D Spatial;
+        /// <summary>Nodes the app poses over the animation (<see cref="SetNodePose"/>): node, translation, rotation.</summary>
+        public List<(int Node, Vector3? T, Quaternion? R)> Offsets;
+        /// <summary>Its box in field space this frame (<see cref="BoxOf"/>), made in frame <see cref="BoxFrame"/>.</summary>
+        public Vector3 BoxLo, BoxHi;
+        public int BoxFrame;
+#if BROWSER || OPENTK
+        // Panning only changes translation. Reuse rotation and scale at the origin.
+        public float CachedTilt = float.NaN, CachedSize, CachedFacing;
+        public Matrix4x4 AtOrigin;
+#endif
+#if BROWSER
+        public Vector3 OriginLo, OriginHi;
+        public bool HasBounds;
+#endif
+    }
+
+    sealed class Spatial3D
+    {
+        /// <summary>Its transform relative to its parent (or the world).</summary>
+        public Matrix4x4 Local;
+        /// <summary>The object it is attached to, null = none, and that object's node it hangs from (-1 = its origin).</summary>
+        public string Parent;
+        public int ParentNode = -1;
+    }
+
+    /// <summary>Counts renders: an object's box is made once per render however many shadows ask for it.</summary>
+    int _boxFrame;
+
+    /// <summary>The object's model box placed in field space, made once per render (the shadows read it per object).</summary>
+    (Vector3 Lo, Vector3 Hi) BoxOf(Object3D o)
+    {
+        if (o.Batch != null)
+            return o.Batch.Bounds();
+        if (o.BoxFrame != _boxFrame)
+        {
+#if BROWSER
+            if (o.Spatial != null)
+            {
+                var placement = Placement(o);
+                var field = FieldSpace(o);
+                Math3D.Multiply(in placement, in field, out var sm);
+                (o.BoxLo, o.BoxHi) = Shadows3D.Moved(sm, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+            }
+            else
+            {
+            if (!o.HasBounds)
+            {
+                // Placement and FieldSpace have already prepared both turns in Render.
+                Math3D.Multiply(in o.AtOrigin, in _fieldTurn, out var m);
+                (o.OriginLo, o.OriginHi) = Shadows3D.Moved(m, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+                o.HasBounds = true;
+            }
+            o.BoxLo = new(o.OriginLo.X + o.X, o.OriginLo.Y + o.Y, o.OriginLo.Z);
+            o.BoxHi = new(o.OriginHi.X + o.X, o.OriginHi.Y + o.Y, o.OriginHi.Z);
+            }
+#else
+            var placement = Placement(o);
+            var field = FieldSpace(o);
+            Math3D.Multiply(in placement, in field, out var m);
+            (o.BoxLo, o.BoxHi) = Shadows3D.Moved(m, o.Model.Scene.BoundsMin, o.Model.Scene.BoundsMax);
+#endif
+            o.BoxFrame = _boxFrame;
+        }
+        return (o.BoxLo, o.BoxHi);
     }
 
     readonly List<ModelEntry> _models = new();
     readonly List<Object3D> _objects = new();
     readonly Dictionary<string, Object3D> _byName = new();
     readonly List<(string Model, string Error)> _errors = new();
-    readonly RenderTarget _target = new();
+    readonly RenderTarget _target = new(nameof(SkiaScene3D));
     RenderItem[] _items = new RenderItem[16];
+    /// <summary>Motion blur: the camera of the frame before, null = none.</summary>
+    Matrix4x4? _beforeCamera;
     NodeTransform[] _locals = Array.Empty<NodeTransform>();
     ActionOnTickAnimator _loop;
     long _lastNanos;
@@ -51,7 +131,8 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     float _tilt = 15, _outlineWidth;
     bool _playing = true;
     Look _look;
-    bool _antialias;
+    /// <summary>Smooth edges: this layer's own choice; null = the app's level.</summary>
+    bool? _antialias;
     Color _outlineColor = Colors.Black;
 
     #region PROPERTIES
@@ -67,6 +148,15 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         }
     }
 
+    /// <summary>Combine compatible regular objects into instanced draws. Explicit
+    /// InstancedMesh3D batches always use their own stream.</summary>
+    public bool AutoInstance
+    {
+        get => _autoInstance;
+        set { _autoInstance = value; Update(); }
+    }
+    bool _autoInstance = true;
+
     /// <summary>How objects are drawn: Lit (default), Toon or Flat.</summary>
     public Look Look
     {
@@ -79,12 +169,12 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     }
 
     /// <summary>
-    /// Smooth 3D edges (4x multisampling, or the most the GPU offers), off by default. On, the layer's GPU frame takes
-    /// about four times the memory; off, nothing extra is allocated. Can be switched at any time.
+    /// Smooth 3D edges for this layer only, on or off, whatever the app's level (<see cref="Add3dSettings.Antialias"/>,
+    /// 4x by default); see <see cref="SkiaModel3D.Antialias"/>. Reads true when this layer draws smooth edges.
     /// </summary>
     public bool Antialias
     {
-        get => _antialias;
+        get => Add3dSettings.Samples(_antialias) > 0;
         set
         {
             if (_antialias == value)
@@ -169,6 +259,15 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         return this;
     }
 
+    /// <summary>Prepare a registered model's levels of detail before displaying a large
+    /// population. This avoids drawing every copy at full resolution on the first frame.</summary>
+    public Task PrepareLevelsAsync(string model)
+    {
+        var entry = _models.Find(m => m.Name == model)
+            ?? throw new ArgumentException("Register the model first.", nameof(model));
+        return Lod3D.PrepareAsync(entry.Scene);
+    }
+
     /// <summary>A model made in code (<see cref="Model3D"/>) objects can be made of, by name.</summary>
     public SkiaScene3D Model(string name, Model3D model)
     {
@@ -184,6 +283,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
             Super.Log($"[SkiaScene3D] model {name}: {error}");
             return;
         }
+        _target.HasFinish |= Finish3D.HasFinish(scene);
         var (lo, hi) = (scene.BoundsMin, scene.BoundsMax);
         var entry = new ModelEntry
         {
@@ -229,7 +329,10 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
             Hidden = new bool[scene.Nodes.Length],
         };
         if (_byName.TryGetValue(name, out var old))
+        {
+            DetachChildren(name);
             _objects[_objects.IndexOf(old)] = obj;
+        }
         else
             _objects.Add(obj);
         _byName[name] = obj;
@@ -240,8 +343,10 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Removes an object; false when there is none such.</summary>
     public bool Remove(string name)
     {
-        if (!_byName.Remove(name, out var obj))
+        if (!_byName.ContainsKey(name))
             return false;
+        DetachChildren(name);
+        _byName.Remove(name, out var obj);
         _objects.Remove(obj);
         Changed();
         return true;
@@ -258,7 +363,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Moves an object: where it stands, in the layer's points.</summary>
     public bool SetPosition(string name, float x, float y)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.X = x;
         o.Y = y;
@@ -269,7 +374,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Turns an object around its vertical axis, degrees (0 = facing the player, 90 = to the right).</summary>
     public bool SetFacing(string name, float degrees)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.Facing = degrees;
         Update();
@@ -279,7 +384,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>An object's height in points.</summary>
     public bool SetSize(string name, float size)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         o.Size = size;
         Update();
@@ -287,6 +392,20 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     }
 
     /// <summary>Shows or hides an object (a hidden one asks for no frames).</summary>
+    /// <summary>
+    /// A blob shadow for one object under <see cref="ShadowQuality3D.Maps"/> (with <c>Shadows</c> on): a soft dark disc on
+    /// the ground under it, smaller and lighter as it rises, in place of its shadow from the lights. Under Blob every
+    /// object has one, under Off none.
+    /// </summary>
+    public bool SetBlobShadow(string name, bool on)
+    {
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
+            return false;
+        o.Blob = on;
+        Update();
+        return true;
+    }
+
     public bool SetVisible(string name, bool visible)
     {
         if (!_byName.TryGetValue(name, out var o))
@@ -317,7 +436,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>Recolors one material of one object; null = the file's color.</summary>
     public bool SetMaterialColor(string name, string material, Color color)
     {
-        if (!_byName.TryGetValue(name, out var o))
+        if (!_byName.TryGetValue(name, out var o) || o.Batch != null)
             return false;
         var i = o.Model.Scene.MaterialNamed(material);
         if (i < 0)
@@ -346,6 +465,21 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
 
     /// <summary>Stops or resumes every animation of the layer.</summary>
     public void SetPlaying(bool on) => IsPlaying = on;
+
+    /// <summary>Hold main clip at absolute time in seconds. Play or Hold resumes playback.</summary>
+    public bool PoseAt(string name, string animation, float seconds)
+    {
+        if (!float.IsFinite(seconds) || !_byName.TryGetValue(name, out var o)) return false;
+        int index = o.Model.Scene.AnimationNamed(animation);
+        if (index < 0) return false;
+        var player = o.Player;
+        player.Hold(index);
+        player.FadeNow();
+        player.Main.Time = Math.Clamp(seconds, 0, o.Model.Scene.Animations[index].Duration);
+        player.Playing = false;
+        Changed();
+        return true;
+    }
 
     bool WithAnimation(string name, string animation, int how)
     {
@@ -378,10 +512,12 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         get
         {
+            if (SlotsAnimate() || _picks.Busy)
+                return true;
             if (!_playing)
                 return false;
             foreach (var o in _objects)
-                if (o.Visible && o.Player.Busy)
+                if (Shown(o) && o.Player.Busy)
                     return true;
             return false;
         }
@@ -419,6 +555,7 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         var delta = _lastNanos == 0 ? 0 : (nanos - _lastNanos) / 1_000_000_000f;
         _lastNanos = nanos;
         Advance(delta);
+        HandlePicks();
         Update();
         if (!WantsFrames)
             _loop?.Stop();
@@ -446,6 +583,31 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <summary>The object's place in the layer: points, y down on the field, nearer the lower it stands.</summary>
     Matrix4x4 Placement(Object3D o)
     {
+        if (o.Spatial != null)
+            return SpatialPlacement(o);
+#if BROWSER || OPENTK
+        if (o.CachedTilt != _tilt || o.CachedSize != o.Size || o.CachedFacing != o.Facing)
+        {
+            o.CachedTilt = _tilt;
+            o.CachedSize = o.Size;
+            o.CachedFacing = o.Facing;
+            o.AtOrigin = AtOrigin(o);
+#if BROWSER
+            o.HasBounds = false;
+#endif
+        }
+        var b = o.AtOrigin;
+#else
+        var b = AtOrigin(o);
+#endif
+        b.M41 += o.X;
+        b.M42 -= o.Y;
+        b.M43 += o.Y;
+        return b;
+    }
+
+    Matrix4x4 AtOrigin(Object3D o)
+    {
         var scale = o.Size / o.Model.Height;
         // translate(-anchor) * scale * rotateY(facing) * rotateX(tilt) * translate(x, -y, y), multiplied in floats
         var m = Matrix4x4.CreateScale(scale);
@@ -456,9 +618,6 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         var rx = Matrix4x4.CreateRotationX(Math3D.Radians(_tilt));
         Math3D.Multiply(in m, in ry, out var a);
         Math3D.Multiply(in a, in rx, out var b);
-        b.M41 += o.X;
-        b.M42 -= o.Y;
-        b.M43 += o.Y;
         return b;
     }
 
@@ -468,12 +627,15 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         var scene = o.Model.Scene;
         var locals = _locals.AsSpan(0, scene.Nodes.Length);
         o.Player.Locals(scene, locals);
+        ApplyOffsets(o, locals);
         scene.World(locals, o.Pose, Placement(o));
     }
 
     /// <summary>A straight-on view of the layer in points, deep enough for any object.</summary>
-    static Matrix4x4 Camera(float w, float h)
+    Matrix4x4 ViewProjection(float w, float h)
     {
+        if (_camera is { } camera)
+            return camera.ViewProj(w / MathF.Max(h, 0.001f));
         var depth = (w + h) * 4 + 10_000;
         return Math3D.OrthographicGl(0, w, -h, 0, -depth, depth);
     }
@@ -492,19 +654,21 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         var (w, h) = SizeInPoints();
         if (w <= 0 || h <= 0)
             return null;
-        var (from, dir) = Scene3D.Ray(Camera(w, h), x / w, y / h);
+        var (from, dir) = Scene3D.Ray(ViewProjection(w, h), x / w, y / h);
         SceneHit best = null;
         var bestDistance = float.MaxValue;
         foreach (var o in _objects)
         {
-            if (!o.Visible)
+            if (!Shown(o))
+                continue;
+            if (o.Batch != null)
                 continue;
             Pose(o);
             var scene = o.Model.Scene;
-            if (scene.RayHit(o.Pose, o.Hidden, o.Materials, from, dir, out var node, out var primitive, out var t) && t < bestDistance)
+            if (scene.RayHit(o.Pose, o.Hidden, o.Materials, from, dir, out var node, out var primitive, out var t, out var normal, out var uv, o.Player.Morph) && t < bestDistance)
             {
                 bestDistance = t;
-                best = new SceneHit(o.Name, scene.Nodes[node].Name, scene.MaterialOf(node, primitive));
+                best = new SceneHit(o.Name, scene.Nodes[node].Name, scene.MaterialOf(node, primitive)) { Normal = normal, Uv = uv };
             }
         }
         return best;
@@ -520,9 +684,12 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     /// <inheritdoc />
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
     {
+        PointerForSlots(args, apply);
         if (Tapped3D != null && args.Type == TouchActionResult.Tapped)
         {
             var at = PointInside(apply);
+            if (TapOnGpu(at))
+                return this;
             var hit = HitTest(at.X, at.Y);
             if (hit != null)
             {
@@ -539,38 +706,104 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
         base.Paint(ctx);
         var dest = ctx.Destination;
         int w = (int)MathF.Round(dest.Width), h = (int)MathF.Round(dest.Height);
-        if (w <= 0 || h <= 0 || _objects.Count == 0)
+        if (w <= 0 || h <= 0 || _objects.Count == 0 && _particles == null)
             return;
         _painted = true;
+        _frameNanos = ctx.Context.FrameTimeNanos;
         if (WantsFrames && _loop is not { IsRunning: true })
             UpdateTicking();
         var gr = Superview?.GetGRContext();
         if (gr == null)
             return;
-        var image = Render(gr, w, h, ctx.Scale);
+        // Nothing changed since the last render (a parent redraws: the page scrolls, a sibling moves): its image
+        // again, no 3D pass (as SkiaModel3D).
+        var (rw, rh) = Add3dSettings.Scaled(w, h);
+        if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == rw && _target.Height == rh)
+        {
+            Renderer3D.Show(ctx.Context.Canvas, _target.Image, dest.Left, dest.Top, w, h);
+            return;
+        }
+        var image = Render(gr, rw, rh, ctx.Scale * rw / w);
         if (image != null)
-            ctx.Context.Canvas.DrawImage(image, SKRect.Create(dest.Left, dest.Top, w, h));
+            Renderer3D.Show(ctx.Context.Canvas, image, dest.Left, dest.Top, w, h);
+        else if (_target.NoView)
+        {
+            _target.NoView = false;
+            _target.Missing.AskAgain(this);
+        }
     }
 
     SKImage Render(GRContext gr, int w, int h, float scale)
     {
+        _stale = false;
         _gpuReady = true;
+        _boxFrame++;
         var count = 0;
-        foreach (var o in _objects)
+        // Motion blur: where each object was the frame before, if it was drawn then.
+        var blur = _surface?.MotionBlur != null;
+        for (var k = 0; k < _objects.Count; k++)
         {
-            if (!o.Visible)
+            var o = _objects[k];
+            if (!Shown(o))
                 continue;
-            Pose(o);
+            if (o.Batch != null)
+                PrepareInstances(o);
+            else
+                Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = o.Model.Scene, Pose = o.Pose, Hidden = o.Hidden, Materials = o.Materials };
+            _items[count++] = new RenderItem { Morph = o.Player.Morph, Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
         }
         scale = MathF.Max(scale, 0.1f);
-        var style = new RenderStyle { Look = _look, Outline = _outlineWidth * scale, OutlineColor = Math3D.Srgb(_outlineColor), Samples = _antialias ? 4 : 1 };
-        var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, Camera(w / scale, h / scale), w, h);
+        var viewProj = ViewProjection(w / scale, h / scale);
+        var selected = _selection is { } sel ? _objects.IndexOf(sel.Object) : -1;
+        var style = DaylightStyle((selected >= 0 ? _selection.Value.Width : _outlineWidth) * scale, count, w, h, viewProj);
+        if (selected >= 0)
+        {
+            style.OutlineColor = Math3D.Srgb(_selection.Value.Color);
+            style.OutlineTarget = (selected, _selection.Value.Node);
+        }
+        style.DisableAutoInstance = !_autoInstance;
+        // Taps and the pointer on moved surfaces: picked on the GPU after this frame, where they were drawn.
+        var pick = _picks.Next(w, h);
+        style.Pick = pick;
+        style.Before = blur ? _beforeCamera : null;
+        if (_particles != null)
+            count = AddParticles(count, w / scale, h / scale, viewProj);
+        var image = Renderer3D.Draw(Superview, gr, _target, _items, count, style, viewProj, w, h);
+        // Nothing asked or in flight: no answers to take (no delegates made per frame).
+        if (pick != null || _picks.Busy)
+            AfterPick(pick, w, h);
+        _surface?.Drawn(gr, LabeledMaterials());
+        // A move blurred this frame: one more once it stops, so the still image is sharp.
+        if (KeepBefore(blur, viewProj))
+        {
+            _stale = true;
+            Update();
+        }
         // The items keep no objects alive past the frame.
         Array.Clear(_items, 0, count);
         return image;
+    }
+
+    /// <summary>After a frame: keeps the camera and the drawn objects' poses (forgets them without blur); true when something moved.</summary>
+    bool KeepBefore(bool blur, in Matrix4x4 viewProj)
+    {
+        var moved = blur && _beforeCamera is { } was && was != viewProj;
+        _beforeCamera = blur ? viewProj : null;
+        foreach (var o in _objects)
+        {
+            if (!blur || !Shown(o))
+            {
+                o.Before = null;
+                continue;
+            }
+            moved |= o.Before != null && !o.Before.AsSpan().SequenceEqual(o.Pose);
+            if (o.Before == null || o.Before.Length != o.Pose.Length)
+                o.Before = new Matrix4x4[o.Pose.Length];
+            o.Pose.CopyTo(o.Before, 0);
+        }
+        return moved;
     }
 
     bool _gpuReady, _queued;
@@ -580,8 +813,13 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     void IPrefetch3D.Prefetch(GRContext gr)
     {
         int w = (int)MathF.Round(MeasuredSize.Pixels.Width), h = (int)MathF.Round(MeasuredSize.Pixels.Height);
-        if (_objects.Count > 0 && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
-            Render(gr, w, h, RenderingScale);
+        if ((_objects.Count > 0 || _particles != null) && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
+        {
+            // Its programs start compiling first: the driver builds them side by side.
+            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials).Concat(_particles != null ? _particles.Materials : Array.Empty<MaterialOverride>()));
+            var (rw, rh) = Add3dSettings.Scaled(w, h);
+            Render(gr, rw, rh, RenderingScale * rw / w);
+        }
     }
 
     /// <inheritdoc />
@@ -593,6 +831,16 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
             _queued = Prefetch3D.Add(this);
     }
 
+    /// <summary>Something it draws changed since its last render: the next paint renders.</summary>
+    bool _stale = true;
+
+    /// <inheritdoc />
+    public override void Update()
+    {
+        _stale = true;
+        base.Update();
+    }
+
     CanvasWatch _watch;
 
     /// <inheritdoc />
@@ -600,13 +848,15 @@ public class SkiaScene3D : SkiaControl, IPrefetch3D
     {
         base.SuperViewChanged();
         // its GPU images go the moment its canvas leaves the screen
-        (_watch ??= new CanvasWatch(_target, null)).Follow(Superview);
+        (_watch ??= new CanvasWatch(_target, () => _stale = true)).Follow(Superview);
+        _surface?.Follow(Superview);
     }
 
     /// <inheritdoc />
     public override void OnDisposing()
     {
         _watch?.Follow(null);
+        _surface?.Follow(null);
         _loop?.Dispose();
         _loop = null;
         Renderer3D.Release(_target);

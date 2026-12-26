@@ -475,6 +475,7 @@ export function applyGestureStyle(elementId, lock) {
         return;
     }
 
+    Object.assign(el.style, { userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none', webkitTapHighlightColor: 'transparent' });
     _shareInput = !lock;
     detachTouchSharing();
     if (lock) {

@@ -29,8 +29,15 @@ public partial class GalleryPage : DrawnGame
     Scenery _scenery;
     Button3D _chestButton;
     readonly Button3D[] _mobButtons = new Button3D[MobCounts.Length];
+    /// <summary>What falls over the mobs: Clear, Snow, Rain, Confetti, Campfire (same in DrawnUI for Rust).</summary>
+    static readonly string[] Weathers = { "Clear", "Snow", "Rain", "Confetti", "Campfire" };
+    readonly Button3D[] _weatherButtons = new Button3D[Weathers.Length];
+    int _weather;
     Switch3D _drawnSwitch;
     bool _drawnMobs;
+    /// <summary>Ambient occlusion on the mobs' field: the shade where mobs stand close and on the ground around them.</summary>
+    Button3D _aoButton;
+    bool _ao;
 
     public GalleryPage()
     {
@@ -332,7 +339,7 @@ public partial class GalleryPage : DrawnGame
     };
 
     SkiaControl MobsCard() => WideCard("3D mobs on a 2D field",
-        "Many 3D monsters from one model, moved like sprites and drawn by one layer in one pass. Tap one to hit it.", new SkiaStack
+        "Many 3D monsters from one model, moved like sprites and drawn by one layer in one pass. Tap one to make it jump.", new SkiaStack
     {
         Spacing = 10,
         Children =
@@ -358,11 +365,13 @@ public partial class GalleryPage : DrawnGame
                                 new SkiaScene3D
                                     {
                                         Tilt = 30,
+                                        // Shadows on the ground: map shadows on desktop, round blob shadows on phones (Add3dSettings.Shadows).
+                                        Shadows = true,
                                         HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill,
                                     }
                                     .Model("slime", Theme.Mob)
                                     .View3D("3D mobs on a 2D field").Assign(out _field)
-                                    .OnTapped3D((me, hit) => me.PlayOnce(hit.Object, "CharacterArmature|HitRecieve")),
+                                    .OnTapped3D((me, hit) => Jump(hit.Object)),
                             }
                         },
                     }
@@ -403,6 +412,21 @@ public partial class GalleryPage : DrawnGame
                                 }),
                         }
                     },
+                    // The weather over the field: one radio group of its own.
+                    new SkiaWrap
+                    {
+                        Spacing = 8,
+                        HorizontalOptions = LayoutOptions.Start,
+                        AccessibilityRole = Aria.RoleRadioGroup,
+                        AccessibilityLabel = "Over the field",
+                        Children = Weathers.Select((name, i) => (SkiaControl)new Button3D(name, Theme.Quiet, 90) { AccessibilityRole = Aria.RoleRadio }
+                            .Assign(out _weatherButtons[i])
+                            .OnTapped(_ => SetWeather(i))).ToList(),
+                    },
+                    // Ambient occlusion on or off: a toggle button, filled while on (same in DrawnUI for Rust).
+                    new Button3D("Ambient occlusion", Theme.Quiet, -1)
+                        .Assign(out _aoButton)
+                        .OnTapped(_ => SetAmbientOcclusion(!_ao)),
                 }
             },
         }
@@ -481,7 +505,18 @@ public partial class GalleryPage : DrawnGame
     {
         var scroll = list ? _listScroll : _scroll;
         var range = MathF.Max(1, (float)(scroll.ContentSize.Units.Height - scroll.Viewport.Units.Height));
-        var at = travel < 0 ? range : travel % (2 * range);
+        // travel < 0: the mobs' field in view, its card at the top
+        if (travel < 0 && _scroll.Content is SkiaLayout page)
+        {
+            IDrawnBase card = _field;
+            while (card is SkiaControl c && !ReferenceEquals(c.Parent, page))
+                card = c.Parent;
+            foreach (var cell in page.GetStackStructure().GetChildren())
+                if (ReferenceEquals(cell.View, card))
+                    _scroll.ScrollTo(0, -MathF.Min(range, cell.Destination.Top / page.RenderingScale), 0, true);
+            return;
+        }
+        var at = travel % (2 * range);
         scroll.ScrollTo(0, -(at < range ? at : 2 * range - at), 0, true);
     }
 
@@ -531,6 +566,38 @@ public partial class GalleryPage : DrawnGame
             _mobButtons[i].AccessibilityIsPressed = on;
         }
         _drawnSwitch.IsToggled = _drawnMobs;
+        for (var i = 0; i < Weathers.Length; i++)
+        {
+            _weatherButtons[i].Fill = i == _weather ? Theme.Accent : Theme.Quiet;
+            _weatherButtons[i].AccessibilityIsPressed = i == _weather;
+        }
+        _aoButton.Fill = _ao ? Theme.Accent : Theme.Quiet;
+        _aoButton.AccessibilityIsPressed = _ao;
+    }
+
+    /// <summary>Ambient occlusion on the mobs' field (as DrawnUI for Rust's Crowd: radius 0.02, intensity 1.2).</summary>
+    internal void SetAmbientOcclusion(bool on)
+    {
+        _ao = on;
+        _field.AmbientOcclusion = on ? new AmbientOcclusion(0.02f, 1.2f) : null;
+        UpdateMobButtons();
+    }
+
+    /// <summary>Clear, snow, rain, confetti or a campfire over the mobs' field.</summary>
+    internal void SetWeather(int i)
+    {
+        _weather = i;
+        _field.Particles = i switch
+        {
+            1 => Particles3D.Snow(1500).Wind(-12, 0),
+            2 => Particles3D.Rain(2500).Wind(-60, 0),
+            3 => Particles3D.Confetti(700).Wind(-8, 0),
+            // on the middle of the ground band, the mobs walking through it, its smoke rising over it
+            4 => Particles3D.Fire(700).Area(new System.Numerics.Vector3(478, 0, 218), new System.Numerics.Vector3(522, 300, 242)).Wind(-24, 0)
+                .And(Particles3D.Smoke(120).Area(new System.Numerics.Vector3(470, 240, 212), new System.Numerics.Vector3(530, 560, 248)).Wind(-30, 0)),
+            _ => null,
+        };
+        UpdateMobButtons();
     }
 
     /// <summary>The drawn look of the mobs: toon shading and the gallery's ink outline (same in DrawnUI for Rust).</summary>

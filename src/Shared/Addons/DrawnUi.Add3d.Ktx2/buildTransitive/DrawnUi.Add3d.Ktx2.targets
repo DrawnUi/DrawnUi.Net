@@ -1,0 +1,12 @@
+<Project>
+  <!-- In the browser and on Apple devices this package's library replaces the Add3D package's own: the two must be of one
+       version, or the app fails to link, or misbehaves. Android and desktop load a library of their own beside it. -->
+  <Target Name="DrawnUiAdd3dKtx2Version" BeforeTargets="PrepareForBuild"
+          Condition="'$(DrawnUiAdd3dVersion)' != '' and ('$(TargetPlatformIdentifier)' == 'ios' or '$(TargetPlatformIdentifier)' == 'maccatalyst' or '$(RuntimeIdentifier)' == 'browser-wasm')">
+    <PropertyGroup>
+      <_DrawnUiAdd3dKtx2Version>$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName($(MSBuildThisFileDirectory.TrimEnd('\/'))))))</_DrawnUiAdd3dKtx2Version>
+    </PropertyGroup>
+    <Error Condition="'$(_DrawnUiAdd3dKtx2Version)' != '$(DrawnUiAdd3dVersion)'"
+           Text="DrawnUi.Add3d.Ktx2 is version $(_DrawnUiAdd3dKtx2Version), the DrawnUi Add3d package is $(DrawnUiAdd3dVersion). Use the same version for both." />
+  </Target>
+</Project>

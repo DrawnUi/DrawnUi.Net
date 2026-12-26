@@ -2009,6 +2009,8 @@ namespace DrawnUi.Draw
             CopySelection();
             DeleteSelection();
         }
+#elif WINUI
+        // SkiaEditor.WinUI.cs
 #elif DRAWNUI_NET
         // Net target: no clipboard; stubs satisfy the interface contract.
         public void CutSelection() => DeleteSelection();

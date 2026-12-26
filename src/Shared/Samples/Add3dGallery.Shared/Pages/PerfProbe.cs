@@ -7,6 +7,7 @@ namespace Add3dGallery;
 /// <c>?perf</c> = the top of the page at rest, <c>?perf=scroll</c> = the page scrolled down at a steady 600 pt/s,
 /// <c>?perf=list</c> = the 3D product list scrolled, <c>?perf=mobs</c> = 100 mobs on the field, scrolled to it
 /// (<c>?perf=mobsdrawn</c>: the same in the Drawn look, <c>?perf=mobs0</c>: the same place with no mobs),
+/// <c>?perf=city</c> / <c>?perf=sunset</c> (or slots, lights, studio, street, glow, motion, crowd) = that screen of the Scenes tab, measured once its model is read,
 /// <c>?perf=globe</c> = the turning globe with its pins at the top (<c>?perf=globechip</c>: with a pin's name chip open; <c>globechipraw</c>: the chip drawn live, not cached).
 /// Per frame: the CPU time of drawing (canvas WillDraw to WasDrawn: layout, drawing, the 3D GL calls; Skia's GPU flush
 /// comes after it), the managed bytes allocated on the UI thread from one frame to the next, and the frame interval.
@@ -30,14 +31,20 @@ public static class PerfProbe
         _page = page;
         var at = query.IndexOf("perf=", StringComparison.OrdinalIgnoreCase);
         _mode = at < 0 ? "rest" : query[(at + 5)..].Split('&')[0].ToLowerInvariant();
-        if (_mode is "mobs" or "mobsdrawn")
+        if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "campfire")
             page.SetMobs(100);
+        // the mobs walking through the campfire: two particle kinds, flames and smoke
+        if (_mode == "campfire")
+            page.SetWeather(4);
         // the same place with an empty field: what the page around the mobs costs
         if (_mode == "mobs0")
             page.SetMobs(0);
         if (_mode == "mobsdrawn")
             page.SetDrawnMobs(true);
-        Tasks.StartDelayed(TimeSpan.FromMilliseconds(1500), Attach);
+        // ambient occlusion on, as the field's Ambient occlusion button turns it on
+        if (_mode == "mobsao")
+            page.SetAmbientOcclusion(true);
+        Later(TimeSpan.FromMilliseconds(1500), Attach);
     }
 
     /// <summary>
@@ -57,7 +64,7 @@ public static class PerfProbe
             {
                 root.ProbeShow(1);
                 Console.WriteLine($"[tour] step {step} boss");
-                Tasks.StartDelayed(TimeSpan.FromSeconds(3), () =>
+                Later(TimeSpan.FromSeconds(3), () =>
                 {
                     root.ProbeShow(0);
                     Console.WriteLine($"[tour] step {step + 1} end");
@@ -67,14 +74,40 @@ public static class PerfProbe
         }
         Console.WriteLine($"[tour] step {step} {at}");
         if (at != "end")
-            Tasks.StartDelayed(TimeSpan.FromSeconds(3), () => Tour(step + 1));
+            Later(TimeSpan.FromSeconds(3), () => Tour(step + 1));
     }
+
+    /// <summary>
+    /// Runs a step of the probe after <paramref name="delay"/> where a visitor's tap runs: before a frame, on the thread
+    /// that draws it. A step that throws says so.
+    /// </summary>
+    static void Later(TimeSpan delay, Action step) =>
+        Tasks.StartDelayed(delay, () =>
+        {
+            void Run()
+            {
+                try
+                {
+                    step();
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"[perf] {_mode}: ERROR, a probe step failed: {e}");
+                }
+            }
+
+            // no canvas yet: only Attach waits here, and it looks for one
+            if (_page.Superview == null)
+                MainThread.BeginInvokeOnMainThread(Run);
+            else
+                _page.SafeAction(Run);
+        });
 
     static void Attach()
     {
         if (_page.Superview is not DrawnView canvas)
         {
-            Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), Attach);
+            Later(TimeSpan.FromMilliseconds(500), Attach);
             return;
         }
         _canvas = canvas;
@@ -88,13 +121,63 @@ public static class PerfProbe
             Tour(0);
             return;
         }
-        if (_mode is "mobs" or "mobsdrawn" or "mobs0")
+        // Repeat the same seeded 5,000-barrel yard with each submission path.
+        var crowd = _mode is "crowd-instanced" or "crowd-auto" or "crowd-individual";
+        if (crowd || _mode.StartsWith("city-") || _mode is "city" or "sunset" or "cityplussunset" or "slots" or "lights" or "studio" or "street" or "glow" or "motion" or "crowd")
+        {
+            IDrawnBase parent = _page.Parent;
+            while (parent is SkiaControl control && parent is not GalleryRoot)
+                parent = control.Parent;
+            // cityplussunset: the City shown and read first, then the Sunset measured (a visitor's tab switch)
+            // city-<stage>: the City with one stage off (noshadow, nofog, noaa, notone, half), to find where its frame goes
+            var tweak = _mode.StartsWith("city-") ? _mode[5..] : null;
+            var first = _mode == "cityplussunset" || tweak != null ? "city" : _mode;
+            var scenes = ((GalleryRoot)parent).ProbeScenes(crowd ? "crowd" : first);
+            if (crowd)
+                scenes.ProbeCrowd(_mode);
+            // the city is 15 MB from the web: measured once it is read and drawn
+            void Wait()
+            {
+                if (!scenes.ProbeReady)
+                {
+                    Later(TimeSpan.FromMilliseconds(500), Wait);
+                    return;
+                }
+                if (first != "sunset" && _mode == "cityplussunset")
+                {
+                    first = "sunset";
+                    Later(TimeSpan.FromSeconds(2), () =>
+                    {
+                        scenes.ProbeShow("sunset");
+                        Wait();
+                    });
+                    return;
+                }
+                if (tweak != null)
+                    scenes.ProbeCity(tweak);
+                Measure(canvas);
+            }
+            Wait();
+            return;
+        }
+        if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "mobs0" or "campfire")
             _page.ProbeScroll(false, -1);
         else if (_mode is "globe" or "globechip" or "globechipraw")
         {
             GalleryPage.ProbeChipsUncached = _mode == "globechipraw";
             _page.ProbeShowGlobe(_mode != "globe");
         }
+        else if (_mode is not ("rest" or "scroll" or "list"))
+        {
+            // never the numbers of another page under the name that was asked for
+            Console.WriteLine($"[perf] ERROR, no page {_mode}");
+            return;
+        }
+        Measure(canvas);
+    }
+
+    static void Measure(DrawnView canvas)
+    {
         _start = Stopwatch.GetTimestamp();
         canvas.WillDraw += OnWillDraw;
         canvas.WasDrawn += OnWasDrawn;
@@ -103,7 +186,7 @@ public static class PerfProbe
         if (_mode is "scroll" or "list")
             new ActionOnTickAnimator(_page, _ => _canvas.Update()).Start();
         // a page at rest is right to draw nothing: say so instead of waiting for frames that never come
-        Tasks.StartDelayed(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
+        Later(TimeSpan.FromSeconds(WarmupSeconds + MeasureSeconds + 0.5), () =>
         {
             if (_count == 0)
                 Console.WriteLine($"[perf] {_mode}: frames 0, nothing drew in {MeasureSeconds} s");
@@ -140,13 +223,13 @@ public static class PerfProbe
             {
                 _page.ProbeTapCity(taps);
                 taps++;
-                Tasks.StartDelayed(TimeSpan.FromMilliseconds(700), Next);
+                Later(TimeSpan.FromMilliseconds(700), Next);
                 return;
             }
             frames.Clear();
             start = Stopwatch.GetTimestamp();
             measuring = true;
-            Tasks.StartDelayed(TimeSpan.FromSeconds(2), () =>
+            Later(TimeSpan.FromSeconds(2), () =>
             {
                 measuring = false;
                 var f = frames.ToArray();
@@ -157,7 +240,7 @@ public static class PerfProbe
                 Next();
             });
         }
-        Tasks.StartDelayed(TimeSpan.FromSeconds(2), Next);
+        Later(TimeSpan.FromSeconds(2), Next);
     }
 
     static void OnWillDraw(object sender, SkiaDrawingContext ctx)
@@ -169,7 +252,7 @@ public static class PerfProbe
             _page.ProbeScroll(_mode == "list", (float)(since - WarmupSeconds) * 600);
         // The page's end, held on every frame: sections below may still be measured after the first jump (a software
         // GL driver draws only a few frames during the warm-up).
-        else if (_mode is "mobs" or "mobsdrawn" or "mobs0")
+        else if (_mode is "mobs" or "mobsdrawn" or "mobsao" or "mobs0")
             _page.ProbeScroll(false, -1);
     }
 
@@ -203,6 +286,9 @@ public static class PerfProbe
         }
         _canvas.WillDraw -= OnWillDraw;
         _canvas.WasDrawn -= OnWasDrawn;
+        // nothing drew in the run (said so above): no numbers
+        if (_count == 0)
+            return;
         var draw = Draw.AsSpan(0, _count).ToArray();
         var alloc2 = Alloc.AsSpan(0, _count).ToArray();
         var over = draw.Count(x => x > 12);

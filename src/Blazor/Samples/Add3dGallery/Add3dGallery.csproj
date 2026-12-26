@@ -14,6 +14,8 @@
         <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
         <!-- English only, numbers formatted with the invariant culture: no ICU data to download at start (~0.5 MB). -->
         <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- A 3D showcase runs compiled ahead of time: the interpreter could not keep a 5000-object scene moving. -->
+        <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
     </PropertyGroup>
 
     <ItemGroup>

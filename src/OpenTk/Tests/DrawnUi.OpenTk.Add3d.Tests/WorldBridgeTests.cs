@@ -1,0 +1,360 @@
+#if WORLD_BRIDGE
+using System.Numerics;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+using SkiaSharp;
+using Xunit;
+
+namespace DrawnUi.Add3d;
+
+[Collection("Post GL")]
+public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
+{
+    [System.Runtime.InteropServices.DllImport("opengl32.dll")]
+    static extern void glFinish();
+
+    [Fact]
+    public void CanvasHost_releases_world_before_disposing_Skia_context()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(128,128),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        var scene = new SkiaWorld3D {
+            WidthRequest = 128, HeightRequest = 128,
+            Build = world => world.Add(Mesh3D.Cuboid(1,1,1), Vector3.One)
+        };
+        var canvas = new DrawnUi.Views.Canvas { Content = scene };
+        using (var host = new DrawnUi.OpenTk.CanvasHost(canvas))
+        {
+            host.Initialize();
+            host.Resize(128,128);
+            Assert.True(host.Render());
+            Assert.NotNull(scene.World);
+            scene.MirrorY = -0.25f;
+            scene.DisabledFeatures = WorldFeatures3D.Rain | WorldFeatures3D.Glow;
+            scene.Update();
+            host.Render();
+            Assert.Equal(scene.DisabledFeatures, scene.World.DisabledFeatures);
+            Assert.Equal(scene.MirrorY, scene.World.MirrorY);
+            // shadow samples reach the native world (dui_world_shadow_samples_v1), each count draws
+            foreach (var samples in new int?[] { 1, 9, 16, null })
+            {
+                scene.ShadowSamples = samples;
+                scene.Update();
+                Assert.True(host.Render());
+                Assert.Equal(samples, scene.World.ShadowSamples);
+            }
+            scene.MirrorY = null;
+            scene.DisabledFeatures = WorldFeatures3D.None;
+            scene.Update();
+            host.Render();
+            Assert.Equal(WorldFeatures3D.None, scene.World.DisabledFeatures);
+            Assert.Null(scene.World.MirrorY);
+        }
+        Assert.Null(scene.World);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Weather_changes(bool prepare)
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(480, 320),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        var done = false;
+        var run = new WeatherRun(prepare, text =>
+        {
+            output.WriteLine(text);
+            done |= text.StartsWith("done");
+        });
+        var scene = new SkiaWorld3D
+        {
+            WidthRequest = 480,
+            HeightRequest = 320,
+            ScreenReflections = true,
+            Camera = WeatherScene.Camera,
+            Build = WeatherScene.Build,
+        };
+        var ready = scene.WarmUpAsync();
+        scene.Frame = (s, t) =>
+        {
+            if (ready.IsCompletedSuccessfully)
+                run.Frame(s, t);
+            else
+                WeatherScene.Place(s.Transforms, t);
+        };
+        using var host = new DrawnUi.OpenTk.CanvasHost(new DrawnUi.Views.Canvas { Content = scene });
+        host.Initialize();
+        host.Resize(480, 320);
+        var limit = System.Diagnostics.Stopwatch.StartNew();
+        while (!done && limit.Elapsed.TotalSeconds < 60)
+        {
+            scene.Update();
+            host.Render();
+            glFinish();
+            Assert.False(ready.IsFaulted, ready.Exception?.ToString());
+        }
+
+        Assert.True(done, $"warm-up {ready.Status}");
+    }
+
+    [Fact]
+    public void World_draws_instanced_bezel_and_survives_resize()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(512,512),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        var camera = new Camera3D(new Vector3(.3f,1.8f,2.2f),Vector3.Zero,45,.05f,100);
+        Assert.Equal(0,world.Add(Mesh3D.Cylinder(.94f,.08f),new(.02f,.045f,.08f),metallic:.32f,coat:.9f));
+        Assert.Equal(1,world.Add(Mesh3D.Cuboid(.04f,.09f,.16f),new(.95f,.64f,.32f),12,.7f,.24f));
+        Assert.Equal(13,world.Add(Mesh3D.Cuboid(.05f,.05f,.72f),new(.95f,.07f,.01f)));
+        Matrix4x4[] transforms = new Matrix4x4[14];
+        transforms[0]=Matrix4x4.Identity;
+        for (int i=0;i<12;i++) transforms[i+1]=Matrix4x4.CreateTranslation(0,.06f,.8f)*Matrix4x4.CreateRotationY(i*MathF.PI/6);
+        transforms[13]=Matrix4x4.CreateTranslation(0,.13f,.34f);
+        byte[] Read(int size)
+        {
+            var image = world.Render(size,size,camera,transforms);
+            Assert.True(image.IsTextureBacked);
+            using var bitmap = new SKBitmap(size,size,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0));
+            return bitmap.Bytes;
+        }
+        var first=Read(256);
+        Assert.True(first.Distinct().Count()>10);
+        transforms[13]*=Matrix4x4.CreateRotationY(1.5f);
+        Assert.False(first.SequenceEqual(Read(256)));
+        Assert.Equal(128*128*4,Read(128).Length);
+        transforms[13]=Matrix4x4.CreateTranslation(0,.13f,.34f);
+        Assert.True(first.SequenceEqual(Read(256)));
+        Assert.Throws<ArgumentException>(()=>world.Render(256,256,camera,transforms.AsSpan(0,2)));
+        if (Environment.GetEnvironmentVariable("WORLD3D_TIMINGS") is {Length:>0} file)
+        {
+            const int n = 300;
+            var times = new double[n];
+            void Frame(int i)
+            {
+                transforms[13] = Matrix4x4.CreateTranslation(0,.13f,.34f)*Matrix4x4.CreateRotationY(.01f*i);
+                world.Render(1280,720,camera,transforms,i/60f,false);
+            }
+            for(int i=0;i<60;i++) Frame(i);
+            glFinish();
+            var start = System.Diagnostics.Stopwatch.GetTimestamp();
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for(int i=0;i<n;i++)
+            {
+                var t = System.Diagnostics.Stopwatch.GetTimestamp();
+                Frame(i);
+                times[i] = System.Diagnostics.Stopwatch.GetElapsedTime(t).TotalMicroseconds;
+            }
+            glFinish();
+            long bytes = GC.GetAllocatedBytesForCurrentThread()-before;
+            var total = System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            Array.Sort(times);
+            File.WriteAllText(file,FormattableString.Invariant($"14 objects 1280x720 no MSAA, {n} frames, {total/n:F4} ms/frame incl final GPU drain, submission median {times[n/2]:F2} us, p95 {times[n*95/100]:F2} us, managed allocations {bytes} B total"));
+        }
+        int floor = world.Add(Mesh3D.Cuboid(8,.1f,8),new(.25f),roughness:.16f,reflection:.9f);
+        Assert.Throws<ArgumentException>(() => world.SetWetness(floor,.8f));
+        var texture = Texture3D.Decode(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"fixtures","leather.jpg")));
+        world.SetMap(floor,World3DGl.Map.Wear,texture);
+        world.SetWetness(floor,.85f);
+        world.SetReceiver(floor,true);
+        world.SetReceiver(0,false,.8f);
+        world.SetLighting(new(.4f,1,.4f),Vector3.One,new(.52f),new(.2f),new(.1f),512,6,
+            density:.025f,shaftStrength:.25f,shaftSamples:3);
+        world.SetPlane([0,1,13],-.25f);
+        world.SetProbe([1,2,3,13],Vector3.Zero,6,64,2);
+        Assert.Throws<ArgumentException>(()=>world.SetPlane([1000]));
+        Matrix4x4[] scene = [..transforms, Matrix4x4.CreateTranslation(0,-.3f,0)];
+        world.Render(480,320,camera,scene,screenReflections:true);
+        var stats = world.Stats;
+        world.SetShutter(.012f,true);
+        world.SetObjectMotion(13);
+        world.SetPostProcessing(new PostProcessing3D(Bloom:.35f,Threshold:.7f,FocusDistance:2.55f,FocusRange:.25f,BlurPixels:4));
+        world.SetVolumetricFog(new VolumetricFog3D(Density:.04f,Start:0,Distance:8,Scale:2,Divisor:3));
+        var timer=System.Diagnostics.Stopwatch.StartNew();
+        WorldShaderWarmup progress;
+        do {
+            progress=world.PollShaderWarmup(screenReflections:true);
+            Assert.True(timer.Elapsed.TotalSeconds<30,progress.ToString());
+            if(!progress.Complete) Thread.Sleep(1);
+        } while(!progress.Complete);
+        Assert.Equal(progress.Total,progress.Ready);
+        for(int i=0;i<3;i++)
+        {
+            scene[13]=transforms[13]*Matrix4x4.CreateRotationY(i*.08f);
+            Assert.True(world.Render(480,320,camera,scene,i/60f,true,true).IsTextureBacked);
+        }
+        Assert.Equal(WorldFeatures3D.None, world.DisabledFeatures);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.DisabledFeatures = (WorldFeatures3D)(1u << 31));
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorY = float.NaN);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.SetReflected(1000));
+        world.MirrorY = -.25f;
+        world.SetReflected(0);
+        foreach (var mask in new[] { WorldFeatures3D.None, WorldFeatures3D.SeaMirror, (WorldFeatures3D)262143, WorldFeatures3D.Planar, WorldFeatures3D.Probes, WorldFeatures3D.Ssr,
+            WorldFeatures3D.All, WorldFeatures3D.None })
+        {
+            world.DisabledFeatures = mask;
+            world.Render(480,320,camera,scene,screenReflections:true);
+            var result = world.Stats;
+            Assert.Equal(-.25f, world.MirrorY);
+            Assert.Equal(!mask.HasFlag(WorldFeatures3D.SeaMirror), world.MirrorBatches > 0);
+            Assert.Equal(!mask.HasFlag(WorldFeatures3D.Ssr), result.ScreenBatches > 0);
+            Assert.Equal((mask & (WorldFeatures3D.Planar | WorldFeatures3D.Ssr)) == 0, result.PlanarBatches > 0);
+            Assert.Equal(!mask.HasFlag(WorldFeatures3D.Probes), result.ProbeFaces > 0);
+        }
+        // A still sun over still casters keeps last frame's shadow map; a moved caster redraws it.
+        world.Render(480,320,camera,scene,screenReflections:true);
+        world.Render(480,320,camera,scene,screenReflections:true);
+        Assert.Equal(0UL, world.Stats.ShadowBatches);
+        for (int i = 0; i < scene.Length; i++) scene[i] *= Matrix4x4.CreateTranslation(.01f, 0, 0);
+        world.Render(480,320,camera,scene,screenReflections:true);
+        Assert.True(world.Stats.ShadowBatches > 0);
+        world.MirrorY = null;
+        world.ResetMotionHistory();
+        world.SetShutter(0);
+        world.SetObjectMotion(13,false);
+        world.SetPostProcessing(null);
+        world.SetVolumetricFog(null);
+        Assert.True(stats.ShadowBatches>0 && stats.PlanarBatches>0 && stats.ScreenBatches>0,stats.ToString());
+        Assert.True(stats.ProbeFaces>0 && stats.ProbeBatches>0,stats.ToString());
+        world.SetMap(floor,World3DGl.Map.Wear,texture);
+        world.SetWetness(floor,0);
+        world.SetPlane([]);
+        world.SetProbe([],Vector3.Zero,0);
+        world.Render(480,320,camera,scene,screenReflections:true);
+        Assert.Equal(0UL,world.Stats.PlanarBatches);
+        Assert.Equal(0UL,world.Stats.ProbeFaces);
+        for(int i=1;i<scene.Length;i++) world.SetVisible(i,false);
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetVisible(scene.Length,false));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.SetDistantLod(0,0,3,4));
+        Assert.Throws<ArgumentException>(()=>world.SetDistantLod(0,1,4,3));
+        world.SetDistantLod(0,1,3.2f,4);
+        ulong Dial(float distance)
+        {
+            var view=new Camera3D(new(0,.6f*distance,.8f*distance),Vector3.Zero,45,.05f,100);
+            world.Render(256,256,view,scene);
+            Assert.Equal(1UL,world.Stats.Visible);
+            return world.Stats.Triangles;
+        }
+        ulong full=Dial(2.8f);
+        Assert.True(full>12);
+        Assert.Equal(full,Dial(3.6f));
+        Assert.Equal(12UL,Dial(4.4f));
+        Assert.Equal(12UL,Dial(3.6f));
+        Assert.Equal(full,Dial(2.8f));
+        world.ClearDistantLod(0);
+        Assert.Equal(full,Dial(4.4f));
+        world.Dispose();
+        Assert.Throws<ObjectDisposedException>(()=>world.Render(256,256,camera,transforms));
+    }
+    [Fact]
+    public void Ortho_height_keeps_size_at_any_distance()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(256,256),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        world.SetLighting(Vector3.UnitZ,new(3),new(1),new(1),Vector3.Zero);
+        world.Add(Mesh3D.Cuboid(1,1,.1f),new(1));
+        var camera = new Camera3D(new Vector3(0,0,10),Vector3.Zero,45,.05f,100);
+
+        // Lit pixels across the middle line, 256 wide.
+        int Width(float z)
+        {
+            var image = world.Render(256,256,camera,[Matrix4x4.CreateTranslation(0,0,z)],msaa:false);
+            using var bitmap = new SKBitmap(256,256,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0));
+            return Enumerable.Range(0,256).Count(x=>bitmap.GetPixel(x,128).Red > 60);
+        }
+
+        var near = Width(5);
+        Assert.True(near > Width(-20) * 2);
+        world.OrthoHeight = 4;
+        Assert.InRange(Width(5),63,65);
+        Assert.InRange(Width(-20),63,65);
+        world.OrthoHeight = null;
+        Assert.Equal(near,Width(5));
+        Assert.Throws<ArgumentOutOfRangeException>(()=>world.OrthoHeight = 0);
+    }
+
+    [Fact]
+    public void World_groups_ribbons_and_local_environment()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(256,256),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3,3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        var camera = new Camera3D(new Vector3(0,2.5f,4),Vector3.Zero,45,.05f,100);
+        int floor = world.Add(Mesh3D.Cuboid(6,.1f,6),new(.3f),metallic:1,roughness:.1f);
+        world.SetSurface(floor,reflection:1);
+        int group = world.AddGroup();
+        int box = world.Add(Mesh3D.Cuboid(.5f,.5f,.5f),new(.9f,.2f,.1f));
+        world.SetParent(box,group);
+        int trail = world.AddRibbon(16,new(.1f,.6f,1));
+        Assert.Equal((0,1,2,3),(floor,group,box,trail));
+        var transforms = new[] { Matrix4x4.Identity, Matrix4x4.Identity, Matrix4x4.CreateTranslation(0,.3f,0), Matrix4x4.Identity };
+        byte[] Read()
+        {
+            var image = world.Render(128,128,camera,transforms,msaa:false);
+            using var bitmap = new SKBitmap(128,128,SKColorType.Rgba8888,SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info,bitmap.GetPixels(),bitmap.RowBytes,0,0));
+            return bitmap.Bytes;
+        }
+        var plain = Read();
+        Assert.Equal(2UL, world.Stats.Visible);
+
+        // Group moves and hides its children.
+        transforms[1] = Matrix4x4.CreateTranslation(1,0,0);
+        Assert.False(plain.SequenceEqual(Read()));
+        world.SetVisible(group,false);
+        Read();
+        Assert.Equal(1UL, world.Stats.Visible);
+        world.SetVisible(group,true);
+        transforms[1] = Matrix4x4.Identity;
+        Assert.True(plain.SequenceEqual(Read()));
+
+        // Ribbon: 4 distinct points = 3 segments = 6 triangles; empty hides it again.
+        world.UpdateRibbon(trail,[new(-1,.1f,1),new(-.5f,.1f,.5f),new(0,.1f,0),new(.5f,.1f,-.5f)],Vector3.UnitY,.05f,.3f);
+        var lined = Read();
+        Assert.Equal(3UL, world.Stats.Visible);
+        Assert.False(plain.SequenceEqual(lined));
+        Assert.Throws<ArgumentException>(()=>world.UpdateRibbon(box,[Vector3.Zero,Vector3.One],Vector3.UnitY,1,1));
+        Assert.Throws<ArgumentException>(()=>world.UpdateRibbon(trail,[Vector3.Zero,Vector3.One],Vector3.Zero,1,1));
+        world.UpdateRibbon(trail,[],Vector3.UnitY,1,1);
+        Assert.True(plain.SequenceEqual(Read()));
+
+        // Local zone with a bright strip changes the polished floor; null restores the original look.
+        var zone = new LocalEnvironment3D(Vector3.Zero,new(4,3,4),1,new(.02f),new(.3f),
+            new ReflectedStrip3D(new(0,2.5f,0),new(2,0,0),new(0,0,.3f),new(6)));
+        world.SetLocalEnvironment(zone);
+        Assert.False(plain.SequenceEqual(Read()));
+        Assert.Throws<ArgumentException>(()=>world.SetLocalEnvironment(zone with { Fade = 5 }));
+        Assert.Throws<ArgumentException>(()=>world.SetLocalEnvironment(zone with {
+            Strip1 = new ReflectedStrip3D(Vector3.Zero,Vector3.UnitX,Vector3.UnitX,Vector3.One) }));
+        world.SetLocalEnvironment(null);
+        Assert.True(plain.SequenceEqual(Read()));
+    }
+}
+#endif
