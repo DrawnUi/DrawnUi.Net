@@ -211,6 +211,30 @@ public class ImageRetryLoadingTests
     }
 
     [Fact]
+    public async Task ALoadEndingWhileTheSourceChangesNeverThrows()
+    {
+        // a loader thread reports the end of a load while the app sets another source
+        var url = NewUrl();
+        var image = new ProbeImage(new Probe()) { RetryLoading = -1 };
+        var stop = DateTime.UtcNow.AddSeconds(2);
+        await Task.WhenAll(
+            Task.Run(() =>
+            {
+                while (DateTime.UtcNow < stop)
+                {
+                    image.OnError(url);
+                    image.OnSuccess(url);
+                }
+            }),
+            Task.Run(() =>
+            {
+                while (DateTime.UtcNow < stop)
+                    image.SetImageSource(null);
+            }));
+        image.SetImageSource(null);
+    }
+
+    [Fact]
     public async Task ARetryNeverLandsInACellThatChangedSource()
     {
         // cells rebind on many threads while failing sources come back mid-retry and loads finish late
