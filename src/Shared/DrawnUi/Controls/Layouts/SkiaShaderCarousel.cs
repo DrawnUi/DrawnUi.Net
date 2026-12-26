@@ -8,8 +8,8 @@ namespace DrawnUi.Controls;
 /// transition shader (<see cref="ShaderTransitionEffect"/>) blending the cached images of the current
 /// and the next cell, with <c>progress</c> following the scroll. Works with gestures, <see cref="SkiaCarousel.IsLooped"/>,
 /// programmatic <see cref="SkiaCarousel.SelectedIndex"/> changes and ItemsSource resets.
-/// Templated only (ItemsSource + ItemTemplate); recycling is disabled because every cell must keep its own
-/// cached image for the effect to sample.
+/// Slides come from Children or from ItemsSource + ItemTemplate. Give every slide <c>UseCache = Image</c>: the
+/// effect samples that image. Recycling is off, so every item keeps its own view and image.
 /// </summary>
 public class SkiaShaderCarousel : SkiaCarousel
 {
@@ -38,7 +38,8 @@ public class SkiaShaderCarousel : SkiaCarousel
 
     /// <summary>
     /// Path of the transition SkSL file inside the app package (Resources/Raw), e.g. <c>Shaders/transitions/cube.sksl</c>.
-    /// The file is a gl-transitions style <c>transition(vec2 uv)</c> function; it is wrapped by
+    /// The file holds a gl-transitions style <c>transition(vec2 uv)</c> function and the <c>main(float2 coord)</c> that
+    /// calls it; uniforms and <c>getFromColor</c> / <c>getToColor</c> are put before it by
     /// <see cref="ShaderTransitionEffect.DefaultTemplate"/> unless <see cref="TransitionTemplate"/> is set.
     /// Can be changed at any time, the next transition uses the new shader.
     /// </summary>
@@ -64,7 +65,7 @@ public class SkiaShaderCarousel : SkiaCarousel
     /// <summary>
     /// Raw SkSL source of the transition, alternative to <see cref="TransitionShader"/> when the code does not
     /// come from a packaged file (generated, downloaded, user-edited). Used when <see cref="TransitionShader"/>
-    /// is not set; wrapped by the same template. Can be changed at any time.
+    /// is not set; it has the same form, <c>main</c> included, and the same template. Can be changed at any time.
     /// </summary>
     public string TransitionShaderCode
     {
@@ -393,7 +394,8 @@ public class SkiaShaderCarousel : SkiaCarousel
         // ignored entirely: mid-flight it works off an arbitrary finger position, and in the looped
         // virtual zone its pseudo-anchor mapping can even flip the direction. Deterministic instead:
         // a flick (velocity over the base's 100 units/s threshold) moves one slide in the flick
-        // direction; a slow drag snaps to the nearest slide within one step of the origin.
+        // direction, a flick against the finger's own drag takes the drag back and stays; a slow drag
+        // snaps to the nearest slide within one step of the origin.
         var step = SnapPoints[1] - SnapPoints[0];
         var stepAxis = IsVertical ? step.Y : step.X;
         if (stepAxis != 0)
@@ -403,7 +405,8 @@ public class SkiaShaderCarousel : SkiaCarousel
             int k;
             if (Math.Abs(vel) >= 100)
             {
-                k = Math.Sign(vel) * Math.Sign(stepAxis);
+                var dragged = IsVertical ? _panningOffset.Y - _panningStartOffset.Y : _panningOffset.X - _panningStartOffset.X;
+                k = vel * dragged < 0 ? 0 : Math.Sign(vel) * Math.Sign(stepAxis);
             }
             else
             {
