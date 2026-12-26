@@ -64,7 +64,22 @@ internal static class WorldDisplay
 /// GPU context; the rest of the canvas keeps drawing.</summary>
 public class SkiaWorld3D : SkiaControl
 {
-    public Action<World3DGl>? Build { get; set; }
+    // Each assignment, including the same callback with corrected data, starts a new
+    // attempt. Keep device failure tracking separate: changing data cannot repair a GPU.
+    sealed class Builder(Action<World3DGl> run)
+    {
+        public readonly Action<World3DGl> Run = run;
+        public (GRContext Context, Exception Error)? Rejected;
+    }
+
+    Builder? builder;
+    /// <summary>Register geometry when a world is created. A rejected asset or empty build
+    /// throws once per context. Assign Build again and redraw to retry with corrected data.</summary>
+    public Action<World3DGl>? Build
+    {
+        get => builder?.Run;
+        set => builder = value == null ? null : new Builder(value);
+    }
 #if ANDROID || IOS || MACCATALYST || (WINDOWS && !OPENTK && !WPF)
     public new Action<SkiaWorld3D, float>? Frame { get; set; }
 #else
@@ -284,7 +299,14 @@ public class SkiaWorld3D : SkiaControl
 
     internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
     {
-        if (w <= 0 || h <= 0 || Build == null) return null;
+        var attempt = builder;
+        if (w <= 0 || h <= 0 || attempt == null) return null;
+        if (attempt.Rejected is { } rejected && gr == rejected.Context)
+        {
+            RejectWarmup(rejected.Error);
+            return null;
+        }
+        attempt.Rejected = null;
         if (gr == failedContext)
         {
             FailWarmup(); // asked for after the failure
@@ -293,7 +315,7 @@ public class SkiaWorld3D : SkiaControl
 
         try
         {
-            return DrawWorld(gr, w, h, frameTimeNanos);
+            return DrawWorld(gr, w, h, frameTimeNanos, attempt);
         }
         catch (World3DDeviceException e)
         {
@@ -302,7 +324,14 @@ public class SkiaWorld3D : SkiaControl
         }
     }
 
-    SKImage? DrawWorld(GRContext gr, int w, int h, long frameTimeNanos)
+    void RejectWarmup(Exception error)
+    {
+        if (pending == null) return;
+        pending.TrySetException(error);
+        ClearWarmup();
+    }
+
+    SKImage? DrawWorld(GRContext gr, int w, int h, long frameTimeNanos, Builder attempt)
     {
 #if ANDROID
         var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
@@ -356,7 +385,20 @@ public class SkiaWorld3D : SkiaControl
 #endif
             try
             {
-                Build(next);
+                try { attempt.Run(next); }
+                catch (System.IO.InvalidDataException error)
+                {
+                    attempt.Rejected = (gr, error);
+                    RejectWarmup(error);
+                    throw;
+                }
+                if (next.Count == 0)
+                {
+                    var error = new ArgumentException("SkiaWorld3D.Build added no objects. Import a model or add fallback geometry before returning.", nameof(Build));
+                    attempt.Rejected = (gr, error);
+                    RejectWarmup(error);
+                    throw error;
+                }
                 Transforms = new Matrix4x4[next.Count];
                 next.InitializeTransforms(Transforms);
             }
@@ -385,7 +427,7 @@ public class SkiaWorld3D : SkiaControl
                 ? World.SampleDensityResolution(hz, ms, rw, rh, (float)Math.Max(.01, RenderingScale) * rw / w,
                     density, MinimumScale, MaximumScale)
                 : World.SampleResolution(hz, ms, MinimumScale, MaximumScale);
-            // Match Rust f32::round for half-pixel dimensions (2622 × .75 → 1967).
+            // Match Rust f32::round for half-pixel dimensions (2622 Ã— .75 â†’ 1967).
             rw = Math.Max(1,(int)MathF.Round(rw*CurrentScale, MidpointRounding.AwayFromZero));
             rh = Math.Max(1,(int)MathF.Round(rh*CurrentScale, MidpointRounding.AwayFromZero));
         }
@@ -497,6 +539,7 @@ public class SkiaWorld3D : SkiaControl
         if (context?.IsAbandoned == true) World?.Abandon();
         else World?.Dispose();
         context = null;
+        if (builder != null) builder.Rejected = null;
         failedContext = null;
         failure = null;
         World = null;
