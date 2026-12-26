@@ -199,13 +199,145 @@ public partial class SkiaPicker : SkiaLayout
         return false;
     }
 
+    /// <summary>
+    /// The same texts, each different from the others and from <paramref name="reserved"/>: a repeated one gets
+    /// zero-width spaces at its end, which nobody sees. For native lists that report the chosen text, not its index.
+    /// </summary>
+    internal static string[] MakeDistinct(IReadOnlyList<string> options, string reserved)
+    {
+        var used = new HashSet<string>(StringComparer.Ordinal) { reserved ?? string.Empty };
+        var result = new string[options.Count];
+        for (var index = 0; index < result.Length; index++)
+        {
+            var text = options[index];
+            while (!used.Add(text))
+            {
+                text += "\u200B";
+            }
+
+            result[index] = text;
+        }
+
+        return result;
+    }
+
 #if DRAWNUI_NET
+
+    private const double ListMaxHeight = 320;
+
+    /// <summary>
+    /// A drawn list in a popup window below the field: a tap on a row picks it, a press outside or Escape picks nothing.
+    /// </summary>
     private Task<int?> ShowSelectionAsyncPlatform(string title, string cancelText, IReadOnlyList<string> options, int selectedIndex)
     {
-        return Task.FromResult<int?>(null);
+        var canvas = Superview as DrawnView;
+        if (canvas == null || _frame == null)
+        {
+            return Task.FromResult<int?>(null);
+        }
+
+        var style = GetStyleMetrics();
+        var textColor = ResolveColor(TextColor, BaseTextColor, style.TextColor);
+        var fill = ResolveColor(FillColor, BaseFillColor, style.FillColor);
+        if (fill.Alpha < 1)
+        {
+            // the field shows what is behind it, the list lies over other content: a solid color its text reads on
+            var isLightText = 0.299 * textColor.Red + 0.587 * textColor.Green + 0.114 * textColor.Blue > 0.5;
+            fill = isLightText ? Color.FromArgb("#262B3B") : Colors.White;
+        }
+
+        var fontSize = ResolveDouble(FontSize, BaseFontSize, style.FontSize);
+        var rowHeight = Math.Max(36, Math.Ceiling(fontSize * 1.4) + 14);
+        var hovered = textColor.WithAlpha(0.08f);
+        var selected = textColor.WithAlpha(0.14f);
+
+        var closed = new TaskCompletionSource<int?>();
+        int? picked = null;
+        PopupId popup = default;
+
+        // ponytail: one row view per item; recycle through ItemsSource if someone fills a picker with thousands
+        SkiaControl Row(string text, int index)
+        {
+            var normal = index == selectedIndex ? selected : Colors.Transparent;
+            return new SkiaLayer
+            {
+                HeightRequest = rowHeight,
+                BackgroundColor = normal,
+                AccessibilityRole = Aria.RoleOption,
+                AccessibilityLabel = text,
+                AccessibilityCanInteract = true,
+                AccessibilityIsPressed = index == selectedIndex,
+                Children =
+                {
+                    new SkiaLabel(text)
+                    {
+                        FontSize = fontSize,
+                        TextColor = textColor,
+                        MaxLines = 1,
+                        LineBreakMode = LineBreakMode.TailTruncation,
+                        Margin = new Thickness(style.Padding.Left, 0),
+                        HorizontalOptions = LayoutOptions.Fill,
+                        VerticalOptions = LayoutOptions.Center,
+                        AccessibilityRole = Aria.RolePresentation,
+                    }
+                }
+            }
+            .OnHovered((me, on) => me.BackgroundColor = on && index != selectedIndex ? hovered : normal)
+            .OnTapped(_ =>
+            {
+                picked = index;
+                canvas.ClosePopupWindow(popup);
+            });
+        }
+
+        SkiaScroll? scroll = null;
+        var list = new SkiaShape
+        {
+            WidthRequest = _frame.DrawingRect.Width / RenderingScale,
+            BackgroundColor = fill,
+            StrokeColor = ResolveColor(StrokeColor, BaseStrokeColor, style.StrokeColor),
+            StrokeWidth = 1,
+            CornerRadius = Math.Min(8, ResolveFloat(CornerRadius, BaseCornerRadius, style.CornerRadius)),
+            Children =
+            {
+                new SkiaScroll
+                {
+                    HorizontalOptions = LayoutOptions.Fill,
+                    HeightRequest = Math.Min(ListMaxHeight, options.Count * rowHeight),
+                    Content = new SkiaStack
+                    {
+                        Spacing = 0,
+                        AccessibilityRole = Aria.RoleListBox,
+                        AccessibilityLabel = title,
+                        Children = options.Select(Row).ToList(),
+                    }
+                }.Assign(out scroll)
+            }
+        };
+
+        void OnClosed(object? sender, PopupId id)
+        {
+            if (id == popup)
+            {
+                canvas.PopupWindowClosed -= OnClosed;
+                closed.TrySetResult(picked);
+            }
+        }
+
+        canvas.PopupWindowClosed += OnClosed;
+        popup = canvas.OpenPopupWindow(list, _frame);
+        if (selectedIndex > 0)
+        {
+            scroll.ScrollToIndex(selectedIndex, false, RelativePositionType.Center, true);
+        }
+
+        return closed.Task;
     }
+
 #else
+
     private partial Task<int?> ShowSelectionAsyncPlatform(string title, string cancelText, IReadOnlyList<string> options, int selectedIndex);
+
 #endif
 
     private void SetOpenState(bool open)
