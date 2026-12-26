@@ -78,7 +78,7 @@ MyGame/
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
-    <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.8" />
+    <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.12" />
   </ItemGroup>
 </Project>
 ```
@@ -117,7 +117,7 @@ MyGame/
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
-    <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.8" />
+    <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.12" />
   </ItemGroup>
 
   <ItemGroup>
@@ -224,7 +224,7 @@ src/
 <!-- In MyGame.Mobile.csproj -->
 <Import Project="../Shared/MyGame.Shared.projitems" Label="Shared" />
 <ItemGroup>
-  <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.8" />
+  <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.12" />
 </ItemGroup>
 ```
 
@@ -235,7 +235,7 @@ src/
 <!-- ... -->
 <Import Project="../../Shared/MyGame.Shared.projitems" Label="Shared" />
 <ItemGroup>
-  <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.8" />
+  <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.12" />
 </ItemGroup>
 ```
 
