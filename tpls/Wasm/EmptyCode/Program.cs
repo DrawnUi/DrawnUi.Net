@@ -28,6 +28,13 @@ public static partial class Program
             ApplyToDerivedTypes = true,
             TargetType = typeof(SkiaButton),
             Setters = { new Setter { Property = SkiaButton.FontFamilyProperty, Value = "FontText" } },
+        })
+        // Text fields too: a SkiaEditor hands its own FontFamily to its text and placeholder the same way.
+        .AddStyle(new Style
+        {
+            ApplyToDerivedTypes = true,
+            TargetType = typeof(SkiaEditor),
+            Setters = { new Setter { Property = SkiaEditor.FontFamilyProperty, Value = "FontText" } },
         }))
         .ConfigureFonts(fonts =>
         {
