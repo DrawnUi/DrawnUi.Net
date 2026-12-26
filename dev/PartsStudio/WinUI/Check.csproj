@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PartsStudio</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI><ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs" />
+    <Compile Include="../Checks/HostCheck.cs" />
+    <EmbeddedResource Include="../Shared/*.glb;../Checks/rejected.glb" LogicalName="%(Filename)%(Extension)" />
+
+    <PackageReference Include="DrawnUi.WinUI" Version="[1.11.0.13-interaction.9]" />
+    <PackageReference Include="DrawnUi.WinUI.Add3d" Version="[1.11.0.13-interaction.9]" />
+  </ItemGroup>
+</Project>

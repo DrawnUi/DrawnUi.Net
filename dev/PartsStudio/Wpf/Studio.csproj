@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PartsStudio</RootNamespace>
+    <UseWPF>true</UseWPF><OutputType>WinExe</OutputType><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs" />
+    <EmbeddedResource Include="../Shared/*.glb" LogicalName="%(Filename)%(Extension)" />
+
+    <PackageReference Include="DrawnUi.Wpf" Version="[1.11.0.13-interaction.9]" />
+    <PackageReference Include="DrawnUi.Wpf.Add3d" Version="[1.11.0.13-interaction.9]" />
+  </ItemGroup>
+</Project>

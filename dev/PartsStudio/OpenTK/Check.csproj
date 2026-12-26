@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PartsStudio</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs" />
+    <Compile Include="../Checks/HostCheck.cs" />
+    <EmbeddedResource Include="../Shared/*.glb;../Checks/rejected.glb" LogicalName="%(Filename)%(Extension)" />
+
+    <PackageReference Include="DrawnUi.OpenTk" Version="[1.11.0.13-interaction.9]" />
+    <PackageReference Include="DrawnUi.OpenTk.Add3d" Version="[1.11.0.13-interaction.9]" />
+  </ItemGroup>
+</Project>

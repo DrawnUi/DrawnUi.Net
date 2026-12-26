@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parts Studio · DrawnUI</title><link rel="stylesheet" href="studio.css"><link rel="icon" href="data:,"><script type="importmap"></script></head>
+<body><div id="app">Preparing Parts Studio…</div>
+<script>
+window.trackProduct = (el, dotnet) => {
+ const observer = new ResizeObserver(([{contentRect:{width,height}}])=>{
+   if(width && height) dotnet.invokeMethodAsync('Measure',width,height);
+ });
+ observer.observe(el);
+ el.addEventListener('pointerdown', e=>{ if(e.isPrimary&&e.button===0){
+   const r=el.getBoundingClientRect();
+   dotnet.invokeMethodAsync('SelectPoint',(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,r.width/r.height);
+ }},true);
+};
+</script><script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script></body></html>

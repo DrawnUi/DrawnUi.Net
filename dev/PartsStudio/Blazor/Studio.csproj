@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PartsStudio</RootNamespace>
+    <Add3DEnableWorld>true</Add3DEnableWorld><WasmBuildNative>true</WasmBuildNative><OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders><InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/*.cs" />
+    <EmbeddedResource Include="../Shared/*.glb" LogicalName="%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" /><PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
+    <PackageReference Include="DrawnUi.Blazor.Wasm" Version="[1.11.0.13-interaction.9]" />
+    <PackageReference Include="DrawnUi.Blazor.Add3d" Version="[1.11.0.13-interaction.9]" />
+  </ItemGroup>
+</Project>

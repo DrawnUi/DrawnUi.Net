@@ -1,0 +1,76 @@
+@using DrawnUi
+@using DrawnUi.Draw
+@using DrawnUi.Views
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+@implements IDisposable
+
+<header><strong><img src="drawnui.svg" alt="DrawnUI"/>Parts Studio</strong><nav><button @onclick="()=>Open(true)">Camera</button><button @onclick="()=>Open(false)">Vase</button></nav></header>
+<main>
+  <section @ref="stage" aria-label="Select part on model">
+    <Canvas @key="item" Content="item.View" RenderingMode="RenderingModeType.Accelerated" Gestures="GesturesMode.Enabled" HorizontalOptions="LayoutOptions.Fill" VerticalOptions="LayoutOptions.Fill"/>
+  </section>
+  <aside>
+    <small>@(item.Catalog?"35 MM   /   CONFIGURATOR":"GLB   /   INSPECTOR")</small>
+    <h1>@item.Name</h1>
+    <div class="summary">@item.Summary<br/>@item.Size</div>
+    <label>Orbit<input aria-label="Orbit" type="range" min="-180" max="180" value="@item.Angle" @oninput="e=>item.Turn(float.Parse(e.Value!.ToString()!))"/></label>
+    <label>Zoom<input aria-label="Zoom" type="range" min="55" max="250" value="@(item.Zoom*100)" @oninput="e=>item.Magnify(float.Parse(e.Value!.ToString()!)/100)"/></label>
+    <label><input type="checkbox" checked="@item.Warm" @onchange="e=>item.Finish((bool)e.Value!)"/> @(item.Catalog?"Warm finish  + $25":"Warm tint") @if(item.Catalog){<strong>@item.Price</strong>}</label>
+    <p aria-live="polite">@message</p>
+    @foreach(var w in item.Warnings){<p>@w</p>}
+    <div class="drop">Open or drop GLB · 32 MiB<InputFile aria-label="Open GLB" accept=".glb" OnChange="Load"/></div>
+    <div class="parts">
+      @foreach(var part in item.Parts){
+        <button aria-pressed="@(item.Selected==part.Index?"true":"false")" @onclick="()=>item.Select(part.Index)">@part.Material <span>@part.Name</span></button>
+      }
+    </div>
+  </aside>
+</main>
+
+@code {
+    ElementReference stage;
+    DotNetObjectReference<App>? self;
+    Product item=null!;
+    Product? accepted;
+    float aspect=1;
+    string message="";
+    int request;
+    protected override void OnInitialized()=>Open(true);
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if(first) try { await JS.InvokeVoidAsync("trackProduct",stage,self=DotNetObjectReference.Create(this)); } catch(JSException ex){message=ex.Message;StateHasChanged();}
+    }
+    [JSInvokable] public void Measure(float w,float h) { aspect=w/h;item.Resize(aspect); }
+    [JSInvokable] public void SelectPoint(float x,float y,float ratio)=>item.Pick(x,y,ratio);
+    void Open(bool camera) { ++request; Mount(Samples.Open(camera)); }
+    void Mount(Product product)
+    {
+        item=product; message=""; product.Resize(aspect);
+        product.Changed=()=>_ = InvokeAsync(async()=>{await Task.Yield(); if(item==product){accepted=product;StateHasChanged();}});
+        product.Error=error=>_ = InvokeAsync(async()=>{
+            await Task.Yield();
+            if(item!=product)return;
+            if(accepted!=null && accepted!=item) {
+                var prior=accepted;
+                Mount(new Product(prior.Name,prior.Data,prior.Catalog));
+                item.Turn(prior.Angle);item.Magnify(prior.Zoom);item.Finish(prior.Warm);item.Select(prior.Selected);
+            }
+            message=error;StateHasChanged();
+        });
+    }
+    async Task Load(InputFileChangeEventArgs args)
+    {
+        var id=++request;
+        try {
+            var file=args.File;
+            await using var stream=file.OpenReadStream(Inspection.MaxFile);
+            using var bytes=new MemoryStream();
+            await stream.CopyToAsync(bytes);
+            if(id==request) Mount(new Product(file.Name,bytes.ToArray()));
+        } catch(Exception e){ if(id==request) message=e.Message; }
+    }
+    public void Dispose()=>self?.Dispose();
+}

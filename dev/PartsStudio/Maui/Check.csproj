@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)'=='' and $([MSBuild]::IsOSPlatform('windows'))">net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)'==''">net11.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion Condition="$(TargetFramework.Contains('-ios'))">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$(TargetFramework.Contains('-maccatalyst'))">17.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$(TargetFramework.Contains('-android'))">26.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PartsStudio</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    </PropertyGroup>
+  <PropertyGroup Condition="$(TargetFramework.Contains('-windows'))">
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    </PropertyGroup>
+  <PropertyGroup>
+    <UseMaui>true</UseMaui><SingleProject>true</SingleProject><ApplicationTitle>Parts Studio</ApplicationTitle><ApplicationId>org.drawnui.partscheck</ApplicationId><ApplicationDisplayVersion>1.0</ApplicationDisplayVersion><ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <MauiIcon Include="appicon.svg" Color="#FFFFFF"/>
+    <MauiSplashScreen Include="splash.svg" Color="#0B1220" BaseSize="128,128"/>
+    <Compile Include="../Shared/*.cs" />
+    <Compile Include="../Checks/HostCheck.cs" />
+    <EmbeddedResource Include="../Shared/*.glb;../Checks/rejected.glb" LogicalName="%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+    <PackageReference Include="DrawnUi.Maui" Version="[1.11.0.13-interaction.10]" />
+    <PackageReference Include="DrawnUi.Maui.Add3d" Version="[1.11.0.13-interaction.10]" />
+  </ItemGroup>
+</Project>
