@@ -338,5 +338,54 @@ public class AnimatedFramesTimingTests
         sprite.CurrentFrame = 2;
         Assert.Equal(1, ShownFrame(host));
     }
-}
 
+    /// <summary>A sprite stopped in the middle and started again plays from its first frame, also after its place in the
+    /// tree was taken by another sprite: SkiaSpriteSet swaps, stops and starts its sprites this way.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AStoppedSpriteStartsAgainFromItsFirstFrame(bool swapped)
+    {
+        var walk = Sprite(4, 2, 10);
+        walk.Repeat = -1;
+        walk.UseCache = SkiaCacheType.Image;
+        walk.SetSpriteSheet(CreateSheet(4, 2), false);
+        var stand = Sprite(1, 1, 10);
+        stand.SetSpriteSheet(CreateSheet(1, 1), false);
+        var box = new ContentLayout { WidthRequest = 40, HeightRequest = 40, Content = walk };
+        using var host = Host(box);
+
+        walk.Start();
+        for (var i = 0; i < 36; i++)
+            host.RenderFrame(10);
+        Assert.Equal(3, ShownFrame(host));
+
+        if (swapped)
+        {
+            box.Content = null;
+            walk.Stop();
+            box.Content = stand;
+            stand.Start();
+            host.AdvanceFrames(20, 10);
+            Assert.Equal(0, ShownFrame(host));
+            box.Content = null;
+            stand.Stop();
+            box.Content = walk;
+        }
+        else
+        {
+            walk.Stop();
+            host.AdvanceFrames(20, 10);
+        }
+
+        walk.Start();
+        var shown = new List<int>();
+        for (var i = 0; i < 25; i++)
+        {
+            host.RenderFrame(10);
+            shown.Add(ShownFrame(host));
+        }
+
+        Assert.Equal([0, 1, 2], shown.Distinct());
+    }
+}
