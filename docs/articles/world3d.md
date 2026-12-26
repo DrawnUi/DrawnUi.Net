@@ -243,28 +243,6 @@ world.set_local_environment(None); // back to the open sky
 
 ---
 
-### Outline the selected part
-
-Show what the player picked: an outline around a whole object or around one of its parts.
-
-# [.NET](#tab/net)
-
-```csharp
-scene.SetSelectionOutline("car", "door_left", width: 3, Colors.Orange);
-scene.SetSelectionOutline(null, null, 0, Colors.Transparent); // back to the layer's own outline
-```
-
-# [Rust](#tab/rust)
-
-```rust
-scene.set_selection_outline(Some(("car", Some("door_left"))), 3.0, Color::ORANGE);
-scene.set_selection_outline(None, 0.0, Color::BLACK); // back to the layer's own outline
-```
-
----
-
-Pass no part name to outline the whole object. Removing the object clears its outline.
-
 ### Stickers and custom surfaces
 
 Numbers on a race car, a logo on a crate, wear on old paint. A material hook is a short piece of shader code that runs on one material: a decal function places an image on the model's surface, a surface function changes its color or normal. Feed it your own values as uniforms.

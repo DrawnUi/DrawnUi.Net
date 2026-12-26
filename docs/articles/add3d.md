@@ -400,6 +400,28 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 - `Play`, `PlayOnce`, `Hold`, `SetSpeed` and `AnimationEnded` work per object, `SetMaterialColor` and `SetMaterialImage` per object and material.
 - `Tapped3D` tells which object, node and material was hit.
 
+### Outline the selected part (preview)
+
+Show what the user tapped: an outline around a whole object or around one of its parts. The names are the ones `Tapped3D` gives you.
+
+# [.NET](#tab/net)
+
+```csharp
+scene.SetSelectionOutline("car", "door_left", width: 3, Colors.Orange);
+scene.SetSelectionOutline(null, null, 0, Colors.Transparent); // back to the layer's own outline
+```
+
+# [Rust](#tab/rust)
+
+```rust
+scene.set_selection_outline(Some(("car", Some("door_left"))), 3.0, Color::ORANGE);
+scene.set_selection_outline(None, 0.0, Color::BLACK); // back to the layer's own outline
+```
+
+---
+
+Pass no part name to outline the whole object. Removing the object clears its outline.
+
 ### Objects in full 3D
 
 > **Preview**: .NET packages 11.0.1-pre10.
