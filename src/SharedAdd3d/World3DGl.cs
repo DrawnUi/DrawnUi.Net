@@ -131,10 +131,10 @@ public sealed unsafe class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern ulong dui_world_create_angle_v1();
 #endif
+#endif
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
-#endif
 
     /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
     public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false, bool msaa=false)
@@ -150,7 +150,6 @@ public sealed unsafe class World3DGl : IDisposable
 #endif
     }
 
-#if !ANDROID
     // bit 4 = one sample, bit 8 = two; the backends that do not prepare for a sample count ignore both
     uint WarmupSamples(bool msaa) => !msaa ? 4u : MsaaSamples == 2 ? 8u : 0u;
 
@@ -161,14 +160,13 @@ public sealed unsafe class World3DGl : IDisposable
         if(state==0)throw new InvalidOperationException("World3D shader warm-up failed. Check GPU context and shader log.");
         return new((int)p[0],(int)p[1],p[2]!=0,state==2);
     }
-#endif
 
     /// <summary>Cancel pending preparation on owning render thread. Completed programs remain cached.</summary>
     public void CancelShaderWarmup()
     {
         CheckLive();
 #if ANDROID
-        if(dui_world_cancel_vulkan_v1(_id)==0)throw new World3DDeviceException("World3D Vulkan owner unavailable.");
+        if(dui_world_cancel_vulkan_v1(_id)==0)throw new World3DDeviceException("World3D canvas unavailable.");
 #else
         if(dui_world_warmup_v1(_id,1,null)==0)throw new World3DDeviceException("World3D context unavailable.");
 #endif
@@ -388,14 +386,13 @@ public sealed unsafe class World3DGl : IDisposable
     bool _specializedSent;
     static bool _logSent;
 
-    /// <summary>SMAA edge antialiasing on the finished image, after post-processing. Null (the default): the world decides,
-    /// SMAA draws where the main pass has one sample (MSAA off, or not available on this GPU). True: always, also together
-    /// with MSAA. False: never, so without MSAA the world draws without smoothing.</summary>
+    /// <summary>SMAA edge antialiasing on the finished image, after post-processing, with or without MSAA. Off by default:
+    /// null and false both leave it out.</summary>
     public bool? Smaa { get; set; }
 
-    /// <summary>Vulkan (Android): while the world draws, a worker thread makes smaller shaders for each material, with only
-    /// what the material uses; each one takes over when it is ready. The picture stays the same. Off by default; other
-    /// backends ignore it.</summary>
+    /// <summary>While the world draws, smaller shaders are made in the background for each material, with only what the
+    /// material uses; each one takes over when it is ready. The picture stays the same. Off by default. Vulkan, Metal and
+    /// OpenGL; OpenGL without parallel shader compile makes one program per frame, on the render thread.</summary>
     public bool SpecializedShaders { get; set; }
 
     /// <summary>Hands the settings changed since the last call to the native world, before it draws or warms up.</summary>
@@ -403,9 +400,8 @@ public sealed unsafe class World3DGl : IDisposable
     {
         var smaa = Smaa switch
         {
-            null => 2u,
             true => 1u,
-            false => 0u,
+            _ => 0u,
         };
         if (smaa != _smaaSent)
         {
@@ -441,7 +437,9 @@ public sealed unsafe class World3DGl : IDisposable
     /// <para>The change can set visibility, lighting, fog, effects, material values and uniforms, <see cref="Smaa"/>,
     /// <see cref="MsaaSamples"/> and the other settings of this world. It cannot add objects or upload pictures: do that
     /// before. For a fade prepare both its middle and its end, one state per frame.</para>
-    /// <para>Android (Vulkan) prepares in the background. On the other platforms a state is ready at once.</para>
+    /// <para>Vulkan, Metal and OpenGL with parallel shader compile (most drivers and browsers) prepare in the background.
+    /// OpenGL without it makes one program per frame on the render thread, and a large one can hold a frame: prepare there
+    /// behind a loading screen.</para>
     /// Same as DrawnUI for Rust's <c>World3D::prepare_state</c>.
     /// </summary>
     /// <param name="change">What the state changes, made on the world it gets.</param>
@@ -1043,8 +1041,10 @@ public sealed unsafe class World3DGl : IDisposable
     public int Count { get; private set; }
 
 #if ANDROID
-    readonly DrawnUi.Views.SkiaVulkanTextureView _view;
-    readonly IDisposable _lease;
+    readonly DrawnUi.Views.SkiaVulkanTextureView? _view;
+    readonly IDisposable? _lease;
+    /// <summary>The canvas this world draws on where Vulkan is not available: OpenGL ES. Null on Vulkan.</summary>
+    readonly DrawnUi.SkiaGLTexture? _glView;
     readonly uint _family;
     readonly IntPtr _device;
 
@@ -1067,6 +1067,37 @@ public sealed unsafe class World3DGl : IDisposable
             (ulong)_device,(ulong)view.VkQueue,_family,view.VkSamplerAnisotropy?1u:0u);
         if(_id==0){ _lease.Dispose(); throw new World3DDeviceException("Cannot bind World3D to Vulkan canvas."); }
     }
+
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern ulong dui_world_create_gles_v1();
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_frame_gles_v1(ulong id,int width,int height,Matrix4x4* transforms,int count,float* args);
+
+    /// <summary>A world on the OpenGL ES canvas a device without working Vulkan gets. Create it during paint.</summary>
+    public World3DGl(DrawnUi.SkiaGLTexture view)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        _context=view.GRContext ?? throw new InvalidOperationException("OpenGL canvas is not ready.");
+        _glView=view;
+        _id=dui_world_create_gles_v1();
+        if(_id==0) throw new World3DDeviceException("World3D needs OpenGL ES 3 on this canvas.");
+    }
+
+    internal bool Owns(DrawnUi.SkiaGLTexture view) =>
+        _id!=0 && view==_glView && _thread==Environment.CurrentManagedThreadId;
+
+    /// <summary>On the thread that made this world: its native part lives there.</summary>
+    void ReleaseGl(bool contextLost)
+    {
+        if(_id==0) return;
+        if(!contextLost && !_context.IsAbandoned) _context.Flush();
+        _image?.Dispose();
+        _image=null;
+        // without its context current nothing can be deleted: the GL objects went, or go, with the context
+        if(contextLost || dui_world_free_v1(_id)==0) dui_world_abandon_v1(_id);
+        else if(!_context.IsAbandoned) _context.ResetContext();
+        _id=0;
+    }
     internal bool Owns(DrawnUi.Views.SkiaVulkanTextureView view) =>
         _id!=0 && view==_view && view.VkDevice==_device && _thread==Environment.CurrentManagedThreadId;
     void ReleaseVulkan()
@@ -1084,6 +1115,7 @@ public sealed unsafe class World3DGl : IDisposable
         CheckLive();
         if(transforms.Length!=Count || Count==0) throw new ArgumentException("Provide one transform per copy.");
         SendSettings();
+        if(_glView!=null) return PollPrograms((screenReflections?2u:0u) | WarmupSamples(msaa));
         World3DChecks.Camera(camera,seconds);
         var eye=camera.Position;
         var aim=camera.LookAt;
@@ -1209,6 +1241,7 @@ public sealed unsafe class World3DGl : IDisposable
             _image = null;
         }
 #if ANDROID
+        if(_glView!=null) return RenderGl(width,height,transforms,args,FrameSamples(msaa));
         ulong* info=stackalloc ulong[4];
         fixed(Matrix4x4* data=transforms)
             if(dui_world_frame_vulkan_v1(_id,width,height,data,Count,args,0,info)!=2)
@@ -1259,12 +1292,48 @@ public sealed unsafe class World3DGl : IDisposable
         return _image;
     }
 
-#if ANDROID
-    internal void Abandon() => Dispose();
-    public void Dispose() => _lease.Dispose();
-#else
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_abandon_v1(ulong id);
+
+#if ANDROID
+    SKImage RenderGl(int width,int height,ReadOnlySpan<Matrix4x4> transforms,float* args,int samples)
+    {
+        uint tex;
+        try
+        {
+            fixed(Matrix4x4* data=transforms)
+                tex=dui_world_frame_gles_v1(_id,width,height,data,Count,args);
+        }
+        finally { _context.ResetContext(); }
+        if(tex==0) throw FrameFailed(transforms);
+        if(_image==null || _texture!=tex)
+        {
+            _image?.Dispose();
+            using var backend=new GRBackendTexture(width,height,false,new GRGlTextureInfo(0x0DE1,tex,0x8058));
+            _image=SKImage.FromTexture(_context,backend,GRSurfaceOrigin.BottomLeft,SKColorType.Rgba8888,SKAlphaType.Opaque)
+                ?? throw new World3DDeviceException("Cannot wrap World3D texture.");
+            _texture=tex;
+            _lastSamples=samples;
+        }
+        return _image;
+    }
+
+    /// <summary>The canvas has another GPU context: what this world had on the old one is gone.</summary>
+    internal void Abandon()
+    {
+        if(_glView==null) Dispose();
+        else if(_thread==Environment.CurrentManagedThreadId) ReleaseGl(contextLost:true);
+        else _id=0; // a new render thread: the native part ended with the old one
+    }
+
+    /// <summary>Any thread: the canvas's render thread frees it.</summary>
+    public void Dispose()
+    {
+        if(_glView==null) _lease!.Dispose();
+        else if(_thread==Environment.CurrentManagedThreadId) ReleaseGl(contextLost:false);
+        else if(_glView.Handle!=IntPtr.Zero) _glView.QueueEvent(() => ReleaseGl(contextLost:false));
+    }
+#else
 
     // Retire CPU state only after context loss. Never reuse GL names in replacement context.
     internal void Abandon()

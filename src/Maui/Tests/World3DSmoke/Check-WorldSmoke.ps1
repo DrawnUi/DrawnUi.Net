@@ -27,9 +27,8 @@ $lodSteps = [regex]::Matches((Read-SmokeLog $Lod),'lod=(\d+) [^\r\n]+?Triangles 
 $sequence = ($lodSteps | Select-Object -First 5 | ForEach-Object { $_.Groups[1].Value + '=' + $_.Groups[2].Value }) -join ','
 if ($sequence -ne '0=396,1=396,2=24,3=24,4=396') { throw "Unexpected LOD sequence $sequence" }
 $transition=Read-SmokeLog $Fallback
-if ($transition -notmatch 'WorldSmoke simulated failure' -or $transition -notmatch 'fallback=MauiSKGLTextureView warmup rejected' -or
-    [regex]::Matches($transition,'World3D requires accelerated Vulkan canvas').Count -ne 1) {
-    throw 'Missing simulated fallback, rejected warmup or single diagnostic'
+if ($transition -notmatch 'WorldSmoke simulated failure' -or $transition -notmatch 'fallback=MauiSKGLTextureView .*Complete = True.* batches=[1-9]') {
+    throw 'Missing simulated fallback or World3D not drawing after it'
 }
 if ($transition -match 'no current context') { Write-Warning 'GL context diagnostic during host fallback' }
 "Verified $($frames.Count) combined frames logged, LOD $sequence and simulated fallback. No actual device loss tested."

@@ -89,7 +89,30 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
         int frames=0;
         var canvas=new Canvas { RenderingMode=RenderingModeType.Accelerated, Content=scene };
         var weather=MainActivity.Weather ? new WeatherRun(MainActivity.Prepare, text=>Android.Util.Log.Info("WorldSmoke", text)) : null;
+        int painted=0, afterFallback=0;
         scene.Frame=(s,t)=>{
+            // Vulkan fails while the app runs: the canvas comes back with OpenGL ES and the world has to draw on it
+            if(MainActivity.Fallback && painted>60 && s.World!=null && (canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is SkiaGLTexture)
+                Volatile.Write(ref afterFallback, (int)s.World.Stats.Batches);
+            if(MainActivity.Fallback && ++painted==60)
+            {
+                MainThread.BeginInvokeOnMainThread(async ()=>{
+                    // Invoke actual host fallback without invalidating shared GPU resources.
+                    var view=(canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+                    if(view is not SkiaVulkanTextureView vk) throw new InvalidOperationException("Expected Vulkan");
+                    var fail=vk.GetType().GetMethod("Fail",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                    if(fail==null) throw new MissingMethodException("SkiaVulkanTextureView.Fail");
+                    fail.Invoke(vk,["WorldSmoke simulated failure"]);
+                    await Task.Delay(1500);
+                    var next=(canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+                    if(next is not SkiaGLTexture) throw new InvalidOperationException($"Expected OpenGL after fallback, got {next?.GetType().Name}");
+                    var warm=await scene.WarmUpAsync().WaitAsync(TimeSpan.FromSeconds(20));
+                    await Task.Delay(500);
+                    if(Volatile.Read(ref afterFallback)==0) throw new InvalidOperationException("World3D draws nothing after fallback");
+                    Android.Util.Log.Info("WorldSmoke",$"fallback={next.GetType().Name} {warm} batches={afterFallback}");
+                });
+            }
+
             if (weather!=null)
             {
                 if (ready.IsCompleted)
@@ -128,28 +151,6 @@ public class SmokeApp : Microsoft.Maui.Controls.Application
                 }
                 s.Update();
                 return;
-            }
-            if(MainActivity.Fallback && frames==30)
-            {
-                MainActivity.Fallback=false;
-                MainThread.BeginInvokeOnMainThread(async ()=>{
-                    // Invoke actual host fallback without invalidating shared GPU resources.
-                    var view=(canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
-                    if(view is not SkiaVulkanTextureView vk) throw new InvalidOperationException("Expected Vulkan");
-                    var fail=vk.GetType().GetMethod("Fail",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
-                    if(fail==null) throw new MissingMethodException("SkiaVulkanTextureView.Fail");
-                    fail.Invoke(vk,["WorldSmoke simulated failure"]);
-                    await Task.Delay(1500);
-                    var next=(canvas.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
-                    try { await scene.WarmUpAsync().WaitAsync(TimeSpan.FromSeconds(5)); }
-                    catch(PlatformNotSupportedException) when(next!=null && next is not SkiaVulkanTextureView)
-                    {
-                        for(int j=0;j<12;j++){scene.Update();await Task.Delay(50);}
-                        Android.Util.Log.Info("WorldSmoke",$"fallback={next.GetType().Name} warmup rejected");
-                        return;
-                    }
-                    throw new InvalidOperationException("Expected unsupported World3D after fallback");
-                });
             }
             if(MainActivity.Lod)
             {

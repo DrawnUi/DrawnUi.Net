@@ -127,9 +127,8 @@ public class SkiaWorld3D : SkiaControl
     public Matrix4x4[] Transforms { get; private set; } = [];
     /// <summary>Optional simulation clock in seconds, shared by movement and motion blur.</summary>
     public float? SimulationTime { get; set; }
-    /// <summary>MSAA of the main pass, up to <see cref="MsaaSamples"/>. Off by default: <see cref="Smaa"/> smooths the edges.
-    /// On alone, edges are smoothed by MSAA only.</summary>
-    public bool Msaa { get; set; }
+    /// <summary>MSAA of the main pass, up to <see cref="MsaaSamples"/>. On by default.</summary>
+    public bool Msaa { get; set; } = true;
     /// <inheritdoc cref="World3DGl.Smaa"/>
     public bool? Smaa { get; set; }
     /// <inheritdoc cref="World3DGl.SpecializedShaders"/>
@@ -307,12 +306,14 @@ public class SkiaWorld3D : SkiaControl
     {
 #if ANDROID
         var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
-        if (platformView == null || platformView is DrawnUi.Views.SkiaVulkanTextureView { GRContext: null })
+        if (platformView == null || platformView is DrawnUi.Views.SkiaVulkanTextureView { GRContext: null } or DrawnUi.SkiaGLTexture { GRContext: null })
             return NoView();
-        if (platformView is not DrawnUi.Views.SkiaVulkanTextureView view)
+        // the canvas draws with OpenGL where Vulkan is missing, switched off, or failed while the app ran
+        var view = platformView as DrawnUi.Views.SkiaVulkanTextureView;
+        var glView = platformView as DrawnUi.SkiaGLTexture;
+        if (view == null && glView == null)
         {
-            // DrawnView can switch to GL after Vulkan failure. Leave sibling controls usable.
-            const string message = "World3D requires accelerated Vulkan canvas on Android.";
+            const string message = "World3D requires an accelerated canvas on Android.";
             if (!reportedUnavailable)
             {
                 Super.Log($"[SkiaWorld3D] {message}");
@@ -326,7 +327,7 @@ public class SkiaWorld3D : SkiaControl
             return null;
         }
         reportedUnavailable = false;
-        if (World == null || gr != context || !World.Owns(view))
+        if (World == null || gr != context || !(view != null ? World.Owns(view) : World.Owns(glView!)))
 #else
         if (World == null || gr != context)
 #endif
@@ -341,7 +342,7 @@ public class SkiaWorld3D : SkiaControl
             if (MetalBackend == null) return null;
             var next = new World3DGl(gr, MetalBackend.DeviceHandle, MetalBackend.QueueHandle);
 #elif ANDROID
-            var next = new World3DGl(view);
+            var next = view != null ? new World3DGl(view) : new World3DGl(glView!);
 #else
             World3DGl next;
             try
