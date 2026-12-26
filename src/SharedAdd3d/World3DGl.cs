@@ -137,7 +137,7 @@ public sealed unsafe class World3DGl : IDisposable
     static extern uint dui_world_warmup_v1(ulong id, uint flags, uint* progress);
 
     /// <summary>Advance shader preparation on render thread. Android uses default preview camera and MSAA here. Use frame overload for actual scene visibility. Call once per paint until complete, before rendering.</summary>
-    public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false, bool msaa=false)
+    public WorldShaderWarmup PollShaderWarmup(bool screenReflections=false, bool msaa=true)
     {
         CheckLive();
         SendSettings();
@@ -446,7 +446,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <param name="msaa">MSAA the state will be drawn with.</param>
     /// <param name="screenReflections">Screen reflections the state will be drawn with.</param>
     /// <returns>The state to ask <see cref="IsStateReady"/> about. Dispose it once the change is made.</returns>
-    public PreparedState3D PrepareState(Action<World3DGl> change, bool msaa = false, bool screenReflections = false)
+    public PreparedState3D PrepareState(Action<World3DGl> change, bool msaa = true, bool screenReflections = false)
     {
         CheckLive();
         ArgumentNullException.ThrowIfNull(change);
@@ -1222,7 +1222,7 @@ public sealed unsafe class World3DGl : IDisposable
     /// <summary>Borrow GPU image until next Render or Dispose. Do not dispose or cache returned image.
     /// Matrices use System.Numerics row-vector layout in registration order.</summary>
     public SKImage Render(int width, int height, in Camera3D camera, ReadOnlySpan<Matrix4x4> transforms,
-        float seconds = 0, bool msaa = false, bool screenReflections = false)
+        float seconds = 0, bool msaa = true, bool screenReflections = false)
     {
         CheckLive();
         if (transforms.Length != Count || Count == 0) throw new ArgumentException("Provide one matrix per copy.");

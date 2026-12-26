@@ -194,4 +194,13 @@ public class SkiaWorld3DFailureTests
         state.Dispose();
         Assert.Equal(1, World3DGl.StatesFreed);
     }
+
+    [Fact]
+    public void An_app_that_sets_no_edge_smoothing_gets_MSAA_and_no_SMAA()
+    {
+        var view = World();
+        Draw(view, Context());
+        Assert.True(World3DGl.Edges.Msaa);
+        Assert.NotEqual(true, World3DGl.Edges.Smaa);
+    }
 }

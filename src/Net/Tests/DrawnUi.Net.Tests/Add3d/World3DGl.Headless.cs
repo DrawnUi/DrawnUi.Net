@@ -35,6 +35,9 @@ public sealed class World3DGl : IDisposable
 
     public static int Created, Frames, Disposed;
 
+    /// <summary>The edge smoothing the last frame was asked for.</summary>
+    public static (bool Msaa, bool? Smaa) Edges;
+
     public World3DGl(GRContext context)
     {
         Created++;
@@ -90,6 +93,7 @@ public sealed class World3DGl : IDisposable
             throw new ArgumentException("Provide one matrix per copy.");
 
         World3DChecks.Camera(camera, seconds);
+        Edges = (msaa, Smaa);
         Frames++;
         if (FrameFails || transforms.ToArray().Any(m => !float.IsFinite(m.M11)))
         {

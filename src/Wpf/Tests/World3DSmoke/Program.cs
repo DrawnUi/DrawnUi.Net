@@ -234,7 +234,12 @@ class Program
             if(world.OrthoHeight!=null || world.Smaa!=null || world.DisabledFeatures!=WorldFeatures3D.None)
                 throw new Exception("PrepareState changed the live world's settings");
             if(!Pixels().SequenceEqual(before)) throw new Exception("PrepareState changed the live picture");
-            if(!world.IsStateReady(state)) throw new Exception("OpenGL prepares nothing: a state is ready at once");
+            for(var i=0; !world.IsStateReady(state); i++)
+            {
+                if(i==600) throw new Exception("The prepared state never got ready");
+                Pixels();
+                Thread.Sleep(5);
+            }
         }
 
         Change(world);
@@ -251,7 +256,7 @@ class Program
     static void TakePicture(World3DGl world, string[] args)
     {
         int width=int.Parse(args[2]), height=int.Parse(args[3]);
-        world.Smaa=args[4] is "auto" or "msaa" ? null : args[4]=="smaa"; // auto, msaa: the app says nothing about SMAA
+        world.Smaa=args[4] is "auto" or "msaa" ? null : args[4]=="smaa"; // auto, msaa: the app says nothing about SMAA, so there is none
         world.MsaaSamples=4;
         SKImage image=null;
         for(int i=0;i<=120;i++)
