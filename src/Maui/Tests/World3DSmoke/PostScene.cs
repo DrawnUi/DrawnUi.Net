@@ -57,6 +57,8 @@ public static class PostScene
             float gray = dot(color.rgb, float3(0.2126, 0.7152, 0.0722));
             float3 result = mix(color.rgb, float3(0.1, 0.35, 0.6) * (0.3 + gray), left);
             result += float3(0.6, 0.9, 1.0) * edge + float3(0.2, 0.4, 0.6) * soft.x + float3(1.0, 0.45, 0.1) * soft.y;
+            // uv starts at the bottom left on every renderer: darker toward the bottom.
+            result *= 0.6 + 0.4 * uv.y;
             return half4(result * color.a, color.a);
         }
         """;
