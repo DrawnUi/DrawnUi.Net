@@ -360,6 +360,11 @@ namespace DrawnUi.Draw
                 case ShapeType.Path:
                     ShouldClipAntialiased = true;
                     path.AddPath(DrawPathResized);
+                    if (usePosition)
+                    {
+                        path.Offset(strokeAwareSize.Left, strokeAwareSize.Top); // where AlignResizedPath draws it
+                    }
+
                     return true;
                 case ShapeType.Circle:
                     ShouldClipAntialiased = true;
