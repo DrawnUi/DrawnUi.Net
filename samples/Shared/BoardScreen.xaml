@@ -92,6 +92,12 @@
     <draw:SkiaLabel
         x:Name="Footer"
         Grid.Row="2"
-        Style="{x:StaticResource Small}"
-        Text="{OnPlatform Default='Drawn from MAUI XAML in a browser', WinUI='Drawn from MAUI XAML inside a WinUI 3 page'}" />
+        Style="{x:StaticResource Small}">
+        <draw:SkiaLabel.Text>
+            <OnPlatform x:TypeArguments="x:String" Default="Drawn from MAUI XAML in a browser">
+                <On Platform="WinUI" Value="Drawn from MAUI XAML inside a WinUI 3 page" />
+                <On Platform="WPF" Value="Drawn from MAUI XAML inside a WPF window" />
+            </OnPlatform>
+        </draw:SkiaLabel.Text>
+    </draw:SkiaLabel>
 </draw:SkiaGrid>

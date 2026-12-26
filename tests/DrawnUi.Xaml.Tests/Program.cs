@@ -141,7 +141,10 @@ static class Program
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         var accent = Color.Parse("#FF8800");
 
-        _ = new App();
+        var app = new App();
+
+        // WPF follows the theme chosen in Windows
+        var themed = app.RequestedTheme == AppTheme.Dark ? Colors.White : Colors.Gray;
         var screen = new Screen();
         var model = new Model();
         screen.BindingContext = model;
@@ -177,12 +180,12 @@ static class Program
         Check("enabled takes input", screen.SubmitLabel.InputTransparent, false);
         Check("trigger off when enabled", screen.SubmitLabel.Opacity, 1.0);
 
-        Check("style on a derived control", screen.RichLabel.TextColor, Colors.Gray);
+        Check("style on a derived control", screen.RichLabel.TextColor, themed);
 
         Check("trigger style", title.TextColor, accent);
         Check("explicit value beats style", title.FontSize, 14.0);
         model.States = ["Disabled"];
-        Check("later trigger wins", title.TextColor, Colors.Gray);
+        Check("later trigger wins", title.TextColor, themed);
         Check("second setter", title.Opacity, 0.5);
         model.States = ["Other"];
         Check("falls back to the first trigger", title.TextColor, accent);

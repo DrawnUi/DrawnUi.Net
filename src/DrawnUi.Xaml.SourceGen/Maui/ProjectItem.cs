@@ -75,7 +75,7 @@ record ProjectItem(AdditionalText AdditionalText, AnalyzerConfigOptions Options)
 	public string? TargetFramework
 		=> Options.GetValueOrNull("build_property.targetFramework");
 
-	/// <summary>DrawnXamlTarget of the project: empty or Web, WinUI...</summary>
+	/// <summary>DrawnXamlTarget of the project: empty or Web, WinUI, Wpf</summary>
 	public string? DrawnTarget
 		=> Options.GetValueOrNull("build_property.DrawnXamlTarget");
 

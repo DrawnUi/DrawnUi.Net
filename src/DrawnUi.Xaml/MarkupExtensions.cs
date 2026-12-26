@@ -150,5 +150,8 @@ public sealed class OnPlatformExtension : IMarkupExtension
 
     public object WinUI { get; set; }
 
+    /// <summary>MAUI has no such value: a file shared with a MAUI app uses On Platform="WPF".</summary>
+    public object WPF { get; set; }
+
     public object ProvideValue(IServiceProvider serviceProvider) => Default;
 }

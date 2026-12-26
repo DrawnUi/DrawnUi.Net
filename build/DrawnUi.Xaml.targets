@@ -5,7 +5,7 @@
     A file outside the project folder takes the path it has in its own app through Link:
       <DrawnXaml Include="..\Client\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
 
-    DrawnXamlTarget, set in the project before the import, says what it draws with: Web (default) or WinUI.
+    DrawnXamlTarget, set in the project before the import, says what it draws with: Web (default), WinUI or Wpf.
     A target is a project src\DrawnUi.Xaml.<target> that compiles the runtime files against that head's package.
   -->
   <PropertyGroup>
@@ -23,8 +23,8 @@
   <ItemGroup>
     <ProjectReference Include="$(_DrawnXamlRuntime)" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml.SourceGen\DrawnUi.Xaml.SourceGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" />
-    <!-- WinUI has its own Application, Window, Binding...: there a file that needs these types names the namespace itself -->
-    <Using Include="DrawnUi.Xaml" Condition="'$(DrawnXamlTarget)' != 'WinUI'" />
+    <!-- WinUI and WPF have their own Application, Window, Binding...: there a file that needs these types names the namespace itself -->
+    <Using Include="DrawnUi.Xaml" Condition="'$(DrawnXamlTarget)' != 'WinUI' And '$(DrawnXamlTarget)' != 'Wpf'" />
   </ItemGroup>
 
   <ItemGroup>
@@ -47,6 +47,6 @@
   </ItemGroup>
 
   <Target Name="CheckDrawnXamlTarget" BeforeTargets="CollectPackageReferences;ResolveProjectReferences">
-    <Error Condition="!Exists('$(_DrawnXamlRuntime)')" Text="DrawnXamlTarget '$(DrawnXamlTarget)' is not known. Use Web or WinUI." />
+    <Error Condition="!Exists('$(_DrawnXamlRuntime)')" Text="DrawnXamlTarget '$(DrawnXamlTarget)' is not known. Use Web, WinUI or Wpf." />
   </Target>
 </Project>

@@ -78,7 +78,7 @@ PATCHES = {
     ],
     "ProjectItem.cs": [
         ("\tpublic string? TargetPath\n",
-         "\t/// <summary>DrawnXamlTarget of the project: empty or Web, WinUI...</summary>\n\tpublic string? DrawnTarget\n\t\t=> Options.GetValueOrNull(\"build_property.DrawnXamlTarget\");\n\n\tpublic string? TargetPath\n"),
+         "\t/// <summary>DrawnXamlTarget of the project: empty or Web, WinUI, Wpf</summary>\n\tpublic string? DrawnTarget\n\t\t=> Options.GetValueOrNull(\"build_property.DrawnXamlTarget\");\n\n\tpublic string? TargetPath\n"),
     ],
     "InitializeComponentCodeWriter.cs": [
         ("new SimplifyOnPlatformVisitor(visitorContext.ProjectItem.TargetFramework)", "new SimplifyOnPlatformVisitor(visitorContext.ProjectItem.TargetFramework, visitorContext.ProjectItem.DrawnTarget)"),
@@ -91,7 +91,7 @@ PATCHES = {
     # no platform matches in a browser: Default is taken; a desktop target takes its own value first
     "Linked/SimplifyOnPlatformVisitor.cs": [
         ("public SimplifyOnPlatformVisitor(string targetFramework)\n\t{\n",
-         "public SimplifyOnPlatformVisitor(string targetFramework, string platform = null)\n\t{\n\t\tif (!string.IsNullOrEmpty(platform) && platform != \"Web\")\n\t\t\tTarget = platform;\n"),
+         "public SimplifyOnPlatformVisitor(string targetFramework, string platform = null)\n\t{\n\t\tif (!string.IsNullOrEmpty(platform) && platform != \"Web\")\n\t\t\tTarget = platform == \"Wpf\" ? \"WPF\" : platform;\n"),
         ("public string Target { get; }", "public string Target { get; } = \"Browser\";"),
     ],
     "Visitors/SetPropertiesVisitor.cs": [

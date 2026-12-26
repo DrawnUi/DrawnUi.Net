@@ -75,6 +75,13 @@ public class Application : BindableObject
         ? AppTheme.Dark
         : AppTheme.Light;
 
+#elif WPF
+
+    // WPF names no theme of its own: the app theme chosen in Windows, as the canvas reads it
+    AppTheme HostTheme { get; } = DrawnUi.Views.DrawnView.ReadWindowsSystemTheme() == DrawnUi.Views.SystemTheme.Dark
+        ? AppTheme.Dark
+        : AppTheme.Light;
+
 #else
 
     const AppTheme HostTheme = AppTheme.Light;
