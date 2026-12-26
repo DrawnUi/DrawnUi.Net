@@ -1,3 +1,5 @@
+#if OPENTK || BROWSER || WPF || WINUI || WINDOWS || WORLD3D_METAL || ANDROID || ADD3D_TESTS
+#nullable enable
 namespace DrawnUi.Add3d;
 
 /// <summary>
@@ -24,3 +26,4 @@ public sealed class PreparedState3D : IDisposable
         Interlocked.Exchange(ref _world, null)?.Free(this);
     }
 }
+#endif
