@@ -3,45 +3,135 @@ using DrawnUi.Draw;
 
 namespace DrawnUi.Xaml;
 
-/// <summary>Applies its setters while the bound value equals <see cref="Value"/>.</summary>
+/// <summary>A trigger with a condition: its setters work while the condition is met.</summary>
 [ContentProperty(nameof(Setters))]
-public sealed class DataTrigger([Parameter("TargetType")] Type targetType) : TriggerBase
+public abstract class SetterTrigger(Type targetType) : TriggerBase
 {
     public new Type TargetType { get; } = targetType;
-
-    public BindingBase Binding { get; set; }
 
     public object Value { get; set; }
 
     public IList<Setter> Setters { get; } = new List<Setter>();
 
-    internal bool Matches(object bound)
-        => XamlValue.Matches(bound, Value);
+    internal abstract BindingBase Condition { get; }
+}
+
+/// <summary>Applies its setters while the bound value equals <see cref="SetterTrigger.Value"/>.</summary>
+[ContentProperty(nameof(Setters))]
+public sealed class DataTrigger([Parameter("TargetType")] Type targetType) : SetterTrigger(targetType)
+{
+    public BindingBase Binding { get; set; }
+
+    internal override BindingBase Condition => Binding;
+}
+
+/// <summary>Applies its setters while a property of the control itself equals <see cref="SetterTrigger.Value"/>.</summary>
+[ContentProperty(nameof(Setters))]
+public sealed class Trigger([Parameter("TargetType")] Type targetType) : SetterTrigger(targetType)
+{
+    public BindableProperty Property { get; set; }
+
+    internal override BindingBase Condition => new OwnProperty(Property);
+
+    sealed class OwnProperty : BindingBase
+    {
+        readonly BindableProperty _property;
+
+        public OwnProperty(BindableProperty property)
+        {
+            _property = property;
+            Source = RelativeBindingSource.Self;
+        }
+
+        internal override bool TryRead(object source, out object value)
+        {
+            value = PlainProperties.Read((BindableObject)source, _property);
+            return true;
+        }
+
+        internal override void Write(object source, object value)
+        {
+        }
+
+        internal override IEnumerable<(object Part, string Property)> Parts(object source) => [(source, _property.PropertyName)];
+    }
+}
+
+/// <summary>What Style is in XAML: the engine's style plus triggers that work.</summary>
+[ContentProperty(nameof(Setters))]
+public sealed class XamlStyle : Style
+{
+    static int _made;
+
+    public XamlStyle()
+    {
+        Triggers = new StyleTriggers(this);
+
+        // the engine keeps the setters of a style by this name: two styles for one control type must not share it
+        Class = $"xaml#{Interlocked.Increment(ref _made)}";
+    }
+
+    public new IList<TriggerBase> Triggers { get; }
+}
+
+/// <summary>The triggers of a style, those of the styles it is based on first.</summary>
+sealed class StyleTriggers(Style style) : Collection<TriggerBase>
+{
+    protected override void InsertItem(int index, TriggerBase item)
+    {
+        // the engine hands a style's setters to its controls: this one brings the triggers
+        if (Count == 0)
+            style.Setters.Add(new Setter
+            {
+                Property = LiveSetter.StandIn(PlainProperties.TriggersProperty),
+                Value = this
+            });
+
+        base.InsertItem(index, item);
+    }
+
+    public IEnumerable<TriggerBase> All
+        => ((style.BasedOn?.Setters.FirstOrDefault(setter => setter.Value is StyleTriggers)?.Value as StyleTriggers)?.All ?? []).Concat(this);
 }
 
 /// <summary>
 /// The triggers of one control. Of the active ones that set a property the last declared wins; when none is left,
 /// the property gets the value it would have without triggers.
 /// </summary>
-public sealed class TriggerCollection(BindableObject owner) : Collection<TriggerBase>
+public sealed class TriggerCollection(BindableObject owner, bool fromStyle = false) : Collection<TriggerBase>
 {
-    readonly HashSet<DataTrigger> _active = new();
+    readonly HashSet<SetterTrigger> _active = new();
     readonly List<BindingExpression> _conditions = new();
 
     protected override void InsertItem(int index, TriggerBase item)
     {
-        if (item is not DataTrigger trigger)
-            throw new NotSupportedException($"{item.GetType().Name} is not supported, use DataTrigger.");
+        if (item is not SetterTrigger trigger)
+            throw new NotSupportedException($"{item.GetType().Name} is not supported, use DataTrigger or Trigger.");
 
         if (!trigger.TargetType.IsInstanceOfType(owner))
             throw new InvalidOperationException($"A trigger for {trigger.TargetType.Name} is set on {owner.GetType().Name}.");
 
         base.InsertItem(index, item);
-        Overrides.Of(owner).Triggers = Winner;
-        _conditions.Add(new BindingExpression(owner, trigger.Binding, BindingMode.OneWay, typeof(object), bound => Update(trigger, trigger.Matches(bound))));
+        if (fromStyle)
+            Overrides.Of(owner).StyleTriggers = Winner;
+        else
+            Overrides.Of(owner).Triggers = Winner;
+
+        _conditions.Add(new BindingExpression(owner, trigger.Condition, BindingMode.OneWay, typeof(object), bound => Update(trigger, XamlValue.Matches(bound, trigger.Value))));
     }
 
-    void Update(DataTrigger trigger, bool active)
+    /// <summary>The style these came from is gone.</summary>
+    internal void Leave()
+    {
+        foreach (var condition in _conditions)
+            condition.Dispose();
+
+        _conditions.Clear();
+        foreach (var trigger in _active.ToList())
+            Update(trigger, false);
+    }
+
+    void Update(SetterTrigger trigger, bool active)
     {
         if (active ? !_active.Add(trigger) : !_active.Remove(trigger))
             return;
@@ -54,7 +144,7 @@ public sealed class TriggerCollection(BindableObject owner) : Collection<Trigger
     {
         Setter winner = null;
         foreach (var item in this)
-            if (item is DataTrigger trigger && _active.Contains(trigger))
+            if (item is SetterTrigger trigger && _active.Contains(trigger))
                 winner = trigger.Setters.LastOrDefault(setter => LiveSetter.Real(setter.Property) == property) ?? winner;
         return winner;
     }
@@ -73,6 +163,9 @@ sealed class Overrides(BindableObject owner)
     /// <summary>The trigger setter that wins for a property, null for none.</summary>
     public Func<BindableProperty, Setter> Triggers { get; set; }
 
+    /// <summary>The same for the triggers of the control's style.</summary>
+    public Func<BindableProperty, Setter> StyleTriggers { get; set; }
+
     /// <summary>The visual state setter that wins for a property: it beats the triggers, as on MAUI.</summary>
     public Func<BindableProperty, Setter> States { get; set; }
 
@@ -90,7 +183,7 @@ sealed class Overrides(BindableObject owner)
 
     public void Apply(BindableProperty property)
     {
-        var winner = States?.Invoke(property) ?? Triggers?.Invoke(property);
+        var winner = States?.Invoke(property) ?? Triggers?.Invoke(property) ?? StyleTriggers?.Invoke(property);
         if (_live.TryGetValue(property, out var live))
         {
             if (ReferenceEquals(live.Setter, winner))

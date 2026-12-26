@@ -27,6 +27,21 @@
             <Style x:Key="ThemedChild" BasedOn="{StaticResource Themed}" TargetType="draw:SkiaLabel">
                 <Setter Property="TextColor" Value="Green" />
             </Style>
+            <Style x:Key="Dimmed" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="White" />
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" TargetType="draw:SkiaLabel" Value="False">
+                        <Setter Property="Opacity" Value="0.4" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="DimmedChild" BasedOn="{StaticResource Dimmed}" TargetType="draw:SkiaLabel">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Ready}" TargetType="draw:SkiaLabel" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource Page}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
             <Style x:Key="Stateful" TargetType="draw:SkiaLabel">
                 <Setter Property="Opacity" Value="0.9" />
                 <Setter Property="VisualStateManager.VisualStateGroups">

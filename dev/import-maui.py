@@ -117,7 +117,7 @@ PATCHES = {
     "SetPropertyHelpers.cs": [
         # an extension method, controls have no such interface
         ("((global::DrawnUi.Xaml.IDynamicResourceHandler){parentVar.ValueAccessor}).SetDynamicResource(", "{parentVar.ValueAccessor}.SetDynamicResource("),
-        ("\t\tif (bpFieldSymbol != null)\n\t\t{\n\t\t\t// Normal BP case", "\t\t// a plain value goes straight to the CLR property\n\t\tif (PlainProperties.IsPlain(bpFieldSymbol) && node is ValueNode)\n\t\t\treturn false;\n\n\t\tif (bpFieldSymbol != null)\n\t\t{\n\t\t\t// Normal BP case"),
+        ("\t\tif (bpFieldSymbol != null)\n\t\t{\n\t\t\t// Normal BP case", "\t\t// a plain value goes straight to the CLR property\n\t\tif (PlainProperties.TakesPlainValue(bpFieldSymbol) && node is ValueNode)\n\t\t\treturn false;\n\n\t\tif (bpFieldSymbol != null)\n\t\t{\n\t\t\t// Normal BP case"),
     ],
     "Visitors/SetNamescopesAndRegisterNames.cs": [
         # StyleId is a UI test id of native views

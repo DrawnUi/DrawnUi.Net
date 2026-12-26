@@ -35,6 +35,29 @@
         </VisualStateManager.VisualStateGroups>
     </draw:SkiaLabel>
 
+    <draw:SkiaLabel x:Name="Dim" Style="{StaticResource Dimmed}" Text="d" />
+    <draw:SkiaLabel x:Name="DimChild" Style="{StaticResource DimmedChild}" Text="d" />
+
+    <draw:SkiaLabel x:Name="Inline" IsEnabled="False" Text="i">
+        <draw:SkiaLabel.Style>
+            <Style TargetType="draw:SkiaLabel">
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" TargetType="draw:SkiaLabel" Value="False">
+                        <Setter Property="Opacity" Value="0.6" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </draw:SkiaLabel.Style>
+    </draw:SkiaLabel>
+
+    <draw:SkiaLayout x:Name="Local">
+        <draw:SkiaLayout.Resources>
+            <Color x:Key="Page">Purple</Color>
+            <x:Double x:Key="Small">9</x:Double>
+        </draw:SkiaLayout.Resources>
+        <draw:SkiaLabel x:Name="LocalLabel" FontSize="{StaticResource Small}" Text="l" TextColor="{DynamicResource Page}" />
+    </draw:SkiaLayout>
+
     <draw:SkiaLayout x:Name="Panel" Tag="panel">
         <draw:SkiaLabel
             x:Name="Ancestor"

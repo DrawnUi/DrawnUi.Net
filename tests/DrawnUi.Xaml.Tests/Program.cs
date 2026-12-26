@@ -140,10 +140,16 @@ public partial class Live : SkiaLayout
         nameof(Ancestor) => Ancestor,
         nameof(Second) => Second,
         nameof(Context) => Context,
+        nameof(Dim) => Dim,
+        nameof(Inline) => Inline,
+        nameof(DimChild) => DimChild,
+        nameof(LocalLabel) => LocalLabel,
         _ => Triggered
     };
 
     public SkiaLayout Inner => Panel;
+
+    public SkiaLayout WithResources => Local;
 }
 
 static class Program
@@ -254,6 +260,30 @@ static class Program
         live.RemoveSubView(live.Inner);
         other.AddSubView(live.Inner);
         Check("ancestor followed after a move", live["Second"].Text, "other");
+
+        Check("static resource of a control", live["LocalLabel"].FontSize, 9.0);
+        Check("dynamic resource of a control", live["LocalLabel"].TextColor, Color.Parse("#800080"));
+        PlainProperties.GetResources(live.WithResources)["Page"] = Colors.Pink;
+        Check("dynamic resource of a control live", live["LocalLabel"].TextColor, Colors.Pink);
+        var moved = live["LocalLabel"];
+        live.WithResources.RemoveSubView(moved);
+        live.AddSubView(moved);
+        Check("moved out, the app's resource", moved.TextColor, Colors.Orange);
+
+        var dim = live["Dim"];
+        var dimChild = live["DimChild"];
+        Check("trigger in a style waits", dim.Opacity, 1.0);
+        PlainProperties.SetIsEnabled(dim, false);
+        PlainProperties.SetIsEnabled(dimChild, false);
+        Check("trigger in a style", dim.Opacity, 0.4);
+        Check("trigger of the base style", dimChild.Opacity, 0.4);
+        model.Ready = true;
+        Check("trigger of the derived style", dimChild.TextColor, Colors.Orange);
+        model.Ready = false;
+        Check("trigger of the derived style left", dimChild.TextColor, Colors.White);
+        Check("trigger in a style written in place", live["Inline"].Opacity, 0.6);
+        dim.Style = (Style)app.Resources["Themed"];
+        Check("triggers leave with their style", dim.Opacity, 1.0);
 
         var label = live["Styled"];
         model.Ready = true;

@@ -105,7 +105,7 @@ public class ResourceDictionary : IDictionary<string, object>
             // styles are cached by class name: two styles for one control type must not share it
             if (value is Style style)
             {
-                if (string.IsNullOrEmpty(style.Class))
+                if (string.IsNullOrEmpty(style.Class) || style is XamlStyle)
                     style.Class = $"{key}#{++_styles}";
 
                 // a control names a style with a key itself, so it also fits derived controls, as on MAUI
@@ -128,6 +128,9 @@ public class ResourceDictionary : IDictionary<string, object>
         StylesCollection.Styles.Add(style);
         SkiaControl.InvalidateStylesCache();
     }
+
+    /// <summary>The same for the style type XAML makes: the generator looks for this exact type.</summary>
+    public void Add(XamlStyle style) => Add((Style)style);
 
     public void Add(ResourceDictionary dictionary) => MergedDictionaries.Add(dictionary);
 

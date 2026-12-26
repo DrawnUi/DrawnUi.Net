@@ -28,7 +28,7 @@ static class DrawnTypes
 		["RowDefinitionCollection"] = "DrawnUi.Draw.RowDefinitionCollection",
 		["Setter"] = "DrawnUi.Draw.Setter",
 		["SolidColorBrush"] = "DrawnUi.Draw.SolidColorBrush",
-		["Style"] = "DrawnUi.Draw.Style",
+		["Style"] = "DrawnUi.Xaml.XamlStyle",
 		["Thickness"] = "DrawnUi.Views.Thickness",
 	};
 

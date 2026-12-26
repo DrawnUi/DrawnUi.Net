@@ -242,7 +242,7 @@ public sealed class RelativeBindingSource(RelativeBindingSourceMode mode, Type a
         return null;
     }
 
-    static BindableObject ParentOf(BindableObject item) => item switch
+    internal static BindableObject ParentOf(BindableObject item) => item switch
     {
         SkiaControl control => control.Parent as BindableObject,
         SkiaEffect effect => effect.Parent,
@@ -372,7 +372,28 @@ sealed class BindingExpression : IDisposable
     }
 
     /// <summary>The theme or a resource changed.</summary>
-    public void Changed() => Refresh();
+    public void Changed()
+    {
+        FindResources();
+        Refresh();
+    }
+
+    // a dynamic resource reads the resources of the controls around its target: where that one sits matters
+    void FindResources()
+    {
+        if (_binding is not DynamicResource || !PlainProperties.ControlsHaveResources)
+            return;
+
+        LeaveAncestors();
+        _ancestors = new List<BindableObject>();
+        for (var item = _target; item != null; item = RelativeBindingSource.ParentOf(item))
+        {
+            _ancestors.Add(item);
+            item.PropertyChanged += OnAncestorChanged;
+        }
+
+        _source = _ancestors;
+    }
 
     object FindSource(RelativeBindingSource relative)
     {
@@ -402,8 +423,15 @@ sealed class BindingExpression : IDisposable
 
     void OnAncestorChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(SkiaControl.Parent) or nameof(BindableObject.BindingContext))
+        if (_binding is DynamicResource)
+        {
+            if (e.PropertyName == nameof(SkiaControl.Parent))
+                Changed();
+        }
+        else if (e.PropertyName is nameof(SkiaControl.Parent) or nameof(BindableObject.BindingContext))
+        {
             Seek();
+        }
     }
 
     void Seek()
@@ -420,6 +448,7 @@ sealed class BindingExpression : IDisposable
             RelativeBindingSource relative => FindSource(relative),
             var source => source
         };
+        FindResources();
 
         Subscribe();
 

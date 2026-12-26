@@ -26,7 +26,7 @@ public sealed class StaticResourceExtension : IMarkupExtension
     bool TryFind(IEnumerable<object> parents, out object value)
     {
         foreach (var parent in parents)
-            if (parent is ResourceDictionary dictionary && dictionary.TryGetValue(Key, out value))
+            if ((parent as ResourceDictionary ?? (parent is BindableObject owner ? PlainProperties.OwnResources(owner) : null)) is { } dictionary && dictionary.TryGetValue(Key, out value))
                 return true;
 
         value = null;

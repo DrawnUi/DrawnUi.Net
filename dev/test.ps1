@@ -10,7 +10,7 @@ foreach ($name in 'DrawnUi.Xaml.Tests', 'DrawnUi.Xaml.Wpf.Tests', 'DrawnUi.Xaml.
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 
-$expected = 9, 10, 11, 12, 15, 20, 23, 24
+$expected = 9, 10, 11, 12, 15, 20, 23, 24, 27, 31
 foreach ($name in 'Refused', 'Refused.Wpf', 'Refused.WinUI') {
     $output = dotnet build "$tests\$name" --no-incremental -nologo 2>&1
     $buildFailed = $LASTEXITCODE -ne 0

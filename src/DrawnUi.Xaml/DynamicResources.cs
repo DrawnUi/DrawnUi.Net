@@ -3,8 +3,8 @@ using DrawnUi.Draw;
 namespace DrawnUi.Xaml;
 
 /// <summary>
-/// {DynamicResource}: the property follows the resource. A new value under the same key, in the app's resources or in
-/// a dictionary merged into them, reaches every control that uses it. An unknown key leaves the property alone.
+/// {DynamicResource}: the property follows the resource. A new value under the same key, in the resources of a control
+/// around it, in the app's resources or in a dictionary merged into them, reaches every control that uses it. An unknown key leaves the property alone.
 /// </summary>
 public sealed class DynamicResource(string key) : BindingBase
 {
@@ -22,6 +22,11 @@ public sealed class DynamicResource(string key) : BindingBase
     internal override bool TryRead(object source, out object value)
     {
         value = null;
+        if (source is List<BindableObject> path)
+            foreach (var item in path)
+                if (PlainProperties.OwnResources(item) is { } own && own.TryGetFollowed(Key, out value))
+                    return true;
+
         return Application.Current?.Resources is { } resources && resources.TryGetFollowed(Key, out value);
     }
 

@@ -29,6 +29,24 @@ class DrawnValidator : IXamlNodeVisitor
 		DiagnosticSeverity.Error,
 		true);
 
+	static readonly DiagnosticDescriptor KeylessStyle = new(
+		"DUX003",
+		"Style without a key in the resources of a control",
+		"A '{0}' without x:Key belongs in the resources of the app: there it reaches every control of its type. Give it an x:Key here.",
+		"DrawnUi.Xaml",
+		DiagnosticSeverity.Error,
+		true);
+
+	static readonly DiagnosticDescriptor NotDrawn = new(
+		"DUX004",
+		"Not supported in drawn XAML",
+		"'{0}' is not supported in drawn XAML",
+		"DrawnUi.Xaml",
+		DiagnosticSeverity.Error,
+		true);
+
+	static readonly Regex TemplatedParent = new(@"\bRelativeSource\s+(?:Mode\s*=\s*)?TemplatedParent\b", RegexOptions.Compiled);
+
 	static readonly Regex TypeMarkup = new(@"^\{\s*x:Type\s+(?:TypeName\s*=\s*)?([^\s,}]+)\s*\}$", RegexOptions.Compiled);
 
 	readonly ProjectItem _item;
@@ -72,14 +90,43 @@ class DrawnValidator : IXamlNodeVisitor
 		if (node.NamespaceURI is not (XamlParser.X2006Uri or XamlParser.X2009Uri))
 			Check(node.XmlType, node, false);
 
+		if (node.XmlType.Name == "Setter" && node.Properties.TryGetValue(new XmlName("", "TargetName"), out var targetName))
+			Report(NotDrawn, (IXmlLineInfo)targetName, "TargetName");
+
 		foreach (var property in node.Properties)
 		{
 			var dot = property.Key.LocalName?.IndexOf('.') ?? -1;
 			if (dot > 0 && !string.IsNullOrEmpty(property.Key.NamespaceURI))
 				Check(new XmlType(property.Key.NamespaceURI, property.Key.LocalName!.Substring(0, dot), null), (IXmlLineInfo)property.Value, true);
 
+			if (property.Key.LocalName == "Resources" && node.XmlType.Name != "Application")
+				CheckResources(property.Value);
+
 			if (property.Key.LocalName == "TargetType" && property.Value is ValueNode { Value: string typeName } value)
 				CheckName(typeName, value);
+		}
+	}
+
+	/// <summary>Reports the styles without a key among the resources of a drawn control.</summary>
+	void CheckResources(INode resources)
+	{
+		if (resources is ListNode list)
+		{
+			foreach (var item in list.CollectionItems)
+				CheckResources(item);
+		}
+		else if (resources is ElementNode { XmlType.Name: "Style" } style)
+		{
+			if (!style.Properties.ContainsKey(XmlName.xKey))
+				Report(KeylessStyle, style, "Style");
+		}
+		else if (resources is ElementNode { XmlType.Name: "ResourceDictionary" } dictionary)
+		{
+			foreach (var item in dictionary.CollectionItems)
+				CheckResources(item);
+
+			if (dictionary.Properties.TryGetValue("MergedDictionaries", out var merged))
+				CheckResources(merged);
 		}
 	}
 
@@ -89,6 +136,9 @@ class DrawnValidator : IXamlNodeVisitor
 
 	public void Visit(MarkupNode node, INode parentNode)
 	{
+		if (TemplatedParent.IsMatch(node.MarkupString))
+			Report(NotDrawn, node, "TemplatedParent");
+
 		var match = TypeMarkup.Match(node.MarkupString);
 		if (match.Success)
 			CheckName(match.Groups[1].Value, node);

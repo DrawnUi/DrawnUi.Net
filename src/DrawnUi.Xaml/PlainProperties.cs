@@ -26,6 +26,40 @@ public static class PlainProperties
     public static readonly BindableProperty TriggersProperty = BindableProperty.Create("Triggers", typeof(IList<TriggerBase>), typeof(BindableObject),
         null, defaultValueCreator: owner => new TriggerCollection(owner));
 
+    /// <summary>Resources of one control, for it and everything in it.</summary>
+    public static readonly BindableProperty ResourcesProperty = BindableProperty.Create("Resources", typeof(ResourceDictionary), typeof(BindableObject),
+        null, defaultValueCreator: owner => Own(owner, new ResourceDictionary()), propertyChanged: (owner, _, value) =>
+        {
+            Own(owner, (ResourceDictionary)value);
+            DynamicResource.Changed(null);
+        });
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BindableObject, ResourceDictionary> WithResources = new();
+
+    /// <summary>True once any control has resources of its own: until then nobody looks for them.</summary>
+    internal static bool ControlsHaveResources { get; private set; }
+
+    static ResourceDictionary Own(BindableObject owner, ResourceDictionary resources)
+    {
+        WithResources.Remove(owner);
+        if (resources != null)
+        {
+            WithResources.Add(owner, resources);
+            if (!ControlsHaveResources)
+            {
+                ControlsHaveResources = true;
+                DynamicResource.Changed(null);
+            }
+        }
+
+        return resources;
+    }
+
+    /// <summary>The control's own resources, null for none. Reading the property would make them.</summary>
+    internal static ResourceDictionary OwnResources(BindableObject owner) => WithResources.TryGetValue(owner, out var resources) ? resources : null;
+
+    public static ResourceDictionary GetResources(BindableObject view) => (ResourceDictionary)view.GetValue(ResourcesProperty);
+
     public static bool GetInputTransparent(BindableObject view) => ((View)view).InputTransparent;
 
     public static bool GetIsEnabled(BindableObject view) => (bool)view.GetValue(IsEnabledProperty);

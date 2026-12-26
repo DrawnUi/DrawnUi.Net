@@ -38,7 +38,7 @@ In a WPF or WinUI project:
 - Put a `DrawnUiElement` named `Drawn` into the window or page, then `Drawn.DataContext = model; Drawn.Content = new BoardScreen();`. In WPF the `DataContext` of the window reaches it too.
 - Create the class of the XAML `Application` once, before the first screen: it holds the resources.
 - WPF and WinUI have classes of the same names (`Application`, `Window`, `Binding`, `Style`), so a file that works with the drawn ones starts with `using DrawnUi.Xaml;`.
-- Tap commands run on the UI thread and may touch native controls. `AppThemeBinding` follows the theme of the WinUI app, in WPF the app theme chosen in Windows.
+- Tap commands run on the UI thread and may touch native controls. `AppThemeBinding` follows the app theme chosen in Windows in WPF, and takes the theme the WinUI app starts with.
 
 WPF XAML can also hold DrawnUI controls directly, inside `DrawnUiElement`. Use this generator when the same XAML files serve a MAUI app or the web too.
 
@@ -62,15 +62,26 @@ A native MAUI class in XAML stops the build with the file and the line:
 
 - `DUX001`: a native class (`Label`, `Border`, `SkiaMauiEntry`...), as an element, a `TargetType`, an `x:Type` or the owner of an attached property
 - `DUX002`: a type that is in neither the project nor its references
+- `DUX003`: a `Style` without `x:Key` in the resources of a control
+- `DUX004`: `TemplatedParent`, or a `Setter` with `TargetName`
 
 ## Supported
 
-- `{Binding}` with `x:DataType` (typed, no reflection) and without, `Source`, `x:Reference`, `RelativeSource Self`, converters, `StringFormat`, `FallbackValue`, `TargetNullValue`
-- `DataTrigger`, styles, resources and merged dictionaries, `DataTemplate`
-- `StaticResource`, `x:Static`, `x:Type`, `AppThemeBinding` (read once), `OnPlatform` (see Targets)
+- `{Binding}` with `x:DataType` (typed, no reflection) and without, `Source`, `x:Reference`, converters, `StringFormat`, `FallbackValue`, `TargetNullValue`
+- `RelativeSource`: `Self`, `FindAncestor`, `FindAncestorBindingContext`, with `AncestorLevel`; the source is looked up again when the control moves
+- styles with `BasedOn`, resources of the app and of a control, merged dictionaries, `DataTemplate`
+- a `Setter` takes a plain value, a `{Binding}`, `{DynamicResource}` or `{AppThemeBinding}`, in styles, triggers and visual states
+- `StaticResource`, `DynamicResource`, `x:Static`, `x:Type`, `OnPlatform` (see Targets)
+- `AppThemeBinding` follows `Application.UserAppTheme` while the app runs; in WPF also the theme chosen in Windows. In WinUI the theme of the host is read at the start, in a browser it is light
+- `DataTrigger` and `Trigger`, on a control and in `Style.Triggers`
+- visual states, on a control and in a style: `Normal` and `Disabled` follow `IsEnabled`, others come from `VisualStateManager.GoToState` or from `StateTrigger` and `CompareStateTrigger`
 - `AddGestures`: `CommandTapped`, `CommandLongPressing` with their parameters, `CommandPressed`, `AnimationTapped`, `AnimationPressed`, `TouchEffectColor`
 
-Open, not supported yet: visual states, `DynamicResource`, a `Binding` inside a `Setter`, relative sources other than `Self`.
+What wins, as on MAUI: a visual state, then a trigger, then the control's own value, then its style.
+
+Change colors for the whole app while it runs: use them as `{DynamicResource}` and set the key again, `Application.Current.Resources["Accent"] = color`, or replace a dictionary in `MergedDictionaries`.
+
+Not in the drawn version, the build stops with file and line: `MultiTrigger`, `EventTrigger`, `ControlTemplate`, `AdaptiveTrigger` and the other state triggers of MAUI, and a `Style` without `x:Key` in the resources of a control (put it into the app's resources).
 
 `IsVisible`, `InputTransparent` and `IsEnabled` are plain C# properties outside MAUI: bindings and setters reach them through `PlainProperties`. A control with `IsEnabled="False"` takes no input.
 

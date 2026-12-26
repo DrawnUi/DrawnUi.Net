@@ -57,6 +57,9 @@ static class LiveSetter
     static readonly ConcurrentDictionary<BindableProperty, BindableProperty> Reals = new();
     static readonly ConcurrentDictionary<BindableProperty, Style> Updates = new();
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<SkiaControl, HashSet<BindableProperty>> Styled = new();
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<SkiaControl, ActiveTriggers> StyleTriggers = new();
+
+    sealed record ActiveTriggers(StyleTriggers Source, TriggerCollection Active);
 
     [ThreadStatic] static object _pending;
 
@@ -90,9 +93,36 @@ static class LiveSetter
             return;
         }
 
-        // the style that had a binding here is gone
-        control.RemoveBinding(StandIn(property));
+        if (value is StyleTriggers triggers)
+        {
+            if (StyleTriggers.TryGetValue(control, out var current) && ReferenceEquals(current.Source, triggers))
+                return;
+
+            Release(control, property);
+            var active = new TriggerCollection(control, true);
+            StyleTriggers.AddOrUpdate(control, new ActiveTriggers(triggers, active));
+            Follow(control, property);
+            foreach (var trigger in triggers.All)
+                active.Add(trigger);
+            return;
+        }
+
+        // the style that had a live value here is gone
+        Release(control, property);
+        if (property == PlainProperties.TriggersProperty)
+            return;
+
         XamlValue.Set(control, property, property.DefaultValue);
+    }
+
+    static void Release(SkiaControl control, BindableProperty property)
+    {
+        control.RemoveBinding(StandIn(property));
+        if (property == PlainProperties.TriggersProperty && StyleTriggers.TryGetValue(control, out var triggers))
+        {
+            StyleTriggers.Remove(control);
+            triggers.Active.Leave();
+        }
     }
 
     /// <summary>A new value of a style's binding: written as the style writes, so it never counts as set by the app.</summary>
@@ -154,7 +184,7 @@ static class LiveSetter
                 continue;
 
             properties.Remove(property);
-            control.RemoveBinding(StandIn(property));
+            Release(control, property);
         }
     }
 }

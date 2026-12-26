@@ -286,7 +286,7 @@ static class SetPropertyHelpers
 		explicitPropertyName = null;
 
 		// a plain value goes straight to the CLR property
-		if (PlainProperties.IsPlain(bpFieldSymbol) && node is ValueNode)
+		if (PlainProperties.TakesPlainValue(bpFieldSymbol) && node is ValueNode)
 			return false;
 
 		if (bpFieldSymbol != null)
