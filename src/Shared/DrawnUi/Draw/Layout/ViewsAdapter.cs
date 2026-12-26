@@ -22,7 +22,7 @@ namespace DrawnUi.Draw
         /// <returns>Task that completes when pool filling is done or cancelled</returns>
         public Task FillPoolInBackgroundAsync(int size)
         {
-            if (IsDisposed || _templatedViewsPool == null)
+            if (IsDisposed || _templatedViewsPool == null || !_parent.CellsUseAnyThread)
                 return Task.CompletedTask;
 
             lock (_fillLock)
@@ -197,6 +197,9 @@ namespace DrawnUi.Draw
         }
 
         volatile Tuple<IList, IList> _latestCaptured;
+
+        /// <summary>The rows are served from this very snapshot.</summary>
+        internal bool Serves(IList snapshot) => ReferenceEquals(_dataContexts, snapshot);
 
         /// <summary>
         /// Returns the data context currently held at the given index in the render snapshot, or null.

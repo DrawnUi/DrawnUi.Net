@@ -2355,6 +2355,8 @@ ExistingLogic:
                 lock (_structureChangesLock)
                 {
                     _pendingStructureChanges.Add(change);
+                    if (change.ContextsSnapshot != null)
+                        _lastStagedCollectionChange = (change, EffectiveItemsSource);
                 }
 
                 // A staged change is applied by ApplyStructureChanges, which runs ONLY inside Paint.
