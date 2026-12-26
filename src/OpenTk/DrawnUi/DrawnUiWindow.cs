@@ -44,6 +44,9 @@ public class DrawnUiWindow : GameWindow
     /// </summary>
     public static DrawnUiWindow? Current { get; private set; }
 
+    // A field so that a test never touches the real clipboard.
+    private static Action<DrawnUiWindow, string> _writeClipboard = static (window, text) => window.ClipboardString = text;
+
     /// <summary>
     /// The canvas this window draws.
     /// </summary>
@@ -69,7 +72,12 @@ public class DrawnUiWindow : GameWindow
         Super.Init();
 
         // Copy of a selected SkiaLabel text goes to the system clipboard (GLFW, window thread).
-        Super.SetClipboardText ??= text => MainThread.BeginInvokeOnMainThread(() => ClipboardString = text);
+        // The callback outlives this window: it writes through the open one and holds none.
+        Super.SetClipboardText ??= static text => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (Current is { } window)
+                _writeClipboard(window, text);
+        });
         // Super.SetFullscreen: the window over its monitor and back (F11 / Escape do the same)
         Super.FullscreenHost = on => MainThread.BeginInvokeOnMainThread(() =>
         {
