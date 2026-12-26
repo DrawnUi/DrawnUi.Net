@@ -108,7 +108,7 @@ public readonly record struct LocalEnvironment3D(Vector3 Center, Vector3 HalfSiz
 
 /// <summary>World3D bridge for OpenGL, WebGL2, Vulkan and Metal. Create, draw and dispose on the render thread
 /// with same context current. Dispose before tearing down context. Requires native World3D v1.</summary>
-public sealed unsafe class World3DGl : IDisposable
+public sealed unsafe partial class World3DGl : IDisposable
 {
 #if IOS || MACCATALYST
     const string Dll = "__Internal";
