@@ -24,6 +24,9 @@
     <ItemGroup>
         <None Include="../../../Shared/Samples/Atelier/Assets/strap.*;../../../Shared/Samples/Atelier/Assets/leather.jpg" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
+    <ItemGroup>
+        <Compile Include="../../../Maui/Tests/World3DSmoke/PostScene.cs" Link="PostScene.cs" />
+    </ItemGroup>
     <PropertyGroup Condition="'$(WorldBridge)' != ''">
         <DefineConstants>$(DefineConstants);WORLD_BRIDGE</DefineConstants>
     </PropertyGroup>
