@@ -490,7 +490,7 @@ model.GlowShader = """
 
 ### Post passes and depth of field
 
-> **Preview**: .NET packages 11.0.1-pre10. In development for Rust.
+> **Preview**: .NET packages 11.0.1-pre10, on Windows, Linux, Mac, iPhone and in browser. In development for Android and for Rust: on Android the scene draws without these effects.
 
 `PostChain` on `SkiaModel3D` and `SkiaScene3D` runs 1 to 16 SkSL passes over finished 3D image, in order:
 
@@ -508,7 +508,7 @@ scene.DepthOfField = new DepthOfField(FocusDistance: 2.4f, FocusRange: .4f);
 - `Divisor` 1, 2 or 4 runs pass at lower resolution; last pass runs at full size.
 - Final color includes built-in effects, before bloom and tone mapping. `null` turns chain off.
 - `DepthOfField(FocusDistance, FocusRange = .36, Aperture = .087, MaxBlur = .035)`: focus distance and sharp range in scene units, aperture and maximum blur as fractions of image height. `null` turns it off. Sharp foreground over blurred background keeps hard edge.
-- We have run it on desktop and in browser so far.
+- We have run it on desktop, in browser and in iOS simulator so far.
 
 Watch sample [Atelier](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Atelier), with a [desktop](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/AtelierOpenTk) and a [browser](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wasm/Samples/AtelierWeb) app, uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
 

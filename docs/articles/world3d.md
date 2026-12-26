@@ -222,7 +222,9 @@ For marks on the ground, pass the ground's normal. For a line that always faces 
 
 ### Local light and reflections
 
-Inside a garage or under a bridge the light is different from the open sky. A local zone gives a box of the world its own ground and sky light, fading at the edges, and can add a bright strip that shows in reflections, like a row of ceiling lamps on a car's paint. We have run it on OpenGL so far.
+Inside a garage or under a bridge the light is different from the open sky. A local zone gives a box of the world its own ground and sky light, fading at the edges, and can add a bright strip that shows in reflections, like a row of ceiling lamps on a car's paint.
+
+It draws on Windows, on Linux and in browser. Support for Android, iPhone and Mac Catalyst is in development: there the scene draws without the zone, with its usual sky light.
 
 # [.NET](#tab/net)
 
