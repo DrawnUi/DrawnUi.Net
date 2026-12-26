@@ -32,7 +32,6 @@ namespace DrawnUi.Draw
         public void ApplyStyles()
         {
             UpdateLocks++;
-            LockUpdate(true);
             ApplyStyle(Style);
             UpdateLocks--;
             Invalidate();
