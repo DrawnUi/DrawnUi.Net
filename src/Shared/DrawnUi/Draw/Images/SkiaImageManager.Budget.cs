@@ -82,21 +82,33 @@ public partial class SkiaImageManager
     /// </summary>
     SKBitmap FindDropped(string key)
     {
-        if (string.IsNullOrEmpty(key) || !_tracked.TryGetValue(key, out var tracked))
+        if (string.IsNullOrEmpty(key) || !_tracked.ContainsKey(key))
             return null;
 
-        if (tracked.Dropped == null || tracked.ExpiresAtUtc <= DateTimeOffset.UtcNow
-            || !tracked.Dropped.TryGetTarget(out var bitmap) || bitmap.Handle == IntPtr.Zero)
+        // one lock with the trim: a picture leaving the cache right now is looked for once it has left
+        lock (_budgetLock)
         {
-            if (tracked.Dropped != null || tracked.ExpiresAtUtc <= DateTimeOffset.UtcNow)
-                OnRemoved(key);
-            return null;
-        }
+            if (!_tracked.TryGetValue(key, out var tracked))
+                return null;
 
-        var left = (tracked.ExpiresAtUtc - DateTimeOffset.UtcNow).TotalSeconds;
-        if (!AddToCache(key, bitmap, (int)Math.Max(1, left)))
-            return GetFromCacheInternal(key);
-        return bitmap;
+            // another thread found it again meanwhile
+            var cached = GetCachedWithoutUse(key);
+            if (cached != null)
+                return cached;
+
+            var expired = tracked.ExpiresAtUtc <= DateTimeOffset.UtcNow;
+            if (tracked.Dropped == null || expired
+                || !tracked.Dropped.TryGetTarget(out var bitmap) || bitmap.Handle == IntPtr.Zero)
+            {
+                if (tracked.Dropped != null || expired)
+                    OnRemoved(key);
+                return null;
+            }
+
+            var left = (tracked.ExpiresAtUtc - DateTimeOffset.UtcNow).TotalSeconds;
+            AddToCache(key, bitmap, (int)Math.Max(1, left));
+            return bitmap;
+        }
     }
 
     void TrimToBudget()

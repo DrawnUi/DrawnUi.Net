@@ -583,10 +583,21 @@ public class SkiaImage : SkiaControl
     /// </summary>
     static SKImage ImageFromLoadedBitmap(SKBitmap bitmap)
     {
-        if (SkiaImageManager.ReuseBitmaps)
-            bitmap.SetImmutable();
-        return SKImage.FromBitmap(bitmap);
+        if (!SkiaImageManager.ReuseBitmaps)
+            return SKImage.FromBitmap(bitmap);
+
+        bitmap.SetImmutable();
+        var image = SKImage.FromBitmap(bitmap);
+        if (image != null)
+            SharedBitmaps.AddOrUpdate(image, bitmap);
+        return image;
     }
+
+    /// <summary>
+    /// The shared bitmap lives as long as an image made from it: once the cache limit took it out of the cache, the
+    /// manager finds it again for the next control on the same source instead of decoding the file twice.
+    /// </summary>
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<SKImage, SKBitmap> SharedBitmaps = new();
 
     /// <summary>
     /// Guards the source this control shows against a retry or a late load landing after the source changed:

@@ -10,6 +10,7 @@ namespace DrawnUi.Net.Tests;
 /// used longest ago leave the cache. A picture something still holds is found again (never decoded twice); one nobody
 /// holds is gone; one removed on purpose is never served again.
 /// </summary>
+[Collection("Multithreaded")] // sets the process-wide cache limit: never next to other image tests
 public class ImageCacheBudgetTests
 {
     static SKBitmap Picture() => new(400, 400); // 640 KB
@@ -75,6 +76,48 @@ public class ImageCacheBudgetTests
         finally
         {
             manager.RemoveFromCache(key);
+        }
+    }
+
+    /// <summary>A picture asked for in the very moment the limit takes it out of the cache is found, never "gone".</summary>
+    [Fact]
+    public void DroppedWhileAskedFor_HeldPicturesAreAlwaysFound()
+    {
+        var manager = SkiaImageManager.Instance;
+        var budget = SkiaImageManager.CacheBudgetMb;
+        var id = Guid.NewGuid().ToString("N");
+        string Key(int i) => $"budget-{id}-{i}.png";
+        var held = Enumerable.Range(0, 4).Select(_ => Picture()).ToArray();
+        SkiaImageManager.CacheBudgetMb = 1; // room for one: every picture found again pushes another one out
+        try
+        {
+            for (var i = 0; i < held.Length; i++)
+                Assert.True(manager.AddToCache(Key(i), held[i], 1800));
+
+            var missed = 0;
+            var askers = Enumerable.Range(0, 3).Select(asker => new Thread(() =>
+            {
+                for (var n = 0; n < 20_000; n++)
+                {
+                    var i = (n * (asker + 1) + asker) % held.Length;
+                    if (ReferenceEquals(manager.GetFromCacheInternal(Key(i)), held[i]))
+                        continue;
+
+                    Interlocked.Increment(ref missed);
+                    manager.AddToCache(Key(i), held[i], 1800);
+                }
+            })).ToList();
+            askers.ForEach(x => x.Start());
+            askers.ForEach(x => x.Join());
+
+            Assert.Equal(0, missed);
+            Assert.True(manager.CacheMemoryMb <= 1, $"cache holds {manager.CacheMemoryMb:0.00} MB");
+        }
+        finally
+        {
+            SkiaImageManager.CacheBudgetMb = budget;
+            for (var i = 0; i < held.Length; i++)
+                manager.RemoveFromCache(Key(i));
         }
     }
 }
