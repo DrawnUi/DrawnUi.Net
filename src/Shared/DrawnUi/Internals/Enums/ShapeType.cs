@@ -14,13 +14,13 @@
         Arc,
 
         /// <summary>
-        /// TODO unimplemented yet
+        /// Reserved: draws nothing.
         /// </summary>
         Squricle,
+
         /// <summary>
-        /// 
+        /// The SVG path of PathData
         /// </summary>
-        /// 
         Path,
 
         /// <summary>
@@ -35,7 +35,7 @@
         Line,
 
         /// <summary>
-        /// unimplemented
+        /// Reserved: draws nothing.
         /// </summary>
         Custom
     }

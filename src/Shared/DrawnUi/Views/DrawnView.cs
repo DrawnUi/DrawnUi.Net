@@ -465,11 +465,11 @@ namespace DrawnUi.Views
         }
 
         /// <summary>
-        /// TODO maybe use renderedNode tree
+        /// Tells the running animators of a control whether it is visible.
         /// </summary>
-        /// <param name="parent"></param>
-        /// <param name="state"></param>
-        /// <returns></returns>
+        /// <param name="parent">The control that owns the animators.</param>
+        /// <param name="state">True when it is visible.</param>
+        /// <returns>The animators of that control.</returns>
         public virtual IEnumerable<ISkiaAnimator> SetViewTreeVisibilityByParent(SkiaControl parent, bool state)
         {
             //lock (LockAnimatingControls)

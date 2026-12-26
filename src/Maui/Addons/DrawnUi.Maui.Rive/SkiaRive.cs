@@ -7,7 +7,7 @@ using System.Net;
 namespace DrawnUi.Rive;
 
 /// <summary>
-/// todo subclass AnimatedFramesRenderer
+/// Plays a Rive animation.
 /// </summary>
 public partial class SkiaRive : SkiaControl
 {

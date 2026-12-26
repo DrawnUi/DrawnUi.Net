@@ -272,7 +272,7 @@ public partial class Super
     }
 
     /// <summary>
-    /// ToDo resolve obsolete for android api 30 and later
+    /// Lets the activity draw over the whole screen, under the system bars.
     /// </summary>
     /// <param name="activity"></param>
     public static void SetFullScreen(Android.App.Activity activity)

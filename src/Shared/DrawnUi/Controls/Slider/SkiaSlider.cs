@@ -1551,7 +1551,8 @@ public class SkiaSlider : SkiaLayout
         propertyChanged: NeedDraw);
 
     /// <summary>
-    /// <summary>Gets or sets the orientation. This is a bindable property.</summary>
+    /// The direction of a drag the slider accepts while <see cref="IgnoreWrongDirection"/> is true, and the orientation screen
+    /// readers are told. The track is always drawn horizontally and follows sideways movement: keep Horizontal, the default.
     /// </summary>
     public OrientationType Orientation
     {

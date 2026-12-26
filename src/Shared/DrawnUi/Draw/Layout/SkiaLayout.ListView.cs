@@ -4542,7 +4542,7 @@ public partial class SkiaLayout
     }
 
     /// <summary>
-    /// Renders Templated Column/Row todo in some cases..
+    /// Draws the visible cells of a templated Column or Row.
     /// </summary>
     /// <param name="structure"></param>
     /// <param name="context"></param>

@@ -202,7 +202,7 @@ public class SnappingLayout : SkiaLayout
     }
 
     /// <summary>
-    /// todo calc upon measured size + prop for speed
+    /// The speed of a snap that no finger gave one, against the displacement.
     /// </summary>
     /// <param name="displacement"></param>
     /// <returns></returns>
