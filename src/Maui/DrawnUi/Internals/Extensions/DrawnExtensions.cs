@@ -310,7 +310,7 @@ public static partial class DrawnExtensions
                                   // Super.App.Windows is still empty and a captured reference would stay null.
                                   var appWindow = Super.App?.Windows?.FirstOrDefault() as Microsoft.Maui.Controls.Window;
 
-                                  if (!windowAdapted && StartupSettings.DesktopWindow != null && appWindow != null)
+                                  if (!windowAdapted && StartupSettings?.DesktopWindow != null && appWindow != null)
                                   {
                                       Super.ResizeWindow(appWindow,
                                           StartupSettings.DesktopWindow.Value.Width,
