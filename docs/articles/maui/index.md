@@ -47,6 +47,7 @@ Choose the MAUI lane when you need:
 ## Package
 
 ```bash
+dotnet add package Microsoft.Maui.Controls
 dotnet add package DrawnUi.Maui
 ```
 

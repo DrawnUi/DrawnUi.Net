@@ -101,6 +101,8 @@ Some parts of this page are marked **Preview**. In .NET they come in version 11.
 dotnet add package DrawnUi.Wpf.Add3d --version 11.0.1-pre10
 ```
 
+For OpenTK, always name the version: `--prerelease` picks the older pre3 there.
+
 In DrawnUI for Rust they are in development and come with a later release of `drawnui-add3d`.
 
 On .NET desktop heads the canvas draws with `RenderingMode = RenderingModeType.Accelerated`: the 3D pass uses the canvas's GPU context.

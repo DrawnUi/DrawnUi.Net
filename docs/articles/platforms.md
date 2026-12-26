@@ -29,6 +29,7 @@ Every host with a screen gives drawn controls to screen readers: UI Automation o
 Install:
 
 ```bash
+dotnet add package Microsoft.Maui.Controls
 dotnet add package DrawnUi.Maui
 ```
 
