@@ -5,8 +5,8 @@ using Thickness = Microsoft.Maui.Thickness;
 namespace DrawnUi.Draw;
 
 /// <summary>
-/// Button-like control, can include any content inside. It's either you use default content (todo templates?..)
-/// or can include any content inside, and properties will by applied by convention to a SkiaLabel with Tag `MainLabel`, SkiaShape with Tag `MainFrame`. At the same time you can override ApplyProperties() and apply them to your content yourself.
+/// Button-like control, can include any content inside. Either use the default content
+/// or include any content inside, and properties will by applied by convention to a SkiaLabel with Tag `MainLabel`, SkiaShape with Tag `MainFrame`. At the same time you can override ApplyProperties() and apply them to your content yourself.
 /// Convention elements tags: BtnText, BtnShape.
 /// </summary>
 public partial class SkiaButton : SkiaLayout, ISkiaGestureListener

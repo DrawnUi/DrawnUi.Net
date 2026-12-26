@@ -1267,10 +1267,6 @@ namespace DrawnUi.Draw
         //		&& ScrollStoppedForSnap());
         //}
 
-        /// <summary>
-        /// ToDo adapt this to same logic as ScrollLooped has !
-        /// </summary>
-        /// <param name="force"></param>
         //protected virtual void SnapIfNeeded(bool force = false)
         //{
         //	return; //todo
@@ -1987,7 +1983,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// ToDo this actually work only for Stack and Row
+        /// The scroll offset, in points, that brings the item with this index to the given place in the viewport.
         /// </summary>
         /// <param name="index"></param>
         /// <param name="option"></param>

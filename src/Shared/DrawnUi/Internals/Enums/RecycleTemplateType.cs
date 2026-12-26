@@ -15,7 +15,6 @@ public enum RecycleTemplateType
 
 	/// <summary>
 	/// Try using one cell per template at all times, binding context will change just before drawing.
-	/// ToDo investigate case of async data changes like images loading from web.
 	/// </summary>
 	Single
 }

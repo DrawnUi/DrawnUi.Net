@@ -111,7 +111,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// TODO IText?
+        /// Not used by the label: set <see cref="FontFamily"/>, <see cref="FontSize"/> and <see cref="FontWeight"/>.
         /// </summary>
         public Font Font { get; }
 
@@ -3398,8 +3398,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// todo move this to some font info data block
-        /// otherwise we wont be able to have multiple fonts 
+        /// The space between paragraphs in pixels: the height of a line with its spacing times ParagraphSpacing.
         /// </summary>
         public double SpaceBetweenParagraphs
         {
@@ -3459,8 +3458,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// todo move this to some font info data block
-        /// otherwise we wont be able to have multiple fonts 
+        /// The height of a line and the space after it, in pixels.
         /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public double LineHeightWithSpacing
