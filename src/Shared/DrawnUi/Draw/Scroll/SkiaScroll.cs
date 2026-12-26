@@ -433,7 +433,8 @@ namespace DrawnUi.Draw
 
         /// <summary>
         /// Thumb color pushed to ScrollBar / ScrollBarHorizontal when they are SkiaScrollBar instances
-        /// (auto-created or user-assigned). Ignored by custom IScrollBar types.
+        /// (auto-created or user-assigned). Until it is set, a bar keeps its own ThumbColor. Ignored by custom
+        /// IScrollBar types.
         /// </summary>
         public Color ScrollBarThumbColor
         {
@@ -450,7 +451,7 @@ namespace DrawnUi.Draw
 
         /// <summary>
         /// Track color pushed to ScrollBar / ScrollBarHorizontal when they are SkiaScrollBar instances
-        /// (auto-created or user-assigned).
+        /// (auto-created or user-assigned). Until it is set, a bar keeps its own TrackColor.
         /// </summary>
         public Color ScrollBarTrackColor
         {
@@ -460,17 +461,20 @@ namespace DrawnUi.Draw
 
         protected virtual void ApplyScrollBarColors()
         {
-            if (InternalScrollBar is SkiaScrollBar bar)
-            {
-                bar.ThumbColor = ScrollBarThumbColor;
-                bar.TrackColor = ScrollBarTrackColor;
-            }
+            ApplyScrollBarColors(InternalScrollBar as SkiaScrollBar);
+            ApplyScrollBarColors(InternalScrollBarHorizontal as SkiaScrollBar);
+        }
 
-            if (InternalScrollBarHorizontal is SkiaScrollBar barHorizontal)
-            {
-                barHorizontal.ThumbColor = ScrollBarThumbColor;
-                barHorizontal.TrackColor = ScrollBarTrackColor;
-            }
+        private void ApplyScrollBarColors(SkiaScrollBar bar)
+        {
+            if (bar == null)
+                return;
+
+            // only what the app set on the scroll: a default must not replace the colors set on the bar itself
+            if (IsSet(ScrollBarThumbColorProperty))
+                bar.ThumbColor = ScrollBarThumbColor;
+            if (IsSet(ScrollBarTrackColorProperty))
+                bar.TrackColor = ScrollBarTrackColor;
         }
 
         protected IScrollBar InternalScrollBar { get; set; }
