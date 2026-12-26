@@ -121,7 +121,8 @@ public class DrawnSwapChainPanel : SwapChainPanel
 	{
 		try
 		{
-			glesContext = new global::DrawnUi.Views.Gles.GlesContext();
+			// Repeated Loaded must keep EGL paired with existing Skia context until Unloaded.
+			glesContext ??= new global::DrawnUi.Views.Gles.GlesContext();
 		}
 		catch (Exception ex)
 		{
@@ -139,6 +140,9 @@ public class DrawnSwapChainPanel : SwapChainPanel
 
 	private void OnUnloaded(object sender, RoutedEventArgs e)
 	{
+		// WinUI can deliver stale Unloaded after reattaching this panel during layout.
+		// Disposing here would tear down live Skia and EGL contexts under next paint.
+		if (IsLoaded) return;
 		OnDestroyingContext();
 		CompositionScaleChanged -= OnCompositionChanged;
 		SizeChanged -= OnSizeChanged;
