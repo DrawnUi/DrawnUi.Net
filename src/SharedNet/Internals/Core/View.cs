@@ -26,7 +26,7 @@ namespace DrawnUi.Draw
         public event EventHandler SizeChanged;
 
         /// <summary>
-        /// ToDo
+        /// Stored for app code: the controls of this head react to input whatever it says.
         /// </summary>
         public bool IsEnabled
         {

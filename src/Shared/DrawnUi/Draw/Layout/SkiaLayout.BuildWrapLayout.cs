@@ -7,7 +7,6 @@ public partial class SkiaLayout
 {
     /// <summary>
     /// Implementation for LayoutType.Wrap
-    /// TODO is seems that remaining space is sometimes not super correct, maybe it doesnt account for padding?..
     /// </summary>
     public class BuildWrapLayout : StackLayoutStructure
     {

@@ -6,7 +6,7 @@ namespace DrawnUi.Draw
     {
 
         /// <summary>
-        /// TODO for templated measure only visible?! and just reserve predicted scroll amount for scrolling
+        /// Measures the children of a Wrap: line after line in the given area, in pixels.
         /// </summary>
         /// <param name="rectForChildrenPixels"></param>
         /// <param name="scale"></param>

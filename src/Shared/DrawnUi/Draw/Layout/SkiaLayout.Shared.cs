@@ -237,7 +237,7 @@ namespace DrawnUi.Draw
 
         /*
         /// <summary>
-        /// TODO for templated stacks this is not optimized to handle cell size
+        /// Not optimized to handle the cell size of templated stacks
         /// </summary>
         /// <param name="index"></param>
         /// <returns></returns>
@@ -344,7 +344,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// Todo where is this used i forgot completely
+        /// Draws the cache of this layout over its area visible on screen.
         /// </summary>
         /// <param name="context"></param>
         /// <param name="cache"></param>
@@ -519,7 +519,7 @@ namespace DrawnUi.Draw
             propertyChanged: NeedUpdateItemsSource);
 
         /// <summary>
-        /// How to distribute free space between children TODO
+        /// Reserved: free space between children is not distributed by it.
         /// </summary>
         public SpaceDistribution SplitSpace
         {

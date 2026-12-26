@@ -1,8 +1,8 @@
 ﻿namespace DrawnUi.Draw;
 
 /// <summary>
-/// Switch-like control, can include any content inside. It's aither you use default content (todo templates?..)
-/// or can include any content inside, and properties will by applied by convention to a SkiaShape with Tag `Frame`, SkiaShape with Tag `Thumb`. At the same time you can override ApplyProperties() and apply them to your content yourself.
+/// Switch-like control, can include any content inside. Either use the default content
+/// or include any content inside, and properties will by applied by convention to a SkiaShape with Tag `Frame`, SkiaShape with Tag `Thumb`. At the same time you can override ApplyProperties() and apply them to your content yourself.
 /// </summary>
 public class SkiaCheckbox : SkiaToggle
 {

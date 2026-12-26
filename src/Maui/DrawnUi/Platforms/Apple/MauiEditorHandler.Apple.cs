@@ -5,7 +5,7 @@ using UIKit;
 namespace DrawnUi.Controls;
 
  /// <summary>
- /// TODO
+ /// The handler of the native multiline text field on iOS and Mac Catalyst.
  /// </summary>
 public partial class MauiEditorHandler : EditorHandler
 {

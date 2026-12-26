@@ -3128,9 +3128,9 @@ namespace DrawnUi.Draw
  
 
         /// <summary>
-        /// todo override for templated skialayout to use ViewsProvider
+        /// Called when a parent of this control was shown or hidden.
         /// </summary>
-        /// <param name="newvalue"></param>
+        /// <param name="newvalue">True when the parent is visible.</param>
         public virtual void OnParentVisibilityChanged(bool newvalue)
         {
             var wasHiddenByParent = hiddenParent;
@@ -3209,9 +3209,9 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// todo override for templated skialayout to use ViewsProvider
+        /// Called when this control was shown or hidden.
         /// </summary>
-        /// <param name="newvalue"></param>
+        /// <param name="newvalue">True when the control is visible.</param>
         public virtual void OnVisibilityChanged(bool newvalue)
         {
             if (!newvalue && IsHovered)
@@ -4875,8 +4875,6 @@ namespace DrawnUi.Draw
         /// rendering object parent that already moved somewhere.
         /// So coords will be of the moment we were first drawn,
         /// while if cached parent moved, our coords might differ.
-        /// todo detect if parent is cached somewhere and offset hotbox by cached parent movement offset...
-        /// todo think about it baby =) meanwhile just do not set gestures below cached level
         /// </summary>
         public virtual SKRect HitBoxAuto
         {
@@ -6734,8 +6732,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// todo use this for layout, actually this is used for measurement only .
-        /// RenderingScale is set insde.
+        /// Makes the request this control is measured with from the constraints, in pixels. Sets RenderingScale.
         /// </summary>
         /// <param name="widthConstraint"></param>
         /// <param name="heightConstraint"></param>

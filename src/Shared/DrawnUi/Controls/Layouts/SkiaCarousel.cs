@@ -1610,7 +1610,7 @@ public class SkiaCarousel : SnappingLayout
         false, propertyChanged: NeedApplyOptions);
 
     /// <summary>
-    /// UNIMPLEMENTED YET
+    /// Goes on from the last slide to the first one and back, as if the slides were on a ring. Default false.
     /// </summary>
     public bool IsLooped
     {
@@ -1898,7 +1898,7 @@ public class SkiaCarousel : SnappingLayout
         false, propertyChanged: NeedApplyOptions);
 
     /// <summary>
-    /// TODO
+    /// Reserved: it does not change the order of the slides.
     /// </summary>
     public bool IsRightToLeft
     {
