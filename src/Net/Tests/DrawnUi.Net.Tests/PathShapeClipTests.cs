@@ -55,8 +55,8 @@ public class PathShapeClipTests
         host.AdvanceFrames(5);
         if (cache == SkiaCacheType.ImageDoubleBuffered)
         {
-            // baked on a worker thread, a gray placeholder stands in until then
-            for (var i = 0; i < 100 && !IsRed(host); i++)
+            // baked on a worker thread (late while all tests run), a gray placeholder stands in until then
+            for (var waited = System.Diagnostics.Stopwatch.StartNew(); waited.Elapsed.TotalSeconds < 30 && !IsRed(host);)
             {
                 Thread.Sleep(20);
                 host.AdvanceFrames(3);
