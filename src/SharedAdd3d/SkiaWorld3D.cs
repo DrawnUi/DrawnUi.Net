@@ -536,7 +536,7 @@ public class SkiaWorld3D : SkiaControl
     {
         pending?.TrySetCanceled();
         ClearWarmup();
-        if (context?.IsAbandoned == true) World?.Abandon();
+        if (context != null && (context.Handle == IntPtr.Zero || context.IsAbandoned)) World?.Abandon();
         else World?.Dispose();
         context = null;
         if (builder != null) builder.Rejected = null;
