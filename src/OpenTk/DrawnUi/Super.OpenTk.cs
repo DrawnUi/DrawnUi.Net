@@ -115,6 +115,9 @@ namespace DrawnUi.Draw
             {
                 Debug.WriteLine(message);
             }
+
+            // Release builds too, as on the other heads
+            Console.WriteLine(message);
         }
 
         public static void Log(LogLevel level, string message, [CallerMemberName] string caller = null)
