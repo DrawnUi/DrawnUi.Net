@@ -358,7 +358,7 @@ public class SkiaWorld3D : SkiaControl
             {
                 Build(next);
                 Transforms = new Matrix4x4[next.Count];
-                Array.Fill(Transforms, Matrix4x4.Identity);
+                next.InitializeTransforms(Transforms);
             }
             catch { next.Dispose(); throw; }
             World = next;

@@ -15,6 +15,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)SkiaWorld3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)World3DChecks.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)World3DGl.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WorldInteraction3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dFluent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Particles3D.cs" />
