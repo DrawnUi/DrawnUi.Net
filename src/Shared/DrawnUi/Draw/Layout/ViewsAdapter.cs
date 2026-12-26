@@ -198,6 +198,9 @@ namespace DrawnUi.Draw
 
         volatile Tuple<IList, IList> _latestCaptured;
 
+        /// <summary>The rows are served from this very snapshot.</summary>
+        internal bool Serves(IList snapshot) => ReferenceEquals(_dataContexts, snapshot);
+
         /// <summary>
         /// Returns the data context currently held at the given index in the render snapshot, or null.
         /// Used to capture a scroll anchor before a collection change refreshes the snapshot.
