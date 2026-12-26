@@ -21,6 +21,10 @@ class Program
         var picture = args.Length == 5 && args[0] == "--picture" ? args : null;
         // --still: nobody asks for a redraw, the shader warm-up has to finish on its own
         var still = args is ["--still"];
+        // --weather [prepare]: a street from dry to rain to night, at once or with PrepareState
+        if (args is ["--weather", ..])
+            return Weather(args.Length > 1 && args[1] == "prepare");
+
         var app = new Application();
         Super.UseDrawnUi().Build();
         using var host = new DrawnUiElement { RenderingMode=RenderingModeType.Accelerated };
@@ -137,6 +141,58 @@ class Program
             }
         };
         timer.Start();
+        return app.Run(window);
+    }
+
+    static int Weather(bool prepare)
+    {
+        var app = new Application();
+        Super.UseDrawnUi().Build();
+        using var host = new DrawnUiElement { RenderingMode = RenderingModeType.Accelerated };
+        var window = new Window
+        {
+            Content = host,
+            Left = -16000,
+            Top = -16000,
+            ShowActivated = false,
+            ShowInTaskbar = false,
+            Width = 460,
+            Height = 320,
+        };
+        var scene = new SkiaWorld3D
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            ScreenReflections = true,
+            Camera = WeatherScene.Camera,
+            Build = WeatherScene.Build,
+        };
+        host.Canvas.Content = scene;
+        var ready = scene.WarmUpAsync();
+        var run = new WeatherRun(prepare, text =>
+        {
+            Console.WriteLine(text);
+            if (!text.StartsWith("done"))
+                return;
+
+            var code = Error() == 0 ? 0 : 1; // here, while the canvas has its context
+            window.Dispatcher.BeginInvoke(() => app.Shutdown(code));
+        });
+        scene.Frame = (s, t) =>
+        {
+            if (ready.IsCompletedSuccessfully)
+                run.Frame(s, t);
+            else
+                WeatherScene.Place(s.Transforms, t);
+        };
+        System.Windows.Media.CompositionTarget.Rendering += (_, _) => scene.Update();
+        var limit = new DispatcherTimer { Interval = TimeSpan.FromSeconds(60) };
+        limit.Tick += (_, _) =>
+        {
+            Console.Error.WriteLine($"Timed out, warm-up {ready.Status} {ready.Exception}");
+            app.Shutdown(1);
+        };
+        limit.Start();
         return app.Run(window);
     }
 

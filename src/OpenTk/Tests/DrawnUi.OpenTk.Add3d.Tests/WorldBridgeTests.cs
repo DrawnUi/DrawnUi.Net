@@ -8,7 +8,7 @@ using Xunit;
 namespace DrawnUi.Add3d;
 
 [Collection("Post GL")]
-public class WorldBridgeTests
+public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
 {
     [System.Runtime.InteropServices.DllImport("opengl32.dll")]
     static extern void glFinish();
@@ -54,6 +54,59 @@ public class WorldBridgeTests
             Assert.Null(scene.World.MirrorY);
         }
         Assert.Null(scene.World);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Weather_changes(bool prepare)
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(480, 320),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        var done = false;
+        var run = new WeatherRun(prepare, text =>
+        {
+            output.WriteLine(text);
+            done |= text.StartsWith("done");
+        });
+        var scene = new SkiaWorld3D
+        {
+            WidthRequest = 480,
+            HeightRequest = 320,
+            ScreenReflections = true,
+            Camera = WeatherScene.Camera,
+            Build = WeatherScene.Build,
+        };
+        var ready = scene.WarmUpAsync();
+        scene.Frame = (s, t) =>
+        {
+            if (ready.IsCompletedSuccessfully)
+                run.Frame(s, t);
+            else
+                WeatherScene.Place(s.Transforms, t);
+        };
+        using var host = new DrawnUi.OpenTk.CanvasHost(new DrawnUi.Views.Canvas { Content = scene });
+        host.Initialize();
+        host.Resize(480, 320);
+        var limit = System.Diagnostics.Stopwatch.StartNew();
+        while (!done && limit.Elapsed.TotalSeconds < 60)
+        {
+            scene.Update();
+            host.Render();
+            glFinish();
+            Assert.False(ready.IsFaulted, ready.Exception?.ToString());
+        }
+
+        Assert.True(done, $"warm-up {ready.Status}");
     }
 
     [Fact]

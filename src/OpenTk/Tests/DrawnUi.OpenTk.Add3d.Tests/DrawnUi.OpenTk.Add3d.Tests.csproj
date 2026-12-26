@@ -28,6 +28,8 @@
         <DefineConstants>$(DefineConstants);WORLD_BRIDGE</DefineConstants>
     </PropertyGroup>
     <ItemGroup Condition="'$(WorldBridge)' != ''">
+        <Compile Include="../../../Maui/Tests/World3DSmoke/WeatherRun.cs" Link="WeatherRun.cs" />
+        <Compile Include="../../../Maui/Tests/World3DSmoke/WeatherScene.cs" Link="WeatherScene.cs" />
         <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
     <PropertyGroup Condition="'$(CodecBridge)' != ''">
