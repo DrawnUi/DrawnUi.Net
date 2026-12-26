@@ -1,0 +1,32 @@
+<Window x:Class="PartsStudio.StudioWindow" Title="Parts Studio"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:DrawnUi.WinUI">
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+          AllowDrop="True" DragOver="DragOverFile" Drop="DropFile">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="330"/>
+        </Grid.ColumnDefinitions>
+        <ui:DrawnUiElement x:Name="Stage" AutomationProperties.Name="Product preview"/>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="20" Spacing="12">
+                <TextBlock Text="PARTS   /   STUDIO" CharacterSpacing="150" FontSize="12"/>
+                <TextBlock x:Name="ProductName" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Details" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Content="Camera" Click="CameraClicked"/>
+                    <Button Content="Vase" Click="VaseClicked"/>
+                    <Button Content="Open GLB" Click="OpenClicked"/>
+                </StackPanel>
+                <TextBlock x:Name="Notice" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                <ListView x:Name="Parts" MaxHeight="200" SelectionMode="Single"
+                          AutomationProperties.Name="Product parts" SelectionChanged="SelectPart"/>
+                <CheckBox x:Name="Finish" Click="ChangeFinish"/>
+                <TextBlock x:Name="Price" FontSize="24" FontWeight="SemiBold"/>
+                <Slider x:Name="Orbit" Minimum="-180" Maximum="180" Header="Orbit" ValueChanged="Rotate"/>
+                <Slider x:Name="Zoom" Minimum="55" Maximum="250" Value="100" Header="Zoom" ValueChanged="Magnify"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(StudioNet10)' != 'true'">net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(StudioNet10)' == 'true'">net10.0-windows10.0.19041.0</TargetFramework>
     <OutputType>WinExe</OutputType>
     <RootNamespace>PartsStudio</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -13,10 +14,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Shared/*.cs" />
-    <Compile Include="../Checks/HostCheck.cs" />
     <EmbeddedResource Include="../Shared/*.glb;../Checks/rejected.glb" LogicalName="%(Filename)%(Extension)" />
 
-    <PackageReference Include="DrawnUi.WinUI" Version="[1.11.0.13-interaction.9]" />
-    <PackageReference Include="DrawnUi.WinUI.Add3d" Version="[1.11.0.13-interaction.9]" />
+    <PackageReference Include="DrawnUi.WinUI" Version="[1.11.0.14-interaction.1]" />
+    <PackageReference Include="DrawnUi.WinUI.Add3d" Version="[1.11.0.14-interaction.1]" />
   </ItemGroup>
 </Project>
