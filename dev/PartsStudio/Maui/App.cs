@@ -45,21 +45,21 @@ public class App:Microsoft.Maui.Controls.Application
                 current.Resize((float)(canvas.Width/canvas.Height));
         }
         canvas.SizeChanged+=(_,_)=>Fit();
-        void Show(Product p){
+        void Show(Product p, string? notice=null){
             current=p;
-            info.Text=p.Name+" · tap a part";
+            info.Text=notice ?? (p.Name+" · tap a part");
             p.Changed=()=>Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(12),()=>{
-                if(p==current)info.Text=p.Name+" · "+(p.Parts.FirstOrDefault(a=>a.Index==p.Selected)?.Material??"tap a part");
+                if(p==current && (notice==null || p.Selected>=0))info.Text=p.Name+" · "+(p.Parts.FirstOrDefault(a=>a.Index==p.Selected)?.Material??"tap a part");
             });
             p.Error=msg=>Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(12),()=>{
                 if(p!=current)return;
-                Show(Samples.Open(false));info.Text=msg+" · vase restored";
+                Show(Samples.Open(false),msg+" · vase restored");
             });
             canvas.Content=p.View;
             Fit();
         }
         void Button(string text,Action click){
-            var button=new Button{Text=text};
+            var button=new Button{Text=text,TextColor=Colors.White,BackgroundColor=Color.FromArgb("#344962")};
             button.Clicked+=(_,_)=>click();controls.Add(button);
         }
         Button("Camera",()=>Show(Samples.Open(true)));
