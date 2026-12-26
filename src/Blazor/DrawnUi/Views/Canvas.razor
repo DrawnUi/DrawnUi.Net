@@ -116,10 +116,9 @@
         outline: none;
     }
 
-    /* the keyboard focus ring of controls; a menu line or a menu bar title shows the keyboard's place with its own
-       selected look, as desktop menus do (no ring, as the engine's drawn ring on the other heads, DrawnView.DrawKeyboardFocus) */
+    /* the keyboard focus ring of controls */
     /* a control focused by a tap or a click shows no ring until a key is pressed, as the drawn heads (DrawnUI for Rust) */
-    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):not([role^="menuitem"]):not([data-pointer-focus]):focus-visible {
+    .xaml-a11y-interactive:not([role="text"]):not([role="heading"]):not([data-pointer-focus]):focus-visible {
         outline: 3px solid rgba(0, 103, 244, 0.85);
         outline-offset: 1px;
         border-radius: 3px;
