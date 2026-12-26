@@ -12,6 +12,8 @@
         <!-- a plain exe: no MSIX package, the Windows App SDK files ship beside it -->
         <WindowsPackageType>None</WindowsPackageType>
         <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <!-- Include compiled XAML resources (.pri) in unpackaged publish output. -->
+        <EnableMsixTooling>true</EnableMsixTooling>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
