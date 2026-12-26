@@ -2043,7 +2043,36 @@ public partial class SkiaLayout
             }
         }
 
+        SyncAdapterToLastChange();
+
         //Debug.WriteLine($"[StackStructure] Applied {changesToProcess.Count} structure changes. Measured: {MeasuredItemsPercentage:P1}");
+    }
+
+    /// <summary>The newest collection change staged and its source, written under <see cref="_structureChangesLock"/>.</summary>
+    private (StructureChange Change, System.Collections.IList Source) _lastStagedCollectionChange;
+
+    /// <summary>
+    /// Every staged change is applied: the adapter has to serve the items of the newest one. An append refreshes it
+    /// when staged, a head insert staged just before it only when applied, with the older items: without this the
+    /// appended rows had no item, were never measured, and a ScrollToIndex to them never arrived.
+    /// </summary>
+    private void SyncAdapterToLastChange()
+    {
+        StructureChange last;
+        System.Collections.IList source;
+        lock (_structureChangesLock)
+        {
+            if (_pendingStructureChanges.Count > 0)
+                return;
+
+            (last, source) = _lastStagedCollectionChange;
+            _lastStagedCollectionChange = default;
+        }
+
+        // the items window may have engaged meanwhile: the rows are then the slice's, not this source's
+        if (last != null && last.Stamp == MeasureStamp && ReferenceEquals(source, EffectiveItemsSource)
+            && !ChildrenFactory.Serves(last.ContextsSnapshot))
+            ChildrenFactory.InitializeSoft(false, source, GetTemplatesPoolLimit(), last.ContextsSnapshot);
     }
 
     /// <summary>
@@ -2695,6 +2724,10 @@ public partial class SkiaLayout
             UpdateProgressiveContentSize();
         }
 
+        // the head insert is committed by the next frame, and a Repaint from inside a frame may be dropped
+        if (change.StartIndex == 0)
+            Superview?.RequestNextFrame();
+
         //Debug.WriteLine(
         //    $"[StackStructure] MeasureFirst uniform add: {change.Count} @ {change.StartIndex}, no rebuild");
         return true;
@@ -3180,6 +3213,7 @@ public partial class SkiaLayout
         }
 
         Repaint();
+        Superview?.RequestNextFrame(); // the reclaim is committed by the next frame
         return true;
     }
 
