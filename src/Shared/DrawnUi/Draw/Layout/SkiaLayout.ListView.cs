@@ -3175,6 +3175,7 @@ public partial class SkiaLayout
         }
 
         Repaint();
+        Superview?.RequestNextFrame(); // the reclaim is committed by the next frame
         return true;
     }
 
@@ -3217,7 +3218,6 @@ public partial class SkiaLayout
         }
 
         Repaint();
-        Superview?.RequestNextFrame(); // the reclaim is committed by the next frame
         return true;
     }
 
