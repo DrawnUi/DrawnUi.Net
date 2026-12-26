@@ -156,6 +156,18 @@ These are the same rules as in DrawnUI for .NET, see [Accessibility](../advanced
 
 A desktop build is a plain Rust program with its own window. The mouse hovers, right-clicks and scrolls with the wheel or the touchpad, context menus and dropdowns open as popup windows that can reach past the app's edge, and Tab, the arrows, Enter and Escape move through every control, list, menu and dialog. [DrawnCPC](https://cpc.drawnui.net) shows a full desktop app: menu bar, settings, tool screens.
 
+#### Shipping a Windows app
+
+`cargo build --release` puts your exe into `target/release`. Ship it with your `assets` folder and three files of Microsoft's C++ runtime next to it, because many PCs don't have them yet:
+
+- `msvcp140.dll`
+- `vcruntime140.dll`
+- `vcruntime140_1.dll`
+
+You have them in your Visual Studio folder, under `VC\Redist\MSVC\<version>\x64\Microsoft.VC<number>.CRT` (`arm64` for Windows on ARM). Microsoft allows apps to carry these copies. If your app has an installer, it can install Visual C++ Redistributable instead. The rest is part of Windows 10 and 11.
+
+Keep the runtime dynamic, as Rust sets it by default: prebuilt Skia does not link with `+crt-static`.
+
 ### Mobile UI: Android and iOS
 
 The same source builds an Android app (a GameActivity packed with Gradle) and an iOS app. Touch gets fling scrolling, pull to refresh, carousels, drawers and recycled lists of 100 000 items; the editor brings up the on-screen keyboard; TalkBack and VoiceOver read every control. The starter template builds for Android, and [Net Connect](https://github.com/taublast/DrawnVpnClient) ships on Android and iOS from one Rust source.
