@@ -985,6 +985,8 @@ namespace DrawnUi.Views
             }
             else if (nextList != null)
             {
+                if (ReferenceEquals(_rowLost?.List, nextList))
+                    return false; // its focused item was scrolled away: the row on screen, not the list's first item
                 target = forward ? 0 : ItemCount(nextList) - 1;
                 if (target < 0 || IndexOf(nextList, nextItem!) == target)
                     return false;

@@ -189,13 +189,17 @@ public class KeyboardListNavigationTests
     }
 
     /// <summary>After the focused item was scrolled away, Tab enters its list at a row on screen, not where the item was.</summary>
-    [Fact]
-    public void RecycledList_FocusedItemScrolledAway_TabTakesARowOnScreen()
+    [Theory]
+    [InlineData(true)] // an arrow-key group
+    [InlineData(false)] // a plain list, walked with Tab
+    public void RecycledList_FocusedItemScrolledAway_TabTakesARowOnScreen(bool group)
     {
         var (host, scroll, stack) = TemplatedList(400);
         using var _ = host;
-        Focus(host, Cell(stack, 0));
-        Press(host, InputKey.ArrowDown);
+        if (!group)
+            stack.AccessibilityRole = null;
+        Focus(host, Cell(stack, 1));
+        host.AdvanceFrames(5);
         for (var i = 0; i < 80; i++)
         {
             if (i < 25)
@@ -212,8 +216,11 @@ public class KeyboardListNavigationTests
         // the focus is there now: the arrows go on from it, not from the item that was scrolled away
         var at = int.Parse(FocusedLabel(host).Split(' ')[1]);
         Assert.True(at > 50);
-        Press(host, InputKey.ArrowDown);
-        Assert.Equal($"item {at + 1}", FocusedLabel(host));
+        if (group)
+        {
+            Press(host, InputKey.ArrowDown);
+            Assert.Equal($"item {at + 1}", FocusedLabel(host));
+        }
     }
 
     /// <summary>Rows added above, the focused item still on screen: the focus follows the item to its new row.</summary>
