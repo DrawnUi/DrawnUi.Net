@@ -117,6 +117,10 @@ Verified on Apple M1 with macOS 27.2.1, macOS SDK 26.5, rustc 1.94.1, .NET SDK 1
 
 The separate `--window` check uses a 640×400 point AppKit window on macOS arm64. It shows a near and far cube, caps visibility at 5 world units, then resets the cap to `null`. The orange cube should disappear and return while the green cube stays visible. Each stage lasts four seconds. The host checks for 2, 1 and 2 visible draws with `Camera.Far` fixed at 100. The offscreen check also samples the corresponding pixels.
 
+## Android OpenGL ES
+
+Where the canvas draws with OpenGL ES (no Vulkan on the device, `UseVulkan = false`, or Vulkan failed while the app ran), create the world with `dui_world_create_gles_v1` during paint, on the canvas's render thread with its context current. Draw with `dui_world_frame_gles_v1`, same arguments as `dui_world_frame_v1`; it returns the texture name. Warm up with `dui_world_warmup_v1`. Reset Skia's context after each frame. Free on the same thread, or call `dui_world_abandon_v1` when the context is gone. `SkiaWorld3D` does all of this by itself. Native libraries need Rust 7db094a or later.
+
 ## Android Vulkan
 
 Borrow the canvas instance, physical device, device, queue and queue family. Keep queue submissions externally synchronized. Use `dui_world_frame_vulkan_v1` with prepare set to 1 for frame-specific shader polling or 0 for drawing. The four output words are ready count, total, parallel flag and reserved space during preparation, or image, memory, allocation size and usage during drawing. The existing resolve is bottom-left, R8G8B8A8_UNORM, optimally tiled, SHADER_READ_ONLY_OPTIMAL, one mip and one sample. Keep layout and queue ownership consistent across Skia reads and the next render. Retire resources only after GPU completion using the existing frame and completion serials or equivalent fences. A flush alone does not prove completion.
