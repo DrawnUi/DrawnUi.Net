@@ -397,7 +397,7 @@ If the page needs something in that place, put a picture under the 3D control: i
 
 In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan, or OpenGL ES where Vulkan is not available, and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone with Vulkan and with OpenGL ES, on a Mac, and on a real iPhone.
 
-On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs.
+On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs. Your `Build` callback then runs again on the new canvas, so keep game state, such as score and positions, outside of it.
 
 ## Getting it
 
