@@ -22,11 +22,5 @@
     </draw:SkiaLabel>
     <draw:SkiaLabel Shell.NavBarIsVisible="False" />
     <draw:NoSuchControl />
-    <draw:SkiaLayout>
-        <draw:SkiaLayout.Resources>
-            <Style TargetType="draw:SkiaLabel" />
-            <Style x:Key="Named" TargetType="draw:SkiaLabel" />
-        </draw:SkiaLayout.Resources>
-    </draw:SkiaLayout>
     <draw:SkiaLabel Text="{Binding Tag, Source={RelativeSource TemplatedParent}}" />
 </draw:SkiaLayout>

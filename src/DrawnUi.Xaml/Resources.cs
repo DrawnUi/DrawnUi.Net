@@ -29,12 +29,18 @@ public class ResourceDictionary : IDictionary<string, object>
         protected override void InsertItem(int index, ResourceDictionary item)
         {
             base.InsertItem(index, item);
+            if (owner._isAppWide)
+                item.MakeAppWide();
+
             owner.Changed(null);
         }
 
         protected override void SetItem(int index, ResourceDictionary item)
         {
             base.SetItem(index, item);
+            if (owner._isAppWide)
+                item.MakeAppWide();
+
             owner.Changed(null);
         }
 
@@ -80,6 +86,8 @@ public class ResourceDictionary : IDictionary<string, object>
 
         Source = value;
         _source = instance;
+        if (_isAppWide)
+            instance.MakeAppWide();
     }
 
     public bool TryGetValue(string key, out object value)
@@ -125,9 +133,38 @@ public class ResourceDictionary : IDictionary<string, object>
         this[style.TargetType.FullName!] = style;
         style.ApplyToDerivedTypes = derived;
 
+        if (_isAppWide)
+            Register(style);
+        else
+            (_waiting ??= new()).Add(style);
+    }
+
+    bool _isAppWide;
+    List<Style> _waiting;
+
+    static void Register(Style style)
+    {
         StylesCollection.Styles.Add(style);
         SkiaControl.InvalidateStylesCache();
     }
+
+    /// <summary>The dictionary became part of the app's resources: its styles without a key reach every control.</summary>
+    internal void MakeAppWide()
+    {
+        if (_isAppWide)
+            return;
+
+        _isAppWide = true;
+        _source?.MakeAppWide();
+        foreach (var dictionary in MergedDictionaries)
+            dictionary.MakeAppWide();
+
+        _waiting?.ForEach(Register);
+        _waiting = null;
+    }
+
+    /// <summary>True when a file merged here holds a style without a key that no control would get.</summary>
+    internal bool HoldsWaitingStyle => _waiting != null || _source?.HoldsWaitingStyle == true || MergedDictionaries.Any(dictionary => dictionary.HoldsWaitingStyle);
 
     /// <summary>The same for the style type XAML makes: the generator looks for this exact type.</summary>
     public void Add(XamlStyle style) => Add((Style)style);

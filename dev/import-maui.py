@@ -85,7 +85,7 @@ PATCHES = {
         # native classes stop the build; an empty method keeps the C# compiler from adding noise
         ("\t\t\tstring accessModifier = \"public\";",
          "\t\t\tvar valid = DrawnValidator.Validate(root, xamlItem.ProjectItem, compilation, sourceProductionContext, xmlnsCache, typeCache);\n\n\t\t\tstring accessModifier = \"public\";"),
-        ("\t\t\t\t\tVisit(root, sgcontext);", "\t\t\t\t\tif (valid)\n\t\t\t\t\t\tVisit(root, sgcontext);"),
+        ("\t\t\t\t\tVisit(root, sgcontext);", "\t\t\t\t\tif (valid)\n\t\t\t\t\t{\n\t\t\t\t\t\tScopedStyles.Apply(root, compilation, xmlnsCache, typeCache);\n\t\t\t\t\t\tVisit(root, sgcontext);\n\t\t\t\t\t}"),
         ("codeWriter.WriteLine(\"#nullable enable\");", "codeWriter.WriteLine(\"#nullable enable\");\n\t\t\tcodeWriter.WriteLine(\"using DrawnUi.Xaml;\");"),
     ],
     # no platform matches in a browser: Default is taken; a desktop target takes its own value first

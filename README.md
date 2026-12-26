@@ -62,8 +62,7 @@ A native MAUI class in XAML stops the build with the file and the line:
 
 - `DUX001`: a native class (`Label`, `Border`, `SkiaMauiEntry`...), as an element, a `TargetType`, an `x:Type` or the owner of an attached property
 - `DUX002`: a type that is in neither the project nor its references
-- `DUX003`: a `Style` without `x:Key` in the resources of a control
-- `DUX004`: `TemplatedParent`, or a `Setter` with `TargetName`
+- `DUX003`: `TemplatedParent`, or a `Setter` with `TargetName`
 
 ## Supported
 
@@ -81,7 +80,9 @@ What wins, as on MAUI: a visual state, then a trigger, then the control's own va
 
 Change colors for the whole app while it runs: use them as `{DynamicResource}` and set the key again, `Application.Current.Resources["Accent"] = color`, or replace a dictionary in `MergedDictionaries`.
 
-Not in the drawn version, the build stops with file and line: `MultiTrigger`, `EventTrigger`, `ControlTemplate`, `AdaptiveTrigger` and the other state triggers of MAUI, and a `Style` without `x:Key` in the resources of a control (put it into the app's resources).
+Not in the drawn version, the build stops with file and line: `MultiTrigger`, `EventTrigger`, `ControlTemplate`, `AdaptiveTrigger` and the other state triggers of MAUI.
+
+A `Style` without `x:Key` in the app's resources reaches every control of its type. In the resources of a control it reaches the controls of its type in that control and below it, written in the same file, templates included. It does not reach into a control with a XAML file of its own, nor controls made in C#: give it a key and name it there, or put it into the app's resources.
 
 `IsVisible`, `InputTransparent` and `IsEnabled` are plain C# properties outside MAUI: bindings and setters reach them through `PlainProperties`. A control with `IsEnabled="False"` takes no input.
 

@@ -44,6 +44,9 @@ public static class PlainProperties
         WithResources.Remove(owner);
         if (resources != null)
         {
+            if (resources.HoldsWaitingStyle)
+                throw new NotSupportedException($"The resources of {owner.GetType().Name} merge a file with a Style without x:Key. Give it a key, write it in the resources themselves or merge the file in the app's resources.");
+
             WithResources.Add(owner, resources);
             if (!ControlsHaveResources)
             {

@@ -13,6 +13,7 @@
     <draw:SkiaLabel x:Name="Resource" Text="{DynamicResource Missing}" TextColor="{DynamicResource Page}" />
     <draw:SkiaLabel x:Name="Styled" Style="{StaticResource Themed}" />
     <draw:SkiaLabel x:Name="StyledOwn" Style="{StaticResource Themed}" Text="own" TextColor="White" />
+    <draw:SkiaLabel x:Name="StyleLast" FontSize="12" Text="own" Style="{StaticResource Enabled}" />
     <draw:SkiaLabel x:Name="StyledChild" Style="{StaticResource ThemedChild}" />
     <draw:SkiaLabel x:Name="States" Style="{StaticResource Stateful}" Text="s" TextColor="White" />
     <draw:SkiaLabel x:Name="StatesTwin" Style="{StaticResource Stateful}" Text="s" TextColor="White" />
@@ -56,6 +57,44 @@
             <x:Double x:Key="Small">9</x:Double>
         </draw:SkiaLayout.Resources>
         <draw:SkiaLabel x:Name="LocalLabel" FontSize="{StaticResource Small}" Text="l" TextColor="{DynamicResource Page}" />
+    </draw:SkiaLayout>
+
+    <draw:SkiaLayout x:Name="Scope">
+        <draw:SkiaLayout.Resources>
+            <DataTemplate x:Key="Cell">
+                <draw:SkiaLabel Text="cell" />
+            </DataTemplate>
+            <Style TargetType="draw:SkiaLabel">
+                <Setter Property="FontSize" Value="31" />
+                <Setter Property="TextColor" Value="{DynamicResource Page}" />
+            </Style>
+            <Style ApplyToDerivedTypes="True" TargetType="{x:Type draw:SkiaShape}">
+                <Setter Property="Opacity" Value="0.7" />
+            </Style>
+        </draw:SkiaLayout.Resources>
+        <draw:SkiaLabel x:Name="Scoped" Text="s" />
+        <draw:SkiaLabel x:Name="ScopedOwn" FontSize="12" Text="s" />
+        <draw:SkiaLabel x:Name="ScopedNamed" Style="{StaticResource Dimmed}" Text="s" />
+        <draw:SkiaRichLabel x:Name="ScopedDerived" Text="s" />
+        <local:TapShape x:Name="ScopedShape" />
+        <draw:SkiaLayout x:Name="ScopedList" ItemTemplate="{StaticResource Cell}" />
+        <draw:SkiaLayout x:Name="ScopedInline">
+            <draw:SkiaLayout.ItemTemplate>
+                <DataTemplate>
+                    <draw:SkiaLabel Text="cell" />
+                </DataTemplate>
+            </draw:SkiaLayout.ItemTemplate>
+        </draw:SkiaLayout>
+        <draw:SkiaLayout>
+            <draw:SkiaLayout.Resources>
+                <ResourceDictionary>
+                    <Style TargetType="draw:SkiaLabel">
+                        <Setter Property="FontSize" Value="41" />
+                    </Style>
+                </ResourceDictionary>
+            </draw:SkiaLayout.Resources>
+            <draw:SkiaLabel x:Name="Nearest" Text="s" />
+        </draw:SkiaLayout>
     </draw:SkiaLayout>
 
     <draw:SkiaLayout x:Name="Panel" Tag="panel">

@@ -141,6 +141,12 @@ public partial class Live : SkiaLayout
         nameof(Second) => Second,
         nameof(Context) => Context,
         nameof(Dim) => Dim,
+        nameof(StyleLast) => StyleLast,
+        nameof(Scoped) => Scoped,
+        nameof(ScopedOwn) => ScopedOwn,
+        nameof(ScopedNamed) => ScopedNamed,
+        nameof(ScopedDerived) => ScopedDerived,
+        nameof(Nearest) => Nearest,
         nameof(Inline) => Inline,
         nameof(DimChild) => DimChild,
         nameof(LocalLabel) => LocalLabel,
@@ -148,6 +154,10 @@ public partial class Live : SkiaLayout
     };
 
     public SkiaLayout Inner => Panel;
+
+    public SkiaShape Shape => ScopedShape;
+
+    public SkiaLayout[] Lists => [ScopedList, ScopedInline];
 
     public SkiaLayout WithResources => Local;
 }
@@ -269,6 +279,18 @@ static class Program
         live.WithResources.RemoveSubView(moved);
         live.AddSubView(moved);
         Check("moved out, the app's resource", moved.TextColor, Colors.Orange);
+
+        Check("style without a key in a control", live["Scoped"].FontSize, 31.0);
+        Check("its dynamic resource", live["Scoped"].TextColor, Colors.Orange);
+        Check("own value beats it", live["ScopedOwn"].FontSize, 12.0);
+        Check("a named style replaces it", live["ScopedNamed"].FontSize == 31.0, false);
+        Check("derived type left out", live["ScopedDerived"].FontSize == 31.0, false);
+        Check("derived type asked for", live.Shape.Opacity, 0.7);
+        Check("the nearest wins", live["Nearest"].FontSize, 41.0);
+        Check("own value beats a style written after it", live["StyleLast"].FontSize, 12.0);
+        Check("nothing leaks out", live["Theme"].FontSize == 31.0, false);
+        foreach (var list in live.Lists)
+            Check("in a template", ((SkiaLabel)list.ItemTemplate.CreateContent()).FontSize, 31.0);
 
         var dim = live["Dim"];
         var dimChild = live["DimChild"];

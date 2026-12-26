@@ -61,6 +61,7 @@ public class Application : BindableObject
     public Application()
     {
         Current = this;
+        _resources.MakeAppWide();
         Windows = [new Window(this)];
     }
 
@@ -74,6 +75,7 @@ public class Application : BindableObject
         set
         {
             _resources = value;
+            value?.MakeAppWide();
             DynamicResource.Changed(null);
         }
     }

@@ -29,16 +29,8 @@ class DrawnValidator : IXamlNodeVisitor
 		DiagnosticSeverity.Error,
 		true);
 
-	static readonly DiagnosticDescriptor KeylessStyle = new(
-		"DUX003",
-		"Style without a key in the resources of a control",
-		"A '{0}' without x:Key belongs in the resources of the app: there it reaches every control of its type. Give it an x:Key here.",
-		"DrawnUi.Xaml",
-		DiagnosticSeverity.Error,
-		true);
-
 	static readonly DiagnosticDescriptor NotDrawn = new(
-		"DUX004",
+		"DUX003",
 		"Not supported in drawn XAML",
 		"'{0}' is not supported in drawn XAML",
 		"DrawnUi.Xaml",
@@ -99,34 +91,8 @@ class DrawnValidator : IXamlNodeVisitor
 			if (dot > 0 && !string.IsNullOrEmpty(property.Key.NamespaceURI))
 				Check(new XmlType(property.Key.NamespaceURI, property.Key.LocalName!.Substring(0, dot), null), (IXmlLineInfo)property.Value, true);
 
-			if (property.Key.LocalName == "Resources" && node.XmlType.Name != "Application")
-				CheckResources(property.Value);
-
 			if (property.Key.LocalName == "TargetType" && property.Value is ValueNode { Value: string typeName } value)
 				CheckName(typeName, value);
-		}
-	}
-
-	/// <summary>Reports the styles without a key among the resources of a drawn control.</summary>
-	void CheckResources(INode resources)
-	{
-		if (resources is ListNode list)
-		{
-			foreach (var item in list.CollectionItems)
-				CheckResources(item);
-		}
-		else if (resources is ElementNode { XmlType.Name: "Style" } style)
-		{
-			if (!style.Properties.ContainsKey(XmlName.xKey))
-				Report(KeylessStyle, style, "Style");
-		}
-		else if (resources is ElementNode { XmlType.Name: "ResourceDictionary" } dictionary)
-		{
-			foreach (var item in dictionary.CollectionItems)
-				CheckResources(item);
-
-			if (dictionary.Properties.TryGetValue("MergedDictionaries", out var merged))
-				CheckResources(merged);
 		}
 	}
 

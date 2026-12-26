@@ -136,7 +136,10 @@ $$"""
 """);
 					}
 					if (valid)
+					{
+						ScopedStyles.Apply(root, compilation, xmlnsCache, typeCache);
 						Visit(root, sgcontext);
+					}
 
 					foreach (var localMethod in sgcontext.LocalMethods)
 					{
