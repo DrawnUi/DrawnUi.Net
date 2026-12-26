@@ -12,6 +12,8 @@
         <!-- a plain exe: no MSIX package, the Windows App SDK files ship beside it -->
         <WindowsPackageType>None</WindowsPackageType>
         <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <!-- "dotnet publish" copies the compiled XAML index of the app (.pri) too: without it a published app stops at start -->
+        <EnableMsixTooling>true</EnableMsixTooling>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
         <RootNamespace>MapsDemo</RootNamespace>

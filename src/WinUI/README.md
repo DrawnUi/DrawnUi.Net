@@ -74,7 +74,12 @@ The element fills the place its parent gives it. Inside a `StackPanel` or a `Scr
 place has no end, set `Height` (or `Width`).
 
 An app without a package (`WindowsPackageType` = `None`) runs from a plain exe; with
-`WindowsAppSDKSelfContained` = `true` the Windows App SDK files ship beside it.
+`WindowsAppSDKSelfContained` = `true` the Windows App SDK files ship beside it. Add `EnableMsixTooling` = `true`,
+so that `dotnet publish` copies the app's compiled XAML index (`.pri`) as well:
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true
+```
 
 ## Element properties
 
