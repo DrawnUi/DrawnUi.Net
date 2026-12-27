@@ -4,6 +4,9 @@ using System.Windows.Input;
 
 namespace DrawnUi.Controls
 {
+    /// <summary>
+    /// Slides a panel in from an edge of the screen.
+    /// </summary>
     [ContentProperty("Content")]
     public class SkiaDrawer : SnappingLayout, IVisibilityAware
     {
@@ -222,6 +225,9 @@ namespace DrawnUi.Controls
             typeof(SkiaDrawer),
             DrawerDirection.FromBottom, propertyChanged: NeedApplyOptions);
 
+        /// <summary>
+        /// Chooses the edge from which the drawer opens. Default is FromBottom.
+        /// </summary>
         public DrawerDirection Direction
         {
             get { return (DrawerDirection)GetValue(DirectionProperty); }
@@ -243,6 +249,9 @@ namespace DrawnUi.Controls
                 }
             });
 
+        /// <summary>
+        /// Opens or closes the drawer and reports its current state. Default is false.
+        /// </summary>
         public bool IsOpen
         {
             get { return (bool)GetValue(IsOpenProperty); }
@@ -263,6 +272,9 @@ namespace DrawnUi.Controls
             }
         }
 
+        /// <summary>
+        /// Holds the panel that moves in and out of view.
+        /// </summary>
         public SkiaControl Content
         {
             get { return (SkiaControl)GetValue(ContentProperty); }

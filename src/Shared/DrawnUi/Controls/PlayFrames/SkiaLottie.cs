@@ -15,6 +15,9 @@ using Animation = SkiaSharp.Skottie.Animation;
 
 namespace DrawnUi.Controls;
 
+/// <summary>
+/// Plays a Lottie animation on the canvas.
+/// </summary>
 public class SkiaLottie : AnimatedFramesRenderer
 {
     public SkiaLottie()

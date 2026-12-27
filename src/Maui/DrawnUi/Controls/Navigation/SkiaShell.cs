@@ -22,7 +22,7 @@ namespace DrawnUi.Controls
        */
 
     /// <summary>
-    /// A Canvas with Navigation capabilities
+    /// Hosts navigation inside a MAUI page: pages, modals, popups and toasts above the root layout.
     /// </summary>
     public partial class SkiaShell : BasePageReloadable, IDisposable
     {
@@ -208,6 +208,9 @@ namespace DrawnUi.Controls
             OnLayoutInvalidated();
         }
 
+        /// <summary>
+        /// Hosts the root screen and the layers above it.
+        /// </summary>
         public SkiaControl ShellLayout { get; set; }
 
         /// <summary>
@@ -531,6 +534,9 @@ namespace DrawnUi.Controls
 
         public static IHandleGoBack OnShellGoBack { get; set; }
 
+        /// <summary>
+        /// Closes the topmost popup, modal or page. Returns true when the shell handles Back.
+        /// </summary>
         public virtual bool GoBack(bool animate)
         {
             bool ret = false;
@@ -995,6 +1001,9 @@ namespace DrawnUi.Controls
             }
         }
 
+        /// <summary>
+        /// Opens a modal page above the current screen.
+        /// </summary>
         public virtual async Task PushModalAsync(string registered,
             bool useGestures,
             bool animated = true,
@@ -1771,6 +1780,9 @@ namespace DrawnUi.Controls
             OnToastsStackChanged(Toasts.NavigationStack.Count);
         }
 
+        /// <summary>
+        /// Shows a temporary message without navigating away.
+        /// </summary>
         public void ShowToast(SkiaControl content, int msShowTime = 4000)
         {
             Task.Run(async () =>
@@ -1857,6 +1869,9 @@ namespace DrawnUi.Controls
             await LockLayers.WaitAsync();
         }
 
+        /// <summary>
+        /// Shows a temporary message without navigating away.
+        /// </summary>
         public virtual void ShowToast(string text,
             int msShowTime = 4000)
         {
@@ -2355,6 +2370,9 @@ namespace DrawnUi.Controls
             }
         }
 
+        /// <summary>
+        /// Navigates to a route. Register its destination before using the route.
+        /// </summary>
         public virtual async Task GoToAsync(ShellNavigationState state)
         {
             await GoToAsync(state, this.Canvas.WasRendered);
@@ -2513,6 +2531,9 @@ namespace DrawnUi.Controls
             public List<ShellStackChild> Nodes { get; set; }
         }
 
+        /// <summary>
+        /// Tracks the current navigation path.
+        /// </summary>
         public ShellCurrentRoute CurrentRoute { get; protected set; } = new() { Nodes = new() };
 
         /// <summary>

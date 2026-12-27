@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace DrawnUi.Draw;
  
+/// <summary>
+/// Lets the user choose a value along a track. Set End for a single thumb or enable a second thumb to select a range.
+/// </summary>
 public class SkiaSlider : SkiaLayout
 {
     /// <summary>Default role for every instance (React parity). Set to null to make the control opt-in again.</summary>
@@ -1363,6 +1366,9 @@ public class SkiaSlider : SkiaLayout
     public static readonly BindableProperty EnableRangeProperty =
         BindableProperty.Create(nameof(EnableRange), typeof(bool), typeof(SkiaSlider), false);
 
+    /// <summary>
+    /// Adds a second thumb for choosing a lower bound. Default is false.
+    /// </summary>
     public bool EnableRange
     {
         get { return (bool)GetValue(EnableRangeProperty); }
@@ -1376,7 +1382,7 @@ public class SkiaSlider : SkiaLayout
         true, propertyChanged: OnInputStateChanged);
 
     /// <summary>
-    /// Can be open/closed by gestures along with code-behind, default is true
+    /// Set to false to ignore dragging, taps and keys on the slider. Code can still change it. Default is true.
     /// </summary>
     public bool RespondsToGestures
     {
@@ -1396,6 +1402,9 @@ public class SkiaSlider : SkiaLayout
     public static readonly BindableProperty MinProperty =
         BindableProperty.Create(nameof(Min), typeof(double), typeof(SkiaSlider), 0.0); //, BindingMode.TwoWay
 
+    /// <summary>
+    /// Sets the lowest value the user can select. Default is 0.
+    /// </summary>
     public double Min
     {
         get { return (double)GetValue(MinProperty); }
@@ -1405,6 +1414,9 @@ public class SkiaSlider : SkiaLayout
     public static readonly BindableProperty MaxProperty =
         BindableProperty.Create(nameof(Max), typeof(double), typeof(SkiaSlider), 100.0);
 
+    /// <summary>
+    /// Sets the highest value the user can select. Default is 100.
+    /// </summary>
     public double Max
     {
         get { return (double)GetValue(MaxProperty); }
@@ -1417,7 +1429,7 @@ public class SkiaSlider : SkiaLayout
             coerceValue: CoerceValue);
 
     /// <summary>
-    /// Enabled for ranged
+    /// Holds the lower end of the range when EnableRange is true.
     /// </summary>
     public double Start
     {
@@ -1461,7 +1473,7 @@ public class SkiaSlider : SkiaLayout
         coerceValue: CoerceValue);
 
     /// <summary>
-    /// For non-ranged this is your main value
+    /// Holds the selected value, or the upper end of the range when EnableRange is true.
     /// </summary>
     public double End
     {
@@ -1498,6 +1510,9 @@ public class SkiaSlider : SkiaLayout
     public static readonly BindableProperty StepProperty =
         BindableProperty.Create(nameof(Step), typeof(double), typeof(SkiaSlider), 1.0); //, BindingMode.TwoWay
 
+    /// <summary>
+    /// Sets the increment between selectable values. Default is 1.
+    /// </summary>
     public double Step
     {
         get { return (double)GetValue(StepProperty); }
@@ -2055,6 +2070,9 @@ public class SkiaSlider : SkiaLayout
 
 
 /*
+/// <summary>
+/// Lets the user choose a value along a track. Set End for a single thumb or enable a second thumb to select a range.
+/// </summary>
 public class SkiaSlider : SkiaRangeBase
   {
       #region DEFAULT CONTENT
@@ -2756,6 +2774,9 @@ public class SkiaSlider : SkiaRangeBase
       public static readonly BindableProperty EnableRangeProperty =
           BindableProperty.Create(nameof(EnableRange), typeof(bool), typeof(SkiaSlider), false);
 
+      /// <summary>
+      /// Adds a second thumb for choosing a lower bound. Default is false.
+      /// </summary>
       public bool EnableRange
       {
           get { return (bool)GetValue(EnableRangeProperty); }
@@ -2769,7 +2790,7 @@ public class SkiaSlider : SkiaRangeBase
           true);
 
       /// <summary>
-      /// Can be open/closed by gestures along with code-behind, default is true
+      /// Set to false to ignore dragging, taps and keys on the slider. Code can still change it. Default is true.
       /// </summary>
       public bool RespondsToGestures
       {
@@ -2794,7 +2815,7 @@ public class SkiaSlider : SkiaRangeBase
               coerceValue: CoerceValue);
 
       /// <summary>
-      /// Enabled for ranged
+      /// Holds the lower end of the range when EnableRange is true.
       /// </summary>
       public double Start
       {
@@ -2838,7 +2859,7 @@ public class SkiaSlider : SkiaRangeBase
           coerceValue: CoerceValue);
 
       /// <summary>
-      /// For non-ranged this is your main value
+      /// Holds the selected value, or the upper end of the range when EnableRange is true.
       /// </summary>
       public double End
       {

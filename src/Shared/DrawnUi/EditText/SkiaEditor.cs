@@ -2132,6 +2132,9 @@ namespace DrawnUi.Draw
             SkiaEditorKeyboard.Default,
             propertyChanged: (b, o, n) => { if (b is SkiaEditor e && e.IsFocused) e.ApplyKeyboardType(); });
 
+        /// <summary>
+        /// Requests a keyboard suited to the input, such as an email address. Default is Default.
+        /// </summary>
         public SkiaEditorKeyboard KeyboardType
         {
             get { return (SkiaEditorKeyboard)GetValue(KeyboardTypeProperty); }
@@ -2152,6 +2155,9 @@ namespace DrawnUi.Draw
                 }
             });
 
+        /// <summary>
+        /// Masks the characters on screen. Default is false.
+        /// </summary>
         public bool IsPassword
         {
             get { return (bool)GetValue(IsPasswordProperty); }
@@ -2185,6 +2191,9 @@ namespace DrawnUi.Draw
             typeof(SkiaEditor),
             null);
 
+        /// <summary>
+        /// Passes the entered text to the command when the user submits the field.
+        /// </summary>
         public ICommand CommandOnSubmit
         {
             get { return (ICommand)GetValue(CommandOnSubmitProperty); }
@@ -2332,6 +2341,9 @@ namespace DrawnUi.Draw
             propertyChanged: OnControlTextChanged);
 
 
+        /// <summary>
+        /// Gets or sets the current input.
+        /// </summary>
         public string Text
         {
             get { return (string)GetValue(TextProperty); }
@@ -2406,6 +2418,9 @@ namespace DrawnUi.Draw
             typeof(double), typeof(SkiaEditor), 12.0,
             propertyChanged: OnNeedUpdateText);
 
+        /// <summary>
+        /// Sets the size of the entered text. Default is 12.
+        /// </summary>
         public double FontSize
         {
             get { return (double)GetValue(FontSizeProperty); }
@@ -2464,6 +2479,9 @@ namespace DrawnUi.Draw
             nameof(TextColor), typeof(Color), typeof(SkiaEditor),
             Colors.Black,
             propertyChanged: OnNeedUpdateText);
+        /// <summary>
+        /// Sets the input color. Choose a lighter color on dark backgrounds. Default is Black.
+        /// </summary>
         public Color TextColor
         {
             get { return (Color)GetValue(TextColorProperty); }
@@ -2567,6 +2585,9 @@ namespace DrawnUi.Draw
             null,
             propertyChanged: OnPlaceholderChanged);
 
+        /// <summary>
+        /// Shows a hint while the field is empty.
+        /// </summary>
         public string PlaceholderText
         {
             get => (string)GetValue(PlaceholderTextProperty);
@@ -2580,6 +2601,9 @@ namespace DrawnUi.Draw
             Colors.Gray,
             propertyChanged: OnPlaceholderChanged);
 
+        /// <summary>
+        /// Sets the color of the hint while the field is empty. Default is Gray.
+        /// </summary>
         public Color PlaceholderColor
         {
             get => (Color)GetValue(PlaceholderColorProperty);
@@ -2617,6 +2641,9 @@ namespace DrawnUi.Draw
 
         public static readonly BindableProperty MaxLinesProperty = BindableProperty.Create(nameof(MaxLines),
             typeof(int), typeof(SkiaEditor), 1, propertyChanged: OnMaxLinesChanged);
+        /// <summary>
+        /// Limits the number of lines in the editor. Default is 1.
+        /// </summary>
         public int MaxLines
         {
             get { return (int)GetValue(MaxLinesProperty); }

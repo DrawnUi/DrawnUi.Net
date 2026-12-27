@@ -10,6 +10,9 @@ using Svg.Skia;
 
 namespace DrawnUi.Draw
 {
+    /// <summary>
+    /// Draws vector artwork from SVG markup or a file. Use SvgString for a small inline icon.
+    /// </summary>
     [ContentProperty("SvgString")]
     public class SkiaSvg : SkiaControl
     {
@@ -18,6 +21,9 @@ namespace DrawnUi.Draw
             Colors.Transparent,
             propertyChanged: NeedDraw);
 
+        /// <summary>
+        /// Applies a tint to the artwork. Default is Transparent.
+        /// </summary>
         public Color TintColor
         {
             get { return (Color)GetValue(TintColorProperty); }
@@ -114,6 +120,9 @@ namespace DrawnUi.Draw
             TransformAspect.AspectFitFill,
             propertyChanged: NeedDraw);
 
+        /// <summary>
+        /// Controls how the artwork fits inside the available space. Default is AspectFitFill.
+        /// </summary>
         public TransformAspect Aspect
         {
             get { return (TransformAspect)GetValue(AspectProperty); }
@@ -189,6 +198,9 @@ namespace DrawnUi.Draw
             BindingMode.OneWay,
             propertyChanged: NeedUpdateIcon);
 
+        /// <summary>
+        /// Supplies SVG markup directly without loading a file.
+        /// </summary>
         public string SvgString
         {
             get { return (string)GetValue(SvgStringProperty); }
@@ -531,6 +543,9 @@ namespace DrawnUi.Draw
             string.Empty,
             propertyChanged: ApplySourceProperty);
 
+        /// <summary>
+        /// Identifies the SVG file to load instead of inline markup.
+        /// </summary>
         public string Source
         {
             get { return (string)GetValue(SourceProperty); }
@@ -842,6 +857,9 @@ namespace DrawnUi.Draw
             typeof(SkiaSvg), 1.0,
             propertyChanged: NeedDraw);
 
+        /// <summary>
+        /// Scales the artwork relative to its fitted size. Default is 1.
+        /// </summary>
         public double Zoom
         {
             get { return (double)GetValue(ZoomProperty); }

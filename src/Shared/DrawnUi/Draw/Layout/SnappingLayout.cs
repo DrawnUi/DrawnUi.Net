@@ -402,7 +402,7 @@ public class SnappingLayout : SkiaLayout
         true, propertyChanged: OnInputStateChanged);
 
     /// <summary>
-    /// Can be open/closed by gestures along with code-behind, default is true
+    /// Set to false to ignore dragging. Code can still move the content. Default is true.
     /// </summary>
     public bool RespondsToGestures
     {
