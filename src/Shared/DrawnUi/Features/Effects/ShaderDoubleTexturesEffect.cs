@@ -54,6 +54,12 @@ public class ShaderDoubleTexturesEffect : SkiaShaderEffect
     {
         var secondaryTexture = GetSecondaryTexture();
 
+        // both controls span the effect's control: the pixel at their own top-left corner is texture coordinate 0,0
+        if (primaryTexture != null && ControlFrom != null)
+            primaryTexture = FromTopLeft(primaryTexture, CacheInset(ControlFrom));
+        if (secondaryTexture != null && ControlTo != null)
+            secondaryTexture = FromTopLeft(secondaryTexture, _insetTo);
+
         if (primaryTexture != null && secondaryTexture != null)
         {
             return new SKRuntimeEffectChildren(CompiledShader)
@@ -88,7 +94,11 @@ public class ShaderDoubleTexturesEffect : SkiaShaderEffect
         {
             //that control spans the effect's control (a subclass may render into a part of it): its texture is placed
             //where that control is drawn now
-            return CacheAt(_controlFrom, ControlAreaOr(destination));
+            var area = ControlAreaOr(destination);
+            var texture = CacheAt(_controlFrom, area);
+            return texture.IsValid
+                ? new CachedTexture(texture.Image, SKRect.Create(area.Left, area.Top, texture.Bounds.Width, texture.Bounds.Height))
+                : texture;
         }
 
         if (PrimarySource != null)
@@ -103,6 +113,18 @@ public class ShaderDoubleTexturesEffect : SkiaShaderEffect
 
         return base.GetPrimaryTexture(ctx, destination);
     }
+
+    /// <summary>
+    /// Where the control's top-left corner is in its image cache: a cache holding shadows is larger than the control and
+    /// starts above and left of it.
+    /// </summary>
+    private static SKPoint CacheInset(SkiaControl control) =>
+        control?.RenderObject is { Picture: null } cache
+            ? new SKPoint(cache.RecordingArea.Left - cache.Bounds.Left, cache.RecordingArea.Top - cache.Bounds.Top)
+            : SKPoint.Empty;
+
+    private static SKShader FromTopLeft(SKShader texture, SKPoint inset) =>
+        inset == SKPoint.Empty ? texture : texture.WithLocalMatrix(SKMatrix.CreateTranslation(-inset.X, -inset.Y));
 
     #region FromControl
 
@@ -442,6 +464,8 @@ public class ShaderDoubleTexturesEffect : SkiaShaderEffect
 
     protected SkiaControl AssignedControlTo;
 
+    private SKPoint _insetTo;
+
     protected virtual void ImportCacheTo()
     {
         if (AssignedControlTo?.RenderObject?.Image == null || !ParentReady())
@@ -449,6 +473,7 @@ public class ShaderDoubleTexturesEffect : SkiaShaderEffect
 
         //Debug.WriteLine($"ImportCacheTo {_controlTo.BindingContext}");
 
+        _insetTo = CacheInset(AssignedControlTo);
         CompileSecondaryTexture(AssignedControlTo.RenderObject.Image);
     }
 

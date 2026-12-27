@@ -77,6 +77,62 @@ public class ShaderCarouselStaticSlidesTests
         return new LoadedImageSource(bitmap);
     }
 
+    // A shader that paints blue wherever its coordinates leave the slide, as the cube transition paints its background.
+    const string Bounded = """
+    half4 main(float2 coord) {
+        float2 uv = (coord - iOffset) / iResolution;
+        if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0)
+            return half4(0.0, 0.0, 1.0, 1.0);
+        float2 up = float2(uv.x, 1.0 - uv.y);
+        return progress > 0.0 ? getToColor(up) : getFromColor(up);
+    }
+    """;
+
+    [Fact]
+    public void A_slide_whose_cache_holds_a_shadow_fills_the_carousel_to_its_edges()
+    {
+        using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);
+        var carousel = new SkiaShaderCarousel
+        {
+            WidthRequest = 200,
+            HeightRequest = 100,
+            HorizontalOptions = LayoutOptions.Center,
+            VerticalOptions = LayoutOptions.Center,
+            TransitionShaderCode = Bounded,
+            Children = Enumerable.Range(0, 2).Select(_ => (SkiaControl)new SkiaLayer
+            {
+                VerticalOptions = LayoutOptions.Fill,
+                UseCache = SkiaCacheType.Image,
+                BackgroundColor = Colors.Red,
+                Children =
+                {
+                    // a 10 px green mark in the slide's top-left corner
+                    new SkiaShape { WidthRequest = 10, HeightRequest = 10, BackgroundColor = Colors.Lime },
+                    new SkiaLabel("Slide") { DropShadowColor = Colors.Black, DropShadowSize = 8, HorizontalOptions = LayoutOptions.Center },
+                },
+            }).ToList(),
+        };
+        host.Canvas.Content = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = { carousel } };
+        host.AdvanceFrames(20);
+
+        var slide = carousel.TransitionEffect.ControlFrom;
+        Assert.True(slide.RenderObject.Bounds.Width > slide.DrawingRect.Width, "the case needs a cache larger than the slide");
+
+        foreach (var progress in new[] { 0.0, 1.0 }) // the slide shown, then the slide it goes to
+        {
+            carousel.TransitionEffect.Progress = progress;
+            carousel.TransitionEffect.Update();
+            host.AdvanceFrames(1);
+            using var image = host.Snapshot();
+            using var bitmap = SKBitmap.FromImage(image);
+            Near(new SKColor(0, 255, 0), bitmap.GetPixel(102, 102));
+            Near(new SKColor(0, 255, 0), bitmap.GetPixel(107, 107));
+            Near(new SKColor(255, 0, 0), bitmap.GetPixel(113, 113));
+            Near(new SKColor(255, 0, 0), bitmap.GetPixel(298, 150));
+            Near(new SKColor(255, 0, 0), bitmap.GetPixel(120, 198));
+        }
+    }
+
     static SKColor Middle(HeadlessCanvasHost host)
     {
         using var image = host.Snapshot();
