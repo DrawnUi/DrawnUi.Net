@@ -94,6 +94,7 @@ public static class MainPage
 
                 new SkiaButton("Tap me")
                     {
+                        FontFamily = "FontText",
                         UseCache = SkiaCacheType.Image,
                         BackgroundColor = Color.Parse("#4C8DFF"),
                         TextColor = Colors.White,
