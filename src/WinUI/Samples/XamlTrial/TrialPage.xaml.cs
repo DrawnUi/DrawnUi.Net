@@ -47,6 +47,7 @@ public sealed partial class TrialPage : UserControl
             Say($"content {Drawn.Content?.GetType().Name}, card {Card.DrawingRect}, options {Card.HorizontalOptions.Alignment}, padding {Card.Padding.Left}/{Card.Padding.Top}, corner {Card.CornerRadius.TopLeft}, color {Card.BackgroundColor.ToHex()}, text color {CardText.TextColor.ToHex()}, switch {Switch.IsToggled}");
             Say($"bound '{Bound.Text}' size {Bound.FontSize}");
             Say($"grid {Cells.DrawingRect}, second cell {Second.DrawingRect}, photo loaded {Photo.LoadedSource != null}");
+            Say($"rows {Rows.DrawingRect}, cells {string.Join(", ", PersonCell.Bound)}");
             Model.Title = "Changed in the model";
             await Task.Delay(300);
             Say($"bound after change '{Bound.Text}'");

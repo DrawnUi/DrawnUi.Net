@@ -1,6 +1,7 @@
 <UserControl x:Class="XamlTrial.TrialPage"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:XamlTrial"
         xmlns:drawn="using:DrawnUi.WinUI"
         xmlns:draw="using:DrawnUi.Draw">
 
@@ -37,6 +38,12 @@
 
                     <draw:SkiaImage x:Name="Photo" Source="images/baboon.jpg" Aspect="AspectCover" WidthRequest="160" HeightRequest="100" />
 
+
+                    <draw:SkiaStack x:Name="Rows" ItemsSource="{x:Bind Model.Items}" Spacing="6" HorizontalOptions="Fill">
+                        <draw:SkiaStack.ItemTemplate>
+                            <drawn:CellTemplate Cell="local:PersonCell" />
+                        </draw:SkiaStack.ItemTemplate>
+                    </draw:SkiaStack>
 
                 </draw:SkiaStack>
             </draw:SkiaScroll>
