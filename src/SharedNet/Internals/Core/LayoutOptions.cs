@@ -5,7 +5,7 @@ using System.Reflection;
 namespace DrawnUi.Views
 {
     [System.ComponentModel.TypeConverter(typeof(LayoutOptionsConverter))]
-    public struct LayoutOptions 
+    public partial struct LayoutOptions
     {
         private int _flags;
 

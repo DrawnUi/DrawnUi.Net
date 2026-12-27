@@ -4,7 +4,7 @@ using DrawnUi.Infrastructure.Xaml;
 namespace DrawnUi.Draw;
 
 [TypeConverter(typeof(FrameworkImageSourceConverter))]
-public abstract class ImageSource
+public abstract partial class ImageSource
 {
     public virtual bool IsEmpty => false;
 

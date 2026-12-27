@@ -1,0 +1,8 @@
+<Window x:Class="XamlTrial.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:XamlTrial"
+        Title="WinUI XAML trial">
+
+    <local:TrialPage />
+</Window>

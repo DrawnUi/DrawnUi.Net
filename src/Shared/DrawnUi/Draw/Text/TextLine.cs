@@ -134,4 +134,14 @@ public class TextLine
 /// Visual box of one UTF-16 code unit in a line with right-to-left text: left X relative to the line, advance (a
 /// cluster's advance on its first code unit, 0 on the rest) and direction.
 /// </summary>
-public readonly record struct LineCaret(float Left, float Advance, bool RightToLeft);
+public readonly record struct LineCaret(float Left, float Advance, bool RightToLeft)
+{
+    /// <summary>Left edge of the character.</summary>
+    public float Left { get; } = Left;
+
+    /// <summary>Width of the character.</summary>
+    public float Advance { get; } = Advance;
+
+    /// <summary>True when the character belongs to a right-to-left run.</summary>
+    public bool RightToLeft { get; } = RightToLeft;
+}
