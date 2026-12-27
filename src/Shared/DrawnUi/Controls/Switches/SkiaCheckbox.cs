@@ -1,6 +1,7 @@
 ﻿namespace DrawnUi.Draw;
 
 /// <summary>
+/// Lets the user select an independent option. Read IsToggled for the current state.
 /// Switch-like control, can include any content inside. Either use the default content
 /// or include any content inside, and properties will by applied by convention to a SkiaShape with Tag `Frame`, SkiaShape with Tag `Thumb`. At the same time you can override ApplyProperties() and apply them to your content yourself.
 /// </summary>
@@ -430,6 +431,9 @@ public class SkiaCheckbox : SkiaToggle
         typeof(SkiaToggle),
         Colors.Red, propertyChanged: NeedUpdateProperties);
 
+    /// <summary>
+    /// Sets the color of the check mark. The default depends on ControlStyle.
+    /// </summary>
     public Color ColorCheckOn
     {
         get { return (Color)GetValue(ColorCheckOnProperty); }

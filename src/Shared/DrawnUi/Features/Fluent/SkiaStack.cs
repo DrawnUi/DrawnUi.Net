@@ -1,7 +1,7 @@
 ﻿namespace DrawnUi.Draw;
 
 /// <summary>
-/// Vertical stack, like MAUI VerticalStackLayout
+/// Arranges controls from top to bottom, like a MAUI VerticalStackLayout. Fills the available width by default.
 /// </summary>
 public partial class SkiaStack : SkiaLayout
 {

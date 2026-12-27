@@ -10,6 +10,7 @@ public class SkiaMarkdownLabel : SkiaRichLabel
 }
 
 /// <summary>
+/// Formats text with Markdown: headings, emphasis, lists, code and links inside a single label.
 /// Will internally create spans from markdown.
 /// Spans property must not be set directly.
 /// </summary>
@@ -399,6 +400,9 @@ public partial class SkiaRichLabel : SkiaLabel
         typeof(SkiaRichLabel),
         null);
 
+    /// <summary>
+    /// Runs when the user taps a link. The link's address is passed to the command.
+    /// </summary>
     public ICommand CommandLinkTapped
     {
         get { return (ICommand)GetValue(CommandLinkTappedProperty); }
@@ -444,6 +448,9 @@ public partial class SkiaRichLabel : SkiaLabel
         ColorLink,
         propertyChanged: NeedUpdateFont);
 
+    /// <summary>
+    /// Sets the color of linked text.
+    /// </summary>
     public Color LinkColor
     {
         get { return (Color)GetValue(LinkColorProperty); }
@@ -535,6 +542,9 @@ public partial class SkiaRichLabel : SkiaLabel
         true,
         propertyChanged: NeedUpdateFont);
 
+    /// <summary>
+    /// Draws a line under links. Default is true.
+    /// </summary>
     public bool UnderlineLink
     {
         get { return (bool)GetValue(UnderlineLinkProperty); }

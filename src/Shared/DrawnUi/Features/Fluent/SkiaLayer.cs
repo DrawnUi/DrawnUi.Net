@@ -1,7 +1,7 @@
 ﻿namespace DrawnUi.Draw
 {
     /// <summary>
-    /// Absolute layout like MAUI Grid with just one column and row
+    /// Overlays controls in the same area, like a MAUI Grid with one cell. Fills the available width by default.
     /// </summary>
     public class SkiaLayer : SkiaLayout
     {

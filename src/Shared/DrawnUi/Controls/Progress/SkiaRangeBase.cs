@@ -31,6 +31,9 @@ public abstract class SkiaRangeBase : SkiaLayout
     public static readonly BindableProperty MinProperty =
         BindableProperty.Create(nameof(Min), typeof(double), typeof(SkiaRangeBase), 0.0);
 
+    /// <summary>
+    /// Sets the value that represents an empty track. Default is 0.
+    /// </summary>
     public double Min
     {
         get { return (double)GetValue(MinProperty); }
@@ -40,6 +43,9 @@ public abstract class SkiaRangeBase : SkiaLayout
     public static readonly BindableProperty MaxProperty =
         BindableProperty.Create(nameof(Max), typeof(double), typeof(SkiaRangeBase), 100.0);
 
+    /// <summary>
+    /// Sets the value that represents a full track. Default is 100.
+    /// </summary>
     public double Max
     {
         get { return (double)GetValue(MaxProperty); }
