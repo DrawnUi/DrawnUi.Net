@@ -182,6 +182,45 @@ public class KeyboardFollowCanvasTests
         }
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WindowShrinksForTheKeyboard_FocusedFieldIsBroughtIn(bool keyboardFirst)
+    {
+        // Android's AdjustResize: the window ends where the keyboard starts, nothing of the canvas is covered
+        var (host, scroll, _, second) = Form(auto: true);
+        using var _ = host;
+        try
+        {
+            second.IsFocused = true;
+            Settle(host);
+
+            if (keyboardFirst)
+            {
+                Keyboard(500);
+                Settle(host);
+            }
+
+            ((PageCanvas)host.Canvas).BottomOnScreen = 500;
+            host.Resize(400, 500);
+            Settle(host);
+            Keyboard(500);
+            Settle(host);
+
+            _out.WriteLine($"bottom {Bottom(second)}, covered {host.Canvas.KeyboardCovered}");
+            Assert.InRange(Bottom(second), 44, 486);
+            Assert.Equal(0, host.Canvas.KeyboardCovered, 1);
+
+            Keyboard(double.NaN);
+            Settle(host);
+            Assert.Null(scroll.AdaptToKeyboardFor);
+        }
+        finally
+        {
+            Keyboard(double.NaN);
+        }
+    }
+
     [Fact]
     public void ScrollWithoutTheSetting_IsLeftAlone()
     {
