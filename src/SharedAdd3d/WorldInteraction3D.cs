@@ -52,6 +52,10 @@ public sealed unsafe partial class World3DGl
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_glass_v1(ulong id, uint index, uint on);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_transform_v1(ulong id, uint index, Matrix4x4* result);
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
@@ -80,6 +84,18 @@ public sealed unsafe partial class World3DGl
             throw new InvalidOperationException("The clip player's world is not live on this thread.");
 
         return state;
+    }
+
+    /// <summary>Thin glass, for windows and lamp covers: the alpha of the material's color and base map
+    /// dims only the tint and what is seen through. Sun and lamp highlights, sky reflection
+    /// (SetSurface reflection) and clear coat keep full strength, stronger at grazing angles. The
+    /// tint's alpha still fades the whole pane. One blended draw, no refraction. Call after
+    /// SetSurface. ImportGlb sets it for KHR_materials_transmission.</summary>
+    public void SetGlass(int index, bool on = true)
+    {
+        Check();
+        if (index < 0 || dui_world_glass_v1(_id, (uint)index, on ? 1u : 0u) == 0)
+            throw new ArgumentException("Expected a drawn slot.", nameof(index));
     }
 
     /// <summary>Where a slot is in the world, its parents included, as the last frame placed it.</summary>

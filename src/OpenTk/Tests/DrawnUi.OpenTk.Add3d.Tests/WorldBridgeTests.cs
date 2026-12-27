@@ -167,6 +167,75 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Equal(56,System.Runtime.InteropServices.Marshal.SizeOf<SpotLight3D>());
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void Thin_glass_keeps_the_highlights_of_the_opaque_pane(bool coat, bool night)
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(128, 128),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        world.SetLighting(new(.3f, .6f, .7f), night ? Vector3.Zero : new(1), new(.2f), new(.1f), new(0));
+        if (night)
+        {
+            world.SetPointLights([new PointLight3D(new(.5f, 1, 2), new(1, .8f, .5f), 4, 8)]);
+        }
+
+        // Reflections of the tunnel kind: surroundings and one lamp strip.
+        world.SetLocalEnvironment(new(Vector3.Zero, new(5), 1, new(.1f), night ? new(.05f) : new(.5f, .6f, .8f),
+            new ReflectedStrip3D(new(0, 3, 0), new(1.5f, 0, 0), new(0, 0, .3f), new(3))));
+
+        // A black ball shows light from its surface only (alpha dims a tint by design), at every
+        // angle up to grazing in one picture.
+        int ball = world.Add(Mesh3D.Sphere(1), Vector3.Zero, roughness: .2f, coat: coat ? 1 : 0, reflection: 1);
+        Matrix4x4[] scene = [Matrix4x4.Identity];
+        var camera = new Camera3D(new(0, 0, 3.4f), Vector3.Zero, 40, .05f, 100);
+        byte[] Read()
+        {
+            var image = world.Render(256, 256, camera, scene, 1, true, false);
+            using var bitmap = new SKBitmap(256, 256, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        world.SetSurface(ball, reflection: 1, castsShadow: false);
+        Read();
+        var opaque = Read();
+        world.SetMaterial(ball, new Vector4(0, 0, 0, .15f));
+        world.SetSurface(ball, reflection: 1, alphaBlend: true, castsShadow: false);
+        var plain = Read();
+        world.SetGlass(ball);
+        var glass = Read();
+        double Worst(byte[] other)
+        {
+            double worst = 0;
+            for (int i = 0; i < opaque.Length; i++)
+            {
+                if (i % 4 != 3 && opaque[i] > 100)
+                    worst = Math.Max(worst, Math.Abs(other[i] - opaque[i]) / (double)opaque[i]);
+            }
+
+            return worst;
+        }
+
+        Assert.Contains(opaque.Where((_, i) => i % 4 != 3), v => v > 200);
+        Assert.True(Worst(plain) > .5, $"plain alpha {Worst(plain)}");
+        Assert.True(Worst(glass) < .05, $"glass {Worst(glass)}");
+        world.SetGlass(ball, false);
+        Assert.True(plain.SequenceEqual(Read()));
+    }
+
     [Fact]
     public void Imported_copies_animate_on_their_own_and_take_material_changes()
     {
