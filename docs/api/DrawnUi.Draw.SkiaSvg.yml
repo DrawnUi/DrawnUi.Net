@@ -82,11 +82,13 @@ items:
   type: Class
   source:
     id: SkiaSvg
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 12
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 15
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Draws vector artwork from SVG markup or a file. Use SvgString for a small inline icon.
+  example: []
   syntax:
     content: >-
       [ContentProperty("SvgString")]
@@ -376,6 +378,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1154,8 +1157,8 @@ items:
   type: Field
   source:
     id: TintColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 15
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 18
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1177,11 +1180,13 @@ items:
   type: Property
   source:
     id: TintColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 20
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 26
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Applies a tint to the artwork. Default is Transparent.
+  example: []
   syntax:
     content: public Color TintColor { get; set; }
     parameters: []
@@ -1202,8 +1207,8 @@ items:
   type: Field
   source:
     id: ShadowColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 30
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 36
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1225,8 +1230,8 @@ items:
   type: Property
   source:
     id: ShadowColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 35
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 41
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1250,8 +1255,8 @@ items:
   type: Field
   source:
     id: ShadowXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 43
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 49
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1273,8 +1278,8 @@ items:
   type: Property
   source:
     id: ShadowX
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 48
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 54
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1298,8 +1303,8 @@ items:
   type: Field
   source:
     id: ShadowYProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 56
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 62
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1321,8 +1326,8 @@ items:
   type: Property
   source:
     id: ShadowY
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 61
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 67
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1346,8 +1351,8 @@ items:
   type: Field
   source:
     id: ShadowBlurProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 69
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 75
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1369,8 +1374,8 @@ items:
   type: Property
   source:
     id: ShadowBlur
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 74
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 80
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1394,8 +1399,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 93
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 99
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1419,8 +1424,8 @@ items:
   type: Method
   source:
     id: NeedUpdateIcon
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 98
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 104
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1451,8 +1456,8 @@ items:
   type: Field
   source:
     id: AspectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 109
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 115
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1474,11 +1479,13 @@ items:
   type: Property
   source:
     id: Aspect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 116
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Controls how the artwork fits inside the available space. Default is AspectFitFill.
+  example: []
   syntax:
     content: public TransformAspect Aspect { get; set; }
     parameters: []
@@ -1499,8 +1506,8 @@ items:
   type: Field
   source:
     id: FontAwesomePrimaryColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 122
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 131
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1522,8 +1529,8 @@ items:
   type: Property
   source:
     id: FontAwesomePrimaryColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 128
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 137
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1547,8 +1554,8 @@ items:
   type: Field
   source:
     id: FontAwesomeSecondaryColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 134
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 143
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1570,8 +1577,8 @@ items:
   type: Property
   source:
     id: FontAwesomeSecondaryColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 140
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 149
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1595,8 +1602,8 @@ items:
   type: Field
   source:
     id: GradientBlendModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 146
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 155
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1618,8 +1625,8 @@ items:
   type: Property
   source:
     id: GradientBlendMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 153
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 162
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1643,8 +1650,8 @@ items:
   type: Field
   source:
     id: SvgHorizontalOptionsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 159
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1666,8 +1673,8 @@ items:
   type: Property
   source:
     id: SvgHorizontalOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 165
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 174
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1691,8 +1698,8 @@ items:
   type: Field
   source:
     id: SvgVerticalOptionsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 171
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 180
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1714,8 +1721,8 @@ items:
   type: Property
   source:
     id: SvgVerticalOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 177
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 186
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1739,8 +1746,8 @@ items:
   type: Field
   source:
     id: SvgStringProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 183
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 192
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1762,11 +1769,13 @@ items:
   type: Property
   source:
     id: SvgString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 191
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 203
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Supplies SVG markup directly without loading a file.
+  example: []
   syntax:
     content: public string SvgString { get; set; }
     parameters: []
@@ -1787,8 +1796,8 @@ items:
   type: Field
   source:
     id: ZoomXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 197
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 209
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1810,8 +1819,8 @@ items:
   type: Property
   source:
     id: ZoomX
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 204
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 216
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1835,8 +1844,8 @@ items:
   type: Field
   source:
     id: ZoomYProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 210
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 222
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1858,8 +1867,8 @@ items:
   type: Property
   source:
     id: ZoomY
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 217
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 229
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1883,8 +1892,8 @@ items:
   type: Field
   source:
     id: InflateAmountProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 223
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 235
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1906,8 +1915,8 @@ items:
   type: Property
   source:
     id: InflateAmount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 230
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 242
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1931,8 +1940,8 @@ items:
   type: Field
   source:
     id: VerticalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 236
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 248
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1954,8 +1963,8 @@ items:
   type: Property
   source:
     id: VerticalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 243
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1979,8 +1988,8 @@ items:
   type: Field
   source:
     id: HorizontalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 249
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 261
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2002,8 +2011,8 @@ items:
   type: Property
   source:
     id: HorizontalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 256
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 268
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2027,8 +2036,8 @@ items:
   type: Field
   source:
     id: HorizontalOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 262
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 274
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2050,8 +2059,8 @@ items:
   type: Property
   source:
     id: HorizontalOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 269
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 281
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2075,8 +2084,8 @@ items:
   type: Field
   source:
     id: VerticalOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 275
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 287
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2098,8 +2107,8 @@ items:
   type: Property
   source:
     id: VerticalOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 282
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 294
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2123,8 +2132,8 @@ items:
   type: Field
   source:
     id: HasContentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 290
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 302
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2146,8 +2155,8 @@ items:
   type: Property
   source:
     id: HasContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 297
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 309
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2171,8 +2180,8 @@ items:
   type: Field
   source:
     id: IconFilePathProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 303
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 315
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2194,8 +2203,8 @@ items:
   type: Property
   source:
     id: IconFilePath
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 315
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2228,8 +2237,8 @@ items:
   type: Property
   source:
     id: LoadedString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 325
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 337
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2253,8 +2262,8 @@ items:
   type: Property
   source:
     id: RenderingPaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 338
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 350
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2278,8 +2287,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 340
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 352
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2303,8 +2312,8 @@ items:
   type: Property
   source:
     id: Svg
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 355
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 367
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2328,8 +2337,8 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 357
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 369
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2350,8 +2359,8 @@ items:
   type: Method
   source:
     id: UpdateIcon
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 454
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2372,8 +2381,8 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 469
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 481
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2404,8 +2413,8 @@ items:
   type: Method
   source:
     id: UpdateImageFromString
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 480
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2432,8 +2441,8 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 527
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 539
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2455,11 +2464,13 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 533
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 548
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Identifies the SVG file to load instead of inline markup.
+  example: []
   syntax:
     content: public string Source { get; set; }
     parameters: []
@@ -2480,8 +2491,8 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 552
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 567
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2505,8 +2516,8 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 628
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 643
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2533,8 +2544,8 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 639
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 654
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2563,8 +2574,8 @@ items:
   type: Method
   source:
     id: InitializeAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 654
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 669
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2590,8 +2601,8 @@ items:
   type: Method
   source:
     id: LoadSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 713
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 728
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2620,8 +2631,8 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 743
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 758
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2643,8 +2654,8 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 744
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 759
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2666,8 +2677,8 @@ items:
   type: Method
   source:
     id: CalculateDisplayRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 746
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 761
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2704,8 +2715,8 @@ items:
   type: Method
   source:
     id: DrawPicture
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 782
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 797
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2741,8 +2752,8 @@ items:
   type: Field
   source:
     id: ZoomProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 840
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 855
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2764,11 +2775,13 @@ items:
   type: Property
   source:
     id: Zoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 844
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 862
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Scales the artwork relative to its fitted size. Default is 1.
+  example: []
   syntax:
     content: public double Zoom { get; set; }
     parameters: []
@@ -2789,8 +2802,8 @@ items:
   type: Method
   source:
     id: LoadSvgFromBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 850
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 868
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2819,8 +2832,8 @@ items:
   type: Method
   source:
     id: CreateSvg
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 875
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 893
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2849,8 +2862,8 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 1025
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 1043
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8979,6 +8992,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

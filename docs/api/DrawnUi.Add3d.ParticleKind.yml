@@ -1,0 +1,280 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.ParticleKind
+  commentId: T:DrawnUi.Add3d.ParticleKind
+  id: ParticleKind
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.ParticleKind.Confetti
+  - DrawnUi.Add3d.ParticleKind.Fire
+  - DrawnUi.Add3d.ParticleKind.Rain
+  - DrawnUi.Add3d.ParticleKind.Smoke
+  - DrawnUi.Add3d.ParticleKind.Snow
+  langs:
+  - csharp
+  - vb
+  name: ParticleKind
+  nameWithType: ParticleKind
+  fullName: DrawnUi.Add3d.ParticleKind
+  type: Enum
+  source:
+    id: ParticleKind
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    startLine: 17
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: What falls (<xref href="DrawnUi.Add3d.Particles3D" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public enum ParticleKind
+    content.vb: Public Enum ParticleKind
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.ParticleKind.Snow
+  commentId: F:DrawnUi.Add3d.ParticleKind.Snow
+  id: Snow
+  parent: DrawnUi.Add3d.ParticleKind
+  langs:
+  - csharp
+  - vb
+  name: Snow
+  nameWithType: ParticleKind.Snow
+  fullName: DrawnUi.Add3d.ParticleKind.Snow
+  type: Field
+  source:
+    id: Snow
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    startLine: 20
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Flakes drifting down, swaying.
+  example: []
+  syntax:
+    content: Snow = 0
+    return:
+      type: DrawnUi.Add3d.ParticleKind
+- uid: DrawnUi.Add3d.ParticleKind.Rain
+  commentId: F:DrawnUi.Add3d.ParticleKind.Rain
+  id: Rain
+  parent: DrawnUi.Add3d.ParticleKind
+  langs:
+  - csharp
+  - vb
+  name: Rain
+  nameWithType: ParticleKind.Rain
+  fullName: DrawnUi.Add3d.ParticleKind.Rain
+  type: Field
+  source:
+    id: Rain
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    startLine: 22
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Thin streaks falling fast, leaning with the wind.
+  example: []
+  syntax:
+    content: Rain = 1
+    return:
+      type: DrawnUi.Add3d.ParticleKind
+- uid: DrawnUi.Add3d.ParticleKind.Confetti
+  commentId: F:DrawnUi.Add3d.ParticleKind.Confetti
+  id: Confetti
+  parent: DrawnUi.Add3d.ParticleKind
+  langs:
+  - csharp
+  - vb
+  name: Confetti
+  nameWithType: ParticleKind.Confetti
+  fullName: DrawnUi.Add3d.ParticleKind.Confetti
+  type: Field
+  source:
+    id: Confetti
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    startLine: 24
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Strips of colored paper fluttering down, flipping and spinning.
+  example: []
+  syntax:
+    content: Confetti = 2
+    return:
+      type: DrawnUi.Add3d.ParticleKind
+- uid: DrawnUi.Add3d.ParticleKind.Fire
+  commentId: F:DrawnUi.Add3d.ParticleKind.Fire
+  id: Fire
+  parent: DrawnUi.Add3d.ParticleKind
+  langs:
+  - csharp
+  - vb
+  name: Fire
+  nameWithType: ParticleKind.Fire
+  fullName: DrawnUi.Add3d.ParticleKind.Fire
+  type: Field
+  source:
+    id: Fire
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    startLine: 26
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Flames rising from the bottom of the box, turning to smoke near its top.
+  example: []
+  syntax:
+    content: Fire = 3
+    return:
+      type: DrawnUi.Add3d.ParticleKind
+- uid: DrawnUi.Add3d.ParticleKind.Smoke
+  commentId: F:DrawnUi.Add3d.ParticleKind.Smoke
+  id: Smoke
+  parent: DrawnUi.Add3d.ParticleKind
+  langs:
+  - csharp
+  - vb
+  name: Smoke
+  nameWithType: ParticleKind.Smoke
+  fullName: DrawnUi.Add3d.ParticleKind.Smoke
+  type: Field
+  source:
+    id: Smoke
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    startLine: 28
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Puffs rising from the bottom of the box, growing and thinning out.
+  example: []
+  syntax:
+    content: Smoke = 4
+    return:
+      type: DrawnUi.Add3d.ParticleKind
+references:
+- uid: DrawnUi.Add3d.Particles3D
+  commentId: T:DrawnUi.Add3d.Particles3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Particles3D.html
+  name: Particles3D
+  nameWithType: Particles3D
+  fullName: DrawnUi.Add3d.Particles3D
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.ParticleKind
+  commentId: T:DrawnUi.Add3d.ParticleKind
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.ParticleKind.html
+  name: ParticleKind
+  nameWithType: ParticleKind
+  fullName: DrawnUi.Add3d.ParticleKind

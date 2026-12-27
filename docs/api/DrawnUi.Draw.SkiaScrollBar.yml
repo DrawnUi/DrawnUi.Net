@@ -36,7 +36,7 @@ items:
   type: Class
   source:
     id: SkiaScrollBar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -581,6 +581,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1343,7 +1344,7 @@ items:
   type: Property
   source:
     id: Dock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1373,7 +1374,7 @@ items:
   type: Property
   source:
     id: ThumbColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1400,7 +1401,7 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1427,7 +1428,7 @@ items:
   type: Property
   source:
     id: Thickness
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1454,7 +1455,7 @@ items:
   type: Property
   source:
     id: EdgeMargin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1481,7 +1482,7 @@ items:
   type: Property
   source:
     id: MinThumbSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1508,12 +1509,15 @@ items:
   type: Property
   source:
     id: AutoHide
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 123
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 124
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Whether the bar fades out after scrolling stops. Default is true.
+  summary: >-
+    Whether the bar fades out after scrolling stops. Default is true: the bar also waits hidden for the first
+
+    scroll. False keeps it visible from the start, whenever the content is longer than the viewport.
   example: []
   syntax:
     content: public bool AutoHide { get; set; }
@@ -1535,8 +1539,8 @@ items:
   type: Property
   source:
     id: HideDelaySecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 128
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 147
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1562,8 +1566,8 @@ items:
   type: Property
   source:
     id: HideDurationSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 133
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 152
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1589,8 +1593,8 @@ items:
   type: Property
   source:
     id: IsDraggable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 140
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 159
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1621,8 +1625,8 @@ items:
   type: Property
   source:
     id: GrabPadding
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 146
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 165
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1651,8 +1655,8 @@ items:
   type: Field
   source:
     id: _thumb
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 148
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 167
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1674,8 +1678,8 @@ items:
   type: Field
   source:
     id: _track
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 149
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1697,8 +1701,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 157
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 176
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1722,8 +1726,8 @@ items:
   type: Method
   source:
     id: InitializeDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 182
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 201
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1757,8 +1761,8 @@ items:
   type: Method
   source:
     id: ApplyOrientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 192
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1781,8 +1785,8 @@ items:
   type: Method
   source:
     id: SetScrollProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 244
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 263
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1826,8 +1830,8 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 264
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 283
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1851,8 +1855,8 @@ items:
   type: Method
   source:
     id: SetKeepVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 350
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1888,8 +1892,8 @@ items:
   type: Method
   source:
     id: BeginDrag
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 386
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 407
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1927,8 +1931,8 @@ items:
   type: Method
   source:
     id: GetDragProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 418
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 439
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1964,8 +1968,8 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
-    startLine: 428
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    startLine: 449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -13377,6 +13381,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

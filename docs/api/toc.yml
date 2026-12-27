@@ -17,6 +17,42 @@ items:
   - uid: DrawnUi.Add3d.Add3dFluent
     name: Add3dFluent
     type: Class
+  - uid: DrawnUi.Add3d.Add3dSettings
+    name: Add3dSettings
+    type: Class
+  - uid: DrawnUi.Add3d.AmbientOcclusion
+    name: AmbientOcclusion
+    type: Struct
+  - uid: DrawnUi.Add3d.Antialias3D
+    name: Antialias3D
+    type: Enum
+  - uid: DrawnUi.Add3d.Bloom
+    name: Bloom
+    type: Struct
+  - uid: DrawnUi.Add3d.Camera3D
+    name: Camera3D
+    type: Struct
+  - uid: DrawnUi.Add3d.DepthOfField
+    name: DepthOfField
+    type: Struct
+  - uid: DrawnUi.Add3d.Environment3D
+    name: Environment3D
+    type: Struct
+  - uid: DrawnUi.Add3d.EnvironmentImage
+    name: EnvironmentImage
+    type: Class
+  - uid: DrawnUi.Add3d.Fog
+    name: Fog
+    type: Struct
+  - uid: DrawnUi.Add3d.FogKind
+    name: FogKind
+    type: Enum
+  - uid: DrawnUi.Add3d.InstancedMesh3D
+    name: InstancedMesh3D
+    type: Class
+  - uid: DrawnUi.Add3d.LightShafts
+    name: LightShafts
+    type: Struct
   - uid: DrawnUi.Add3d.LoadState3D
     name: LoadState3D
     type: Enum
@@ -26,14 +62,41 @@ items:
   - uid: DrawnUi.Add3d.Mesh3D
     name: Mesh3D
     type: Class
+  - uid: DrawnUi.Add3d.MeshInstance3D
+    name: MeshInstance3D
+    type: Struct
+  - uid: DrawnUi.Add3d.MirrorFloor
+    name: MirrorFloor
+    type: Struct
   - uid: DrawnUi.Add3d.Model3D
     name: Model3D
     type: Class
   - uid: DrawnUi.Add3d.ModelHit
     name: ModelHit
     type: Class
+  - uid: DrawnUi.Add3d.MotionBlur
+    name: MotionBlur
+    type: Struct
+  - uid: DrawnUi.Add3d.ParticleKind
+    name: ParticleKind
+    type: Enum
+  - uid: DrawnUi.Add3d.Particles3D
+    name: Particles3D
+    type: Class
   - uid: DrawnUi.Add3d.PointOnScreen
     name: PointOnScreen
+    type: Struct
+  - uid: DrawnUi.Add3d.PostChain3D
+    name: PostChain3D
+    type: Class
+  - uid: DrawnUi.Add3d.PostPass3D
+    name: PostPass3D
+    type: Class
+  - uid: DrawnUi.Add3d.Scatter2D
+    name: Scatter2D
+    type: Class
+  - uid: DrawnUi.Add3d.ScatterPoint
+    name: ScatterPoint
     type: Struct
   - uid: DrawnUi.Add3d.SceneAnimationEnded
     name: SceneAnimationEnded
@@ -41,6 +104,15 @@ items:
   - uid: DrawnUi.Add3d.SceneHit
     name: SceneHit
     type: Class
+  - uid: DrawnUi.Add3d.ShaderSet
+    name: ShaderSet
+    type: Class
+  - uid: DrawnUi.Add3d.ShaderWarmup
+    name: ShaderWarmup
+    type: Class
+  - uid: DrawnUi.Add3d.ShadowQuality3D
+    name: ShadowQuality3D
+    type: Enum
   - uid: DrawnUi.Add3d.SkiaModel3D
     name: SkiaModel3D
     type: Class
@@ -50,6 +122,9 @@ items:
   - uid: DrawnUi.Add3d.Texture3D
     name: Texture3D
     type: Class
+  - uid: DrawnUi.Add3d.ToneMapping
+    name: ToneMapping
+    type: Enum
 - uid: DrawnUi.Animate.Animators
   name: DrawnUi.Animate.Animators
   type: Namespace
@@ -689,6 +764,15 @@ items:
   - uid: DrawnUi.Draw.LayoutType
     name: LayoutType
     type: Enum
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    type: Struct
+  - uid: DrawnUi.Draw.LightKind
+    name: LightKind
+    type: Enum
+  - uid: DrawnUi.Draw.Lights
+    name: Lights
+    type: Class
   - uid: DrawnUi.Draw.LineCaret
     name: LineCaret
     type: Struct

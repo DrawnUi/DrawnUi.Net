@@ -15,12 +15,15 @@ items:
   type: Class
   source:
     id: SkiaRow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Fluent\SkiaRow.cs
-    startLine: 5
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Fluent\SkiaRow.cs
+    startLine: 6
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Horizontal stack,  like MAUI HorizontalStackLayout
+  summary: >-
+    Places controls side by side at their measured widths, like a MAUI HorizontalStackLayout.
+
+    Does not fill the available width by default, and does not share it between children set to Fill: use SkiaGrid with star columns for that.
   example: []
   syntax:
     content: 'public class SkiaRow : SkiaLayout, INotifyPropertyChanged, IEffectControlProvider, IToolTipElement, IContextFlyoutElement, IAnimatable, IVisualElementController, IElementController, IView, ITransform, IElement, IVisualTreeElement, IContainer, IList<IView>, ICollection<IView>, IEnumerable<IView>, IEnumerable, ISkiaGestureListener, ISkiaAccessibilityNode, IHasAfterEffects, ISkiaDisposable, ISkiaGridLayout, ISkiaLayout, ISkiaControl, IDrawnBase, ICanBeUpdatedWithContext, ICanBeUpdated, ILayoutInsideViewport, IInsideViewport, IVisibilityAware, IDisposable'
@@ -553,6 +556,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1317,8 +1321,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Fluent\SkiaRow.cs
-    startLine: 7
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Fluent\SkiaRow.cs
+    startLine: 8
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -12739,6 +12743,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

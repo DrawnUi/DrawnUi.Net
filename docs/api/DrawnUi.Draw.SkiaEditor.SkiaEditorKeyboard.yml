@@ -19,8 +19,8 @@ items:
   type: Enum
   source:
     id: SkiaEditorKeyboard
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2086
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2088
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -42,8 +42,8 @@ items:
   type: Field
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2088
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2090
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -64,8 +64,8 @@ items:
   type: Field
   source:
     id: Numeric
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2089
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2091
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -86,8 +86,8 @@ items:
   type: Field
   source:
     id: Decimal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2090
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2092
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -108,8 +108,8 @@ items:
   type: Field
   source:
     id: Phone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2091
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2093
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -130,8 +130,8 @@ items:
   type: Field
   source:
     id: Email
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2092
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2094
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

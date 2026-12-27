@@ -168,7 +168,7 @@ items:
   type: Class
   source:
     id: SkiaEditor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -245,6 +245,7 @@ items:
   - DrawnUi.Draw.SkiaShape.StrokeBlendMode
   - DrawnUi.Draw.SkiaShape.GetDashArray(System.Double[],System.Single)
   - DrawnUi.Draw.SkiaShape.CalculateSizeForStrokeFromContent(SkiaSharp.SKRect,System.Single)
+  - DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
   - DrawnUi.Draw.SkiaShape.MeasureContent(System.Collections.Generic.IEnumerable{DrawnUi.Draw.SkiaControl},SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaShape.BorderWithPixels
   - DrawnUi.Draw.SkiaShape.RenderingPaint
@@ -773,6 +774,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1015,7 +1017,6 @@ items:
   - DrawnUi.Draw.SkiaControl.SetMeasuredAdaptToContentSize(DrawnUi.Infrastructure.MeasuringConstraints,System.Single)
   - DrawnUi.Draw.SkiaControl.GetSizeInPoints(SkiaSharp.SKSize,System.Single)
   - DrawnUi.Draw.SkiaControl.CreateMeasureRequest(System.Single,System.Single,System.Single)
-  - DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
   - DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.ContractPixelsRect(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.ContractPixelsRect(SkiaSharp.SKRect,System.Single,Microsoft.Maui.Thickness@)
@@ -1525,7 +1526,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1550,7 +1551,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1584,7 +1585,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1612,7 +1613,7 @@ items:
   type: Method
   source:
     id: CalculateClipSizeForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1662,7 +1663,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1703,7 +1704,7 @@ items:
   type: Method
   source:
     id: CalculateContentSizeForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -1749,7 +1750,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1777,7 +1778,7 @@ items:
   type: Event
   source:
     id: TextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -1802,7 +1803,7 @@ items:
   type: Event
   source:
     id: FocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1827,7 +1828,7 @@ items:
   type: Event
   source:
     id: CursorMoved
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -1852,7 +1853,7 @@ items:
   type: Event
   source:
     id: TextSubmitted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1877,7 +1878,7 @@ items:
   type: Field
   source:
     id: _scroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1900,7 +1901,7 @@ items:
   type: Field
   source:
     id: _contentLayer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1923,7 +1924,7 @@ items:
   type: Field
   source:
     id: _selectionControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1946,7 +1947,7 @@ items:
   type: Field
   source:
     id: _placeholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1969,7 +1970,7 @@ items:
   type: Field
   source:
     id: ParagraphBreakChar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -1992,7 +1993,7 @@ items:
   type: Field
   source:
     id: SoftLineBreakChar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -2015,7 +2016,7 @@ items:
   type: Method
   source:
     id: UpdateLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -2037,7 +2038,7 @@ items:
   type: Method
   source:
     id: UpdateCursorStyle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -2059,7 +2060,7 @@ items:
   type: Method
   source:
     id: UpdatePlaceholder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -2081,7 +2082,7 @@ items:
   type: Method
   source:
     id: OnCreatingLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 218
   assemblies:
   - DrawnUi.Maui
@@ -2108,7 +2109,7 @@ items:
   type: Method
   source:
     id: CreatePlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui
@@ -2132,7 +2133,7 @@ items:
   type: Method
   source:
     id: CreateLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -2156,7 +2157,7 @@ items:
   type: Method
   source:
     id: CreateCursor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 266
   assemblies:
   - DrawnUi.Maui
@@ -2180,7 +2181,7 @@ items:
   type: Method
   source:
     id: GetSingleLineHeightPts
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 280
   assemblies:
   - DrawnUi.Maui
@@ -2206,7 +2207,7 @@ items:
   type: Method
   source:
     id: ApplyControlStyleVisuals
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 327
   assemblies:
   - DrawnUi.Maui
@@ -2237,7 +2238,7 @@ items:
   type: Method
   source:
     id: CreateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 368
   assemblies:
   - DrawnUi.Maui
@@ -2259,7 +2260,7 @@ items:
   type: Property
   source:
     id: Label
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 419
   assemblies:
   - DrawnUi.Maui
@@ -2284,7 +2285,7 @@ items:
   type: Property
   source:
     id: Cursor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 421
   assemblies:
   - DrawnUi.Maui
@@ -2309,7 +2310,7 @@ items:
   type: Method
   source:
     id: InvalidateCaret
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 439
   assemblies:
   - DrawnUi.Maui
@@ -2336,7 +2337,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 478
   assemblies:
   - DrawnUi.Maui
@@ -2370,7 +2371,7 @@ items:
   type: Method
   source:
     id: NormalizeEditorLineBreaks
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 514
   assemblies:
   - DrawnUi.Maui
@@ -2400,7 +2401,7 @@ items:
   type: Method
   source:
     id: GetEditorBreakText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 522
   assemblies:
   - DrawnUi.Maui
@@ -2430,7 +2431,7 @@ items:
   type: Method
   source:
     id: IsEditorBreak
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 525
   assemblies:
   - DrawnUi.Maui
@@ -2460,7 +2461,7 @@ items:
   type: Method
   source:
     id: IsTrailingEditorBreak
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 528
   assemblies:
   - DrawnUi.Maui
@@ -2490,7 +2491,7 @@ items:
   type: Method
   source:
     id: ReplaceEditorBreaksWithSpaces
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 531
   assemblies:
   - DrawnUi.Maui
@@ -2520,7 +2521,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 659
   assemblies:
   - DrawnUi.Maui
@@ -2561,7 +2562,7 @@ items:
   type: Method
   source:
     id: GetContentSizeForAutosizeInPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 686
   assemblies:
   - DrawnUi.Maui
@@ -2589,7 +2590,7 @@ items:
   type: Method
   source:
     id: Submit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 703
   assemblies:
   - DrawnUi.Maui
@@ -2613,7 +2614,7 @@ items:
   type: Method
   source:
     id: ExecuteSubmit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 716
   assemblies:
   - DrawnUi.Maui
@@ -2641,7 +2642,7 @@ items:
   type: Property
   source:
     id: IsMultiline
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 725
   assemblies:
   - DrawnUi.Maui
@@ -2666,7 +2667,7 @@ items:
   type: Method
   source:
     id: SetFrameworkFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 733
   assemblies:
   - DrawnUi.Maui
@@ -2706,7 +2707,7 @@ items:
   type: Method
   source:
     id: GetLineGlyphs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 752
   assemblies:
   - DrawnUi.Maui
@@ -2750,7 +2751,7 @@ items:
   type: Method
   source:
     id: GetCursorPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 760
   assemblies:
   - DrawnUi.Maui
@@ -2787,7 +2788,7 @@ items:
   type: Field
   source:
     id: _spuriousDownBlockUntilMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 845
   assemblies:
   - DrawnUi.Maui
@@ -2810,7 +2811,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 847
   assemblies:
   - DrawnUi.Maui
@@ -2841,7 +2842,7 @@ items:
   type: Method
   source:
     id: SetFocusInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1062
   assemblies:
   - DrawnUi.Maui
@@ -2869,7 +2870,7 @@ items:
   type: Method
   source:
     id: MoveInternalCursor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1115
   assemblies:
   - DrawnUi.Maui
@@ -2896,7 +2897,7 @@ items:
   type: Method
   source:
     id: SelectAll
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1135
   assemblies:
   - DrawnUi.Maui
@@ -2918,7 +2919,7 @@ items:
   type: Method
   source:
     id: UpdateCursorVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1167
   assemblies:
   - DrawnUi.Maui
@@ -2942,7 +2943,7 @@ items:
   type: Method
   source:
     id: SetCursorVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1401
   assemblies:
   - DrawnUi.Maui
@@ -2970,7 +2971,7 @@ items:
   type: Method
   source:
     id: MoveCursorTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1422
   assemblies:
   - DrawnUi.Maui
@@ -3004,7 +3005,7 @@ items:
   type: Method
   source:
     id: OnCursorMoved
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1484
   assemblies:
   - DrawnUi.Maui
@@ -3028,7 +3029,7 @@ items:
   type: Property
   source:
     id: LayoutText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1516
   assemblies:
   - DrawnUi.Maui
@@ -3060,7 +3061,7 @@ items:
   type: Method
   source:
     id: ToLayoutIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1546
   assemblies:
   - DrawnUi.Maui
@@ -3095,7 +3096,7 @@ items:
   type: Method
   source:
     id: FromLayoutIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1574
   assemblies:
   - DrawnUi.Maui
@@ -3130,7 +3131,7 @@ items:
   type: Method
   source:
     id: VisualArrowTarget
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1621
   assemblies:
   - DrawnUi.Maui
@@ -3173,7 +3174,7 @@ items:
   type: Method
   source:
     id: SelectionEdgeByX
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1690
   assemblies:
   - DrawnUi.Maui
@@ -3214,7 +3215,7 @@ items:
   type: Method
   source:
     id: GetCursorLine
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1707
   assemblies:
   - DrawnUi.Maui
@@ -3240,7 +3241,7 @@ items:
   type: Method
   source:
     id: HandleVerticalArrow
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1736
   assemblies:
   - DrawnUi.Maui
@@ -3268,7 +3269,7 @@ items:
   type: Method
   source:
     id: OnControlCreated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1788
   assemblies:
   - DrawnUi.Maui
@@ -3290,7 +3291,7 @@ items:
   type: Field
   source:
     id: CursorPositionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1793
   assemblies:
   - DrawnUi.Maui
@@ -3313,7 +3314,7 @@ items:
   type: Property
   source:
     id: CursorPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1807
   assemblies:
   - DrawnUi.Maui
@@ -3338,7 +3339,7 @@ items:
   type: Method
   source:
     id: SetCursorFromNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1824
   assemblies:
   - DrawnUi.Maui
@@ -3379,7 +3380,7 @@ items:
   type: Method
   source:
     id: SnapNativeCaret
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1869
   assemblies:
   - DrawnUi.Maui
@@ -3420,7 +3421,7 @@ items:
   type: Method
   source:
     id: SetSelection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1884
   assemblies:
   - DrawnUi.Maui
@@ -3450,7 +3451,7 @@ items:
   type: Method
   source:
     id: GetWordBoundaries
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1892
   assemblies:
   - DrawnUi.Maui
@@ -3480,7 +3481,7 @@ items:
   type: Method
   source:
     id: SelectWord
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1912
   assemblies:
   - DrawnUi.Maui
@@ -3508,7 +3509,7 @@ items:
   type: Method
   source:
     id: GetSelectedText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1923
   assemblies:
   - DrawnUi.Maui
@@ -3532,7 +3533,7 @@ items:
   type: Method
   source:
     id: CodeUnitsBeforeCaret
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1938
   assemblies:
   - DrawnUi.Maui
@@ -3575,7 +3576,7 @@ items:
   type: Method
   source:
     id: CodeUnitsAfterCaret
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1965
   assemblies:
   - DrawnUi.Maui
@@ -3614,7 +3615,7 @@ items:
   type: Method
   source:
     id: DeleteSelection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1978
   assemblies:
   - DrawnUi.Maui
@@ -3636,7 +3637,7 @@ items:
   type: Method
   source:
     id: InsertAtCursor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 1991
   assemblies:
   - DrawnUi.Maui
@@ -3664,7 +3665,7 @@ items:
   type: Method
   source:
     id: CutSelection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2006
   assemblies:
   - DrawnUi.Maui
@@ -3686,8 +3687,8 @@ items:
   type: Method
   source:
     id: CopySelection
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2026
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2028
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3708,8 +3709,8 @@ items:
   type: Method
   source:
     id: PasteFromClipboard
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2033
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2035
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3730,8 +3731,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2054
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2056
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3755,8 +3756,8 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2062
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2064
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3780,8 +3781,8 @@ items:
   type: Field
   source:
     id: ReturnTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2095
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2097
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3803,8 +3804,8 @@ items:
   type: Property
   source:
     id: ReturnType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2113
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2115
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3837,8 +3838,8 @@ items:
   type: Property
   source:
     id: ShouldSubmitOnEnter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2123
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3867,8 +3868,8 @@ items:
   type: Field
   source:
     id: KeyboardTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2125
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3890,11 +3891,13 @@ items:
   type: Property
   source:
     id: KeyboardType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2132
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2137
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Requests a keyboard suited to the input, such as an email address. Default is Default.
+  example: []
   syntax:
     content: public SkiaEditor.SkiaEditorKeyboard KeyboardType { get; set; }
     parameters: []
@@ -3915,8 +3918,8 @@ items:
   type: Field
   source:
     id: IsPasswordProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2138
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2143
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3938,11 +3941,13 @@ items:
   type: Property
   source:
     id: IsPassword
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2152
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2160
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Masks the characters on screen. Default is false.
+  example: []
   syntax:
     content: public bool IsPassword { get; set; }
     parameters: []
@@ -3963,8 +3968,8 @@ items:
   type: Field
   source:
     id: IsSpellCheckEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2158
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2166
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3986,8 +3991,8 @@ items:
   type: Property
   source:
     id: IsSpellCheckEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2173
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2181
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4024,8 +4029,8 @@ items:
   type: Field
   source:
     id: CommandOnSubmitProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2179
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2187
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4047,11 +4052,13 @@ items:
   type: Property
   source:
     id: CommandOnSubmit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2185
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2196
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Passes the entered text to the command when the user submits the field.
+  example: []
   syntax:
     content: public ICommand CommandOnSubmit { get; set; }
     parameters: []
@@ -4072,8 +4079,8 @@ items:
   type: Field
   source:
     id: CommandOnFocusChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2191
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2202
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4095,8 +4102,8 @@ items:
   type: Property
   source:
     id: CommandOnFocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2197
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2208
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4120,8 +4127,8 @@ items:
   type: Field
   source:
     id: CommandOnTextChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2203
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2214
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4143,8 +4150,8 @@ items:
   type: Property
   source:
     id: CommandOnTextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2209
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2220
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4168,8 +4175,8 @@ items:
   type: Field
   source:
     id: UseMarkdownProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2215
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2226
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4191,8 +4198,8 @@ items:
   type: Property
   source:
     id: UseMarkdown
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2231
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2242
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4216,8 +4223,8 @@ items:
   type: Field
   source:
     id: UseUnicodeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2237
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2248
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4239,8 +4246,8 @@ items:
   type: Property
   source:
     id: UseUnicode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2250
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2261
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4273,8 +4280,8 @@ items:
   type: Field
   source:
     id: CanShowCursorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2257
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2268
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4296,8 +4303,8 @@ items:
   type: Property
   source:
     id: CanShowCursor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2263
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2274
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4321,8 +4328,8 @@ items:
   type: Field
   source:
     id: IsFocusedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2269
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2280
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4344,8 +4351,8 @@ items:
   type: Property
   source:
     id: IsFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2309
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2320
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4369,8 +4376,8 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2323
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2334
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4392,11 +4399,13 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2332
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2346
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Gets or sets the current input.
+  example: []
   syntax:
     content: public string Text { get; set; }
     parameters: []
@@ -4417,8 +4426,8 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2338
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2352
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4442,8 +4451,8 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2340
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2354
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4469,8 +4478,8 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2343
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2357
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4496,8 +4505,8 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2347
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2361
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4523,8 +4532,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2353
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2367
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4557,8 +4566,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityActivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2371
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2385
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4585,8 +4594,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityKey
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2378
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2392
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4615,8 +4624,8 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2402
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2416
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4638,11 +4647,13 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2406
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the size of the entered text. Default is 12.
+  example: []
   syntax:
     content: public double FontSize { get; set; }
     parameters: []
@@ -4663,8 +4674,8 @@ items:
   type: Field
   source:
     id: HorizontalTextAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2412
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2429
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4686,8 +4697,8 @@ items:
   type: Property
   source:
     id: HorizontalTextAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2419
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2436
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4711,8 +4722,8 @@ items:
   type: Field
   source:
     id: VerticalTextAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2425
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2442
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4734,8 +4745,8 @@ items:
   type: Property
   source:
     id: VerticalTextAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2432
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4759,8 +4770,8 @@ items:
   type: Field
   source:
     id: LineHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2439
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2456
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4782,8 +4793,8 @@ items:
   type: Property
   source:
     id: LineHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2446
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2463
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4807,8 +4818,8 @@ items:
   type: Field
   source:
     id: FontFamilyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2452
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2469
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4830,8 +4841,8 @@ items:
   type: Property
   source:
     id: FontFamily
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2454
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2471
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4855,8 +4866,8 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2460
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2477
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4878,11 +4889,13 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2464
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2484
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the input color. Choose a lighter color on dark backgrounds. Default is Black.
+  example: []
   syntax:
     content: public Color TextColor { get; set; }
     parameters: []
@@ -4903,8 +4916,8 @@ items:
   type: Field
   source:
     id: FontWeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2470
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2490
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4926,8 +4939,8 @@ items:
   type: Property
   source:
     id: FontWeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2477
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2497
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4951,8 +4964,8 @@ items:
   type: Field
   source:
     id: TextGradientProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2484
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2504
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4974,8 +4987,8 @@ items:
   type: Property
   source:
     id: TextGradient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2491
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4999,8 +5012,8 @@ items:
   type: Field
   source:
     id: CursorColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2497
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2517
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5022,8 +5035,8 @@ items:
   type: Property
   source:
     id: CursorColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2504
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2524
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5047,8 +5060,8 @@ items:
   type: Field
   source:
     id: CursorGradientProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2511
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5070,8 +5083,8 @@ items:
   type: Property
   source:
     id: CursorGradient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2519
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2539
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5095,8 +5108,8 @@ items:
   type: Field
   source:
     id: SelectionLengthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2526
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2546
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5118,8 +5131,8 @@ items:
   type: Property
   source:
     id: SelectionLength
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2541
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2561
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5143,8 +5156,8 @@ items:
   type: Field
   source:
     id: SelectionColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2547
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2567
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5166,8 +5179,8 @@ items:
   type: Property
   source:
     id: SelectionColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2554
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2574
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5191,8 +5204,8 @@ items:
   type: Field
   source:
     id: PlaceholderTextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2560
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2580
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5214,11 +5227,13 @@ items:
   type: Property
   source:
     id: PlaceholderText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2567
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2590
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Shows a hint while the field is empty.
+  example: []
   syntax:
     content: public string PlaceholderText { get; set; }
     parameters: []
@@ -5239,8 +5254,8 @@ items:
   type: Field
   source:
     id: PlaceholderColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2573
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2596
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5262,11 +5277,13 @@ items:
   type: Property
   source:
     id: PlaceholderColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2580
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2606
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the color of the hint while the field is empty. Default is Gray.
+  example: []
   syntax:
     content: public Color PlaceholderColor { get; set; }
     parameters: []
@@ -5287,8 +5304,8 @@ items:
   type: Field
   source:
     id: PlaceholderHorizontalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2586
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5310,8 +5327,8 @@ items:
   type: Property
   source:
     id: PlaceholderHorizontalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2593
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2619
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5335,8 +5352,8 @@ items:
   type: Field
   source:
     id: MaxLinesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2615
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2641
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5358,11 +5375,13 @@ items:
   type: Property
   source:
     id: MaxLines
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2617
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2646
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Limits the number of lines in the editor. Default is 1.
+  example: []
   syntax:
     content: public int MaxLines { get; set; }
     parameters: []
@@ -5383,8 +5402,8 @@ items:
   type: Field
   source:
     id: AutoHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2623
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2652
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5406,8 +5425,8 @@ items:
   type: Property
   source:
     id: AutoHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2631
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2660
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5438,8 +5457,8 @@ items:
   type: Field
   source:
     id: ActionGo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2643
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2672
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5461,8 +5480,8 @@ items:
   type: Field
   source:
     id: ActionNext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2644
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2673
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5484,8 +5503,8 @@ items:
   type: Field
   source:
     id: ActionSend
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2645
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2674
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5507,8 +5526,8 @@ items:
   type: Field
   source:
     id: ActionSearch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2646
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2675
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5530,8 +5549,8 @@ items:
   type: Field
   source:
     id: ActionDone
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2647
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2676
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5553,8 +5572,8 @@ items:
   type: Method
   source:
     id: SetCursorPositionNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2654
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2683
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5583,8 +5602,8 @@ items:
   type: Method
   source:
     id: DisposePlatform
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2659
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2688
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5605,8 +5624,8 @@ items:
   type: Method
   source:
     id: SetFocusNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2664
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2693
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5633,8 +5652,8 @@ items:
   type: Method
   source:
     id: UpdateNativePosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2669
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2698
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5655,8 +5674,8 @@ items:
   type: Method
   source:
     id: ApplyKeyboardType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaEditor.cs
-    startLine: 2674
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    startLine: 2703
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6356,6 +6375,61 @@ references:
     name: Single
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  commentId: M:DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  parent: DrawnUi.Draw.SkiaShape
+  isExternal: true
+  href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  name: GetMeasuringRectForChildren(float, float, double)
+  nameWithType: SkiaShape.GetMeasuringRectForChildren(float, float, double)
+  fullName: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(float, float, double)
+  nameWithType.vb: SkiaShape.GetMeasuringRectForChildren(Single, Single, Double)
+  fullName.vb: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(Single, Single, Double)
+  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+    name: GetMeasuringRectForChildren
+    href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+    name: GetMeasuringRectForChildren
+    href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  - name: (
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
 - uid: DrawnUi.Draw.SkiaShape.MeasureContent(System.Collections.Generic.IEnumerable{DrawnUi.Draw.SkiaControl},SkiaSharp.SKRect,System.Single)
   commentId: M:DrawnUi.Draw.SkiaShape.MeasureContent(System.Collections.Generic.IEnumerable{DrawnUi.Draw.SkiaControl},SkiaSharp.SKRect,System.Single)
@@ -18342,6 +18416,42 @@ references:
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -22634,61 +22744,6 @@ references:
     name: Single
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: )
-- uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-  commentId: M:DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-  parent: DrawnUi.Draw.SkiaControl
-  isExternal: true
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  name: GetMeasuringRectForChildren(float, float, double)
-  nameWithType: SkiaControl.GetMeasuringRectForChildren(float, float, double)
-  fullName: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(float, float, double)
-  nameWithType.vb: SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
-  fullName.vb: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
-  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-    name: GetMeasuringRectForChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  - name: (
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-    name: GetMeasuringRectForChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  - name: (
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)

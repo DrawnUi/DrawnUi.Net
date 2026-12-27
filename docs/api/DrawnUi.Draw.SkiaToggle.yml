@@ -50,7 +50,7 @@ items:
   type: Class
   source:
     id: SkiaToggle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -592,6 +592,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1354,7 +1355,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1382,7 +1383,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1413,7 +1414,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1438,7 +1439,7 @@ items:
   type: Method
   source:
     id: OnToggledChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1462,7 +1463,7 @@ items:
   type: Field
   source:
     id: IsInternalCall
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1485,7 +1486,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityIsPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1513,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1539,7 +1540,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1566,7 +1567,7 @@ items:
   type: Method
   source:
     id: ChangeDefaultValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1588,7 +1589,7 @@ items:
   type: Method
   source:
     id: NotifyWasToggled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1610,7 +1611,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -1635,7 +1636,7 @@ items:
   type: Event
   source:
     id: Toggled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1658,7 +1659,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1682,7 +1683,7 @@ items:
   type: Field
   source:
     id: CommandToggledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1705,11 +1706,13 @@ items:
   type: Property
   source:
     id: CommandToggled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 100
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 103
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Receives the new Boolean value when it changes.
+  example: []
   syntax:
     content: public ICommand CommandToggled { get; set; }
     parameters: []
@@ -1730,8 +1733,8 @@ items:
   type: Field
   source:
     id: IsToggledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 106
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 109
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1753,11 +1756,13 @@ items:
   type: Property
   source:
     id: IsToggled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 119
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Gets or sets the current on or off state. Default is false.
+  example: []
   syntax:
     content: public bool IsToggled { get; set; }
     parameters: []
@@ -1778,8 +1783,8 @@ items:
   type: Field
   source:
     id: DefaultValueProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 125
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 131
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1801,8 +1806,8 @@ items:
   type: Property
   source:
     id: DefaultValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 137
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 143
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1826,8 +1831,8 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 143
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 149
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1849,11 +1854,13 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 149
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 158
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Set to false to ignore taps and keys. Code can still change it. Default is true.
+  example: []
   syntax:
     content: public bool RespondsToGestures { get; set; }
     parameters: []
@@ -1874,8 +1881,8 @@ items:
   type: Field
   source:
     id: CommandTappedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 155
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 164
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1897,8 +1904,8 @@ items:
   type: Property
   source:
     id: CommandTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 161
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 170
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1922,8 +1929,8 @@ items:
   type: Field
   source:
     id: CommandTappedParameterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 167
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 176
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1945,8 +1952,8 @@ items:
   type: Property
   source:
     id: CommandTappedParameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 173
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 182
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1970,8 +1977,8 @@ items:
   type: Method
   source:
     id: NeedUpdateProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 179
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 188
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2002,8 +2009,8 @@ items:
   type: Field
   source:
     id: ColorThumbOnProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 186
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 195
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2025,11 +2032,13 @@ items:
   type: Property
   source:
     id: ColorThumbOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 192
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the moving thumb’s color when it is on.
+  example: []
   syntax:
     content: public Color ColorThumbOn { get; set; }
     parameters: []
@@ -2050,8 +2059,8 @@ items:
   type: Field
   source:
     id: ColorFrameOnProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 198
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 210
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2073,11 +2082,13 @@ items:
   type: Property
   source:
     id: ColorFrameOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 204
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 219
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the track color when it is on.
+  example: []
   syntax:
     content: public Color ColorFrameOn { get; set; }
     parameters: []
@@ -2098,8 +2109,8 @@ items:
   type: Field
   source:
     id: ColorThumbOffProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 210
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 225
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2121,11 +2132,13 @@ items:
   type: Property
   source:
     id: ColorThumbOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 216
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 234
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the moving thumb’s color when it is off.
+  example: []
   syntax:
     content: public Color ColorThumbOff { get; set; }
     parameters: []
@@ -2146,8 +2159,8 @@ items:
   type: Field
   source:
     id: ColorFrameOffProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 222
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 240
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2169,11 +2182,13 @@ items:
   type: Property
   source:
     id: ColorFrameOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 228
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 249
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the track color when it is off.
+  example: []
   syntax:
     content: public Color ColorFrameOff { get; set; }
     parameters: []
@@ -2194,8 +2209,8 @@ items:
   type: Field
   source:
     id: IsAnimatedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 234
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2217,8 +2232,8 @@ items:
   type: Property
   source:
     id: IsAnimated
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
-    startLine: 240
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    startLine: 261
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -13594,6 +13609,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

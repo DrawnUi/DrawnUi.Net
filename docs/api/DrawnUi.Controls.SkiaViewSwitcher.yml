@@ -93,7 +93,7 @@ items:
   type: Class
   source:
     id: SkiaViewSwitcher
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -624,6 +624,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1387,7 +1388,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1412,7 +1413,7 @@ items:
   type: Property
   source:
     id: ActiveView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1437,7 +1438,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -1462,7 +1463,7 @@ items:
   type: Method
   source:
     id: SendOnAppearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1487,7 +1488,7 @@ items:
   type: Method
   source:
     id: SendOnAppeared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1513,7 @@ items:
   type: Method
   source:
     id: SendOnDisappeared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -1537,7 +1538,7 @@ items:
   type: Method
   source:
     id: SendOnLoaded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1562,7 +1563,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -1587,7 +1588,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1614,7 +1615,7 @@ items:
   type: Field
   source:
     id: IsRendered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1637,7 +1638,7 @@ items:
   type: Field
   source:
     id: IsAnimatingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1660,7 +1661,7 @@ items:
   type: Property
   source:
     id: IsAnimating
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1685,7 +1686,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 130
   assemblies:
   - DrawnUi.Maui
@@ -1712,7 +1713,7 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -1742,7 +1743,7 @@ items:
   type: Method
   source:
     id: ResolveTab
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -1781,7 +1782,7 @@ items:
   type: Method
   source:
     id: GetNavigationStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -1811,7 +1812,7 @@ items:
   type: Method
   source:
     id: GetTopView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 200
   assemblies:
   - DrawnUi.Maui
@@ -1845,7 +1846,7 @@ items:
   type: Method
   source:
     id: GetRootView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -1884,7 +1885,7 @@ items:
   type: Method
   source:
     id: PushView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 245
   assemblies:
   - DrawnUi.Maui
@@ -1918,7 +1919,7 @@ items:
   type: Method
   source:
     id: GetCurrentPage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 297
   assemblies:
   - DrawnUi.Maui
@@ -1948,7 +1949,7 @@ items:
   type: Method
   source:
     id: FindPageInStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -1980,7 +1981,7 @@ items:
   type: Method
   source:
     id: RemovePageFromStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 346
   assemblies:
   - DrawnUi.Maui
@@ -2010,7 +2011,7 @@ items:
   type: Method
   source:
     id: BringPageToFront
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 368
   assemblies:
   - DrawnUi.Maui
@@ -2042,7 +2043,7 @@ items:
   type: Method
   source:
     id: PopModal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 399
   assemblies:
   - DrawnUi.Maui
@@ -2070,7 +2071,7 @@ items:
   type: Method
   source:
     id: PopPage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 403
   assemblies:
   - DrawnUi.Maui
@@ -2100,7 +2101,7 @@ items:
   type: Method
   source:
     id: GetCurrentTabNavigationIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 441
   assemblies:
   - DrawnUi.Maui
@@ -2124,7 +2125,7 @@ items:
   type: Method
   source:
     id: RevealNavigationView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 464
   assemblies:
   - DrawnUi.Maui
@@ -2152,7 +2153,7 @@ items:
   type: Method
   source:
     id: PopTabToRoot
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 480
   assemblies:
   - DrawnUi.Maui
@@ -2178,7 +2179,7 @@ items:
   type: Method
   source:
     id: PopAllTabsToRoot
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 529
   assemblies:
   - DrawnUi.Maui
@@ -2200,7 +2201,7 @@ items:
   type: Field
   source:
     id: NavigationStacks
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 538
   assemblies:
   - DrawnUi.Maui
@@ -2225,7 +2226,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 540
   assemblies:
   - DrawnUi.Maui
@@ -2248,7 +2249,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 548
   assemblies:
   - DrawnUi.Maui
@@ -2273,7 +2274,7 @@ items:
   type: Field
   source:
     id: DisplayingIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 554
   assemblies:
   - DrawnUi.Maui
@@ -2296,7 +2297,7 @@ items:
   type: Property
   source:
     id: DisplayingIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 560
   assemblies:
   - DrawnUi.Maui
@@ -2321,7 +2322,7 @@ items:
   type: Property
   source:
     id: AnimatePages
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 566
   assemblies:
   - DrawnUi.Maui
@@ -2346,7 +2347,7 @@ items:
   type: Property
   source:
     id: AnimateTabs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 567
   assemblies:
   - DrawnUi.Maui
@@ -2371,7 +2372,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 569
   assemblies:
   - DrawnUi.Maui
@@ -2393,7 +2394,7 @@ items:
   type: Method
   source:
     id: OnAppearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 582
   assemblies:
   - DrawnUi.Maui
@@ -2420,7 +2421,7 @@ items:
   type: Method
   source:
     id: OnDisappearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 592
   assemblies:
   - DrawnUi.Maui
@@ -2446,7 +2447,7 @@ items:
   type: Method
   source:
     id: OnAppeared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 602
   assemblies:
   - DrawnUi.Maui
@@ -2473,7 +2474,7 @@ items:
   type: Property
   source:
     id: IsPushing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 620
   assemblies:
   - DrawnUi.Maui
@@ -2498,7 +2499,7 @@ items:
   type: Property
   source:
     id: IsPopping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 621
   assemblies:
   - DrawnUi.Maui
@@ -2523,7 +2524,7 @@ items:
   type: Field
   source:
     id: NavigationBusyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 628
   assemblies:
   - DrawnUi.Maui
@@ -2546,7 +2547,7 @@ items:
   type: Property
   source:
     id: NavigationBusy
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 631
   assemblies:
   - DrawnUi.Maui
@@ -2571,7 +2572,7 @@ items:
   type: Field
   source:
     id: TabsAnimationSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 637
   assemblies:
   - DrawnUi.Maui
@@ -2594,7 +2595,7 @@ items:
   type: Property
   source:
     id: TabsAnimationSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 641
   assemblies:
   - DrawnUi.Maui
@@ -2619,7 +2620,7 @@ items:
   type: Field
   source:
     id: PagesAnimationSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 647
   assemblies:
   - DrawnUi.Maui
@@ -2642,7 +2643,7 @@ items:
   type: Property
   source:
     id: PagesAnimationSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 651
   assemblies:
   - DrawnUi.Maui
@@ -2667,7 +2668,7 @@ items:
   type: Field
   source:
     id: TabsAnimationEasingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 657
   assemblies:
   - DrawnUi.Maui
@@ -2690,7 +2691,7 @@ items:
   type: Property
   source:
     id: TabsAnimationEasing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 661
   assemblies:
   - DrawnUi.Maui
@@ -2715,7 +2716,7 @@ items:
   type: Field
   source:
     id: PagesAnimationEasingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 667
   assemblies:
   - DrawnUi.Maui
@@ -2738,7 +2739,7 @@ items:
   type: Property
   source:
     id: PagesAnimationEasing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 671
   assemblies:
   - DrawnUi.Maui
@@ -2763,7 +2764,7 @@ items:
   type: Field
   source:
     id: Custom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 677
   assemblies:
   - DrawnUi.Maui
@@ -2786,7 +2787,7 @@ items:
   type: Field
   source:
     id: PreviousVisibleViewIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 680
   assemblies:
   - DrawnUi.Maui
@@ -2809,7 +2810,7 @@ items:
   type: Property
   source:
     id: PreviousVisibleView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 681
   assemblies:
   - DrawnUi.Maui
@@ -2834,7 +2835,7 @@ items:
   type: Method
   source:
     id: LauchTimerOnLock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 683
   assemblies:
   - DrawnUi.Maui
@@ -2864,7 +2865,7 @@ items:
   type: Field
   source:
     id: TimerUpdateLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 697
   assemblies:
   - DrawnUi.Maui
@@ -2887,7 +2888,7 @@ items:
   type: Property
   source:
     id: TopView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 698
   assemblies:
   - DrawnUi.Maui
@@ -2912,7 +2913,7 @@ items:
   type: Method
   source:
     id: ChangeViewVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 700
   assemblies:
   - DrawnUi.Maui
@@ -2942,7 +2943,7 @@ items:
   type: Method
   source:
     id: PushIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 720
   assemblies:
   - DrawnUi.Maui
@@ -2967,7 +2968,7 @@ items:
   type: Field
   source:
     id: SemaphoreNavigationStack
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 733
   assemblies:
   - DrawnUi.Maui
@@ -2990,7 +2991,7 @@ items:
   type: Method
   source:
     id: DebugAction
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 735
   assemblies:
   - DrawnUi.Maui
@@ -3012,7 +3013,7 @@ items:
   type: Method
   source:
     id: ProcessIndexBufferAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 747
   assemblies:
   - DrawnUi.Maui
@@ -3036,7 +3037,7 @@ items:
   type: Method
   source:
     id: WaitForNextFrameAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 835
   assemblies:
   - DrawnUi.Maui
@@ -3071,7 +3072,7 @@ items:
   type: Method
   source:
     id: SetupTransitionAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 851
   assemblies:
   - DrawnUi.Maui
@@ -3102,7 +3103,7 @@ items:
   type: Method
   source:
     id: ExecuteTransitionAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 899
   assemblies:
   - DrawnUi.Maui
@@ -3136,7 +3137,7 @@ items:
   type: Field
   source:
     id: FirstViewAppeared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1018
   assemblies:
   - DrawnUi.Maui
@@ -3159,7 +3160,7 @@ items:
   type: Field
   source:
     id: IsApplyingIdex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1019
   assemblies:
   - DrawnUi.Maui
@@ -3182,7 +3183,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1021
   assemblies:
   - DrawnUi.Maui
@@ -3209,7 +3210,7 @@ items:
   type: Method
   source:
     id: OnSelectedIndexApplied
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1236
   assemblies:
   - DrawnUi.Maui
@@ -3231,7 +3232,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1250
   assemblies:
   - DrawnUi.Maui
@@ -3256,7 +3257,7 @@ items:
   type: Event
   source:
     id: BusyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1258
   assemblies:
   - DrawnUi.Maui
@@ -3279,7 +3280,7 @@ items:
   type: Event
   source:
     id: LoadedLazyView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1259
   assemblies:
   - DrawnUi.Maui
@@ -3302,7 +3303,7 @@ items:
   type: Method
   source:
     id: SendOnDisappearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1265
   assemblies:
   - DrawnUi.Maui
@@ -3327,7 +3328,7 @@ items:
   type: Method
   source:
     id: UnloadView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1273
   assemblies:
   - DrawnUi.Maui
@@ -3352,7 +3353,7 @@ items:
   type: Property
   source:
     id: Viewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1307
   assemblies:
   - DrawnUi.Maui
@@ -3380,7 +3381,7 @@ items:
   type: Method
   source:
     id: UpdateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1309
   assemblies:
   - DrawnUi.Maui
@@ -3405,7 +3406,7 @@ items:
   type: Property
   source:
     id: TrackIndexPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1313
   assemblies:
   - DrawnUi.Maui
@@ -3433,7 +3434,7 @@ items:
   type: Method
   source:
     id: ScrollTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaViewSwitcher.cs
     startLine: 1315
   assemblies:
   - DrawnUi.Maui
@@ -14692,6 +14693,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

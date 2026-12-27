@@ -76,7 +76,7 @@ items:
   type: Class
   source:
     id: Canvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -407,6 +407,10 @@ items:
   - DrawnUi.Views.DrawnView.SetSystemTheme(DrawnUi.Views.SystemTheme)
   - DrawnUi.Views.DrawnView.ReadWindowsSystemTheme
   - DrawnUi.Views.DrawnView.IsWindowsThemeMessage(System.Int32,System.IntPtr)
+  - DrawnUi.Views.DrawnView.Lights
+  - DrawnUi.Views.DrawnView.LightsChanged
+  - DrawnUi.Views.DrawnView.LightsRevision
+  - DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
   - Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
   - Microsoft.Maui.Controls.ContentView.SafeAreaEdges
   - Microsoft.Maui.Controls.TemplatedView.ControlTemplateProperty
@@ -613,6 +617,7 @@ items:
   - DrawnUi.Views.Canvas.DrawnUi.Draw.FluentExtensions.Assign``1(DrawnUi.Views.Canvas@)
   - DrawnUi.Views.Canvas.DrawnUi.Draw.FluentExtensions.GetDomTree
   - DrawnUi.Views.Canvas.DrawnUi.Draw.ThemeBindings.WithThemeBinding``1(Microsoft.Maui.Controls.BindableProperty,System.Object,System.Object,System.Object)
+  - DrawnUi.Views.DrawnView.DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Add3d.ShaderSet[])
   - Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.FindMauiContext(System.Boolean)
   - Microsoft.Maui.Controls.Element.DrawnUi.Extensions.InternalExtensions.GetParentsPath
@@ -638,7 +643,7 @@ items:
   type: Method
   source:
     id: LayoutVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -660,7 +665,7 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -690,7 +695,7 @@ items:
   type: Method
   source:
     id: DumpDebug
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -712,7 +717,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -739,7 +744,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -766,7 +771,7 @@ items:
   type: Method
   source:
     id: OnSizeChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -790,7 +795,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -815,7 +820,7 @@ items:
   type: Method
   source:
     id: AdaptSizeToContentIfNeeded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -849,7 +854,7 @@ items:
   type: Method
   source:
     id: ArrangeOverride
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui
@@ -884,7 +889,7 @@ items:
   type: Method
   source:
     id: MeasureOverride
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -922,7 +927,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -947,7 +952,7 @@ items:
   type: Method
   source:
     id: AdaptWidthContraintToRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 235
   assemblies:
   - DrawnUi.Maui
@@ -977,7 +982,7 @@ items:
   type: Method
   source:
     id: AdaptHeightContraintToRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1007,7 +1012,7 @@ items:
   type: Method
   source:
     id: Measure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 251
   assemblies:
   - DrawnUi.Maui
@@ -1041,7 +1046,7 @@ items:
   type: Method
   source:
     id: GetMeasuringRectForChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 323
   assemblies:
   - DrawnUi.Maui
@@ -1081,7 +1086,7 @@ items:
   type: Method
   source:
     id: AdaptWidthContraintToContentRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -1115,7 +1120,7 @@ items:
   type: Method
   source:
     id: AdaptHeightContraintToContentRequest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -1149,7 +1154,7 @@ items:
   type: Method
   source:
     id: AdaptSizeRequestToContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 370
   assemblies:
   - DrawnUi.Maui
@@ -1186,11 +1191,13 @@ items:
   type: Property
   source:
     id: ContentSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 388
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 391
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
+  summary: Reports the measured size of the content.
+  example: []
   syntax:
     content: public ScaledSize ContentSize { get; protected set; }
     parameters: []
@@ -1211,8 +1218,8 @@ items:
   type: Method
   source:
     id: MeasureChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 409
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 412
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1254,8 +1261,8 @@ items:
   type: Method
   source:
     id: OnHandlerChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 422
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 425
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1280,8 +1287,8 @@ items:
   type: Method
   source:
     id: OnHandlerChanging
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 436
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 439
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1310,8 +1317,8 @@ items:
   type: Method
   source:
     id: DetachGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 453
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 456
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1332,8 +1339,8 @@ items:
   type: Method
   source:
     id: OnDestroyingVew
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 460
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 463
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1356,8 +1363,8 @@ items:
   type: Method
   source:
     id: OnGesturesAttachChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 467
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 470
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1378,8 +1385,8 @@ items:
   type: Property
   source:
     id: AttachedTouchEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 494
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 497
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1403,8 +1410,8 @@ items:
   type: Method
   source:
     id: CreateDebugPointer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 496
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 499
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1427,8 +1434,8 @@ items:
   type: Property
   source:
     id: DebugPointer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 509
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 512
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1452,8 +1459,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 511
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 514
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1476,8 +1483,8 @@ items:
   type: Field
   source:
     id: Context
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 522
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 525
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1499,8 +1506,8 @@ items:
   type: Property
   source:
     id: ReceivedInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 527
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 530
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1526,8 +1533,8 @@ items:
   type: Property
   source:
     id: HadInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 532
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 535
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1553,8 +1560,8 @@ items:
   type: Method
   source:
     id: IsSavedGesture
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 539
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 542
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1584,8 +1591,8 @@ items:
   type: Method
   source:
     id: OnGestureListenerUnregistered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 569
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 572
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1615,8 +1622,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 579
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 582
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1640,8 +1647,8 @@ items:
   type: Method
   source:
     id: OnHoverCheck
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 816
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 819
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1668,8 +1675,8 @@ items:
   type: Method
   source:
     id: SignalInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 824
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 827
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1699,8 +1706,8 @@ items:
   type: Event
   source:
     id: Tapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 843
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 846
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1722,8 +1729,8 @@ items:
   type: Method
   source:
     id: OnGestureEvent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 860
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 863
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1759,8 +1766,8 @@ items:
   type: Method
   source:
     id: BreakLine
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1000
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1006
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1781,8 +1788,8 @@ items:
   type: Field
   source:
     id: LineBreaks
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1005
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1011
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1804,8 +1811,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1007
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1013
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1829,8 +1836,8 @@ items:
   type: Method
   source:
     id: PlayRippleAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1012
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1018
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1863,8 +1870,8 @@ items:
   type: Method
   source:
     id: PlayShimmerAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1018
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1024
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1899,8 +1906,8 @@ items:
   type: Property
   source:
     id: TimeLastGC
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1031
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1037
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1924,8 +1931,8 @@ items:
   type: Property
   source:
     id: DelayNanosBetweenGC
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1032
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1038
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1949,8 +1956,8 @@ items:
   type: Method
   source:
     id: CollectGarbage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1034
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1040
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1977,8 +1984,8 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1051
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1057
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2009,8 +2016,8 @@ items:
   type: Field
   source:
     id: GesturesDebugColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1064
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1070
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2032,8 +2039,8 @@ items:
   type: Property
   source:
     id: GesturesDebugColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1070
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1076
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2057,8 +2064,8 @@ items:
   type: Field
   source:
     id: ReserveSpaceAroundProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1076
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1082
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2080,8 +2087,8 @@ items:
   type: Property
   source:
     id: ReserveSpaceAround
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1082
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1088
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2105,8 +2112,8 @@ items:
   type: Field
   source:
     id: GesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1096
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1102
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2128,11 +2135,13 @@ items:
   type: Property
   source:
     id: Gestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1102
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1111
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
+  summary: Enables touch handling for interactive controls when set to Enabled. Default is Disabled.
+  example: []
   syntax:
     content: public GesturesMode Gestures { get; set; }
     parameters: []
@@ -2153,8 +2162,8 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1110
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2176,11 +2185,13 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1126
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1138
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
+  summary: Sets the root control to draw. Use a layout to host multiple controls.
+  example: []
   syntax:
     content: public ISkiaControl Content { get; set; }
     parameters: []
@@ -2201,8 +2212,8 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1136
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2227,8 +2238,8 @@ items:
   type: Method
   source:
     id: EnableUpdates
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1146
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1158
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2251,8 +2262,8 @@ items:
   type: Method
   source:
     id: DisableUpdates
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1156
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2275,8 +2286,8 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1161
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1173
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2302,8 +2313,8 @@ items:
   type: Method
   source:
     id: GetGesturePositionInsideControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1266
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1278
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2345,8 +2356,8 @@ items:
   type: Method
   source:
     id: FindViewCoordinatesRecursive
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Views\Canvas.cs
-    startLine: 1311
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Views\Canvas.cs
+    startLine: 1323
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -7609,6 +7620,70 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.intptr
   - name: )
+- uid: DrawnUi.Views.DrawnView.Lights
+  commentId: P:DrawnUi.Views.DrawnView.Lights
+  parent: DrawnUi.Views.DrawnView
+  href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_Lights
+  name: Lights
+  nameWithType: DrawnView.Lights
+  fullName: DrawnUi.Views.DrawnView.Lights
+- uid: DrawnUi.Views.DrawnView.LightsChanged
+  commentId: E:DrawnUi.Views.DrawnView.LightsChanged
+  parent: DrawnUi.Views.DrawnView
+  href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_LightsChanged
+  name: LightsChanged
+  nameWithType: DrawnView.LightsChanged
+  fullName: DrawnUi.Views.DrawnView.LightsChanged
+- uid: DrawnUi.Views.DrawnView.LightsRevision
+  commentId: P:DrawnUi.Views.DrawnView.LightsRevision
+  parent: DrawnUi.Views.DrawnView
+  href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_LightsRevision
+  name: LightsRevision
+  nameWithType: DrawnView.LightsRevision
+  fullName: DrawnUi.Views.DrawnView.LightsRevision
+- uid: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+  commentId: M:DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+  parent: DrawnUi.Views.DrawnView
+  isExternal: true
+  href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_SetLights_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__
+  name: SetLights(IReadOnlyList<Light>)
+  nameWithType: DrawnView.SetLights(IReadOnlyList<Light>)
+  fullName: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList<DrawnUi.Draw.Light>)
+  nameWithType.vb: DrawnView.SetLights(IReadOnlyList(Of Light))
+  fullName.vb: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList(Of DrawnUi.Draw.Light))
+  name.vb: SetLights(IReadOnlyList(Of Light))
+  spec.csharp:
+  - uid: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+    name: SetLights
+    href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_SetLights_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+    name: SetLights
+    href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_SetLights_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: )
+  - name: )
 - uid: Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
   commentId: F:Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
   parent: Microsoft.Maui.Controls.ContentView
@@ -11150,6 +11225,53 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.object
   - name: )
+- uid: DrawnUi.Views.DrawnView.DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Add3d.ShaderSet[])
+  commentId: M:DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+  parent: DrawnUi.Add3d.Add3dFluent
+  definition: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+  href: DrawnUi.Add3d.Add3dFluent.html#DrawnUi_Add3d_Add3dFluent_PrepareShaders_DrawnUi_Views_DrawnView_DrawnUi_Add3d_ShaderSet___
+  name: PrepareShaders(DrawnView, params ShaderSet[])
+  nameWithType: Add3dFluent.PrepareShaders(DrawnView, params ShaderSet[])
+  fullName: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView, params DrawnUi.Add3d.ShaderSet[])
+  nameWithType.vb: Add3dFluent.PrepareShaders(DrawnView, ParamArray ShaderSet())
+  fullName.vb: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView, ParamArray DrawnUi.Add3d.ShaderSet())
+  name.vb: PrepareShaders(DrawnView, ParamArray ShaderSet())
+  spec.csharp:
+  - uid: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+    name: PrepareShaders
+    href: DrawnUi.Add3d.Add3dFluent.html#DrawnUi_Add3d_Add3dFluent_PrepareShaders_DrawnUi_Views_DrawnView_DrawnUi_Add3d_ShaderSet___
+  - name: (
+  - uid: DrawnUi.Views.DrawnView
+    name: DrawnView
+    href: DrawnUi.Views.DrawnView.html
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: DrawnUi.Add3d.ShaderSet
+    name: ShaderSet
+    href: DrawnUi.Add3d.ShaderSet.html
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+    name: PrepareShaders
+    href: DrawnUi.Add3d.Add3dFluent.html#DrawnUi_Add3d_Add3dFluent_PrepareShaders_DrawnUi_Views_DrawnView_DrawnUi_Add3d_ShaderSet___
+  - name: (
+  - uid: DrawnUi.Views.DrawnView
+    name: DrawnView
+    href: DrawnUi.Views.DrawnView.html
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: DrawnUi.Add3d.ShaderSet
+    name: ShaderSet
+    href: DrawnUi.Add3d.ShaderSet.html
+  - name: (
+  - name: )
+  - name: )
 - uid: Microsoft.Maui.Controls.Element.DrawnUi.Draw.StaticResourcesExtensions.FindParent``1
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   parent: DrawnUi.Draw.StaticResourcesExtensions
@@ -12005,6 +12127,58 @@ references:
   name: ThemeBindings
   nameWithType: ThemeBindings
   fullName: DrawnUi.Draw.ThemeBindings
+- uid: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+  commentId: M:DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+  href: DrawnUi.Add3d.Add3dFluent.html#DrawnUi_Add3d_Add3dFluent_PrepareShaders_DrawnUi_Views_DrawnView_DrawnUi_Add3d_ShaderSet___
+  name: PrepareShaders(DrawnView, params ShaderSet[])
+  nameWithType: Add3dFluent.PrepareShaders(DrawnView, params ShaderSet[])
+  fullName: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView, params DrawnUi.Add3d.ShaderSet[])
+  nameWithType.vb: Add3dFluent.PrepareShaders(DrawnView, ParamArray ShaderSet())
+  fullName.vb: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView, ParamArray DrawnUi.Add3d.ShaderSet())
+  name.vb: PrepareShaders(DrawnView, ParamArray ShaderSet())
+  spec.csharp:
+  - uid: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+    name: PrepareShaders
+    href: DrawnUi.Add3d.Add3dFluent.html#DrawnUi_Add3d_Add3dFluent_PrepareShaders_DrawnUi_Views_DrawnView_DrawnUi_Add3d_ShaderSet___
+  - name: (
+  - uid: DrawnUi.Views.DrawnView
+    name: DrawnView
+    href: DrawnUi.Views.DrawnView.html
+  - name: ','
+  - name: " "
+  - name: params
+  - name: " "
+  - uid: DrawnUi.Add3d.ShaderSet
+    name: ShaderSet
+    href: DrawnUi.Add3d.ShaderSet.html
+  - name: '['
+  - name: ']'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView,DrawnUi.Add3d.ShaderSet[])
+    name: PrepareShaders
+    href: DrawnUi.Add3d.Add3dFluent.html#DrawnUi_Add3d_Add3dFluent_PrepareShaders_DrawnUi_Views_DrawnView_DrawnUi_Add3d_ShaderSet___
+  - name: (
+  - uid: DrawnUi.Views.DrawnView
+    name: DrawnView
+    href: DrawnUi.Views.DrawnView.html
+  - name: ','
+  - name: " "
+  - name: ParamArray
+  - name: " "
+  - uid: DrawnUi.Add3d.ShaderSet
+    name: ShaderSet
+    href: DrawnUi.Add3d.ShaderSet.html
+  - name: (
+  - name: )
+  - name: )
+- uid: DrawnUi.Add3d.Add3dFluent
+  commentId: T:DrawnUi.Add3d.Add3dFluent
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Add3dFluent.html
+  name: Add3dFluent
+  nameWithType: Add3dFluent
+  fullName: DrawnUi.Add3d.Add3dFluent
 - uid: DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   commentId: M:DrawnUi.Draw.StaticResourcesExtensions.FindParent``1(Microsoft.Maui.Controls.Element)
   isExternal: true
@@ -12210,6 +12384,28 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.object
   - name: )
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
 - uid: DrawnUi.Extensions
   commentId: N:DrawnUi.Extensions
   href: DrawnUi.html

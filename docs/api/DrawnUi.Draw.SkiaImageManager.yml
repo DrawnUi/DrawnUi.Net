@@ -13,6 +13,7 @@ items:
   - DrawnUi.Draw.SkiaImageManager.CanReload
   - DrawnUi.Draw.SkiaImageManager.CancelAll
   - DrawnUi.Draw.SkiaImageManager.ClearDiskCache
+  - DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb
   - DrawnUi.Draw.SkiaImageManager.DiskCacheFolder
   - DrawnUi.Draw.SkiaImageManager.DiskCacheMaxBytes
   - DrawnUi.Draw.SkiaImageManager.Dispose
@@ -37,6 +38,7 @@ items:
   - DrawnUi.Draw.SkiaImageManager.LogEnabled
   - DrawnUi.Draw.SkiaImageManager.MaxParallelLoads
   - DrawnUi.Draw.SkiaImageManager.NativeFilePrefix
+  - DrawnUi.Draw.SkiaImageManager.NeedsNetwork(System.Uri)
   - DrawnUi.Draw.SkiaImageManager.OpenStreamAsync(System.String,System.Threading.CancellationToken)
   - DrawnUi.Draw.SkiaImageManager.Preload(Microsoft.Maui.Controls.ImageSource,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.SkiaImageManager.Preload(Microsoft.Maui.Controls.ImageSource,System.Threading.CancellationTokenSource,DrawnUi.Draw.LoadPriority)
@@ -62,7 +64,7 @@ items:
   type: Class
   source:
     id: SkiaImageManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -99,7 +101,7 @@ items:
   type: Method
   source:
     id: PreloadImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -131,7 +133,7 @@ items:
   type: Method
   source:
     id: PreloadImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -163,7 +165,7 @@ items:
   type: Method
   source:
     id: PreloadImages
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -197,7 +199,7 @@ items:
   type: Method
   source:
     id: PreloadImages
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -236,7 +238,7 @@ items:
   type: Method
   source:
     id: PreloadBanners
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -270,7 +272,7 @@ items:
   type: Field
   source:
     id: LoadLocalAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -295,7 +297,7 @@ items:
   type: Field
   source:
     id: ReuseBitmaps
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -327,7 +329,7 @@ items:
   type: Field
   source:
     id: CacheLongevitySecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -352,7 +354,7 @@ items:
   type: Field
   source:
     id: NativeFilePrefix
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 202
   assemblies:
   - DrawnUi.Maui
@@ -377,7 +379,7 @@ items:
   type: Event
   source:
     id: CanReload
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -400,7 +402,7 @@ items:
   type: Field
   source:
     id: LogEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 208
   assemblies:
   - DrawnUi.Maui
@@ -423,7 +425,7 @@ items:
   type: Method
   source:
     id: TraceLog
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -451,7 +453,7 @@ items:
   type: Property
   source:
     id: Instance
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -476,7 +478,7 @@ items:
   type: Property
   source:
     id: UseCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 238
   assemblies:
   - DrawnUi.Maui
@@ -501,7 +503,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui
@@ -526,7 +528,7 @@ items:
   type: Property
   source:
     id: MaxParallelLoads
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 265
   assemblies:
   - DrawnUi.Maui
@@ -556,7 +558,7 @@ items:
   type: Property
   source:
     id: RunningCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 290
   assemblies:
   - DrawnUi.Maui
@@ -583,7 +585,7 @@ items:
   type: Property
   source:
     id: QueuedCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 295
   assemblies:
   - DrawnUi.Maui
@@ -610,7 +612,7 @@ items:
   type: Property
   source:
     id: IsLoadingLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 307
   assemblies:
   - DrawnUi.Maui
@@ -635,7 +637,7 @@ items:
   type: Method
   source:
     id: CancelAll
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -657,8 +659,8 @@ items:
   type: Method
   source:
     id: LoadImageAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 400
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 409
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -691,8 +693,8 @@ items:
   type: Method
   source:
     id: LoadImageManagedAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 411
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 420
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -727,8 +729,8 @@ items:
   type: Method
   source:
     id: LoadImageOnPlatformAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 543
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 560
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -756,8 +758,8 @@ items:
   type: Property
   source:
     id: IsDisposed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 785
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 802
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -781,8 +783,8 @@ items:
   type: Method
   source:
     id: UpdateInCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 883
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 932
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -813,8 +815,8 @@ items:
   type: Method
   source:
     id: AddToCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 899
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 948
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -852,8 +854,8 @@ items:
   type: Method
   source:
     id: RemoveFromCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 913
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 962
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -884,8 +886,8 @@ items:
   type: Method
   source:
     id: GetFromCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 932
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 981
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -918,8 +920,8 @@ items:
   type: Method
   source:
     id: GetFromCacheInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 945
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 994
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -952,8 +954,8 @@ items:
   type: Method
   source:
     id: Preload
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 966
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1015
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -983,8 +985,8 @@ items:
   type: Method
   source:
     id: Preload
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 971
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1020
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1016,8 +1018,8 @@ items:
   type: Method
   source:
     id: GetUriFromImageSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1005
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1054
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1043,8 +1045,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1026
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1075
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1069,8 +1071,8 @@ items:
   type: Property
   source:
     id: IsOffline
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1033
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1082
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1094,8 +1096,8 @@ items:
   type: Method
   source:
     id: LoadFromFile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1047
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1096
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1126,8 +1128,8 @@ items:
   type: Method
   source:
     id: OpenStreamAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1118
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1167
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1165,8 +1167,8 @@ items:
   type: Field
   source:
     id: EnableHttpRetry
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1186
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1235
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1190,8 +1192,8 @@ items:
   type: Field
   source:
     id: HttpRetryMaxAttempts
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1192
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1241
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1218,8 +1220,8 @@ items:
   type: Method
   source:
     id: LoadImageFromInternetAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
-    startLine: 1194
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    startLine: 1243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1247,13 +1249,15 @@ items:
   type: Property
   source:
     id: CacheBudgetMb
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.Budget.cs
-    startLine: 14
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.Budget.cs
+    startLine: 15
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   summary: >-
-    The most megabytes of decoded pictures the cache keeps, 128 by default. When a new picture goes over it, the
+    The most megabytes of decoded pictures the cache keeps. Default: on Android 10 % of the app's memory class
+
+    (7.5 % on a low-RAM device), 25 MB on a mid-range phone; 128 elsewhere. When a new picture goes over it, the
 
     pictures used longest ago leave the cache. A picture a control still shows stays alive with that control and is
 
@@ -1266,6 +1270,32 @@ items:
       type: System.Int32
     content.vb: Public Shared Property CacheBudgetMb As Integer
   overload: DrawnUi.Draw.SkiaImageManager.CacheBudgetMb*
+- uid: DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb
+  commentId: M:DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb
+  id: DefaultCacheBudgetMb
+  parent: DrawnUi.Draw.SkiaImageManager
+  langs:
+  - csharp
+  - vb
+  name: DefaultCacheBudgetMb()
+  nameWithType: SkiaImageManager.DefaultCacheBudgetMb()
+  fullName: DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb()
+  type: Method
+  source:
+    id: DefaultCacheBudgetMb
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.Budget.cs
+    startLine: 20
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: The automatic <xref href="DrawnUi.Draw.SkiaImageManager.CacheBudgetMb" data-throw-if-not-resolved="false"></xref> of this device (same rule as DrawnUI for Rust's Images::default_budget).
+  example: []
+  syntax:
+    content: public static int DefaultCacheBudgetMb()
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function DefaultCacheBudgetMb() As Integer
+  overload: DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb*
 - uid: DrawnUi.Draw.SkiaImageManager.CacheMemoryMb
   commentId: P:DrawnUi.Draw.SkiaImageManager.CacheMemoryMb
   id: CacheMemoryMb
@@ -1279,8 +1309,8 @@ items:
   type: Property
   source:
     id: CacheMemoryMb
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.Budget.cs
-    startLine: 34
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.Budget.cs
+    startLine: 60
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1306,7 +1336,7 @@ items:
   type: Property
   source:
     id: UseDiskCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1336,7 +1366,7 @@ items:
   type: Property
   source:
     id: DiskCacheMaxBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1366,7 +1396,7 @@ items:
   type: Property
   source:
     id: DiskCacheFolder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1396,7 +1426,7 @@ items:
   type: Method
   source:
     id: GetDiskCachePath
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1412,6 +1442,40 @@ items:
       type: System.String
     content.vb: Public Shared Function GetDiskCachePath(uri As Uri) As String
   overload: DrawnUi.Draw.SkiaImageManager.GetDiskCachePath*
+- uid: DrawnUi.Draw.SkiaImageManager.NeedsNetwork(System.Uri)
+  commentId: M:DrawnUi.Draw.SkiaImageManager.NeedsNetwork(System.Uri)
+  id: NeedsNetwork(System.Uri)
+  parent: DrawnUi.Draw.SkiaImageManager
+  langs:
+  - csharp
+  - vb
+  name: NeedsNetwork(Uri)
+  nameWithType: SkiaImageManager.NeedsNetwork(Uri)
+  fullName: DrawnUi.Draw.SkiaImageManager.NeedsNetwork(System.Uri)
+  type: Method
+  source:
+    id: NeedsNetwork
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    startLine: 80
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    True when loading this address has to go to the network: an http(s) address that is not in the disk cache.
+
+    While a list flings (<xref href="DrawnUi.Draw.SkiaImageManager.IsLoadingLocked" data-throw-if-not-resolved="false"></xref>) only these loads wait; files, app resources and disk-cached
+
+    pictures keep loading, so rows coming into view show them at once (as Glide and Coil hold only network loads).
+  example: []
+  syntax:
+    content: public static bool NeedsNetwork(Uri uri)
+    parameters:
+    - id: uri
+      type: System.Uri
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function NeedsNetwork(uri As Uri) As Boolean
+  overload: DrawnUi.Draw.SkiaImageManager.NeedsNetwork*
 - uid: DrawnUi.Draw.SkiaImageManager.LoadFromDiskCache(System.Uri)
   commentId: M:DrawnUi.Draw.SkiaImageManager.LoadFromDiskCache(System.Uri)
   id: LoadFromDiskCache(System.Uri)
@@ -1425,8 +1489,8 @@ items:
   type: Method
   source:
     id: LoadFromDiskCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
-    startLine: 78
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    startLine: 90
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1454,8 +1518,8 @@ items:
   type: Method
   source:
     id: DownloadToDiskCacheAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
-    startLine: 107
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1490,8 +1554,8 @@ items:
   type: Method
   source:
     id: ClearDiskCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
-    startLine: 149
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageManager.DiskCache.cs
+    startLine: 161
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2520,6 +2584,18 @@ references:
   name: CacheBudgetMb
   nameWithType: SkiaImageManager.CacheBudgetMb
   fullName: DrawnUi.Draw.SkiaImageManager.CacheBudgetMb
+- uid: DrawnUi.Draw.SkiaImageManager.CacheBudgetMb
+  commentId: P:DrawnUi.Draw.SkiaImageManager.CacheBudgetMb
+  href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_CacheBudgetMb
+  name: CacheBudgetMb
+  nameWithType: SkiaImageManager.CacheBudgetMb
+  fullName: DrawnUi.Draw.SkiaImageManager.CacheBudgetMb
+- uid: DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb*
+  commentId: Overload:DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb
+  href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_DefaultCacheBudgetMb
+  name: DefaultCacheBudgetMb
+  nameWithType: SkiaImageManager.DefaultCacheBudgetMb
+  fullName: DrawnUi.Draw.SkiaImageManager.DefaultCacheBudgetMb
 - uid: DrawnUi.Draw.SkiaImageManager.CacheMemoryMb*
   commentId: Overload:DrawnUi.Draw.SkiaImageManager.CacheMemoryMb
   href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_CacheMemoryMb
@@ -2580,6 +2656,18 @@ references:
   name: Uri
   nameWithType: Uri
   fullName: System.Uri
+- uid: DrawnUi.Draw.SkiaImageManager.IsLoadingLocked
+  commentId: P:DrawnUi.Draw.SkiaImageManager.IsLoadingLocked
+  href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_IsLoadingLocked
+  name: IsLoadingLocked
+  nameWithType: SkiaImageManager.IsLoadingLocked
+  fullName: DrawnUi.Draw.SkiaImageManager.IsLoadingLocked
+- uid: DrawnUi.Draw.SkiaImageManager.NeedsNetwork*
+  commentId: Overload:DrawnUi.Draw.SkiaImageManager.NeedsNetwork
+  href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_NeedsNetwork_System_Uri_
+  name: NeedsNetwork
+  nameWithType: SkiaImageManager.NeedsNetwork
+  fullName: DrawnUi.Draw.SkiaImageManager.NeedsNetwork
 - uid: DrawnUi.Draw.SkiaImageManager.LoadFromDiskCache*
   commentId: Overload:DrawnUi.Draw.SkiaImageManager.LoadFromDiskCache
   href: DrawnUi.Draw.SkiaImageManager.html#DrawnUi_Draw_SkiaImageManager_LoadFromDiskCache_System_Uri_

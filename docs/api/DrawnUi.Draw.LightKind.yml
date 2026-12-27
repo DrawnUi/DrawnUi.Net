@@ -1,0 +1,301 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Draw.LightKind
+  commentId: T:DrawnUi.Draw.LightKind
+  id: LightKind
+  parent: DrawnUi.Draw
+  children:
+  - DrawnUi.Draw.LightKind.Directional
+  - DrawnUi.Draw.LightKind.Point
+  - DrawnUi.Draw.LightKind.Sky
+  - DrawnUi.Draw.LightKind.Spot
+  langs:
+  - csharp
+  - vb
+  name: LightKind
+  nameWithType: LightKind
+  fullName: DrawnUi.Draw.LightKind
+  type: Enum
+  source:
+    id: LightKind
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    startLine: 5
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: The kinds of <xref href="DrawnUi.Draw.Light" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public enum LightKind
+    content.vb: Public Enum LightKind
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Draw.LightKind.Directional
+  commentId: F:DrawnUi.Draw.LightKind.Directional
+  id: Directional
+  parent: DrawnUi.Draw.LightKind
+  langs:
+  - csharp
+  - vb
+  name: Directional
+  nameWithType: LightKind.Directional
+  fullName: DrawnUi.Draw.LightKind.Directional
+  type: Field
+  source:
+    id: Directional
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: Parallel rays shining toward <xref href="DrawnUi.Draw.Light.Direction" data-throw-if-not-resolved="false"></xref> (a sun).
+  example: []
+  syntax:
+    content: Directional = 0
+    return:
+      type: DrawnUi.Draw.LightKind
+- uid: DrawnUi.Draw.LightKind.Point
+  commentId: F:DrawnUi.Draw.LightKind.Point
+  id: Point
+  parent: DrawnUi.Draw.LightKind
+  langs:
+  - csharp
+  - vb
+  name: Point
+  nameWithType: LightKind.Point
+  fullName: DrawnUi.Draw.LightKind.Point
+  type: Field
+  source:
+    id: Point
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    startLine: 10
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: A bulb at <xref href="DrawnUi.Draw.Light.Position" data-throw-if-not-resolved="false"></xref>, fading out to nothing at <xref href="DrawnUi.Draw.Light.Range" data-throw-if-not-resolved="false"></xref> points (0 = no limit).
+  example: []
+  syntax:
+    content: Point = 1
+    return:
+      type: DrawnUi.Draw.LightKind
+- uid: DrawnUi.Draw.LightKind.Spot
+  commentId: F:DrawnUi.Draw.LightKind.Spot
+  id: Spot
+  parent: DrawnUi.Draw.LightKind
+  langs:
+  - csharp
+  - vb
+  name: Spot
+  nameWithType: LightKind.Spot
+  fullName: DrawnUi.Draw.LightKind.Spot
+  type: Field
+  source:
+    id: Spot
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    startLine: 13
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    A point light shining toward <xref href="DrawnUi.Draw.Light.Direction" data-throw-if-not-resolved="false"></xref> in a cone: full inside <xref href="DrawnUi.Draw.Light.Inner" data-throw-if-not-resolved="false"></xref>
+        degrees from its axis, fading to nothing at <xref href="DrawnUi.Draw.Light.Outer" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: Spot = 2
+    return:
+      type: DrawnUi.Draw.LightKind
+- uid: DrawnUi.Draw.LightKind.Sky
+  commentId: F:DrawnUi.Draw.LightKind.Sky
+  id: Sky
+  parent: DrawnUi.Draw.LightKind
+  langs:
+  - csharp
+  - vb
+  name: Sky
+  nameWithType: LightKind.Sky
+  fullName: DrawnUi.Draw.LightKind.Sky
+  type: Field
+  source:
+    id: Sky
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    startLine: 16
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Light from all around: <xref href="DrawnUi.Draw.Light.Color" data-throw-if-not-resolved="false"></xref> on surfaces facing up, <xref href="DrawnUi.Draw.Light.Bottom" data-throw-if-not-resolved="false"></xref> on those
+        facing down.
+  example: []
+  syntax:
+    content: Sky = 3
+    return:
+      type: DrawnUi.Draw.LightKind
+references:
+- uid: DrawnUi.Draw.Light
+  commentId: T:DrawnUi.Draw.Light
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.Light.html
+  name: Light
+  nameWithType: Light
+  fullName: DrawnUi.Draw.Light
+- uid: DrawnUi.Draw
+  commentId: N:DrawnUi.Draw
+  href: DrawnUi.html
+  name: DrawnUi.Draw
+  nameWithType: DrawnUi.Draw
+  fullName: DrawnUi.Draw
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Draw
+    name: Draw
+    href: DrawnUi.Draw.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Draw
+    name: Draw
+    href: DrawnUi.Draw.html
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Draw.Light.Direction
+  commentId: P:DrawnUi.Draw.Light.Direction
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Direction
+  name: Direction
+  nameWithType: Light.Direction
+  fullName: DrawnUi.Draw.Light.Direction
+- uid: DrawnUi.Draw.LightKind
+  commentId: T:DrawnUi.Draw.LightKind
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.LightKind.html
+  name: LightKind
+  nameWithType: LightKind
+  fullName: DrawnUi.Draw.LightKind
+- uid: DrawnUi.Draw.Light.Position
+  commentId: P:DrawnUi.Draw.Light.Position
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Position
+  name: Position
+  nameWithType: Light.Position
+  fullName: DrawnUi.Draw.Light.Position
+- uid: DrawnUi.Draw.Light.Range
+  commentId: P:DrawnUi.Draw.Light.Range
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Range
+  name: Range
+  nameWithType: Light.Range
+  fullName: DrawnUi.Draw.Light.Range
+- uid: DrawnUi.Draw.Light.Inner
+  commentId: P:DrawnUi.Draw.Light.Inner
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Inner
+  name: Inner
+  nameWithType: Light.Inner
+  fullName: DrawnUi.Draw.Light.Inner
+- uid: DrawnUi.Draw.Light.Outer
+  commentId: P:DrawnUi.Draw.Light.Outer
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Outer
+  name: Outer
+  nameWithType: Light.Outer
+  fullName: DrawnUi.Draw.Light.Outer
+- uid: DrawnUi.Draw.Light.Color
+  commentId: P:DrawnUi.Draw.Light.Color
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Color
+  name: Color
+  nameWithType: Light.Color
+  fullName: DrawnUi.Draw.Light.Color
+- uid: DrawnUi.Draw.Light.Bottom
+  commentId: P:DrawnUi.Draw.Light.Bottom
+  href: DrawnUi.Draw.Light.html#DrawnUi_Draw_Light_Bottom
+  name: Bottom
+  nameWithType: Light.Bottom
+  fullName: DrawnUi.Draw.Light.Bottom

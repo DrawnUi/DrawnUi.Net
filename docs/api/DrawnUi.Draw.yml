@@ -149,6 +149,9 @@ items:
   - DrawnUi.Draw.KeyedActionQueue`1
   - DrawnUi.Draw.LayoutStructure
   - DrawnUi.Draw.LayoutType
+  - DrawnUi.Draw.Light
+  - DrawnUi.Draw.LightKind
+  - DrawnUi.Draw.Lights
   - DrawnUi.Draw.LineCaret
   - DrawnUi.Draw.LineGlyph
   - DrawnUi.Draw.LineSpan
@@ -3447,6 +3450,27 @@ references:
   name: SkiaControlsObservable
   nameWithType: SkiaControlsObservable
   fullName: DrawnUi.Draw.SkiaControlsObservable
+- uid: DrawnUi.Draw.LightKind
+  commentId: T:DrawnUi.Draw.LightKind
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.LightKind.html
+  name: LightKind
+  nameWithType: LightKind
+  fullName: DrawnUi.Draw.LightKind
+- uid: DrawnUi.Draw.Light
+  commentId: T:DrawnUi.Draw.Light
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.Light.html
+  name: Light
+  nameWithType: Light
+  fullName: DrawnUi.Draw.Light
+- uid: DrawnUi.Draw.Lights
+  commentId: T:DrawnUi.Draw.Lights
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.Lights.html
+  name: Lights
+  nameWithType: Lights
+  fullName: DrawnUi.Draw.Lights
 - uid: DrawnUi.Draw
   commentId: N:DrawnUi.Draw
   href: DrawnUi.html

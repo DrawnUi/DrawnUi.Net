@@ -16,8 +16,8 @@ items:
   type: Class
   source:
     id: ShellStackChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2503
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2525
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -51,8 +51,8 @@ items:
   type: Property
   source:
     id: Part
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2505
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2527
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -76,8 +76,8 @@ items:
   type: Property
   source:
     id: Control
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2506
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2528
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

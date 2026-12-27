@@ -1,6 +1,6 @@
 ---
 name: drawnui-opentk
-description: DrawnUI on the OpenTK desktop head (Windows/Linux, plus what macOS would need) — DrawnUiWindow apps, CanvasHost overlays over raw OpenGL, update/rendering modes, desktop input wiring, output-dir assets, window icon and DWM chrome niceties, Linux/WSL2 fixes, trimmed single-file publish, and using an OpenTK head as an instant visual test harness for shared DrawnUI code. Trigger on "drawnui opentk", "DrawnUiWindow", "CanvasHost", "drawnui desktop", "GL overlay drawnui".
+description: DrawnUI on the OpenTK desktop head (Windows, Linux, macOS) — DrawnUiWindow apps, CanvasHost overlays over raw OpenGL, update/rendering modes, desktop input wiring, output-dir assets, window icon and DWM chrome niceties, Linux/WSL2 fixes, trimmed single-file publish, and using an OpenTK head as an instant visual test harness for shared DrawnUI code. Trigger on "drawnui opentk", "DrawnUiWindow", "CanvasHost", "drawnui desktop", "GL overlay drawnui".
 version: 1.1.0
 tags: [drawnui, opentk, desktop, opengl, dotnet]
 ---
@@ -46,8 +46,10 @@ var canvas = new Canvas { RenderingMode = RenderingModeType.Accelerated,
 var ns = new NativeWindowSettings {
     ClientSize = new Vector2i(800, 600), Title = "My App",
     API = ContextAPI.OpenGL, Profile = ContextProfile.Core,
-    APIVersion = OperatingSystem.IsLinux() ? new Version(3,3) : new Version(4,6),
-    WindowState = WindowState.Normal, Icon = LoadWindowIcon(),
+    APIVersion = OperatingSystem.IsWindows() ? new Version(4,6) : new Version(3,3),
+    Flags = OperatingSystem.IsWindows() ? ContextFlags.Default : ContextFlags.ForwardCompatible, // macOS needs it
+    WindowState = WindowState.Normal,
+    Icon = OperatingSystem.IsMacOS() ? null : LoadWindowIcon(), // macOS: the Dock shows the app bundle's icon
 };
 using var window = new DrawnUiWindow(new GameWindowSettings(), ns, canvas);
 window.Run();
@@ -91,7 +93,7 @@ Your `GameWindow` subclass owns rendering; DrawnUI composites as a transparent o
 
 ## Window niceties
 
-- **Title-bar icon**: embed `icon.ico` as `EmbeddedResource`, at startup decode with `SKBitmap.Decode`, resize to 32×32, swap BGRA→RGBA (`(p[i], p[i+2]) = (p[i+2], p[i])` per pixel), wrap in `OpenTK.Windowing.Common.Input.Image` → `WindowIcon` → `NativeWindowSettings.Icon`. (`ApplicationIcon` csproj property covers only Explorer/taskbar.)
+- **Title-bar icon**: embed `icon.ico` as `EmbeddedResource`, at startup decode with `SKBitmap.Decode`, resize to 32×32, swap BGRA→RGBA (`(p[i], p[i+2]) = (p[i+2], p[i])` per pixel), wrap in `OpenTK.Windowing.Common.Input.Image` → `WindowIcon` → `NativeWindowSettings.Icon`. On macOS leave it null (`Icon = OperatingSystem.IsMacOS() ? null : LoadWindowIcon()`): windows there take the app bundle's icon and GLFW throws on any other. (`ApplicationIcon` csproj property covers only Explorer/taskbar.)
 - **DWM chrome** (override `ConfigureWindowChrome(hwnd)`, helper `WindowChrome`): `SetCaptionColor(hwnd,r,g,b)` / `SetBorderColor` (Win11+, caption text auto black/white by luminance), `SetDarkMode` (Win10 20H1+), `SetRoundedCorners` (Win11+).
 - System menu gets a "Fullscreen" item (Windows), and screen readers work with no app code: UI Automation on Windows (Narrator, NVDA), AT-SPI2 on Linux (Orca, through the `Tmds.DBus.Protocol` package; it connects only once assistive technology turns the accessibility bus on). `CanvasHost` apps get neither.
 - Keyboard navigation (`DrawnUiWindow`): Tab / Shift+Tab walk the Tab stops, also out of a drawn editor (no tab characters); Enter / Space / Escape / arrows / Home / End / PageUp / PageDown go to the focused node only while it has keyboard focus and no editor has the caret, so a game's own keys reach its `OnKeyDown` override untouched; the canvas draws the focus ring. F11 / Escape-out-of-fullscreen first.
@@ -111,40 +113,30 @@ Source strings (`"Images/x.gif"`, `"Lottie/x.json"`) resolve relative to the out
 - **Run the Linux build from Windows (no .NET SDK in WSL needed)**, verified 2026-09-25: reference `SkiaSharp.NativeAssets.Linux`, `dotnet publish -c Release -r linux-x64 --self-contained -o out\linux` on Windows, copy into the WSL file system + `chmod +x` (the bundled GLFW 3.4 ran fine on WSLg/Ubuntu 22.04, trimmed single-file included; symlink the system `libglfw.so.3` only if the EGL error appears), then `wsl -e bash -c "cd ~/myapp && DISPLAY=:0 ./MyApp"`. Traps: `nohup ./MyApp &` inside `wsl -e bash -c` is killed when the command returns, so run the whole `wsl` command as a background job with the app in its foreground; the window appears as a Windows window titled `MyApp (Ubuntu-...)` (a `[WARN:COPY MODE]` prefix = WSLg copy presentation, still runs); Windows-simulated mouse/wheel input reaches it; default NAT networking hides Windows `localhost` services; `LocalApplicationData` = `~/.local/share`. The WSLg window rect includes a ~35 px shadow, so scripted edge drags must target the visible border. Docs: `docs/articles/opentk/faq.md`.
 - **Resize / wheel semantics per OS** (DrawnUiWindow, 2026-09-25): Windows/macOS block the render loop in the OS modal size loop, so `DrawnUiWindow` renders from `OnResize` there (live redraw while dragging an edge); Linux keeps looping during resize, so it only repaints via the normal loop. `OnRefresh` (expose/uncover) renders on every OS. The mouse wheel goes `OnMouseWheel` → `DesktopGestureHandler.OnMouseWheel` (GLFW notch × 120) → `Canvas.HandleDesktopWheel`; `CanvasHost` apps forward `OnMouseWheel` themselves.
 
-## macOS (unbuilt as of 2026-08-27 — investigated, not yet run)
+## macOS
 
-Nothing in the stack blocks it; nobody has shipped it. What was verified:
+`DrawnUiWindow` apps run on macOS from the same project. `tpls/OpenTK/EmptyCode` is the smallest one to start from.
 
-- **GLFW natives exist** — `opentk.redist.glfw` 3.4.0.44 ships `runtimes/osx-arm64` and `runtimes/osx-x64`
-  with `libglfw.3.dylib`. OpenTK 4 windowing is GLFW-based, hence cross-platform.
-- **Skia natives exist** — use `SkiaSharp.NativeAssets.macOS`, the counterpart of the
-  `SkiaSharp.NativeAssets.Linux` reference the samples already carry.
-- **Windows-only code is guarded** — DWM chrome, the WndProc hook and `WindowsUiaProvider` all sit
-  inside `if (OperatingSystem.IsWindows())` in `DrawnUiWindow.cs`. P/Invokes don't bind until called,
-  so macOS won't trip on them. Expect a plainer window and no accessibility there.
-- `RuntimeIdentifiers` in the samples lack `osx-arm64;osx-x64` — add them.
-
-**The context settings are the trap.** The samples request GL 4.6 on anything that isn't Linux:
+Three window settings decide whether the app starts there. They belong to the app, in `NativeWindowSettings`:
 
 ```csharp
-APIVersion = OperatingSystem.IsLinux() ? new Version(3,3) : new Version(4,6),   // FAILS on macOS
-```
-
-macOS caps at **OpenGL 4.1**, so 4.6 fails context creation and the window never appears — the usual
-reason people conclude "OpenTK doesn't run on Mac". It does. Use:
-
-```csharp
-APIVersion = OperatingSystem.IsWindows() ? new Version(4,6) : new Version(3,3),
+APIVersion = OperatingSystem.IsWindows() ? new Version(4, 6) : new Version(3, 3),
 Profile = ContextProfile.Core,
-Flags = ContextFlags.ForwardCompatible,   // REQUIRED on macOS for core >= 3.2
+Flags = OperatingSystem.IsWindows() ? ContextFlags.Default : ContextFlags.ForwardCompatible,
+Icon = OperatingSystem.IsMacOS() ? null : LoadWindowIcon(),
 ```
 
-`ForwardCompatible` is not optional on macOS. This lives in the caller that builds
-`NativeWindowSettings`, not in the library.
+- **Version**: macOS offers OpenGL up to 4.1, so ask for 3.3 Core. Skia needs 3.0.
+- **`ForwardCompatible`**: macOS requires it for a Core context.
+- **Icon**: windows have none of their own there; the Dock shows the icon of the app bundle.
 
-Hardware acceleration is real — Apple implements GL over Metal, and Skia's GL backend needs only
-GL 3.0+. GL is deprecated on macOS (since 10.14) but not removed; if it ever is, the escape hatch is
-`GRContext.CreateMetal`, which changes the host, not DrawnUI drawing code.
+Good to know:
+
+- Drawing is sharp on Retina screens: the canvas uses the framebuffer's pixels.
+- For `dotnet publish` add `osx-arm64;osx-x64` to `RuntimeIdentifiers`. Native Skia for macOS comes with the
+  `SkiaSharp` package itself; Linux needs `SkiaSharp.NativeAssets.Linux`.
+- Caption colors, the "Fullscreen" system menu item (Windows) and screen reader support (Windows, Linux) belong to
+  the systems named here; the calls are guarded, so shared code needs no `#if`.
 
 ## OpenTK head as a visual test harness
 

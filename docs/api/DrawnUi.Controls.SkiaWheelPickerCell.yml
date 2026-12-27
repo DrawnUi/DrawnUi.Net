@@ -5,6 +5,7 @@ items:
   id: SkiaWheelPickerCell
   parent: DrawnUi.Controls
   children:
+  - DrawnUi.Controls.SkiaWheelPickerCell.#ctor(DrawnUi.Controls.SkiaWheelPicker)
   - DrawnUi.Controls.SkiaWheelPickerCell.#ctor(Microsoft.Maui.Graphics.Color)
   - DrawnUi.Controls.SkiaWheelPickerCell.OnBindingContextChanged
   - DrawnUi.Controls.SkiaWheelPickerCell.UpdateContext(DrawnUi.Controls.WheelCellInfo)
@@ -17,7 +18,7 @@ items:
   type: Class
   source:
     id: SkiaWheelPickerCell
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -554,6 +555,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1304,6 +1306,36 @@ items:
   - Microsoft.Maui.Controls.VisualElement.DrawnUi.Draw.StaticResourcesExtensions.GetAllWithMyselfParents
   - Microsoft.Maui.IView.DrawnUi.Extensions.InternalExtensions.DisposeControlAndChildren
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Controls.SkiaWheelPickerCell.#ctor(DrawnUi.Controls.SkiaWheelPicker)
+  commentId: M:DrawnUi.Controls.SkiaWheelPickerCell.#ctor(DrawnUi.Controls.SkiaWheelPicker)
+  id: '#ctor(DrawnUi.Controls.SkiaWheelPicker)'
+  parent: DrawnUi.Controls.SkiaWheelPickerCell
+  langs:
+  - csharp
+  - vb
+  name: SkiaWheelPickerCell(SkiaWheelPicker)
+  nameWithType: SkiaWheelPickerCell.SkiaWheelPickerCell(SkiaWheelPicker)
+  fullName: DrawnUi.Controls.SkiaWheelPickerCell.SkiaWheelPickerCell(DrawnUi.Controls.SkiaWheelPicker)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    startLine: 10
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: A cell that takes its text colors from the picker, also when they change later.
+  example: []
+  syntax:
+    content: public SkiaWheelPickerCell(SkiaWheelPicker picker)
+    parameters:
+    - id: picker
+      type: DrawnUi.Controls.SkiaWheelPicker
+    content.vb: Public Sub New(picker As SkiaWheelPicker)
+  overload: DrawnUi.Controls.SkiaWheelPickerCell.#ctor*
+  nameWithType.vb: SkiaWheelPickerCell.New(SkiaWheelPicker)
+  fullName.vb: DrawnUi.Controls.SkiaWheelPickerCell.New(DrawnUi.Controls.SkiaWheelPicker)
+  name.vb: New(SkiaWheelPicker)
 - uid: DrawnUi.Controls.SkiaWheelPickerCell.#ctor(Microsoft.Maui.Graphics.Color)
   commentId: M:DrawnUi.Controls.SkiaWheelPickerCell.#ctor(Microsoft.Maui.Graphics.Color)
   id: '#ctor(Microsoft.Maui.Graphics.Color)'
@@ -1317,8 +1349,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
-    startLine: 6
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    startLine: 15
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1345,8 +1377,8 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
-    startLine: 48
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    startLine: 57
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1370,8 +1402,8 @@ items:
   type: Method
   source:
     id: UpdateContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
-    startLine: 55
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    startLine: 64
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -12802,6 +12834,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
@@ -42422,13 +42490,20 @@ references:
     href: DrawnUi.Extensions.html
 - uid: DrawnUi.Controls.SkiaWheelPickerCell.#ctor*
   commentId: Overload:DrawnUi.Controls.SkiaWheelPickerCell.#ctor
-  href: DrawnUi.Controls.SkiaWheelPickerCell.html#DrawnUi_Controls_SkiaWheelPickerCell__ctor_Microsoft_Maui_Graphics_Color_
+  href: DrawnUi.Controls.SkiaWheelPickerCell.html#DrawnUi_Controls_SkiaWheelPickerCell__ctor_DrawnUi_Controls_SkiaWheelPicker_
   name: SkiaWheelPickerCell
   nameWithType: SkiaWheelPickerCell.SkiaWheelPickerCell
   fullName: DrawnUi.Controls.SkiaWheelPickerCell.SkiaWheelPickerCell
   nameWithType.vb: SkiaWheelPickerCell.New
   fullName.vb: DrawnUi.Controls.SkiaWheelPickerCell.New
   name.vb: New
+- uid: DrawnUi.Controls.SkiaWheelPicker
+  commentId: T:DrawnUi.Controls.SkiaWheelPicker
+  parent: DrawnUi.Controls
+  href: DrawnUi.Controls.SkiaWheelPicker.html
+  name: SkiaWheelPicker
+  nameWithType: SkiaWheelPicker
+  fullName: DrawnUi.Controls.SkiaWheelPicker
 - uid: Microsoft.Maui.Graphics.Color
   commentId: T:Microsoft.Maui.Graphics.Color
   parent: Microsoft.Maui.Graphics

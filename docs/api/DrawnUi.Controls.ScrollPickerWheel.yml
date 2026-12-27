@@ -25,7 +25,7 @@ items:
   type: Class
   source:
     id: ScrollPickerWheel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -557,6 +557,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1321,7 +1322,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1346,7 +1347,7 @@ items:
   type: Field
   source:
     id: DistortionAngleProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1369,7 +1370,7 @@ items:
   type: Property
   source:
     id: DistortionAngle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1394,7 +1395,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1419,7 +1420,7 @@ items:
   type: Method
   source:
     id: OnViewportWasChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1452,7 +1453,7 @@ items:
   type: Field
   source:
     id: ViewportHeightK
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1475,7 +1476,7 @@ items:
   type: Field
   source:
     id: WheelHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -1498,7 +1499,7 @@ items:
   type: Field
   source:
     id: HalfWheelHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1521,7 +1522,7 @@ items:
   type: Field
   source:
     id: WheelCenterY
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui
@@ -1544,7 +1545,7 @@ items:
   type: Method
   source:
     id: GetTemplatesPoolLimit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1570,7 +1571,7 @@ items:
   type: Method
   source:
     id: DrawChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\Legacy\ScrollPickerWheel.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -12890,6 +12891,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

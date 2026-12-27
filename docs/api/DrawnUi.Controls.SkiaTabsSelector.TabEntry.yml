@@ -16,8 +16,8 @@ items:
   type: Class
   source:
     id: TabEntry
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
-    startLine: 177
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    startLine: 185
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -49,8 +49,8 @@ items:
   type: Property
   source:
     id: VIew
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
-    startLine: 179
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    startLine: 187
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -74,8 +74,8 @@ items:
   type: Property
   source:
     id: IsSelected
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
-    startLine: 180
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    startLine: 188
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

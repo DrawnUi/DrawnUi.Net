@@ -17,8 +17,8 @@ items:
   type: Struct
   source:
     id: ShapePaintArguments
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 95
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 110
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -47,8 +47,8 @@ items:
   type: Property
   source:
     id: StrokeAwareSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 97
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 112
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -72,8 +72,8 @@ items:
   type: Property
   source:
     id: StrokeAwareChildrenSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 98
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 113
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -97,8 +97,8 @@ items:
   type: Property
   source:
     id: StrokeAwareClipSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 99
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 114
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

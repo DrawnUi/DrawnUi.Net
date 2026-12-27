@@ -104,7 +104,7 @@ items:
   type: Class
   source:
     id: SkiaCarousel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -684,6 +684,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1441,7 +1442,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1466,7 +1467,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1494,7 +1495,7 @@ items:
   type: Method
   source:
     id: RenderVisibleChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1523,7 +1524,7 @@ items:
   type: Method
   source:
     id: AnimateVisibleChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1550,7 +1551,7 @@ items:
   type: Method
   source:
     id: ScrollToNearestAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1579,7 +1580,7 @@ items:
   type: Method
   source:
     id: SelectNextAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1614,7 +1615,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 225
   assemblies:
   - DrawnUi.Maui
@@ -1639,7 +1640,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -1662,7 +1663,7 @@ items:
   type: Event
   source:
     id: ItemAppearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 239
   assemblies:
   - DrawnUi.Maui
@@ -1685,7 +1686,7 @@ items:
   type: Event
   source:
     id: ItemDisappearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -1708,7 +1709,7 @@ items:
   type: Event
   source:
     id: Stopped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 244
   assemblies:
   - DrawnUi.Maui
@@ -1731,7 +1732,7 @@ items:
   type: Property
   source:
     id: ItemsVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 246
   assemblies:
   - DrawnUi.Maui
@@ -1756,7 +1757,7 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui
@@ -1785,7 +1786,7 @@ items:
   type: Method
   source:
     id: FixIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -1807,7 +1808,7 @@ items:
   type: Method
   source:
     id: ApplyIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -1835,7 +1836,7 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 354
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1860,7 @@ items:
   type: Method
   source:
     id: OnTemplatesAvailable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 394
   assemblies:
   - DrawnUi.Maui
@@ -1884,7 +1885,7 @@ items:
   type: Property
   source:
     id: CanRender
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 401
   assemblies:
   - DrawnUi.Maui
@@ -1909,7 +1910,7 @@ items:
   type: Property
   source:
     id: ChildrenReady
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 412
   assemblies:
   - DrawnUi.Maui
@@ -1934,7 +1935,7 @@ items:
   type: Method
   source:
     id: OnScrollProgressChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 423
   assemblies:
   - DrawnUi.Maui
@@ -1956,7 +1957,7 @@ items:
   type: Method
   source:
     id: RenderViewsList
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 427
   assemblies:
   - DrawnUi.Maui
@@ -1996,7 +1997,7 @@ items:
   type: Property
   source:
     id: ScrollAmount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 585
   assemblies:
   - DrawnUi.Maui
@@ -2023,7 +2024,7 @@ items:
   type: Property
   source:
     id: ScrollProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 606
   assemblies:
   - DrawnUi.Maui
@@ -2055,7 +2056,7 @@ items:
   type: Property
   source:
     id: LastScrollProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 621
   assemblies:
   - DrawnUi.Maui
@@ -2080,7 +2081,7 @@ items:
   type: Property
   source:
     id: TransitionProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 623
   assemblies:
   - DrawnUi.Maui
@@ -2105,7 +2106,7 @@ items:
   type: Method
   source:
     id: AdaptTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 646
   assemblies:
   - DrawnUi.Maui
@@ -2130,7 +2131,7 @@ items:
   type: Method
   source:
     id: CreateContentFromTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 678
   assemblies:
   - DrawnUi.Maui
@@ -2156,7 +2157,7 @@ items:
   type: Method
   source:
     id: OnItemSourceChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 722
   assemblies:
   - DrawnUi.Maui
@@ -2180,7 +2181,7 @@ items:
   type: Method
   source:
     id: IsSlideHitTestable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 750
   assemblies:
   - DrawnUi.Maui
@@ -2217,7 +2218,7 @@ items:
   type: Method
   source:
     id: CalculateChildPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 752
   assemblies:
   - DrawnUi.Maui
@@ -2251,7 +2252,7 @@ items:
   type: Method
   source:
     id: FixPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 854
   assemblies:
   - DrawnUi.Maui
@@ -2275,7 +2276,7 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 868
   assemblies:
   - DrawnUi.Maui
@@ -2303,7 +2304,7 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 882
   assemblies:
   - DrawnUi.Maui
@@ -2341,7 +2342,7 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1072
   assemblies:
   - DrawnUi.Maui
@@ -2371,7 +2372,7 @@ items:
   type: Method
   source:
     id: CheckTransitionEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1089
   assemblies:
   - DrawnUi.Maui
@@ -2397,7 +2398,7 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1150
   assemblies:
   - DrawnUi.Maui
@@ -2424,7 +2425,7 @@ items:
   type: Method
   source:
     id: CheckConstraints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1206
   assemblies:
   - DrawnUi.Maui
@@ -2446,7 +2447,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1216
   assemblies:
   - DrawnUi.Maui
@@ -2473,7 +2474,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1226
   assemblies:
   - DrawnUi.Maui
@@ -2498,7 +2499,7 @@ items:
   type: Method
   source:
     id: SetupViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1245
   assemblies:
   - DrawnUi.Maui
@@ -2520,7 +2521,7 @@ items:
   type: Field
   source:
     id: ChildrenInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1281
   assemblies:
   - DrawnUi.Maui
@@ -2543,7 +2544,7 @@ items:
   type: Property
   source:
     id: MaxIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1285
   assemblies:
   - DrawnUi.Maui
@@ -2568,7 +2569,7 @@ items:
   type: Method
   source:
     id: InitializeChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1307
   assemblies:
   - DrawnUi.Maui
@@ -2592,7 +2593,7 @@ items:
   type: Method
   source:
     id: OnChildrenInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1399
   assemblies:
   - DrawnUi.Maui
@@ -2614,7 +2615,7 @@ items:
   type: Property
   source:
     id: CellSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1405
   assemblies:
   - DrawnUi.Maui
@@ -2639,7 +2640,7 @@ items:
   type: Method
   source:
     id: AdaptChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1410
   assemblies:
   - DrawnUi.Maui
@@ -2663,7 +2664,7 @@ items:
   type: Property
   source:
     id: ChildrenCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1435
   assemblies:
   - DrawnUi.Maui
@@ -2688,7 +2689,7 @@ items:
   type: Method
   source:
     id: GetTemplatesPoolLimit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1449
   assemblies:
   - DrawnUi.Maui
@@ -2714,7 +2715,7 @@ items:
   type: Method
   source:
     id: GetTemplatesPoolPrefill
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1465
   assemblies:
   - DrawnUi.Maui
@@ -2740,7 +2741,7 @@ items:
   type: Method
   source:
     id: GetVirtualSnapPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1499
   assemblies:
   - DrawnUi.Maui
@@ -2764,7 +2765,7 @@ items:
   type: Method
   source:
     id: GetVirtualAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1522
   assemblies:
   - DrawnUi.Maui
@@ -2793,7 +2794,7 @@ items:
   type: Method
   source:
     id: FindNearestAnchorInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1528
   assemblies:
   - DrawnUi.Maui
@@ -2824,7 +2825,7 @@ items:
   type: Property
   source:
     id: SnapPointsVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1551
   assemblies:
   - DrawnUi.Maui
@@ -2849,7 +2850,7 @@ items:
   type: Field
   source:
     id: SwipeSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1557
   assemblies:
   - DrawnUi.Maui
@@ -2872,7 +2873,7 @@ items:
   type: Property
   source:
     id: SwipeSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1566
   assemblies:
   - DrawnUi.Maui
@@ -2899,7 +2900,7 @@ items:
   type: Field
   source:
     id: PreloadNeighboorsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1572
   assemblies:
   - DrawnUi.Maui
@@ -2922,7 +2923,7 @@ items:
   type: Property
   source:
     id: PreloadNeighboors
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1581
   assemblies:
   - DrawnUi.Maui
@@ -2949,7 +2950,7 @@ items:
   type: Field
   source:
     id: DynamicSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1587
   assemblies:
   - DrawnUi.Maui
@@ -2972,7 +2973,7 @@ items:
   type: Property
   source:
     id: DynamicSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1598
   assemblies:
   - DrawnUi.Maui
@@ -3004,7 +3005,7 @@ items:
   type: Field
   source:
     id: IsLoopedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1605
   assemblies:
   - DrawnUi.Maui
@@ -3027,12 +3028,12 @@ items:
   type: Property
   source:
     id: IsLooped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1614
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: UNIMPLEMENTED YET
+  summary: Goes on from the last slide to the first one and back, as if the slides were on a ring. Default false.
   example: []
   syntax:
     content: public bool IsLooped { get; set; }
@@ -3054,7 +3055,7 @@ items:
   type: Field
   source:
     id: IsVerticalProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1621
   assemblies:
   - DrawnUi.Maui
@@ -3077,7 +3078,7 @@ items:
   type: Property
   source:
     id: IsVertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1630
   assemblies:
   - DrawnUi.Maui
@@ -3104,7 +3105,7 @@ items:
   type: Method
   source:
     id: ApplyDynamicSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1637
   assemblies:
   - DrawnUi.Maui
@@ -3132,7 +3133,7 @@ items:
   type: Property
   source:
     id: SafeIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1677
   assemblies:
   - DrawnUi.Maui
@@ -3162,7 +3163,7 @@ items:
   type: Method
   source:
     id: InterruptSnapping
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1692
   assemblies:
   - DrawnUi.Maui
@@ -3201,7 +3202,7 @@ items:
   type: Method
   source:
     id: GoNext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1718
   assemblies:
   - DrawnUi.Maui
@@ -3223,7 +3224,7 @@ items:
   type: Method
   source:
     id: ScrollTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1737
   assemblies:
   - DrawnUi.Maui
@@ -3260,7 +3261,7 @@ items:
   type: Method
   source:
     id: GoPrev
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1761
   assemblies:
   - DrawnUi.Maui
@@ -3282,7 +3283,7 @@ items:
   type: Property
   source:
     id: IsAtStart
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1775
   assemblies:
   - DrawnUi.Maui
@@ -3307,7 +3308,7 @@ items:
   type: Property
   source:
     id: IsAtEnd
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1780
   assemblies:
   - DrawnUi.Maui
@@ -3332,7 +3333,7 @@ items:
   type: Method
   source:
     id: OnSelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1785
   assemblies:
   - DrawnUi.Maui
@@ -3360,7 +3361,7 @@ items:
   type: Field
   source:
     id: LinearSpeedMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1819
   assemblies:
   - DrawnUi.Maui
@@ -3383,7 +3384,7 @@ items:
   type: Property
   source:
     id: LinearSpeedMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1830
   assemblies:
   - DrawnUi.Maui
@@ -3415,7 +3416,7 @@ items:
   type: Property
   source:
     id: LastIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1838
   assemblies:
   - DrawnUi.Maui
@@ -3440,7 +3441,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1852
   assemblies:
   - DrawnUi.Maui
@@ -3463,7 +3464,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1870
   assemblies:
   - DrawnUi.Maui
@@ -3490,7 +3491,7 @@ items:
   type: Property
   source:
     id: ChildrenTotal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1880
   assemblies:
   - DrawnUi.Maui
@@ -3517,7 +3518,7 @@ items:
   type: Field
   source:
     id: ChildrenTotalProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1886
   assemblies:
   - DrawnUi.Maui
@@ -3540,7 +3541,7 @@ items:
   type: Field
   source:
     id: IsRightToLeftProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1893
   assemblies:
   - DrawnUi.Maui
@@ -3563,12 +3564,12 @@ items:
   type: Property
   source:
     id: IsRightToLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1902
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: TODO
+  summary: 'Reserved: it does not change the order of the slides.'
   example: []
   syntax:
     content: public bool IsRightToLeft { get; set; }
@@ -3590,7 +3591,7 @@ items:
   type: Field
   source:
     id: SidesOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1908
   assemblies:
   - DrawnUi.Maui
@@ -3613,7 +3614,7 @@ items:
   type: Property
   source:
     id: SidesOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1917
   assemblies:
   - DrawnUi.Maui
@@ -3640,7 +3641,7 @@ items:
   type: Property
   source:
     id: IsUserFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1936
   assemblies:
   - DrawnUi.Maui
@@ -3665,7 +3666,7 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1937
   assemblies:
   - DrawnUi.Maui
@@ -3690,7 +3691,7 @@ items:
   type: Field
   source:
     id: _panningOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1943
   assemblies:
   - DrawnUi.Maui
@@ -3713,7 +3714,7 @@ items:
   type: Field
   source:
     id: _panningStartOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1944
   assemblies:
   - DrawnUi.Maui
@@ -3736,7 +3737,7 @@ items:
   type: Property
   source:
     id: VelocityAccumulator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1947
   assemblies:
   - DrawnUi.Maui
@@ -3761,7 +3762,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1950
   assemblies:
   - DrawnUi.Maui
@@ -3789,7 +3790,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 1952
   assemblies:
   - DrawnUi.Maui
@@ -15618,6 +15619,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

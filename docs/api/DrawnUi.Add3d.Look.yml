@@ -17,8 +17,8 @@ items:
   type: Enum
   source:
     id: Look
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 9
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 10
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -42,8 +42,8 @@ items:
   type: Field
   source:
     id: Lit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 12
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 13
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -66,8 +66,8 @@ items:
   type: Field
   source:
     id: Toon
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 15
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 16
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -90,8 +90,8 @@ items:
   type: Field
   source:
     id: Flat
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 18
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 19
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d

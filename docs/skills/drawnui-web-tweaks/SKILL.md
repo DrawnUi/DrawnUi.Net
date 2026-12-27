@@ -41,10 +41,21 @@ Keep event propagation intact so DrawnUI handles custom menus. Leave ordinary pa
 - Full-screen apps: `html, body { margin:0; height:100%; overflow:hidden }`, canvas `width:100%; height:100%; display:block`. Never a bare `100vh` on phones: it is the tallest viewport and the bottom goes under the browser bars. Where a viewport unit is needed, write `height:100vh; height:100dvh;` (dvh wins where supported).
 - An app embedded in a page section (a tool under a landing hero): size its box from the visible height, `height:min(78vh, 760px); height:min(78dvh, 760px);`, and give it no `min-height` floor. A floor (520 px) makes the box taller than a phone held sideways (342 px), and the app is cut off whatever the visitor scrolls. Make the app itself fit short boxes instead: let a short canvas (`on_canvas_resized` / resize callback) drop decorative pieces, and a narrow one keep only the main controls (the rest stays in its menu).
 - Viewport meta: `width=device-width, initial-scale=1`.
-- Do not add your own `user-select`, focus-outline or touch-callout rules on the canvas: the engine sets them; app CSS fighting them brings selection and blue frames back.
+- Every page's canvas CSS carries `user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;` from the first version, in every gestures mode. Without them a long press in iPhone Safari selects the canvas (blue frame) or opens the callout. The values match what the engines set, so they never fight; do not add focus-outline rules.
 - .NET: pure Wasm canvas pre-boot style `touch-action:none; display:block` (the library replaces touch-action for `Enabled`).
 - React: the `Canvas` takes the CSS box the app gives it (the engine sizes its backing store from the device-pixel box and redraws on resize), so the viewport-unit rule above applies: `height:100vh; height:100dvh;`, or no viewport unit at all: `html, body { height:100% }`, a flex column at `height:100%`, and a root with `flex:1; min-height:0` holding the `Canvas` at `height:100%`.
 - Rust: the template canvas has `touch-action:none` and `100dvh`; the page loads `<app>.js` + `drawnui_host.js` of the same drawnui version and calls `DrawnUi.start({ canvas, create })`.
+
+- An embedded app driven from outside controls (buttons or cards that `postMessage` into the iframe)
+  stays in view while it takes the change: WebKit runs an off-screen iframe at about 1 frame a second, so
+  a change sent while the iframe is scrolled away draws seconds later. On phones a tap on a control below
+  the iframe often scrolls it away. After each `postMessage`, bring the iframe back into view when it is
+  not fully visible (or make it sticky):
+  ```js
+  function show(){var r=wf.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)wf.scrollIntoView({block:r.height>innerHeight?"start":"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  ```
+  Test it in WebKit at phone width by tapping the controls below the iframe; Chromium keeps a same-origin
+  iframe at full speed, so it never shows the delay.
 
 ## 4. Text input and the phone keyboard
 
@@ -57,7 +68,7 @@ Keep event propagation intact so DrawnUI handles custom menus. Leave ordinary pa
 
 ## 4b. Fonts on buttons (.NET)
 
-- A `SkiaButton` hands its own `FontFamily` (empty by default) to its caption, so a `SkiaLabel` style alone leaves button captions in the browser's fallback font. Style `SkiaButton.FontFamilyProperty` too, or set `FontFamily` on each button.
+- A `SkiaButton` hands its own `FontFamily` (empty by default) to its caption, so a `SkiaLabel` style alone leaves button captions in the browser's fallback font. Style `SkiaButton.FontFamilyProperty` too, or set `FontFamily` on each button. Text fields work the same way: style `SkiaEditor.FontFamilyProperty` (React: a style with `TargetType: SkiaEditor`).
 
 ## 5. Keys
 
@@ -72,6 +83,9 @@ Keep event propagation intact so DrawnUI handles custom menus. Leave ordinary pa
 
 - Start sound only from a gesture; "AudioContext was not allowed to start" before the first tap is normal, never an error.
 - Rust: engine does it with `drawnui-audio` 0.1.3+: it opens Web Audio in the first tap and comes back after a tab switch or screen lock on the next tap. No app code.
+- Rust games with measured Web Audio underruns during long rendering frames can opt into
+  `drawnui-audio` feature `web-long-buffer` (unreleased, check manifest first). Queue grows
+  from 85 to 149 ms at 48 kHz. Compare playback gaps and input latency in foreground tab.
 - .NET and React (the app's own Web Audio):
   - One `AudioContext` for music AND effects; music through `createMediaElementSource` on one reused `HTMLAudioElement`.
   - Every volume on a `GainNode`: iOS ignores `element.volume`.

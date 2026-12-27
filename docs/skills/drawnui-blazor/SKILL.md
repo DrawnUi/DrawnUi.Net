@@ -90,6 +90,16 @@ plain-float helper (`static void Multiply(in Matrix4x4 a, in Matrix4x4 b, out Ma
 out). The 3D add-on's posing of 100 animated characters went from 2.0 to 0.55 ms per frame this way. Measure with a
 100 000-iteration loop in the published (Release) build before and after, never in Debug.
 
+## Native code linked in (NativeFileReference): interpreter signature trap
+
+Without AOT, the interpreter calls a native function only through a trampoline for its exact signature string
+(`VIFFFF...`), generated into `obj/<cfg>/<tfm>/wasm/for-build/wasm_m2n_invoke.g.h`. A missing one aborts the call
+with `CANNOT HANDLE INTERP ICALL SIG <sig>`; Release builds compile the text out and Chrome shows only
+`aot-runtime-wasm.c:188 <disabled>`. On .NET 10 an incremental build that changes that header (new P/Invoke
+signatures) can keep a stale `runtime.o` compiled from the old one: add a target that deletes / recompiles it when
+the header changes, or clean obj. Keep native exports at pointer / int signatures (one parameter block pointer)
+rather than many float arguments.
+
 ## SkiaImageManager cache keys (Blazor) — slash-agnostic (2026-08-20)
 
 Symptom: a control's `SkiaImageManager.Instance.GetFromCache("/media/x.png")` silently returns null after `PreloadImages(["media/x.png"])` → sprite/overlay just missing, zero console errors. Cause: lib commit `96caf1e8` changed `NormalizeFilePath` from always-forcing a leading `/` on cache keys to storing relative keys — old-contract callers prepending `/` miss forever. Fixed in lib: `GetCacheKey` normalizes symmetrically in Add/Get/Update/RemoveFromCache, so `/media/x.png` == `media/x.png`. WASM trap inside that fix: on the browser runtime (unix path rules) `Uri.TryCreate("/media/x.png", Absolute)` SUCCEEDS as `file:///media/x.png` (fails on Windows — desktop shell tests mislead), so the root slash must be trimmed BEFORE `NormalizeFilePath`, not after. Debugging rule: an image cache miss draws nothing silently — check key both with and without leading slash before theorizing about render code.

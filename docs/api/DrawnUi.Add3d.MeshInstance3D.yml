@@ -1,0 +1,776 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.MeshInstance3D
+  commentId: T:DrawnUi.Add3d.MeshInstance3D
+  id: MeshInstance3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.MeshInstance3D.Color
+  - DrawnUi.Add3d.MeshInstance3D.Facing
+  - DrawnUi.Add3d.MeshInstance3D.Size
+  - DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.MeshInstance3D.X
+  - DrawnUi.Add3d.MeshInstance3D.Y
+  langs:
+  - csharp
+  - vb
+  name: MeshInstance3D
+  nameWithType: MeshInstance3D
+  fullName: DrawnUi.Add3d.MeshInstance3D
+  type: Struct
+  source:
+    id: MeshInstance3D
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    One rigid copy in layer points. The origin is the bottom centre, facing is in degrees.
+        Color replaces the base tint. Null keeps the file's tint.
+  example: []
+  syntax:
+    content: 'public readonly record struct MeshInstance3D : IEquatable<MeshInstance3D>'
+    content.vb: Public Structure MeshInstance3D Implements IEquatable(Of MeshInstance3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.MeshInstance3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)
+  commentId: M:DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)
+  id: '#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)'
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: MeshInstance3D(float, float, float, float, Color)
+  nameWithType: MeshInstance3D.MeshInstance3D(float, float, float, float, Color)
+  fullName: DrawnUi.Add3d.MeshInstance3D.MeshInstance3D(float, float, float, float, Microsoft.Maui.Graphics.Color)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    One rigid copy in layer points. The origin is the bottom centre, facing is in degrees.
+        Color replaces the base tint. Null keeps the file's tint.
+  example: []
+  syntax:
+    content: public MeshInstance3D(float X, float Y, float Size, float Facing = 0, Color Color = null)
+    parameters:
+    - id: X
+      type: System.Single
+    - id: Y
+      type: System.Single
+    - id: Size
+      type: System.Single
+    - id: Facing
+      type: System.Single
+    - id: Color
+      type: Microsoft.Maui.Graphics.Color
+    content.vb: Public Sub New(X As Single, Y As Single, Size As Single, Facing As Single = 0, Color As Color = Nothing)
+  overload: DrawnUi.Add3d.MeshInstance3D.#ctor*
+  nameWithType.vb: MeshInstance3D.New(Single, Single, Single, Single, Color)
+  fullName.vb: DrawnUi.Add3d.MeshInstance3D.New(Single, Single, Single, Single, Microsoft.Maui.Graphics.Color)
+  name.vb: New(Single, Single, Single, Single, Color)
+- uid: DrawnUi.Add3d.MeshInstance3D.X
+  commentId: P:DrawnUi.Add3d.MeshInstance3D.X
+  id: X
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: X
+  nameWithType: MeshInstance3D.X
+  fullName: DrawnUi.Add3d.MeshInstance3D.X
+  type: Property
+  source:
+    id: X
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float X { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property X As Single
+  overload: DrawnUi.Add3d.MeshInstance3D.X*
+- uid: DrawnUi.Add3d.MeshInstance3D.Y
+  commentId: P:DrawnUi.Add3d.MeshInstance3D.Y
+  id: Y
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: Y
+  nameWithType: MeshInstance3D.Y
+  fullName: DrawnUi.Add3d.MeshInstance3D.Y
+  type: Property
+  source:
+    id: Y
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Y { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Y As Single
+  overload: DrawnUi.Add3d.MeshInstance3D.Y*
+- uid: DrawnUi.Add3d.MeshInstance3D.Size
+  commentId: P:DrawnUi.Add3d.MeshInstance3D.Size
+  id: Size
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: Size
+  nameWithType: MeshInstance3D.Size
+  fullName: DrawnUi.Add3d.MeshInstance3D.Size
+  type: Property
+  source:
+    id: Size
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Size { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Size As Single
+  overload: DrawnUi.Add3d.MeshInstance3D.Size*
+- uid: DrawnUi.Add3d.MeshInstance3D.Facing
+  commentId: P:DrawnUi.Add3d.MeshInstance3D.Facing
+  id: Facing
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: Facing
+  nameWithType: MeshInstance3D.Facing
+  fullName: DrawnUi.Add3d.MeshInstance3D.Facing
+  type: Property
+  source:
+    id: Facing
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Facing { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Facing As Single
+  overload: DrawnUi.Add3d.MeshInstance3D.Facing*
+- uid: DrawnUi.Add3d.MeshInstance3D.Color
+  commentId: P:DrawnUi.Add3d.MeshInstance3D.Color
+  id: Color
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: Color
+  nameWithType: MeshInstance3D.Color
+  fullName: DrawnUi.Add3d.MeshInstance3D.Color
+  type: Property
+  source:
+    id: Color
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 8
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Color Color { get; init; }
+    parameters: []
+    return:
+      type: Microsoft.Maui.Graphics.Color
+    content.vb: Public Property Color As Color
+  overload: DrawnUi.Add3d.MeshInstance3D.Color*
+- uid: DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
+  commentId: M:DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
+  id: World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
+  parent: DrawnUi.Add3d.MeshInstance3D
+  langs:
+  - csharp
+  - vb
+  name: World(Matrix4x4, Color)
+  nameWithType: MeshInstance3D.World(Matrix4x4, Color)
+  fullName: DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4, Microsoft.Maui.Graphics.Color)
+  type: Method
+  source:
+    id: World
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\InstancedMesh3D.cs
+    startLine: 13
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Place copy in world units with original pivot. Use positive determinant affine transform and scene camera.
+  example: []
+  syntax:
+    content: public static MeshInstance3D World(Matrix4x4 transform, Color color = null)
+    parameters:
+    - id: transform
+      type: System.Numerics.Matrix4x4
+    - id: color
+      type: Microsoft.Maui.Graphics.Color
+    return:
+      type: DrawnUi.Add3d.MeshInstance3D
+    content.vb: Public Shared Function World(transform As Matrix4x4, color As Color = Nothing) As MeshInstance3D
+  overload: DrawnUi.Add3d.MeshInstance3D.World*
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.MeshInstance3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.MeshInstance3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<MeshInstance3D>
+  nameWithType: IEquatable<MeshInstance3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.MeshInstance3D>
+  nameWithType.vb: IEquatable(Of MeshInstance3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.MeshInstance3D)
+  name.vb: IEquatable(Of MeshInstance3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.MeshInstance3D
+    name: MeshInstance3D
+    href: DrawnUi.Add3d.MeshInstance3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.MeshInstance3D
+    name: MeshInstance3D
+    href: DrawnUi.Add3d.MeshInstance3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.MeshInstance3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.#ctor
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D__ctor_System_Single_System_Single_System_Single_System_Single_Microsoft_Maui_Graphics_Color_
+  name: MeshInstance3D
+  nameWithType: MeshInstance3D.MeshInstance3D
+  fullName: DrawnUi.Add3d.MeshInstance3D.MeshInstance3D
+  nameWithType.vb: MeshInstance3D.New
+  fullName.vb: DrawnUi.Add3d.MeshInstance3D.New
+  name.vb: New
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: Microsoft.Maui.Graphics.Color
+  commentId: T:Microsoft.Maui.Graphics.Color
+  parent: Microsoft.Maui.Graphics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
+  name: Color
+  nameWithType: Color
+  fullName: Microsoft.Maui.Graphics.Color
+- uid: Microsoft.Maui.Graphics
+  commentId: N:Microsoft.Maui.Graphics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Maui.Graphics
+  nameWithType: Microsoft.Maui.Graphics
+  fullName: Microsoft.Maui.Graphics
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Maui
+    name: Maui
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
+  - name: .
+  - uid: Microsoft.Maui.Graphics
+    name: Graphics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Maui
+    name: Maui
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
+  - name: .
+  - uid: Microsoft.Maui.Graphics
+    name: Graphics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+- uid: DrawnUi.Add3d.MeshInstance3D.X*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.X
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_X
+  name: X
+  nameWithType: MeshInstance3D.X
+  fullName: DrawnUi.Add3d.MeshInstance3D.X
+- uid: DrawnUi.Add3d.MeshInstance3D.Y*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.Y
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_Y
+  name: Y
+  nameWithType: MeshInstance3D.Y
+  fullName: DrawnUi.Add3d.MeshInstance3D.Y
+- uid: DrawnUi.Add3d.MeshInstance3D.Size*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.Size
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_Size
+  name: Size
+  nameWithType: MeshInstance3D.Size
+  fullName: DrawnUi.Add3d.MeshInstance3D.Size
+- uid: DrawnUi.Add3d.MeshInstance3D.Facing*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.Facing
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_Facing
+  name: Facing
+  nameWithType: MeshInstance3D.Facing
+  fullName: DrawnUi.Add3d.MeshInstance3D.Facing
+- uid: DrawnUi.Add3d.MeshInstance3D.Color*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.Color
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_Color
+  name: Color
+  nameWithType: MeshInstance3D.Color
+  fullName: DrawnUi.Add3d.MeshInstance3D.Color
+- uid: DrawnUi.Add3d.MeshInstance3D.World*
+  commentId: Overload:DrawnUi.Add3d.MeshInstance3D.World
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_World_System_Numerics_Matrix4x4_Microsoft_Maui_Graphics_Color_
+  name: World
+  nameWithType: MeshInstance3D.World
+  fullName: DrawnUi.Add3d.MeshInstance3D.World
+- uid: System.Numerics.Matrix4x4
+  commentId: T:System.Numerics.Matrix4x4
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.matrix4x4
+  name: Matrix4x4
+  nameWithType: Matrix4x4
+  fullName: System.Numerics.Matrix4x4
+- uid: DrawnUi.Add3d.MeshInstance3D
+  commentId: T:DrawnUi.Add3d.MeshInstance3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.MeshInstance3D.html
+  name: MeshInstance3D
+  nameWithType: MeshInstance3D
+  fullName: DrawnUi.Add3d.MeshInstance3D
+- uid: System.Numerics
+  commentId: N:System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Numerics
+  nameWithType: System.Numerics
+  fullName: System.Numerics
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics

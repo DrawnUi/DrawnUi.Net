@@ -21,8 +21,8 @@ items:
   type: Enum
   source:
     id: CacheValidityType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1492
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1514
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -44,8 +44,8 @@ items:
   type: Field
   source:
     id: Valid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1494
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1516
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -66,8 +66,8 @@ items:
   type: Field
   source:
     id: Missing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1495
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1517
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -88,8 +88,8 @@ items:
   type: Field
   source:
     id: SizeMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1496
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1518
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -110,8 +110,8 @@ items:
   type: Field
   source:
     id: GraphicContextMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1497
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1519
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -132,8 +132,8 @@ items:
   type: Field
   source:
     id: EffectsMarginMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1503
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1525
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -159,8 +159,8 @@ items:
   type: Field
   source:
     id: SamplingMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1509
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -186,8 +186,8 @@ items:
   type: Field
   source:
     id: OpacityMismatch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
-    startLine: 1512
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Cache.cs
+    startLine: 1534
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

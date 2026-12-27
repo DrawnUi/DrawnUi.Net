@@ -39,7 +39,7 @@ items:
   type: Class
   source:
     id: SkiaShaderCarousel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -53,9 +53,9 @@ items:
 
     programmatic <xref href="DrawnUi.Controls.SkiaCarousel.SelectedIndex" data-throw-if-not-resolved="false"></xref> changes and ItemsSource resets.
 
-    Templated only (ItemsSource + ItemTemplate); recycling is disabled because every cell must keep its own
+    Slides come from Children or from ItemsSource + ItemTemplate. Give every slide <code>UseCache = Image</code>: the
 
-    cached image for the effect to sample.
+    effect samples that image. Recycling is off, so every item keeps its own view and image.
   example: []
   syntax:
     content: 'public class SkiaShaderCarousel : SkiaCarousel, INotifyPropertyChanged, IEffectControlProvider, IToolTipElement, IContextFlyoutElement, IAnimatable, IVisualElementController, IElementController, IView, ITransform, IElement, IVisualTreeElement, IContainer, IList<IView>, ICollection<IView>, IEnumerable<IView>, IEnumerable, ISkiaGestureListener, ISkiaAccessibilityNode, IHasAfterEffects, ISkiaDisposable, ISkiaGridLayout, ISkiaLayout, ISkiaControl, IDrawnBase, ICanBeUpdatedWithContext, ICanBeUpdated, ILayoutInsideViewport, IInsideViewport, IVisibilityAware, IDisposable'
@@ -704,6 +704,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1461,7 +1462,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1486,7 +1487,7 @@ items:
   type: Field
   source:
     id: TransitionShaderProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1509,15 +1510,17 @@ items:
   type: Property
   source:
     id: TransitionShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 44
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 45
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   summary: >-
     Path of the transition SkSL file inside the app package (Resources/Raw), e.g. <code>Shaders/transitions/cube.sksl</code>.
 
-    The file is a gl-transitions style <code>transition(vec2 uv)</code> function; it is wrapped by
+    The file holds a gl-transitions style <code>transition(vec2 uv)</code> function and the <code>main(float2 coord)</code> that
+
+    calls it; uniforms and <code>getFromColor</code> / <code>getToColor</code> are put before it by
 
     <xref href="DrawnUi.Draw.ShaderTransitionEffect.DefaultTemplate" data-throw-if-not-resolved="false"></xref> unless <xref href="DrawnUi.Controls.SkiaShaderCarousel.TransitionTemplate" data-throw-if-not-resolved="false"></xref> is set.
 
@@ -1543,8 +1546,8 @@ items:
   type: Field
   source:
     id: TransitionShaderCodeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 50
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 51
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1566,8 +1569,8 @@ items:
   type: Property
   source:
     id: TransitionShaderCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 68
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 69
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1576,7 +1579,7 @@ items:
 
     come from a packaged file (generated, downloaded, user-edited). Used when <xref href="DrawnUi.Controls.SkiaShaderCarousel.TransitionShader" data-throw-if-not-resolved="false"></xref>
 
-    is not set; wrapped by the same template. Can be changed at any time.
+    is not set; it has the same form, <code>main</code> included, and the same template. Can be changed at any time.
   example: []
   syntax:
     content: public string TransitionShaderCode { get; set; }
@@ -1598,8 +1601,8 @@ items:
   type: Field
   source:
     id: TransitionTemplateProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 74
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 75
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1621,8 +1624,8 @@ items:
   type: Property
   source:
     id: TransitionTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 92
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 93
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1653,8 +1656,8 @@ items:
   type: Field
   source:
     id: InterruptedTransitionMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 98
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 99
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1676,8 +1679,8 @@ items:
   type: Property
   source:
     id: InterruptedTransitionMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 109
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 110
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1708,8 +1711,8 @@ items:
   type: Property
   source:
     id: TransitionEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 119
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 120
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1738,8 +1741,8 @@ items:
   type: Method
   source:
     id: CreateTransitionEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 126
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1769,8 +1772,8 @@ items:
   type: Property
   source:
     id: TransitionFromIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 131
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 132
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1796,8 +1799,8 @@ items:
   type: Property
   source:
     id: TransitionToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 137
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 138
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1826,8 +1829,8 @@ items:
   type: Event
   source:
     id: FromToChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 143
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 144
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1854,8 +1857,8 @@ items:
   type: Method
   source:
     id: OnFromToChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 160
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 161
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1876,8 +1879,8 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 165
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 166
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1903,8 +1906,8 @@ items:
   type: Method
   source:
     id: SetupFromTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 191
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 192
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1934,8 +1937,8 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 212
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 213
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1975,8 +1978,8 @@ items:
   type: Method
   source:
     id: OnChildrenInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 219
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 220
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1999,8 +2002,8 @@ items:
   type: Method
   source:
     id: OnScrollProgressChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 231
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 232
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2023,8 +2026,8 @@ items:
   type: Method
   source:
     id: AnimateVisibleChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 318
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 319
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2053,8 +2056,8 @@ items:
   type: Method
   source:
     id: IsSlideHitTestable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 326
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2089,8 +2092,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 338
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 339
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2120,8 +2123,8 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 378
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 379
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2170,8 +2173,8 @@ items:
   type: Method
   source:
     id: CheckTransitionEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
-    startLine: 498
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaShaderCarousel.cs
+    startLine: 499
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -15208,6 +15211,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

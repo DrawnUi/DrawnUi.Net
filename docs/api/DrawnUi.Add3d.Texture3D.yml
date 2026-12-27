@@ -6,6 +6,7 @@ items:
   parent: DrawnUi.Add3d
   children:
   - DrawnUi.Add3d.Texture3D.Decode(System.Byte[])
+  - DrawnUi.Add3d.Texture3D.DecodeWithAlpha(System.Byte[],System.Byte[])
   - DrawnUi.Add3d.Texture3D.FromImage(SkiaSharp.SKImage)
   - DrawnUi.Add3d.Texture3D.Height
   - DrawnUi.Add3d.Texture3D.Width
@@ -18,8 +19,8 @@ items:
   type: Class
   source:
     id: Texture3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 98
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 538
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -48,6 +49,40 @@ items:
   - System.Object.ToString
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.Texture3D.DecodeWithAlpha(System.Byte[],System.Byte[])
+  commentId: M:DrawnUi.Add3d.Texture3D.DecodeWithAlpha(System.Byte[],System.Byte[])
+  id: DecodeWithAlpha(System.Byte[],System.Byte[])
+  parent: DrawnUi.Add3d.Texture3D
+  langs:
+  - csharp
+  - vb
+  name: DecodeWithAlpha(byte[], byte[])
+  nameWithType: Texture3D.DecodeWithAlpha(byte[], byte[])
+  fullName: DrawnUi.Add3d.Texture3D.DecodeWithAlpha(byte[], byte[])
+  type: Method
+  source:
+    id: DecodeWithAlpha
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 545
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Decode color and matching separate opacity map. Red channel supplies linear coverage.
+  example: []
+  syntax:
+    content: public static Texture3D DecodeWithAlpha(byte[] color, byte[] mask)
+    parameters:
+    - id: color
+      type: System.Byte[]
+    - id: mask
+      type: System.Byte[]
+    return:
+      type: DrawnUi.Add3d.Texture3D
+    content.vb: Public Shared Function DecodeWithAlpha(color As Byte(), mask As Byte()) As Texture3D
+  overload: DrawnUi.Add3d.Texture3D.DecodeWithAlpha*
+  nameWithType.vb: Texture3D.DecodeWithAlpha(Byte(), Byte())
+  fullName.vb: DrawnUi.Add3d.Texture3D.DecodeWithAlpha(Byte(), Byte())
+  name.vb: DecodeWithAlpha(Byte(), Byte())
 - uid: DrawnUi.Add3d.Texture3D.Decode(System.Byte[])
   commentId: M:DrawnUi.Add3d.Texture3D.Decode(System.Byte[])
   id: Decode(System.Byte[])
@@ -61,8 +96,8 @@ items:
   type: Method
   source:
     id: Decode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 105
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 559
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -93,8 +128,8 @@ items:
   type: Method
   source:
     id: FromImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 112
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 566
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -122,8 +157,8 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 119
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 573
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -149,8 +184,8 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 122
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 576
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -581,12 +616,12 @@ references:
   - uid: DrawnUi.Extensions
     name: Extensions
     href: DrawnUi.Extensions.html
-- uid: DrawnUi.Add3d.Texture3D.Decode*
-  commentId: Overload:DrawnUi.Add3d.Texture3D.Decode
-  href: DrawnUi.Add3d.Texture3D.html#DrawnUi_Add3d_Texture3D_Decode_System_Byte___
-  name: Decode
-  nameWithType: Texture3D.Decode
-  fullName: DrawnUi.Add3d.Texture3D.Decode
+- uid: DrawnUi.Add3d.Texture3D.DecodeWithAlpha*
+  commentId: Overload:DrawnUi.Add3d.Texture3D.DecodeWithAlpha
+  href: DrawnUi.Add3d.Texture3D.html#DrawnUi_Add3d_Texture3D_DecodeWithAlpha_System_Byte___System_Byte___
+  name: DecodeWithAlpha
+  nameWithType: Texture3D.DecodeWithAlpha
+  fullName: DrawnUi.Add3d.Texture3D.DecodeWithAlpha
 - uid: System.Byte[]
   isExternal: true
   href: https://learn.microsoft.com/dotnet/api/system.byte
@@ -617,6 +652,12 @@ references:
   name: Texture3D
   nameWithType: Texture3D
   fullName: DrawnUi.Add3d.Texture3D
+- uid: DrawnUi.Add3d.Texture3D.Decode*
+  commentId: Overload:DrawnUi.Add3d.Texture3D.Decode
+  href: DrawnUi.Add3d.Texture3D.html#DrawnUi_Add3d_Texture3D_Decode_System_Byte___
+  name: Decode
+  nameWithType: Texture3D.Decode
+  fullName: DrawnUi.Add3d.Texture3D.Decode
 - uid: DrawnUi.Add3d.Texture3D.FromImage*
   commentId: Overload:DrawnUi.Add3d.Texture3D.FromImage
   href: DrawnUi.Add3d.Texture3D.html#DrawnUi_Add3d_Texture3D_FromImage_SkiaSharp_SKImage_

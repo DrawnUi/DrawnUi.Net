@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: SkiaCursor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -94,6 +94,7 @@ items:
   - DrawnUi.Draw.SkiaShape.StrokeBlendMode
   - DrawnUi.Draw.SkiaShape.GetDashArray(System.Double[],System.Single)
   - DrawnUi.Draw.SkiaShape.CalculateSizeForStrokeFromContent(SkiaSharp.SKRect,System.Single)
+  - DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
   - DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
   - DrawnUi.Draw.SkiaShape.MeasureContent(System.Collections.Generic.IEnumerable{DrawnUi.Draw.SkiaControl},SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaShape.BorderWithPixels
@@ -629,6 +630,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -876,7 +878,6 @@ items:
   - DrawnUi.Draw.SkiaControl.SetMeasuredAdaptToContentSize(DrawnUi.Infrastructure.MeasuringConstraints,System.Single)
   - DrawnUi.Draw.SkiaControl.GetSizeInPoints(SkiaSharp.SKSize,System.Single)
   - DrawnUi.Draw.SkiaControl.CreateMeasureRequest(System.Single,System.Single,System.Single)
-  - DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
   - DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.ContractPixelsRect(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.ContractPixelsRect(SkiaSharp.SKRect,System.Single,Microsoft.Maui.Thickness@)
@@ -1387,7 +1388,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1428,7 +1429,7 @@ items:
   type: Method
   source:
     id: Initialize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1455,7 +1456,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1480,19 +1481,19 @@ items:
   type: Method
   source:
     id: OnVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 69
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: todo override for templated skialayout to use ViewsProvider
+  summary: Called when this control was shown or hidden.
   example: []
   syntax:
     content: public override void OnVisibilityChanged(bool newvalue)
     parameters:
     - id: newvalue
       type: System.Boolean
-      description: ''
+      description: True when the control is visible.
     content.vb: Public Overrides Sub OnVisibilityChanged(newvalue As Boolean)
   overridden: DrawnUi.Draw.SkiaControl.OnVisibilityChanged(System.Boolean)
   overload: DrawnUi.Draw.SkiaCursor.OnVisibilityChanged*
@@ -1512,7 +1513,7 @@ items:
   type: Method
   source:
     id: OnParentVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -1554,7 +1555,7 @@ items:
   type: Field
   source:
     id: BlinkAlpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -1577,7 +1578,7 @@ items:
   type: Method
   source:
     id: UpdateColors
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -1599,7 +1600,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1624,7 +1625,7 @@ items:
   type: Field
   source:
     id: ColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -1647,7 +1648,7 @@ items:
   type: Property
   source:
     id: Color
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\EditText\SkiaCursor.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\EditText\SkiaCursor.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -2351,6 +2352,61 @@ references:
     name: Single
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  commentId: M:DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  parent: DrawnUi.Draw.SkiaShape
+  isExternal: true
+  href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  name: GetMeasuringRectForChildren(float, float, double)
+  nameWithType: SkiaShape.GetMeasuringRectForChildren(float, float, double)
+  fullName: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(float, float, double)
+  nameWithType.vb: SkiaShape.GetMeasuringRectForChildren(Single, Single, Double)
+  fullName.vb: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(Single, Single, Double)
+  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+    name: GetMeasuringRectForChildren
+    href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+    name: GetMeasuringRectForChildren
+    href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  - name: (
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
 - uid: DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
   commentId: M:DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
@@ -14572,6 +14628,42 @@ references:
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -18969,61 +19061,6 @@ references:
     name: Single
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: )
-- uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-  commentId: M:DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-  parent: DrawnUi.Draw.SkiaControl
-  isExternal: true
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  name: GetMeasuringRectForChildren(float, float, double)
-  nameWithType: SkiaControl.GetMeasuringRectForChildren(float, float, double)
-  fullName: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(float, float, double)
-  nameWithType.vb: SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
-  fullName.vb: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
-  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-    name: GetMeasuringRectForChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  - name: (
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-    name: GetMeasuringRectForChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  - name: (
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)

@@ -41,7 +41,7 @@ items:
   type: Class
   source:
     id: SkiaWheelPicker
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -579,6 +579,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1349,7 +1350,7 @@ items:
   type: Property
   source:
     id: Scroller
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1374,7 +1375,7 @@ items:
   type: Field
   source:
     id: Wheel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1397,7 +1398,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1422,7 +1423,7 @@ items:
   type: Method
   source:
     id: AttachScroller
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1447,7 +1448,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1481,8 +1482,8 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 68
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 70
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1503,8 +1504,8 @@ items:
   type: Method
   source:
     id: ApplyItemsSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 80
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 82
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1528,8 +1529,8 @@ items:
   type: Method
   source:
     id: OnItemSourceChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 86
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 88
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1552,8 +1553,8 @@ items:
   type: Method
   source:
     id: OnItemsSourceCollectionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 93
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 95
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1585,8 +1586,8 @@ items:
   type: Property
   source:
     id: ItemsCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 113
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 115
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1610,8 +1611,8 @@ items:
   type: Method
   source:
     id: UpdateIndexFromWheel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 126
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 128
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1632,8 +1633,8 @@ items:
   type: Method
   source:
     id: UpdateWheelFromIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 147
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 149
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1654,8 +1655,8 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 163
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 165
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1682,8 +1683,8 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 169
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 171
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1705,8 +1706,8 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 189
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 191
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1730,8 +1731,8 @@ items:
   type: Field
   source:
     id: VisibleItemsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 195
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1753,8 +1754,8 @@ items:
   type: Property
   source:
     id: VisibleItems
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 201
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 203
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1778,8 +1779,8 @@ items:
   type: Field
   source:
     id: BackgroundViewProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 207
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 209
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1801,8 +1802,8 @@ items:
   type: Property
   source:
     id: BackgroundView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 219
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 221
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1826,8 +1827,8 @@ items:
   type: Field
   source:
     id: LinesColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 225
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1849,8 +1850,8 @@ items:
   type: Property
   source:
     id: LinesColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 231
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1874,8 +1875,8 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 237
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 239
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1897,11 +1898,13 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 243
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 248
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: Text color of the items in the default cell.
+  example: []
   syntax:
     content: public Color TextColor { get; set; }
     parameters: []
@@ -1922,8 +1925,8 @@ items:
   type: Field
   source:
     id: TextSelectedColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 249
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 254
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1945,11 +1948,16 @@ items:
   type: Property
   source:
     id: TextSelectedColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 255
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 264
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: >-
+    Text color of the selected item in the default cell. Until it is set the selected item keeps
+
+    <xref href="DrawnUi.Controls.SkiaWheelPicker.TextColor" data-throw-if-not-resolved="false"></xref> and is shown in bold.
+  example: []
   syntax:
     content: public Color TextSelectedColor { get; set; }
     parameters: []
@@ -1970,8 +1978,8 @@ items:
   type: Method
   source:
     id: SetBackgroundView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 283
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 292
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2000,8 +2008,8 @@ items:
   type: Method
   source:
     id: CreateDefaultTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
-    startLine: 304
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPicker.cs
+    startLine: 313
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -13321,6 +13329,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
@@ -43345,6 +43389,12 @@ references:
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
 - uid: DrawnUi.Controls.SkiaWheelPicker.TextColor*
   commentId: Overload:DrawnUi.Controls.SkiaWheelPicker.TextColor
+  href: DrawnUi.Controls.SkiaWheelPicker.html#DrawnUi_Controls_SkiaWheelPicker_TextColor
+  name: TextColor
+  nameWithType: SkiaWheelPicker.TextColor
+  fullName: DrawnUi.Controls.SkiaWheelPicker.TextColor
+- uid: DrawnUi.Controls.SkiaWheelPicker.TextColor
+  commentId: P:DrawnUi.Controls.SkiaWheelPicker.TextColor
   href: DrawnUi.Controls.SkiaWheelPicker.html#DrawnUi_Controls_SkiaWheelPicker_TextColor
   name: TextColor
   nameWithType: SkiaWheelPicker.TextColor

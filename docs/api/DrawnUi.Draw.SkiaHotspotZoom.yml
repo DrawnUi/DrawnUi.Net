@@ -34,7 +34,7 @@ items:
   type: Class
   source:
     id: SkiaHotspotZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -352,6 +352,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1123,7 +1124,7 @@ items:
   type: Field
   source:
     id: LastValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1148,7 +1149,7 @@ items:
   type: Field
   source:
     id: Value
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1171,7 +1172,7 @@ items:
   type: Method
   source:
     id: ReportZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1193,7 +1194,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1215,7 +1216,7 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1245,7 +1246,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1276,7 +1277,7 @@ items:
   type: Field
   source:
     id: ZoomSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1299,7 +1300,7 @@ items:
   type: Property
   source:
     id: ZoomSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1326,7 +1327,7 @@ items:
   type: Event
   source:
     id: Zoomed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui
@@ -1349,7 +1350,7 @@ items:
   type: Field
   source:
     id: CommandZoomedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1372,7 +1373,7 @@ items:
   type: Property
   source:
     id: CommandZoomed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -1397,7 +1398,7 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1420,7 +1421,7 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1445,7 +1446,7 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -1468,7 +1469,7 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 162
   assemblies:
   - DrawnUi.Maui
@@ -1493,7 +1494,7 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1516,7 +1517,7 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1541,7 +1542,7 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -1564,7 +1565,7 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1589,7 +1590,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui
@@ -7977,6 +7978,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

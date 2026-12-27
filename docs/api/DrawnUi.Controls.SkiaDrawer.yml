@@ -66,11 +66,13 @@ items:
   type: Class
   source:
     id: SkiaDrawer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 6
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 9
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: Slides a panel in from an edge of the screen.
+  example: []
   syntax:
     content: >-
       [ContentProperty("Content")]
@@ -643,6 +645,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1409,8 +1412,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 9
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1434,8 +1437,8 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 14
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 17
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1459,8 +1462,8 @@ items:
   type: Property
   source:
     id: CommandClose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 25
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 28
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1486,8 +1489,8 @@ items:
   type: Property
   source:
     id: CommandOpen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 42
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 45
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1513,8 +1516,8 @@ items:
   type: Property
   source:
     id: CommandToggle
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 59
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 62
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1540,8 +1543,8 @@ items:
   type: Method
   source:
     id: OnAppeared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 73
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 76
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1567,8 +1570,8 @@ items:
   type: Method
   source:
     id: OnDisappearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 83
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 86
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1593,8 +1596,8 @@ items:
   type: Method
   source:
     id: OnDisappeared
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 93
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 96
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1619,8 +1622,8 @@ items:
   type: Method
   source:
     id: OnAppearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 103
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 106
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1646,8 +1649,8 @@ items:
   type: Method
   source:
     id: OnScrollingStateChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 113
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 116
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1674,8 +1677,8 @@ items:
   type: Method
   source:
     id: ApplyAutoCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 124
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1696,8 +1699,8 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 140
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 143
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1724,8 +1727,8 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 153
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 156
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1752,8 +1755,8 @@ items:
   type: Method
   source:
     id: SendStateTransitionComplete
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 167
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 170
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1774,8 +1777,8 @@ items:
   type: Event
   source:
     id: StateTransitionComplete
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 172
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 175
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1797,8 +1800,8 @@ items:
   type: Event
   source:
     id: IsOpenChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 174
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 177
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1820,8 +1823,8 @@ items:
   type: Event
   source:
     id: Stopped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 175
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 178
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1843,8 +1846,8 @@ items:
   type: Field
   source:
     id: AmplitudeSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 188
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 191
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1866,8 +1869,8 @@ items:
   type: Property
   source:
     id: AmplitudeSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 197
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 200
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1893,8 +1896,8 @@ items:
   type: Field
   source:
     id: HeaderSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 203
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 206
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1916,8 +1919,8 @@ items:
   type: Property
   source:
     id: HeaderSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 212
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 215
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1943,8 +1946,8 @@ items:
   type: Field
   source:
     id: DirectionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 218
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 221
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1966,11 +1969,13 @@ items:
   type: Property
   source:
     id: Direction
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 224
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 230
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: Chooses the edge from which the drawer opens. Default is FromBottom.
+  example: []
   syntax:
     content: public DrawerDirection Direction { get; set; }
     parameters: []
@@ -1991,8 +1996,8 @@ items:
   type: Field
   source:
     id: IsOpenProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 230
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 236
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2014,11 +2019,13 @@ items:
   type: Property
   source:
     id: IsOpen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 245
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 254
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: Opens or closes the drawer and reports its current state. Default is false.
+  example: []
   syntax:
     content: public bool IsOpen { get; set; }
     parameters: []
@@ -2039,8 +2046,8 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 251
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 260
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2062,11 +2069,13 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 265
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 277
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: Holds the panel that moves in and out of view.
+  example: []
   syntax:
     content: public SkiaControl Content { get; set; }
     parameters: []
@@ -2087,8 +2096,8 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 273
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 285
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2114,8 +2123,8 @@ items:
   type: Method
   source:
     id: Close
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 297
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 309
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2136,8 +2145,8 @@ items:
   type: Method
   source:
     id: Open
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 302
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 314
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2158,8 +2167,8 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 333
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 345
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2183,8 +2192,8 @@ items:
   type: Method
   source:
     id: GetOffsetToHide
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 362
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 374
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2210,8 +2219,8 @@ items:
   type: Property
   source:
     id: AutoVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 414
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 426
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2242,12 +2251,12 @@ items:
   type: Method
   source:
     id: GetAutoVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 416
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 428
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: todo calc upon measured size + prop for speed
+  summary: The speed of a snap that no finger gave one, against the displacement.
   example: []
   syntax:
     content: protected override Vector2 GetAutoVelocity(Vector2 displacement)
@@ -2274,8 +2283,8 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 434
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 446
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2301,8 +2310,8 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 474
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 486
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2328,8 +2337,8 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 482
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 494
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2358,8 +2367,8 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 538
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 550
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2392,8 +2401,8 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 559
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 571
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2416,8 +2425,8 @@ items:
   type: Method
   source:
     id: SetIsOpen
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 567
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 579
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2438,8 +2447,8 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 584
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 596
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2476,8 +2485,8 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 597
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 609
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2500,8 +2509,8 @@ items:
   type: Method
   source:
     id: GetClosestSidePoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 613
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 625
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2537,8 +2546,8 @@ items:
   type: Property
   source:
     id: IsUserFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 659
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 671
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2562,8 +2571,8 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 660
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 672
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2587,8 +2596,8 @@ items:
   type: Field
   source:
     id: _panningOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 661
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 673
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2610,8 +2619,8 @@ items:
   type: Property
   source:
     id: VelocityAccumulator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 663
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 675
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2635,8 +2644,8 @@ items:
   type: Field
   source:
     id: ChildWasTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 665
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 677
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2658,8 +2667,8 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 676
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 688
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2686,8 +2695,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 678
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 690
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2717,8 +2726,8 @@ items:
   type: Property
   source:
     id: AutoClose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 1055
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 1067
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2742,8 +2751,8 @@ items:
   type: Method
   source:
     id: ClampOffsetWithRubberBand
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
-    startLine: 1063
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    startLine: 1075
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -14602,6 +14611,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

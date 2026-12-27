@@ -17,8 +17,8 @@ items:
   type: Class
   source:
     id: OffscreenCommand
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2477
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -52,8 +52,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2477
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -82,8 +82,8 @@ items:
   type: Property
   source:
     id: Control
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2477
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -107,8 +107,8 @@ items:
   type: Property
   source:
     id: Cancel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2477
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

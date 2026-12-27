@@ -17,8 +17,8 @@ items:
   type: Class
   source:
     id: SceneAnimationEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 60
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 496
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -53,8 +53,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 60
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 496
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -87,8 +87,8 @@ items:
   type: Property
   source:
     id: Object
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 60
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 496
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -114,8 +114,8 @@ items:
   type: Property
   source:
     id: Animation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 60
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 496
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d

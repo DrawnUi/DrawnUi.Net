@@ -17,13 +17,11 @@ items:
   type: Enum
   source:
     id: LoadState3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 30
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 459
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
-  summary: Where loading a model's <xref href="DrawnUi.Add3d.SkiaModel3D.Source" data-throw-if-not-resolved="false"></xref> stands.
-  example: []
   syntax:
     content: public enum LoadState3D
     content.vb: Public Enum LoadState3D
@@ -42,8 +40,8 @@ items:
   type: Field
   source:
     id: Loading
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 33
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 462
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -66,8 +64,8 @@ items:
   type: Field
   source:
     id: Ready
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 35
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 464
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -90,8 +88,8 @@ items:
   type: Field
   source:
     id: Failed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 37
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 466
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -102,12 +100,6 @@ items:
     return:
       type: DrawnUi.Add3d.LoadState3D
 references:
-- uid: DrawnUi.Add3d.SkiaModel3D.Source
-  commentId: P:DrawnUi.Add3d.SkiaModel3D.Source
-  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Source
-  name: Source
-  nameWithType: SkiaModel3D.Source
-  fullName: DrawnUi.Add3d.SkiaModel3D.Source
 - uid: DrawnUi.Add3d
   commentId: N:DrawnUi.Add3d
   href: DrawnUi.html

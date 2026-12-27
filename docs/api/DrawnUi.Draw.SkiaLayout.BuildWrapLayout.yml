@@ -16,15 +16,12 @@ items:
   type: Class
   source:
     id: BuildWrapLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.BuildWrapLayout.cs
-    startLine: 11
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.BuildWrapLayout.cs
+    startLine: 10
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: >-
-    Implementation for LayoutType.Wrap
-
-    TODO is seems that remaining space is sometimes not super correct, maybe it doesnt account for padding?..
+  summary: Implementation for LayoutType.Wrap
   example: []
   syntax:
     content: 'public class SkiaLayout.BuildWrapLayout : StackLayoutStructure'
@@ -61,8 +58,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.BuildWrapLayout.cs
-    startLine: 13
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.BuildWrapLayout.cs
+    startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -89,8 +86,8 @@ items:
   type: Method
   source:
     id: Build
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.BuildWrapLayout.cs
-    startLine: 17
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\SkiaLayout.BuildWrapLayout.cs
+    startLine: 16
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

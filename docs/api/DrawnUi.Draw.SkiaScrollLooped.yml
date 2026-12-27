@@ -31,7 +31,7 @@ items:
   type: Class
   source:
     id: SkiaScrollLooped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -643,6 +643,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1402,7 +1403,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1427,7 +1428,7 @@ items:
   type: Field
   source:
     id: Debug
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1450,7 +1451,7 @@ items:
   type: Property
   source:
     id: ShouldInvalidateByChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1477,7 +1478,7 @@ items:
   type: Method
   source:
     id: InitializeScroller
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1507,7 +1508,7 @@ items:
   type: Method
   source:
     id: GetItemIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1545,7 +1546,7 @@ items:
   type: Method
   source:
     id: UpdateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 198
   assemblies:
   - DrawnUi.Maui
@@ -1569,7 +1570,7 @@ items:
   type: Method
   source:
     id: CalculateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1599,7 +1600,7 @@ items:
   type: Method
   source:
     id: OffsetOk
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -1631,7 +1632,7 @@ items:
   type: Method
   source:
     id: Snap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -1661,7 +1662,7 @@ items:
   type: Method
   source:
     id: OnDrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -1688,7 +1689,7 @@ items:
   type: Method
   source:
     id: ClampOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 425
   assemblies:
   - DrawnUi.Maui
@@ -1726,7 +1727,7 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 443
   assemblies:
   - DrawnUi.Maui
@@ -1779,7 +1780,7 @@ items:
   type: Method
   source:
     id: ModifyViewportOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 454
   assemblies:
   - DrawnUi.Maui
@@ -1813,7 +1814,7 @@ items:
   type: Field
   source:
     id: CycleSpaceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 506
   assemblies:
   - DrawnUi.Maui
@@ -1836,7 +1837,7 @@ items:
   type: Property
   source:
     id: CycleSpace
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 513
   assemblies:
   - DrawnUi.Maui
@@ -1863,7 +1864,7 @@ items:
   type: Field
   source:
     id: IsBannerProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 525
   assemblies:
   - DrawnUi.Maui
@@ -1886,7 +1887,7 @@ items:
   type: Property
   source:
     id: IsBanner
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScrollLooped.cs
     startLine: 534
   assemblies:
   - DrawnUi.Maui
@@ -12746,6 +12747,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

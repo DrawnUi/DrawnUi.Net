@@ -47,7 +47,7 @@ items:
   type: Class
   source:
     id: ZoomContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -607,6 +607,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1370,7 +1371,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1395,7 +1396,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1420,7 +1421,7 @@ items:
   type: Field
   source:
     id: PanningModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1443,7 +1444,7 @@ items:
   type: Property
   source:
     id: PanningMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1468,7 +1469,7 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1491,7 +1492,7 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1516,7 +1517,7 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1539,7 +1540,7 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1564,7 +1565,7 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1587,7 +1588,7 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1612,7 +1613,7 @@ items:
   type: Field
   source:
     id: ZoomSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1635,7 +1636,7 @@ items:
   type: Property
   source:
     id: ZoomSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1662,7 +1663,7 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1685,7 +1686,7 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1710,7 +1711,7 @@ items:
   type: Field
   source:
     id: PanSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1733,7 +1734,7 @@ items:
   type: Property
   source:
     id: PanSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1758,7 +1759,7 @@ items:
   type: Field
   source:
     id: InvertPanProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui
@@ -1781,7 +1782,7 @@ items:
   type: Property
   source:
     id: InvertPan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1811,7 +1812,7 @@ items:
   type: Method
   source:
     id: ScalePixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -1841,7 +1842,7 @@ items:
   type: Method
   source:
     id: ScalePoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -1871,7 +1872,7 @@ items:
   type: Field
   source:
     id: ContentScaledRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1894,7 +1895,7 @@ items:
   type: Method
   source:
     id: ComputeContentScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -1933,7 +1934,7 @@ items:
   type: Method
   source:
     id: DrawViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1968,7 +1969,7 @@ items:
   type: Field
   source:
     id: _pinchCenter
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 313
   assemblies:
   - DrawnUi.Maui
@@ -1991,7 +1992,7 @@ items:
   type: Field
   source:
     id: OffsetImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -2016,7 +2017,7 @@ items:
   type: Field
   source:
     id: _panStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -2039,7 +2040,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 330
   assemblies:
   - DrawnUi.Maui
@@ -2070,7 +2071,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 500
   assemblies:
   - DrawnUi.Maui
@@ -2092,7 +2093,7 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 510
   assemblies:
   - DrawnUi.Maui
@@ -2122,7 +2123,7 @@ items:
   type: Field
   source:
     id: _animatorValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 571
   assemblies:
   - DrawnUi.Maui
@@ -2145,7 +2146,7 @@ items:
   type: Field
   source:
     id: LastValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 576
   assemblies:
   - DrawnUi.Maui
@@ -2170,7 +2171,7 @@ items:
   type: Field
   source:
     id: Value
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 578
   assemblies:
   - DrawnUi.Maui
@@ -2193,7 +2194,7 @@ items:
   type: Method
   source:
     id: InitializeAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 580
   assemblies:
   - DrawnUi.Maui
@@ -13689,6 +13690,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

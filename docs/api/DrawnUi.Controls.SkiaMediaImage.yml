@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: SkiaMediaImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 3
   assemblies:
   - DrawnUi.Maui
@@ -164,6 +164,7 @@ items:
   - DrawnUi.Draw.SkiaImage.ClearBitmap
   - DrawnUi.Draw.SkiaImage.OnError(System.String)
   - DrawnUi.Draw.SkiaImage.OnSuccess(System.String)
+  - DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
   - DrawnUi.Draw.SkiaImage.SubscribeToCanReload
   - DrawnUi.Draw.SkiaImage.HasError
   - DrawnUi.Draw.SkiaImage.Error
@@ -442,6 +443,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -890,7 +892,6 @@ items:
   - DrawnUi.Draw.SkiaControl.RegisterGestureListener(DrawnUi.Draw.ISkiaGestureListener)
   - DrawnUi.Draw.SkiaControl.UnregisterGestureListener(DrawnUi.Draw.ISkiaGestureListener)
   - DrawnUi.Draw.SkiaControl.GestureListeners
-  - DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
   - DrawnUi.Draw.SkiaControl.ClearParent
   - DrawnUi.Draw.SkiaControl.StopAnimations
   - DrawnUi.Draw.SkiaControl.SetParent(DrawnUi.Draw.IDrawnBase)
@@ -1208,7 +1209,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1233,7 +1234,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1258,19 +1259,19 @@ items:
   type: Method
   source:
     id: OnVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: todo override for templated skialayout to use ViewsProvider
+  summary: Called when this control was shown or hidden.
   example: []
   syntax:
     content: public override void OnVisibilityChanged(bool newvalue)
     parameters:
     - id: newvalue
       type: System.Boolean
-      description: ''
+      description: True when the control is visible.
     content.vb: Public Overrides Sub OnVisibilityChanged(newvalue As Boolean)
   overridden: DrawnUi.Draw.SkiaControl.OnVisibilityChanged(System.Boolean)
   overload: DrawnUi.Controls.SkiaMediaImage.OnVisibilityChanged*
@@ -1290,7 +1291,7 @@ items:
   type: Method
   source:
     id: SetImageSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1317,7 +1318,7 @@ items:
   type: Method
   source:
     id: LoadImageFrames
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1345,7 +1346,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1370,7 +1371,7 @@ items:
   type: Property
   source:
     id: GifRenderer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\PlayFrames\SkiaMediaImage.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -2857,6 +2858,41 @@ references:
     name: String
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+  commentId: M:DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+  parent: DrawnUi.Draw.SkiaImage
+  href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
+  name: OnParentChanged(IDrawnBase, IDrawnBase)
+  nameWithType: SkiaImage.OnParentChanged(IDrawnBase, IDrawnBase)
+  fullName: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase, DrawnUi.Draw.IDrawnBase)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+    name: OnParentChanged
+    href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
+  - name: (
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+    name: OnParentChanged
+    href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
+  - name: (
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
   - name: )
 - uid: DrawnUi.Draw.SkiaImage.SubscribeToCanReload
   commentId: M:DrawnUi.Draw.SkiaImage.SubscribeToCanReload
@@ -9423,6 +9459,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
@@ -18893,41 +18965,6 @@ references:
   name: GestureListeners
   nameWithType: SkiaControl.GestureListeners
   fullName: DrawnUi.Draw.SkiaControl.GestureListeners
-- uid: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-  commentId: M:DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
-  name: OnParentChanged(IDrawnBase, IDrawnBase)
-  nameWithType: SkiaControl.OnParentChanged(IDrawnBase, IDrawnBase)
-  fullName: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase, DrawnUi.Draw.IDrawnBase)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-    name: OnParentChanged
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
-  - name: (
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: ','
-  - name: " "
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-    name: OnParentChanged
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
-  - name: (
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: ','
-  - name: " "
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: )
 - uid: DrawnUi.Draw.SkiaControl.ClearParent
   commentId: M:DrawnUi.Draw.SkiaControl.ClearParent
   parent: DrawnUi.Draw.SkiaControl

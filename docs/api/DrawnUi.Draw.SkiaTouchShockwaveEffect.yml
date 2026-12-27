@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: SkiaTouchShockwaveEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -158,6 +158,7 @@ items:
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
   extensionMethods:
+  - DrawnUi.Draw.SkiaShaderEffect.DrawnUi.Draw.Lights.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
   - DrawnUi.Draw.SkiaTouchShockwaveEffect.DrawnUi.Draw.FluentExtensions.Assign``1(DrawnUi.Draw.SkiaTouchShockwaveEffect@)
   - DrawnUi.Draw.SkiaTouchShockwaveEffect.DrawnUi.Draw.FluentExtensions.OnShaderError``1(System.Action{DrawnUi.Draw.SkiaTouchShockwaveEffect,System.String})
   - DrawnUi.Draw.SkiaTouchShockwaveEffect.DrawnUi.Draw.ThemeBindings.WithThemeBinding``1(Microsoft.Maui.Controls.BindableProperty,System.Object,System.Object,System.Object)
@@ -175,7 +176,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -200,7 +201,7 @@ items:
   type: Property
   source:
     id: WaveDurationMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -227,7 +228,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -252,7 +253,7 @@ items:
   type: Method
   source:
     id: UpdateState
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -278,7 +279,7 @@ items:
   type: Method
   source:
     id: Attach
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -307,7 +308,7 @@ items:
   type: Method
   source:
     id: CreateUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -340,7 +341,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -2737,6 +2738,95 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.object.tostring
   - name: (
   - name: )
+- uid: DrawnUi.Draw.SkiaShaderEffect.DrawnUi.Draw.Lights.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+  commentId: M:DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+  parent: DrawnUi.Draw.Lights
+  definition: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+  href: DrawnUi.Draw.Lights.html#DrawnUi_Draw_Lights_SetLights_DrawnUi_Draw_SkiaShaderEffect_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__SkiaSharp_SKPoint_System_Single_System_Single_
+  name: SetLights(SkiaShaderEffect, IReadOnlyList<Light>, SKPoint, float, float)
+  nameWithType: Lights.SetLights(SkiaShaderEffect, IReadOnlyList<Light>, SKPoint, float, float)
+  fullName: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect, System.Collections.Generic.IReadOnlyList<DrawnUi.Draw.Light>, SkiaSharp.SKPoint, float, float)
+  nameWithType.vb: Lights.SetLights(SkiaShaderEffect, IReadOnlyList(Of Light), SKPoint, Single, Single)
+  fullName.vb: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect, System.Collections.Generic.IReadOnlyList(Of DrawnUi.Draw.Light), SkiaSharp.SKPoint, Single, Single)
+  name.vb: SetLights(SkiaShaderEffect, IReadOnlyList(Of Light), SKPoint, Single, Single)
+  spec.csharp:
+  - uid: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+    name: SetLights
+    href: DrawnUi.Draw.Lights.html#DrawnUi_Draw_Lights_SetLights_DrawnUi_Draw_SkiaShaderEffect_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__SkiaSharp_SKPoint_System_Single_System_Single_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShaderEffect
+    name: SkiaShaderEffect
+    href: DrawnUi.Draw.SkiaShaderEffect.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKPoint
+    name: SKPoint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skpoint
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+    name: SetLights
+    href: DrawnUi.Draw.Lights.html#DrawnUi_Draw_Lights_SetLights_DrawnUi_Draw_SkiaShaderEffect_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__SkiaSharp_SKPoint_System_Single_System_Single_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShaderEffect
+    name: SkiaShaderEffect
+    href: DrawnUi.Draw.SkiaShaderEffect.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKPoint
+    name: SKPoint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skpoint
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
 - uid: DrawnUi.Draw.SkiaTouchShockwaveEffect.DrawnUi.Draw.FluentExtensions.Assign``1(DrawnUi.Draw.SkiaTouchShockwaveEffect@)
   commentId: M:DrawnUi.Draw.FluentExtensions.Assign``1(``0,``0@)
   parent: DrawnUi.Draw.FluentExtensions
@@ -3114,6 +3204,101 @@ references:
   - name: " "
   - name: T
   - name: )
+- uid: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+  commentId: M:DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+  isExternal: true
+  href: DrawnUi.Draw.Lights.html#DrawnUi_Draw_Lights_SetLights_DrawnUi_Draw_SkiaShaderEffect_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__SkiaSharp_SKPoint_System_Single_System_Single_
+  name: SetLights(SkiaShaderEffect, IReadOnlyList<Light>, SKPoint, float, float)
+  nameWithType: Lights.SetLights(SkiaShaderEffect, IReadOnlyList<Light>, SKPoint, float, float)
+  fullName: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect, System.Collections.Generic.IReadOnlyList<DrawnUi.Draw.Light>, SkiaSharp.SKPoint, float, float)
+  nameWithType.vb: Lights.SetLights(SkiaShaderEffect, IReadOnlyList(Of Light), SKPoint, Single, Single)
+  fullName.vb: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect, System.Collections.Generic.IReadOnlyList(Of DrawnUi.Draw.Light), SkiaSharp.SKPoint, Single, Single)
+  name.vb: SetLights(SkiaShaderEffect, IReadOnlyList(Of Light), SKPoint, Single, Single)
+  spec.csharp:
+  - uid: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+    name: SetLights
+    href: DrawnUi.Draw.Lights.html#DrawnUi_Draw_Lights_SetLights_DrawnUi_Draw_SkiaShaderEffect_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__SkiaSharp_SKPoint_System_Single_System_Single_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShaderEffect
+    name: SkiaShaderEffect
+    href: DrawnUi.Draw.SkiaShaderEffect.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKPoint
+    name: SKPoint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skpoint
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.Lights.SetLights(DrawnUi.Draw.SkiaShaderEffect,System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light},SkiaSharp.SKPoint,System.Single,System.Single)
+    name: SetLights
+    href: DrawnUi.Draw.Lights.html#DrawnUi_Draw_Lights_SetLights_DrawnUi_Draw_SkiaShaderEffect_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__SkiaSharp_SKPoint_System_Single_System_Single_
+  - name: (
+  - uid: DrawnUi.Draw.SkiaShaderEffect
+    name: SkiaShaderEffect
+    href: DrawnUi.Draw.SkiaShaderEffect.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKPoint
+    name: SKPoint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skpoint
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Draw.Lights
+  commentId: T:DrawnUi.Draw.Lights
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.Lights.html
+  name: Lights
+  nameWithType: Lights
+  fullName: DrawnUi.Draw.Lights
 - uid: DrawnUi.Draw.FluentExtensions.Assign``1(``0,``0@)
   commentId: M:DrawnUi.Draw.FluentExtensions.Assign``1(``0,``0@)
   href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_Assign__1___0___0__

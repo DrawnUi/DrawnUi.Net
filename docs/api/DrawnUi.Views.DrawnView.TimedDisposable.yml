@@ -18,8 +18,8 @@ items:
   type: Struct
   source:
     id: TimedDisposable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2380
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2395
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -50,8 +50,8 @@ items:
   type: Property
   source:
     id: Disposable
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2382
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2397
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -75,8 +75,8 @@ items:
   type: Property
   source:
     id: EnqueuedTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2383
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2398
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -100,8 +100,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2385
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2400
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -128,8 +128,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 2391
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 2406
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

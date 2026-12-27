@@ -8,7 +8,9 @@ items:
   - DrawnUi.Add3d.Mesh3D.Cuboid(System.Single,System.Single,System.Single)
   - DrawnUi.Add3d.Mesh3D.Cylinder(System.Single,System.Single)
   - DrawnUi.Add3d.Mesh3D.Extrude(SkiaSharp.SKPath,System.Single)
+  - DrawnUi.Add3d.Mesh3D.FromIndexed(System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.UInt32},System.ReadOnlySpan{System.Numerics.Vector2})
   - DrawnUi.Add3d.Mesh3D.Lathe(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
+  - DrawnUi.Add3d.Mesh3D.LatheSmooth(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
   - DrawnUi.Add3d.Mesh3D.RoundedCuboid(System.Single,System.Single,System.Single,System.Single,System.Boolean)
   - DrawnUi.Add3d.Mesh3D.Sphere(System.Single)
   - DrawnUi.Add3d.Mesh3D.Torus(System.Single,System.Single)
@@ -22,7 +24,7 @@ items:
   type: Class
   source:
     id: Mesh3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -48,6 +50,44 @@ items:
   - System.Object.ToString
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.Mesh3D.FromIndexed(System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.UInt32},System.ReadOnlySpan{System.Numerics.Vector2})
+  commentId: M:DrawnUi.Add3d.Mesh3D.FromIndexed(System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.UInt32},System.ReadOnlySpan{System.Numerics.Vector2})
+  id: FromIndexed(System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.Numerics.Vector3},System.ReadOnlySpan{System.UInt32},System.ReadOnlySpan{System.Numerics.Vector2})
+  parent: DrawnUi.Add3d.Mesh3D
+  langs:
+  - csharp
+  - vb
+  name: FromIndexed(ReadOnlySpan<Vector3>, ReadOnlySpan<Vector3>, ReadOnlySpan<uint>, ReadOnlySpan<Vector2>)
+  nameWithType: Mesh3D.FromIndexed(ReadOnlySpan<Vector3>, ReadOnlySpan<Vector3>, ReadOnlySpan<uint>, ReadOnlySpan<Vector2>)
+  fullName: DrawnUi.Add3d.Mesh3D.FromIndexed(System.ReadOnlySpan<System.Numerics.Vector3>, System.ReadOnlySpan<System.Numerics.Vector3>, System.ReadOnlySpan<uint>, System.ReadOnlySpan<System.Numerics.Vector2>)
+  type: Method
+  source:
+    id: FromIndexed
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 16
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Copy triangle streams for procedural geometry. UVs may be empty.
+  example: []
+  syntax:
+    content: public static Mesh3D FromIndexed(ReadOnlySpan<Vector3> positions, ReadOnlySpan<Vector3> normals, ReadOnlySpan<uint> indices, ReadOnlySpan<Vector2> uv = default)
+    parameters:
+    - id: positions
+      type: System.ReadOnlySpan{System.Numerics.Vector3}
+    - id: normals
+      type: System.ReadOnlySpan{System.Numerics.Vector3}
+    - id: indices
+      type: System.ReadOnlySpan{System.UInt32}
+    - id: uv
+      type: System.ReadOnlySpan{System.Numerics.Vector2}
+    return:
+      type: DrawnUi.Add3d.Mesh3D
+    content.vb: Public Shared Function FromIndexed(positions As ReadOnlySpan(Of Vector3), normals As ReadOnlySpan(Of Vector3), indices As ReadOnlySpan(Of UInteger), uv As ReadOnlySpan(Of Vector2) = Nothing) As Mesh3D
+  overload: DrawnUi.Add3d.Mesh3D.FromIndexed*
+  nameWithType.vb: Mesh3D.FromIndexed(ReadOnlySpan(Of Vector3), ReadOnlySpan(Of Vector3), ReadOnlySpan(Of UInteger), ReadOnlySpan(Of Vector2))
+  fullName.vb: DrawnUi.Add3d.Mesh3D.FromIndexed(System.ReadOnlySpan(Of System.Numerics.Vector3), System.ReadOnlySpan(Of System.Numerics.Vector3), System.ReadOnlySpan(Of UInteger), System.ReadOnlySpan(Of System.Numerics.Vector2))
+  name.vb: FromIndexed(ReadOnlySpan(Of Vector3), ReadOnlySpan(Of Vector3), ReadOnlySpan(Of UInteger), ReadOnlySpan(Of Vector2))
 - uid: DrawnUi.Add3d.Mesh3D.Lathe(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
   commentId: M:DrawnUi.Add3d.Mesh3D.Lathe(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
   id: Lathe(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
@@ -61,8 +101,8 @@ items:
   type: Method
   source:
     id: Lathe
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 47
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 98
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -87,6 +127,42 @@ items:
   nameWithType.vb: Mesh3D.Lathe(IReadOnlyList(Of (Radius As Single, Height As Single)), Integer)
   fullName.vb: DrawnUi.Add3d.Mesh3D.Lathe(System.Collections.Generic.IReadOnlyList(Of (Radius As Single, Height As Single)), Integer)
   name.vb: Lathe(IReadOnlyList(Of (Radius As Single, Height As Single)), Integer)
+- uid: DrawnUi.Add3d.Mesh3D.LatheSmooth(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
+  commentId: M:DrawnUi.Add3d.Mesh3D.LatheSmooth(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
+  id: LatheSmooth(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}},System.Int32)
+  parent: DrawnUi.Add3d.Mesh3D
+  langs:
+  - csharp
+  - vb
+  name: LatheSmooth(IReadOnlyList<(float Radius, float Height)>, int)
+  nameWithType: Mesh3D.LatheSmooth(IReadOnlyList<(float Radius, float Height)>, int)
+  fullName: DrawnUi.Add3d.Mesh3D.LatheSmooth(System.Collections.Generic.IReadOnlyList<(float Radius, float Height)>, int)
+  type: Method
+  source:
+    id: LatheSmooth
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 145
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Revolve a continuous curved profile, sharing normals between bands.
+        Use Lathe for sharp corners. Endpoints at radius zero meet on axis.
+  example: []
+  syntax:
+    content: public static Mesh3D LatheSmooth(IReadOnlyList<(float Radius, float Height)> profile, int segments)
+    parameters:
+    - id: profile
+      type: System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Single,System.Single}}
+    - id: segments
+      type: System.Int32
+    return:
+      type: DrawnUi.Add3d.Mesh3D
+    content.vb: Public Shared Function LatheSmooth(profile As IReadOnlyList(Of (Radius As Single, Height As Single)), segments As Integer) As Mesh3D
+  overload: DrawnUi.Add3d.Mesh3D.LatheSmooth*
+  nameWithType.vb: Mesh3D.LatheSmooth(IReadOnlyList(Of (Radius As Single, Height As Single)), Integer)
+  fullName.vb: DrawnUi.Add3d.Mesh3D.LatheSmooth(System.Collections.Generic.IReadOnlyList(Of (Radius As Single, Height As Single)), Integer)
+  name.vb: LatheSmooth(IReadOnlyList(Of (Radius As Single, Height As Single)), Integer)
 - uid: DrawnUi.Add3d.Mesh3D.Cylinder(System.Single,System.Single)
   commentId: M:DrawnUi.Add3d.Mesh3D.Cylinder(System.Single,System.Single)
   id: Cylinder(System.Single,System.Single)
@@ -100,8 +176,8 @@ items:
   type: Method
   source:
     id: Cylinder
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 89
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 169
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -134,8 +210,8 @@ items:
   type: Method
   source:
     id: Sphere
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 96
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 176
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -166,8 +242,8 @@ items:
   type: Method
   source:
     id: Torus
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 112
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 192
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -200,8 +276,8 @@ items:
   type: Method
   source:
     id: Cuboid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 143
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 223
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -236,8 +312,8 @@ items:
   type: Method
   source:
     id: RoundedCuboid
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 163
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -283,17 +359,21 @@ items:
   type: Method
   source:
     id: Extrude
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 229
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 309
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
-    A 2D path pushed into depth (a star, a heart, a check mark, a logo, a digit), <code class="paramref">depth</code> thick,
+    A 2D path pushed into depth (a star, a heart, a check mark, a logo, a digit, text), <code class="paramref">depth</code>
 
-    facing the viewer, centered on the path's bounds; path units, y down as in Skia. Each closed contour is its own
+    thick, facing the viewer, centered on the path's bounds; path units, y down as in Skia. The path's fill type
 
-    solid. An image lies on the front over the path's bounds (mirrored on the back) and runs once around the walls.
+    decides what is solid, as Skia fills it (nonzero or even-odd): a contour around a hole (the inside of an O, a D,
+
+    a ring) cuts it through the front and the back and gives it its own inner walls. An image lies on the front over
+
+    the path's bounds (mirrored on the back) and runs once around each contour's walls.
   example: []
   syntax:
     content: public static Mesh3D Extrude(SKPath path, float depth)
@@ -322,8 +402,8 @@ items:
   type: Property
   source:
     id: TriangleCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Shapes3D.cs
-    startLine: 303
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    startLine: 549
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -669,6 +749,152 @@ references:
   - uid: DrawnUi.Extensions
     name: Extensions
     href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.Mesh3D.FromIndexed*
+  commentId: Overload:DrawnUi.Add3d.Mesh3D.FromIndexed
+  href: DrawnUi.Add3d.Mesh3D.html#DrawnUi_Add3d_Mesh3D_FromIndexed_System_ReadOnlySpan_System_Numerics_Vector3__System_ReadOnlySpan_System_Numerics_Vector3__System_ReadOnlySpan_System_UInt32__System_ReadOnlySpan_System_Numerics_Vector2__
+  name: FromIndexed
+  nameWithType: Mesh3D.FromIndexed
+  fullName: DrawnUi.Add3d.Mesh3D.FromIndexed
+- uid: System.ReadOnlySpan{System.Numerics.Vector3}
+  commentId: T:System.ReadOnlySpan{System.Numerics.Vector3}
+  parent: System
+  definition: System.ReadOnlySpan`1
+  href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  name: ReadOnlySpan<Vector3>
+  nameWithType: ReadOnlySpan<Vector3>
+  fullName: System.ReadOnlySpan<System.Numerics.Vector3>
+  nameWithType.vb: ReadOnlySpan(Of Vector3)
+  fullName.vb: System.ReadOnlySpan(Of System.Numerics.Vector3)
+  name.vb: ReadOnlySpan(Of Vector3)
+  spec.csharp:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: <
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: '>'
+  spec.vb:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: )
+- uid: System.ReadOnlySpan{System.UInt32}
+  commentId: T:System.ReadOnlySpan{System.UInt32}
+  parent: System
+  definition: System.ReadOnlySpan`1
+  href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  name: ReadOnlySpan<uint>
+  nameWithType: ReadOnlySpan<uint>
+  fullName: System.ReadOnlySpan<uint>
+  nameWithType.vb: ReadOnlySpan(Of UInteger)
+  fullName.vb: System.ReadOnlySpan(Of UInteger)
+  name.vb: ReadOnlySpan(Of UInteger)
+  spec.csharp:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: <
+  - uid: System.UInt32
+    name: uint
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.uint32
+  - name: '>'
+  spec.vb:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.UInt32
+    name: UInteger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.uint32
+  - name: )
+- uid: System.ReadOnlySpan{System.Numerics.Vector2}
+  commentId: T:System.ReadOnlySpan{System.Numerics.Vector2}
+  parent: System
+  definition: System.ReadOnlySpan`1
+  href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  name: ReadOnlySpan<Vector2>
+  nameWithType: ReadOnlySpan<Vector2>
+  fullName: System.ReadOnlySpan<System.Numerics.Vector2>
+  nameWithType.vb: ReadOnlySpan(Of Vector2)
+  fullName.vb: System.ReadOnlySpan(Of System.Numerics.Vector2)
+  name.vb: ReadOnlySpan(Of Vector2)
+  spec.csharp:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: <
+  - uid: System.Numerics.Vector2
+    name: Vector2
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
+  - name: '>'
+  spec.vb:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Numerics.Vector2
+    name: Vector2
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
+  - name: )
+- uid: DrawnUi.Add3d.Mesh3D
+  commentId: T:DrawnUi.Add3d.Mesh3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Mesh3D.html
+  name: Mesh3D
+  nameWithType: Mesh3D
+  fullName: DrawnUi.Add3d.Mesh3D
+- uid: System.ReadOnlySpan`1
+  commentId: T:System.ReadOnlySpan`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  name: ReadOnlySpan<T>
+  nameWithType: ReadOnlySpan<T>
+  fullName: System.ReadOnlySpan<T>
+  nameWithType.vb: ReadOnlySpan(Of T)
+  fullName.vb: System.ReadOnlySpan(Of T)
+  name.vb: ReadOnlySpan(Of T)
+  spec.csharp:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
 - uid: DrawnUi.Add3d.Mesh3D.Lathe*
   commentId: Overload:DrawnUi.Add3d.Mesh3D.Lathe
   href: DrawnUi.Add3d.Mesh3D.html#DrawnUi_Add3d_Mesh3D_Lathe_System_Collections_Generic_IReadOnlyList_System_ValueTuple_System_Single_System_Single___System_Int32_
@@ -757,13 +983,6 @@ references:
   nameWithType.vb: Integer
   fullName.vb: Integer
   name.vb: Integer
-- uid: DrawnUi.Add3d.Mesh3D
-  commentId: T:DrawnUi.Add3d.Mesh3D
-  parent: DrawnUi.Add3d
-  href: DrawnUi.Add3d.Mesh3D.html
-  name: Mesh3D
-  nameWithType: Mesh3D
-  fullName: DrawnUi.Add3d.Mesh3D
 - uid: System.Collections.Generic.IReadOnlyList`1
   commentId: T:System.Collections.Generic.IReadOnlyList`1
   isExternal: true
@@ -829,6 +1048,12 @@ references:
     name: Generic
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: DrawnUi.Add3d.Mesh3D.LatheSmooth*
+  commentId: Overload:DrawnUi.Add3d.Mesh3D.LatheSmooth
+  href: DrawnUi.Add3d.Mesh3D.html#DrawnUi_Add3d_Mesh3D_LatheSmooth_System_Collections_Generic_IReadOnlyList_System_ValueTuple_System_Single_System_Single___System_Int32_
+  name: LatheSmooth
+  nameWithType: Mesh3D.LatheSmooth
+  fullName: DrawnUi.Add3d.Mesh3D.LatheSmooth
 - uid: DrawnUi.Add3d.Mesh3D.Cylinder*
   commentId: Overload:DrawnUi.Add3d.Mesh3D.Cylinder
   href: DrawnUi.Add3d.Mesh3D.html#DrawnUi_Add3d_Mesh3D_Cylinder_System_Single_System_Single_

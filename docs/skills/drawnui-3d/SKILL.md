@@ -13,7 +13,7 @@ tags: [drawnui, 3d, gltf, dotnet, react, rust]
 
 Use `world.set_disabled_features(WorldFeatures3D::PROBES | WorldFeatures3D::BLOOM)` or `view.DisabledFeatures = WorldFeatures3D.Probes | WorldFeatures3D.Bloom;` on SkiaWorld3D or direct World3DGl (render thread). Set before warm-up. ALL/All disables listed additions only. NONE/None restores authored settings. Match bridge export `dui_world_disabled_features_v1`. SSR owns selective planar composition. Exclude `SEA_MIRROR` / `SeaMirror` during occlusion. Keeps configured mirror target resident, skips capture and sampling. Set `mirror_y` / `MirrorY`, mark opaque subjects via `reflected` / `SetReflected`, check `reflection_batches` / `MirrorBatches`. Historical 262143 preserves mirror. All 524287 includes it. Shadows, camera blur, MSAA, resolution, app simulation and custom shaders stay independent. SMAA bit is preview-only. See WORLD3D.md or dev/World3D-native.md for full list.
 
-Works with: DrawnUI for Rust 1.8.4 with `drawnui-add3d` 1.0.1, DrawnUI for .NET 1.11.0.8 (`DrawnUi.*.Add3d`), DrawnUi.React 1.4.2 with `drawnui-react-add3d` 1.0.2.
+Works with: DrawnUI for Rust 1.8.4 with `drawnui-add3d` 1.0.1, DrawnUI for .NET 1.11.0.8 (`DrawnUi.*.Add3d`), DrawnUi.React 1.4.2 with `drawnui-react-add3d` 1.0.2. SkSL shader slots: .NET 11.0.1-pre10, then the next 3D releases for Rust and React.
 
 The 3D add-on draws real 3D (depth buffer, textures, a light, skeletal animation) through the GPU
 context Skia already uses, into a texture the control then shows like an image. Everything around it
@@ -46,7 +46,7 @@ Rust Lit materials support scalar `set_material_anisotropy` with strength 0..1 a
 
 ## Rust thin glass and smooth lathes (local add3d-vulkan development)
 - Windows OpenGL first. SkiaModel3D uses set_material_transmission(material, Some((amount, ior, thickness))). SkiaScene3D adds object name before material. None restores asset defaults. Use amount 0..1, IOR >= 1, thickness in world units >= 0. Example Atelier crystal uses (1., 1.77, 0.042).
-- Scalar glTF KHR_materials_transmission, KHR_materials_ior and KHR_materials_volume thickness. Samples resolved scene color with refraction offset and roughness mip levels. Screen-space approximation, no offscreen geometry or multilayer volume simulation. Costs frame copy and mip generation when active. Do not assume Metal, Vulkan or C# parity.
+- Scalar glTF KHR_materials_transmission, KHR_materials_ior and KHR_materials_volume thickness. Samples resolved scene color with refraction offset and roughness mip levels. Screen-space approximation, no offscreen geometry or multilayer volume simulation. Draws on OpenGL, WebGL2, Vulkan (Android) and Metal (iOS, macOS), the same look. Costs a frame copy and mip generation only while a glass surface is on screen; scenes without glass pay nothing.
 - Mesh3D::lathe_smooth(profile, segments) blends normals across profile bands for continuous surfaces like optical domes. Use lathe for machined corners. Both provide UV tangents for brushed reflections.
 
 ## Rust external glTF resources and cubic clips (local add3d-vulkan development)
@@ -82,10 +82,18 @@ Rust Lit materials support scalar `set_material_anisotropy` with strength 0..1 a
 - Call `Model3D::batch_static(|name| name.starts_with("seam"))` after building all parts, before model_from. Combines selected opaque leaf meshes with matching surface, parent and vertex layout. Positive uniform scales only. First part keeps pivot and name. Absorbed names disappear. Picking, material overrides, transforms and culling apply to whole group. Keep separately animated, selectable, textured or recolored parts out of selection.
 - See Atelier dial indices, leather stitching, crown flutes and movement fasteners. Check before/after with ATELIER_UNBATCHED in Windows capture or timing mode. Fewer submitted meshes alone do not establish frame-time gains.
 
-## Rust glTF KTX2 / Basis (development branch)
+## Large model pictures in .NET iOS apps (.NET preview 11.0.1-pre10)
+
+- Add3D keeps a model's unpacked pictures in native memory on every platform, and views that ask for the same file at the same time share one read. Nothing to set in the app.
+- Do the same with big buffers of your own on iOS 27 with .NET 11 or NativeAOT (photos, textures, sound: several hundred MB together): keep them in native memory (`NativeMemory.Alloc`, `SKBitmap`, `SKData`) and copy only what you need into arrays. The garbage collector has little address space there, whatever memory the phone has free (dotnet/runtime#136569). Catch `OutOfMemoryException` on a large array as a sign of it.
+
+## glTF KTX2 / Basis textures: optional (.NET preview 11.0.1-pre10; Rust development branch)
 
 - Enable optional Cargo feature `ktx2` on drawnui-add3d for `KHR_texture_basisu` or direct `Texture3D::decode`. Disabled by default. Without feature, optional glTF textures use core source, required Basis returns error. With feature, supply KTX2 URI via `GltfAsset3D::resolve` or embed as buffer view. Only selected image URI is requested unless another material also uses fallback. Malformed selected images return errors.
 - Supports 2D ETC1S and UASTC LDR (plain or Zstd), straight alpha, top-left orientation, default swizzle. Width and height multiples of 4, up to 8192 each. Bound decoded glTF Basis pixels to 256 MiB per scene. Decode mip 0 during load to RGBA8. No compressed GPU upload, source mip reuse, HDR, cube, array or video support. Reuse GltfAsset3D to avoid repeat work.
+- What it adds to an app (library built for .NET, release, measured 2026-12-24; the browser figure is an upper bound): Windows +1.36 MB, +0.51 MB compressed; Android arm64 +1.36 MB, +0.54 MB compressed; browser +1.72 MB, +0.50 MB compressed. Turn it on only when the app opens KTX2 textures. Meshopt geometry and animation are part of the native Add3D library, about 10 KB compressed. In Rust they need nothing extra. A .NET browser app links that library with `<Add3DEnableWorld>true</Add3DEnableWorld>` in its project file.
+- Rust app: `drawnui-add3d = { version = "...", features = ["ktx2"] }`.
+- .NET app: add the NuGet package `DrawnUi.Add3d.Ktx2` in the same version as Add3D: the browser and iPhone builds check it and stop with a message when versions differ. No code to write, one package for every head. An app without it that opens a model needing KTX2 gets an error naming the package. A model that also carries ordinary JPEG or PNG textures loads with those.
 - Atelier uses identical packed.gltf with optional leather.ktx2 and leather.jpg fallback. Compare `cargo run --release -p drawnui-add3d --example atelier` with `--features ktx2` appended. Select Leather. Texture savings can be smaller than decoder overhead. Benchmark whole app.
 ## Rust HDR studio lighting (development checkout)
 Use EnvironmentImage::from_hdr_with_panels(bytes, max_width, &[StudioPanel { center, size, roll, feather, radiance }]) to add softboxes during HDR decode before diffuse and specular filtering. Center is longitude/elevation in degrees, size is full angular extent, roll and feather in degrees. Radiance is additive linear RGB. Animate Environment.rotation instead of rebuilding image. These reflect studio lights only, with no scene interreflection. See Atelier. Verify release before recommending to package users.
@@ -258,6 +266,9 @@ Vulkan and to MSL on Metal. For the translator to take it, the text must:
 - read images only through `uniform shader name;` with `name.eval(point)`;
 - follow the portable rules at the end of this section.
 
+Available in: .NET preview 11.0.1-pre10; DrawnUI for Rust and React (`GlowShader`... props, as .NET) with their next 3D
+releases (in the repositories now).
+
 | Slot | What its result does | Rust (build / set) | .NET |
 |---|---|---|---|
 | glow | added on top, unlit (emissive) | `.glow_shader(sksl)` / `set_glow_shader(Some(..))` | `GlowShader` |
@@ -273,7 +284,8 @@ Vulkan and to MSL on Metal. For the translator to take it, the text must:
   `.shader_size(w, h)`, .NET `ShaderWidth` / `ShaderHeight`), `iOffset` = 0, `iTime`, `iMouse` (a press or drag on the
   surface, in the same units; per object in a scene). Write `(fragCoord - iOffset) / iResolution` and the same text works
   in 2D and 3D.
-- 3D-only inputs, declared like any uniform: `uniform float3 iPosition;` (the surface point), `iNormal` (facing the
+- 3D-only inputs, declared like any uniform: `uniform float3 iPosition;` (the surface point, the model fitted to about
+  -1..1, z up; in a movement slot the vertex in the model's own units, y up), `iNormal` (facing the
   viewer), `iViewDirection` (toward the viewer), `uniform int iMaterialIndex;` (-1 = none), and
   `uniform shader iMaterialImage;` + `iMaterialImageResolution` (the material's own texture, so a color slot can tint it
   instead of replacing it).
@@ -522,6 +534,13 @@ import { SkiaModel3D } from "drawnui-react-add3d";
   code).
 - `SkiaScene3D` for many objects in one pass, driven through its ref (`Add`, `SetPosition`, `Play`, ...).
 - Classes (`Model3D`, `Mesh3D`, `Texture3D`, `Look`, `LoadState3D`) also come from `drawnui-react-add3d/core`.
+- Next `drawnui-react-add3d` release (alpha, in the repository now): the light, shadow and effect properties of .NET on
+  both controls, same names and shaders: `Environment` (`EnvironmentImage.FromHdr`), `Lights` (`Light.Directional`,
+  `Point`, `Spot`, `Sky`), `Shadows` / `GroundShadow` / `ShadowSoftness` / `ShadowReach`, `ShadowQuality` and
+  `SetBlobShadow`, `AmbientOcclusion`, `Bloom`, `DepthOfField`, `MotionBlur`, `LightShafts`, `Fog`, `MirrorFloor`,
+  `PostChain`, SkSL material slots, `Particles` (`Particles3D.Snow`, `Rain`, `Confetti`, `Fire`, `Smoke`), glTF vertex
+  colors, `NodePosition`, levels of detail (set `Codecs3D.Simplifier = MeshoptSimplifier` from npm `meshoptimizer`).
+  Not in React: `SkiaWorld3D` (use three.js for full 3D worlds), `UseAppLights`.
 
 
 ## Gate 4 · Rust post-processing chains (local development)
@@ -535,7 +554,7 @@ GL/WebGL2 on SkiaModel3D and SkiaScene3D. Use shared SkSL. PostChain3D::new vali
 
 ## C# post-processing · local add3d-daylight
 
-SharedAdd3d implements PostChain3D for SkiaModel3D and SkiaScene3D through PostChain property. Set null to disable. Example with 2 passes uses new PostChain3D(new PostPass3D("mask", maskSksl, 2), new PostPass3D("finish", finishSksl, Input: "mask")). Use SetShaderUniform(name, values) and iResolution. DepthOfField property takes new DepthOfField(focusDistance, focusRange, aperture, maxBlur). Windows OpenTK GPU tests exercise actual depth, focus, named inputs, resampling and intermediate reuse. GL/WebGL2 path only. No published package or Vulkan/Metal claim. Regenerate post templates with dev/sync-add3d-post.ps1 -Rust <matching Rust checkout>. Both templates come from Rust working tree. Shared C# tests in src/OpenTk/Tests/DrawnUi.OpenTk.Add3d.Tests/PostChainTests.cs.
+SharedAdd3d implements PostChain3D for SkiaModel3D and SkiaScene3D through PostChain property. Set null to disable. Example with 2 passes uses new PostChain3D(new PostPass3D("mask", maskSksl, 2), new PostPass3D("finish", finishSksl, Input: "mask")). Use SetShaderUniform(name, values) and iResolution. DepthOfField property takes new DepthOfField(focusDistance, focusRange, aperture, maxBlur). Windows OpenTK GPU tests exercise actual depth, focus, named inputs, resampling and intermediate reuse. In .NET preview 11.0.1-pre10. PostChain and DepthOfField draw on OpenGL, WebGL2 and Metal. On Android with Vulkan, the default there, the scene draws without them: design a look that also holds without them. Regenerate post templates with dev/sync-add3d-post.ps1 -Rust <matching Rust checkout>. Both templates come from Rust working tree. Shared C# tests in src/OpenTk/Tests/DrawnUi.OpenTk.Add3d.Tests/PostChainTests.cs.
 
 ## Rust World3D clear coat (development only)
 
@@ -557,7 +576,7 @@ studio.set_strip(0, Some(softbox))?;
 world.set_local_environment(Some(studio));
 ```
 
-Pass positive half sizes, inward fade no larger than smallest half size, linear RGB and perpendicular half-axis vectors. Use `studio.set_strip(0, None)?` and reapply updated studio to remove strip. Use `world.set_local_environment(None)` to restore original program. These analytic reflections do not light diffuse surfaces, trace occlusion or capture moving objects. Custom fragments supply their own lighting. Coast uses shared SkSL profiles with curved track coordinates. WebGL2 tested. Device Vulkan unverified.
+Pass positive half sizes, inward fade no larger than smallest half size, linear RGB and perpendicular half-axis vectors. Use `studio.set_strip(0, None)?` and reapply updated studio to remove strip. Use `world.set_local_environment(None)` to restore original program. These analytic reflections do not light diffuse surfaces, trace occlusion or capture moving objects. Custom fragments supply their own lighting. Coast uses shared SkSL profiles with curved track coordinates. Also in .NET (`World3DGl.SetLocalEnvironment`). Seen running on OpenGL and WebGL2; Vulkan and Metal take the setting per code, not checked on a device yet.
 
 ## Dynamic reflection probes (Rust World3D, development branch)
 
@@ -627,6 +646,10 @@ if (airControl.x > 0.0) rgb = worldAtmosphere(rgb, eye, P, sun);
 
 Built-in standard.frag already applies helper. Keep atmospheric calculations in world/atmosphere.sksl. WebGL2 tested. Offline shader translation alone does not establish device support.
 
+## Many small transparent things in few draws (Rust World3D)
+
+Rain drops, splashes, ripples and sparks drawn as separate nodes are instanced when they share mesh and material and stand next to each other in draw order. Blended nodes are sorted by `Material3D.order` first, then by distance, so two blended materials spread through the same space alternate and each change starts a new draw. Give every such material its own `order` (ripples on ground -2, drops 1, streaks 2) and each group draws together. Additive materials look the same in any order among themselves. Check `Stats.batches` before and after.
+
 ## Seeded scatter and cutout mipmaps
 
 Rust World3D (development branch). Place scenery once during scene setup. Coordinates and spacing use world units on XZ plane. Example excludes central road strip.
@@ -686,7 +709,7 @@ scene.SetMaterialTransmission("watch", "crystal", (1f, 1.77f, .036f));
 
 C# uses embedded glTF or GLB. KHR_texture_transform applies scale, rotation in radians and offset, honoring texCoord override. Base color UVs also drive picking. Independent normal, metallic-roughness, emissive and occlusion UVs use 2 extra vec4 streams only where needed. Those surfaces draw individually on GL/WebGL2. Avoid explicit instance batches for mixed UVs. Vulkan and Metal lack separate streams.
 
-C# finish overrides also work on SkiaModel3D without object argument. Null restores imported scalar values. Clear coat uses strength and roughness, anisotropy uses strength and rotation in radians, transmission uses amount, IOR and thickness in world units. GL and WebGL2 use shared Rust Lit surface shaders. Per-pixel extension maps are unsupported. Thin glass reads 1 resolved opaque color copy plus mip chain per active view and reserves 1 sampler. It cannot reveal off-screen geometry or refract other glass. Use Mesh3D.LatheSmooth for curved domes, Lathe for crisp bevels. See Atelier. No new Vulkan or Metal finish parity claim.
+C# finish overrides also work on SkiaModel3D without object argument. Null restores imported scalar values. Clear coat uses strength and roughness, anisotropy uses strength and rotation in radians, transmission uses amount, IOR and thickness in world units. GL and WebGL2 use shared Rust Lit surface shaders. Per-pixel extension maps are unsupported. Thin glass reads 1 resolved opaque color copy plus mip chain per active view and reserves 1 sampler. It cannot reveal off-screen geometry or refract other glass. Use Mesh3D.LatheSmooth for curved domes, Lathe for crisp bevels. See Atelier. C# draws clear coat, brushing and thin glass on Android Vulkan and Apple Metal too (from .NET preview 11.0.1-pre10). `Add3dSettings.LogEnabled = true` writes the 3D details to the log; real failures are logged without it. Glass there is copied only in frames that have it.
 
 ### Normal-driven SSR and soft shadow boundaries
 
@@ -719,7 +742,7 @@ DrawnUi-add3d-day branch add3d-daylight. SkiaModel3D.FromGltf(bytes, resolve, va
 
 For rigid single-primitive batches use scene.Camera and scene.AddInstances(name, model, [MeshInstance3D.World(matrix), ...]). Matrices follow System.Numerics row-vector convention. Positive determinant affine transforms only. batch.SetTransforms(span) replaces equal-size transform block. Keep world and field copies separate. No per-copy selection. Vertex colors, mixed UV streams, morphs and glass require ordinary objects.
 
-Optional Windows x64 drawnui_codecs.dll supports required EXT/KHR Meshopt and selected KHR_texture_basisu textures via Rust codecs. Level 0 only, ETC1S or UASTC LDR subject to decoder limits, expanded to RGBA8. Desktop Atelier can include compressed fixture through CodecBridge build property. Browser uses ordinary strap.gltf and JPEG. Draco absent.
+Compressed models in .NET: Meshopt (EXT and KHR) is part of the native Add3D library; KTX2 / Basis textures come with the optional NuGet package `DrawnUi.Add3d.Ktx2` (from .NET preview 11.0.1-pre10), nothing to call. On Android and desktop the package brings a small `drawnui_codecs` library that Add3D loads when it is there; in the browser and on iPhone it swaps in the Add3D library with KTX2, and the build stops when the two package versions differ. Without the package a model that needs KTX2 reports "This model's pictures are KTX2. Add the NuGet package DrawnUi.Add3d.Ktx2." Textures: level 0 only, ETC1S or UASTC LDR, expanded to RGBA8. Draco absent.
 
 World3DGl is an experimental GL binding for Windows and web. Windows requires matching drawnui_add3d.dll from Rust web-seo with net-world feature. Create and dispose on render thread while original GL context is current. Add meshes once, retain matrix array, call Render once per frame. Returned GPU-backed SKImage is borrowed until next render or disposal. No native texture ownership transfer. SetLighting controls shadows and atmosphere. SetMap and SetWetness drive surface response. SetReceiver, SetPlane and SetProbe configure selected reflections. Pass screenReflections true for planar receivers. Stats exposes pass counts. See Windows host coverage below for updated binding status. Existing SkiaModel3D and SkiaScene3D use managed renderers. See dev/Add3d-parity.md in .NET checkout.
 
@@ -755,7 +778,43 @@ Use on GL/WebGL2. Configure nodes, custom materials, LODs, lights, shadows, prob
 
 In C#, request `Task<WorldShaderWarmup> task = view.WarmUpAsync(progress, token);` on UI thread before first paint. Keep UI thread free while awaiting it. Concurrent callers share first request. Read Ready, Total, Parallel and Complete. For custom GL hosts call World3DGl.PollShaderWarmup(screenReflections) once per paint until Complete, then Render. CancelShaderWarmup releases pending links on owning context. Rebuild matching native or Wasm archive for new ABI. Existing model and scene PrepareShaders API has separate caches.
 
+C# recipe for a scene with pictures, the page stays responsive the whole time: decode pictures on a background thread, then set `Build` and await `WarmUpAsync` on the UI thread. The control draws nothing until the shaders are ready, so show a placeholder over it and hide it after the await. Decoding needs no GPU. Setting `Build` first matters: preparation starts once the scene exists.
+
+```csharp
+async void ShowStreet(SkiaWorld3D view, SkiaControl placeholder) // called on the UI thread
+{
+    try
+    {
+        var pictures = await Task.Run(DecodePictures);
+        view.Build = world => BuildStreet(world, pictures);
+        await view.WarmUpAsync();
+    }
+    catch (Exception e)
+    {
+        Super.Log(e); // after a failed preparation the scene still draws and builds each shader when needed
+    }
+
+    placeholder.IsVisible = false;
+}
+```
+
+Measured on a Mali-G57 phone (Vulkan), a night street with 3 starts each: the first frame of the scene took 65-81 ms with this recipe and 454-1193 ms without it; the scene showed up to about half a second later.
+
 Check first actual composed frame before dismissing splash. Shader progress covers World3D programs only. Textures, buffers, driver work on first draw, Skia compositing and later material or effect changes can still cost time. Parallel extension permits deferred status checks, with up to 4 successful finalizations per paint. Without it each paint can block on 1 link. Keep completed programs in same renderer and context. For Vulkan see Android section below. See ChristmasBlazor for C# integration.
+
+### Changing weather, time of day or quality during play (.NET preview 11.0.1-pre10, Rust in development)
+
+A new look of a running World3D scene (rain, night, another quality level) needs programs the scene has not drawn with yet. Prepare it first, then switch:
+
+- .NET: `var state = view.PrepareState(world => ApplyRain(world));` on the drawing thread, for example in the `Frame` callback. The change runs on a copy, the picture on screen stays. In later frames, when `view.IsStateReady(state)` is true, call `ApplyRain(view.World!)` and `state.Dispose()`. `World3DGl` has the same two methods. Before the world exists `PrepareState` returns null and `IsStateReady(null)` is true.
+- Rust: `let state = world.prepare_state(apply_rain);`, then `world.is_state_ready(&state)`, apply the same change, drop the state.
+- Keep the change in one method and use it for both calls, so the prepared look and the real one match.
+- The change may set visibility, lights, fog, effects, material values and uniforms, SMAA, MSAA. Add objects, maps and particles before the call: in .NET they throw inside it.
+- Settings of the `SkiaWorld3D` control (`DisabledFeatures`, `Smaa` and others): set them on `world` inside the change, and on the control when the state is ready.
+- For a fade prepare its middle and its end, one state per frame.
+- Vulkan, Metal, and OpenGL / WebGL2 with parallel shader compile (most drivers and browsers) prepare in the background. OpenGL without it makes one program per frame on the render thread, and a large one can hold a frame: prepare known looks behind a loading screen. Same code on every platform.
+
+`SpecializedShaders` (.NET, `SkiaWorld3D` and `World3DGl`) / `specialized_shaders` (Rust), off by default: World3D makes a smaller shader per material during play, in the background on the same platforms as above; same picture, a little less GPU time per frame.
 
 ## World3D Windows host coverage (development, 2026-12-20)
 
@@ -791,7 +850,11 @@ Add3D Alpha branch only. C# World3DGl.PollShaderWarmup(width, height, camera, tr
 
 MAUI Apple NuGet on add3d-alpha includes GLSL translator for Model/Scene. World3D requires packing with Add3DWorldApple pointing to matching static XCFramework. Consumers retain buildTransitive assets. WorldBridge is for project references. Check dev/World3D-native.md and dev/Add3d-alpha.md for runtime limits. No plain macOS NuGet through Catalyst.
 
-Android Vulkan fallback on add3d-alpha. World3D requires Vulkan. If DrawnView switches to GL after failure, World3D skips drawing, logs once and rejects new WarmUpAsync requests with PlatformNotSupportedException. Provide 2D fallback. No automatic recovery of World3D on GL.
+Errors in SkiaWorld3D (.NET preview 11.0.1-pre10). Mistakes in app code throw and say what is wrong: Build or Frame callback, empty scene, camera (finite, FovDeg above 0 and below 180, Near above 0, Far above Near, never straight up or down), a transform that is not a finite number. When the user's device cannot draw it (driver, GPU memory, a shader that does not build), one line goes to Super.Log, the 3D area stays empty, `World` is null and the rest of the canvas keeps drawing; the world is built again when the canvas gets a new GPU context. Put a 2D picture under the control if the page needs one there. WarmUpAsync reports the failure through its task. World3DGl used directly throws in both cases. A failing frame in a world with SetMaterialHooks throws too: check the hook source first.
+
+A new GPU context means a new world, on every platform: `Build` runs again, so keep game state outside of `Build`. States from `PrepareState` belong to the old world, `IsStateReady` answers true for them and the app makes its change as usual.
+
+Android without Vulkan (.NET preview 11.0.1-pre10). SkiaWorld3D draws on the OpenGL ES canvas a device without working Vulkan gets, also with `UseVulkan = false`, and when Vulkan fails while the app runs. The choice is automatic. It needs an accelerated canvas; on a software one it logs once and `WarmUpAsync` ends with PlatformNotSupportedException. Tested on one phone.
 
 DrawnUi.Net.World3D.Metal on add3d-alpha supports direct offscreen World3D on net10.0/osx-arm64. Host owns Metal device, queue and presentation. Pack with Add3DWorldOsxArm64 pointing to matching dylib. Keep separate from OpenTK add-on due to duplicate shared types. No SkiaWorld3D control or Model/Scene renderer in this package. See dev/World3D-native.md. Mac agent verified isolated M1 package consumer rendered with MSAA on and off and loaded packaged native binary. No public release.
 
@@ -802,11 +865,52 @@ Add3D Alpha frame preparation. GL and WebGL2 prepare frame-sized resources befor
 Register parent first. In Rust use `world.set_parent(child, Some(root))` or pass parent to `add`. Detach with `world.set_parent(child, None)`. Invalid edges return false. In C# call `world.SetParent(child, root)` during Build or on render thread and `world.SetParent(child, null)` to detach. Invalid indices, self-parenting and later parents throw ArgumentOutOfRangeException. Supply one transform per copy. Child retains its local matrix on attachment and detachment, so world pose may change. Parent visibility propagates to descendants. Hierarchy changes reset object motion history. Isles uses first hull panel as parent. Empty groups remain Rust-only. Rebuild matching bridge with `dui_world_parent_v1`.
 
 
+### Static GLB and picking in World3D (in development, not in 11.0.1-pre10)
+
+Checked so far on .NET 11 with a camera model and a textured vase: WPF, WinUI 3, OpenTK and MAUI on Windows x64, OpenTK on macOS (Apple silicon), Blazor WebAssembly in Chrome (WebGL2, mouse and emulated touch). Phones are not checked yet. Other platforms need a native library that carries the new calls. Released packages do not have this API: there, World3D takes mesh data, and `FromGltf` / `HitTest` belong to SkiaModel3D and SkiaScene3D.
+
+C#, a model in the world and a tap that selects a part:
+
+```csharp
+ImportedModel3D model = null!;
+(float X, float Y, float Aspect)? tap = null; // set by the pointer handler, then update the canvas
+int selected = -1;
+
+view.Build = w => { model = w.ImportGlb(bytes); selected = -1; }; // runs again for every new GPU context
+view.Frame = (v, t) =>
+{
+    v.Transforms[model.Root] = Matrix4x4.CreateRotationY(angle); // moves the whole model
+    if (tap is { } p)
+    {
+        tap = null;
+        var hit = v.World!.Pick(p.X, p.Y, p.Aspect);
+        if (selected >= 0) v.World.SetTint(selected, Vector4.One);
+        selected = hit?.Index ?? -1;
+        if (selected >= 0) v.World.SetTint(selected, new Vector4(1.8f, 1.4f, .6f, 1));
+    }
+};
+```
+
+- `ImportGlb` belongs in `Build`. `model.Parts` holds `Index`, `Name`, `Material` (null for a transform group) and `Local`; `model.Warnings` lists what was left out or simplified. Bytes that cannot be imported throw `InvalidDataException` with the reason.
+- A model that can be wrong (user files): let the exception out of `Build`, or catch it and add fallback geometry before returning. An uncaught `InvalidDataException`, or a `Build` that adds no objects (`ArgumentException`), is thrown once per GPU context and the area stays empty without another try on every frame. Try again with other bytes: assign `Build` again (the same callback is enough) and request a redraw. A new GPU context tries again by itself. `WarmUpAsync` reports the same exception. Other exceptions from `Build` still come on every frame.
+- Same model several times: `ImportGlbCopies(bytes, 2)` returns one `ImportedModel3D` per copy. The copies share geometry, textures and materials; each has its own `Root`, part indices, transforms and tints, and can be hidden on its own. A material change shows on every copy, the tint is per copy. Copies start at the same place: move the roots apart. Two separate `ImportGlb` calls load the file twice.
+- `Index` is the slot in `Transforms`, and the one `SetTint` and `SetVisible` take. A mesh with several materials gives one part per material, all with the name of their node: tell parts apart by `Index`, show `Material` to the user.
+- SkiaWorld3D fills the start pose by itself. With World3DGl directly, call `InitializeTransforms(pose)` once after everything is added. Move an imported part from its `Local`, not from identity.
+- `Pick(x, y, aspect)`: x and y from 0 to 1 from the top left corner of the 3D area, aspect = its width / height. Call it in `Frame`, on the render thread, never in the tap handler. Read `World.Stats` in `Frame` too: it needs the canvas' GPU context to be current, and it holds the numbers of the frame drawn before (0 in the first one). A still scene may draw only one frame: ask for one more with `Update()` when you need its numbers. It tests the pose of the last drawn frame, so call it after the first one.
+- `WorldHit3D`: `Index`, `Triangle`, `Point` (world), `UV` (top left origin), `Distance` from the near plane. Null = nothing hit. UI changes from `Frame` go to the UI thread.
+- Picking works on exact triangles on the CPU, on demand, without reading the GPU back. It respects visibility, view distance and distant LODs. It skips blended, cutout and billboard materials and custom vertex shaders. Do not call it every frame for hover on heavy models without measuring.
+- World3D has no outline call for the selected part: use `SetTint`, restore with `Vector4.One`. Keep a list beside the 3D view so selection also works from the keyboard and a screen reader.
+- Import takes a self-contained GLB with opaque triangles and one UV set. A mesh without normals gets flat faces and a warning. Textures: PNG and JPEG on every platform; in .NET browser apps WebP is not read by this import, so convert WebP textures for the web. Skins, animations, morphs, blended or cutout materials and other required extensions are refused with a message. Models with animations go to SkiaModel3D or SkiaScene3D. Imported data lives as long as the world: hide a model with `SetVisible(model.Root, false)`.
+
+Rust: `let model = world.import_glb(&bytes)?;` gives `root`, `parts` (`node`, `name`, `material`, `local`) and `warnings`; the start pose is already set on the nodes. `world.import_glb_copies(&bytes, 2)?` returns a `Vec` with one model per copy. `world.pick(x, y, aspect)` returns `Option<WorldHit3D>` with `node`, `triangle`, `point`, `uv`, `distance`.
+
 ### Adaptive target
 
 World3D adaptive resolution (add3d-alpha, matching bridge export `dui_world_adaptive_v1`). Auto targets 0.5 × host refresh across adaptive presets. 60/90/120 Hz give 30/45/60 FPS. Target guides internal 3D scaling without capping presentation. Keep app scale limits and fixed modes separate. Browser uses measured animation callbacks, so reported rate may differ from panel maximum. Unknown refresh defaults to 60 Hz. Rust `Resolution::auto_target_fps(hz)` gives target. Use `world.set_quality(Quality3D::default())` once for automatic quality, `Quality3D::Full` for fixed. Native iOS including iPad defaults to mobile, Mac Catalyst to desktop. C# hosted controls opt in with `view.AdaptiveResolution = true`, optional `view.DisplayRefreshHz` override (null restores host detection, WPF reads primary display at startup), `MinimumScale` / `MaximumScale` default 0.55 / 1. Read `CurrentScale` for diagnostics. Direct C# rendering calls `world.SampleResolution(refreshHz, frameMilliseconds, minimum, maximum)` once per rendered frame and multiplies both render dimensions by returned scale once. Pass 0 ms to reset to maximum. Bounds satisfy 0.25 ≤ minimum ≤ maximum ≤ 1. Avoid double scaling or sampling during shader preparation.
 
 ### World3D sample count
+
+Edge smoothing defaults of SkiaWorld3D: `Msaa` on, `Smaa` off (`bool?`, null means off). Both can be on together.
 
 Local Alpha source after pre3. Use matching native bridge. Earlier bridges treat 2 as legacy on and may allocate 4×. Keep resolution controls independent.
 
@@ -905,3 +1009,9 @@ Use these rules in app settings. Apps synchronize sliders and any Adaptive toggl
 | Equal bounds below 100%, e.g. 70/70 | Show **Fixed 70%**. Reopen range to resume previous Auto or manual FPS target. |
 
 For native Off in Rust, set both `target_ms = None` and `scale = 1.0`. Clearing target alone freezes current scale. Keep preset effects intact. In hosted C#, `AdaptiveResolution = false` bypasses slider bounds. Native output also requires global `Add3dSettings.RenderScale` at 1. For fixed percentages below 100%, keep controller enabled with equal bounds. Density and pixel budget guide open ranges. Explicit limits take priority. Verify both drag directions, touch scrolling, preset switching, toggle round trips and actual texture dimensions.
+
+## Night scenes with World3D (Rust, Add3D Alpha)
+
+- **Count spot lights in the 12.** The surface shader takes 12 lights in total, spot lights first, then point lights in the order given; the rest are left out and the console says so once ("World3D: 1 spot + 12 point lights asked, 12 drawn"). Read that line after every light you add. Let two lights that never matter together share a place (a rim light steps aside while a flash is on), and fade a shared place through zero when it moves from one subject to another.
+- **Fill light for a dark subject on a wet road:** put a small point light just above the ground, close to the subject's front. It lights the front from below and its reflection on the road reads as the subject's own lamp mirrored in the water. A light at chest height leaves a loose bright patch on the road instead.
+- **Volumetric fog over close cards** (drops on a lens, a window frame): these sit nearer than the fog's `Start`, so they stay clear. Check them again after changing it.

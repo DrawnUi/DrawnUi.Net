@@ -17,8 +17,8 @@ items:
   type: Class
   source:
     id: FocusedItemChangedArgs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 3295
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3316
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -52,8 +52,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 3297
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3318
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -82,8 +82,8 @@ items:
   type: Property
   source:
     id: IsFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 3303
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3324
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -107,8 +107,8 @@ items:
   type: Property
   source:
     id: Item
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Views\DrawnView.cs
-    startLine: 3304
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.cs
+    startLine: 3325
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

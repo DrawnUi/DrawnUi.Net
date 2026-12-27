@@ -8,21 +8,36 @@ items:
   - DrawnUi.Add3d.SkiaModel3D.#ctor
   - DrawnUi.Add3d.SkiaModel3D.#ctor(DrawnUi.Add3d.Model3D)
   - DrawnUi.Add3d.SkiaModel3D.#ctor(System.Byte[])
+  - DrawnUi.Add3d.SkiaModel3D.#ctor(System.Byte[],System.String)
+  - DrawnUi.Add3d.SkiaModel3D.AlphaShader
+  - DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion
   - DrawnUi.Add3d.SkiaModel3D.Animation
   - DrawnUi.Add3d.SkiaModel3D.AnimationEnded
   - DrawnUi.Add3d.SkiaModel3D.Animations
   - DrawnUi.Add3d.SkiaModel3D.Antialias
   - DrawnUi.Add3d.SkiaModel3D.AutoRotate
+  - DrawnUi.Add3d.SkiaModel3D.Bloom
+  - DrawnUi.Add3d.SkiaModel3D.Camera
+  - DrawnUi.Add3d.SkiaModel3D.ColorShader
   - DrawnUi.Add3d.SkiaModel3D.CrossfadeMs
   - DrawnUi.Add3d.SkiaModel3D.CurrentAnimation
+  - DrawnUi.Add3d.SkiaModel3D.DepthOfField
+  - DrawnUi.Add3d.SkiaModel3D.Environment
   - DrawnUi.Add3d.SkiaModel3D.Error
+  - DrawnUi.Add3d.SkiaModel3D.Exposure
   - DrawnUi.Add3d.SkiaModel3D.Fling
+  - DrawnUi.Add3d.SkiaModel3D.Fog
   - DrawnUi.Add3d.SkiaModel3D.FrameAnimations
   - DrawnUi.Add3d.SkiaModel3D.FrameMargin
+  - DrawnUi.Add3d.SkiaModel3D.FromGltf(System.Byte[],System.Func{System.String,System.Byte[]},System.String)
+  - DrawnUi.Add3d.SkiaModel3D.GlowShader
+  - DrawnUi.Add3d.SkiaModel3D.GroundShadow
   - DrawnUi.Add3d.SkiaModel3D.HitTest(System.Single,System.Single)
   - DrawnUi.Add3d.SkiaModel3D.Hold(System.String)
   - DrawnUi.Add3d.SkiaModel3D.IsAnimating
   - DrawnUi.Add3d.SkiaModel3D.IsPlaying
+  - DrawnUi.Add3d.SkiaModel3D.LightShafts
+  - DrawnUi.Add3d.SkiaModel3D.Lights
   - DrawnUi.Add3d.SkiaModel3D.LoadState
   - DrawnUi.Add3d.SkiaModel3D.LoadStateChanged
   - DrawnUi.Add3d.SkiaModel3D.LockPitch
@@ -30,7 +45,12 @@ items:
   - DrawnUi.Add3d.SkiaModel3D.MaterialNames
   - DrawnUi.Add3d.SkiaModel3D.MaxZoom
   - DrawnUi.Add3d.SkiaModel3D.MinZoom
+  - DrawnUi.Add3d.SkiaModel3D.MirrorFloor
+  - DrawnUi.Add3d.SkiaModel3D.MotionBlur
+  - DrawnUi.Add3d.SkiaModel3D.MovementShader
   - DrawnUi.Add3d.SkiaModel3D.NodeNames
+  - DrawnUi.Add3d.SkiaModel3D.NodePosition(System.String)
+  - DrawnUi.Add3d.SkiaModel3D.NormalShader
   - DrawnUi.Add3d.SkiaModel3D.OnDisposing
   - DrawnUi.Add3d.SkiaModel3D.OnHover(System.Boolean)
   - DrawnUi.Add3d.SkiaModel3D.OnMeasured
@@ -38,32 +58,57 @@ items:
   - DrawnUi.Add3d.SkiaModel3D.OutlineColor
   - DrawnUi.Add3d.SkiaModel3D.OutlineWidth
   - DrawnUi.Add3d.SkiaModel3D.Paint(DrawnUi.Draw.DrawingContext)
+  - DrawnUi.Add3d.SkiaModel3D.Particles
   - DrawnUi.Add3d.SkiaModel3D.PinchZoom
   - DrawnUi.Add3d.SkiaModel3D.Pitch
   - DrawnUi.Add3d.SkiaModel3D.Play(System.String)
   - DrawnUi.Add3d.SkiaModel3D.PlayLayer(System.String)
   - DrawnUi.Add3d.SkiaModel3D.PlayOnce(System.String)
+  - DrawnUi.Add3d.SkiaModel3D.PostChain
   - DrawnUi.Add3d.SkiaModel3D.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Add3d.SkiaModel3D.ResetNode(System.String)
   - DrawnUi.Add3d.SkiaModel3D.ResetOnDoubleTap
   - DrawnUi.Add3d.SkiaModel3D.ResetView
   - DrawnUi.Add3d.SkiaModel3D.ScreenPosition(System.Numerics.Vector3)
+  - DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive(System.String,System.Boolean)
+  - DrawnUi.Add3d.SkiaModel3D.SetLayerMask(System.String,System.String[])
+  - DrawnUi.Add3d.SkiaModel3D.SetLayerWeight(System.String,System.Single)
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader(System.String,System.String)
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
   - DrawnUi.Add3d.SkiaModel3D.SetMaterialColor(System.String,Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader(System.String,System.String)
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader(System.String,System.String)
   - DrawnUi.Add3d.SkiaModel3D.SetMaterialImage(System.String,DrawnUi.Add3d.Texture3D)
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader(System.String,System.String)
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader(System.String,System.String)
   - DrawnUi.Add3d.SkiaModel3D.SetMaterialRoughness(System.String,System.Nullable{System.Single})
+  - DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}})
   - DrawnUi.Add3d.SkiaModel3D.SetMaterialVisible(System.String,System.Boolean)
   - DrawnUi.Add3d.SkiaModel3D.SetNodeRotation(System.String,System.Numerics.Quaternion)
   - DrawnUi.Add3d.SkiaModel3D.SetNodeRotation(System.String,System.Single,System.Single,System.Single)
   - DrawnUi.Add3d.SkiaModel3D.SetNodeScale(System.String,System.Single,System.Single,System.Single)
   - DrawnUi.Add3d.SkiaModel3D.SetNodeTranslation(System.String,System.Single,System.Single,System.Single)
   - DrawnUi.Add3d.SkiaModel3D.SetNodeVisible(System.String,System.Boolean)
+  - DrawnUi.Add3d.SkiaModel3D.SetShaderImage(System.String,DrawnUi.Add3d.Texture3D)
+  - DrawnUi.Add3d.SkiaModel3D.SetShaderUniform(System.String,System.Single[])
+  - DrawnUi.Add3d.SkiaModel3D.ShaderError
+  - DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  - DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  - DrawnUi.Add3d.SkiaModel3D.ShadowReach
+  - DrawnUi.Add3d.SkiaModel3D.ShadowSamples
+  - DrawnUi.Add3d.SkiaModel3D.ShadowSoftness
+  - DrawnUi.Add3d.SkiaModel3D.Shadows
   - DrawnUi.Add3d.SkiaModel3D.Source
   - DrawnUi.Add3d.SkiaModel3D.Speed
   - DrawnUi.Add3d.SkiaModel3D.StopLayer(System.String)
   - DrawnUi.Add3d.SkiaModel3D.SuperViewChanged
   - DrawnUi.Add3d.SkiaModel3D.Tapped3D
   - DrawnUi.Add3d.SkiaModel3D.TiltToPointer
+  - DrawnUi.Add3d.SkiaModel3D.ToneMapping
   - DrawnUi.Add3d.SkiaModel3D.Update
+  - DrawnUi.Add3d.SkiaModel3D.UseAppLights
+  - DrawnUi.Add3d.SkiaModel3D.VariantNames(System.Byte[])
   - DrawnUi.Add3d.SkiaModel3D.ViewChanged
   - DrawnUi.Add3d.SkiaModel3D.Yaw
   - DrawnUi.Add3d.SkiaModel3D.Zoom
@@ -76,8 +121,8 @@ items:
   type: Class
   source:
     id: SkiaModel3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 19
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 10
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -381,6 +426,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1139,6 +1185,208 @@ items:
   - Microsoft.Maui.Controls.VisualElement.DrawnUi.Draw.StaticResourcesExtensions.GetAllWithMyselfParents
   - Microsoft.Maui.IView.DrawnUi.Extensions.InternalExtensions.DisposeControlAndChildren
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.SkiaModel3D.FromGltf(System.Byte[],System.Func{System.String,System.Byte[]},System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.FromGltf(System.Byte[],System.Func{System.String,System.Byte[]},System.String)
+  id: FromGltf(System.Byte[],System.Func{System.String,System.Byte[]},System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: FromGltf(byte[], Func<string, byte[]>, string)
+  nameWithType: SkiaModel3D.FromGltf(byte[], Func<string, byte[]>, string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.FromGltf(byte[], System.Func<string, byte[]>, string)
+  type: Method
+  source:
+    id: FromGltf
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Finishes3D.cs
+    startLine: 46
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Resolve external URI references synchronously from caller-approved resources. No implicit file or network access.
+  example: []
+  syntax:
+    content: public static SkiaModel3D FromGltf(byte[] bytes, Func<string, byte[]> resolve, string variant = null)
+    parameters:
+    - id: bytes
+      type: System.Byte[]
+    - id: resolve
+      type: System.Func{System.String,System.Byte[]}
+    - id: variant
+      type: System.String
+    return:
+      type: DrawnUi.Add3d.SkiaModel3D
+    content.vb: Public Shared Function FromGltf(bytes As Byte(), resolve As Func(Of String, Byte()), [variant] As String = Nothing) As SkiaModel3D
+  overload: DrawnUi.Add3d.SkiaModel3D.FromGltf*
+  nameWithType.vb: SkiaModel3D.FromGltf(Byte(), Func(Of String, Byte()), String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.FromGltf(Byte(), System.Func(Of String, Byte()), String)
+  name.vb: FromGltf(Byte(), Func(Of String, Byte()), String)
+- uid: DrawnUi.Add3d.SkiaModel3D.VariantNames(System.Byte[])
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.VariantNames(System.Byte[])
+  id: VariantNames(System.Byte[])
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: VariantNames(byte[])
+  nameWithType: SkiaModel3D.VariantNames(byte[])
+  fullName: DrawnUi.Add3d.SkiaModel3D.VariantNames(byte[])
+  type: Method
+  source:
+    id: VariantNames
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Finishes3D.cs
+    startLine: 50
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Enumerate named glTF finishes without decoding textures.
+  example: []
+  syntax:
+    content: public static string[] VariantNames(byte[] glb)
+    parameters:
+    - id: glb
+      type: System.Byte[]
+    return:
+      type: System.String[]
+    content.vb: Public Shared Function VariantNames(glb As Byte()) As String()
+  overload: DrawnUi.Add3d.SkiaModel3D.VariantNames*
+  nameWithType.vb: SkiaModel3D.VariantNames(Byte())
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.VariantNames(Byte())
+  name.vb: VariantNames(Byte())
+- uid: DrawnUi.Add3d.SkiaModel3D.#ctor(System.Byte[],System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.#ctor(System.Byte[],System.String)
+  id: '#ctor(System.Byte[],System.String)'
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SkiaModel3D(byte[], string)
+  nameWithType: SkiaModel3D.SkiaModel3D(byte[], string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SkiaModel3D(byte[], string)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Finishes3D.cs
+    startLine: 52
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Load named glTF finish. Reuse loaded model across frames.
+  example: []
+  syntax:
+    content: public SkiaModel3D(byte[] glb, string variant)
+    parameters:
+    - id: glb
+      type: System.Byte[]
+    - id: variant
+      type: System.String
+    content.vb: Public Sub New(glb As Byte(), [variant] As String)
+  overload: DrawnUi.Add3d.SkiaModel3D.#ctor*
+  nameWithType.vb: SkiaModel3D.New(Byte(), String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.New(Byte(), String)
+  name.vb: New(Byte(), String)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}})
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}})
+  id: SetMaterialTransmission(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}})
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialTransmission(string, (float Amount, float Ior, float Thickness)?)
+  nameWithType: SkiaModel3D.SetMaterialTransmission(string, (float Amount, float Ior, float Thickness)?)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission(string, (float Amount, float Ior, float Thickness)?)
+  type: Method
+  source:
+    id: SetMaterialTransmission
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Finishes3D.cs
+    startLine: 55
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Screen-space thin glass, on every platform. Null restores imported values.
+  example: []
+  syntax:
+    content: public bool SetMaterialTransmission(string material, (float Amount, float Ior, float Thickness)? value)
+    parameters:
+    - id: material
+      type: System.String
+    - id: value
+      type: System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}}
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialTransmission(material As String, value As (Amount As Single, Ior As Single, Thickness As Single)?) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission*
+  nameWithType.vb: SkiaModel3D.SetMaterialTransmission(String, (Amount As Single, Ior As Single, Thickness As Single)?)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission(String, (Amount As Single, Ior As Single, Thickness As Single)?)
+  name.vb: SetMaterialTransmission(String, (Amount As Single, Ior As Single, Thickness As Single)?)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  id: SetMaterialClearcoat(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialClearcoat(string, (float Strength, float Roughness)?)
+  nameWithType: SkiaModel3D.SetMaterialClearcoat(string, (float Strength, float Roughness)?)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat(string, (float Strength, float Roughness)?)
+  type: Method
+  source:
+    id: SetMaterialClearcoat
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Finishes3D.cs
+    startLine: 66
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: A clear coat (lacquer) over the surface in the Lit look, on every platform. Null restores imported values.
+  example: []
+  syntax:
+    content: public bool SetMaterialClearcoat(string material, (float Strength, float Roughness)? value)
+    parameters:
+    - id: material
+      type: System.String
+    - id: value
+      type: System.Nullable{System.ValueTuple{System.Single,System.Single}}
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialClearcoat(material As String, value As (Strength As Single, Roughness As Single)?) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat*
+  nameWithType.vb: SkiaModel3D.SetMaterialClearcoat(String, (Strength As Single, Roughness As Single)?)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat(String, (Strength As Single, Roughness As Single)?)
+  name.vb: SetMaterialClearcoat(String, (Strength As Single, Roughness As Single)?)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  id: SetMaterialAnisotropy(System.String,System.Nullable{System.ValueTuple{System.Single,System.Single}})
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialAnisotropy(string, (float Strength, float RotationRadians)?)
+  nameWithType: SkiaModel3D.SetMaterialAnisotropy(string, (float Strength, float RotationRadians)?)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy(string, (float Strength, float RotationRadians)?)
+  type: Method
+  source:
+    id: SetMaterialAnisotropy
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Finishes3D.cs
+    startLine: 78
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: A brushed finish in the Lit look, on every platform. Null restores imported values.
+  example: []
+  syntax:
+    content: public bool SetMaterialAnisotropy(string material, (float Strength, float RotationRadians)? value)
+    parameters:
+    - id: material
+      type: System.String
+    - id: value
+      type: System.Nullable{System.ValueTuple{System.Single,System.Single}}
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialAnisotropy(material As String, value As (Strength As Single, RotationRadians As Single)?) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy*
+  nameWithType.vb: SkiaModel3D.SetMaterialAnisotropy(String, (Strength As Single, RotationRadians As Single)?)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy(String, (Strength As Single, RotationRadians As Single)?)
+  name.vb: SetMaterialAnisotropy(String, (Strength As Single, RotationRadians As Single)?)
 - uid: DrawnUi.Add3d.SkiaModel3D.#ctor(System.Byte[])
   commentId: M:DrawnUi.Add3d.SkiaModel3D.#ctor(System.Byte[])
   id: '#ctor(System.Byte[])'
@@ -1152,8 +1400,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 86
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 88
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1185,8 +1433,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 91
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 93
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1215,8 +1463,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 96
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 98
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1242,8 +1490,8 @@ items:
   type: Property
   source:
     id: Error
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 133
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 137
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1269,8 +1517,8 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 141
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 145
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1303,8 +1551,8 @@ items:
   type: Property
   source:
     id: LoadState
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 152
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 156
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1330,8 +1578,8 @@ items:
   type: Event
   source:
     id: LoadStateChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 155
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 159
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1355,8 +1603,8 @@ items:
   type: Property
   source:
     id: TiltToPointer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 220
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 273
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1387,8 +1635,8 @@ items:
   type: Property
   source:
     id: Animations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 234
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 287
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1414,8 +1662,8 @@ items:
   type: Property
   source:
     id: NodeNames
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 237
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 290
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1441,8 +1689,8 @@ items:
   type: Property
   source:
     id: MaterialNames
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 240
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 293
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1468,8 +1716,8 @@ items:
   type: Property
   source:
     id: CurrentAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 243
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 296
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1495,8 +1743,8 @@ items:
   type: Property
   source:
     id: Animation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 252
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 305
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1525,8 +1773,8 @@ items:
   type: Property
   source:
     id: IsPlaying
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 274
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 327
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1552,8 +1800,8 @@ items:
   type: Property
   source:
     id: Speed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 285
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 338
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1579,8 +1827,8 @@ items:
   type: Property
   source:
     id: CrossfadeMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 292
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 345
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1606,8 +1854,8 @@ items:
   type: Property
   source:
     id: AutoRotate
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 299
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 352
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1633,8 +1881,8 @@ items:
   type: Property
   source:
     id: Yaw
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 310
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 363
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1660,8 +1908,8 @@ items:
   type: Property
   source:
     id: Pitch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 321
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 374
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1687,8 +1935,8 @@ items:
   type: Property
   source:
     id: Zoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 332
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 385
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1714,8 +1962,8 @@ items:
   type: Property
   source:
     id: FrameMargin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 348
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 401
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1744,8 +1992,8 @@ items:
   type: Property
   source:
     id: Orbit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 359
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 412
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1771,8 +2019,8 @@ items:
   type: Property
   source:
     id: Fling
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 369
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 422
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1801,8 +2049,8 @@ items:
   type: Property
   source:
     id: PinchZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 403
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 456
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1831,8 +2079,8 @@ items:
   type: Property
   source:
     id: MinZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 410
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 463
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1858,8 +2106,8 @@ items:
   type: Property
   source:
     id: MaxZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 417
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 470
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1885,8 +2133,8 @@ items:
   type: Property
   source:
     id: ResetOnDoubleTap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 424
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 477
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1912,8 +2160,8 @@ items:
   type: Property
   source:
     id: LockPitch
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 435
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 488
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1944,8 +2192,8 @@ items:
   type: Property
   source:
     id: Look
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 442
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 495
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1971,17 +2219,19 @@ items:
   type: Property
   source:
     id: Antialias
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 457
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 511
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
-    Smooth 3D edges (4x multisampling, or the most the GPU offers), off by default. On, the control's GPU frame
+    Smooth 3D edges for this control only, on (4x multisampling, or the most the GPU offers) or off, whatever the
 
-    takes about four times the memory (a 300 x 200 point control at 3x: about 13 MB more); off, nothing extra is
+    app's level (<xref href="DrawnUi.Add3d.Add3dSettings.Antialias" data-throw-if-not-resolved="false"></xref>, 4x by default). Reads true when this control draws smooth
 
-    allocated. Can be switched at any time.
+    edges. On desktop and in the browser smoothing takes GPU memory (a 300 x 200 point control at 3x and 4x: about
+
+    13 MB more). Can be switched at any time.
   example: []
   syntax:
     content: public bool Antialias { get; set; }
@@ -2003,8 +2253,8 @@ items:
   type: Property
   source:
     id: OutlineWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 470
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 524
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2030,8 +2280,8 @@ items:
   type: Property
   source:
     id: OutlineColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 481
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 535
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2057,8 +2307,8 @@ items:
   type: Event
   source:
     id: AnimationEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 496
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 550
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2082,8 +2332,8 @@ items:
   type: Event
   source:
     id: ViewChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 502
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 556
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2110,8 +2360,8 @@ items:
   type: Event
   source:
     id: Tapped3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 507
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 561
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2135,8 +2385,8 @@ items:
   type: Method
   source:
     id: Play
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 517
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 571
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2167,8 +2417,8 @@ items:
   type: Method
   source:
     id: PlayOnce
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 524
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 578
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2204,8 +2454,8 @@ items:
   type: Method
   source:
     id: Hold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 527
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 581
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2236,8 +2486,8 @@ items:
   type: Method
   source:
     id: PlayLayer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 533
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 587
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2271,8 +2521,8 @@ items:
   type: Method
   source:
     id: StopLayer
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 536
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 590
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2288,6 +2538,116 @@ items:
   nameWithType.vb: SkiaModel3D.StopLayer(String)
   fullName.vb: DrawnUi.Add3d.SkiaModel3D.StopLayer(String)
   name.vb: StopLayer(String)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetLayerMask(System.String,System.String[])
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetLayerMask(System.String,System.String[])
+  id: SetLayerMask(System.String,System.String[])
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetLayerMask(string, params string[])
+  nameWithType: SkiaModel3D.SetLayerMask(string, params string[])
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetLayerMask(string, params string[])
+  type: Method
+  source:
+    id: SetLayerMask
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 597
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Limits the layer playing this animation to these nodes (bones) and everything under them: a wing flap on the
+
+    wings while the main animation walks. No nodes lifts the limit. Set before or while it plays. False when the
+
+    scene has no such animation or a node is missing.
+  example: []
+  syntax:
+    content: public bool SetLayerMask(string name, params string[] nodes)
+    parameters:
+    - id: name
+      type: System.String
+    - id: nodes
+      type: System.String[]
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetLayerMask(name As String, ParamArray nodes As String()) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetLayerMask*
+  nameWithType.vb: SkiaModel3D.SetLayerMask(String, ParamArray String())
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetLayerMask(String, ParamArray String())
+  name.vb: SetLayerMask(String, ParamArray String())
+- uid: DrawnUi.Add3d.SkiaModel3D.SetLayerWeight(System.String,System.Single)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetLayerWeight(System.String,System.Single)
+  id: SetLayerWeight(System.String,System.Single)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetLayerWeight(string, float)
+  nameWithType: SkiaModel3D.SetLayerWeight(string, float)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetLayerWeight(string, float)
+  type: Method
+  source:
+    id: SetLayerWeight
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 623
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: How much of the layer playing this animation shows over what plays below, 0 to 1 (1 = all).
+  example: []
+  syntax:
+    content: public bool SetLayerWeight(string name, float weight)
+    parameters:
+    - id: name
+      type: System.String
+    - id: weight
+      type: System.Single
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetLayerWeight(name As String, weight As Single) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetLayerWeight*
+  nameWithType.vb: SkiaModel3D.SetLayerWeight(String, Single)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetLayerWeight(String, Single)
+  name.vb: SetLayerWeight(String, Single)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive(System.String,System.Boolean)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive(System.String,System.Boolean)
+  id: SetLayerAdditive(System.String,System.Boolean)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetLayerAdditive(string, bool)
+  nameWithType: SkiaModel3D.SetLayerAdditive(string, bool)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive(string, bool)
+  type: Method
+  source:
+    id: SetLayerAdditive
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 629
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Adds the layer playing this animation to what plays below: its change from its own first frame (a breath or a
+
+    lean over any walk), as three.js' additive clips.
+  example: []
+  syntax:
+    content: public bool SetLayerAdditive(string name, bool additive)
+    parameters:
+    - id: name
+      type: System.String
+    - id: additive
+      type: System.Boolean
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetLayerAdditive(name As String, additive As Boolean) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive*
+  nameWithType.vb: SkiaModel3D.SetLayerAdditive(String, Boolean)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive(String, Boolean)
+  name.vb: SetLayerAdditive(String, Boolean)
 - uid: DrawnUi.Add3d.SkiaModel3D.ResetView
   commentId: M:DrawnUi.Add3d.SkiaModel3D.ResetView
   id: ResetView
@@ -2301,8 +2661,8 @@ items:
   type: Method
   source:
     id: ResetView
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 542
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 645
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2328,8 +2688,8 @@ items:
   type: Method
   source:
     id: ScreenPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 557
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 660
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2364,8 +2724,8 @@ items:
   type: Method
   source:
     id: SetNodeVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 578
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 681
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2398,8 +2758,8 @@ items:
   type: Method
   source:
     id: SetNodeTranslation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 590
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 693
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2436,8 +2796,8 @@ items:
   type: Method
   source:
     id: SetNodeRotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 602
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 705
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2474,8 +2834,8 @@ items:
   type: Method
   source:
     id: SetNodeRotation
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 614
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 717
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2508,8 +2868,8 @@ items:
   type: Method
   source:
     id: SetNodeScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 626
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 729
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2546,8 +2906,8 @@ items:
   type: Method
   source:
     id: ResetNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 638
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 741
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2578,8 +2938,8 @@ items:
   type: Method
   source:
     id: SetMaterialColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 653
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 756
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2615,8 +2975,8 @@ items:
   type: Method
   source:
     id: SetMaterialImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 669
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 772
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2654,8 +3014,8 @@ items:
   type: Method
   source:
     id: SetMaterialRoughness
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 683
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 786
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2691,8 +3051,8 @@ items:
   type: Method
   source:
     id: SetMaterialVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 695
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 798
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2725,8 +3085,8 @@ items:
   type: Property
   source:
     id: IsAnimating
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 829
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 939
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2752,8 +3112,8 @@ items:
   type: Property
   source:
     id: FrameAnimations
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 940
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1052
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2784,8 +3144,8 @@ items:
   type: Method
   source:
     id: HitTest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 953
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1065
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2818,8 +3178,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1009
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1121
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2849,8 +3209,8 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1148
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1281
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2883,8 +3243,8 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1206
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1382
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2907,8 +3267,8 @@ items:
   type: Method
   source:
     id: OnHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1215
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1391
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2949,8 +3309,8 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1227
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1403
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2974,8 +3334,8 @@ items:
   type: Method
   source:
     id: SuperViewChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1236
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1412
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -2998,8 +3358,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1244
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1421
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -3010,6 +3370,1048 @@ items:
     content.vb: Public Overrides Sub OnDisposing()
   overridden: DrawnUi.Draw.SkiaControl.OnDisposing
   overload: DrawnUi.Add3d.SkiaModel3D.OnDisposing*
+- uid: DrawnUi.Add3d.SkiaModel3D.GlowShader
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.GlowShader
+  id: GlowShader
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: GlowShader
+  nameWithType: SkiaModel3D.GlowShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.GlowShader
+  type: Property
+  source:
+    id: GlowShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 101
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    SkSL added to every surface unshaded, as light it gives off (a 2D <xref href="DrawnUi.Draw.SkiaShaderEffect" data-throw-if-not-resolved="false"></xref>'s text:
+
+    <code>half4 main(float2 fragCoord)</code>, fragCoord = uv * <xref href="DrawnUi.Add3d.SkiaModel3D.ShaderWidth" data-throw-if-not-resolved="false"></xref>, <xref href="DrawnUi.Add3d.SkiaModel3D.ShaderHeight" data-throw-if-not-resolved="false"></xref>);
+
+    null = none. OpenGL and WebGL2.
+  example: []
+  syntax:
+    content: public string GlowShader { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property GlowShader As String
+  overload: DrawnUi.Add3d.SkiaModel3D.GlowShader*
+- uid: DrawnUi.Add3d.SkiaModel3D.ColorShader
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ColorShader
+  id: ColorShader
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ColorShader
+  nameWithType: SkiaModel3D.ColorShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.ColorShader
+  type: Property
+  source:
+    id: ColorShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 104
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: SkSL giving the surfaces' base color (premultiplied sRGB, lit after); null = the material's own.
+  example: []
+  syntax:
+    content: public string ColorShader { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ColorShader As String
+  overload: DrawnUi.Add3d.SkiaModel3D.ColorShader*
+- uid: DrawnUi.Add3d.SkiaModel3D.NormalShader
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.NormalShader
+  id: NormalShader
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: NormalShader
+  nameWithType: SkiaModel3D.NormalShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.NormalShader
+  type: Property
+  source:
+    id: NormalShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 107
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: SkSL giving a tangent-space normal map (rgb, green up); null = the mesh's normals.
+  example: []
+  syntax:
+    content: public string NormalShader { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property NormalShader As String
+  overload: DrawnUi.Add3d.SkiaModel3D.NormalShader*
+- uid: DrawnUi.Add3d.SkiaModel3D.MovementShader
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.MovementShader
+  id: MovementShader
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: MovementShader
+  nameWithType: SkiaModel3D.MovementShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.MovementShader
+  type: Property
+  source:
+    id: MovementShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 110
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: SkSL whose rgb moves each vertex, in model units, before skinning; null = none.
+  example: []
+  syntax:
+    content: public string MovementShader { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property MovementShader As String
+  overload: DrawnUi.Add3d.SkiaModel3D.MovementShader*
+- uid: DrawnUi.Add3d.SkiaModel3D.AlphaShader
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.AlphaShader
+  id: AlphaShader
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: AlphaShader
+  nameWithType: SkiaModel3D.AlphaShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.AlphaShader
+  type: Property
+  source:
+    id: AlphaShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 113
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: SkSL whose alpha multiplies the surfaces' (they are then blended); null = none.
+  example: []
+  syntax:
+    content: public string AlphaShader { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property AlphaShader As String
+  overload: DrawnUi.Add3d.SkiaModel3D.AlphaShader*
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  id: ShaderWidth
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ShaderWidth
+  nameWithType: SkiaModel3D.ShaderWidth
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  type: Property
+  source:
+    id: ShaderWidth
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 116
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: "The slots' virtual width: fragCoord.x = u * this, iResolution.x (512 by default)."
+  example: []
+  syntax:
+    content: public float ShaderWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property ShaderWidth As Single
+  overload: DrawnUi.Add3d.SkiaModel3D.ShaderWidth*
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  id: ShaderHeight
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ShaderHeight
+  nameWithType: SkiaModel3D.ShaderHeight
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  type: Property
+  source:
+    id: ShaderHeight
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 119
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The slots' virtual height (512 by default).
+  example: []
+  syntax:
+    content: public float ShaderHeight { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property ShaderHeight As Single
+  overload: DrawnUi.Add3d.SkiaModel3D.ShaderHeight*
+- uid: DrawnUi.Add3d.SkiaModel3D.SetShaderUniform(System.String,System.Single[])
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetShaderUniform(System.String,System.Single[])
+  id: SetShaderUniform(System.String,System.Single[])
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetShaderUniform(string, params float[])
+  nameWithType: SkiaModel3D.SetShaderUniform(string, params float[])
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetShaderUniform(string, params float[])
+  type: Method
+  source:
+    id: SetShaderUniform
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 122
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: 'Sets a uniform the slots declare (float, float2..4, matrices, ints, arrays: their values in order).'
+  example: []
+  syntax:
+    content: public void SetShaderUniform(string name, params float[] values)
+    parameters:
+    - id: name
+      type: System.String
+    - id: values
+      type: System.Single[]
+    content.vb: Public Sub SetShaderUniform(name As String, ParamArray values As Single())
+  overload: DrawnUi.Add3d.SkiaModel3D.SetShaderUniform*
+  nameWithType.vb: SkiaModel3D.SetShaderUniform(String, ParamArray Single())
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetShaderUniform(String, ParamArray Single())
+  name.vb: SetShaderUniform(String, ParamArray Single())
+- uid: DrawnUi.Add3d.SkiaModel3D.SetShaderImage(System.String,DrawnUi.Add3d.Texture3D)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetShaderImage(System.String,DrawnUi.Add3d.Texture3D)
+  id: SetShaderImage(System.String,DrawnUi.Add3d.Texture3D)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetShaderImage(string, Texture3D)
+  nameWithType: SkiaModel3D.SetShaderImage(string, Texture3D)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetShaderImage(string, DrawnUi.Add3d.Texture3D)
+  type: Method
+  source:
+    id: SetShaderImage
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 129
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The image a <code>uniform shader name;</code> child of the slots reads; null = none.
+  example: []
+  syntax:
+    content: public void SetShaderImage(string name, Texture3D image)
+    parameters:
+    - id: name
+      type: System.String
+    - id: image
+      type: DrawnUi.Add3d.Texture3D
+    content.vb: Public Sub SetShaderImage(name As String, image As Texture3D)
+  overload: DrawnUi.Add3d.SkiaModel3D.SetShaderImage*
+  nameWithType.vb: SkiaModel3D.SetShaderImage(String, Texture3D)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetShaderImage(String, DrawnUi.Add3d.Texture3D)
+  name.vb: SetShaderImage(String, Texture3D)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader(System.String,System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader(System.String,System.String)
+  id: SetMaterialGlowShader(System.String,System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialGlowShader(string, string)
+  nameWithType: SkiaModel3D.SetMaterialGlowShader(string, string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader(string, string)
+  type: Method
+  source:
+    id: SetMaterialGlowShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 135
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public bool SetMaterialGlowShader(string material, string sksl)
+    parameters:
+    - id: material
+      type: System.String
+    - id: sksl
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialGlowShader(material As String, sksl As String) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader*
+  nameWithType.vb: SkiaModel3D.SetMaterialGlowShader(String, String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader(String, String)
+  name.vb: SetMaterialGlowShader(String, String)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader(System.String,System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader(System.String,System.String)
+  id: SetMaterialColorShader(System.String,System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialColorShader(string, string)
+  nameWithType: SkiaModel3D.SetMaterialColorShader(string, string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader(string, string)
+  type: Method
+  source:
+    id: SetMaterialColorShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 136
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public bool SetMaterialColorShader(string material, string sksl)
+    parameters:
+    - id: material
+      type: System.String
+    - id: sksl
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialColorShader(material As String, sksl As String) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader*
+  nameWithType.vb: SkiaModel3D.SetMaterialColorShader(String, String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader(String, String)
+  name.vb: SetMaterialColorShader(String, String)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader(System.String,System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader(System.String,System.String)
+  id: SetMaterialNormalShader(System.String,System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialNormalShader(string, string)
+  nameWithType: SkiaModel3D.SetMaterialNormalShader(string, string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader(string, string)
+  type: Method
+  source:
+    id: SetMaterialNormalShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 137
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public bool SetMaterialNormalShader(string material, string sksl)
+    parameters:
+    - id: material
+      type: System.String
+    - id: sksl
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialNormalShader(material As String, sksl As String) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader*
+  nameWithType.vb: SkiaModel3D.SetMaterialNormalShader(String, String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader(String, String)
+  name.vb: SetMaterialNormalShader(String, String)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader(System.String,System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader(System.String,System.String)
+  id: SetMaterialMovementShader(System.String,System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialMovementShader(string, string)
+  nameWithType: SkiaModel3D.SetMaterialMovementShader(string, string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader(string, string)
+  type: Method
+  source:
+    id: SetMaterialMovementShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public bool SetMaterialMovementShader(string material, string sksl)
+    parameters:
+    - id: material
+      type: System.String
+    - id: sksl
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialMovementShader(material As String, sksl As String) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader*
+  nameWithType.vb: SkiaModel3D.SetMaterialMovementShader(String, String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader(String, String)
+  name.vb: SetMaterialMovementShader(String, String)
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader(System.String,System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader(System.String,System.String)
+  id: SetMaterialAlphaShader(System.String,System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: SetMaterialAlphaShader(string, string)
+  nameWithType: SkiaModel3D.SetMaterialAlphaShader(string, string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader(string, string)
+  type: Method
+  source:
+    id: SetMaterialAlphaShader
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 139
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public bool SetMaterialAlphaShader(string material, string sksl)
+    parameters:
+    - id: material
+      type: System.String
+    - id: sksl
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Public Function SetMaterialAlphaShader(material As String, sksl As String) As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader*
+  nameWithType.vb: SkiaModel3D.SetMaterialAlphaShader(String, String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader(String, String)
+  name.vb: SetMaterialAlphaShader(String, String)
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderError
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShaderError
+  id: ShaderError
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ShaderError
+  nameWithType: SkiaModel3D.ShaderError
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderError
+  type: Property
+  source:
+    id: ShaderError
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 154
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Why a slot did not compile, one line per program (a material's named); null = none. The surfaces draw plain.
+  example: []
+  syntax:
+    content: public string ShaderError { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property ShaderError As String
+  overload: DrawnUi.Add3d.SkiaModel3D.ShaderError*
+- uid: DrawnUi.Add3d.SkiaModel3D.Particles
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Particles
+  id: Particles
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Particles
+  nameWithType: SkiaModel3D.Particles
+  fullName: DrawnUi.Add3d.SkiaModel3D.Particles
+  type: Property
+  source:
+    id: Particles
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 161
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Snow or rain over the model, in the model's own units (<xref href="DrawnUi.Add3d.Particles3D" data-throw-if-not-resolved="false"></xref>); null (the default) = none.
+  example: []
+  syntax:
+    content: public Particles3D Particles { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.Particles3D
+    content.vb: Public Property Particles As Particles3D
+  overload: DrawnUi.Add3d.SkiaModel3D.Particles*
+- uid: DrawnUi.Add3d.SkiaModel3D.Lights
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Lights
+  id: Lights
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Lights
+  nameWithType: SkiaModel3D.Lights
+  fullName: DrawnUi.Add3d.SkiaModel3D.Lights
+  type: Property
+  source:
+    id: Lights
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 182
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The lights on the model, in its own space (x right, y toward its front, z up, the model's center at 0 and its
+
+    framed sphere of radius 1); empty (the default) = the look's own light.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Light> Lights { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light}
+    content.vb: Public Property Lights As IReadOnlyList(Of Light)
+  overload: DrawnUi.Add3d.SkiaModel3D.Lights*
+- uid: DrawnUi.Add3d.SkiaModel3D.UseAppLights
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.UseAppLights
+  id: UseAppLights
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: UseAppLights
+  nameWithType: SkiaModel3D.UseAppLights
+  fullName: DrawnUi.Add3d.SkiaModel3D.UseAppLights
+  type: Property
+  source:
+    id: UseAppLights
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 185
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Lit by the canvas's lights (<xref href="DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList%7bDrawnUi.Draw.Light%7d)" data-throw-if-not-resolved="false"></xref>) instead of <xref href="DrawnUi.Add3d.SkiaModel3D.Lights" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public bool UseAppLights { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property UseAppLights As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.UseAppLights*
+- uid: DrawnUi.Add3d.SkiaModel3D.Shadows
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Shadows
+  id: Shadows
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Shadows
+  nameWithType: SkiaModel3D.Shadows
+  fullName: DrawnUi.Add3d.SkiaModel3D.Shadows
+  type: Property
+  source:
+    id: Shadows
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 188
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The model shadows itself, from the look's light or the first sun and the first spot of its lights. OpenGL and WebGL2.
+  example: []
+  syntax:
+    content: public bool Shadows { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property [Shadows] As Boolean
+  overload: DrawnUi.Add3d.SkiaModel3D.Shadows*
+- uid: DrawnUi.Add3d.SkiaModel3D.GroundShadow
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.GroundShadow
+  id: GroundShadow
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: GroundShadow
+  nameWithType: SkiaModel3D.GroundShadow
+  fullName: DrawnUi.Add3d.SkiaModel3D.GroundShadow
+  type: Property
+  source:
+    id: GroundShadow
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 191
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: A floor under the model showing only its shadows, this dark (0.35 by default, 0 = none).
+  example: []
+  syntax:
+    content: public float GroundShadow { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property GroundShadow As Single
+  overload: DrawnUi.Add3d.SkiaModel3D.GroundShadow*
+- uid: DrawnUi.Add3d.SkiaModel3D.ShadowSamples
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShadowSamples
+  id: ShadowSamples
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ShadowSamples
+  nameWithType: SkiaModel3D.ShadowSamples
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShadowSamples
+  type: Property
+  source:
+    id: ShadowSamples
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 200
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Shadow-map samples per pixel: 1 (hard edges), 4, 9 or 16 (softest); other values snap to the nearest. Null (the
+
+    default) follows <xref href="DrawnUi.Add3d.Add3dSettings.ShadowSamples" data-throw-if-not-resolved="false"></xref>, then the renderer's default: 4 on
+
+    Metal (iPhone, iPad, Mac Catalyst) and Vulkan (Android), 16 on OpenGL (every other platform, and Android without Vulkan).
+
+    More samples give softer shadow edges and cost more on every shaded pixel. 4 and 9 are built ahead, so switching
+
+    between them never waits for a shader.
+  example: []
+  syntax:
+    content: public int? ShadowSamples { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Int32}
+    content.vb: Public Property ShadowSamples As Integer?
+  overload: DrawnUi.Add3d.SkiaModel3D.ShadowSamples*
+- uid: DrawnUi.Add3d.SkiaModel3D.ShadowSoftness
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShadowSoftness
+  id: ShadowSoftness
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ShadowSoftness
+  nameWithType: SkiaModel3D.ShadowSoftness
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShadowSoftness
+  type: Property
+  source:
+    id: ShadowSoftness
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 203
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The shadows' edges, 0 hard to 1 very soft (0.5 by default).
+  example: []
+  syntax:
+    content: public float ShadowSoftness { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property ShadowSoftness As Single
+  overload: DrawnUi.Add3d.SkiaModel3D.ShadowSoftness*
+- uid: DrawnUi.Add3d.SkiaModel3D.ShadowReach
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShadowReach
+  id: ShadowReach
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ShadowReach
+  nameWithType: SkiaModel3D.ShadowReach
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShadowReach
+  type: Property
+  source:
+    id: ShadowReach
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 211
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    How far from the camera the sun's shadows go, in the model's units (0, the default = the whole model). For a big
+
+    world seen from inside (a town, a landscape): the sun's shadow map covers only what the camera sees up to this
+
+    distance, so those shadows are sharper and the shadow pass skips the parts of the model past it. Farther surfaces
+
+    show no sun shadow. Same as DrawnUI for Rust's <code>shadow_reach</code>.
+  example: []
+  syntax:
+    content: public float ShadowReach { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property ShadowReach As Single
+  overload: DrawnUi.Add3d.SkiaModel3D.ShadowReach*
+- uid: DrawnUi.Add3d.SkiaModel3D.ToneMapping
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ToneMapping
+  id: ToneMapping
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: ToneMapping
+  nameWithType: SkiaModel3D.ToneMapping
+  fullName: DrawnUi.Add3d.SkiaModel3D.ToneMapping
+  type: Property
+  source:
+    id: ToneMapping
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 214
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Film-like highlights and contrast for bright scenes (<xref href="DrawnUi.Add3d.ToneMapping.AcesFilmic" data-throw-if-not-resolved="false"></xref>); None by default.
+  example: []
+  syntax:
+    content: public ToneMapping ToneMapping { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.ToneMapping
+    content.vb: Public Property ToneMapping As ToneMapping
+  overload: DrawnUi.Add3d.SkiaModel3D.ToneMapping*
+- uid: DrawnUi.Add3d.SkiaModel3D.Exposure
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Exposure
+  id: Exposure
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Exposure
+  nameWithType: SkiaModel3D.Exposure
+  fullName: DrawnUi.Add3d.SkiaModel3D.Exposure
+  type: Property
+  source:
+    id: Exposure
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 217
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Light multiplier before tone mapping (1 by default).
+  example: []
+  syntax:
+    content: public float Exposure { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Exposure As Single
+  overload: DrawnUi.Add3d.SkiaModel3D.Exposure*
+- uid: DrawnUi.Add3d.SkiaModel3D.Fog
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Fog
+  id: Fog
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Fog
+  nameWithType: SkiaModel3D.Fog
+  fullName: DrawnUi.Add3d.SkiaModel3D.Fog
+  type: Property
+  source:
+    id: Fog
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 220
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Far surfaces fade into the air's color, after tone mapping (<xref href="DrawnUi.Add3d.Fog.None" data-throw-if-not-resolved="false"></xref> by default).
+  example: []
+  syntax:
+    content: public Fog Fog { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.Fog
+    content.vb: Public Property Fog As Fog
+  overload: DrawnUi.Add3d.SkiaModel3D.Fog*
+- uid: DrawnUi.Add3d.SkiaModel3D.Bloom
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Bloom
+  id: Bloom
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Bloom
+  nameWithType: SkiaModel3D.Bloom
+  fullName: DrawnUi.Add3d.SkiaModel3D.Bloom
+  type: Property
+  source:
+    id: Bloom
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 223
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL, Vulkan and Metal.
+  example: []
+  syntax:
+    content: public Bloom? Bloom { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.Bloom}
+    content.vb: Public Property Bloom As Bloom?
+  overload: DrawnUi.Add3d.SkiaModel3D.Bloom*
+- uid: DrawnUi.Add3d.SkiaModel3D.MotionBlur
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.MotionBlur
+  id: MotionBlur
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: MotionBlur
+  nameWithType: SkiaModel3D.MotionBlur
+  fullName: DrawnUi.Add3d.SkiaModel3D.MotionBlur
+  type: Property
+  source:
+    id: MotionBlur
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 226
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal.
+  example: []
+  syntax:
+    content: public MotionBlur? MotionBlur { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.MotionBlur}
+    content.vb: Public Property MotionBlur As MotionBlur?
+  overload: DrawnUi.Add3d.SkiaModel3D.MotionBlur*
+- uid: DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion
+  id: AmbientOcclusion
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: AmbientOcclusion
+  nameWithType: SkiaModel3D.AmbientOcclusion
+  fullName: DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion
+  type: Property
+  source:
+    id: AmbientOcclusion
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 229
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Shade in creases, corners and under objects; null = none (the default). Drawn on GL, Vulkan and Metal.
+  example: []
+  syntax:
+    content: public AmbientOcclusion? AmbientOcclusion { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.AmbientOcclusion}
+    content.vb: Public Property AmbientOcclusion As AmbientOcclusion?
+  overload: DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion*
+- uid: DrawnUi.Add3d.SkiaModel3D.LightShafts
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.LightShafts
+  id: LightShafts
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: LightShafts
+  nameWithType: SkiaModel3D.LightShafts
+  fullName: DrawnUi.Add3d.SkiaModel3D.LightShafts
+  type: Property
+  source:
+    id: LightShafts
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 232
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.
+  example: []
+  syntax:
+    content: public LightShafts? LightShafts { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.LightShafts}
+    content.vb: Public Property LightShafts As LightShafts?
+  overload: DrawnUi.Add3d.SkiaModel3D.LightShafts*
+- uid: DrawnUi.Add3d.SkiaModel3D.PostChain
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.PostChain
+  id: PostChain
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: PostChain
+  nameWithType: SkiaModel3D.PostChain
+  fullName: DrawnUi.Add3d.SkiaModel3D.PostChain
+  type: Property
+  source:
+    id: PostChain
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 235
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Ordered SkSL passes on desktop GL, WebGL2 and Metal. Set null to disable.
+  example: []
+  syntax:
+    content: public PostChain3D PostChain { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.PostChain3D
+    content.vb: Public Property PostChain As PostChain3D
+  overload: DrawnUi.Add3d.SkiaModel3D.PostChain*
+- uid: DrawnUi.Add3d.SkiaModel3D.DepthOfField
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.DepthOfField
+  id: DepthOfField
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: DepthOfField
+  nameWithType: SkiaModel3D.DepthOfField
+  fullName: DrawnUi.Add3d.SkiaModel3D.DepthOfField
+  type: Property
+  source:
+    id: DepthOfField
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 238
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Depth-based focus on desktop GL, WebGL2 and Metal.
+  example: []
+  syntax:
+    content: public DepthOfField? DepthOfField { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.DepthOfField}
+    content.vb: Public Property DepthOfField As DepthOfField?
+  overload: DrawnUi.Add3d.SkiaModel3D.DepthOfField*
+- uid: DrawnUi.Add3d.SkiaModel3D.MirrorFloor
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.MirrorFloor
+  id: MirrorFloor
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: MirrorFloor
+  nameWithType: SkiaModel3D.MirrorFloor
+  fullName: DrawnUi.Add3d.SkiaModel3D.MirrorFloor
+  type: Property
+  source:
+    id: MirrorFloor
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 241
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: A polished floor under the model that mirrors it; null = none (the default). Drawn on GL, Vulkan and Metal.
+  example: []
+  syntax:
+    content: public MirrorFloor? MirrorFloor { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.MirrorFloor}
+    content.vb: Public Property MirrorFloor As MirrorFloor?
+  overload: DrawnUi.Add3d.SkiaModel3D.MirrorFloor*
+- uid: DrawnUi.Add3d.SkiaModel3D.Environment
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Environment
+  id: Environment
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Environment
+  nameWithType: SkiaModel3D.Environment
+  fullName: DrawnUi.Add3d.SkiaModel3D.Environment
+  type: Property
+  source:
+    id: Environment
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 247
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Light and reflections from an HDR panorama (<xref href="DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte%5b%5d%2cSystem.Int32)" data-throw-if-not-resolved="false"></xref>), in place of the lights' sky; null =
+
+    none (the default). Until the panorama is read the model draws with the sky. Drawn on GL, Vulkan and Metal.
+  example: []
+  syntax:
+    content: public Environment3D? Environment { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.Environment3D}
+    content.vb: Public Property Environment As Environment3D?
+  overload: DrawnUi.Add3d.SkiaModel3D.Environment*
+- uid: DrawnUi.Add3d.SkiaModel3D.Camera
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Camera
+  id: Camera
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: Camera
+  nameWithType: SkiaModel3D.Camera
+  fullName: DrawnUi.Add3d.SkiaModel3D.Camera
+  type: Property
+  source:
+    id: Camera
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 253
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    A camera the app places instead of the framed view (null = the framed view). While set, drags, pinches, the wheel
+
+    and double taps go to the page around; taps still hit.
+  example: []
+  syntax:
+    content: public Camera3D? Camera { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.Camera3D}
+    content.vb: Public Property Camera As Camera3D?
+  overload: DrawnUi.Add3d.SkiaModel3D.Camera*
+- uid: DrawnUi.Add3d.SkiaModel3D.NodePosition(System.String)
+  commentId: M:DrawnUi.Add3d.SkiaModel3D.NodePosition(System.String)
+  id: NodePosition(System.String)
+  parent: DrawnUi.Add3d.SkiaModel3D
+  langs:
+  - csharp
+  - vb
+  name: NodePosition(string)
+  nameWithType: SkiaModel3D.NodePosition(string)
+  fullName: DrawnUi.Add3d.SkiaModel3D.NodePosition(string)
+  type: Method
+  source:
+    id: NodePosition
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 264
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Where a node is now, in the scene's units (what a following <xref href="DrawnUi.Add3d.SkiaModel3D.Camera" data-throw-if-not-resolved="false"></xref> aims at); null when there is none such.
+  example: []
+  syntax:
+    content: public Vector3? NodePosition(string name)
+    parameters:
+    - id: name
+      type: System.String
+    return:
+      type: System.Nullable{System.Numerics.Vector3}
+    content.vb: Public Function NodePosition(name As String) As Vector3?
+  overload: DrawnUi.Add3d.SkiaModel3D.NodePosition*
+  nameWithType.vb: SkiaModel3D.NodePosition(String)
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.NodePosition(String)
+  name.vb: NodePosition(String)
 references:
 - uid: DrawnUi.Add3d.SkiaModel3D.Play(System.String)
   commentId: M:DrawnUi.Add3d.SkiaModel3D.Play(System.String)
@@ -9271,6 +10673,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
@@ -38573,15 +40011,12 @@ references:
   - uid: DrawnUi.Extensions
     name: Extensions
     href: DrawnUi.Extensions.html
-- uid: DrawnUi.Add3d.SkiaModel3D.#ctor*
-  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.#ctor
-  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D__ctor_System_Byte___
-  name: SkiaModel3D
-  nameWithType: SkiaModel3D.SkiaModel3D
-  fullName: DrawnUi.Add3d.SkiaModel3D.SkiaModel3D
-  nameWithType.vb: SkiaModel3D.New
-  fullName.vb: DrawnUi.Add3d.SkiaModel3D.New
-  name.vb: New
+- uid: DrawnUi.Add3d.SkiaModel3D.FromGltf*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.FromGltf
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_FromGltf_System_Byte___System_Func_System_String_System_Byte____System_String_
+  name: FromGltf
+  nameWithType: SkiaModel3D.FromGltf
+  fullName: DrawnUi.Add3d.SkiaModel3D.FromGltf
 - uid: System.Byte[]
   isExternal: true
   href: https://learn.microsoft.com/dotnet/api/system.byte
@@ -38605,6 +40040,344 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.byte
   - name: (
   - name: )
+- uid: System.Func{System.String,System.Byte[]}
+  commentId: T:System.Func{System.String,System.Byte[]}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<string, byte[]>
+  nameWithType: Func<string, byte[]>
+  fullName: System.Func<string, byte[]>
+  nameWithType.vb: Func(Of String, Byte())
+  fullName.vb: System.Func(Of String, Byte())
+  name.vb: Func(Of String, Byte())
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Byte
+    name: byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: '['
+  - name: ']'
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Byte
+    name: Byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: (
+  - name: )
+  - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: DrawnUi.Add3d.SkiaModel3D
+  commentId: T:DrawnUi.Add3d.SkiaModel3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.SkiaModel3D.html
+  name: SkiaModel3D
+  nameWithType: SkiaModel3D
+  fullName: DrawnUi.Add3d.SkiaModel3D
+- uid: System.Func`2
+  commentId: T:System.Func`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<T, TResult>
+  nameWithType: Func<T, TResult>
+  fullName: System.Func<T, TResult>
+  nameWithType.vb: Func(Of T, TResult)
+  fullName.vb: System.Func(Of T, TResult)
+  name.vb: Func(Of T, TResult)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: DrawnUi.Add3d.SkiaModel3D.VariantNames*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.VariantNames
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_VariantNames_System_Byte___
+  name: VariantNames
+  nameWithType: SkiaModel3D.VariantNames
+  fullName: DrawnUi.Add3d.SkiaModel3D.VariantNames
+- uid: System.String[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string[]
+  nameWithType: string[]
+  fullName: string[]
+  nameWithType.vb: String()
+  fullName.vb: String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+- uid: DrawnUi.Add3d.SkiaModel3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.#ctor
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D__ctor_System_Byte___System_String_
+  name: SkiaModel3D
+  nameWithType: SkiaModel3D.SkiaModel3D
+  fullName: DrawnUi.Add3d.SkiaModel3D.SkiaModel3D
+  nameWithType.vb: SkiaModel3D.New
+  fullName.vb: DrawnUi.Add3d.SkiaModel3D.New
+  name.vb: New
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialTransmission_System_String_System_Nullable_System_ValueTuple_System_Single_System_Single_System_Single___
+  name: SetMaterialTransmission
+  nameWithType: SkiaModel3D.SetMaterialTransmission
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialTransmission
+- uid: System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}}
+  commentId: T:System.Nullable{System.ValueTuple{System.Single,System.Single,System.Single}}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: (float Amount, float Ior, float Thickness)?
+  nameWithType: (float Amount, float Ior, float Thickness)?
+  fullName: (float Amount, float Ior, float Thickness)?
+  nameWithType.vb: (Amount As Single, Ior As Single, Thickness As Single)?
+  fullName.vb: (Amount As Single, Ior As Single, Thickness As Single)?
+  name.vb: (Amount As Single, Ior As Single, Thickness As Single)?
+  spec.csharp:
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single,System.Single}.Amount
+    name: Amount
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single,system.single-.amount
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single,System.Single}.Ior
+    name: Ior
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single,system.single-.ior
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single,System.Single}.Thickness
+    name: Thickness
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single,system.single-.thickness
+  - name: )
+  - name: '?'
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Single,System.Single,System.Single}.Amount
+    name: Amount
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single,system.single-.amount
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single,System.Single}.Ior
+    name: Ior
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single,system.single-.ior
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single,System.Single}.Thickness
+    name: Thickness
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single,system.single-.thickness
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  - name: '?'
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialClearcoat_System_String_System_Nullable_System_ValueTuple_System_Single_System_Single___
+  name: SetMaterialClearcoat
+  nameWithType: SkiaModel3D.SetMaterialClearcoat
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialClearcoat
+- uid: System.Nullable{System.ValueTuple{System.Single,System.Single}}
+  commentId: T:System.Nullable{System.ValueTuple{System.Single,System.Single}}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: (float Strength, float Roughness)?
+  nameWithType: (float Strength, float Roughness)?
+  fullName: (float Strength, float Roughness)?
+  nameWithType.vb: (Strength As Single, Roughness As Single)?
+  fullName.vb: (Strength As Single, Roughness As Single)?
+  name.vb: (Strength As Single, Roughness As Single)?
+  spec.csharp:
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single}.Strength
+    name: Strength
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single-.strength
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single}.Roughness
+    name: Roughness
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single-.roughness
+  - name: )
+  - name: '?'
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Single,System.Single}.Strength
+    name: Strength
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single-.strength
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Single,System.Single}.Roughness
+    name: Roughness
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.single,system.single-.roughness
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialAnisotropy_System_String_System_Nullable_System_ValueTuple_System_Single_System_Single___
+  name: SetMaterialAnisotropy
+  nameWithType: SkiaModel3D.SetMaterialAnisotropy
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialAnisotropy
 - uid: DrawnUi.Add3d.Model3D
   commentId: T:DrawnUi.Add3d.Model3D
   parent: DrawnUi.Add3d
@@ -38624,17 +40397,6 @@ references:
   name: Error
   nameWithType: SkiaModel3D.Error
   fullName: DrawnUi.Add3d.SkiaModel3D.Error
-- uid: System.String
-  commentId: T:System.String
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.string
-  name: string
-  nameWithType: string
-  fullName: string
-  nameWithType.vb: String
-  fullName.vb: String
-  name.vb: String
 - uid: DrawnUi.Add3d.SkiaModel3D.LoadState
   commentId: P:DrawnUi.Add3d.SkiaModel3D.LoadState
   href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_LoadState
@@ -38849,17 +40611,6 @@ references:
   name: IsPlaying
   nameWithType: SkiaModel3D.IsPlaying
   fullName: DrawnUi.Add3d.SkiaModel3D.IsPlaying
-- uid: System.Boolean
-  commentId: T:System.Boolean
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.boolean
-  name: bool
-  nameWithType: bool
-  fullName: bool
-  nameWithType.vb: Boolean
-  fullName.vb: Boolean
-  name.vb: Boolean
 - uid: DrawnUi.Add3d.SkiaModel3D.Speed*
   commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Speed
   href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Speed
@@ -39000,6 +40751,12 @@ references:
   name: Look
   nameWithType: Look
   fullName: DrawnUi.Add3d.Look
+- uid: DrawnUi.Add3d.Add3dSettings.Antialias
+  commentId: P:DrawnUi.Add3d.Add3dSettings.Antialias
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_Antialias
+  name: Antialias
+  nameWithType: Add3dSettings.Antialias
+  fullName: DrawnUi.Add3d.Add3dSettings.Antialias
 - uid: DrawnUi.Add3d.SkiaModel3D.Antialias*
   commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Antialias
   href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Antialias
@@ -39202,6 +40959,24 @@ references:
   name: StopLayer
   nameWithType: SkiaModel3D.StopLayer
   fullName: DrawnUi.Add3d.SkiaModel3D.StopLayer
+- uid: DrawnUi.Add3d.SkiaModel3D.SetLayerMask*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetLayerMask
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetLayerMask_System_String_System_String___
+  name: SetLayerMask
+  nameWithType: SkiaModel3D.SetLayerMask
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetLayerMask
+- uid: DrawnUi.Add3d.SkiaModel3D.SetLayerWeight*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetLayerWeight
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetLayerWeight_System_String_System_Single_
+  name: SetLayerWeight
+  nameWithType: SkiaModel3D.SetLayerWeight
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetLayerWeight
+- uid: DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetLayerAdditive_System_String_System_Boolean_
+  name: SetLayerAdditive
+  nameWithType: SkiaModel3D.SetLayerAdditive
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetLayerAdditive
 - uid: DrawnUi.Add3d.SkiaModel3D.Yaw
   commentId: P:DrawnUi.Add3d.SkiaModel3D.Yaw
   href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Yaw
@@ -39291,34 +41066,6 @@ references:
     name: Numerics
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.numerics
-- uid: System.Nullable`1
-  commentId: T:System.Nullable`1
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
-  name: Nullable<T>
-  nameWithType: Nullable<T>
-  fullName: System.Nullable<T>
-  nameWithType.vb: Nullable(Of T)
-  fullName.vb: System.Nullable(Of T)
-  name.vb: Nullable(Of T)
-  spec.csharp:
-  - uid: System.Nullable`1
-    name: Nullable
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
-  - name: <
-  - name: T
-  - name: '>'
-  spec.vb:
-  - uid: System.Nullable`1
-    name: Nullable
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
-  - name: (
-  - name: Of
-  - name: " "
-  - name: T
-  - name: )
 - uid: DrawnUi.Add3d.SkiaModel3D.SetNodeVisible*
   commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetNodeVisible
   href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetNodeVisible_System_String_System_Boolean_
@@ -39666,3 +41413,657 @@ references:
   name: OnDisposing
   nameWithType: SkiaModel3D.OnDisposing
   fullName: DrawnUi.Add3d.SkiaModel3D.OnDisposing
+- uid: DrawnUi.Draw.SkiaShaderEffect
+  commentId: T:DrawnUi.Draw.SkiaShaderEffect
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.SkiaShaderEffect.html
+  name: SkiaShaderEffect
+  nameWithType: SkiaShaderEffect
+  fullName: DrawnUi.Draw.SkiaShaderEffect
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShaderWidth
+  name: ShaderWidth
+  nameWithType: SkiaModel3D.ShaderWidth
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShaderHeight
+  name: ShaderHeight
+  nameWithType: SkiaModel3D.ShaderHeight
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+- uid: DrawnUi.Add3d.SkiaModel3D.GlowShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.GlowShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_GlowShader
+  name: GlowShader
+  nameWithType: SkiaModel3D.GlowShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.GlowShader
+- uid: DrawnUi.Add3d.SkiaModel3D.ColorShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ColorShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ColorShader
+  name: ColorShader
+  nameWithType: SkiaModel3D.ColorShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.ColorShader
+- uid: DrawnUi.Add3d.SkiaModel3D.NormalShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.NormalShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_NormalShader
+  name: NormalShader
+  nameWithType: SkiaModel3D.NormalShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.NormalShader
+- uid: DrawnUi.Add3d.SkiaModel3D.MovementShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.MovementShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_MovementShader
+  name: MovementShader
+  nameWithType: SkiaModel3D.MovementShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.MovementShader
+- uid: DrawnUi.Add3d.SkiaModel3D.AlphaShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.AlphaShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_AlphaShader
+  name: AlphaShader
+  nameWithType: SkiaModel3D.AlphaShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.AlphaShader
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderWidth*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShaderWidth
+  name: ShaderWidth
+  nameWithType: SkiaModel3D.ShaderWidth
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderWidth
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderHeight*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShaderHeight
+  name: ShaderHeight
+  nameWithType: SkiaModel3D.ShaderHeight
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderHeight
+- uid: DrawnUi.Add3d.SkiaModel3D.SetShaderUniform*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetShaderUniform
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetShaderUniform_System_String_System_Single___
+  name: SetShaderUniform
+  nameWithType: SkiaModel3D.SetShaderUniform
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetShaderUniform
+- uid: System.Single[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float[]
+  nameWithType: float[]
+  fullName: float[]
+  nameWithType.vb: Single()
+  fullName.vb: Single()
+  name.vb: Single()
+  spec.csharp:
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: (
+  - name: )
+- uid: DrawnUi.Add3d.SkiaModel3D.SetShaderImage*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetShaderImage
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetShaderImage_System_String_DrawnUi_Add3d_Texture3D_
+  name: SetShaderImage
+  nameWithType: SkiaModel3D.SetShaderImage
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetShaderImage
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialGlowShader_System_String_System_String_
+  name: SetMaterialGlowShader
+  nameWithType: SkiaModel3D.SetMaterialGlowShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialGlowShader
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialColorShader_System_String_System_String_
+  name: SetMaterialColorShader
+  nameWithType: SkiaModel3D.SetMaterialColorShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialColorShader
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialNormalShader_System_String_System_String_
+  name: SetMaterialNormalShader
+  nameWithType: SkiaModel3D.SetMaterialNormalShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialNormalShader
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialMovementShader_System_String_System_String_
+  name: SetMaterialMovementShader
+  nameWithType: SkiaModel3D.SetMaterialMovementShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialMovementShader
+- uid: DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_SetMaterialAlphaShader_System_String_System_String_
+  name: SetMaterialAlphaShader
+  nameWithType: SkiaModel3D.SetMaterialAlphaShader
+  fullName: DrawnUi.Add3d.SkiaModel3D.SetMaterialAlphaShader
+- uid: DrawnUi.Add3d.SkiaModel3D.ShaderError*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ShaderError
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShaderError
+  name: ShaderError
+  nameWithType: SkiaModel3D.ShaderError
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShaderError
+- uid: DrawnUi.Add3d.Particles3D
+  commentId: T:DrawnUi.Add3d.Particles3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Particles3D.html
+  name: Particles3D
+  nameWithType: Particles3D
+  fullName: DrawnUi.Add3d.Particles3D
+- uid: DrawnUi.Add3d.SkiaModel3D.Particles*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Particles
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Particles
+  name: Particles
+  nameWithType: SkiaModel3D.Particles
+  fullName: DrawnUi.Add3d.SkiaModel3D.Particles
+- uid: DrawnUi.Add3d.SkiaModel3D.Lights*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Lights
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Lights
+  name: Lights
+  nameWithType: SkiaModel3D.Lights
+  fullName: DrawnUi.Add3d.SkiaModel3D.Lights
+- uid: System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light}
+  commentId: T:System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Light>
+  nameWithType: IReadOnlyList<Light>
+  fullName: System.Collections.Generic.IReadOnlyList<DrawnUi.Draw.Light>
+  nameWithType.vb: IReadOnlyList(Of Light)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of DrawnUi.Draw.Light)
+  name.vb: IReadOnlyList(Of Light)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: )
+- uid: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+  commentId: M:DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+  parent: DrawnUi.Views.DrawnView
+  isExternal: true
+  href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_SetLights_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__
+  name: SetLights(IReadOnlyList<Light>)
+  nameWithType: DrawnView.SetLights(IReadOnlyList<Light>)
+  fullName: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList<DrawnUi.Draw.Light>)
+  nameWithType.vb: DrawnView.SetLights(IReadOnlyList(Of Light))
+  fullName.vb: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList(Of DrawnUi.Draw.Light))
+  name.vb: SetLights(IReadOnlyList(Of Light))
+  spec.csharp:
+  - uid: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+    name: SetLights
+    href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_SetLights_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Views.DrawnView.SetLights(System.Collections.Generic.IReadOnlyList{DrawnUi.Draw.Light})
+    name: SetLights
+    href: DrawnUi.Views.DrawnView.html#DrawnUi_Views_DrawnView_SetLights_System_Collections_Generic_IReadOnlyList_DrawnUi_Draw_Light__
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.Light
+    name: Light
+    href: DrawnUi.Draw.Light.html
+  - name: )
+  - name: )
+- uid: DrawnUi.Add3d.SkiaModel3D.Lights
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Lights
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Lights
+  name: Lights
+  nameWithType: SkiaModel3D.Lights
+  fullName: DrawnUi.Add3d.SkiaModel3D.Lights
+- uid: DrawnUi.Add3d.SkiaModel3D.UseAppLights*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.UseAppLights
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_UseAppLights
+  name: UseAppLights
+  nameWithType: SkiaModel3D.UseAppLights
+  fullName: DrawnUi.Add3d.SkiaModel3D.UseAppLights
+- uid: DrawnUi.Views.DrawnView
+  commentId: T:DrawnUi.Views.DrawnView
+  parent: DrawnUi.Views
+  href: DrawnUi.Views.DrawnView.html
+  name: DrawnView
+  nameWithType: DrawnView
+  fullName: DrawnUi.Views.DrawnView
+- uid: DrawnUi.Views
+  commentId: N:DrawnUi.Views
+  href: DrawnUi.html
+  name: DrawnUi.Views
+  nameWithType: DrawnUi.Views
+  fullName: DrawnUi.Views
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Views
+    name: Views
+    href: DrawnUi.Views.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Views
+    name: Views
+    href: DrawnUi.Views.html
+- uid: DrawnUi.Add3d.SkiaModel3D.Shadows*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Shadows
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Shadows
+  name: Shadows
+  nameWithType: SkiaModel3D.Shadows
+  fullName: DrawnUi.Add3d.SkiaModel3D.Shadows
+- uid: DrawnUi.Add3d.SkiaModel3D.GroundShadow*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.GroundShadow
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_GroundShadow
+  name: GroundShadow
+  nameWithType: SkiaModel3D.GroundShadow
+  fullName: DrawnUi.Add3d.SkiaModel3D.GroundShadow
+- uid: DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  commentId: P:DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_ShadowSamples
+  name: ShadowSamples
+  nameWithType: Add3dSettings.ShadowSamples
+  fullName: DrawnUi.Add3d.Add3dSettings.ShadowSamples
+- uid: DrawnUi.Add3d.SkiaModel3D.ShadowSamples*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ShadowSamples
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShadowSamples
+  name: ShadowSamples
+  nameWithType: SkiaModel3D.ShadowSamples
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShadowSamples
+- uid: System.Nullable{System.Int32}
+  commentId: T:System.Nullable{System.Int32}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int?
+  nameWithType: int?
+  fullName: int?
+  nameWithType.vb: Integer?
+  fullName.vb: Integer?
+  name.vb: Integer?
+  spec.csharp:
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+  spec.vb:
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.ShadowSoftness*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ShadowSoftness
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShadowSoftness
+  name: ShadowSoftness
+  nameWithType: SkiaModel3D.ShadowSoftness
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShadowSoftness
+- uid: DrawnUi.Add3d.SkiaModel3D.ShadowReach*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ShadowReach
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ShadowReach
+  name: ShadowReach
+  nameWithType: SkiaModel3D.ShadowReach
+  fullName: DrawnUi.Add3d.SkiaModel3D.ShadowReach
+- uid: DrawnUi.Add3d.ToneMapping.AcesFilmic
+  commentId: F:DrawnUi.Add3d.ToneMapping.AcesFilmic
+  href: DrawnUi.Add3d.ToneMapping.html#DrawnUi_Add3d_ToneMapping_AcesFilmic
+  name: AcesFilmic
+  nameWithType: ToneMapping.AcesFilmic
+  fullName: DrawnUi.Add3d.ToneMapping.AcesFilmic
+- uid: DrawnUi.Add3d.SkiaModel3D.ToneMapping*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.ToneMapping
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_ToneMapping
+  name: ToneMapping
+  nameWithType: SkiaModel3D.ToneMapping
+  fullName: DrawnUi.Add3d.SkiaModel3D.ToneMapping
+- uid: DrawnUi.Add3d.ToneMapping
+  commentId: T:DrawnUi.Add3d.ToneMapping
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.ToneMapping.html
+  name: ToneMapping
+  nameWithType: ToneMapping
+  fullName: DrawnUi.Add3d.ToneMapping
+- uid: DrawnUi.Add3d.SkiaModel3D.Exposure*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Exposure
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Exposure
+  name: Exposure
+  nameWithType: SkiaModel3D.Exposure
+  fullName: DrawnUi.Add3d.SkiaModel3D.Exposure
+- uid: DrawnUi.Add3d.Fog.None
+  commentId: P:DrawnUi.Add3d.Fog.None
+  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog_None
+  name: None
+  nameWithType: Fog.None
+  fullName: DrawnUi.Add3d.Fog.None
+- uid: DrawnUi.Add3d.SkiaModel3D.Fog*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Fog
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Fog
+  name: Fog
+  nameWithType: SkiaModel3D.Fog
+  fullName: DrawnUi.Add3d.SkiaModel3D.Fog
+- uid: DrawnUi.Add3d.Fog
+  commentId: T:DrawnUi.Add3d.Fog
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Fog.html
+  name: Fog
+  nameWithType: Fog
+  fullName: DrawnUi.Add3d.Fog
+- uid: DrawnUi.Add3d.SkiaModel3D.Bloom*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Bloom
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Bloom
+  name: Bloom
+  nameWithType: SkiaModel3D.Bloom
+  fullName: DrawnUi.Add3d.SkiaModel3D.Bloom
+- uid: System.Nullable{DrawnUi.Add3d.Bloom}
+  commentId: T:System.Nullable{DrawnUi.Add3d.Bloom}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.Bloom.html
+  name: Bloom?
+  nameWithType: Bloom?
+  fullName: DrawnUi.Add3d.Bloom?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.Bloom
+    name: Bloom
+    href: DrawnUi.Add3d.Bloom.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.Bloom
+    name: Bloom
+    href: DrawnUi.Add3d.Bloom.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.MotionBlur*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.MotionBlur
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_MotionBlur
+  name: MotionBlur
+  nameWithType: SkiaModel3D.MotionBlur
+  fullName: DrawnUi.Add3d.SkiaModel3D.MotionBlur
+- uid: System.Nullable{DrawnUi.Add3d.MotionBlur}
+  commentId: T:System.Nullable{DrawnUi.Add3d.MotionBlur}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.MotionBlur.html
+  name: MotionBlur?
+  nameWithType: MotionBlur?
+  fullName: DrawnUi.Add3d.MotionBlur?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.MotionBlur
+    name: MotionBlur
+    href: DrawnUi.Add3d.MotionBlur.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.MotionBlur
+    name: MotionBlur
+    href: DrawnUi.Add3d.MotionBlur.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_AmbientOcclusion
+  name: AmbientOcclusion
+  nameWithType: SkiaModel3D.AmbientOcclusion
+  fullName: DrawnUi.Add3d.SkiaModel3D.AmbientOcclusion
+- uid: System.Nullable{DrawnUi.Add3d.AmbientOcclusion}
+  commentId: T:System.Nullable{DrawnUi.Add3d.AmbientOcclusion}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.AmbientOcclusion.html
+  name: AmbientOcclusion?
+  nameWithType: AmbientOcclusion?
+  fullName: DrawnUi.Add3d.AmbientOcclusion?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.AmbientOcclusion
+    name: AmbientOcclusion
+    href: DrawnUi.Add3d.AmbientOcclusion.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.AmbientOcclusion
+    name: AmbientOcclusion
+    href: DrawnUi.Add3d.AmbientOcclusion.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.LightShafts*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.LightShafts
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_LightShafts
+  name: LightShafts
+  nameWithType: SkiaModel3D.LightShafts
+  fullName: DrawnUi.Add3d.SkiaModel3D.LightShafts
+- uid: System.Nullable{DrawnUi.Add3d.LightShafts}
+  commentId: T:System.Nullable{DrawnUi.Add3d.LightShafts}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.LightShafts.html
+  name: LightShafts?
+  nameWithType: LightShafts?
+  fullName: DrawnUi.Add3d.LightShafts?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.LightShafts
+    name: LightShafts
+    href: DrawnUi.Add3d.LightShafts.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.LightShafts
+    name: LightShafts
+    href: DrawnUi.Add3d.LightShafts.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.PostChain*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.PostChain
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_PostChain
+  name: PostChain
+  nameWithType: SkiaModel3D.PostChain
+  fullName: DrawnUi.Add3d.SkiaModel3D.PostChain
+- uid: DrawnUi.Add3d.PostChain3D
+  commentId: T:DrawnUi.Add3d.PostChain3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.PostChain3D.html
+  name: PostChain3D
+  nameWithType: PostChain3D
+  fullName: DrawnUi.Add3d.PostChain3D
+- uid: DrawnUi.Add3d.SkiaModel3D.DepthOfField*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.DepthOfField
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_DepthOfField
+  name: DepthOfField
+  nameWithType: SkiaModel3D.DepthOfField
+  fullName: DrawnUi.Add3d.SkiaModel3D.DepthOfField
+- uid: System.Nullable{DrawnUi.Add3d.DepthOfField}
+  commentId: T:System.Nullable{DrawnUi.Add3d.DepthOfField}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.DepthOfField.html
+  name: DepthOfField?
+  nameWithType: DepthOfField?
+  fullName: DrawnUi.Add3d.DepthOfField?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.DepthOfField
+    name: DepthOfField
+    href: DrawnUi.Add3d.DepthOfField.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.DepthOfField
+    name: DepthOfField
+    href: DrawnUi.Add3d.DepthOfField.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.MirrorFloor*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.MirrorFloor
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_MirrorFloor
+  name: MirrorFloor
+  nameWithType: SkiaModel3D.MirrorFloor
+  fullName: DrawnUi.Add3d.SkiaModel3D.MirrorFloor
+- uid: System.Nullable{DrawnUi.Add3d.MirrorFloor}
+  commentId: T:System.Nullable{DrawnUi.Add3d.MirrorFloor}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.MirrorFloor.html
+  name: MirrorFloor?
+  nameWithType: MirrorFloor?
+  fullName: DrawnUi.Add3d.MirrorFloor?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.MirrorFloor
+    name: MirrorFloor
+    href: DrawnUi.Add3d.MirrorFloor.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.MirrorFloor
+    name: MirrorFloor
+    href: DrawnUi.Add3d.MirrorFloor.html
+  - name: '?'
+- uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32)
+  commentId: M:DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32)
+  isExternal: true
+  href: DrawnUi.Add3d.EnvironmentImage.html#DrawnUi_Add3d_EnvironmentImage_FromHdr_System_Byte___System_Int32_
+  name: FromHdr(byte[], int)
+  nameWithType: EnvironmentImage.FromHdr(byte[], int)
+  fullName: DrawnUi.Add3d.EnvironmentImage.FromHdr(byte[], int)
+  nameWithType.vb: EnvironmentImage.FromHdr(Byte(), Integer)
+  fullName.vb: DrawnUi.Add3d.EnvironmentImage.FromHdr(Byte(), Integer)
+  name.vb: FromHdr(Byte(), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32)
+    name: FromHdr
+    href: DrawnUi.Add3d.EnvironmentImage.html#DrawnUi_Add3d_EnvironmentImage_FromHdr_System_Byte___System_Int32_
+  - name: (
+  - uid: System.Byte
+    name: byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: '['
+  - name: ']'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32)
+    name: FromHdr
+    href: DrawnUi.Add3d.EnvironmentImage.html#DrawnUi_Add3d_EnvironmentImage_FromHdr_System_Byte___System_Int32_
+  - name: (
+  - uid: System.Byte
+    name: Byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: (
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Add3d.SkiaModel3D.Environment*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Environment
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Environment
+  name: Environment
+  nameWithType: SkiaModel3D.Environment
+  fullName: DrawnUi.Add3d.SkiaModel3D.Environment
+- uid: System.Nullable{DrawnUi.Add3d.Environment3D}
+  commentId: T:System.Nullable{DrawnUi.Add3d.Environment3D}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.Environment3D.html
+  name: Environment3D?
+  nameWithType: Environment3D?
+  fullName: DrawnUi.Add3d.Environment3D?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.Environment3D
+    name: Environment3D
+    href: DrawnUi.Add3d.Environment3D.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.Environment3D
+    name: Environment3D
+    href: DrawnUi.Add3d.Environment3D.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.Camera*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.Camera
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Camera
+  name: Camera
+  nameWithType: SkiaModel3D.Camera
+  fullName: DrawnUi.Add3d.SkiaModel3D.Camera
+- uid: System.Nullable{DrawnUi.Add3d.Camera3D}
+  commentId: T:System.Nullable{DrawnUi.Add3d.Camera3D}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.Camera3D.html
+  name: Camera3D?
+  nameWithType: Camera3D?
+  fullName: DrawnUi.Add3d.Camera3D?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.Camera3D
+    name: Camera3D
+    href: DrawnUi.Add3d.Camera3D.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.Camera3D
+    name: Camera3D
+    href: DrawnUi.Add3d.Camera3D.html
+  - name: '?'
+- uid: DrawnUi.Add3d.SkiaModel3D.Camera
+  commentId: P:DrawnUi.Add3d.SkiaModel3D.Camera
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Camera
+  name: Camera
+  nameWithType: SkiaModel3D.Camera
+  fullName: DrawnUi.Add3d.SkiaModel3D.Camera
+- uid: DrawnUi.Add3d.SkiaModel3D.NodePosition*
+  commentId: Overload:DrawnUi.Add3d.SkiaModel3D.NodePosition
+  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_NodePosition_System_String_
+  name: NodePosition
+  nameWithType: SkiaModel3D.NodePosition
+  fullName: DrawnUi.Add3d.SkiaModel3D.NodePosition
+- uid: System.Nullable{System.Numerics.Vector3}
+  commentId: T:System.Nullable{System.Numerics.Vector3}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  name: Vector3?
+  nameWithType: Vector3?
+  fullName: System.Numerics.Vector3?
+  spec.csharp:
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: '?'
+  spec.vb:
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: '?'

@@ -42,11 +42,13 @@ items:
   type: Class
   source:
     id: SkiaImageTiles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 2
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 5
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Repeats an image across its surface. Set both <xref href="DrawnUi.Draw.SkiaImageTiles.TileWidth" data-throw-if-not-resolved="false"></xref> and <xref href="DrawnUi.Draw.SkiaImageTiles.TileHeight" data-throw-if-not-resolved="false"></xref> to control how closely the pattern repeats.
+  example: []
   syntax:
     content: 'public class SkiaImageTiles : SkiaImage, INotifyPropertyChanged, IEffectControlProvider, IToolTipElement, IContextFlyoutElement, IAnimatable, IVisualElementController, IElementController, IView, ITransform, IElement, IVisualTreeElement, IContainer, IList<IView>, ICollection<IView>, IEnumerable<IView>, IEnumerable, ISkiaGestureListener, ISkiaAccessibilityNode, IHasAfterEffects, ISkiaControl, IDrawnBase, ICanBeUpdatedWithContext, ICanBeUpdated, ISkiaDisposable, IDisposable'
     content.vb: Public Class SkiaImageTiles Inherits SkiaImage Implements INotifyPropertyChanged, IEffectControlProvider, IToolTipElement, IContextFlyoutElement, IAnimatable, IVisualElementController, IElementController, IView, ITransform, IElement, IVisualTreeElement, IContainer, IList(Of IView), ICollection(Of IView), IEnumerable(Of IView), IEnumerable, ISkiaGestureListener, ISkiaAccessibilityNode, IHasAfterEffects, ISkiaControl, IDrawnBase, ICanBeUpdatedWithContext, ICanBeUpdated, ISkiaDisposable, IDisposable
@@ -185,6 +187,7 @@ items:
   - DrawnUi.Draw.SkiaImage.CanDraw
   - DrawnUi.Draw.SkiaImage.ClearBitmap
   - DrawnUi.Draw.SkiaImage.OnError(System.String)
+  - DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
   - DrawnUi.Draw.SkiaImage.SubscribeToCanReload
   - DrawnUi.Draw.SkiaImage.HasError
   - DrawnUi.Draw.SkiaImage.Error
@@ -462,6 +465,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -909,7 +913,6 @@ items:
   - DrawnUi.Draw.SkiaControl.RegisterGestureListener(DrawnUi.Draw.ISkiaGestureListener)
   - DrawnUi.Draw.SkiaControl.UnregisterGestureListener(DrawnUi.Draw.ISkiaGestureListener)
   - DrawnUi.Draw.SkiaControl.GestureListeners
-  - DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
   - DrawnUi.Draw.SkiaControl.ClearParent
   - DrawnUi.Draw.SkiaControl.StopAnimations
   - DrawnUi.Draw.SkiaControl.SetParent(DrawnUi.Draw.IDrawnBase)
@@ -1227,8 +1230,8 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 4
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 7
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1255,8 +1258,8 @@ items:
   type: Field
   source:
     id: TileAspectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 9
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1278,12 +1281,15 @@ items:
   type: Property
   source:
     id: TileAspect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 19
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 23
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Apspect to render image with, default is AspectFitFill.
+  summary: >-
+    How the image fits each tile. AspectCover crops it, Cover stretches it to meet the adjacent edges.
+
+    Default is AspectCover.
   example: []
   syntax:
     content: public TransformAspect TileAspect { get; set; }
@@ -1305,8 +1311,8 @@ items:
   type: Field
   source:
     id: TileWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 25
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 29
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1328,11 +1334,16 @@ items:
   type: Property
   source:
     id: TileWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 32
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 40
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: >-
+    Width of each tile in points. Tiles are drawn when both the width and the height are above 0.
+
+    Default is 0.
+  example: []
   syntax:
     content: public double TileWidth { get; set; }
     parameters: []
@@ -1353,8 +1364,8 @@ items:
   type: Field
   source:
     id: TileHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 38
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 46
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1376,11 +1387,16 @@ items:
   type: Property
   source:
     id: TileHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 45
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 57
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: >-
+    Height of each tile in points. Tiles are drawn when both the width and the height are above 0.
+
+    Default is 0.
+  example: []
   syntax:
     content: public double TileHeight { get; set; }
     parameters: []
@@ -1401,8 +1417,8 @@ items:
   type: Field
   source:
     id: TileOffsetYProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 51
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 63
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1424,11 +1440,16 @@ items:
   type: Property
   source:
     id: TileOffsetY
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 58
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 74
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: >-
+    Shifts the pattern vertically, in points. Animate it to make the pattern drift.
+
+    Default is 0.
+  example: []
   syntax:
     content: public double TileOffsetY { get; set; }
     parameters: []
@@ -1449,8 +1470,8 @@ items:
   type: Field
   source:
     id: TileOffsetXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 64
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 80
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1472,11 +1493,16 @@ items:
   type: Property
   source:
     id: TileOffsetX
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 71
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 91
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: >-
+    Shifts the pattern horizontally, in points. Animate it to make the pattern drift.
+
+    Default is 0.
+  example: []
   syntax:
     content: public double TileOffsetX { get; set; }
     parameters: []
@@ -1497,8 +1523,8 @@ items:
   type: Field
   source:
     id: TileCacheTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 77
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 97
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1520,8 +1546,8 @@ items:
   type: Property
   source:
     id: TileCacheType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 89
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 109
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1545,8 +1571,8 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 98
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 118
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1569,8 +1595,8 @@ items:
   type: Property
   source:
     id: Tile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 108
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 128
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1596,8 +1622,8 @@ items:
   type: Property
   source:
     id: DrawTiles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 116
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 136
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1623,8 +1649,8 @@ items:
   type: Method
   source:
     id: OnSuccess
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 121
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 141
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1654,8 +1680,8 @@ items:
   type: Method
   source:
     id: CreateTile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 128
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1688,8 +1714,8 @@ items:
   type: Method
   source:
     id: SetupTiles
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 150
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 170
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1710,8 +1736,8 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 170
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 190
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1742,8 +1768,8 @@ items:
   type: Method
   source:
     id: CalculateTileSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 184
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 204
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1778,8 +1804,8 @@ items:
   type: Property
   source:
     id: TileWidthPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 210
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 230
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1803,8 +1829,8 @@ items:
   type: Property
   source:
     id: TileHeightPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 211
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 231
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1828,8 +1854,8 @@ items:
   type: Field
   source:
     id: CalculatedForDest
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 213
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1851,8 +1877,8 @@ items:
   type: Field
   source:
     id: CalculatedForTile
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 214
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 234
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1874,8 +1900,8 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 216
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 236
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1899,8 +1925,8 @@ items:
   type: Method
   source:
     id: DrawSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 223
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1937,8 +1963,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
-    startLine: 322
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    startLine: 342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1950,6 +1976,18 @@ items:
   overridden: DrawnUi.Draw.SkiaImage.OnDisposing
   overload: DrawnUi.Draw.SkiaImageTiles.OnDisposing*
 references:
+- uid: DrawnUi.Draw.SkiaImageTiles.TileWidth
+  commentId: P:DrawnUi.Draw.SkiaImageTiles.TileWidth
+  href: DrawnUi.Draw.SkiaImageTiles.html#DrawnUi_Draw_SkiaImageTiles_TileWidth
+  name: TileWidth
+  nameWithType: SkiaImageTiles.TileWidth
+  fullName: DrawnUi.Draw.SkiaImageTiles.TileWidth
+- uid: DrawnUi.Draw.SkiaImageTiles.TileHeight
+  commentId: P:DrawnUi.Draw.SkiaImageTiles.TileHeight
+  href: DrawnUi.Draw.SkiaImageTiles.html#DrawnUi_Draw_SkiaImageTiles_TileHeight
+  name: TileHeight
+  nameWithType: SkiaImageTiles.TileHeight
+  fullName: DrawnUi.Draw.SkiaImageTiles.TileHeight
 - uid: DrawnUi.Draw
   commentId: N:DrawnUi.Draw
   href: DrawnUi.html
@@ -3421,6 +3459,41 @@ references:
     name: String
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+  commentId: M:DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+  parent: DrawnUi.Draw.SkiaImage
+  href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
+  name: OnParentChanged(IDrawnBase, IDrawnBase)
+  nameWithType: SkiaImage.OnParentChanged(IDrawnBase, IDrawnBase)
+  fullName: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase, DrawnUi.Draw.IDrawnBase)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+    name: OnParentChanged
+    href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
+  - name: (
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaImage.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
+    name: OnParentChanged
+    href: DrawnUi.Draw.SkiaImage.html#DrawnUi_Draw_SkiaImage_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
+  - name: (
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.IDrawnBase
+    name: IDrawnBase
+    href: DrawnUi.Draw.IDrawnBase.html
   - name: )
 - uid: DrawnUi.Draw.SkiaImage.SubscribeToCanReload
   commentId: M:DrawnUi.Draw.SkiaImage.SubscribeToCanReload
@@ -9897,6 +9970,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
@@ -19360,41 +19469,6 @@ references:
   name: GestureListeners
   nameWithType: SkiaControl.GestureListeners
   fullName: DrawnUi.Draw.SkiaControl.GestureListeners
-- uid: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-  commentId: M:DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
-  name: OnParentChanged(IDrawnBase, IDrawnBase)
-  nameWithType: SkiaControl.OnParentChanged(IDrawnBase, IDrawnBase)
-  fullName: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase, DrawnUi.Draw.IDrawnBase)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-    name: OnParentChanged
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
-  - name: (
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: ','
-  - name: " "
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnParentChanged(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.IDrawnBase)
-    name: OnParentChanged
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnParentChanged_DrawnUi_Draw_IDrawnBase_DrawnUi_Draw_IDrawnBase_
-  - name: (
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: ','
-  - name: " "
-  - uid: DrawnUi.Draw.IDrawnBase
-    name: IDrawnBase
-    href: DrawnUi.Draw.IDrawnBase.html
-  - name: )
 - uid: DrawnUi.Draw.SkiaControl.ClearParent
   commentId: M:DrawnUi.Draw.SkiaControl.ClearParent
   parent: DrawnUi.Draw.SkiaControl

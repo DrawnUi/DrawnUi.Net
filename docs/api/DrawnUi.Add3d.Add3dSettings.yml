@@ -1,0 +1,664 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.Add3dSettings
+  commentId: T:DrawnUi.Add3d.Add3dSettings
+  id: Add3dSettings
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.Add3dSettings.Antialias
+  - DrawnUi.Add3d.Add3dSettings.HdrAntialias
+  - DrawnUi.Add3d.Add3dSettings.LogEnabled
+  - DrawnUi.Add3d.Add3dSettings.RenderScale
+  - DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  - DrawnUi.Add3d.Add3dSettings.Shadows
+  - DrawnUi.Add3d.Add3dSettings.SnapShadowSamples(System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: Add3dSettings
+  nameWithType: Add3dSettings
+  fullName: DrawnUi.Add3d.Add3dSettings
+  type: Class
+  source:
+    id: Add3dSettings
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 284
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Settings shared by every 3D control of the app.
+  example: []
+  syntax:
+    content: public static class Add3dSettings
+    content.vb: Public Module Add3dSettings
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DrawnUi.Add3d.Add3dSettings.LogEnabled
+  commentId: F:DrawnUi.Add3d.Add3dSettings.LogEnabled
+  id: LogEnabled
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: LogEnabled
+  nameWithType: Add3dSettings.LogEnabled
+  fullName: DrawnUi.Add3d.Add3dSettings.LogEnabled
+  type: Field
+  source:
+    id: LogEnabled
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 290
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Writes the 3D details to the log: a view that is not ready yet, load times, what this GPU cannot do. False by default.
+
+    Real failures (3D cannot start, a shader fails, a file cannot be read) are logged either way.
+  example: []
+  syntax:
+    content: public static bool LogEnabled
+    return:
+      type: System.Boolean
+    content.vb: Public Shared LogEnabled As Boolean
+- uid: DrawnUi.Add3d.Add3dSettings.Shadows
+  commentId: P:DrawnUi.Add3d.Add3dSettings.Shadows
+  id: Shadows
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: Shadows
+  nameWithType: Add3dSettings.Shadows
+  fullName: DrawnUi.Add3d.Add3dSettings.Shadows
+  type: Property
+  source:
+    id: Shadows
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 302
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The kind of shadows of every <xref href="DrawnUi.Add3d.SkiaScene3D" data-throw-if-not-resolved="false"></xref> that does not set its own <code>ShadowQuality</code>: Blob on
+
+    phones (Android, iOS), Maps on desktop and in the browser until the app sets another. Setting it redraws every layer.
+  example: []
+  syntax:
+    content: public static ShadowQuality3D Shadows { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.ShadowQuality3D
+    content.vb: Public Shared Property [Shadows] As ShadowQuality3D
+  overload: DrawnUi.Add3d.Add3dSettings.Shadows*
+- uid: DrawnUi.Add3d.Add3dSettings.RenderScale
+  commentId: P:DrawnUi.Add3d.Add3dSettings.RenderScale
+  id: RenderScale
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: RenderScale
+  nameWithType: Add3dSettings.RenderScale
+  fullName: DrawnUi.Add3d.Add3dSettings.RenderScale
+  type: Property
+  source:
+    id: RenderScale
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 331
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The resolution every 3D control draws at, as a share of its size in pixels (0.25 to 1), then scaled up to fill
+
+    it: 0.8 on Android, 1 elsewhere until the app sets another. Fewer pixels to shade keep heavy scenes fluid on
+
+    phones; 1 draws every pixel. Setting it redraws every 3D control.
+  example: []
+  syntax:
+    content: public static float RenderScale { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Shared Property RenderScale As Single
+  overload: DrawnUi.Add3d.Add3dSettings.RenderScale*
+- uid: DrawnUi.Add3d.Add3dSettings.Antialias
+  commentId: P:DrawnUi.Add3d.Add3dSettings.Antialias
+  id: Antialias
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: Antialias
+  nameWithType: Add3dSettings.Antialias
+  fullName: DrawnUi.Add3d.Add3dSettings.Antialias
+  type: Property
+  source:
+    id: Antialias
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 362
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The smooth-edges level of every 3D control that does not set its own <code>Antialias</code> (X4 until the app sets
+
+    another). Setting it redraws every 3D control at the new level. Smoothing costs GPU memory on desktop and in the
+
+    browser (about 28 more bytes per pixel of a control at 4x); on phones it stays in the GPU's tile memory.
+  example: []
+  syntax:
+    content: public static Antialias3D Antialias { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.Antialias3D
+    content.vb: Public Shared Property Antialias As Antialias3D
+  overload: DrawnUi.Add3d.Add3dSettings.Antialias*
+- uid: DrawnUi.Add3d.Add3dSettings.HdrAntialias
+  commentId: P:DrawnUi.Add3d.Add3dSettings.HdrAntialias
+  id: HdrAntialias
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: HdrAntialias
+  nameWithType: Add3dSettings.HdrAntialias
+  fullName: DrawnUi.Add3d.Add3dSettings.HdrAntialias
+  type: Property
+  source:
+    id: HdrAntialias
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 391
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The most smooth-edges a 3D control uses while it draws with bloom (X2 on phones, X4 on desktop and in the
+
+    browser): there each sample is a half-float pixel, and on a phone 4x costs about 4 ms a frame over 1x with no
+
+    visible difference at phone density. X4 = as without bloom. A control's own <code>Antialias</code> is capped too.
+  example: []
+  syntax:
+    content: public static Antialias3D HdrAntialias { get; set; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.Antialias3D
+    content.vb: Public Shared Property HdrAntialias As Antialias3D
+  overload: DrawnUi.Add3d.Add3dSettings.HdrAntialias*
+- uid: DrawnUi.Add3d.Add3dSettings.SnapShadowSamples(System.Int32)
+  commentId: M:DrawnUi.Add3d.Add3dSettings.SnapShadowSamples(System.Int32)
+  id: SnapShadowSamples(System.Int32)
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: SnapShadowSamples(int)
+  nameWithType: Add3dSettings.SnapShadowSamples(int)
+  fullName: DrawnUi.Add3d.Add3dSettings.SnapShadowSamples(int)
+  type: Method
+  source:
+    id: SnapShadowSamples
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 410
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: '1, 4, 9 or 16: the n x n tap count nearest to <code class="paramref">samples</code>.'
+  example: []
+  syntax:
+    content: public static int SnapShadowSamples(int samples)
+    parameters:
+    - id: samples
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function SnapShadowSamples(samples As Integer) As Integer
+  overload: DrawnUi.Add3d.Add3dSettings.SnapShadowSamples*
+  nameWithType.vb: Add3dSettings.SnapShadowSamples(Integer)
+  fullName.vb: DrawnUi.Add3d.Add3dSettings.SnapShadowSamples(Integer)
+  name.vb: SnapShadowSamples(Integer)
+- uid: DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  commentId: P:DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  id: ShadowSamples
+  parent: DrawnUi.Add3d.Add3dSettings
+  langs:
+  - csharp
+  - vb
+  name: ShadowSamples
+  nameWithType: Add3dSettings.ShadowSamples
+  fullName: DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  type: Property
+  source:
+    id: ShadowSamples
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 424
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Shadow-map samples per pixel for every 3D control that does not set its own <code>ShadowSamples</code>: 1 (hard
+
+    edges), 4, 9 or 16 (softest); other values snap to the nearest. Null (the default) keeps each control's own
+
+    default. More samples give softer shadow edges and cost more on every shaded pixel. Setting it redraws every 3D
+
+    control; setting the same value again does nothing, so a slider can set it on every move.
+  example: []
+  syntax:
+    content: public static int? ShadowSamples { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Int32}
+    content.vb: Public Shared Property ShadowSamples As Integer?
+  overload: DrawnUi.Add3d.Add3dSettings.ShadowSamples*
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: DrawnUi.Add3d.SkiaScene3D
+  commentId: T:DrawnUi.Add3d.SkiaScene3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.SkiaScene3D.html
+  name: SkiaScene3D
+  nameWithType: SkiaScene3D
+  fullName: DrawnUi.Add3d.SkiaScene3D
+- uid: DrawnUi.Add3d.Add3dSettings.Shadows*
+  commentId: Overload:DrawnUi.Add3d.Add3dSettings.Shadows
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_Shadows
+  name: Shadows
+  nameWithType: Add3dSettings.Shadows
+  fullName: DrawnUi.Add3d.Add3dSettings.Shadows
+- uid: DrawnUi.Add3d.ShadowQuality3D
+  commentId: T:DrawnUi.Add3d.ShadowQuality3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.ShadowQuality3D.html
+  name: ShadowQuality3D
+  nameWithType: ShadowQuality3D
+  fullName: DrawnUi.Add3d.ShadowQuality3D
+- uid: DrawnUi.Add3d.Add3dSettings.RenderScale*
+  commentId: Overload:DrawnUi.Add3d.Add3dSettings.RenderScale
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_RenderScale
+  name: RenderScale
+  nameWithType: Add3dSettings.RenderScale
+  fullName: DrawnUi.Add3d.Add3dSettings.RenderScale
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: DrawnUi.Add3d.Add3dSettings.Antialias*
+  commentId: Overload:DrawnUi.Add3d.Add3dSettings.Antialias
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_Antialias
+  name: Antialias
+  nameWithType: Add3dSettings.Antialias
+  fullName: DrawnUi.Add3d.Add3dSettings.Antialias
+- uid: DrawnUi.Add3d.Antialias3D
+  commentId: T:DrawnUi.Add3d.Antialias3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Antialias3D.html
+  name: Antialias3D
+  nameWithType: Antialias3D
+  fullName: DrawnUi.Add3d.Antialias3D
+- uid: DrawnUi.Add3d.Add3dSettings.HdrAntialias*
+  commentId: Overload:DrawnUi.Add3d.Add3dSettings.HdrAntialias
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_HdrAntialias
+  name: HdrAntialias
+  nameWithType: Add3dSettings.HdrAntialias
+  fullName: DrawnUi.Add3d.Add3dSettings.HdrAntialias
+- uid: DrawnUi.Add3d.Add3dSettings.SnapShadowSamples*
+  commentId: Overload:DrawnUi.Add3d.Add3dSettings.SnapShadowSamples
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_SnapShadowSamples_System_Int32_
+  name: SnapShadowSamples
+  nameWithType: Add3dSettings.SnapShadowSamples
+  fullName: DrawnUi.Add3d.Add3dSettings.SnapShadowSamples
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: DrawnUi.Add3d.Add3dSettings.ShadowSamples*
+  commentId: Overload:DrawnUi.Add3d.Add3dSettings.ShadowSamples
+  href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_ShadowSamples
+  name: ShadowSamples
+  nameWithType: Add3dSettings.ShadowSamples
+  fullName: DrawnUi.Add3d.Add3dSettings.ShadowSamples
+- uid: System.Nullable{System.Int32}
+  commentId: T:System.Nullable{System.Int32}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int?
+  nameWithType: int?
+  fullName: int?
+  nameWithType.vb: Integer?
+  fullName.vb: Integer?
+  name.vb: Integer?
+  spec.csharp:
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+  spec.vb:
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )

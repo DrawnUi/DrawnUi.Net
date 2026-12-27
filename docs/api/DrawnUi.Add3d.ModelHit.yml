@@ -8,7 +8,9 @@ items:
   - DrawnUi.Add3d.ModelHit.#ctor(System.String,System.String,System.Numerics.Vector3)
   - DrawnUi.Add3d.ModelHit.Material
   - DrawnUi.Add3d.ModelHit.Node
+  - DrawnUi.Add3d.ModelHit.Normal
   - DrawnUi.Add3d.ModelHit.Point
+  - DrawnUi.Add3d.ModelHit.Uv
   langs:
   - csharp
   - vb
@@ -18,8 +20,8 @@ items:
   type: Class
   source:
     id: ModelHit
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 27
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -54,8 +56,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 27
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -91,8 +93,8 @@ items:
   type: Property
   source:
     id: Node
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 27
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -118,8 +120,8 @@ items:
   type: Property
   source:
     id: Material
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 27
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -145,8 +147,8 @@ items:
   type: Property
   source:
     id: Point
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 27
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -159,9 +161,64 @@ items:
       type: System.Numerics.Vector3
     content.vb: Public Property Point As Vector3
   overload: DrawnUi.Add3d.ModelHit.Point*
+- uid: DrawnUi.Add3d.ModelHit.Normal
+  commentId: P:DrawnUi.Add3d.ModelHit.Normal
+  id: Normal
+  parent: DrawnUi.Add3d.ModelHit
+  langs:
+  - csharp
+  - vb
+  name: Normal
+  nameWithType: ModelHit.Normal
+  fullName: DrawnUi.Add3d.ModelHit.Normal
+  type: Property
+  source:
+    id: Normal
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 246
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The surface's direction there, facing the viewer.
+  example: []
+  syntax:
+    content: public Vector3 Normal { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Normal As Vector3
+  overload: DrawnUi.Add3d.ModelHit.Normal*
+- uid: DrawnUi.Add3d.ModelHit.Uv
+  commentId: P:DrawnUi.Add3d.ModelHit.Uv
+  id: Uv
+  parent: DrawnUi.Add3d.ModelHit
+  langs:
+  - csharp
+  - vb
+  name: Uv
+  nameWithType: ModelHit.Uv
+  fullName: DrawnUi.Add3d.ModelHit.Uv
+  type: Property
+  source:
+    id: Uv
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 249
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: 'The texture coordinate there (glTF: 0..1, v down); slots see the pointer as iMouse there.'
+  example: []
+  syntax:
+    content: public Vector2 Uv { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector2
+    content.vb: Public Property Uv As Vector2
+  overload: DrawnUi.Add3d.ModelHit.Uv*
 references:
 - uid: DrawnUi.Add3d.SkiaModel3D
   commentId: T:DrawnUi.Add3d.SkiaModel3D
+  parent: DrawnUi.Add3d
   href: DrawnUi.Add3d.SkiaModel3D.html
   name: SkiaModel3D
   nameWithType: SkiaModel3D
@@ -625,3 +682,23 @@ references:
   name: Point
   nameWithType: ModelHit.Point
   fullName: DrawnUi.Add3d.ModelHit.Point
+- uid: DrawnUi.Add3d.ModelHit.Normal*
+  commentId: Overload:DrawnUi.Add3d.ModelHit.Normal
+  href: DrawnUi.Add3d.ModelHit.html#DrawnUi_Add3d_ModelHit_Normal
+  name: Normal
+  nameWithType: ModelHit.Normal
+  fullName: DrawnUi.Add3d.ModelHit.Normal
+- uid: DrawnUi.Add3d.ModelHit.Uv*
+  commentId: Overload:DrawnUi.Add3d.ModelHit.Uv
+  href: DrawnUi.Add3d.ModelHit.html#DrawnUi_Add3d_ModelHit_Uv
+  name: Uv
+  nameWithType: ModelHit.Uv
+  fullName: DrawnUi.Add3d.ModelHit.Uv
+- uid: System.Numerics.Vector2
+  commentId: T:System.Numerics.Vector2
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
+  name: Vector2
+  nameWithType: Vector2
+  fullName: System.Numerics.Vector2

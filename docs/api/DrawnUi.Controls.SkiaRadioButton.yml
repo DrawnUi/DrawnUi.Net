@@ -33,6 +33,8 @@ items:
   - DrawnUi.Controls.SkiaRadioButton.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Controls.SkiaRadioButton.SetValueInternal(System.Boolean)
   - DrawnUi.Controls.SkiaRadioButton.Text
+  - DrawnUi.Controls.SkiaRadioButton.TextColor
+  - DrawnUi.Controls.SkiaRadioButton.TextColorProperty
   - DrawnUi.Controls.SkiaRadioButton.TextProperty
   - DrawnUi.Controls.SkiaRadioButton.UpdateGroup
   - DrawnUi.Controls.SkiaRadioButton.ViewOff
@@ -47,15 +49,17 @@ items:
   type: Class
   source:
     id: SkiaRadioButton
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 6
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 7
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   summary: >-
-    Switch-like control, can include any content inside. It's aither you use default content (todo templates?..)
+    Selects one option from a group. Give related buttons the same GroupName.
 
-    or can include any content inside, and properties will by applied by convention to a SkiaShape with Tag `Frame`, SkiaShape with Tag `Thumb`. At the same time you can override ApplyProperties() and apply them to your content yourself.
+    Switch-like control, can include any content inside. Either use the default content
+
+    or include any content inside, and properties will by applied by convention to a SkiaShape with Tag `Frame`, SkiaShape with Tag `Thumb`. At the same time you can override ApplyProperties() and apply them to your content yourself.
   example: []
   syntax:
     content: 'public class SkiaRadioButton : SkiaToggle, INotifyPropertyChanged, IEffectControlProvider, IToolTipElement, IContextFlyoutElement, IAnimatable, IVisualElementController, IElementController, IView, ITransform, IElement, IVisualTreeElement, IContainer, IList<IView>, ICollection<IView>, IEnumerable<IView>, IEnumerable, ISkiaGestureListener, ISkiaAccessibilityNode, IHasAfterEffects, ISkiaDisposable, ISkiaGridLayout, ISkiaLayout, ILayoutInsideViewport, IInsideViewport, IVisibilityAware, ISkiaRadioButton, ISkiaControl, IDrawnBase, IDisposable, ICanBeUpdatedWithContext, ICanBeUpdated'
@@ -617,6 +621,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1376,8 +1381,8 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 9
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 10
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1401,8 +1406,8 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 11
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1428,8 +1433,8 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 13
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 14
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1455,8 +1460,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 15
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 16
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1480,8 +1485,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 20
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 21
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1508,8 +1513,8 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 27
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 28
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1542,8 +1547,8 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 58
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 59
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1564,8 +1569,8 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 124
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1591,8 +1596,8 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 186
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 187
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1618,8 +1623,8 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 198
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 199
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1645,8 +1650,8 @@ items:
   type: Method
   source:
     id: BuildMaterialFamilyContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 211
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 212
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1674,8 +1679,8 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 271
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 272
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1701,8 +1706,8 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 321
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 322
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1726,8 +1731,8 @@ items:
   type: Property
   source:
     id: GroupParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 328
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 329
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1754,8 +1759,8 @@ items:
   type: Method
   source:
     id: ApplyOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 336
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 337
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1776,8 +1781,8 @@ items:
   type: Method
   source:
     id: ApplyOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 345
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 346
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1798,8 +1803,8 @@ items:
   type: Field
   source:
     id: ViewOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 354
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 355
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1821,8 +1826,8 @@ items:
   type: Field
   source:
     id: ViewOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 355
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 356
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1844,8 +1849,8 @@ items:
   type: Field
   source:
     id: ViewText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 356
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 357
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1867,8 +1872,8 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 358
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 359
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1889,8 +1894,8 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 365
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 366
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1914,8 +1919,8 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 374
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 375
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1939,8 +1944,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 391
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 396
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1970,8 +1975,8 @@ items:
   type: Method
   source:
     id: NotifyWasToggled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 413
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 418
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1994,8 +1999,8 @@ items:
   type: Method
   source:
     id: OnGroupChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 423
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 428
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2016,8 +2021,8 @@ items:
   type: Method
   source:
     id: UpdateGroup
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 428
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 433
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2038,8 +2043,8 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 447
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2067,8 +2072,8 @@ items:
   type: Method
   source:
     id: SetValueInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 459
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 464
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2098,8 +2103,8 @@ items:
   type: Method
   source:
     id: GetValueInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 466
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 471
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2125,8 +2130,8 @@ items:
   type: Field
   source:
     id: GroupNameProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 471
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 476
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2148,11 +2153,12 @@ items:
   type: Property
   source:
     id: GroupName
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 485
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 493
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: Groups related buttons so only one of them can be selected.
   example: []
   syntax:
     content: public string GroupName { get; set; }
@@ -2176,8 +2182,8 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 491
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 499
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2199,12 +2205,12 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
-    startLine: 500
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 508
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Bind to your own content!
+  summary: Sets the caption beside the selection indicator. When you supply your own content, a SkiaLabel with Tag `Text` shows it.
   example: []
   syntax:
     content: public string Text { get; set; }
@@ -2213,6 +2219,61 @@ items:
       type: System.String
     content.vb: Public Property Text As String
   overload: DrawnUi.Controls.SkiaRadioButton.Text*
+- uid: DrawnUi.Controls.SkiaRadioButton.TextColorProperty
+  commentId: F:DrawnUi.Controls.SkiaRadioButton.TextColorProperty
+  id: TextColorProperty
+  parent: DrawnUi.Controls.SkiaRadioButton
+  langs:
+  - csharp
+  - vb
+  name: TextColorProperty
+  nameWithType: SkiaRadioButton.TextColorProperty
+  fullName: DrawnUi.Controls.SkiaRadioButton.TextColorProperty
+  type: Field
+  source:
+    id: TextColorProperty
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 515
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: Identifies the <xref href="DrawnUi.Controls.SkiaRadioButton.TextColor" data-throw-if-not-resolved="false"></xref> property.
+  example: []
+  syntax:
+    content: public static readonly BindableProperty TextColorProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly TextColorProperty As BindableProperty
+- uid: DrawnUi.Controls.SkiaRadioButton.TextColor
+  commentId: P:DrawnUi.Controls.SkiaRadioButton.TextColor
+  id: TextColor
+  parent: DrawnUi.Controls.SkiaRadioButton
+  langs:
+  - csharp
+  - vb
+  name: TextColor
+  nameWithType: SkiaRadioButton.TextColor
+  fullName: DrawnUi.Controls.SkiaRadioButton.TextColor
+  type: Property
+  source:
+    id: TextColor
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\RadioButtons\SkiaRadioButton.cs
+    startLine: 526
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: >-
+    Color of the caption, black by default. Set a light color on a dark screen. With content of your own it colors
+
+    the label tagged "Text" once set.
+  example: []
+  syntax:
+    content: public Color TextColor { get; set; }
+    parameters: []
+    return:
+      type: Microsoft.Maui.Graphics.Color
+    content.vb: Public Property TextColor As Color
+  overload: DrawnUi.Controls.SkiaRadioButton.TextColor*
 references:
 - uid: DrawnUi.Controls
   commentId: N:DrawnUi.Controls
@@ -13898,6 +13959,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
@@ -44109,3 +44206,60 @@ references:
   name: Text
   nameWithType: SkiaRadioButton.Text
   fullName: DrawnUi.Controls.SkiaRadioButton.Text
+- uid: DrawnUi.Controls.SkiaRadioButton.TextColor
+  commentId: P:DrawnUi.Controls.SkiaRadioButton.TextColor
+  href: DrawnUi.Controls.SkiaRadioButton.html#DrawnUi_Controls_SkiaRadioButton_TextColor
+  name: TextColor
+  nameWithType: SkiaRadioButton.TextColor
+  fullName: DrawnUi.Controls.SkiaRadioButton.TextColor
+- uid: DrawnUi.Controls.SkiaRadioButton.TextColor*
+  commentId: Overload:DrawnUi.Controls.SkiaRadioButton.TextColor
+  href: DrawnUi.Controls.SkiaRadioButton.html#DrawnUi_Controls_SkiaRadioButton_TextColor
+  name: TextColor
+  nameWithType: SkiaRadioButton.TextColor
+  fullName: DrawnUi.Controls.SkiaRadioButton.TextColor
+- uid: Microsoft.Maui.Graphics.Color
+  commentId: T:Microsoft.Maui.Graphics.Color
+  parent: Microsoft.Maui.Graphics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
+  name: Color
+  nameWithType: Color
+  fullName: Microsoft.Maui.Graphics.Color
+- uid: Microsoft.Maui.Graphics
+  commentId: N:Microsoft.Maui.Graphics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Maui.Graphics
+  nameWithType: Microsoft.Maui.Graphics
+  fullName: Microsoft.Maui.Graphics
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Maui
+    name: Maui
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
+  - name: .
+  - uid: Microsoft.Maui.Graphics
+    name: Graphics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Maui
+    name: Maui
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
+  - name: .
+  - uid: Microsoft.Maui.Graphics
+    name: Graphics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics

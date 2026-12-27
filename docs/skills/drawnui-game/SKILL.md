@@ -9,6 +9,13 @@ tags: [drawnui, game, maui, skia, dotnet]
 
 # DrawnUI Game Development Skill
 
+## Presentation animation in 2D and 3D
+
+- Use DrawnUI animators for independent motion in 2D games and 3D overlays, including scrolling text, sprites, HUD and transitions. Check existing controls and animator APIs first. Use `RangeAnimator`, `SkiaValueAnimator` or `AnimateRangeAsync`. Keep simulation in game loop. Avoid integrating presentation offsets in GameLoop, Paint, WasDrawn, timers or JavaScript.
+- For steady travel use `Easing.Linear`, duration from distance / speed, and `Repeat = -1` for loops. Stop before retargeting, resume from displayed offset and dispose with owner.
+- For scrolling text use DrawnUI labels with `UseCache = SkiaCacheType.Operations`. Animate cached control's translation. Keep text, gradient, layout and children stable during travel. Anchor vertical gradient to lettering. Keep color and speed independent of music and scene effects unless explicitly requested.
+- Verify cache reuse and compare displacement over equal frame intervals during playback, pause/resume, resize and camera cuts. FPS alone cannot establish smooth motion. In browser tests, assert active gameplay before sampling. Use viewport-correct input, verify playback-only controls and check nonzero audio samples when sound matters. Silent audio buffers can be scheduled during menus. Compare Release with and without AOT when CPU profiles show runtime compilation stalls. Test isolated missed refreshes as well. In C#, `RangeAnimator` computes its value from the time since the start; `SkiaValueAnimator.UseInterpolator` only changes deltaT, so on its own it does not even out late frames. Measure pixels travelled on late frames separately from normal frames.
+
 Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
 
 Use this skill when creating or modifying games built on `DrawnUi.Gaming.DrawnGame` for MAUI and/or Blazor WASM targets (the same base class ships for pure WebAssembly, OpenTK and WPF).
@@ -78,7 +85,7 @@ MyGame/
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
-    <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.8" />
+    <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.13" />
   </ItemGroup>
 </Project>
 ```
@@ -117,7 +124,7 @@ MyGame/
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
-    <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.8" />
+    <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.13" />
   </ItemGroup>
 
   <ItemGroup>
@@ -224,7 +231,7 @@ src/
 <!-- In MyGame.Mobile.csproj -->
 <Import Project="../Shared/MyGame.Shared.projitems" Label="Shared" />
 <ItemGroup>
-  <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.8" />
+  <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.13" />
 </ItemGroup>
 ```
 
@@ -235,7 +242,7 @@ src/
 <!-- ... -->
 <Import Project="../../Shared/MyGame.Shared.projitems" Label="Shared" />
 <ItemGroup>
-  <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.8" />
+  <PackageReference Include="DrawnUi.Blazor.Game" Version="1.11.0.13" />
 </ItemGroup>
 ```
 
@@ -1181,7 +1188,7 @@ Validation: Network tab filtered to `fonts/` — boot fetches only subsets, full
 - `src/Blazor/Samples/BlazorSandbox/Games/Parallax/` - parallax/platformer (strip controls, tileset, input)
 - `src/Shared/Samples/Pong.Shared/` - Pong: `Game/PongGame.cs`, `Game/PongGame.Loop.cs` (loop + AI integration), `Game/Ai/PongAI.cs`, `Views/RescalingCanvas.cs`; heads listed in the table at the top
 - `src/Maui/Samples/GameTemplate/` - MAUI game starter (pooled sprites, `IReusableSprite`, `IWithHitBox`)
-- https://github.com/DrawnUi/DrawnUi.Net.Breakout - MAUI+Blazor shared game (Arkanoid pattern: shproj/projitems, IAudioService per head, raycast collision)
+- https://github.com/taublast/DrawnUi.Breakout - MAUI+Blazor shared game (Arkanoid pattern: shproj/projitems, IAudioService per head, raycast collision)
 
 ## Clipping a game field
 

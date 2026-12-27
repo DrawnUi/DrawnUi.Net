@@ -78,8 +78,8 @@ items:
   type: Class
   source:
     id: SkiaRichLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 15
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 16
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -556,6 +556,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -1326,7 +1327,7 @@ items:
   type: Method
   source:
     id: SetTextInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1351,7 +1352,7 @@ items:
   type: Property
   source:
     id: SourceIndexes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -1385,7 +1386,7 @@ items:
   type: Method
   source:
     id: RenderBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 154
   assemblies:
   - DrawnUi.Maui
@@ -1414,7 +1415,7 @@ items:
   type: Method
   source:
     id: RenderOrderedListItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 276
   assemblies:
   - DrawnUi.Maui
@@ -1444,7 +1445,7 @@ items:
   type: Method
   source:
     id: RenderBulletListItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 300
   assemblies:
   - DrawnUi.Maui
@@ -1469,7 +1470,7 @@ items:
   type: Method
   source:
     id: RenderInline
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 324
   assemblies:
   - DrawnUi.Maui
@@ -1494,7 +1495,7 @@ items:
   type: Method
   source:
     id: RenderBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 399
   assemblies:
   - DrawnUi.Maui
@@ -1519,7 +1520,7 @@ items:
   type: Method
   source:
     id: AddCodeSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 474
   assemblies:
   - DrawnUi.Maui
@@ -1544,7 +1545,7 @@ items:
   type: Method
   source:
     id: AddLinkSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 487
   assemblies:
   - DrawnUi.Maui
@@ -1569,7 +1570,7 @@ items:
   type: Method
   source:
     id: GetLinkLabelText
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 505
   assemblies:
   - DrawnUi.Maui
@@ -1596,7 +1597,7 @@ items:
   type: Method
   source:
     id: CreateLineBreak
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 526
   assemblies:
   - DrawnUi.Maui
@@ -1622,7 +1623,7 @@ items:
   type: Method
   source:
     id: CreateLiteral
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 534
   assemblies:
   - DrawnUi.Maui
@@ -1654,8 +1655,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 17
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 18
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1679,8 +1680,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 21
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 22
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1707,8 +1708,8 @@ items:
   type: Field
   source:
     id: MarkdownEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 25
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 26
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1730,8 +1731,8 @@ items:
   type: Property
   source:
     id: MarkdownEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 47
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 48
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1764,8 +1765,8 @@ items:
   type: Method
   source:
     id: MeasureLineGlyphsProbe
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 60
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 61
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1804,8 +1805,8 @@ items:
   type: Field
   source:
     id: ColorLink
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 125
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 126
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1827,8 +1828,8 @@ items:
   type: Field
   source:
     id: ColorCodeBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 126
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1850,8 +1851,8 @@ items:
   type: Field
   source:
     id: ColorCodeBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 127
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 128
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1873,8 +1874,8 @@ items:
   type: Field
   source:
     id: ColorCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 128
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 129
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1896,8 +1897,8 @@ items:
   type: Field
   source:
     id: ColorStrikeout
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 129
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 130
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1919,8 +1920,8 @@ items:
   type: Field
   source:
     id: MaskPrefixBullet
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 130
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 131
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1942,8 +1943,8 @@ items:
   type: Field
   source:
     id: MaskPrefixNumbered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 131
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 132
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1965,8 +1966,8 @@ items:
   type: Method
   source:
     id: SpanWithAttributes
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 145
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 146
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1999,8 +2000,8 @@ items:
   type: Method
   source:
     id: AddTextSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 181
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 182
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2029,8 +2030,8 @@ items:
   type: Method
   source:
     id: BuildSpanData
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 210
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 211
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2070,8 +2071,8 @@ items:
   type: Field
   source:
     id: standardSymbols
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 311
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2093,8 +2094,8 @@ items:
   type: Method
   source:
     id: ProcessSpanData
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 318
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 319
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2127,8 +2128,8 @@ items:
   type: Method
   source:
     id: ProcessSpanDataStatic
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 325
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 326
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2159,8 +2160,8 @@ items:
   type: Field
   source:
     id: hadParagraph
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 372
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 373
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2182,8 +2183,8 @@ items:
   type: Field
   source:
     id: isBold
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 373
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 374
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2205,8 +2206,8 @@ items:
   type: Field
   source:
     id: isItalic
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 374
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 375
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2228,8 +2229,8 @@ items:
   type: Field
   source:
     id: isCodeBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 375
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 376
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2251,8 +2252,8 @@ items:
   type: Field
   source:
     id: isHeading1
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 376
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 377
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2274,8 +2275,8 @@ items:
   type: Field
   source:
     id: isHeading2
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 377
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 378
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2297,8 +2298,8 @@ items:
   type: Field
   source:
     id: isHeading3
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 378
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 379
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2320,8 +2321,8 @@ items:
   type: Field
   source:
     id: isStrikethrough
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 379
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 380
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2343,8 +2344,8 @@ items:
   type: Method
   source:
     id: OnSpanTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 388
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 389
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2375,8 +2376,8 @@ items:
   type: Field
   source:
     id: CommandLinkTappedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 396
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 397
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2398,11 +2399,13 @@ items:
   type: Property
   source:
     id: CommandLinkTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 401
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 405
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Runs when the user taps a link. The link's address is passed to the command.
+  example: []
   syntax:
     content: public ICommand CommandLinkTapped { get; set; }
     parameters: []
@@ -2423,8 +2426,8 @@ items:
   type: Event
   source:
     id: LinkTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 407
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 411
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2446,8 +2449,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 409
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 413
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2471,8 +2474,8 @@ items:
   type: Method
   source:
     id: OnLinkTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 416
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 420
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2501,8 +2504,8 @@ items:
   type: Field
   source:
     id: StrikeoutColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 426
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 430
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2524,8 +2527,8 @@ items:
   type: Property
   source:
     id: StrikeoutColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 433
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 437
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2549,8 +2552,8 @@ items:
   type: Field
   source:
     id: LinkColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 439
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 443
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2572,11 +2575,13 @@ items:
   type: Property
   source:
     id: LinkColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 446
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the color of linked text.
+  example: []
   syntax:
     content: public Color LinkColor { get; set; }
     parameters: []
@@ -2597,8 +2602,8 @@ items:
   type: Field
   source:
     id: CodeTextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 452
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 459
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2620,8 +2625,8 @@ items:
   type: Property
   source:
     id: CodeTextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 459
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2645,8 +2650,8 @@ items:
   type: Field
   source:
     id: HeadingTextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 465
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 472
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2668,8 +2673,8 @@ items:
   type: Property
   source:
     id: HeadingTextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 472
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 479
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2693,8 +2698,8 @@ items:
   type: Field
   source:
     id: CodeBlockBackgroundColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 478
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 485
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2716,8 +2721,8 @@ items:
   type: Property
   source:
     id: CodeBlockBackgroundColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 485
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 492
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2741,8 +2746,8 @@ items:
   type: Field
   source:
     id: CodeBackgroundColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 491
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 498
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2764,8 +2769,8 @@ items:
   type: Property
   source:
     id: CodeBackgroundColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 498
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 505
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2789,8 +2794,8 @@ items:
   type: Field
   source:
     id: PrefixBulletProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 504
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2812,8 +2817,8 @@ items:
   type: Property
   source:
     id: PrefixBullet
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 511
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 518
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2837,8 +2842,8 @@ items:
   type: Field
   source:
     id: PrefixNumberedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 517
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 524
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2860,8 +2865,8 @@ items:
   type: Property
   source:
     id: PrefixNumbered
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 524
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2885,8 +2890,8 @@ items:
   type: Field
   source:
     id: UnderlineLinkProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 530
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 537
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2908,11 +2913,13 @@ items:
   type: Property
   source:
     id: UnderlineLink
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 537
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 547
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Draws a line under links. Default is true.
+  example: []
   syntax:
     content: public bool UnderlineLink { get; set; }
     parameters: []
@@ -2933,8 +2940,8 @@ items:
   type: Field
   source:
     id: UnderlineWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 543
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 553
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2956,8 +2963,8 @@ items:
   type: Property
   source:
     id: UnderlineWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 553
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 563
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -13006,6 +13013,42 @@ references:
   - uid: DrawnUi.Draw.SkiaGesturesParameters
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)

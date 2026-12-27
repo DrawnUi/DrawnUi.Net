@@ -43,6 +43,7 @@ items:
   - DrawnUi.Draw.SkiaShape.GetDashArray(System.Double[],System.Single)
   - DrawnUi.Draw.SkiaShape.GetHalfStroke(System.Single)
   - DrawnUi.Draw.SkiaShape.GetInflationForStroke(System.Single)
+  - DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
   - DrawnUi.Draw.SkiaShape.GetSmallUnderStroke(System.Single)
   - DrawnUi.Draw.SkiaShape.GetStrokePixels(System.Single)
   - DrawnUi.Draw.SkiaShape.MapStrokeCapToStrokeJoin(SkiaSharp.SKStrokeCap)
@@ -92,7 +93,7 @@ items:
   type: Class
   source:
     id: SkiaShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -650,6 +651,7 @@ items:
   - DrawnUi.Draw.SkiaControl.SkipRenderingOutOfBounds
   - DrawnUi.Draw.SkiaControl.SendContextMenu(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaControl.IsPrimaryPointer(DrawnUi.Draw.SkiaGesturesParameters)
+  - DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
   - DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.SendLongPressing(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   - DrawnUi.Draw.SkiaControl.ChildTapped
@@ -899,7 +901,6 @@ items:
   - DrawnUi.Draw.SkiaControl.SetMeasuredAdaptToContentSize(DrawnUi.Infrastructure.MeasuringConstraints,System.Single)
   - DrawnUi.Draw.SkiaControl.GetSizeInPoints(SkiaSharp.SKSize,System.Single)
   - DrawnUi.Draw.SkiaControl.CreateMeasureRequest(System.Single,System.Single,System.Single)
-  - DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
   - DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.ContractPixelsRect(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaControl.ContractPixelsRect(SkiaSharp.SKRect,System.Single,Microsoft.Maui.Thickness@)
@@ -1410,7 +1411,7 @@ items:
   type: Field
   source:
     id: StrokePathProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1433,7 +1434,7 @@ items:
   type: Property
   source:
     id: StrokePath
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1488,7 +1489,7 @@ items:
   type: Field
   source:
     id: PointsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1511,7 +1512,7 @@ items:
   type: Property
   source:
     id: Points
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1548,7 +1549,7 @@ items:
   type: Field
   source:
     id: BevelTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1571,7 +1572,7 @@ items:
   type: Property
   source:
     id: BevelType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1607,7 +1608,7 @@ items:
   type: Field
   source:
     id: BevelProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1630,7 +1631,7 @@ items:
   type: Property
   source:
     id: Bevel
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1673,7 +1674,7 @@ items:
   type: Method
   source:
     id: PaintBevelEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -1709,7 +1710,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1734,7 +1735,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1759,7 +1760,7 @@ items:
   type: Field
   source:
     id: StrokeGradientProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1782,7 +1783,7 @@ items:
   type: Property
   source:
     id: StrokeGradient
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1827,7 +1828,7 @@ items:
   type: Field
   source:
     id: ClipBackgroundColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1850,7 +1851,7 @@ items:
   type: Property
   source:
     id: ClipBackgroundColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -1893,7 +1894,7 @@ items:
   type: Field
   source:
     id: StrokeCapProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1936,7 +1937,7 @@ items:
   type: Property
   source:
     id: StrokeCap
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1983,7 +1984,7 @@ items:
   type: Field
   source:
     id: StrokeBlendModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 215
   assemblies:
   - DrawnUi.Maui
@@ -2006,7 +2007,7 @@ items:
   type: Property
   source:
     id: StrokeBlendMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui
@@ -2059,7 +2060,7 @@ items:
   type: Method
   source:
     id: GetDashArray
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 250
   assemblies:
   - DrawnUi.Maui
@@ -2091,7 +2092,7 @@ items:
   type: Method
   source:
     id: CalculateSizeForStrokeFromContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 271
   assemblies:
   - DrawnUi.Maui
@@ -2110,6 +2111,46 @@ items:
   nameWithType.vb: SkiaShape.CalculateSizeForStrokeFromContent(SKRect, Single)
   fullName.vb: DrawnUi.Draw.SkiaShape.CalculateSizeForStrokeFromContent(SkiaSharp.SKRect, Single)
   name.vb: CalculateSizeForStrokeFromContent(SKRect, Single)
+- uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  commentId: M:DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  id: GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  parent: DrawnUi.Draw.SkiaShape
+  langs:
+  - csharp
+  - vb
+  name: GetMeasuringRectForChildren(float, float, double)
+  nameWithType: SkiaShape.GetMeasuringRectForChildren(float, float, double)
+  fullName: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(float, float, double)
+  type: Method
+  source:
+    id: GetMeasuringRectForChildren
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 302
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Children live inside the stroke: they are measured in the room they are drawn in, the counterpart of
+
+    <xref href="DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels" data-throw-if-not-resolved="false"></xref>, which adds the stroke to the size of the content.
+  example: []
+  syntax:
+    content: public override SKRect GetMeasuringRectForChildren(float widthConstraint, float heightConstraint, double scale)
+    parameters:
+    - id: widthConstraint
+      type: System.Single
+    - id: heightConstraint
+      type: System.Single
+    - id: scale
+      type: System.Double
+    return:
+      type: SkiaSharp.SKRect
+    content.vb: Public Overrides Function GetMeasuringRectForChildren(widthConstraint As Single, heightConstraint As Single, scale As Double) As SKRect
+  overridden: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  overload: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren*
+  nameWithType.vb: SkiaShape.GetMeasuringRectForChildren(Single, Single, Double)
+  fullName.vb: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren(Single, Single, Double)
+  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
 - uid: DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
   commentId: M:DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
   id: GetContentSizeForAutosizeInPixels
@@ -2123,8 +2164,8 @@ items:
   type: Method
   source:
     id: GetContentSizeForAutosizeInPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 298
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2151,8 +2192,8 @@ items:
   type: Method
   source:
     id: MeasureContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 314
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 328
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2192,8 +2233,8 @@ items:
   type: Property
   source:
     id: BorderWithPixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 324
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 338
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2217,8 +2258,8 @@ items:
   type: Property
   source:
     id: RenderingPaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 329
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 343
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2242,8 +2283,8 @@ items:
   type: Property
   source:
     id: DrawPathShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 334
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 348
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2267,8 +2308,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 350
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 364
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2292,8 +2333,8 @@ items:
   type: Method
   source:
     id: CreateClip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 369
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 383
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2334,8 +2375,8 @@ items:
   type: Method
   source:
     id: PaintBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 438
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2372,8 +2413,8 @@ items:
   type: Method
   source:
     id: MapStrokeCapToStrokeJoin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 482
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 496
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2399,8 +2440,8 @@ items:
   type: Method
   source:
     id: PaintWithShadows
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 496
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 510
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2428,8 +2469,8 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 562
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 576
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2468,8 +2509,8 @@ items:
   type: Method
   source:
     id: AddPaintArguments
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 615
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 629
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2497,8 +2538,8 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 638
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 652
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2531,8 +2572,8 @@ items:
   type: Method
   source:
     id: ComputeEffectsMargin
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 989
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1003
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2569,8 +2610,8 @@ items:
   type: Field
   source:
     id: ShadowsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1072
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1086
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2592,8 +2633,8 @@ items:
   type: Property
   source:
     id: FoldsOpacity
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1089
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1103
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2620,8 +2661,8 @@ items:
   type: Property
   source:
     id: Shadows
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1095
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1109
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2645,8 +2686,8 @@ items:
   type: Property
   source:
     id: PolygonStar
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1128
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1142
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2670,8 +2711,8 @@ items:
   type: Field
   source:
     id: SmoothPointsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1193
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1207
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2693,8 +2734,8 @@ items:
   type: Property
   source:
     id: SmoothPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1223
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1237
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2741,8 +2782,8 @@ items:
   type: Method
   source:
     id: CreateStarPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1370
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1384
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2773,8 +2814,8 @@ items:
   type: Method
   source:
     id: CreateStarPointsCrossed
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1418
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1432
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2803,8 +2844,8 @@ items:
   type: Method
   source:
     id: GetCompensatedStrokeWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.cs
-    startLine: 1476
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    startLine: 1490
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2840,7 +2881,7 @@ items:
   type: Property
   source:
     id: MeasuredStrokeAwareChildrenSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -2865,7 +2906,7 @@ items:
   type: Property
   source:
     id: MeasuredStrokeAwareClipSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -2890,7 +2931,7 @@ items:
   type: Property
   source:
     id: MeasuredStrokeAwareSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -2915,7 +2956,7 @@ items:
   type: Field
   source:
     id: PathDataProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -2938,7 +2979,7 @@ items:
   type: Field
   source:
     id: TypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -2961,7 +3002,7 @@ items:
   type: Field
   source:
     id: StrokeWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -2984,7 +3025,7 @@ items:
   type: Field
   source:
     id: StrokeColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -3007,7 +3048,7 @@ items:
   type: Field
   source:
     id: CornerRadiusProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -3030,11 +3071,13 @@ items:
   type: Property
   source:
     id: PathData
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 47
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 50
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Defines the outline when Type is set to Path.
+  example: []
   syntax:
     content: public string PathData { get; set; }
     parameters: []
@@ -3055,11 +3098,13 @@ items:
   type: Property
   source:
     id: Type
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 53
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 59
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Selects the outline, such as Rectangle, Circle, Ellipse or Path. Default is Rectangle.
+  example: []
   syntax:
     content: public ShapeType Type { get; set; }
     parameters: []
@@ -3080,11 +3125,13 @@ items:
   type: Property
   source:
     id: StrokeWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 59
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 68
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the outline thickness. Use a positive value to show the stroke. Default is 0.
+  example: []
   syntax:
     content: public double StrokeWidth { get; set; }
     parameters: []
@@ -3105,11 +3152,13 @@ items:
   type: Property
   source:
     id: StrokeColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 65
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 77
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Sets the color of the outline. Default is Gray.
+  example: []
   syntax:
     content: public Color StrokeColor { get; set; }
     parameters: []
@@ -3130,11 +3179,13 @@ items:
   type: Property
   source:
     id: CornerRadius
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 71
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 86
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Rounds the corners of a rectangle. Default is 0.
+  example: []
   syntax:
     content: public CornerRadius CornerRadius { get; set; }
     parameters: []
@@ -3155,8 +3206,8 @@ items:
   type: Property
   source:
     id: DrawPathResized
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 77
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 92
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3180,8 +3231,8 @@ items:
   type: Property
   source:
     id: DrawPathAligned
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 79
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 94
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3205,8 +3256,8 @@ items:
   type: Property
   source:
     id: DrawPath
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 81
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 96
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3230,8 +3281,8 @@ items:
   type: Property
   source:
     id: DrawRoundedRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 83
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 98
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3255,8 +3306,8 @@ items:
   type: Method
   source:
     id: SetupType
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 102
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 117
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3277,8 +3328,8 @@ items:
   type: Property
   source:
     id: WillStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 133
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3302,8 +3353,8 @@ items:
   type: Method
   source:
     id: GetHalfStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 135
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 150
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3332,8 +3383,8 @@ items:
   type: Method
   source:
     id: GetSmallUnderStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 144
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 159
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3362,8 +3413,8 @@ items:
   type: Method
   source:
     id: GetStrokePixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 153
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3392,8 +3443,8 @@ items:
   type: Method
   source:
     id: GetInflationForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 162
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 177
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3422,8 +3473,8 @@ items:
   type: Method
   source:
     id: CalculateContentSizeForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 174
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 189
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3454,8 +3505,8 @@ items:
   type: Method
   source:
     id: CalculateClipSizeForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 184
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 199
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3486,8 +3537,8 @@ items:
   type: Method
   source:
     id: CalculateShapeSizeForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 195
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 210
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3518,8 +3569,8 @@ items:
   type: Method
   source:
     id: CalculateSizeForStroke
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 213
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 228
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3548,8 +3599,8 @@ items:
   type: Method
   source:
     id: Arrange
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 250
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 265
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3589,8 +3640,8 @@ items:
   type: Method
   source:
     id: DisposeSharedShapeResources
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 256
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 271
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3611,8 +3662,8 @@ items:
   type: Method
   source:
     id: GetCorrectedBackgroundRadii
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 265
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 280
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3645,8 +3696,8 @@ items:
   type: Method
   source:
     id: CreateScaledRadii
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 296
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 311
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3675,8 +3726,8 @@ items:
   type: Method
   source:
     id: AlignResizedPath
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 322
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 337
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3700,8 +3751,8 @@ items:
   type: Method
   source:
     id: TryCreateBasicClip
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 334
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 349
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3734,8 +3785,8 @@ items:
   type: Method
   source:
     id: TryPaintBasicShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-docsmain\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
-    startLine: 395
+    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    startLine: 415
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -15062,6 +15113,42 @@ references:
     name: SkiaGesturesParameters
     href: DrawnUi.Draw.SkiaGesturesParameters.html
   - name: )
+- uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  commentId: M:DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  name: IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  nameWithType: SkiaControl.IsSecondaryTap(TouchActionResult, TouchActionEventArgs)
+  fullName: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult, AppoMobi.Gestures.TouchActionEventArgs)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.IsSecondaryTap(AppoMobi.Gestures.TouchActionResult,AppoMobi.Gestures.TouchActionEventArgs)
+    name: IsSecondaryTap
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_IsSecondaryTap_AppoMobi_Gestures_TouchActionResult_AppoMobi_Gestures_TouchActionEventArgs_
+  - name: (
+  - uid: AppoMobi.Gestures.TouchActionResult
+    name: TouchActionResult
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: AppoMobi.Gestures.TouchActionEventArgs
+    name: TouchActionEventArgs
+    isExternal: true
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.SendTapped(System.Object,DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo,System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -19521,61 +19608,6 @@ references:
     name: Single
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: )
-- uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-  commentId: M:DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-  parent: DrawnUi.Draw.SkiaControl
-  isExternal: true
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  name: GetMeasuringRectForChildren(float, float, double)
-  nameWithType: SkiaControl.GetMeasuringRectForChildren(float, float, double)
-  fullName: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(float, float, double)
-  nameWithType.vb: SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
-  fullName.vb: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
-  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-    name: GetMeasuringRectForChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  - name: (
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
-    name: GetMeasuringRectForChildren
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
-  - name: (
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
   commentId: M:DrawnUi.Draw.SkiaControl.MeasureAbsoluteBase(SkiaSharp.SKRect,System.Single)
@@ -44954,6 +44986,104 @@ references:
   name: CalculateSizeForStrokeFromContent
   nameWithType: SkiaShape.CalculateSizeForStrokeFromContent
   fullName: DrawnUi.Draw.SkiaShape.CalculateSizeForStrokeFromContent
+- uid: DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
+  commentId: M:DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
+  parent: DrawnUi.Draw.SkiaShape
+  href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetContentSizeForAutosizeInPixels
+  name: GetContentSizeForAutosizeInPixels()
+  nameWithType: SkiaShape.GetContentSizeForAutosizeInPixels()
+  fullName: DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
+    name: GetContentSizeForAutosizeInPixels
+    href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetContentSizeForAutosizeInPixels
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaShape.GetContentSizeForAutosizeInPixels
+    name: GetContentSizeForAutosizeInPixels
+    href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetContentSizeForAutosizeInPixels
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  commentId: M:DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  name: GetMeasuringRectForChildren(float, float, double)
+  nameWithType: SkiaControl.GetMeasuringRectForChildren(float, float, double)
+  fullName: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(float, float, double)
+  nameWithType.vb: SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
+  fullName.vb: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(Single, Single, Double)
+  name.vb: GetMeasuringRectForChildren(Single, Single, Double)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+    name: GetMeasuringRectForChildren
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetMeasuringRectForChildren(System.Single,System.Single,System.Double)
+    name: GetMeasuringRectForChildren
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  - name: (
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren*
+  commentId: Overload:DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren
+  href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_GetMeasuringRectForChildren_System_Single_System_Single_System_Double_
+  name: GetMeasuringRectForChildren
+  nameWithType: SkiaShape.GetMeasuringRectForChildren
+  fullName: DrawnUi.Draw.SkiaShape.GetMeasuringRectForChildren
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: DrawnUi.Draw.SkiaShape
+  commentId: T:DrawnUi.Draw.SkiaShape
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.SkiaShape.html
+  name: SkiaShape
+  nameWithType: SkiaShape
+  fullName: DrawnUi.Draw.SkiaShape
 - uid: DrawnUi.Draw.SkiaControl.GetContentSizeForAutosizeInPixels
   commentId: M:DrawnUi.Draw.SkiaControl.GetContentSizeForAutosizeInPixels
   parent: DrawnUi.Draw.SkiaControl
@@ -45106,17 +45236,6 @@ references:
   name: BorderWithPixels
   nameWithType: SkiaShape.BorderWithPixels
   fullName: DrawnUi.Draw.SkiaShape.BorderWithPixels
-- uid: System.Double
-  commentId: T:System.Double
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.double
-  name: double
-  nameWithType: double
-  fullName: double
-  nameWithType.vb: Double
-  fullName.vb: Double
-  name.vb: Double
 - uid: DrawnUi.Draw.SkiaShape.RenderingPaint*
   commentId: Overload:DrawnUi.Draw.SkiaShape.RenderingPaint
   href: DrawnUi.Draw.SkiaShape.html#DrawnUi_Draw_SkiaShape_RenderingPaint
@@ -45385,13 +45504,6 @@ references:
   name: ClipDependsOnlyOnShape
   nameWithType: SkiaShape.ClipDependsOnlyOnShape
   fullName: DrawnUi.Draw.SkiaShape.ClipDependsOnlyOnShape
-- uid: DrawnUi.Draw.SkiaShape
-  commentId: T:DrawnUi.Draw.SkiaShape
-  parent: DrawnUi.Draw
-  href: DrawnUi.Draw.SkiaShape.html
-  name: SkiaShape
-  nameWithType: SkiaShape
-  fullName: DrawnUi.Draw.SkiaShape
 - uid: DrawnUi.Draw.SkiaControl.AddPaintArguments(DrawnUi.Draw.DrawingContext)
   commentId: M:DrawnUi.Draw.SkiaControl.AddPaintArguments(DrawnUi.Draw.DrawingContext)
   parent: DrawnUi.Draw.SkiaControl
