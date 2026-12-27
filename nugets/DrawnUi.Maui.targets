@@ -26,4 +26,32 @@
         </None>
     </ItemGroup>
 
+    <!--
+        Android Release builds on .NET 11: a MAUI app precompiles its own code and the methods in MAUI's startup profiles,
+        everything else is compiled on the phone when first used. This adds the DrawnUI and SkiaSharp assemblies, so the first
+        screen shows sooner. The app grows by about 1.5 MB. Turn it off with <DrawnUiPrecompile>false</DrawnUiPrecompile>.
+
+        Runs right after the Android SDK made the profile of the app's own assembly, and not at all on an SDK without that step.
+        In full ReadyToRun mode everything is precompiled already.
+    -->
+    <Target Name="DrawnUiPrecompileProfiles"
+            AfterTargets="_AndroidGenerateMibcProfile"
+            Condition="'$(DrawnUiPrecompile)' != 'false' and '$(PublishReadyToRun)' == 'true' and '$(PublishTrimmed)' == 'true' and '$(RunILLink)' != 'false' and '$(IntermediateLinkDir)' != '' and $(PublishReadyToRunCrossgen2ExtraArgs.Contains('--partial'))">
+
+        <ItemGroup>
+            <_DrawnUiPrecompile Include="$(IntermediateLinkDir)DrawnUi.*.dll;$(IntermediateLinkDir)SkiaSharp*.dll" />
+        </ItemGroup>
+
+        <GenerateMibcProfile Condition="'@(_DrawnUiPrecompile)' != ''"
+                             MainAssembly="%(_DrawnUiPrecompile.FullPath)"
+                             OutputFile="$(IntermediateOutputPath)%(_DrawnUiPrecompile.Filename).mibc" />
+
+        <ItemGroup>
+            <_DrawnUiPrecompileProfile Include="@(_DrawnUiPrecompile->'$(IntermediateOutputPath)%(Filename).mibc')" />
+            <PublishReadyToRunPgoFiles Include="@(_DrawnUiPrecompileProfile)" />
+            <FileWrites Include="@(_DrawnUiPrecompileProfile)" />
+        </ItemGroup>
+
+    </Target>
+
 </Project>
