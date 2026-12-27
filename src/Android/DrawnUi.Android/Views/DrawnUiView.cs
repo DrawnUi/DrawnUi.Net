@@ -124,6 +124,7 @@ public class DrawnUiView : FrameLayout
                 clipboard.PrimaryClip = ClipData.NewPlainText(null, text);
         });
         Super.Init();
+        Super.StartThermalTracking();
         var metrics = context.Resources!.DisplayMetrics!;
         Super.Screen.Density = metrics.Density;
         Super.Screen.WidthDip = metrics.WidthPixels / metrics.Density;
@@ -301,6 +302,10 @@ public class DrawnUiView : FrameLayout
     }
 
     #endregion
+
+    // the feedback MAUI gives for a click
+    internal void PerformHapticClick() => PerformHapticFeedback(
+        OperatingSystem.IsAndroidVersionAtLeast(23) ? FeedbackConstants.ContextClick : FeedbackConstants.KeyboardTap);
 
     #region Hardware keyboard
 

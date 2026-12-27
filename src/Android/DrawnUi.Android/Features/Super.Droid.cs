@@ -28,4 +28,13 @@ public partial class Super
     internal static void StartKeyboardTracking(Android.App.Activity activity) => TrackKeyboard(activity);
 
     internal static void SetRefreshRate(float rate) => RefreshRate = rate;
+
+    private static ThermalStateService? _thermalService;
+
+    internal static void StartThermalTracking()
+    {
+        _thermalService = new ThermalStateService();
+        OnThermalStateChanged(_thermalService.CurrentState);
+        _thermalService.StateChanged += OnThermalStateChanged;
+    }
 }

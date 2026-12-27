@@ -2,7 +2,6 @@ using Android.Content;
 using Android.OS;
 using System.Runtime.Versioning;
 using DrawnUi.Draw;
-using Platform = Microsoft.Maui.ApplicationModel.Platform;
 
 namespace DrawnUi;
 
@@ -25,7 +24,7 @@ public sealed class ThermalStateService : Java.Lang.Object, IThermalStateService
 
     public ThermalStateService()
     {
-        _powerManager = Platform.AppContext?.GetSystemService(Context.PowerService) as PowerManager;
+        _powerManager = Android.App.Application.Context?.GetSystemService(Context.PowerService) as PowerManager;
 
         if (_powerManager != null && OperatingSystem.IsAndroidVersionAtLeast(29))
         {

@@ -434,7 +434,7 @@ namespace DrawnUi.Controls
             return child;
         }
 
-#if IOS
+#if IOS || DRAWNUI_IOS
         static AudioToolbox.SystemSound soundPicker = new (1157);
 #endif
 
@@ -444,7 +444,7 @@ namespace DrawnUi.Controls
             {
                 if (CurrentIndex != -1 && IsLayoutReady)
                 {
-#if IOS
+#if IOS || DRAWNUI_IOS
                     soundPicker.PlaySystemSound();
 #endif
 
@@ -459,6 +459,11 @@ namespace DrawnUi.Controls
                             }
                         });
                     }
+
+#elif DRAWNUI_ANDROID || DRAWNUI_IOS
+
+                    if (HapticEnabled)
+                        MainThread.BeginInvokeOnMainThread(() => Superview?.NativeHost?.PerformHapticClick());
 
 #endif
                 }

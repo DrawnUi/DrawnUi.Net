@@ -102,6 +102,7 @@ public class DrawnUiView : UIView
         Super.SetClipboardText ??= text => MainThread.BeginInvokeOnMainThread(() => UIPasteboard.General.String = text);
         Super.Init();
         Super.StartKeyboardTracking();
+        Super.StartThermalTracking();
         Super.Screen.Density = UIScreen.MainScreen.Scale;
         Super.Screen.WidthDip = UIScreen.MainScreen.Bounds.Width;
         Super.Screen.HeightDip = UIScreen.MainScreen.Bounds.Height;
@@ -137,6 +138,7 @@ public class DrawnUiView : UIView
         });
 
         var max = (float)Window.Screen.MaximumFramesPerSecond;
+        Super.SetRefreshRate(max);
         link.PreferredFrameRateRange = CAFrameRateRange.Create(Math.Min(60, max), max, max);
         link.AddToRunLoop(NSRunLoop.Main, NSRunLoopMode.Common); // Common: frames go on while a native scroll moves
         _displayLink = link;
@@ -248,6 +250,14 @@ public class DrawnUiView : UIView
     public override void TouchesCancelled(NSSet touches, UIEvent? evt) => Release(touches, true);
 
     #endregion
+
+    // the feedback MAUI gives for a click
+    internal void PerformHapticClick()
+    {
+        using var feedback = new UIImpactFeedbackGenerator(UIImpactFeedbackStyle.Light);
+        feedback.Prepare();
+        feedback.ImpactOccurred();
+    }
 
     #region Hardware keyboard
 

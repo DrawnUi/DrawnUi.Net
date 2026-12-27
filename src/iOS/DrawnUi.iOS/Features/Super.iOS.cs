@@ -27,6 +27,17 @@ public partial class Super
 
     internal static void StartKeyboardTracking() => TrackKeyboard();
 
+    internal static void SetRefreshRate(float rate) => RefreshRate = rate;
+
+    private static ThermalStateService? _thermalService;
+
+    internal static void StartThermalTracking()
+    {
+        _thermalService = new ThermalStateService();
+        OnThermalStateChanged(_thermalService.CurrentState);
+        _thermalService.StateChanged += OnThermalStateChanged;
+    }
+
     // The hosting DrawnUiView draws every frame itself on its display link, so its Metal view never runs a clock of its own.
     internal static void RegisterMetalView(SKMetalViewRetained view)
     {
