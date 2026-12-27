@@ -43,6 +43,9 @@
     </PropertyGroup>
     <ItemGroup Condition="'$(CodecBridge)' != ''">
         <None Include="$(CodecBridge)" Link="drawnui_codecs.dll" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Fixtures/small.png" Link="fixtures/small.png" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Fixtures/small_uastc.ktx2" Link="fixtures/small_uastc.ktx2" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Fixtures/small_etc1s.ktx2" Link="fixtures/small_etc1s.ktx2" CopyToOutputDirectory="PreserveNewest" />
         <None Include="../../../Shared/Samples/Atelier/Compressed/*" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>

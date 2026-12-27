@@ -176,6 +176,26 @@ world.material_mut(material_id).set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
 
 C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` with `SetMap` and use `Vector3.One` for untinted texture. Default emission is zero. Negative or nonfinite inputs and overflowing products are rejected without changing material.
 
+### Models read ahead and KTX2 maps
+
+`GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.
+
+```csharp
+var file = await GlbFile3D.ReadAsync(bytes);
+// Render thread:
+var cars = world.ImportGlbCopies(file, 12);
+```
+
+Each file is for one import; dispose it when it is not imported. An unreadable model throws `InvalidDataException` with the reason.
+
+With the package `DrawnUi.Add3d.Ktx2` every map can be KTX2 / Basis: pictures inside a GLB (`KHR_texture_basisu`) and single maps, normal maps included. They stay compressed on the GPU (ASTC, BC7, BC1 / BC3 or ETC2, what the device reads) with the mipmaps of the file, at a quarter to an eighth of the memory.
+
+```csharp
+world.SetMapFile(index, World3DGl.Map.Normal, ktx2Bytes); // PNG, JPEG and WebP too
+```
+
+Make the files with all mipmaps and sides that are multiples of 4: UASTC for normal maps, ETC1S or UASTC for color. `WORLD3D.md` in DrawnUI for Rust has the `toktx` commands. Files without mipmaps and alpha-mask materials are unpacked to RGBA. An app without the package is as large as before, and a KTX2 file then throws an error that names the package.
+
 ### Adaptive timing
 
 Local Alpha requires matching bridge with `dui_world_adaptive_timing_v1`. Downshift after 250 ms of sustained overload. Increase by 5 percentage points after 6,000 ms of consecutive recovery windows. Each increase starts fresh. No frame-count thresholds or separate retry timer. Slow, neutral or interrupted timing breaks recovery. Ignore pauses over 250 ms and reset accumulated timing. Auto FPS target and scale limits are unchanged.

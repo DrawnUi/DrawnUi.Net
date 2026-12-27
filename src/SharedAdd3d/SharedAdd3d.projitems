@@ -18,6 +18,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)WorldInteraction3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animator3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)WorldSky3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlbFile3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dFluent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Particles3D.cs" />

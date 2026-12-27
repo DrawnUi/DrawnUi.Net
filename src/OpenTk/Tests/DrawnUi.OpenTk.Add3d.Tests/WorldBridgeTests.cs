@@ -289,6 +289,92 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.True(Draw(false, false, srgb: true).Left < plain.Left);
     }
 
+#if CODEC_BRIDGE
+
+    [Fact]
+    public void Compressed_maps_look_like_the_originals()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        byte[] File_(string name) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", name));
+
+        // The picture as it is near and, as small levels, far away.
+        byte[] Draw(string file, float distance)
+        {
+            using var world = new World3DGl(gr);
+            world.SetLighting(Vector3.UnitZ, Vector3.Zero, new(.9f), new(.9f), new(0));
+            var quad = Mesh3D.FromIndexed([new(-1, -1, 0), new(1, -1, 0), new(1, 1, 0), new(-1, 1, 0)],
+                [Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ], [0, 1, 2, 0, 2, 3],
+                [new(0, 1), new(1, 1), new(1, 0), new(0, 0)]);
+            world.Add(quad, Vector3.One, roughness: 1);
+            world.SetMapFile(0, World3DGl.Map.Base, File_(file));
+            var image = world.Render(128, 128, new Camera3D(new(0, 0, distance), Vector3.Zero, 45, .05f, 100), [Matrix4x4.Identity], 1, true, false);
+            using var bitmap = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        foreach (var file in new[] { "small_uastc.ktx2", "small_etc1s.ktx2" })
+            foreach (var distance in new[] { 2.4f, 20f })
+            {
+                byte[] png = Draw("small.png", distance), ktx = Draw(file, distance);
+                double off = png.Zip(ktx, (a, b) => Math.Abs(a - b)).Average();
+                output.WriteLine($"{file} at {distance}: {off:0.00} of 255 off on average");
+                Assert.InRange(off, 0, 3);
+                Assert.True(png.Where((b, i) => i % 4 == 0 && b > 20).Any());
+            }
+
+        using var other = new World3DGl(gr);
+        other.Add(Mesh3D.Sphere(1), Vector3.One);
+        Assert.Throws<ArgumentException>(() => other.SetMapFile(0, World3DGl.Map.Base, File_("small_uastc.ktx2")[..200]));
+    }
+
+#endif
+
+    [Fact]
+    public async Task A_model_is_read_ahead_off_the_render_thread()
+    {
+        byte[] bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", "dragon.glb"));
+        using var unused = GlbFile3D.Read(bytes);
+        await Assert.ThrowsAsync<InvalidDataException>(() => GlbFile3D.ReadAsync([1, 2, 3]));
+        var file = await GlbFile3D.ReadAsync(bytes);
+
+        // One thread owns the window and its world.
+        await Task.Factory.StartNew(() =>
+        {
+            GLFWProvider.CheckForMainThread = false;
+            using var window = new NativeWindow(new NativeWindowSettings
+            {
+                StartVisible = false,
+                StartFocused = false,
+                ClientSize = new(64, 64),
+                API = ContextAPI.OpenGL,
+                APIVersion = new Version(3, 3),
+                Profile = ContextProfile.Core,
+            });
+            window.MakeCurrent();
+            using var gr = GRContext.CreateGl();
+            using var world = new World3DGl(gr);
+            var now = world.ImportGlb(bytes);
+            var later = world.ImportGlbCopies(file, 2);
+            Assert.Equal(2, later.Length);
+            Assert.Equal(now.Bounds, later[1].Bounds);
+            Assert.Equal(now.Parts.Select(p => p.Name), later[1].Parts.Select(p => p.Name));
+            Assert.Equal(now.Clips, later[0].Clips);
+            Assert.Throws<ObjectDisposedException>(() => world.ImportGlb(file));
+        }, TaskCreationOptions.LongRunning);
+    }
+
     [Fact]
     public void One_sky_picture_lights_mirrors_and_shade_and_fades_into_the_next()
     {

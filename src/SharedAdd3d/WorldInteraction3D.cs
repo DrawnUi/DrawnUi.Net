@@ -150,10 +150,16 @@ public sealed unsafe partial class World3DGl
         if (copies < 1 || copies > 1_000_000) throw new ArgumentOutOfRangeException(nameof(copies));
         CheckLive();
         if (glb.IsEmpty) throw new InvalidDataException("Cannot import GLB: file is empty.");
+        UseKtx2();
         byte* result;
         uint length;
         fixed (byte* bytes = glb)
             length = dui_world_import_glb_copies_v2(_id, bytes, (uint)glb.Length, (uint)copies, out result);
+        return Imported(result, length, copies);
+    }
+
+    ImportedModel3D[] Imported(byte* result, uint length, int copies)
+    {
         if (length == 0) throw new InvalidOperationException("GLB import requires a live world on its render thread.");
         using var stream = new UnmanagedMemoryStream(result, length);
         using var reader = new BinaryReader(stream);
