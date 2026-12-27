@@ -281,7 +281,7 @@ world.SetNearShadows(near: 13, middle: 50);
 
 ### Models read ahead and KTX2 maps
 
-`GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.
+`GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads a picture at a time between frames, so a loading screen goes on moving (20 to 70 ms for a 1K KTX2 picture on a desktop).
 
 ```csharp
 var file = await GlbFile3D.ReadAsync(bytes);

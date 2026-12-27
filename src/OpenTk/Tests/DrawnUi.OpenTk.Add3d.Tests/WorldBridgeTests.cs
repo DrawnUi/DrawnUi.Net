@@ -349,6 +349,11 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         await Assert.ThrowsAsync<InvalidDataException>(() => GlbFile3D.ReadAsync([1, 2, 3]));
         var file = await GlbFile3D.ReadAsync(bytes);
 
+        // As the browser reads it: a picture at a time.
+        await Assert.ThrowsAsync<InvalidDataException>(() => GlbFile3D.ReadInSteps([1, 2, 3]));
+        await Assert.ThrowsAsync<InvalidDataException>(() => GlbFile3D.ReadInSteps([]));
+        var stepped = await GlbFile3D.ReadInSteps(bytes);
+
         // One thread owns the window and its world.
         await Task.Factory.StartNew(() =>
         {
@@ -372,6 +377,7 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
             Assert.Equal(now.Parts.Select(p => p.Name), later[1].Parts.Select(p => p.Name));
             Assert.Equal(now.Clips, later[0].Clips);
             Assert.Throws<ObjectDisposedException>(() => world.ImportGlb(file));
+            Assert.Equal(now.Parts.Select(p => p.Name), world.ImportGlb(stepped).Parts.Select(p => p.Name));
         }, TaskCreationOptions.LongRunning);
     }
 

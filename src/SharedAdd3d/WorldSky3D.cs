@@ -53,7 +53,7 @@ public sealed unsafe partial class World3DGl
 
     /// <summary>Light the world from one sky picture: reflections, blurred by roughness, and daylight fill
     /// in place of the sky and ground colors of SetLighting. The change starts when the picture is
-    /// read and takes fadeSeconds; a sky set during a fade waits for its end. Null goes back to the
+    /// read and takes fadeSeconds; a sky set during a fade goes on from the light of that moment. Null goes back to the
     /// world without a sky. Set the first one before shader warm-up. The sun of SetLighting stays as
     /// set: choose one that fits the picture. Rotation turns the picture around the up axis, degrees.</summary>
     public void SetSky(int? sky, float fadeSeconds = 0, float intensity = 1, float rotation = 0)

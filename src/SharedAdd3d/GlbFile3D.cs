@@ -12,28 +12,43 @@ namespace DrawnUi.Add3d;
 
 /// <summary>A GLB with its meshes, pictures and clips already unpacked: the slow part of an import, done
 /// off the render thread while the world draws on. For one ImportGlb; dispose it when it is not imported.</summary>
-public sealed unsafe class GlbFile3D : IDisposable
+public sealed unsafe partial class GlbFile3D : IDisposable
 {
     nint _file;
 
     GlbFile3D(nint file) => _file = file;
 
-    /// <summary>Read on a pool thread; in the browser, which has none, on the caller's.</summary>
+    /// <summary>Read on a pool thread; in the browser, which has none, a picture at a time between frames.</summary>
     public static Task<GlbFile3D> ReadAsync(byte[] glb)
     {
         ArgumentNullException.ThrowIfNull(glb);
 #if BROWSER
-        try
-        {
-            return Task.FromResult(Read(glb));
-        }
-        catch (Exception e)
-        {
-            return Task.FromException<GlbFile3D>(e);
-        }
+        return ReadInSteps(glb);
 #else
         return Task.Run(() => Read(glb));
 #endif
+    }
+
+    static GlbFile3D Open(byte[] glb)
+    {
+        World3DGl.UseKtx2();
+        fixed (byte* p = glb)
+            return new(World3DGl.dui_glb_open_v1(p, (uint)glb.Length));
+    }
+
+    /// <summary>This file, or the reason why it could not be read.</summary>
+    GlbFile3D Checked()
+    {
+        if (_file == 0)
+            throw new InvalidDataException("Cannot import GLB: file is empty.");
+
+        uint length = World3DGl.dui_glb_error_v1(_file, out var text);
+        if (length == 0)
+            return this;
+
+        var error = Encoding.UTF8.GetString(text, (int)length);
+        Dispose();
+        throw new InvalidDataException(error);
     }
 
     /// <summary>Read on this thread, any one.</summary>
@@ -42,19 +57,7 @@ public sealed unsafe class GlbFile3D : IDisposable
         ArgumentNullException.ThrowIfNull(glb);
         World3DGl.UseKtx2();
         fixed (byte* p = glb)
-        {
-            var file = World3DGl.dui_glb_read_v1(p, (uint)glb.Length);
-            if (file == 0)
-                throw new InvalidDataException("Cannot import GLB: file is empty.");
-
-            uint length = World3DGl.dui_glb_error_v1(file, out var text);
-            if (length == 0)
-                return new(file);
-
-            var error = Encoding.UTF8.GetString(text, (int)length);
-            World3DGl.dui_glb_free_v1(file);
-            throw new InvalidDataException(error);
-        }
+            return new GlbFile3D(World3DGl.dui_glb_read_v1(p, (uint)glb.Length)).Checked();
     }
 
     internal nint Take()
@@ -77,11 +80,33 @@ public sealed unsafe class GlbFile3D : IDisposable
     ~GlbFile3D() => Dispose();
 }
 
+// No await in unsafe code.
+partial class GlbFile3D
+{
+    /// <summary>Read on this thread, a few milliseconds at a time.</summary>
+    internal static async Task<GlbFile3D> ReadInSteps(byte[] glb)
+    {
+        var file = Open(glb);
+        while (World3DGl.dui_glb_step_v1(file._file, 4) == 0)
+            await Task.Delay(1);
+
+        return file.Checked();
+    }
+}
+
 public sealed unsafe partial class World3DGl
 {
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     internal static extern nint dui_glb_read_v1(byte* data, uint length);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    internal static extern nint dui_glb_open_v1(byte* data, uint length);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    internal static extern uint dui_glb_step_v1(nint file, float budget);
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
