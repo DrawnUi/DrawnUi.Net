@@ -250,7 +250,6 @@ public sealed record ModelHit(string Node, string Material, Vector3 Point)
     public Vector2 Uv { get; init; }
 }
 
-/// <summary>Where loading a model's <see cref="SkiaModel3D.Source"/> stands.</summary>
 /// <summary>
 /// How smooth the edges of 3D controls are (multisampling): the app's level for every 3D control that does not set its
 /// own <c>Antialias</c>. A setting for players too, as in a game's graphics menu: <see cref="Add3dSettings.Antialias"/>
@@ -457,6 +456,7 @@ public static class Add3dSettings
     };
 }
 
+/// <summary>Where loading a model's <see cref="SkiaModel3D.Source"/> stands.</summary>
 public enum LoadState3D
 {
     /// <summary>The file is on its way.</summary>
