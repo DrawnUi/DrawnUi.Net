@@ -121,7 +121,7 @@ An idle canvas draws nothing. Call `Dispose()` on an element you remove for good
 
 - All drawn controls, layouts, caching, animations, Lottie, GIF, sprites, SVG, shaders, virtualized lists.
 - Mouse, wheel, touch, pen, context menu, keyboard through `KeyboardManager`.
-- `SkiaEditor` types through a native text box, clipboard and emoji panel included. Input methods for Asian languages and the touch keyboard are not tested yet.
+- `SkiaEditor` types through a native text box, clipboard, emoji panel and input methods for Asian languages included: the word list opens at the caret. The touch keyboard is not tested yet.
 - Tooltips, menus and dropdowns in windows of their own, past the edge of the app window.
 - Full accessibility: keyboard (Tab and the arrow keys) and screen readers through UI Automation.
 - `SkiaShell` for drawn navigation: pages, tabs, popups, modals, toasts.
