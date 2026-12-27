@@ -188,7 +188,8 @@ Then:
 ```csharp
 var nativeSettings = new NativeWindowSettings
 {
-    Icon = LoadWindowIcon(),
+    // On macOS the Dock shows the icon of the app bundle
+    Icon = OperatingSystem.IsMacOS() ? null : LoadWindowIcon(),
     // ...
 };
 ```
