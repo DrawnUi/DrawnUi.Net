@@ -8,7 +8,7 @@ public partial class SkiaEditor
     // pinned to the selection's LEFT edge (the overlay renders [CursorPosition, +SelectionLength]).
     private int _selectionMovingEdge = -1;
 
-#if !WINUI && !DRAWNUI_IOS // SkiaEditor.Windows.cs, SkiaEditor.Apple.cs: a native text input
+#if !WINUI && !DRAWNUI_IOS && !DRAWNUI_ANDROID // SkiaEditor.Windows.cs, .Apple.cs, .Android.cs: a native text input
 
     public void SetCursorPositionNative(int position, int stop = -1)
     {
@@ -98,7 +98,7 @@ public partial class SkiaEditor
             return;
         StubTypeText(text);
     }
-#elif !WINUI && !DRAWNUI_IOS
+#elif !WINUI && !DRAWNUI_IOS && !DRAWNUI_ANDROID
     public void DisposePlatform()
     {
     }
@@ -108,7 +108,7 @@ public partial class SkiaEditor
     }
 #endif
 
-#if !WINUI && !DRAWNUI_IOS
+#if !WINUI && !DRAWNUI_IOS && !DRAWNUI_ANDROID
 
     // No native text input here: keyboard type, password mode and IsSpellCheckEnabled
     // have no platform counterpart to apply.

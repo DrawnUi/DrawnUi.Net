@@ -2,7 +2,7 @@ namespace DrawnUi.Draw;
 
 public partial class Super
 {
-#if ANDROID
+#if ANDROID || DRAWNUI_ANDROID
     static Android.Views.View _keyboardDecor;
 
     /// <summary>

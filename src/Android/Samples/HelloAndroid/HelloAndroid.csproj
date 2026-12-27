@@ -1,0 +1,127 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0-android</TargetFramework>
+        <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>HelloAndroid</RootNamespace>
+        <AssemblyName>HelloAndroid</AssemblyName>
+        <ApplicationId>net.drawnui.helloandroid</ApplicationId>
+        <ApplicationTitle>DrawnUI</ApplicationTitle>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.Android\DrawnUi.Android.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Android.Game\DrawnUi.Android.Game.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Remove="Android.App" />
+        <Using Remove="Android.Widget" />
+        <Using Remove="Android.OS.Bundle" />
+    </ItemGroup>
+
+    <!-- the screens every .NET Hello app shows, and the game of the Pong page -->
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+    <!-- the HelloWpf assets in the apk: DrawnUI resolves "fonts/..." and "images/..." there -->
+    <ItemGroup Label="fonts">
+        <AndroidAsset Include="$(HelloAssets)fonts\NotoSansMathSymbols-Subset.ttf" LogicalName="fonts/NotoSansMathSymbols-Subset.ttf" />
+        <AndroidAsset Include="$(HelloAssets)fonts\NotoSansSymbols2-Subset.ttf" LogicalName="fonts/NotoSansSymbols2-Subset.ttf" />
+        <AndroidAsset Include="$(HelloAssets)fonts\OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
+        <AndroidAsset Include="$(HelloAssets)fonts\OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
+        <AndroidAsset Include="$(HelloAssets)fonts\Orbitron-Regular.ttf" LogicalName="fonts/Orbitron-Regular.ttf" />
+    </ItemGroup>
+
+    <ItemGroup Label="images">
+        <AndroidAsset Include="$(HelloAssets)images\8.jpg" LogicalName="images/8.jpg" />
+        <AndroidAsset Include="$(HelloAssets)images\baboon.jpg" LogicalName="images/baboon.jpg" />
+        <AndroidAsset Include="$(HelloAssets)images\banana.gif" LogicalName="images/banana.gif" />
+        <AndroidAsset Include="$(HelloAssets)images\drawnui.svg" LogicalName="images/drawnui.svg" />
+        <AndroidAsset Include="$(HelloAssets)images\dungeon.jpg" LogicalName="images/dungeon.jpg" />
+        <AndroidAsset Include="$(HelloAssets)images\glass2.jpg" LogicalName="images/glass2.jpg" />
+        <AndroidAsset Include="$(HelloAssets)images\hugrobot2.jpg" LogicalName="images/hugrobot2.jpg" />
+        <AndroidAsset Include="$(HelloAssets)images\nebula.jpg" LogicalName="images/nebula.jpg" />
+    </ItemGroup>
+
+    <ItemGroup Label="lottie">
+        <AndroidAsset Include="$(HelloAssets)lottie\ok.json" LogicalName="lottie/ok.json" />
+        <AndroidAsset Include="$(HelloAssets)lottie\shield.json" LogicalName="lottie/shield.json" />
+    </ItemGroup>
+
+    <ItemGroup Label="anims">
+        <AndroidAsset Include="$(HelloAssets)anims\BlueWarrior\Warrior_Attack1.png" LogicalName="anims/BlueWarrior/Warrior_Attack1.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\BlueWarrior\Warrior_Attack2.png" LogicalName="anims/BlueWarrior/Warrior_Attack2.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\BlueWarrior\Warrior_Guard.png" LogicalName="anims/BlueWarrior/Warrior_Guard.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\BlueWarrior\Warrior_Idle.png" LogicalName="anims/BlueWarrior/Warrior_Idle.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\BlueWarrior\Warrior_Run.png" LogicalName="anims/BlueWarrior/Warrior_Run.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\RedWarrior\Warrior_Attack1.png" LogicalName="anims/RedWarrior/Warrior_Attack1.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\RedWarrior\Warrior_Attack2.png" LogicalName="anims/RedWarrior/Warrior_Attack2.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\RedWarrior\Warrior_Guard.png" LogicalName="anims/RedWarrior/Warrior_Guard.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\RedWarrior\Warrior_Idle.png" LogicalName="anims/RedWarrior/Warrior_Idle.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\RedWarrior\Warrior_Run.png" LogicalName="anims/RedWarrior/Warrior_Run.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\Trees\Tree1.png" LogicalName="anims/Trees/Tree1.png" />
+        <AndroidAsset Include="$(HelloAssets)anims\Trees\Tree2.png" LogicalName="anims/Trees/Tree2.png" />
+    </ItemGroup>
+
+    <ItemGroup Label="shaders">
+        <AndroidAsset Include="$(HelloAssets)shaders\blit.sksl" LogicalName="shaders/blit.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\ripples.sksl" LogicalName="shaders/ripples.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\bookflip.sksl" LogicalName="shaders/transitions/bookflip.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\bounce.sksl" LogicalName="shaders/transitions/bounce.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\bowtiehorizontal.sksl" LogicalName="shaders/transitions/bowtiehorizontal.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\bowtievertical.sksl" LogicalName="shaders/transitions/bowtievertical.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\butterflywavescrawler.sksl" LogicalName="shaders/transitions/butterflywavescrawler.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\circlecrop.sksl" LogicalName="shaders/transitions/circlecrop.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\circleopen.sksl" LogicalName="shaders/transitions/circleopen.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\colorphase.sksl" LogicalName="shaders/transitions/colorphase.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\crosshatch.sksl" LogicalName="shaders/transitions/crosshatch.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\crosswarp.sksl" LogicalName="shaders/transitions/crosswarp.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\crosszoom.sksl" LogicalName="shaders/transitions/crosszoom.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\cube.sksl" LogicalName="shaders/transitions/cube.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\doorway.sksl" LogicalName="shaders/transitions/doorway.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\dreamy.sksl" LogicalName="shaders/transitions/dreamy.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\dreamyzoom.sksl" LogicalName="shaders/transitions/dreamyzoom.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\edgetransition.sksl" LogicalName="shaders/transitions/edgetransition.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\fade.sksl" LogicalName="shaders/transitions/fade.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\fadecolor.sksl" LogicalName="shaders/transitions/fadecolor.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\fadegrayscale.sksl" LogicalName="shaders/transitions/fadegrayscale.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\filmburn.sksl" LogicalName="shaders/transitions/filmburn.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\flyeye.sksl" LogicalName="shaders/transitions/flyeye.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\heart.sksl" LogicalName="shaders/transitions/heart.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\kaleidoscope.sksl" LogicalName="shaders/transitions/kaleidoscope.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\linearblur.sksl" LogicalName="shaders/transitions/linearblur.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\morph.sksl" LogicalName="shaders/transitions/morph.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\mosaic.sksl" LogicalName="shaders/transitions/mosaic.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\pagecurl.sksl" LogicalName="shaders/transitions/pagecurl.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\pagecurlbtm.sksl" LogicalName="shaders/transitions/pagecurlbtm.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\pixelize.sksl" LogicalName="shaders/transitions/pixelize.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\radial.sksl" LogicalName="shaders/transitions/radial.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\rectangle.sksl" LogicalName="shaders/transitions/rectangle.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\rectanglecrop.sksl" LogicalName="shaders/transitions/rectanglecrop.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\rolls.sksl" LogicalName="shaders/transitions/rolls.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\scalein.sksl" LogicalName="shaders/transitions/scalein.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\squeeze.sksl" LogicalName="shaders/transitions/squeeze.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\squeezewire.sksl" LogicalName="shaders/transitions/squeezewire.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\stereoviewer.sksl" LogicalName="shaders/transitions/stereoviewer.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\swap.sksl" LogicalName="shaders/transitions/swap.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\swirl.sksl" LogicalName="shaders/transitions/swirl.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\tangentmotionblur.sksl" LogicalName="shaders/transitions/tangentmotionblur.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\tvstatic.sksl" LogicalName="shaders/transitions/tvstatic.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\waterdrop.sksl" LogicalName="shaders/transitions/waterdrop.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\wind.sksl" LogicalName="shaders/transitions/wind.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\windowblinds.sksl" LogicalName="shaders/transitions/windowblinds.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\windowslice.sksl" LogicalName="shaders/transitions/windowslice.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\wipedown.sksl" LogicalName="shaders/transitions/wipedown.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\wipeleft.sksl" LogicalName="shaders/transitions/wipeleft.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\wiperight.sksl" LogicalName="shaders/transitions/wiperight.sksl" />
+        <AndroidAsset Include="$(HelloAssets)shaders\transitions\wipeup.sksl" LogicalName="shaders/transitions/wipeup.sksl" />
+    </ItemGroup>
+
+</Project>

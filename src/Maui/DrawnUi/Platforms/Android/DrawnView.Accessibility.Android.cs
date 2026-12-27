@@ -22,6 +22,8 @@ namespace DrawnUi.Views
         private DrawnUiAccessibilityHelper _a11yHelper;
         private System.Threading.Timer _a11yRefresh;
 
+#if !DRAWNUI_ANDROID // there the hosting view wires itself: DrawnView.Droid.cs, AttachHost
+
         partial void OnCanvasViewChangedPlatform()
         {
             TryWireAccessibility();
@@ -51,6 +53,8 @@ namespace DrawnUi.Views
 
             canvasView.HandlerChanged += OnHandlerChanged;
         }
+
+#endif
 
         private void WireAccessibility(View view)
         {

@@ -1,0 +1,108 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net11.0-android</TargetFrameworks>
+        <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>DrawnUi.Droid</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Title>DrawnUI for Android</Title>
+        <PackageId>DrawnUi.Android</PackageId>
+        <Description>Android host for DrawnUI: Vulkan or OpenGL canvas for .NET Android apps, side by side with Android views. No MAUI needed.</Description>
+        <PackageTags>drawnui android vulkan opengl skia skiasharp</PackageTags>
+        <PackageIcon>icon128.png</PackageIcon>
+        <CreatePackage>false</CreatePackage>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_ANDROID;NET;DRAWNUI_NET</DefineConstants>
+        <!-- ANDROID and ONPLATFORM mean "the MAUI Android head" in shared code: both are removed here, as WINDOWS is on the WinUI head -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <!-- the SDK targets append ANDROID after the project body -->
+    <Target Name="DrawnUiStripMauiAndroidDefine" BeforeTargets="CoreCompile">
+        <PropertyGroup>
+            <DefineConstants>;$(DefineConstants);</DefineConstants>
+            <DefineConstants>$(DefineConstants.Replace(';ANDROID;', ';'))</DefineConstants>
+        </PropertyGroup>
+    </Target>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.12" />
+        <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
+        <PackageReference Include="CommonMark.NET" Version="0.15.1" />
+        <PackageReference Include="EasyCaching.InMemory" Version="1.9.2" />
+        <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.6" />
+        <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.Views" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="Svg.Skia" Version="4.9.0" />
+        <PackageReference Include="Xamarin.AndroidX.Core" Version="1.19.0.1" />
+        <PackageReference Include="Xamarin.AndroidX.CustomView" Version="1.2.0.4" />
+    </ItemGroup>
+
+    <!-- the Android SDK's implicit usings hide DrawnUI's own names (Application, Button, ...) -->
+    <ItemGroup>
+        <Using Remove="Android.App" />
+        <Using Remove="Android.Widget" />
+        <Using Remove="Android.OS.Bundle" />
+    </ItemGroup>
+
+    <!-- Net platform files (the same set DrawnUi.Net.csproj and the desktop heads compile) -->
+    <ItemGroup>
+        <Compile Include="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\**\*.cs" Exclude="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\obj\**\*.cs;$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\bin\**\*.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\Shared\DrawnUi\Shared.projitems" Label="Shared" />
+    <Import Project="..\..\SharedNet\SharedNet.projitems" Label="SharedNet" />
+
+    <ItemGroup>
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Features\Pdf\Pdf.cs" />
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Draw\Base\VisualTreeHandler.cs" />
+        <!-- replaced by the Vulkan / OpenGL view in Views/SkiaViewAccelerated.Droid.cs -->
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\Views\SkiaViewAccelerated.Net.cs" />
+        <!-- replaced by an Intent in Features/Super.Droid.cs: Android starts no processes -->
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\Super.OpenLink.Net.cs" />
+    </ItemGroup>
+
+    <!-- files shared with the MAUI Android head -->
+    <ItemGroup>
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\DrawnView.Accessibility.Android.cs" Link="SharedAndroid\DrawnView.Accessibility.Android.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\SkiaEditor.Android.cs" Link="SharedAndroid\SkiaEditor.Android.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Retained\RetainedSkiaGLTextureRenderer.cs" Link="SharedAndroid\Retained\RetainedSkiaGLTextureRenderer.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Retained\SkiaGLTexture.cs" Link="SharedAndroid\Retained\SkiaGLTexture.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Retained\SkiaGLTextureRenderer.cs" Link="SharedAndroid\Retained\SkiaGLTextureRenderer.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Retained\SkiaGLTextureView.cs" Link="SharedAndroid\Retained\SkiaGLTextureView.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Vulkan\SkiaVulkanTextureView.cs" Link="SharedAndroid\Vulkan\SkiaVulkanTextureView.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Vulkan\VulkanGpu.cs" Link="SharedAndroid\Vulkan\VulkanGpu.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Vulkan\VulkanNative.cs" Link="SharedAndroid\Vulkan\VulkanNative.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Super.Keyboard.Maui.cs" Link="SharedAndroid\Super.Keyboard.Maui.cs" />
+    </ItemGroup>
+
+    <!-- files shared with the WPF head: app files by relative path, touch with one id per finger -->
+    <ItemGroup>
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Views\Canvas.Touch.Wpf.cs" Link="SharedWpf\Canvas.Touch.Wpf.cs" />
+    </ItemGroup>
+
+</Project>
