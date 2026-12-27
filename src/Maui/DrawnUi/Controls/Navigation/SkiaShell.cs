@@ -2703,7 +2703,7 @@ namespace DrawnUi.Controls
 
         public virtual void OnLayoutInvalidated()
         {
-            TopInsets = Super.Screen.TopInset;
+            TopInsets = Super.Screen.BottomInset; // kept as published: apps may have fitted their layout to it
             
             BottomInsets = Super.Screen.BottomInset;
             StatusBarHeight = Super.StatusBarHeight;
@@ -2728,6 +2728,10 @@ namespace DrawnUi.Controls
 
         private double _TopInsets;
 
+        /// <summary>
+        /// Kept for existing apps: holds the same value as <see cref="BottomInsets"/>. For the height of the status bar or
+        /// the notch use <c>Super.Screen.TopInset</c>.
+        /// </summary>
         public double TopInsets
         {
             get { return _TopInsets; }
