@@ -14,10 +14,6 @@ dotnet add package DrawnUi.WinUI
 
 For games add `DrawnUi.WinUI.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
 
-For 3D add `DrawnUi.WinUI.Add3d`: glTF models, many animated objects on a 2D field and whole 3D worlds
-(`SkiaModel3D`, `SkiaScene3D`, `SkiaWorld3D`), drawn by the canvas' own GPU context. They need the
-`Accelerated` rendering mode, the default. Windows on ARM (ARM64) is included, not tested on a real ARM PC. The package brings the Microsoft Visual C++ runtime files the 3D library uses.
-
 ## Startup
 
 Register fonts once, in `App.OnLaunched` before the window is created. Fonts, images, Lottie and
@@ -69,7 +65,7 @@ Drawn.Content = new SkiaStack
 };
 ```
 
-Drawn controls are composed in C#. `DataContext` of the element becomes the `BindingContext` of the canvas.
+Drawn controls are composed in C#, as above, or in XAML, as below. `DataContext` of the element becomes the `BindingContext` of the canvas.
 With `ContentBuilder` instead of `Content` the tree is rebuilt on every C# Hot Reload.
 
 The element fills the place its parent gives it. Inside a `StackPanel` or a `ScrollViewer`, where that
@@ -77,6 +73,35 @@ place has no end, set `Height` (or `Width`).
 
 An app without a package (`WindowsPackageType` = `None`) runs from a plain exe; with
 `WindowsAppSDKSelfContained` = `true` the Windows App SDK files ship beside it.
+
+## Drawn controls in XAML
+
+```xml
+<UserControl xmlns:drawn="using:DrawnUi.WinUI" xmlns:draw="using:DrawnUi.Draw" xmlns:local="using:MyApp" ...>
+    <drawn:DrawnUiElement>
+        <draw:SkiaScroll HorizontalOptions="Fill" VerticalOptions="Fill">
+            <draw:SkiaStack Spacing="16" Padding="24">
+                <draw:SkiaLabel Text="{x:Bind Model.Title, Mode=OneWay}" FontSize="24" TextColor="#6EA8FE" />
+                <draw:SkiaButton Text="Save" Tapped="OnSaveTapped" />
+                <draw:SkiaStack ItemsSource="{x:Bind Model.People}" Spacing="6">
+                    <draw:SkiaStack.ItemTemplate>
+                        <drawn:CellTemplate Cell="local:PersonCell" />
+                    </draw:SkiaStack.ItemTemplate>
+                </draw:SkiaStack>
+            </draw:SkiaStack>
+        </draw:SkiaScroll>
+    </drawn:DrawnUiElement>
+</UserControl>
+```
+
+- Data comes through `x:Bind`, one-time or `Mode=OneWay`; events take a handler or an `x:Bind` method. For a value
+  that goes both ways, handle the control's changed event.
+- `CellTemplate` makes list cells from a class: written in C#, or with a `.xaml` file of its own (`x:Class`, root
+  `SkiaDynamicDrawnCell`) that fills itself in `SetContent`.
+- Grid cells: `draw:Grid.Column="1"`, `draw:Grid.Row="1"` inside a `draw:SkiaGrid`.
+- Properties of type `float`, such as a gradient's `EndXRatio`: `EndXRatio="{drawn:Single Value=1}"`.
+- Colors can be shared as resources: `<dui:Color x:Key="Accent">#FFC107</dui:Color>` with `xmlns:dui="using:DrawnUi"`, used
+  as `{StaticResource Accent}`. `{Binding}`, `{ThemeResource}` and WinUI styles are for native controls.
 
 ## Element properties
 
@@ -104,8 +129,5 @@ An idle canvas draws nothing. Call `Dispose()` on an element you remove for good
 ## Samples
 
 [HelloWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/HelloWinUI): the full demo, one page per feature.
-
-[Add3dGalleryWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/Add3dGalleryWinUI): product viewer,
-globe, 3D lists, lights, city, boss fight.
 
 Docs: https://drawnui.net
