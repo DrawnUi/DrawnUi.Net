@@ -34,7 +34,8 @@ public enum WorldFeatures3D : uint
     Smaa = 1u << 17,
     SeaMirror = 1u << 18,
     AmbientOcclusion = 1u << 19,
-    All = (1u << 20) - 1
+    Hdr = 1u << 20,
+    All = (1u << 21) - 1
 }
 
 /// <summary>Continuous pressure and recovery delays in milliseconds. Both must be finite and positive.</summary>
@@ -975,6 +976,20 @@ public sealed unsafe partial class World3DGl : IDisposable
             f.Scale,f.Variation,f.Distance,f.Steps,f.Divisor,f.LightScatter};
         if(dui_world_volume_v1(_id,settings.HasValue?data:null)==0)
             throw new ArgumentException("Nonfinite volumetric fog settings.");
+    }
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_hdr_v1(ulong id, uint on);
+
+    /// <summary>Keeps light above white until the end of the frame: bloom, lens blur and exposure then tell a lamp from a
+    /// white wall. Without them the picture stays the same. Off by default. Set it in Build, before the shaders warm up,
+    /// and switch it at run time with DisabledFeatures. Drawn with OpenGL and WebGL2; elsewhere the world draws without it.</summary>
+    public void SetHdr(bool on)
+    {
+        Check();
+        if (dui_world_hdr_v1(_id, on ? 1u : 0u) == 0)
+            throw new World3DDeviceException("World3D HDR update failed.");
     }
 
     public void SetPostProcessing(PostProcessing3D? settings)

@@ -225,6 +225,8 @@ Position is the middle of the box, `Direction` points into the surface, `Up` whe
 
 Dirt on a car: a second `AddMarks`, `SetParent(dirt, body)`, and `PlaceMark(dirt, ..., body)`. The mark is cut where the objects stand at the next frame, then travels with its parent. Receivers are opaque meshes without a skeleton. A mark that reaches no surface shows nothing. When the room is used up the oldest marks go, an eighth of the room at a time; finer ground needs more room. No depth is read and no pass is added.
 
+On a wet road, give the marks the roughness and reflection of the road (`SetSurface(marks, reflection: ...)`). Screen reflections then lie over paint and asphalt alike, and dirt on a car shows in its mirror image too.
+
 ### Ambient occlusion
 
 Soft shade in corners, under and between objects.
@@ -237,9 +239,28 @@ world.SetAmbientOcclusion(new AmbientOcclusion3D(Radius: .6f, Intensity: 1));
 - It dims the light from all around only: the sky and ground colors, or the picture of `SetSky`. Sun, lamps, glow and reflections keep their full strength, so sunny ground stays as bright as it was.
 - The opaque scene is drawn once more at half size, depth only, before the frame; three small passes work out and smooth the shade, and each material reads it while it draws. Glass, particles and marks give no shade.
 - It sees what the camera sees: a wall hidden behind an edge gives none.
+- It fades out where the radius is only a few pixels on screen, so open ground stays clean to the horizon.
 - Measured in Full HD on an Intel Arc in a small street scene: about 0.65 ms without MSAA, about 1.6 ms with MSAA 4x. Meant for High and Ultra on desktop.
 - Off, no shader and no pass is made for it, and the picture is the same to the pixel. Set it before the shaders warm up; `WorldFeatures3D` switches it at run time.
 - OpenGL and WebGL2 draw it. Metal and Vulkan draw the scene without it.
+
+### HDR frame
+
+Lamps that shine, walls that stay white.
+
+```csharp
+world.SetHdr(true);
+world.SetPostProcessing(new(Bloom: .35f));
+```
+
+- Light above white is kept, up to about nine times white, until the end of the frame. Bloom then comes from what is truly bright, in its own color, as a round glow; lens blur keeps a bright lamp bright; screen reflections show a lamp in its color.
+- Exposure works on light: two stops darker turns a white wall gray and leaves the lamp shining. The curve to screen colors runs once, at the end; contrast, saturation and the color table come after it.
+- With no effect on, the picture is the one without HDR, to one step in 255 (with MSAA, edges between bright and dark differ a little).
+- Exposure and balance other than their defaults give another picture than without HDR, because they now work on light. Tune them with HDR on.
+- How bright a lamp is comes from `SetEmissive(index, color, strength)`: 10 to 30 for lamps and headlights.
+- A shader of your own keeps drawing as before: what it writes up to 1 stays as it is.
+- Cost in Full HD on an Intel Arc with bloom on: about 0.2 to 0.3 ms without MSAA, 1.1 to 1.5 ms with MSAA 4x. It takes twice the memory for the frame. Meant for High and Ultra on desktop.
+- Set it before the shaders warm up; `WorldFeatures3D` switches it at run time. OpenGL and WebGL2 draw it; Metal, Vulkan and graphics chips without float targets draw the scene without it.
 
 ### Models read ahead and KTX2 maps
 
@@ -374,6 +395,7 @@ world.set_disabled_features(F::NONE);
 | `SMAA` | `Smaa` | Reserved on Alpha. Only active in renderers with preview SMAA. MSAA unchanged. |
 | `SEA_MIRROR` | `SeaMirror` | Horizontal mirror only. Selective planar, probes and screen reflections remain independent. |
 | `AMBIENT_OCCLUSION` | `AmbientOcclusion` | Shade in corners and under objects. |
+| `HDR` | `Hdr` | Light above white kept for bloom, lens blur and exposure. |
 
 Mask filters renderer work. App simulation, custom shader logic, handmade precipitation, LOD, visibility, shadows, camera settings and resolution remain app-controlled. Turning off wetness alone can still leave reflective receivers. For comparable measurements lock camera, traffic, time, internal dimensions and AA. Record frame times and pass counts. Enabling previously excluded effects may require shader compilation on first use.
 
@@ -393,4 +415,4 @@ view.DisabledFeatures = hidden
 world.set_disabled_features(if hidden { baseline | F::SEA_MIRROR } else { baseline });
 ```
 
-While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. Mask 524287 leaves ambient occlusion enabled. All 20 bits total 1048575. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
+While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. Mask 524287 leaves ambient occlusion enabled. Mask 1048575 leaves the HDR frame enabled. All 21 bits total 2097151. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.

@@ -432,8 +432,90 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
             Assert.True(sunPlain.Bytes.AsSpan().SequenceEqual(sun.Bytes));
         }
 
+        // Open ground to the horizon stays clean, however strong the shade.
+        at[0] = Matrix4x4.CreateScale(100, 1, 100) * at[0];
+        at[1] = Matrix4x4.CreateTranslation(0, -9, 0);
+        camera = new Camera3D(new(0, 1.5f, 390), new(0, 1.2f, 380), 55, .1f, 2000);
+        world.SetLighting(Vector3.UnitY, Vector3.Zero, new(.6f), new(.6f), Vector3.Zero, 512, 12);
+        using var road = Draw(true);
+        foreach (float radius in new[] { .3f, .6f })
+        {
+            world.SetAmbientOcclusion(new(radius, 3));
+            using var shaded = Draw(true);
+            int most = Enumerable.Range(66, 62).Max(y => road.GetPixel(64, y).Blue - shaded.GetPixel(64, y).Blue);
+            Assert.True(most <= 2, $"radius {radius}: {most}");
+        }
+
         Assert.Throws<ArgumentException>(() => world.SetAmbientOcclusion(new(-1)));
         Assert.Throws<ArgumentException>(() => world.SetAmbientOcclusion(new(1, float.NaN)));
+    }
+
+    [Fact]
+    public void Hdr_tells_a_lamp_from_a_white_wall()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+
+        // Two spheres before the night: a white one in full light on the left, a lamp on the right.
+        int white = world.Add(Mesh3D.Sphere(.5f), new(.95f), roughness: .9f);
+        int lamp = world.Add(Mesh3D.Sphere(.5f), new(.1f), roughness: .9f);
+        int smoke = world.Add(Mesh3D.Cuboid(1, 1, .01f), new(.1f), roughness: .9f);
+        foreach (int i in new[] { white, lamp })
+            world.SetSurface(i, exposure: 1);
+        world.SetSurface(smoke, unlit: true, alphaBlend: true);
+        world.SetEmissive(lamp, new(1, .8f, .5f), 40);
+        Matrix4x4[] at = [Matrix4x4.CreateTranslation(-1.5f, 0, 0), Matrix4x4.CreateTranslation(1.5f, 0, 0), Matrix4x4.CreateTranslation(0, -40, 0)];
+        world.SetLighting(Vector3.UnitZ, new(4), new(1), new(1), Vector3.Zero, 512, 12);
+        var camera = new Camera3D(new(0, 0, 9), Vector3.Zero, 30, .1f, 100);
+        SKBitmap Draw(bool msaa, bool reflections = false)
+        {
+            var seen = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(world.Render(128, 128, camera, at, 1, msaa, reflections).ReadPixels(seen.Info, seen.GetPixels(), seen.RowBytes, 0, 0));
+            return seen;
+        }
+
+        // No effect on: the same picture.
+        using var plain = Draw(false);
+        world.SetHdr(true);
+        using var same = Draw(false);
+        Assert.True(plain.Bytes.Zip(same.Bytes).All(p => Math.Abs(p.First - p.Second) <= 1));
+
+        // Three stops darker the wall goes gray, the lamp stays bright. Without HDR both are the same white.
+        int left = 64 - 40, right = 64 + 40;
+        world.SetPostProcessing(new(Exposure: -3));
+        using var dark = Draw(true);
+        Assert.True(dark.GetPixel(right, 64).Red > 250 && dark.GetPixel(left, 64).Red < 220, $"{dark.GetPixel(left, 64)} {dark.GetPixel(right, 64)}");
+        world.DisabledFeatures = WorldFeatures3D.Hdr;
+        using var flat = Draw(true);
+        Assert.InRange(flat.GetPixel(right, 64).Red - flat.GetPixel(left, 64).Red, -3, 3);
+        world.DisabledFeatures = WorldFeatures3D.None;
+
+        // The lamp glows more, in its color.
+        world.SetPostProcessing(new(Bloom: .5f));
+        using var glow = Draw(true);
+        int Beside(SKBitmap b, int x) => b.GetPixel(x, 64 - 16).Red;
+        Assert.True(Beside(glow, right) > Beside(glow, left) + 40, $"{glow.GetPixel(left, 48)} {glow.GetPixel(right, 48)}");
+        Assert.True(glow.GetPixel(right, 48).Red > glow.GetPixel(right, 48).Blue);
+
+        // With everything that copies or reads the frame.
+        world.SetPostProcessing(new(Bloom: .3f, FocusDistance: 9, BlurPixels: 6));
+        world.SetVolumetricFog(new());
+        world.SetColorLook(new(Contrast: 1.1f));
+        world.SetShutter(.02f);
+        using var all = Draw(true, true);
+        Assert.True(all.GetPixel(right, 64).Red > 200, $"{all.GetPixel(right, 64)}");
+        Assert.Equal(OpenTK.Graphics.OpenGL.ErrorCode.NoError, OpenTK.Graphics.OpenGL.GL.GetError());
     }
 
     [Fact]
