@@ -2,6 +2,10 @@
 
 namespace DrawnUi.Draw;
 
+/// <summary>
+/// Shows how often the canvas draws frames. Place it over the view you want to measure during development.
+/// On a still screen it can show 00.0 or keep its last reading, see <see cref="ForceRefresh"/>.
+/// </summary>
 public class SkiaLabelFps : SkiaLabel, ISkiaAnimator
 {
     public SkiaLabelFps()
@@ -77,6 +81,10 @@ public class SkiaLabelFps : SkiaLabel, ISkiaAnimator
     typeof(bool),
     typeof(SkiaLabelFps),
     false);
+    /// <summary>
+    /// Set to true to keep the canvas drawing continuously while you measure. Turn it off when you finish.
+    /// Default is false.
+    /// </summary>
     public bool ForceRefresh
     {
         get { return (bool)GetValue(ForceRefreshProperty); }

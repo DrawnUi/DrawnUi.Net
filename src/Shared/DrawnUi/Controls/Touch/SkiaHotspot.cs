@@ -4,6 +4,9 @@ using System.Windows.Input;
 
 namespace DrawnUi.Draw
 {
+    /// <summary>
+    /// Invisible tap target that fills its parent and has no children. Put it last in a layout so it covers the content without hiding it.
+    /// </summary>
     public class SkiaHotspot : SkiaControl, ISkiaGestureListener
     {
         public SkiaHotspot()
@@ -252,6 +255,9 @@ namespace DrawnUi.Draw
         public static readonly BindableProperty CommandTappedProperty = BindableProperty.Create(nameof(CommandTapped), typeof(ICommand),
             typeof(SkiaHotspot),
             null);
+        /// <summary>
+        /// Runs when the user taps the hotspot.
+        /// </summary>
         public ICommand CommandTapped
         {
             get { return (ICommand)GetValue(CommandTappedProperty); }
@@ -261,6 +267,9 @@ namespace DrawnUi.Draw
         public static readonly BindableProperty CommandTappedParameterProperty = BindableProperty.Create(nameof(CommandTappedParameter), typeof(object),
             typeof(SkiaHotspot),
             null);
+        /// <summary>
+        /// Value passed to <see cref="CommandTapped"/>.
+        /// </summary>
         public object CommandTappedParameter
         {
             get { return GetValue(CommandTappedParameterProperty); }
@@ -289,6 +298,10 @@ namespace DrawnUi.Draw
         typeof(bool),
         typeof(SkiaHotspot),
         false);
+        /// <summary>
+        /// Keeps pans from reaching the controls underneath. Leave it off inside a scroll view.
+        /// Default is false.
+        /// </summary>
         public bool LockPanning
         {
             get { return (bool)GetValue(LockPanningProperty); }

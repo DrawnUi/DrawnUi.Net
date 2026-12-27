@@ -3,6 +3,8 @@ using System.Diagnostics;
 namespace DrawnUi.Draw;
 
 /// <summary>
+/// Blurs, darkens or brightens the content already drawn behind it. Put it after that content, inside a shape to clip its corners.
+/// Set UseCache to None on a parent shape when the content behind moves or loads later.
 /// Warning with CPU-rendering edges will not be blurred: https://issues.skia.org/issues/40036320
 /// </summary>
 public class SkiaBackdrop : ContentLayout, ISkiaGestureListener
@@ -59,6 +61,9 @@ public class SkiaBackdrop : ContentLayout, ISkiaGestureListener
         5.0,
         propertyChanged: NeedChangeImageFilter);
 
+    /// <summary>
+    /// How strongly the content behind is blurred. Default is 5.
+    /// </summary>
     public double Blur
     {
         get { return (double)GetValue(BlurProperty); }
@@ -72,6 +77,9 @@ public class SkiaBackdrop : ContentLayout, ISkiaGestureListener
         1.0,
         propertyChanged: NeedChangeImageFilter);
 
+    /// <summary>
+    /// Darkens the content behind below 1 and brightens it above 1. Default is 1.
+    /// </summary>
     public double Brightness
     {
         get { return (double)GetValue(BrightnessProperty); }
