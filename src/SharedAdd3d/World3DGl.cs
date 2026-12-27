@@ -123,9 +123,12 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
     /// <summary>
     /// Soft edges where particles cut into walls and ground: they fade out over this many world units in front of the
     /// opaque surface. 0 (the default) = off; steam reads well at 0.3 to 0.5. Change it later with
-    /// <see cref="World3DGl.SetParticleDepthFade"/>.
+    /// <see cref="World3DGl.SetParticleDepthFade"/>. Leave it off on phones, where reading the depth costs most.
     /// </summary>
     public float DepthFade { get; init; }
+
+    /// <summary>Pictures in place of soft round dots.</summary>
+    public ParticleSheet3D? Sheet { get; init; }
 }
 
 /// <summary>Two-sided luminous rectangle seen only in reflections. HalfU and HalfV run from center to edge midpoints,
@@ -751,12 +754,14 @@ public sealed unsafe partial class World3DGl : IDisposable
     {
         CheckLive();
         CheckUnits(p.DepthFade,nameof(p));
+        if(p.Sheet is {} given)CheckSheet(given);
         var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
         float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
             a.X,a.Y,a.Z,p.Lifetime,p.StartSize,p.EndSize,p.Aspect,c.X,c.Y,c.Z,c.W,p.Additive?1:0};
         if(parent.HasValue && (uint)parent.Value>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(parent));
         uint handle=dui_world_particles_v1(_id,parent??-1,p.Count,p.Seed,data);
         if(handle==0)throw new ArgumentException("Invalid particle settings.");
+        if(p.Sheet is {} sheet)SetParticleSheet((int)handle-1,sheet);
         if(p.DepthFade>0)SetParticleDepthFade((int)handle-1,p.DepthFade);
         return (int)handle-1;
     }

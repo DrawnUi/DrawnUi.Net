@@ -176,6 +176,20 @@ world.material_mut(material_id).set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
 
 C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` with `SetMap` and use `Vector3.One` for untinted texture. Default emission is zero. Negative or nonfinite inputs and overflowing products are rejected without changing material.
 
+### Picture particles
+
+`ParticleSystem3D.Sheet` draws pictures in place of soft round dots: smoke, flames, dust, debris. `AddPicture` reads the sheet once; emitters can share it.
+
+```csharp
+int smoke = world.AddPicture(smokePng);
+world.AddParticles(wheel, new ParticleSystem3D(100, Vector3.Zero, new(0, .45f, .5f), new(.25f, .2f, .4f), Vector3.Zero, 1.2f, .3f, 1.2f, new(.86f, .86f, .9f, .3f))
+{
+    Sheet = new ParticleSheet3D(smoke, Columns: 4, Rows: 4) { Rotation = 180, Spin = 40, FadeOut = .6f },
+});
+```
+
+First frame top left, row by row, each blending into the next. The color of the emitter multiplies the picture. `Frames`, `Loops`, `RandomStart`, `Rotation` and `Spin` (degrees, random either way), `FadeIn` and `FadeOut` (shares of the life). Use images with straight alpha. Leave `DepthFade` at 0 on phones.
+
 ### Models read ahead and KTX2 maps
 
 `GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.

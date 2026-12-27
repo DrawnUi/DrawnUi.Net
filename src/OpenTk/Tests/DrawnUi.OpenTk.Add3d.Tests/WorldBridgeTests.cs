@@ -376,6 +376,75 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Picture_particles_play_their_sheet_and_take_the_tint()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+
+        // 2 x 2 frames: white with a black lower half, gray, white, gray.
+        using var sheet = new SKBitmap(64, 64, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+        for (int y = 0; y < 64; y++)
+            for (int x = 0; x < 64; x++)
+                sheet.SetPixel(x, y, y < 32 && x < 32 ? y < 16 ? SKColors.White : SKColors.Black : x < 32 ? SKColors.White : new SKColor(128, 128, 128));
+        using var png = sheet.Encode(SKEncodedImageFormat.Png, 100);
+
+        // One particle filling the picture, at `age` of its life of one second.
+        SKBitmap Draw(float age, Func<ParticleSheet3D, ParticleSheet3D>? with = null)
+        {
+            using var world = new World3DGl(gr);
+            world.Add(Mesh3D.Sphere(.01f), Vector3.One);
+            var settings = new ParticleSheet3D(world.AddPicture(png.ToArray()), 2, 2) { FadeIn = 0, FadeOut = 0 };
+            var system = new ParticleSystem3D(1, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, 1, 2, 2, new(1, .5f, 0, 1))
+            {
+                Sheet = with?.Invoke(settings) ?? settings,
+            };
+            int emitter = world.AddParticles(Vector3.Zero, system);
+            world.SetParticleState(emitter, Vector3.Zero, age);
+            var image = world.Render(64, 64, new Camera3D(new(0, 0, 3), Vector3.Zero, 30, .05f, 100), [Matrix4x4.CreateTranslation(0, 0, -50)], 1, true, false);
+            var bitmap = new SKBitmap(64, 64, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap;
+        }
+
+        static void Near(int red, int green, SKColor c) => Assert.True(Math.Abs(c.Red - red) < 6 && Math.Abs(c.Green - green) < 6 && c.Blue < 6, $"{c}, expected {red} {green}");
+
+        using (var first = Draw(.001f))
+        {
+            // Upright, tinted orange, no neighbour frame at its edges.
+            Near(255, 128, first.GetPixel(32, 12));
+            Near(0, 0, first.GetPixel(32, 52));
+            Near(255, 128, first.GetPixel(62, 12));
+            Near(0, 0, first.GetPixel(62, 52));
+        }
+
+        using (var second = Draw(.25f))
+            Near(128, 64, second.GetPixel(32, 52));
+        using (var between = Draw(.375f))
+            Near(192, 96, between.GetPixel(32, 32));
+        using (var last = Draw(.99f))
+            Near(128, 64, last.GetPixel(32, 32));
+        using (var twice = Draw(.5f, s => s with { Loops = 2 }))
+            Near(0, 0, twice.GetPixel(32, 52));
+        using (var still = Draw(.9f, s => s with { Frames = 1 }))
+            Near(0, 0, still.GetPixel(32, 52));
+        using (var turned = Draw(.001f, s => s with { Frames = 1, Rotation = 180 }))
+        using (var straight = Draw(.001f, s => s with { Frames = 1 }))
+            Assert.NotEqual(straight.Bytes, turned.Bytes);
+        Assert.Throws<ArgumentException>(() => Draw(0, s => s with { Frames = 5 }));
+        Assert.Throws<ArgumentException>(() => Draw(0, s => s with { Picture = 2 }));
+    }
+
+    [Fact]
     public void One_sky_picture_lights_mirrors_and_shade_and_fades_into_the_next()
     {
         GLFWProvider.CheckForMainThread = false;
