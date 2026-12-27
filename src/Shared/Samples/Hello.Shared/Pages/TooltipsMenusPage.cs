@@ -202,11 +202,23 @@ public class TooltipsMenusPage : SkiaLayer
             if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && _onBar && !BarOpen
                 && !_tops.Any(t => t != null && t.DrawingRect.Contains(args.Event.Location.X, args.Event.Location.Y)))
                 LetGoOnPress();
+            else if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && !_onBar)
+                PaintBar(); // the press took the keyboard off a title Tab had brought it to
             return NotePointer(args);
         });
 
         KeyboardManager.KeyDown += OnKeyDown;
         KeyboardManager.KeyUp += OnKeyUp;
+    }
+
+    /// <inheritdoc/>
+    protected override void OnLayoutReady()
+    {
+        base.OnLayoutReady();
+        if (Superview == null)
+            return;
+        Superview.AccessibilityManager.FocusChanged -= OnKeyboardFocus;
+        Superview.AccessibilityManager.FocusChanged += OnKeyboardFocus;
     }
 
     /// <inheritdoc/>
@@ -338,12 +350,15 @@ public class TooltipsMenusPage : SkiaLayer
     });
 
     /// <summary>The selected look where the keyboard is and on the open menu's title, the lighter hover under the mouse.</summary>
+    /// <summary>Tab brought the keyboard to this title and no menu is open: it shows the selected look (menu titles draw no focus ring).</summary>
+    private bool HoldsKeyboard(MenuNode node) => _title < 0 && _open < 0 && ReferenceEquals(Superview?.KeyboardFocusNode, node);
+
     private void PaintBar()
     {
         var open = BarOpen ? _open : -1;
         for (var i = 0; i < _tops.Length; i++)
         {
-            var strong = i == open || i == _title;
+            var strong = i == open || i == _title || HoldsKeyboard(_tops[i]);
             var hover = !strong && !_keys && i == _hoveredTitle;
             _tops[i].BackgroundColor = strong ? Selected : hover ? ButtonHover : Colors.Transparent;
             _tops[i].AccessibilityIsExpanded = i == open;
@@ -542,7 +557,11 @@ public class TooltipsMenusPage : SkiaLayer
     private void OnFocusMoved(ISkiaAccessibilityNode node)
     {
         if (!_onBar || node is not SkiaControl control || IsMenuNode(control))
+        {
+            PaintBar();
             return;
+        }
+
         _onBar = false;
         LeaveBar();
     }

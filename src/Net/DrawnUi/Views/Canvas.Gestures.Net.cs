@@ -276,6 +276,9 @@ public partial class Canvas
             Tapped?.Invoke(this, EventArgs.Empty);
         }
 
+        if (touchAction == TouchActionResult.Down)
+            KeyboardFocusNode = null; // the pointer takes over from keyboard navigation, as on MAUI
+
         // one context menu per touch long press (drawnui-cross 6cb)
         if (SkipRepeatedTouchContextMenu(touchAction, args1, press => OnGestureEvent(TouchActionType.Pressed, press, TouchActionResult.LongPressing)))
             return;
