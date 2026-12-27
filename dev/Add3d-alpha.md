@@ -1,4 +1,6 @@
-# Add3D Alpha readiness · 2026-12-21
+# Add3D Alpha readiness · 2026-12-23
+
+Christmas 2026 NuGets are public previews. Add3D Alpha has not shipped. React supports embedded models and scenes. React World3D is outside release scope by design. Use Rust for full World3D on web.
 
 [Feature register](Add3d-features.md) · [Searchable view](Add3d-features.html)
 
@@ -7,6 +9,8 @@
 2026-12-21 · Checkpoint 5. Native Mac Coast and C# Isles rendered 1520×855 on 2304×1296 Retina. Mac hosted C# at simulated 2622×1206, 3× scale started at 1442×663 and recovered to 1681×773. Global RenderScale 0.8 preserved initial size. At 75% pin, rounding half pixels away from zero gives 1967×905 to match Rust. Blazor regression check on 2670×1230 canvas changed 1468×676 to 1469×677 at 55%. Physical iPhone Rust Coast started at 1442×663 on 2622×1206 with 25–100% bounds. No sustained performance claim during thermal throttling.
 
 2026-12-21 · Checkpoint 3. Auto targets half host refresh. WPF smoke exercised Rust controller through C# bridge at simulated 60/90/120/144 Hz, including recovery. Blazor Isles under injected delay stepped 3D viewport from 1200×720 through 1080×648 and 960×576 to 840×504, keeping canvas size and GL error 0. Android and Apple device checks for this change remain open.
+
+**Release blocker (2026-12-25): Windows 3D needs the Visual C++ runtime.** `drawnui_add3d.dll` imports MSVCP140 and VCRUNTIME140, x64 and ARM64, in every package so far. Ship the runtime files in the packages with the next library set and check on a Windows without the runtime. Details: Windows x64 row of the [feature register](Add3d-features.md).
 
 **Decision — hold cross-platform Alpha.** Windows and web are development previews. Successful compilation does not establish native loading, backend dispatch or feature equivalence.
 
@@ -20,7 +24,7 @@
 | 2 | Windows packages and web linking | WPF, OpenTK and MAUI Windows x64 plus Android arm64 clean NuGet consumers passed on 9 and 10. Both Wasm hosts ran from local packages. | Windows ARM64 runtime and distribution checks. |
 | 3 | Public feature parity | Model and Scene present in 14/14 inspected .NET assemblies. 413 World3D public signatures match across 14/14 targets with Apple feature enabled. | Verify behavior, native loading and remaining Rust-only features separately. |
 | **4** | **Android Vulkan** | BV8800 Vulkan on native Rust and MAUI .NET 9 and 10. Shadows, dynamic probes, SSR, planar, motion, grade, bloom, focus and volume exercised. | Simulated fallback passed. Verify real device loss, EGL warning and MAUI presentation p95. |
-| **5** | **Metal, desktop and React** | Mac agent reports Coast, Isles and Atelier on M1. Visibility and parenting verified on M1 AppKit, Catalyst, iOS Simulator and iPhone 16 Pro. | Compare Metal and Vulkan pixels and timings. Verify Intel Mac, resizable desktop hosts, React and matched Three.js scenes. |
+| **5** | **Metal and desktop** | Mac agent reports Coast, Isles and Atelier on M1. Visibility and parenting verified on M1 AppKit, Catalyst, iOS Simulator and iPhone 16 Pro. | Compare Metal and Vulkan pixels and timings. Verify Intel Mac, resizable desktop hosts and matched Three.js scenes. |
 
 Assembly counts include separate .NET 9 and 10 targets. Apple targets use WorldBridge for source builds or Add3DWorldApple when packing. Windows cross-check uses isolated managed builds with WORLD3D_METAL defined. Default packages without bridge still omit World3D on Apple. Type presence checks and World signature comparisons cannot prove GPU output or performance.
 
@@ -69,7 +73,7 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 | MAUI iOS and Catalyst | Atelier verified on Mac agent | Metal integrated, opt-in Apple package | broader device and Intel desktop coverage |
 | Standalone Mac arm64 | outside package scope | M1 offscreen package verified | window, control integration and physical display timing |
 | OpenTK Mac and Linux | portable managed assembly | Windows/browser runtime guard | native backend and actual desktop tests, independent of Catalyst |
-| React | SkiaModel3D and SkiaScene3D source | no World3D export found | separate CanvasKit integration decision |
+| React | SkiaModel3D and SkiaScene3D source | World3D intentionally excluded | model and scene embedding only, outside Alpha gates |
 
 ## Work order
 
@@ -77,7 +81,7 @@ Keep serial path and persistent cache. Shared-cache difference fell within run v
 2. Finish Windows packaging and web linking. Local x64 WPF, OpenTK and MAUI NuGets contain exact tested DLL when packed with Add3DWorldWinX64. Validate package dependencies, ABI version mismatch diagnostics, stock ANGLE, cold load, recreation, cleanup and ARM64. Checked both browser package paths in isolated consumers. Repository samples still use manual linking. Resolve build warnings before distribution. NU1903 was reported for Microsoft.Extensions.Validation 10.0.7 and 10.0.15 in Blazor, NU1902 for Microsoft.Build.Tasks.Git 8.0.0 in MAUI. SDK flags .NET 9 mobile workloads as unsupported.
 3. Reconcile public features. C# bridge covers indexed meshes and copies, maps, clear coat, fog, points, glow, probes, wetness, planar and screen reflections, particles, rain, motion, post and warm-up. Audit gaps including Rust group hierarchy, ribbons, scatter, local environment zones and custom material stages. Shared Model/Scene work needs separate clear-coat, glass, animation, pick and codec fixtures across GL, Vulkan and Metal. Windows codec bridge remains optional. Draco pending.
 4. Android Vulkan in progress. Combined run below covers primary passes on Android arm64. Confirm device loss recovery, check cold startup and sustained thermal behavior. Keep GPU presentation separate from callback rates.
-5. Apple Metal and dedicated desktop, followed by independent React web coverage. Require sample output, visual fixtures and performance by backend. Compare identical workloads to Three.js before making performance claims.
+5. Apple Metal and dedicated desktop. Require sample output, visual fixtures and performance by backend. Compare identical workloads to Three.js before making performance claims.
 
 ## Repeatable checks
 
