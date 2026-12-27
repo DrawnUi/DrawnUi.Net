@@ -82,7 +82,7 @@ public class AdjustBrightnessEffect : BaseColorFilterEffect
 
     private SKColorFilter CreateBrightnessFilter(float brightness)
     {
-        float b = brightness * 255; // Assuming brightness is in [0, 1] range; adjust if it's [-1, 1]
+        float b = brightness; // the matrix works on colors from 0 to 1
         float[] colorMatrix = {
             1, 0, 0, 0, b,
             0, 1, 0, 0, b,
