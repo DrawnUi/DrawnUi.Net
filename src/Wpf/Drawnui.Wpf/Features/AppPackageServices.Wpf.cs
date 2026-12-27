@@ -6,6 +6,10 @@ using System.Net.Http;
 
 namespace DrawnUi.WinUI;
 
+#elif DRAWNUI_IOS
+
+namespace DrawnUi.Apple;
+
 #else
 
 namespace DrawnUi.Wpf;

@@ -82,6 +82,16 @@ namespace DrawnUi.Views
 
         public IMTLCommandQueue Queue { get; protected set; }
 
+#if DRAWNUI_IOS
+
+        private static bool IsVirtualDevice => ObjCRuntime.Runtime.Arch == ObjCRuntime.Arch.SIMULATOR;
+
+#else
+
+        private static bool IsVirtualDevice => DeviceInfo.Current.DeviceType == DeviceType.Virtual;
+
+#endif
+
         // ── Constructors ─────────────────────────────────────────────────────────
 
         // created in code
@@ -139,7 +149,7 @@ namespace DrawnUi.Views
             if (UIKit.UIDevice.CurrentDevice.CheckSystemVersion(16, 0))
             {
                 // Make simulator performant
-                if (DeviceInfo.Current.DeviceType == DeviceType.Virtual)
+                if (IsVirtualDevice)
                 {
                     DepthStencilStorageMode = MTLStorageMode.Private;
                     sampling = 4;
@@ -209,7 +219,7 @@ namespace DrawnUi.Views
         /// </summary>
         private void SyncContentScaleFactor()
         {
-#if IOS
+#if IOS || DRAWNUI_IOS
             var scale = UIScreen.MainScreen.Scale;
             if (scale > 0 && ContentScaleFactor != scale)
             {
@@ -418,7 +428,7 @@ namespace DrawnUi.Views
                 Height = (nuint)_canvasSize.Height,
                 PixelFormat = ColorPixelFormat,
                 Usage = MTLTextureUsage.RenderTarget | MTLTextureUsage.ShaderRead,
-                StorageMode = DeviceInfo.Current.DeviceType == DeviceType.Virtual
+                StorageMode = IsVirtualDevice
                     ? MTLStorageMode.Private
                     : MTLStorageMode.Shared,
                 SampleCount = 1 //required 1 for skiasharp

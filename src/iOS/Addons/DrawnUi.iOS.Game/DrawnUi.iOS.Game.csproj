@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>Game creation addon to DrawnUI for iOS</Title>
+        <PackageId>DrawnUi.iOS.Game</PackageId>
+        <Description>Base class for implementing a game with SkiaSharp in an iOS app without MAUI</Description>
+        <PackageTags>ios uikit drawnui skia skiasharp draw game</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <TargetFrameworks>net11.0-ios</TargetFrameworks>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <PackageIcon>icon128.png</PackageIcon>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;NET;DRAWNUI_NET</DefineConstants>
+        <!-- Same as DrawnUi.iOS: the net*-ios TFM must not read as the MAUI iOS head in shared code. -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <Target Name="DrawnUiStripMauiIosDefine" BeforeTargets="CoreCompile">
+        <PropertyGroup>
+            <DefineConstants>;$(DefineConstants);</DefineConstants>
+            <DefineConstants>$(DefineConstants.Replace(';IOS;', ';'))</DefineConstants>
+        </PropertyGroup>
+    </Target>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\..\icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.iOS\DrawnUi.iOS.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedGame\SharedGame.projitems" Label="Shared" />
+
+</Project>
