@@ -2138,6 +2138,15 @@ namespace DrawnUi.Draw
             return ret;
         }
 
+        /// <summary>
+        /// The move that brings the snap point to the closer of two item edges, 0 when it already stands on one:
+        /// a point on the edge between two items belongs to both.
+        /// </summary>
+        private static float MoveToNearestEdge(float point, float near, float far)
+        {
+            return point - near < far - point ? point - near : point - far;
+        }
+
         public virtual void Snap(float maxTimeSecs)
         {
             if (OrderedScrollTo.IsValid || IsSnapping)
@@ -2174,11 +2183,13 @@ namespace DrawnUi.Draw
                         {
                             if (TrackIndexPosition == RelativePositionType.Start)
                             {
-                                needMove = hit.Point.Y - hit.Area.Bottom;
+                                needMove = MoveToNearestEdge(hit.Point.Y, hit.Area.Top,
+                                    hit.Area.Bottom + (float)(layout.Spacing * layout.RenderingScale));
                             }
                             else if (TrackIndexPosition == RelativePositionType.End)
                             {
-                                needMove = -(hit.Area.Bottom - hit.Point.Y);
+                                needMove = MoveToNearestEdge(hit.Point.Y,
+                                    hit.Area.Top - (float)(layout.Spacing * layout.RenderingScale), hit.Area.Bottom);
                             }
                         }
 
@@ -2195,7 +2206,8 @@ namespace DrawnUi.Draw
                             _animatorFlingX.Stop();
                             _animatorFlingY.Stop();
 
-                            ScrollTo(ViewportOffsetX, ViewportOffsetY + needOffsetY / layout.RenderingScale,
+                            // Unmodified.Y already holds the current offset, so this is the final position
+                            ScrollTo(ViewportOffsetX, needOffsetY / layout.RenderingScale,
                                 AutoScrollingSpeedMs, true);
 
                             return;
@@ -2222,7 +2234,8 @@ namespace DrawnUi.Draw
                             }
                             else if (TrackIndexPosition == RelativePositionType.End)
                             {
-                                needMove = -(hit.Area.Right - hit.Point.X);
+                                needMove = MoveToNearestEdge(hit.Point.X,
+                                    hit.Area.Left - (float)(layout.Spacing * layout.RenderingScale), hit.Area.Right);
                                 //needOffsetX += needMove;
                             }
                         }
