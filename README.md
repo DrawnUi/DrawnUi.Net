@@ -121,6 +121,8 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaShell: tabs and toasts use your app's label font
   * SkiaShape with a path clips its children to the outline you see
   * Images: Source can change at any moment during a load, and pictures on screen stay there whatever the image cache limit
+  * Images in fast scrolling lists: pictures already on the device or in memory keep loading, only downloads wait
+  * Android: the image cache is sized to the phone's memory, `SkiaImageManager.CacheBudgetMb` sets your own limit
   * ImageComposite redraws changes in place after a scroll, and grids redraw only the cells that changed
   * Blazor: SkiaImage loads files your app saved (file:// sources)
 
