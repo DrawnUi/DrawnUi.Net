@@ -145,6 +145,16 @@ public sealed class AppMenuBar : SkiaShape
         KeyboardManager.KeyUp += OnKeyUp;
     }
 
+    /// <inheritdoc/>
+    protected override void OnLayoutReady()
+    {
+        base.OnLayoutReady();
+        if (Superview == null)
+            return;
+        Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
+        Superview.AccessibilityManager.FocusChanged += OnFocusMoved;
+    }
+
     public override void OnDisposing()
     {
         HelloHead.RouteChanged -= OnRouteChanged;
@@ -392,6 +402,9 @@ public sealed class AppMenuBar : SkiaShape
 
     private MenuNode TitleNode(int index) => index == Hamburger ? _hamburger : _titles[index];
 
+    /// <summary>Tab brought the keyboard to this title and no menu is open: it shows the selected look (menu titles draw no focus ring).</summary>
+    private bool HoldsKeyboard(MenuNode node) => _title < 0 && _open < 0 && ReferenceEquals(Superview?.KeyboardFocusNode, node);
+
     /// <summary>The selected look where the keyboard is and on the open menu's title, the lighter hover under the mouse.</summary>
     private void PaintBar()
     {
@@ -399,7 +412,7 @@ public sealed class AppMenuBar : SkiaShape
         foreach (var index in Enumerable.Range(0, _titles.Length).Append(Hamburger))
         {
             var node = TitleNode(index);
-            var strong = index == open || index == _title;
+            var strong = index == open || index == _title || HoldsKeyboard(node);
             var hover = !strong && !_keys && index == _hovered;
             node.BackgroundColor = strong ? Selected : hover ? Hover : Colors.Transparent;
             node.AccessibilityIsExpanded = index == open;
@@ -459,6 +472,8 @@ public sealed class AppMenuBar : SkiaShape
         if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && _onBar && !IsOpen
             && !DrawingRect.Contains(args.Event.Location.X, args.Event.Location.Y))
             LetGoOnPress();
+        else if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && !_onBar)
+            PaintBar(); // the press took the keyboard off a title Tab had brought it to
         return NotePointer(args);
     });
 
@@ -869,8 +884,6 @@ public sealed class AppMenuBar : SkiaShape
         _back = Superview.KeyboardFocusNode as SkiaControl;
         Superview.WindowActiveChanged -= OnWindowActiveChanged;
         Superview.WindowActiveChanged += OnWindowActiveChanged;
-        Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
-        Superview.AccessibilityManager.FocusChanged += OnFocusMoved;
     }
 
     // Tab (or a screen reader) moved the keyboard focus off the bar and its menus: the bar lets go and leaves the
@@ -878,7 +891,11 @@ public sealed class AppMenuBar : SkiaShape
     private void OnFocusMoved(ISkiaAccessibilityNode node)
     {
         if (!_onBar || node is not SkiaControl control || IsMenuNode(control))
+        {
+            PaintBar();
             return;
+        }
+
         _onBar = false;
         LeaveBar();
     }
@@ -916,10 +933,7 @@ public sealed class AppMenuBar : SkiaShape
     private void LeaveBar()
     {
         if (Superview != null)
-        {
             Superview.WindowActiveChanged -= OnWindowActiveChanged;
-            Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
-        }
         CloseMenu();
         _title = -1;
         _keys = false;

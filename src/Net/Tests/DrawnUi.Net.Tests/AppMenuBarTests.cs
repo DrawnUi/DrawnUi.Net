@@ -434,6 +434,36 @@ public class AppMenuBarTests
         Assert.Equal("", app.Lines);
     }
 
+    /// <summary>Tab onto a title or the hamburger shows where the keyboard is; Tab on, or a press on the page, clears it.</summary>
+    [Theory]
+    [InlineData(1000, "File")]
+    [InlineData(400, "Menu")]
+    public void Tab_onto_the_bar_lights_the_title(int width, string label)
+    {
+        using var app = new App(width);
+        var title = Find(app.Bar, c => c.AccessibilityLabel == label && c.AccessibilityRole == Aria.RoleMenuItem);
+        app.Shell.RootContent.AddSubView(new SkiaShape { WidthRequest = 100, HeightRequest = 60, AccessibilityRole = Aria.RoleButton, AccessibilityLabel = "Card", AccessibilityCanInteract = true });
+        app.Settle();
+        void TabTo()
+        {
+            for (var i = 0; i < 8 && !ReferenceEquals(app.Host.Canvas.KeyboardFocusNode, title); i++)
+                app.Press(InputKey.Tab);
+        }
+
+        TabTo();
+        Assert.Same(title, app.Host.Canvas.KeyboardFocusNode);
+        Assert.Equal(Color.Parse("#0D6EFD"), title.BackgroundColor);
+        app.Press(InputKey.Tab);
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, title.BackgroundColor);
+
+        TabTo();
+        Assert.Equal(Color.Parse("#0D6EFD"), title.BackgroundColor);
+        app.Host.Canvas.HandleDesktopPointerDown(width / 2, 500, width, 700); // the page
+        app.Host.Canvas.HandleDesktopPointerUp(width / 2, 500, width, 700);
+        app.Settle();
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, title.BackgroundColor);
+    }
+
     [Fact]
     public void A_line_the_mouse_lit_clears_when_the_mouse_leaves()
     {
