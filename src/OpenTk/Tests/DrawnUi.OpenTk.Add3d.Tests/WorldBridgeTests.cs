@@ -519,6 +519,68 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Near_shadow_maps_are_sharper_and_join_the_far_one_without_a_line()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+
+        // A thin rail over the ground, and a roof high up beside it, far outside of the near maps.
+        foreach (var shape in new[] { Mesh3D.Cuboid(200, .2f, 200), Mesh3D.Cuboid(.08f, .08f, 30), Mesh3D.Cuboid(200, .5f, 200) })
+            world.SetSurface(world.Add(shape, new(.95f), roughness: .9f), exposure: 1);
+        Matrix4x4[] at = [Matrix4x4.CreateTranslation(0, -.1f, 0), Matrix4x4.CreateTranslation(0, .3f, 0), Matrix4x4.CreateTranslation(0, -9, 0)];
+        world.SetLighting(Vector3.Normalize(new(-.8f, .6f, 0)), new(1.5f), new(.2f), new(.2f), Vector3.Zero, 512, 150);
+        var camera = new Camera3D(new(1.2f, 2, 6), new(0, 0, -4), 50, .1f, 500);
+        SKBitmap Draw()
+        {
+            var seen = new SKBitmap(160, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(world.Render(160, 128, camera, at, 1).ReadPixels(seen.Info, seen.GetPixels(), seen.RowBytes, 0, 0));
+            Assert.Equal(OpenTK.Graphics.OpenGL.ErrorCode.NoError, OpenTK.Graphics.OpenGL.GL.GetError());
+            return seen;
+        }
+
+        // The rail is white and unlit: the darkest pixel of a row is its shadow.
+        world.SetSurface(1, unlit: true, exposure: 1);
+        static int Darkest(SKBitmap b, int y) => Enumerable.Range(0, 160).Min(x => b.GetPixel(x, y).Green);
+
+        using var one = Draw();
+        world.SetNearShadows(8, 30);
+        using var three = Draw();
+        Assert.True(Darkest(three, 100) < Darkest(one, 100) - 25, $"{Darkest(one, 100)} {Darkest(three, 100)}");
+        Assert.True(world.Stats.ShadowBatches > 0);
+
+        // A frame later nothing has changed: every map is kept.
+        Draw().Dispose();
+        Assert.Equal(0ul, world.Stats.ShadowBatches);
+
+        // Under the high roof all maps give the same shade, also where one turns into the next.
+        at[1] = Matrix4x4.CreateTranslation(0, -9, 0);
+        at[2] = Matrix4x4.CreateTranslation(0, 40, 0);
+        using var shaded = Draw();
+        world.DisabledFeatures = WorldFeatures3D.NearShadows;
+        using var plain = Draw();
+        Assert.True(plain.Bytes.Zip(shaded.Bytes).All(p => Math.Abs(p.First - p.Second) <= 1));
+        Assert.True(plain.GetPixel(80, 100).Green < one.GetPixel(10, 100).Green - 40);
+
+        // Switched off it is the old picture to the byte.
+        at[1] = Matrix4x4.CreateTranslation(0, .3f, 0);
+        at[2] = Matrix4x4.CreateTranslation(0, -9, 0);
+        using var off = Draw();
+        Assert.Equal(one.Bytes, off.Bytes);
+        Assert.Throws<ArgumentException>(() => world.SetNearShadows(-1));
+    }
+
+    [Fact]
     public void Marks_lie_on_what_they_are_put_on_and_fade()
     {
         GLFWProvider.CheckForMainThread = false;

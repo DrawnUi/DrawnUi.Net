@@ -35,7 +35,8 @@ public enum WorldFeatures3D : uint
     SeaMirror = 1u << 18,
     AmbientOcclusion = 1u << 19,
     Hdr = 1u << 20,
-    All = (1u << 21) - 1
+    NearShadows = 1u << 21,
+    All = (1u << 22) - 1
 }
 
 /// <summary>Continuous pressure and recovery delays in milliseconds. Both must be finite and positive.</summary>
@@ -990,6 +991,23 @@ public sealed unsafe partial class World3DGl : IDisposable
         Check();
         if (dui_world_hdr_v1(_id, on ? 1u : 0u) == 0)
             throw new World3DDeviceException("World3D HDR update failed.");
+    }
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_near_shadows_v1(ulong id, float near, float middle);
+
+    /// <summary>One or two sharper shadow maps near the camera: the width of each in world units, 0 = none (default).
+    /// They follow the camera inside the shadow map of SetLighting, share its resolution and blend into it without a
+    /// line. About a quarter of the next one each: 12 and 50 in a map of 200. Set them in Build, before the shaders warm
+    /// up. Drawn with OpenGL and WebGL2; elsewhere the one map of SetLighting stays.</summary>
+    public void SetNearShadows(float near, float middle = 0)
+    {
+        Check();
+        if (!float.IsFinite(near) || !float.IsFinite(middle) || near < 0 || middle < 0)
+            throw new ArgumentException("Near shadow widths must be finite and 0 or more.");
+        if (dui_world_near_shadows_v1(_id, near, middle) == 0)
+            throw new World3DDeviceException("World3D near shadow update failed.");
     }
 
     public void SetPostProcessing(PostProcessing3D? settings)

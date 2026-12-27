@@ -262,6 +262,23 @@ world.SetPostProcessing(new(Bloom: .35f));
 - Cost in Full HD on an Intel Arc with bloom on: about 0.2 to 0.3 ms without MSAA, 1.1 to 1.5 ms with MSAA 4x. It takes twice the memory for the frame. Meant for High and Ultra on desktop.
 - Set it before the shaders warm up; `WorldFeatures3D` switches it at run time. OpenGL and WebGL2 draw it; Metal, Vulkan and graphics chips without float targets draw the scene without it.
 
+### Near shadows
+
+One shadow map over 200 m has texels of 10 cm. Two small ones in front of the camera make them a few millimeters.
+
+```csharp
+world.SetLighting(sun, radiance, sky, ground, clear, shadowSize: 2048, span: 200, center);
+world.SetNearShadows(near: 13, middle: 50);
+```
+
+- The numbers are widths in world units, 0 = no map. Give the nearest one what stands right in front of the camera, a car or a person (10 to 15), and each next one about four times as much. A width that is not smaller than the sun's own map is left out.
+- The near maps follow the camera by themselves and move by whole texels, so edges stay still while you drive. The map of `SetLighting` stays the far map, placed by the app; keep the camera inside it.
+- Each map fades into the next over its outer fifth, so there is no line where they meet. Shadows also start closer to what casts them, as the bias shrinks with the texels.
+- Tall things far up toward the sun keep their shadow in every map.
+- All maps have the resolution and the filter of the far one. A map whose casters, sun and place did not change is kept; while the camera moves the near ones are drawn every frame, with only the objects they reach.
+- Cost in Full HD with MSAA 4x and maps of 2048 on an Intel Arc: about 1 to 1.5 ms with a still camera, 2.1 to 2.8 ms while it moves (105 shadow draws more). Meant for High and Ultra on desktop.
+- Fog, light shafts and shaders of your own read the far map, as before. Set the widths before the shaders warm up; `WorldFeatures3D` switches them at run time. OpenGL and WebGL2 draw them; Metal and Vulkan keep the one map.
+
 ### Models read ahead and KTX2 maps
 
 `GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.
@@ -396,6 +413,7 @@ world.set_disabled_features(F::NONE);
 | `SEA_MIRROR` | `SeaMirror` | Horizontal mirror only. Selective planar, probes and screen reflections remain independent. |
 | `AMBIENT_OCCLUSION` | `AmbientOcclusion` | Shade in corners and under objects. |
 | `HDR` | `Hdr` | Light above white kept for bloom, lens blur and exposure. |
+| `NEAR_SHADOWS` | `NearShadows` | Sharper shadow maps near the camera. The far map stays. |
 
 Mask filters renderer work. App simulation, custom shader logic, handmade precipitation, LOD, visibility, shadows, camera settings and resolution remain app-controlled. Turning off wetness alone can still leave reflective receivers. For comparable measurements lock camera, traffic, time, internal dimensions and AA. Record frame times and pass counts. Enabling previously excluded effects may require shader compilation on first use.
 
@@ -415,4 +433,4 @@ view.DisabledFeatures = hidden
 world.set_disabled_features(if hidden { baseline | F::SEA_MIRROR } else { baseline });
 ```
 
-While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. Mask 524287 leaves ambient occlusion enabled. Mask 1048575 leaves the HDR frame enabled. All 21 bits total 2097151. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
+While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. Mask 524287 leaves ambient occlusion enabled. Mask 1048575 leaves the HDR frame enabled. Mask 2097151 leaves near shadow maps enabled. All 22 bits total 4194303. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
