@@ -12,9 +12,9 @@ public static class HelloHead
 {
     public const string Title = "DrawnUI for iOS";
 
-    public const string AccessibilityNote = "iOS head without MAUI: the drawn nodes are in the snapshot below; VoiceOver is not connected yet.";
+    public const string AccessibilityNote = "iOS head: VoiceOver reads every node (role, name, hint, value). Swipe walks the nodes, a double tap activates, swipe up / down adjusts a slider, three fingers page a scroll.";
 
-    public const string EditorNote = "The drawn editor shows its looks here; the iPhone keyboard is not connected yet.";
+    public const string EditorNote = "A focused drawn editor types through a hidden native text view, so the iPhone keyboard, input methods, dictation and autocorrection work.";
 
     /// <summary>The app shell, for pages built without one (ShapesPage's toast).</summary>
     public static SkiaShell Shell { get; private set; }

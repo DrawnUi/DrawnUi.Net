@@ -79,6 +79,9 @@
     <!-- files shared with the MAUI iOS head -->
     <ItemGroup>
         <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\Handlers\SKMetalViewRetained.Apple.cs" Link="SharedApple\SKMetalViewRetained.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\DrawnView.Accessibility.Apple.cs" Link="SharedApple\DrawnView.Accessibility.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\SkiaEditor.Apple.cs" Link="SharedApple\SkiaEditor.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Super.Keyboard.Maui.cs" Link="SharedApple\Super.Keyboard.Maui.cs" />
     </ItemGroup>
 
     <!-- files shared with the WPF head: app files by relative path, touch with one id per finger -->

@@ -25,6 +25,8 @@ public partial class Super
             UIApplication.SharedApplication.OpenUrl(url, new UIApplicationOpenUrlOptions(), null));
     }
 
+    internal static void StartKeyboardTracking() => TrackKeyboard();
+
     // The hosting DrawnUiView draws every frame itself on its display link, so its Metal view never runs a clock of its own.
     internal static void RegisterMetalView(SKMetalViewRetained view)
     {

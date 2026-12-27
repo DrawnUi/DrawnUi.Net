@@ -39,7 +39,7 @@ public partial class Super
     }
 #endif
 
-#if IOS
+#if IOS || DRAWNUI_IOS
     static Foundation.NSObject _keyboardFrameObserver, _keyboardHideObserver;
 
     /// <summary>

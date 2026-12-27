@@ -82,6 +82,7 @@ public class DrawnUiView : UIView
             OnDraw = DrawFrame,
         };
         AddSubview(_gpuView);
+        Canvas.AttachHost(this);
         Canvas.ConnectDesktopDrawable(_gpuView);
         Canvas.FrameRequested += OnFrameRequested;
     }
@@ -99,6 +100,7 @@ public class DrawnUiView : UIView
         Super.Services ??= new AppPackageServices(NSBundle.MainBundle.BundlePath);
         Super.SetClipboardText ??= text => MainThread.BeginInvokeOnMainThread(() => UIPasteboard.General.String = text);
         Super.Init();
+        Super.StartKeyboardTracking();
         Super.Screen.Density = UIScreen.MainScreen.Scale;
         Super.Screen.WidthDip = UIScreen.MainScreen.Bounds.Width;
         Super.Screen.HeightDip = UIScreen.MainScreen.Bounds.Height;
@@ -254,6 +256,7 @@ public class DrawnUiView : UIView
             _displayLink?.Invalidate();
             _displayLink = null;
             Canvas.FrameRequested -= OnFrameRequested;
+            Canvas.DetachHost();
             Canvas.DisconnectedHandler();
             Canvas.Dispose();
             _gpuView.RemoveFromSuperview();

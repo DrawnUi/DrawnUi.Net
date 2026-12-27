@@ -141,6 +141,12 @@ namespace DrawnUi.Views
                 var r = view.ConvertRectToView(view.Bounds, null);
                 return (double)(r.Y + r.Height);
             }
+#elif DRAWNUI_IOS
+            if (NativeHost is { Window: not null } host)
+            {
+                var r = host.ConvertRectToView(host.Bounds, null);
+                return (double)(r.Y + r.Height);
+            }
 #endif
             return double.NaN;
         }
