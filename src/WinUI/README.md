@@ -97,7 +97,7 @@ An app without a package (`WindowsPackageType` = `None`) runs from a plain exe; 
 - Data comes through `x:Bind`, one-time or `Mode=OneWay`; events take a handler or an `x:Bind` method. For a value
   that goes both ways, handle the control's changed event.
 - `CellTemplate` makes list cells from a class: written in C#, or with a `.xaml` file of its own (`x:Class`, root
-  `SkiaDynamicDrawnCell`) that fills itself in `SetContent`.
+  `SkiaDynamicDrawnCell`) that fills itself in `SetContent`. `x:Bind` is for pages, not for cells.
 - Grid cells: `draw:Grid.Column="1"`, `draw:Grid.Row="1"` inside a `draw:SkiaGrid`.
 - Properties of type `float`, such as a gradient's `EndXRatio`: `EndXRatio="{drawn:Single Value=1}"`.
 - Colors can be shared as resources: `<dui:Color x:Key="Accent">#FFC107</dui:Color>` with `xmlns:dui="using:DrawnUi"`, used
