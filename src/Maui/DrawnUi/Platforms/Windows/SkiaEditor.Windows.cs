@@ -215,7 +215,12 @@ namespace DrawnUi.Draw
 
             layout.Children.Add(_hiddenTextBox);
 
-            // laid out off screen, moved to the caret by its transform (UpdateNativePosition)
+            LayoutTextBox();
+        }
+
+        /// <summary>Lays the box out off screen; its transform moves it to the caret (<see cref="UpdateNativePosition"/>).</summary>
+        private void LayoutTextBox()
+        {
             _hiddenTextBox.Measure(new Windows.Foundation.Size(1, 1));
             _hiddenTextBox.Arrange(new Windows.Foundation.Rect(-10, -10, 1, 1));
         }
@@ -390,6 +395,14 @@ namespace DrawnUi.Draw
         {
             //Debug.WriteLine($"[SkiaEditor] TextChanged updatingText={_updatingText} newText='{_hiddenTextBox?.Text}'");
             _nativeTextTaken = _hiddenTextBox.Text;
+
+#if !WINUI
+
+            // MAUI's panel lays out only MAUI's views: with the line of the text before this change, End stopped short
+            LayoutTextBox();
+
+#endif
+
             if (!_updatingText)
             {
                 _updatingText = true;
