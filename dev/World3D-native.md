@@ -198,6 +198,10 @@ world.AddParticles(wheel, new ParticleSystem3D(100, Vector3.Zero, new(0, .45f, .
 
 First frame top left, row by row, each blending into the next. The color of the emitter multiplies the picture. `Frames`, `Loops`, `RandomStart`, `Rotation` and `Spin` (degrees, random either way), `FadeIn` and `FadeOut` (shares of the life). Use images with straight alpha. Leave `DepthFade` at 0 on phones.
 
+`WorldSpace = true`: particles stay where they were born while the emitter drives on (tire smoke, dust, exhaust). The opacity of `SetParticleState` is then the strength of what is born now: at 0 the emitter stops and what is in the air lives on. Call it every frame, also at 0, so a respawn is told from fast driving; a respawn leaves no line of smoke. The acceleration runs along the world's axes.
+
+`Lit`, 0 to 1: how much of the light of the scene the particles take (sky, sun, point and spot lights in reach), brighter on the side of the light. Set `Exposure` to the exposure of the ground. Flames stay at 0. Shadows are not read.
+
 ### Models read ahead and KTX2 maps
 
 `GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.

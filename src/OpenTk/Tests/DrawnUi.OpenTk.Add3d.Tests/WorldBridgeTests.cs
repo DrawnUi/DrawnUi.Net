@@ -376,6 +376,101 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Particles_stay_in_the_world_and_take_the_light()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+
+        // One white particle over the whole picture, and what lights it.
+        SKColor[] Draw(float lit, Action<World3DGl> light, float exposure = 0)
+        {
+            using var white = new SKBitmap(4, 4, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+            white.Erase(SKColors.White);
+            using var png = white.Encode(SKEncodedImageFormat.Png, 100);
+            using var world = new World3DGl(gr);
+            world.Add(Mesh3D.Sphere(.01f), Vector3.One);
+            var sheet = new ParticleSheet3D(world.AddPicture(png.ToArray()), 1, 1) { FadeIn = 0, FadeOut = 0 };
+            light(world);
+            int emitter = world.AddParticles(Vector3.Zero, new(1, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, 1, 2, 2, Vector4.One)
+            {
+                Sheet = sheet,
+                Lit = lit,
+                Exposure = exposure,
+            });
+            world.SetParticleState(emitter, Vector3.Zero, .5f);
+            var image = world.Render(64, 64, new Camera3D(new(0, 0, 3), Vector3.Zero, 30, .05f, 100), [Matrix4x4.CreateTranslation(0, 0, -50)], 1, true, false);
+            using var bitmap = new SKBitmap(64, 64, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return [bitmap.GetPixel(32, 32), bitmap.GetPixel(4, 32), bitmap.GetPixel(60, 32), bitmap.GetPixel(32, 4), bitmap.GetPixel(32, 60)];
+        }
+
+        static int Display(double linear) => (int)Math.Round(255 * Math.Pow(Math.Clamp(linear, 0, 1), 1 / 2.2));
+        // Worked out at the corners, so the middle is a little off.
+        static void Near(int expected, byte value) => Assert.True(Math.Abs(expected - value) < 12, $"{value}, expected {expected}");
+
+        // Off, the light changes nothing.
+        void Dusk(World3DGl w) => w.SetLighting(Vector3.UnitX, new(.4f, .4f, .4f), new(.2f, .2f, .2f), new(.05f, .05f, .05f), Vector3.Zero, 0, 0, Vector3.Zero);
+        Assert.All(Draw(0, Dusk), c => Assert.Equal(SKColors.White, c));
+
+        // The middle: mean fill and half the sun. Brighter to the sun, and to the sky above.
+        var dusk = Draw(1, Dusk);
+        Near(Display(.125 + .2), dusk[0].Red);
+        Assert.True(dusk[2].Red > dusk[0].Red + 15 && dusk[1].Red < dusk[0].Red - 15, string.Join(" ", dusk));
+        Assert.True(dusk[3].Red > dusk[4].Red + 4, string.Join(" ", dusk));
+        Near((255 + dusk[0].Red) / 2, Draw(.5f, Dusk)[0].Red);
+
+        // Exposure tones it down as it does the ground.
+        double c = .325 * 2;
+        Near(Display(c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14)), Draw(1, Dusk, 2)[0].Red);
+
+        // Night, a red lamp on the left, then a spot that shines past the particle.
+        void Night(World3DGl w) => w.SetLighting(Vector3.UnitY, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, 0, 0, Vector3.Zero);
+        Assert.Equal(0, Draw(1, Night)[0].Red);
+        var lamp = Draw(1, w => { Night(w); w.SetPointLights([new PointLight3D(new(-2, 0, 0), Vector3.UnitX, 1, 8)]); });
+        Assert.True(lamp[1].Red > lamp[2].Red + 15 && lamp[0].Red > 60 && lamp[0].Green == 0, string.Join(" ", lamp));
+
+        int Spot(Vector3 to) => Draw(1, w => { Night(w); w.SetSpotLights([new SpotLight3D(new(0, 0, 2), to, Vector3.One, 1, 8, 10, 20)]); })[0].Red;
+        Assert.True(Spot(-Vector3.UnitZ) > 100 && Spot(Vector3.UnitX) == 0, $"{Spot(-Vector3.UnitZ)} {Spot(Vector3.UnitX)}");
+
+        // An emitter that drives to the right: what it left behind stays, it does not follow.
+        using var road = new World3DGl(gr);
+        road.Add(Mesh3D.Sphere(.01f), Vector3.One);
+        Night(road);
+        int smoke = road.AddParticles(Vector3.Zero, new(60, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, 1, .1f, .1f, Vector4.One) { WorldSpace = true });
+        using var picture = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+
+        // Columns with smoke in them.
+        int[] Columns(float x, float time, float opacity)
+        {
+            road.SetParticleState(smoke, new(x, 0, 0), time, opacity);
+            var image = road.Render(128, 128, new Camera3D(new(0, 0, 4), Vector3.Zero, 30, .05f, 100), [Matrix4x4.CreateTranslation(0, 0, -50)], time, true, false);
+            Assert.True(image.ReadPixels(picture.Info, picture.GetPixels(), picture.RowBytes, 0, 0));
+            return Enumerable.Range(0, 128).Where(i => Enumerable.Range(56, 16).Any(j => picture.GetPixel(i, j).Red > 20)).ToArray();
+        }
+
+        Assert.Empty(Columns(-.8f, 1, 1));
+        int[] seen = [];
+        for (int i = 1; i <= 30; i++)
+            seen = Columns(-.8f + i * .02f, 1 + i / 60f, 1);
+        // From -0.8 to -0.2 of 1.07 either way.
+        Assert.True(seen[0] is > 8 and < 26 && seen[^1] is > 48 and < 62 && seen.Length > 30, string.Join(" ", seen));
+        // A respawn on the right, switched off: no line to it, the old smoke stays.
+        var after = Columns(.8f, 1 + 31 / 60f, 0);
+        Assert.True(Math.Abs(after[0] - seen[0]) < 4 && after[^1] < seen[^1] + 3, string.Join(" ", after));
+        Assert.Empty(Columns(.8f, 2.6f, 0));
+    }
+
+    [Fact]
     public void Picture_particles_play_their_sheet_and_take_the_tint()
     {
         GLFWProvider.CheckForMainThread = false;

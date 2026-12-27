@@ -129,6 +129,24 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
 
     /// <summary>Pictures in place of soft round dots.</summary>
     public ParticleSheet3D? Sheet { get; init; }
+
+    /// <summary>
+    /// Particles stay where they were born while the emitter moves on: tire smoke, dust, exhaust. Between two frames
+    /// births are spread along the way of the emitter; a sudden jump (a respawn) leaves no line. The acceleration is
+    /// along the world's axes, and the opacity of <see cref="World3DGl.SetParticleState"/> is the strength of what is
+    /// born from now on: at 0 the emitter stops and what is in the air lives on. The air is empty at the start.
+    /// </summary>
+    public bool WorldSpace { get; init; }
+
+    /// <summary>
+    /// How much of the scene's light the particles take, 0 to 1: the fill of the sky, the sun and the point and spot
+    /// lights in reach, as on a soft ball, brighter on the side of the light. Shadows are not read.
+    /// 0 (the default) = the plain color, for flames and sparks.
+    /// </summary>
+    public float Lit { get; init; }
+
+    /// <summary>Tone mapping of lit particles, as the exposure of <see cref="World3DGl.SetSurface"/>: take the value of the ground.</summary>
+    public float Exposure { get; init; }
 }
 
 /// <summary>Two-sided luminous rectangle seen only in reflections. HalfU and HalfV run from center to edge midpoints,
@@ -754,6 +772,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     {
         CheckLive();
         CheckUnits(p.DepthFade,nameof(p));
+        CheckUnits(p.Exposure,nameof(p));
+        if(!(p.Lit is >=0 and <=1))throw new ArgumentOutOfRangeException(nameof(p),"Lit goes from 0 to 1.");
         if(p.Sheet is {} given)CheckSheet(given);
         var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
         float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
@@ -763,10 +783,21 @@ public sealed unsafe partial class World3DGl : IDisposable
         if(handle==0)throw new ArgumentException("Invalid particle settings.");
         if(p.Sheet is {} sheet)SetParticleSheet((int)handle-1,sheet);
         if(p.DepthFade>0)SetParticleDepthFade((int)handle-1,p.DepthFade);
+        if(p.WorldSpace || p.Lit>0)SetParticleSpace((int)handle-1,p);
         return (int)handle-1;
     }
 
-    /// <summary>Use simulation time to freeze during pause. Negative time follows renderer clock.</summary>
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_particle_space_v1(ulong id,uint index,float* values);
+
+    void SetParticleSpace(int index,in ParticleSystem3D p)
+    {
+        float* values=stackalloc float[]{p.WorldSpace?1:0,p.Lit,p.Exposure};
+        if(dui_world_particle_space_v1(_id,(uint)index,values)==0)throw new ArgumentException("Invalid particle settings.");
+    }
+
+    /// <summary>Use simulation time to freeze during pause. Negative time follows renderer clock.
+    /// With <see cref="ParticleSystem3D.WorldSpace"/> the opacity counts for particles born from now on.</summary>
     public void SetParticleState(int index,Vector3 origin,float seconds,float opacity=1)
     {
         Check();
