@@ -652,7 +652,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// </summary>
     public void SetSpotLights(ReadOnlySpan<SpotLight3D> lights)
     {
-        CheckLive();
+        Check();
         if (lights.IsEmpty && !_spots || IsMissing(nameof(SetSpotLights)))
             return;
         try
@@ -673,7 +673,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// </summary>
     public void SetDepthFade(int index, float units)
     {
-        CheckLive();
+        Check();
         if (index < 0 || index >= Count) throw new ArgumentOutOfRangeException(nameof(index));
         CheckUnits(units, nameof(units));
         if (IsMissing(nameof(SetDepthFade))) return;
@@ -691,7 +691,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// </summary>
     public void SetParticleDepthFade(int index, float units)
     {
-        CheckLive();
+        Check();
         if (index < 0) throw new ArgumentOutOfRangeException(nameof(index));
         CheckUnits(units, nameof(units));
         if (IsMissing(nameof(ParticleSystem3D.DepthFade))) return;
