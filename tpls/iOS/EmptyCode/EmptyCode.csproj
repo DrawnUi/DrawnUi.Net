@@ -19,12 +19,13 @@
         <PackageReference Include="DrawnUi.iOS" Version="1.11.0.15" />
     </ItemGroup>
 
-    <!-- files the drawn UI reads, at the top of the app bundle and addressed by bare file name ("drawnui.svg") -->
+    <!-- .NET for iOS already includes everything under Resources: Update puts these files at the top of the app bundle,
+         addressed by bare file name ("drawnui.svg") -->
     <ItemGroup>
-        <BundleResource Include="Resources\Fonts\OpenSans-Regular.ttf" LogicalName="OpenSans-Regular.ttf" />
-        <BundleResource Include="Resources\Fonts\OpenSans-Semibold.ttf" LogicalName="OpenSans-Semibold.ttf" />
-        <BundleResource Include="Resources\Raw\dotnetbotcar.png" LogicalName="dotnetbotcar.png" />
-        <BundleResource Include="Resources\Raw\drawnui.svg" LogicalName="drawnui.svg" />
+        <BundleResource Update="Resources\Fonts\OpenSans-Regular.ttf" LogicalName="OpenSans-Regular.ttf" />
+        <BundleResource Update="Resources\Fonts\OpenSans-Semibold.ttf" LogicalName="OpenSans-Semibold.ttf" />
+        <BundleResource Update="Resources\Raw\dotnetbotcar.png" LogicalName="dotnetbotcar.png" />
+        <BundleResource Update="Resources\Raw\drawnui.svg" LogicalName="drawnui.svg" />
     </ItemGroup>
 
 </Project>

@@ -49,16 +49,16 @@ public partial class KeyboardManager
         case 2080: return InputKey.ArrowLeft;
         case 2081: return InputKey.ArrowDown;
         case 2082: return InputKey.ArrowUp;
-        case 2030: return InputKey.Digit0;
-        case 2031: return InputKey.Digit1;
-        case 2032: return InputKey.Digit2;
-        case 2033: return InputKey.Digit3;
-        case 2034: return InputKey.Digit4;
-        case 2035: return InputKey.Digit5;
-        case 2036: return InputKey.Digit6;
-        case 2037: return InputKey.Digit7;
-        case 2038: return InputKey.Digit8;
-        case 2039: return InputKey.Digit9;
+        case 2030: return InputKey.Digit1;
+        case 2031: return InputKey.Digit2;
+        case 2032: return InputKey.Digit3;
+        case 2033: return InputKey.Digit4;
+        case 2034: return InputKey.Digit5;
+        case 2035: return InputKey.Digit6;
+        case 2036: return InputKey.Digit7;
+        case 2037: return InputKey.Digit8;
+        case 2038: return InputKey.Digit9;
+        case 2039: return InputKey.Digit0;
 
         case 2004: return InputKey.KeyA;
         case 2005: return InputKey.KeyB;
