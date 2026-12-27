@@ -168,6 +168,107 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Imported_copies_animate_on_their_own_and_take_material_changes()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(128, 128),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        world.SetLighting(new(.4f, 1, .4f), new(1), new(.3f), new(.1f), new(.02f));
+        var models = world.ImportGlbCopies(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures/dragon.glb")), 2);
+        var transforms = new Matrix4x4[world.Count];
+        world.InitializeTransforms(transforms);
+        var (min, max) = models[0].Bounds;
+        var size = (max - min).Length();
+        transforms[models[0].Root] = Matrix4x4.CreateTranslation(-size * .4f, 0, 0);
+        transforms[models[1].Root] = Matrix4x4.CreateTranslation(size * .4f, 0, 0);
+        var middle = (min + max) / 2;
+        var camera = new Camera3D(middle + new Vector3(0, 0, size * 1.6f), middle, 50, .05f, 100);
+
+        // The left half shows the first copy, the right half the second.
+        (byte[] Left, byte[] Right) Read()
+        {
+            var image = world.Render(256, 128, camera, transforms, 1, true, false);
+            byte[] Half(int x)
+            {
+                using var bitmap = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Opaque);
+                Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, x, 0));
+                return bitmap.Bytes;
+            }
+
+            return (Half(0), Half(128));
+        }
+
+        Read();
+        var rest = Read();
+        Assert.True(models[0].Clips.Count > 4 && models[0].Clips.All(c => c.Seconds > 0));
+        var player = models[0].Animator!;
+        var idle = player.Clip("CharacterArmature|Flying_Idle")!.Value;
+        Assert.Null(player.Clip("nothing"));
+        Assert.Null(player.Playing);
+
+        player.SetCrossfade(0);
+        player.Play(idle);
+        world.AdvanceAnimations(.3f);
+        var flying = Read();
+        Assert.Equal((idle, .3f), player.Playing);
+        Assert.True(player.IsPlaying);
+        Assert.False(rest.Left.SequenceEqual(flying.Left));
+        Assert.True(rest.Right.SequenceEqual(flying.Right));
+        Assert.True(flying.Left.SequenceEqual(Read().Left), "the pose holds without AdvanceAnimations");
+
+        // The same clip at the same time looks the same in the frame after a jump, paused too.
+        player.SetTime(1);
+        Assert.False(flying.Left.SequenceEqual(Read().Left));
+        player.IsPlaying = false;
+        player.SetTime(.3f);
+        world.AdvanceAnimations(5);
+        Assert.True(flying.Left.SequenceEqual(Read().Left));
+
+        player.IsPlaying = true;
+        player.Speed = 2;
+        Assert.Equal(2, player.Speed);
+        player.PlayOnce(0);
+        world.AdvanceAnimations(100);
+        Assert.Equal(0, player.TakeEnded());
+        Assert.Null(player.TakeEnded());
+        player.Stop();
+        Assert.True(rest.Left.SequenceEqual(Read().Left), "stopped: Transforms place the nodes again");
+
+        // Both copies share the paint; null keeps what is not named.
+        var part = models[0].Parts.First(p => p.MaterialId != null);
+        Assert.Equal(part.MaterialId, models[1].Parts[part.Index - models[0].Parts[0].Index].MaterialId);
+        foreach (var p in models[0].Parts.Where(p => p.MaterialId != null))
+            world.SetMaterial(p.Index, new Vector4(0, 0, 1, 1));
+
+        var painted = Read();
+        Assert.False(rest.Left.SequenceEqual(painted.Left));
+        Assert.False(rest.Right.SequenceEqual(painted.Right));
+
+        // A detached part stays where it was.
+        var child = models[1].Parts[0].Index;
+        var place = world.WorldTransform(child);
+        transforms[child] = world.Detach(child);
+        Assert.Equal(place, transforms[child]);
+        Read();
+        Assert.Equal(place, world.WorldTransform(child));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => player.Play(models[0].Clips.Count));
+        Assert.Throws<ArgumentOutOfRangeException>(() => player.SetTime(float.NaN));
+        Assert.Throws<ArgumentException>(() => world.SetMaterial(models[0].Root, Vector4.One));
+        Assert.Throws<InvalidDataException>(() => world.ImportGlb("glTF not a model"u8));
+    }
+
+    [Fact]
     public void World_draws_instanced_bezel_and_survives_resize()
     {
         GLFWProvider.CheckForMainThread = false;
