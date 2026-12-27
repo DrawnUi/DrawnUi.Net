@@ -376,6 +376,82 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Marks_lie_on_what_they_are_put_on_and_fade()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+
+        // From above: a gray floor, a box in the middle, and marks for each. Red left half, green right half.
+        int floor = world.Add(Mesh3D.Cuboid(8, .2f, 8), new(.2f), roughness: .9f);
+        int box = world.Add(Mesh3D.Cuboid(1, 1, 1), new(.2f), roughness: .9f);
+        int road = world.AddMarks(200), dirt = world.AddMarks(50);
+        world.SetParent(dirt, box);
+        using var picture = new SKBitmap(16, 16, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++)
+                picture.SetPixel(x, y, x < 8 ? SKColors.Red : SKColors.Lime);
+        using var png = picture.Encode(SKEncodedImageFormat.Png, 100);
+        foreach (int marks in new[] { road, dirt })
+        {
+            world.SetMapFile(marks, World3DGl.Map.Base, png.ToArray());
+            world.SetSurface(marks);
+        }
+
+        world.SetLighting(Vector3.UnitY, new(.5f), new(.5f), new(.5f), Vector3.Zero, 512, 12);
+        Matrix4x4[] at = [Matrix4x4.CreateTranslation(0, -.1f, 0), Matrix4x4.CreateTranslation(0, .5f, 0), Matrix4x4.Identity, Matrix4x4.Identity];
+        var camera = new Camera3D(new(0, 12, .01f), Vector3.Zero, 30, .1f, 100);
+        using var seen = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+        void Draw()
+        {
+            var image = world.Render(128, 128, camera, at, 1, true, false);
+            Assert.True(image.ReadPixels(seen.Info, seen.GetPixels(), seen.RowBytes, 0, 0));
+        }
+
+        SKColor At(float x, float z) => seen.GetPixel((int)(64 + x * 19.9f), (int)(64 + z * 19.9f));
+        static bool Red(SKColor c) => c.Red > 200 && c.Green < 60;
+        static bool Green(SKColor c) => c.Green > 200 && c.Red < 60;
+        static bool Clean(SKColor c) => Math.Abs(c.Red - c.Green) < 4 && c.Red is > 60 and < 180;
+
+        // Placed before the first frame, on objects that get their place with it.
+        int mark = world.PlaceMark(road, new(Vector3.Zero, -Vector3.UnitY, -Vector3.UnitZ, 4, 2), floor);
+        Draw();
+        Assert.True(Red(At(-1.5f, 0)) && Green(At(1.5f, 0)), $"{At(-1.5f, 0)} {At(1.5f, 0)}");
+        Assert.True(Clean(At(0, 0)), "the box stays clean");
+        Assert.True(world.Stats.ShadowBatches == 2, $"marks cast no shadow: {world.Stats}");
+        Assert.True(Clean(At(-1.5f, 1.4f)) && Clean(At(2.4f, 0)), "outside its size");
+
+        // Half strength, then on the box, which carries its dirt away.
+        Assert.True(world.SetMarkOpacity(road, mark, .5f));
+        int spot = world.PlaceMark(dirt, new(new(0, 1, 0), -Vector3.UnitY, -Vector3.UnitZ, 3, 3, .5f), box);
+        Draw();
+        Assert.True(At(-1.5f, 0).Green > 60 && At(-1.5f, 0).Red > At(-1.5f, 0).Green + 60, $"{At(-1.5f, 0)}");
+        Assert.True(Red(At(-.3f, 0)) && Green(At(.3f, 0)), $"{At(-.3f, 0)} {At(.3f, 0)}");
+        at[1] = Matrix4x4.CreateTranslation(0, .5f, 2.4f);
+        Draw();
+        Assert.True(Red(At(-.3f, 2.5f)) && Green(At(.3f, 2.5f)));
+
+        // Removed, off, and wrong ones.
+        Assert.True(world.RemoveMark(dirt, spot) && !world.RemoveMark(dirt, spot));
+        world.ClearMarks(road);
+        Draw();
+        Assert.True(Clean(At(-1.5f, 0)) && Clean(At(-.3f, 2.5f)));
+        Assert.Throws<ArgumentException>(() => world.PlaceMark(road, new(Vector3.Zero, Vector3.Zero, Vector3.UnitZ, 1, 1), floor));
+        Assert.Throws<ArgumentException>(() => world.PlaceMark(road, new(Vector3.Zero, Vector3.UnitY, Vector3.UnitZ, 1, 1)));
+        Assert.Throws<ArgumentException>(() => world.PlaceMark(floor, new(Vector3.Zero, -Vector3.UnitY, Vector3.UnitZ, 1, 1), floor));
+    }
+
+    [Fact]
     public void Particles_stay_in_the_world_and_take_the_light()
     {
         GLFWProvider.CheckForMainThread = false;

@@ -202,6 +202,29 @@ First frame top left, row by row, each blending into the next. The color of the 
 
 `Lit`, 0 to 1: how much of the light of the scene the particles take (sky, sun, point and spot lights in reach), brighter on the side of the light. Set `Exposure` to the exposure of the ground. Flames stay at 0. Shadows are not read.
 
+### Projected marks
+
+Dirt, cracks, paint and grime on surfaces that are already there. A mark follows curved ground exactly and lies only on the objects you name: a mark on the road leaves the cars on it clean.
+
+```csharp
+// In Build: room for the marks of one material, 4000 triangles in all, one draw and one transform (identity).
+int marks = world.AddMarks(4000);
+world.SetMapFile(marks, World3DGl.Map.Base, marksPng, repeat: false);
+world.SetSurface(marks, exposure: 1f);
+
+// Any time later, on the render thread:
+int crack = world.PlaceMark(marks, new Mark3D(point, -Vector3.UnitY, -Vector3.UnitZ, Width: 2, Height: 2)
+{
+    Cell = new(.5f, 0, .5f, .5f),
+}, road);
+world.SetMarkOpacity(marks, crack, .5f);
+world.RemoveMark(marks, crack);
+```
+
+Position is the middle of the box, `Direction` points into the surface, `Up` where the top of the picture points, `Depth` how far the box reaches along `Direction`. `Cell` takes a part of the picture (left, top, width, height as shares), so one picture holds many kinds of marks. Use straight alpha with transparent edges; `Color` multiplies it and its alpha is the strength.
+
+Dirt on a car: a second `AddMarks`, `SetParent(dirt, body)`, and `PlaceMark(dirt, ..., body)`. The mark is cut where the objects stand at the next frame, then travels with its parent. Receivers are opaque meshes without a skeleton. A mark that reaches no surface shows nothing. When the room is used up the oldest marks go, an eighth of the room at a time; finer ground needs more room. No depth is read and no pass is added.
+
 ### Models read ahead and KTX2 maps
 
 `GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.
