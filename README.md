@@ -110,7 +110,21 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.13
+## What's New 1.11.0.14
+
+  * SkiaPicker opens its list on WPF, OpenTK and pure WebAssembly
+  * SkiaRadioButton: TextColor sets the caption color
+  * SkiaWheelPicker follows VisibleItems and TextSelectedColor, SkiaSpinner shows its slices in both directions, SkiaTabsSelector selects its last tab for an index past the end
+  * Scroll bar with AutoHide = false shows from the start and keeps the colors you give it
+  * Long lists: keyboard focus stays with its item while you scroll, and Tab continues from rows on screen
+  * Lists: a new ItemTemplate updates the rows of a list on screen
+  * SkiaShell: tabs and toasts use your app's label font
+  * SkiaShape with a path clips its children to the outline you see
+  * Images: Source can change at any moment during a load, and pictures on screen stay there whatever the image cache limit
+  * ImageComposite redraws changes in place after a scroll, and grids redraw only the cells that changed
+  * Blazor: SkiaImage loads files your app saved (file:// sources)
+
+### 1.11.0.13
 
   * Mac Catalyst: UseDrawnUi() works without startup settings
   * Content replaced on a still canvas shows at once
