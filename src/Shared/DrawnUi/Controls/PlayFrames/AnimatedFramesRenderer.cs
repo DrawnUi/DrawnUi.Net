@@ -23,6 +23,9 @@
             get => (_wasLayout || IsStandalone) && CheckCanStartAnimator();
         }
 
+        /// <summary>
+        /// Reports whether the animation is playing.
+        /// </summary>
         public bool IsPlaying
         {
             get
@@ -426,6 +429,9 @@
             typeof(AnimatedFramesRenderer),
             true, propertyChanged: AutoPlayNeedChange);
 
+        /// <summary>
+        /// Starts playback when the animation is ready. Default is true.
+        /// </summary>
         public bool AutoPlay
         {
             get => (bool)GetValue(AutoPlayProperty);

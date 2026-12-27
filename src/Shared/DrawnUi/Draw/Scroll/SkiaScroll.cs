@@ -2,6 +2,9 @@ using DrawnUi.Infrastructure.Helpers;
 
 namespace DrawnUi.Draw
 {
+    /// <summary>
+    /// Moves content through a viewport. Put several controls inside a single layout and assign it to Content.
+    /// </summary>
     [ContentProperty("Content")]
     public partial class SkiaScroll : SkiaControl, ISkiaGestureListener, IDefinesViewport, IWithContent
     {
@@ -4249,6 +4252,9 @@ namespace DrawnUi.Draw
             }
         }
 
+        /// <summary>
+        /// Holds the control that scrolls. Use a layout to group several controls.
+        /// </summary>
         public SkiaControl Content
         {
             get { return (SkiaControl)GetValue(ContentProperty); }
@@ -4261,7 +4267,7 @@ namespace DrawnUi.Draw
             propertyChanged: NeedDraw);
 
         /// <summary>
-        /// <summary>Gets or sets the scrolling direction of the ScrollView. This is a bindable property.</summary>
+        /// Selects the direction in which the content scrolls. Default is Vertical.
         /// </summary>
         public ScrollOrientation Orientation
         {

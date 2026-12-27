@@ -3,6 +3,9 @@
 
 namespace DrawnUi.Draw;
 
+/// <summary>
+/// Displays an image from a file or URL. Use Aspect to choose how the picture fits its bounds.
+/// </summary>
 [DebuggerDisplay("{DrawingRect.Width}x{DrawingRect.Height} {Source} {Tag}")]
 public class SkiaImage : SkiaControl
 {
@@ -213,7 +216,7 @@ public class SkiaImage : SkiaControl
         propertyChanged: NeedInvalidateMeasure);
 
     /// <summary>
-    /// Apspect to render image with, default is AspectCover. 
+    /// Controls how the image fits its bounds. The default, AspectCover, fills the area and crops excess edges.
     /// </summary>
     public TransformAspect Aspect
     {
@@ -284,6 +287,9 @@ public class SkiaImage : SkiaControl
 
     [System.ComponentModel.TypeConverter(typeof(FrameworkImageSourceConverter))]
     //[System.ComponentModel.TypeConverter(typeof(ImageSourceConverter))]
+    /// <summary>
+    /// Identifies the image to load, such as a bundled file or a URL.
+    /// </summary>
     public ImageSource Source
     {
         get { return (ImageSource)GetValue(SourceProperty); }
@@ -525,6 +531,9 @@ public class SkiaImage : SkiaControl
 
     private bool _IsLoading;
 
+    /// <summary>
+    /// True while the picture is loading.
+    /// </summary>
     public bool IsLoading
     {
         get { return _IsLoading; }
@@ -1368,6 +1377,9 @@ public class SkiaImage : SkiaControl
         }
     }
 
+    /// <summary>
+    /// True when loading failed.
+    /// </summary>
     public bool HasError
     {
         get => _hasError;

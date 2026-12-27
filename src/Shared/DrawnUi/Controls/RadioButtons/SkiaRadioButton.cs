@@ -1,6 +1,7 @@
 ﻿namespace DrawnUi.Controls;
 
 /// <summary>
+/// Selects one option from a group. Give related buttons the same GroupName.
 /// Switch-like control, can include any content inside. Either use the default content
 /// or include any content inside, and properties will by applied by convention to a SkiaShape with Tag `Frame`, SkiaShape with Tag `Thumb`. At the same time you can override ApplyProperties() and apply them to your content yourself.
 /// </summary>
@@ -487,6 +488,9 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
         }
     }
 
+    /// <summary>
+    /// Groups related buttons so only one of them can be selected.
+    /// </summary>
     public string GroupName
     {
         get { return (string)GetValue(GroupNameProperty); }
@@ -500,7 +504,7 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
         string.Empty, propertyChanged: NeedUpdateProperties);
 
     /// <summary>
-    /// Bind to your own content!
+    /// Sets the caption beside the selection indicator. When you supply your own content, a SkiaLabel with Tag `Text` shows it.
     /// </summary>
     public string Text
     {

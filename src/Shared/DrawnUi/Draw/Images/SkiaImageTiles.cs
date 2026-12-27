@@ -1,5 +1,8 @@
 ﻿namespace DrawnUi.Draw;
 
+/// <summary>
+/// Repeats an image across its surface. Set both <see cref="TileWidth"/> and <see cref="TileHeight"/> to control how closely the pattern repeats.
+/// </summary>
 public class SkiaImageTiles : SkiaImage
 {
     public override bool WillClipBounds => true;
@@ -15,7 +18,8 @@ public class SkiaImageTiles : SkiaImage
         propertyChanged: NeedInvalidateMeasure);
 
     /// <summary>
-    /// Apspect to render image with, default is AspectFitFill. 
+    /// How the image fits each tile. AspectCover crops it, Cover stretches it to meet the adjacent edges.
+    /// Default is AspectCover.
     /// </summary>
     public TransformAspect TileAspect
     {
@@ -30,6 +34,10 @@ public class SkiaImageTiles : SkiaImage
         0.0,
         propertyChanged: NeedInvalidateMeasure);
 
+    /// <summary>
+    /// Width of each tile in points. Tiles are drawn when both the width and the height are above 0.
+    /// Default is 0.
+    /// </summary>
     public double TileWidth
     {
         get { return (double)GetValue(TileWidthProperty); }
@@ -43,6 +51,10 @@ public class SkiaImageTiles : SkiaImage
         0.0,
         propertyChanged: NeedInvalidateMeasure);
 
+    /// <summary>
+    /// Height of each tile in points. Tiles are drawn when both the width and the height are above 0.
+    /// Default is 0.
+    /// </summary>
     public double TileHeight
     {
         get { return (double)GetValue(TileHeightProperty); }
@@ -56,6 +68,10 @@ public class SkiaImageTiles : SkiaImage
         0.0,
         propertyChanged: NeedDraw);
 
+    /// <summary>
+    /// Shifts the pattern vertically, in points. Animate it to make the pattern drift.
+    /// Default is 0.
+    /// </summary>
     public double TileOffsetY
     {
         get { return (double)GetValue(TileOffsetYProperty); }
@@ -69,6 +85,10 @@ public class SkiaImageTiles : SkiaImage
         0.0,
         propertyChanged: NeedDraw);
 
+    /// <summary>
+    /// Shifts the pattern horizontally, in points. Animate it to make the pattern drift.
+    /// Default is 0.
+    /// </summary>
     public double TileOffsetX
     {
         get { return (double)GetValue(TileOffsetXProperty); }

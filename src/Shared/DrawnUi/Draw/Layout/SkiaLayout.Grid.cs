@@ -291,6 +291,9 @@ public partial class SkiaLayout
     public static readonly BindableProperty RowSpacingProperty = BindableProperty.Create(nameof(RowSpacing), typeof(double), typeof(SkiaLayout),
         1.0,
         propertyChanged: Invalidate);
+    /// <summary>
+    /// Sets the gap between grid rows. Default is 1.
+    /// </summary>
     public double RowSpacing
     {
         get { return (double)GetValue(RowSpacingProperty); }
@@ -300,6 +303,9 @@ public partial class SkiaLayout
     public static readonly BindableProperty ColumnSpacingProperty = BindableProperty.Create(nameof(ColumnSpacing), typeof(double), typeof(SkiaLayout),
         1.0,
         propertyChanged: Invalidate);
+    /// <summary>
+    /// Sets the gap between grid columns. Default is 1.
+    /// </summary>
     public double ColumnSpacing
     {
         get { return (double)GetValue(ColumnSpacingProperty); }
@@ -328,6 +334,9 @@ public partial class SkiaLayout
     #if !BROWSER && !DRAWNUI_NET
     [TypeConverter(typeof(ColumnDefinitionCollectionTypeConverter))]
     #endif
+    /// <summary>
+    /// Defines the column widths in a grid.
+    /// </summary>
     public ColumnDefinitionCollection ColumnDefinitions
     {
         get { return (ColumnDefinitionCollection)GetValue(ColumnDefinitionsProperty); }
@@ -354,6 +363,9 @@ public partial class SkiaLayout
 #if !BROWSER && !DRAWNUI_NET
     [TypeConverter(typeof(RowDefinitionCollectionTypeConverter))]
 #endif
+    /// <summary>
+    /// Defines the row heights in a grid.
+    /// </summary>
     public RowDefinitionCollection RowDefinitions
     {
         get { return (RowDefinitionCollection)GetValue(RowDefinitionsProperty); }

@@ -386,6 +386,9 @@ public class Canvas : DrawnView, IGestureListener
 
     private ScaledSize _contentSize = new();
 
+    /// <summary>
+    /// Reports the measured size of the content.
+    /// </summary>
     public ScaledSize ContentSize
     {
         get { return _contentSize; }
@@ -1103,6 +1106,9 @@ public class Canvas : DrawnView, IGestureListener
         typeof(Canvas),
         GesturesMode.Disabled, propertyChanged: GesturesChanged);
 
+    /// <summary>
+    /// Enables touch handling for interactive controls when set to Enabled. Default is Disabled.
+    /// </summary>
     public GesturesMode Gestures
     {
         get { return (GesturesMode)GetValue(GesturesProperty); }
@@ -1127,6 +1133,9 @@ public class Canvas : DrawnView, IGestureListener
         }
     }
 
+    /// <summary>
+    /// Sets the root control to draw. Use a layout to host multiple controls.
+    /// </summary>
     public new ISkiaControl Content
     {
         get { return (ISkiaControl)GetValue(ContentProperty); }

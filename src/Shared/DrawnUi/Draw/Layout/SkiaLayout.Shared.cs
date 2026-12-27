@@ -8,6 +8,9 @@ using System.Runtime.InteropServices;
 
 namespace DrawnUi.Draw
 {
+    /// <summary>
+    /// Arranges child controls. Start with SkiaStack for a column, SkiaRow for a row, SkiaLayer for overlays, SkiaWrap for wrapping or SkiaGrid for a grid.
+    /// </summary>
     public partial class SkiaLayout : SkiaControl, ISkiaGridLayout
     {
         public override void OnScaleChanged()
@@ -1340,6 +1343,9 @@ namespace DrawnUi.Draw
             LayoutType.Absolute,
             propertyChanged: NeedInvalidateMeasure);
 
+        /// <summary>
+        /// Selects the layout algorithm. A SkiaStack already selects a vertical stack. Default is Absolute.
+        /// </summary>
         public LayoutType Type
         {
             get { return (LayoutType)GetValue(TypeProperty); }
@@ -1441,6 +1447,9 @@ namespace DrawnUi.Draw
             //validateValue: (bo, v) => v is IList,
             propertyChanged: ItemsSourcePropertyChanged);
 
+        /// <summary>
+        /// Supplies the data for repeated items.
+        /// </summary>
         public IList ItemsSource
         {
             get => (IList)GetValue(ItemsSourceProperty);

@@ -1213,6 +1213,9 @@ namespace AppoMobi.Maui.DrawnUi.Draw
         public static readonly BindableProperty BackgroundColorProperty = BindableProperty.Create(nameof(BackgroundColor), typeof(Color), typeof(SkiaControl),
             Colors.Transparent,
             propertyChanged: NeedDraw);
+        /// <summary>
+        /// Color drawn behind the content of the control.
+        /// </summary>
         public Color BackgroundColor
         {
             get { return (Color)GetValue(BackgroundColorProperty); }
@@ -1952,6 +1955,9 @@ namespace AppoMobi.Maui.DrawnUi.Draw
             typeof(SkiaControl),
             8.0,
             propertyChanged: NeedInvalidateMeasure);
+        /// <summary>
+        /// Sets the gap between adjacent items in a stack or row. Default is 8.
+        /// </summary>
         public double Spacing
         {
             get { return (double)GetValue(SpacingProperty); }
@@ -5736,7 +5742,7 @@ namespace AppoMobi.Maui.DrawnUi.Draw
             typeof(DataTemplate), null,
             propertyChanged: ItemTemplateChanged);
         /// <summary>
-        /// Kind of BindableLayout.DrawnTemplate
+        /// Creates the control used to display each item in ItemsSource.
         /// </summary>
         public DataTemplate ItemTemplate
         {
@@ -5818,6 +5824,9 @@ namespace AppoMobi.Maui.DrawnUi.Draw
             = new WeakEventSource<NotifyCollectionChangedEventArgs>();
 
 
+        /// <summary>
+        /// Controls placed directly inside this one. In XAML they go between its tags.
+        /// </summary>
         public IList<ISkiaAttachable> Children
         {
             get => (IList<ISkiaAttachable>)GetValue(ChildrenProperty);

@@ -98,6 +98,9 @@ public class SkiaToggle : SkiaLayout
     public static readonly BindableProperty CommandToggledProperty = BindableProperty.Create(nameof(CommandToggled), typeof(ICommand),
         typeof(SkiaToggle),
         null);
+    /// <summary>
+    /// Receives the new Boolean value when it changes.
+    /// </summary>
     public ICommand CommandToggled
     {
         get { return (ICommand)GetValue(CommandToggledProperty); }
@@ -117,6 +120,9 @@ public class SkiaToggle : SkiaLayout
         control?.NotifyAccessibility(); // subclasses override OnToggledChanged without calling base
     }
 
+    /// <summary>
+    /// Gets or sets the current on or off state. Default is false.
+    /// </summary>
     public bool IsToggled
     {
         get { return (bool)GetValue(IsToggledProperty); }
@@ -147,6 +153,9 @@ public class SkiaToggle : SkiaLayout
         typeof(SkiaToggle),
         true, propertyChanged: OnInputStateChanged);
 
+    /// <summary>
+    /// Set to false to ignore taps and keys. Code can still change it. Default is true.
+    /// </summary>
     public bool RespondsToGestures
     {
         get { return (bool)GetValue(RespondsToGesturesProperty); }
@@ -190,6 +199,9 @@ public class SkiaToggle : SkiaLayout
         typeof(SkiaToggle),
         Colors.White, propertyChanged: NeedUpdateProperties);
 
+    /// <summary>
+    /// Sets the moving thumb’s color when it is on.
+    /// </summary>
     public Color ColorThumbOn
     {
         get { return (Color)GetValue(ColorThumbOnProperty); }
@@ -202,6 +214,9 @@ public class SkiaToggle : SkiaLayout
         typeof(SkiaToggle),
         Colors.Red, propertyChanged: NeedUpdateProperties);
 
+    /// <summary>
+    /// Sets the track color when it is on.
+    /// </summary>
     public Color ColorFrameOn
     {
         get { return (Color)GetValue(ColorFrameOnProperty); }
@@ -214,6 +229,9 @@ public class SkiaToggle : SkiaLayout
         typeof(SkiaToggle),
         Colors.White, propertyChanged: NeedUpdateProperties);
 
+    /// <summary>
+    /// Sets the moving thumb’s color when it is off.
+    /// </summary>
     public Color ColorThumbOff
     {
         get { return (Color)GetValue(ColorThumbOffProperty); }
@@ -226,6 +244,9 @@ public class SkiaToggle : SkiaLayout
         typeof(SkiaToggle),
         Colors.DarkGray, propertyChanged: NeedUpdateProperties);
 
+    /// <summary>
+    /// Sets the track color when it is off.
+    /// </summary>
     public Color ColorFrameOff
     {
         get { return (Color)GetValue(ColorFrameOffProperty); }
