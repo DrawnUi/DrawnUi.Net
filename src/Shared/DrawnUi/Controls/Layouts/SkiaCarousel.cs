@@ -1228,12 +1228,6 @@ public class SkiaCarousel : SnappingLayout
     {
         base.OnLayoutChanged();
 
-        if (DynamicSize)
-        {
-            SetupViewport(); // it sizes itself to the selected slide: at once, never a frame drawn at the old size
-            return;
-        }
-
         // set up when the carousel draws, at its final size: a parent's measure pass can arrange it at a provisional size
         // first (a stack measuring at an unbounded width), and setting up the slides for that size moved the position
         // under a running animation, two slides flickering until it ended
@@ -1256,16 +1250,10 @@ public class SkiaCarousel : SnappingLayout
                 Init();
             }
 
-            if (DynamicSize && SelectedIndex >= 0)
-            {
-                if (!ChildrenInitialized)
-                {
-                    InitializeChildren();
-                }
-
-                ApplyDynamicSize(SelectedIndex);
-            }
-            else if (!ChildrenInitialized || Width != _initializedSize.Width || Height != _initializedSize.Height
+            // DynamicSize: the height follows the selected slide, the places of the slides along the width stay
+            var heightCounts = !DynamicSize || IsVertical;
+            if (!ChildrenInitialized || Width != _initializedSize.Width
+                     || heightCounts && Height != _initializedSize.Height
                      || ChildrenFactory.GetChildrenCount() != ChildrenTotal)
             {
                 InitializeChildren();
@@ -1594,7 +1582,7 @@ public class SkiaCarousel : SnappingLayout
     /// <summary>
     /// When specific dimension is adapting to children size, will use max child dimension if False,
     /// otherwise will change size when children with different dimension size are selected. Default is false.
-    /// If true, requires MeasureAllItems to be set to all items.
+    /// For slides from ItemsSource, height only: leave HeightRequest unset, the carousel is as tall as the selected slide.
     /// </summary>
     public bool DynamicSize
     {
@@ -1635,40 +1623,47 @@ public class SkiaCarousel : SnappingLayout
     }
 
 
+    private int _measuredSlide = -1; // DynamicSize: the slide the carousel was measured by
+
+    private bool SizedBySelectedSlide => DynamicSize && IsTemplated && NeedAutoHeight;
+
+    /// <summary>
+    /// With <see cref="DynamicSize"/> and no height set, asks for a new measure when slide <paramref name="index"/> is not
+    /// the one the carousel is sized by.
+    /// </summary>
     protected virtual void ApplyDynamicSize(int index)
     {
-        if (ChildrenFactory.TemplatesAvailable)
-        {
-            var cell = ChildrenFactory.GetViewForIndex(index);
-            if (cell != null && !cell.NeedMeasure)
-            {
-                if (this.NeedAutoHeight)
-                {
-                    {
-                        var height = cell.MeasuredSize.Units.Height;
-                        if (height >= 0)
-                        {
-                            //Trace.WriteLine($"[DH] {height:0.0}");
-                            this.ViewportHeightLimit = height;
-                        }
-                    }
-                }
+        if (SizedBySelectedSlide && index != _measuredSlide)
+            InvalidateMeasure();
+    }
 
-                if (this.NeedAutoWidth)
+    /// <inheritdoc/>
+    public override ScaledSize MeasureAbsolute(SKRect rectForChildrenPixels, float scale)
+    {
+        var index = SelectedIndex;
+        if (SizedBySelectedSlide && index >= 0 && index < ChildrenFactory.GetChildrenCount())
+        {
+            // the selected slide itself: the views alive now are those on screen, any of the slides or none
+            var slide = ChildrenFactory.GetViewForIndex(index);
+            if (slide != null)
+            {
+                try
                 {
-                    {
-                        var width = cell.MeasuredSize.Units.Width;
-                        if (width >= 0)
-                        {
-                            //this.ViewportWidthLimit = width;
-                        }
-                    }
+                    var measured = MeasureChild(slide, rectForChildrenPixels.Width, rectForChildrenPixels.Height, scale);
+                    _measuredSlide = index;
+                    var width = NeedAutoWidth || !float.IsFinite(rectForChildrenPixels.Width)
+                        ? measured.Pixels.Width
+                        : rectForChildrenPixels.Width;
+                    return ScaledSize.FromPixels(width, measured.Pixels.Height, scale);
+                }
+                finally
+                {
+                    ChildrenFactory.ReleaseViewInUseForIndex(index, slide);
                 }
             }
-
-            if (IsTemplated)
-                ChildrenFactory.ReleaseViewInUseForIndex(cell.ContextIndex, cell);
         }
+
+        return base.MeasureAbsolute(rectForChildrenPixels, scale);
     }
 
     /// <summary>
@@ -1797,6 +1792,8 @@ public class SkiaCarousel : SnappingLayout
             OnPropertyChanged(nameof(IsAtEnd));
         });
 
+        ApplyDynamicSize(index);
+
         if (!LayoutReady || _isSnapping != null)
             return;
 
@@ -1808,11 +1805,6 @@ public class SkiaCarousel : SnappingLayout
         else
         {
             ApplyIndex(_applyIndexInstant);
-        }
-
-        if (DynamicSize && SelectedIndex >= 0)
-        {
-            ApplyDynamicSize(SelectedIndex);
         }
     }
 
