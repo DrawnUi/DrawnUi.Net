@@ -18,6 +18,20 @@ public static class SkSl
             ? fileName
             : Path.Combine(AppContext.BaseDirectory, fileName.Replace('/', Path.DirectorySeparatorChar));
 
+    private static Stream OpenLocalPackageFile(string fileName)
+    {
+
+#if DRAWNUI_ANDROID
+
+        // files of the app are assets inside the apk, never on disk
+        if (!Path.IsPathRooted(fileName) && DrawnUi.Droid.AppPackageServices.ReadAsset(fileName) is { } asset)
+            return new MemoryStream(asset);
+
+#endif
+
+        return File.OpenRead(LocalPackagePath(fileName));
+    }
+
     private static HttpClient PackageHttpClient()
     {
         if (Super.Services?.GetService(typeof(HttpClient)) is HttpClient registered)
@@ -38,7 +52,7 @@ public static class SkSl
     {
 #if BROWSER || DRAWNUI_NET
         if (!OperatingSystem.IsBrowser())
-            return File.OpenRead(LocalPackagePath(fileName));
+            return OpenLocalPackageFile(fileName);
         return await PackageHttpClient().GetStreamAsync(fileName);
 #else
         return await FileSystem.OpenAppPackageFileAsync(fileName);
@@ -70,12 +84,12 @@ public static class SkSl
 #if BROWSER || DRAWNUI_NET
         if (OperatingSystem.IsBrowser())
             return false;
-        shaderCode = File.ReadAllText(LocalPackagePath(fileName));
+        using var stream = OpenLocalPackageFile(fileName);
 #else
         using var stream = SyncWait.For(() => FileSystem.OpenAppPackageFileAsync(fileName));
+#endif
         using var reader = new StreamReader(stream);
         shaderCode = reader.ReadToEnd();
-#endif
         LoadedCache[fileName] = shaderCode;
         return true;
     }
