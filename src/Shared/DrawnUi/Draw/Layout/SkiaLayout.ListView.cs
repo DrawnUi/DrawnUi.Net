@@ -997,16 +997,16 @@ public partial class SkiaLayout
     private int _prefillRunning;
 
     /// <summary>
-    /// True when cells may be made, bound and measured on background threads. Cells of a DataTemplate written in WPF
-    /// XAML belong to the UI thread.
+    /// True when cells may be made, bound and measured on background threads. Cells written in the XAML of WPF or
+    /// WinUI belong to the UI thread.
     /// </summary>
     internal bool CellsUseAnyThread
     {
         get
         {
-#if WPF
+#if WPF || WINUI
 
-            return ItemTemplate is not WpfDataTemplate;
+            return ItemTemplate is not { NeedsUiThread: true };
 
 #else
 
@@ -1022,9 +1022,9 @@ public partial class SkiaLayout
     /// </summary>
     internal Task RunCellWork(Action work, CancellationToken token = default)
     {
-#if WPF
+#if WPF || WINUI
 
-        if (ItemTemplate is WpfDataTemplate template)
+        if (ItemTemplate is { NeedsUiThread: true } template)
             return template.Run(work, token);
 
 #endif

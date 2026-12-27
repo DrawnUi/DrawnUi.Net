@@ -37,8 +37,10 @@ internal sealed class WpfDataTemplate : DataTemplate
         };
     }
 
+    internal override bool NeedsUiThread => true;
+
     /// <summary>Runs work on cells between two frames.</summary>
-    public Task Run(Action work, CancellationToken token)
+    internal override Task Run(Action work, CancellationToken token)
         => _dispatcher.InvokeAsync(work, DispatcherPriority.Background, token).Task;
 
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<System.Windows.DataTemplate, WpfDataTemplate> Known = new();

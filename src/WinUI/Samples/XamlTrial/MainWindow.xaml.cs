@@ -9,5 +9,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if (Environment.GetEnvironmentVariable("LIST") is not null)
+            Content = new ListPage();
     }
 }
