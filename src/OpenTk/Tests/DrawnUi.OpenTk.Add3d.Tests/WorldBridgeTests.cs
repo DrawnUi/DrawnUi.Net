@@ -376,6 +376,67 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Ambient_occlusion_shades_corners_from_the_fill_light_only()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+
+        // From above: a floor and a low box on it, all one gray.
+        world.Add(Mesh3D.Cuboid(8, .2f, 8), new(.5f), roughness: .9f);
+        world.Add(Mesh3D.Cuboid(2, .6f, 2), new(.5f), roughness: .9f);
+        Matrix4x4[] at = [Matrix4x4.CreateTranslation(0, -.1f, 0), Matrix4x4.CreateTranslation(0, .3f, 0)];
+        var camera = new Camera3D(new(0, 12, .01f), Vector3.Zero, 30, .1f, 100);
+        SKBitmap Draw(bool msaa)
+        {
+            var seen = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(world.Render(128, 128, camera, at, 1, msaa, false).ReadPixels(seen.Info, seen.GetPixels(), seen.RowBytes, 0, 0));
+            return seen;
+        }
+
+        foreach (bool msaa in new[] { true, false })
+        {
+            // Fill light alone: dark next to the box, untouched on open floor and on top of the box.
+            world.SetLighting(Vector3.UnitY, Vector3.Zero, new(.6f), new(.6f), Vector3.Zero, 512, 12);
+            world.SetAmbientOcclusion(null);
+            using var plain = Draw(msaa);
+            world.SetAmbientOcclusion(new(1, 1.5f));
+            using var shaded = Draw(msaa);
+            Assert.True(world.Stats.ScreenBatches == 5, $"{world.Stats}");
+            int near = 64 + 23, open = 64 + 55;
+            Assert.True(shaded.GetPixel(near, 64).Red < plain.GetPixel(near, 64).Red - 8, $"{plain.GetPixel(near, 64)} {shaded.GetPixel(near, 64)}");
+            Assert.InRange(shaded.GetPixel(open, 64).Red, plain.GetPixel(open, 64).Red - 3, plain.GetPixel(open, 64).Red);
+            Assert.InRange(shaded.GetPixel(64, 64).Red, plain.GetPixel(64, 64).Red - 3, plain.GetPixel(64, 64).Red);
+
+            // Switched off it is the plain picture, and nothing is drawn for it.
+            world.DisabledFeatures = WorldFeatures3D.AmbientOcclusion;
+            using var off = Draw(msaa);
+            Assert.True(plain.Bytes.AsSpan().SequenceEqual(off.Bytes) && world.Stats.ScreenBatches == 0);
+            world.DisabledFeatures = WorldFeatures3D.None;
+
+            // Sun alone: not dimmed anywhere.
+            world.SetLighting(Vector3.UnitY, new(.6f), Vector3.Zero, Vector3.Zero, Vector3.Zero, 512, 12);
+            using var sun = Draw(msaa);
+            world.SetAmbientOcclusion(null);
+            using var sunPlain = Draw(msaa);
+            Assert.True(sunPlain.Bytes.AsSpan().SequenceEqual(sun.Bytes));
+        }
+
+        Assert.Throws<ArgumentException>(() => world.SetAmbientOcclusion(new(-1)));
+        Assert.Throws<ArgumentException>(() => world.SetAmbientOcclusion(new(1, float.NaN)));
+    }
+
+    [Fact]
     public void Marks_lie_on_what_they_are_put_on_and_fade()
     {
         GLFWProvider.CheckForMainThread = false;

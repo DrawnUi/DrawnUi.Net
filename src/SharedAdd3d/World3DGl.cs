@@ -33,7 +33,8 @@ public enum WorldFeatures3D : uint
     Wetness = 1u << 16,
     Smaa = 1u << 17,
     SeaMirror = 1u << 18,
-    All = (1u << 19) - 1
+    AmbientOcclusion = 1u << 19,
+    All = (1u << 20) - 1
 }
 
 /// <summary>Continuous pressure and recovery delays in milliseconds. Both must be finite and positive.</summary>

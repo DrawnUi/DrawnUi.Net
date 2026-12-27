@@ -225,6 +225,22 @@ Position is the middle of the box, `Direction` points into the surface, `Up` whe
 
 Dirt on a car: a second `AddMarks`, `SetParent(dirt, body)`, and `PlaceMark(dirt, ..., body)`. The mark is cut where the objects stand at the next frame, then travels with its parent. Receivers are opaque meshes without a skeleton. A mark that reaches no surface shows nothing. When the room is used up the oldest marks go, an eighth of the room at a time; finer ground needs more room. No depth is read and no pass is added.
 
+### Ambient occlusion
+
+Soft shade in corners, under and between objects.
+
+```csharp
+// In Build, before the shaders warm up. Radius in world units; intensity up to about 3. Null turns it off.
+world.SetAmbientOcclusion(new AmbientOcclusion3D(Radius: .6f, Intensity: 1));
+```
+
+- It dims the light from all around only: the sky and ground colors, or the picture of `SetSky`. Sun, lamps, glow and reflections keep their full strength, so sunny ground stays as bright as it was.
+- The opaque scene is drawn once more at half size, depth only, before the frame; three small passes work out and smooth the shade, and each material reads it while it draws. Glass, particles and marks give no shade.
+- It sees what the camera sees: a wall hidden behind an edge gives none.
+- Measured in Full HD on an Intel Arc in a small street scene: about 0.65 ms without MSAA, about 1.6 ms with MSAA 4x. Meant for High and Ultra on desktop.
+- Off, no shader and no pass is made for it, and the picture is the same to the pixel. Set it before the shaders warm up; `WorldFeatures3D` switches it at run time.
+- OpenGL and WebGL2 draw it. Metal and Vulkan draw the scene without it.
+
 ### Models read ahead and KTX2 maps
 
 `GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads on the caller's.
@@ -357,6 +373,7 @@ world.set_disabled_features(F::NONE);
 | `WETNESS` | `Wetness` | Built-in wear alpha response in standard and reflection passes. Does not remove surface textures. |
 | `SMAA` | `Smaa` | Reserved on Alpha. Only active in renderers with preview SMAA. MSAA unchanged. |
 | `SEA_MIRROR` | `SeaMirror` | Horizontal mirror only. Selective planar, probes and screen reflections remain independent. |
+| `AMBIENT_OCCLUSION` | `AmbientOcclusion` | Shade in corners and under objects. |
 
 Mask filters renderer work. App simulation, custom shader logic, handmade precipitation, LOD, visibility, shadows, camera settings and resolution remain app-controlled. Turning off wetness alone can still leave reflective receivers. For comparable measurements lock camera, traffic, time, internal dimensions and AA. Record frame times and pass counts. Enabling previously excluded effects may require shader compilation on first use.
 
@@ -376,4 +393,4 @@ view.DisabledFeatures = hidden
 world.set_disabled_features(if hidden { baseline | F::SEA_MIRROR } else { baseline });
 ```
 
-While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. All 19 bits total 524287. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
+While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. Mask 524287 leaves ambient occlusion enabled. All 20 bits total 1048575. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
