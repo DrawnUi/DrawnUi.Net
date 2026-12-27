@@ -20,7 +20,7 @@ public partial class SkiaImageManager
     /// </summary>
     public static int DefaultCacheBudgetMb()
     {
-#if ANDROID
+#if ANDROID || DRAWNUI_ANDROID
         try
         {
             if (Android.App.Application.Context.GetSystemService(Android.Content.Context.ActivityService)

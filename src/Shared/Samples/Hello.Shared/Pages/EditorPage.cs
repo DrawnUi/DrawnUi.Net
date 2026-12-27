@@ -34,6 +34,8 @@ public class EditorPage : SkiaLayer
             new SkiaScroll
             {
                 Orientation = ScrollOrientation.Vertical,
+                AdaptToKeyboardAuto = true, // phones: the focused field stays above the keyboard
+                AdaptToKeyboardGap = 16,
                 Content = new SkiaStack
                 {
                     Spacing = 16,

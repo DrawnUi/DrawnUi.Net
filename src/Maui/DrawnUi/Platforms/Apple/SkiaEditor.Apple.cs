@@ -220,7 +220,16 @@ namespace DrawnUi.Draw
         {
             try
             {
+
+#if DRAWNUI_IOS
+
+                _layout = Superview?.NativeHost;
+
+#else
+
                 _layout = (UIView)Superview?.Handler?.PlatformView;
+
+#endif
 
                 System.Diagnostics.Debug.WriteLine("[SkiaEditor] SetFocusNative " + focus);
 

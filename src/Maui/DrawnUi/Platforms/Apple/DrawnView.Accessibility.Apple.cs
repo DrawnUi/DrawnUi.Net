@@ -23,6 +23,8 @@ namespace DrawnUi.Views
         private System.Threading.Timer _a11yRefresh;
         private volatile bool _a11yOn;
 
+#if !DRAWNUI_IOS // there the hosting view wires itself: DrawnView.iOS.cs, AttachHost
+
         partial void OnCanvasViewChangedPlatform()
         {
             TryWireAccessibility();
@@ -52,6 +54,8 @@ namespace DrawnUi.Views
 
             canvasView.HandlerChanged += OnHandlerChanged;
         }
+
+#endif
 
         private void WireAccessibility(UIView view)
         {
