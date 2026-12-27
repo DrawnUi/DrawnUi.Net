@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net11.0-ios</TargetFrameworks>
+        <TargetFrameworks>net10.0-ios;net11.0-ios</TargetFrameworks>
         <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -15,6 +15,7 @@
         <PackageId>DrawnUi.iOS</PackageId>
         <Description>iOS host for DrawnUI: Metal canvas for .NET iOS apps, side by side with UIKit views. No MAUI needed.</Description>
         <PackageTags>drawnui ios uikit metal skia skiasharp</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageIcon>icon128.png</PackageIcon>
         <CreatePackage>false</CreatePackage>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -90,6 +91,10 @@
     <ItemGroup>
         <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
         <Compile Include="..\..\Wpf\Drawnui.Wpf\Views\Canvas.Touch.Wpf.cs" Link="SharedWpf\Canvas.Touch.Wpf.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md" Link="README.md" Pack="true" PackagePath="\" />
     </ItemGroup>
 
 </Project>

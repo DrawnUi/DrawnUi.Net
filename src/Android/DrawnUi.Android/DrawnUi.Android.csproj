@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net11.0-android</TargetFrameworks>
+        <TargetFrameworks>net10.0-android;net11.0-android</TargetFrameworks>
         <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -15,6 +15,7 @@
         <PackageId>DrawnUi.Android</PackageId>
         <Description>Android host for DrawnUI: Vulkan or OpenGL canvas for .NET Android apps, side by side with Android views. No MAUI needed.</Description>
         <PackageTags>drawnui android vulkan opengl skia skiasharp</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageIcon>icon128.png</PackageIcon>
         <CreatePackage>false</CreatePackage>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -105,6 +106,10 @@
     <ItemGroup>
         <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
         <Compile Include="..\..\Wpf\Drawnui.Wpf\Views\Canvas.Touch.Wpf.cs" Link="SharedWpf\Canvas.Touch.Wpf.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md" Link="README.md" Pack="true" PackagePath="\" />
     </ItemGroup>
 
 </Project>

@@ -42,6 +42,14 @@
     <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
   </Folder>
+  <Folder Name="/Lib/iOS/">
+    <Project Path="iOS/DrawnUi.iOS/DrawnUi.iOS.csproj" />
+    <Project Path="iOS/Addons/DrawnUi.iOS.Game/DrawnUi.iOS.Game.csproj" />
+  </Folder>
+  <Folder Name="/Lib/Android/">
+    <Project Path="Android/DrawnUi.Android/DrawnUi.Android.csproj" />
+    <Project Path="Android/Addons/DrawnUi.Android.Game/DrawnUi.Android.Game.csproj" />
+  </Folder>
   <Folder Name="/Lib/WPF/">
     <Project Path="Wpf/Drawnui.Wpf/DrawnUi.Wpf.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
@@ -100,6 +108,12 @@
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|*" Project="x64" />
     </Project>
+  </Folder>
+  <Folder Name="/Samples/iOS/">
+    <Project Path="iOS/Samples/HelloIos/HelloIos.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Android/">
+    <Project Path="Android/Samples/HelloAndroid/HelloAndroid.csproj" />
   </Folder>
   <Folder Name="/Samples/WPF/">
     <Project Path="Wpf/Samples/Add3dGalleryWpf/Add3dGalleryWpf.csproj" />

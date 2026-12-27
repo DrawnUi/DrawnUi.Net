@@ -7,7 +7,7 @@
         <PackageTags>ios uikit drawnui skia skiasharp draw game</PackageTags>
         <Packable>true</Packable>
         <CreatePackage>false</CreatePackage>
-        <TargetFrameworks>net11.0-ios</TargetFrameworks>
+        <TargetFrameworks>net10.0-ios;net11.0-ios</TargetFrameworks>
         <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
