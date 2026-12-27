@@ -123,6 +123,8 @@ public class DrawnUiView : UIView
             return;
         }
 
+        ReadSystemTheme();
+
         if (_displayLink != null || _disposed)
             return;
 
@@ -147,6 +149,22 @@ public class DrawnUiView : UIView
     }
 
     // raised on the thread that changed the canvas, once until the next frame starts
+    /// <summary>The system's dark appearance went on or off.</summary>
+    public override void TraitCollectionDidChange(UITraitCollection? previousTraitCollection)
+    {
+        base.TraitCollectionDidChange(previousTraitCollection);
+        ReadSystemTheme();
+    }
+
+    private void ReadSystemTheme()
+    {
+        // UIKit may call before the constructor made the canvas
+        if (TraitCollection.UserInterfaceStyle == UIUserInterfaceStyle.Dark)
+            Canvas?.SetSystemTheme(global::DrawnUi.Views.SystemTheme.Dark);
+        else if (TraitCollection.UserInterfaceStyle == UIUserInterfaceStyle.Light)
+            Canvas?.SetSystemTheme(global::DrawnUi.Views.SystemTheme.Light);
+    }
+
     private void OnFrameRequested(object? sender, EventArgs e) => MainThread.BeginInvokeOnMainThread(() =>
     {
         if (_displayLink != null)

@@ -72,6 +72,7 @@ An idle canvas draws nothing. Call `Dispose()` on a view you remove for good.
 - `SkiaEditor` types through a native text field: phone keyboard, input methods, dictation. With
   `AdaptToKeyboardAuto` a `SkiaScroll` keeps the focused field above the keyboard.
 - TalkBack reads the drawn controls.
+- System dark and light theme: `Canvas.SystemTheme` and `SystemThemeChanged`.
 - `SkiaShell` for drawn navigation: pages, tabs, popups, modals, toasts.
 
 ## Samples

@@ -142,6 +142,8 @@ public class DrawnUiView : FrameLayout
         if (Display is { RefreshRate: > 0 } display)
             Super.SetRefreshRate(display.RefreshRate);
 
+        ReadSystemTheme(Resources?.Configuration);
+
         for (var context = Context; context != null; context = (context as ContextWrapper)?.BaseContext)
         {
             if (context is Android.App.Activity activity)
@@ -153,6 +155,22 @@ public class DrawnUiView : FrameLayout
 
         ViewCompat.RequestApplyInsets(this);
         Canvas.Update();
+    }
+
+    /// <summary>The system's dark theme went on or off while an activity that handles uiMode itself is shown.</summary>
+    protected override void OnConfigurationChanged(Android.Content.Res.Configuration? newConfig)
+    {
+        base.OnConfigurationChanged(newConfig);
+        ReadSystemTheme(newConfig);
+    }
+
+    private void ReadSystemTheme(Android.Content.Res.Configuration? configuration)
+    {
+        var night = configuration?.UiMode & Android.Content.Res.UiMode.NightMask;
+        if (night == Android.Content.Res.UiMode.NightYes)
+            Canvas.SetSystemTheme(global::DrawnUi.Views.SystemTheme.Dark);
+        else if (night == Android.Content.Res.UiMode.NightNo)
+            Canvas.SetSystemTheme(global::DrawnUi.Views.SystemTheme.Light);
     }
 
     /// <summary>The app went to the background or came back: no frames are drawn while the window is hidden.</summary>
