@@ -36,7 +36,8 @@ var nativeSettings = new NativeWindowSettings
     APIVersion = OperatingSystem.IsLinux() ? new Version(3, 3) : new Version(4, 6),
     Profile = ContextProfile.Core,
     WindowState = WindowState.Normal,
-    Icon = LoadWindowIcon(),
+    // macOS windows have no icon of their own (GLFW throws): the Dock shows the app bundle's
+    Icon = OperatingSystem.IsMacOS() ? null : LoadWindowIcon(),
 };
 
 OpenTK.Windowing.Common.Input.WindowIcon? LoadWindowIcon()

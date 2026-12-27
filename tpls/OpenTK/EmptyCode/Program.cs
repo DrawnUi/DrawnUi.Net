@@ -23,7 +23,8 @@ var nativeSettings = new NativeWindowSettings
     APIVersion = OperatingSystem.IsWindows() ? new Version(4, 6) : new Version(3, 3),
     Flags = OperatingSystem.IsWindows() ? ContextFlags.Default : ContextFlags.ForwardCompatible,
     WindowState = WindowState.Normal,
-    Icon = EmptyCode.MainWindow.LoadIcon(),
+    // macOS windows have no icon of their own (GLFW throws): the Dock shows the app bundle's
+    Icon = OperatingSystem.IsMacOS() ? null : EmptyCode.MainWindow.LoadIcon(),
 };
 
 using var window = new EmptyCode.MainWindow(new GameWindowSettings(), nativeSettings);

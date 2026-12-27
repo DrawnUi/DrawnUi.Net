@@ -56,7 +56,8 @@ var nativeSettings = new NativeWindowSettings
     Profile = ContextProfile.Core,
     WindowState = WindowState.Normal,
     StartVisible = false,
-    Icon = LoadWindowIcon(),
+    // macOS windows have no icon of their own (GLFW throws): the Dock shows the app bundle's
+    Icon = OperatingSystem.IsMacOS() ? null : LoadWindowIcon(),
 };
 
 using var window = new CubeWindow(gameSettings, nativeSettings);
