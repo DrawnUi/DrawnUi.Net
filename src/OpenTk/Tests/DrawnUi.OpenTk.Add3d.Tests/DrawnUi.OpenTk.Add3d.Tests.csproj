@@ -35,6 +35,8 @@
         <Compile Include="../../../Maui/Tests/World3DSmoke/WeatherScene.cs" Link="WeatherScene.cs" />
         <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
         <None Include="../../../Shared/Samples/Add3dGallery.Shared/Assets/dragon.glb" Link="fixtures/dragon.glb" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../../../Shared/Samples/Isles/Assets/sky.hdr" Link="fixtures/sky.hdr" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../../../Shared/Samples/Atelier/Assets/studio.hdr" Link="fixtures/studio.hdr" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
     <PropertyGroup Condition="'$(CodecBridge)' != ''">
         <DefineConstants>$(DefineConstants);CODEC_BRIDGE</DefineConstants>

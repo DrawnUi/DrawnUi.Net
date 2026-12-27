@@ -237,6 +237,138 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Baked_shadow_reads_its_own_coordinates_and_spares_the_sun()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+
+        // Left and right pixel of a white quad: every base texel is read at the first set, the shadow map
+        // (left half black) at the second.
+        (int Left, int Right) Draw(bool baked, bool sun, bool srgb = false)
+        {
+            using var world = new World3DGl(gr);
+            world.SetLighting(Vector3.UnitZ, new(sun ? .5f : 0), new(.5f), new(.5f), new(0));
+            var quad = Mesh3D.FromIndexed([new(-1, -1, 0), new(1, -1, 0), new(1, 1, 0), new(-1, 1, 0)],
+                [Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ], [0, 1, 2, 0, 2, 3],
+                [new(.9f), new(.9f), new(.9f), new(.9f)]);
+            world.Add(quad, Vector3.One, roughness: 1);
+            world.SetMap(0, World3DGl.Map.Base, new(new Image3D(1, 1, [128, 128, 128, 255])));
+            world.SetSrgbMaps(0, srgb);
+            if (baked)
+            {
+                world.SetMap(0, World3DGl.Map.AmbientOcclusion, new(new Image3D(2, 1, [0, 0, 0, 255, 255, 255, 255, 255])), repeat: false);
+                world.SetOcclusionUv(0, [new(0, 0), new(1, 0), new(1, 1), new(0, 1)]);
+                Assert.Throws<ArgumentException>(() => world.SetOcclusionUv(0, [Vector2.Zero]));
+            }
+
+            var image = world.Render(64, 64, new Camera3D(new(0, 0, 2), Vector3.Zero, 45, .05f, 100), [Matrix4x4.Identity], 1, true, false);
+            using var bitmap = new SKBitmap(64, 64, SKColorType.Rgba8888, SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return (bitmap.GetPixel(10, 32).Red, bitmap.GetPixel(54, 32).Red);
+        }
+
+        var plain = Draw(false, false);
+        var shade = Draw(true, false);
+        var lit = Draw(true, true);
+        var sunny = Draw(false, true);
+        output.WriteLine($"plain {plain} shade {shade} lit {lit} sunny {sunny}");
+        Assert.Equal(plain.Left, plain.Right);
+        Assert.True(shade.Left < 5);
+        Assert.Equal(plain.Right, shade.Right);
+        Assert.InRange(lit.Left - shade.Left, sunny.Left - plain.Left - 2, 255);
+        Assert.True(Draw(false, false, srgb: true).Left < plain.Left);
+    }
+
+    [Fact]
+    public void One_sky_picture_lights_mirrors_and_shade_and_fades_into_the_next()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(128, 128),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        world.SetLighting(new(.3f, .6f, .7f), Vector3.Zero, new(.2f, .3f, .4f), new(.1f), new(0));
+        world.Add(Mesh3D.Sphere(1), Vector3.One, roughness: 1);
+        world.Add(Mesh3D.Sphere(1), Vector3.One, metallic: 1, roughness: .1f, reflection: 1);
+        Matrix4x4[] scene = [Matrix4x4.CreateTranslation(-1.1f, 0, 0), Matrix4x4.CreateTranslation(1.1f, 0, 0)];
+        var camera = new Camera3D(new(0, 0, 6), Vector3.Zero, 40, .05f, 100);
+        double slowest = 0;
+        byte[] Read()
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var image = world.Render(256, 128, camera, scene, 1, true, false);
+            glFinish();
+            slowest = Math.Max(slowest, clock.Elapsed.TotalMilliseconds);
+            using var bitmap = new SKBitmap(256, 128, SKColorType.Rgba8888, SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        // Every frame until the sky is as set; the largest change of a pixel between two frames.
+        (byte[] Last, int Step, int Frames) Settle(byte[] last)
+        {
+            int step = 0, frames = 0;
+            var limit = DateTime.UtcNow.AddSeconds(20);
+            while (world.IsSkyBusy)
+            {
+                Assert.True(DateTime.UtcNow < limit);
+                var now = Read();
+                for (int i = 0; i < now.Length; i++)
+                    step = Math.Max(step, Math.Abs(now[i] - last[i]));
+
+                last = now;
+                frames++;
+                Thread.Sleep(5);
+            }
+
+            return (Read(), step, frames);
+        }
+
+        byte[] File_(string name) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", name));
+
+        Read();
+        var none = Read();
+        int day = world.AddSky(File_("sky.hdr")), studio = world.AddSky(File_("studio.hdr"));
+        world.SetSky(day);
+        var (first, _, _) = Settle(none);
+        Assert.False(none.SequenceEqual(first));
+        slowest = 0;
+        world.SetSky(studio, fadeSeconds: 1);
+        var (second, step, frames) = Settle(first);
+        Assert.False(first.SequenceEqual(second));
+        output.WriteLine($"fade: {frames} frames, largest step {step} of 255, slowest frame {slowest:0.0} ms");
+        Assert.True(frames > 20 && step < 40, $"{frames} frames, step {step}");
+        // Not asserted: a busy PC stretches any frame.
+        world.SetSky(day, intensity: 1);
+        Assert.True(first.SequenceEqual(Settle(second).Last));
+        world.SetSky(null);
+        Assert.True(none.SequenceEqual(Settle(first).Last));
+
+        Assert.Throws<InvalidDataException>(() => world.AddSky(new byte[100]));
+        Assert.Throws<ArgumentException>(() => world.SetSky(3));
+        Assert.Throws<ArgumentException>(() => world.SetSky(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.SetSky(day, fadeSeconds: -1));
+    }
+
+    [Fact]
     public void Imported_copies_animate_on_their_own_and_take_material_changes()
     {
         GLFWProvider.CheckForMainThread = false;

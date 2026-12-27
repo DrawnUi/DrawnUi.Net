@@ -434,6 +434,12 @@ public class SkiaWorld3D : SkiaControl
         else { CurrentScale = 1; lastSample = 0; }
         var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
         warmupLogged = false;
+        if (World.IsSkyBusy)
+        {
+            Update();
+            Superview?.RequestNextFrame(); // Update() alone is skipped inside a draw on the desktop heads
+        }
+
         return image;
     }
 
