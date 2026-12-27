@@ -11,5 +11,7 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         if (Environment.GetEnvironmentVariable("LIST") is not null)
             Content = new ListPage();
+        if (Environment.GetEnvironmentVariable("PAGE") == "looks")
+            Content = new LooksPage();
     }
 }
