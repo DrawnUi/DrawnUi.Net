@@ -1,4 +1,4 @@
-#if MACCATALYST
+#if MACCATALYST || DRAWNUI_IOS
 
 
 namespace DrawnUi.Draw;
@@ -90,7 +90,7 @@ public partial class KeyboardManager
         case 2057: return InputKey.CapsLock;
 
         case 2117: return InputKey.Insert;
-        //case VirtualKey.Delete: return InputKey.Delete;
+        case 2076: return InputKey.Delete;
         case 2104: return InputKey.PrintScreen;
         case 2074: return InputKey.Home;
         case 2077: return InputKey.End;
@@ -141,7 +141,13 @@ public partial class KeyboardManager
         case 2096: return InputKey.Numpad8;
         case 2097: return InputKey.Numpad9;
 
-        //case CommandLeft: return InputKey.MetaLeft;
+#if DRAWNUI_IOS
+
+        // on Mac Catalyst the Edit menu brings the Command shortcuts
+        case 2227: return InputKey.MetaLeft;
+        case 2231: return InputKey.MetaRight;
+
+#endif
 
         case 2084: return InputKey.NumpadDivide;
         case 2085: return InputKey.NumpadMultiply;

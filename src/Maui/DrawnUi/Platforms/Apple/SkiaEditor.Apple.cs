@@ -344,7 +344,7 @@ namespace DrawnUi.Draw
             return view == null || !responder.IsDescendantOfView(view);
         }
 
-        static UIView FindFirstResponder(UIView root)
+        internal static UIView FindFirstResponder(UIView root)
         {
             if (root == null)
                 return null;

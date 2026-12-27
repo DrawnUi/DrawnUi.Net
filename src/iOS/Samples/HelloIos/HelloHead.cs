@@ -61,7 +61,7 @@ public static class HelloHead
 
     public static void OpenUrl(string url) => Super.OpenLink(url);
 
-    public const string KeyboardNote = "Keys of a connected keyboard are not wired to KeyboardManager on this head yet.";
+    public const string KeyboardNote = "Keys of a connected keyboard, while no text field has the caret.";
 
     /// <summary>Raised when the window is minimized (true) or shown again (false).</summary>
     public static event Action<bool> MinimizedChanged;

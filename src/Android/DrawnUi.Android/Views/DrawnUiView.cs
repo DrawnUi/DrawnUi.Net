@@ -90,6 +90,9 @@ public class DrawnUiView : FrameLayout
         FocusableInTouchMode = true;
         DescendantFocusability = DescendantFocusability.BeforeDescendants;
 
+        if (OperatingSystem.IsAndroidVersionAtLeast(26))
+            DefaultFocusHighlightEnabled = false; // the canvas draws the focus of its own controls
+
         _gpuView = new SkiaViewAccelerated(context)
         {
             OnDraw = DrawFrame,
@@ -295,6 +298,52 @@ public class DrawnUiView : FrameLayout
         }
 
         return true;
+    }
+
+    #endregion
+
+    #region Hardware keyboard
+
+    /// <summary>The window came to the front: the canvas takes the keys when no other view has them.</summary>
+    public override void OnWindowFocusChanged(bool hasWindowFocus)
+    {
+        base.OnWindowFocusChanged(hasWindowFocus);
+        if (hasWindowFocus && RootView?.FindFocus() == null)
+            RequestFocus();
+    }
+
+    /// <summary>
+    /// Keys of a connected keyboard while this view, or the native field of a drawn editor in it, has the focus: the
+    /// canvas navigation first, then <see cref="KeyboardManager.KeyDown"/> for the app. A key nobody used goes on to
+    /// Android, so Back and the volume keys keep working.
+    /// </summary>
+    public override bool DispatchKeyEvent(KeyEvent? e)
+    {
+        if (e == null || _disposed)
+            return base.DispatchKeyEvent(e);
+
+        var key = KeyboardManager.MapToMaui(e.KeyCode);
+        var typing = !IsFocused; // a native field has the key: the app hears it, the drawn controls do not
+        if (e.Action == KeyEventActions.Up)
+        {
+            KeyboardManager.KeyboardReleased(key, typing);
+            return KeyboardManager.LastKeyUsed && !typing || base.DispatchKeyEvent(e);
+        }
+
+        if (e.Action != KeyEventActions.Down)
+            return base.DispatchKeyEvent(e);
+
+        var used = !typing && key != InputKey.Unknown && Canvas.HandleKeyboardNavigation(key, e.IsShiftPressed);
+        if (e.RepeatCount == 0)
+        {
+            KeyboardManager.KeyboardPressed(key, typing);
+            used |= !typing && KeyboardManager.LastKeyUsed;
+        }
+
+        if (!typing && !e.IsCtrlPressed && e.UnicodeChar >= ' ')
+            KeyboardManager.KeyboardChar(char.ConvertFromUtf32(e.UnicodeChar));
+
+        return used || base.DispatchKeyEvent(e);
     }
 
     #endregion

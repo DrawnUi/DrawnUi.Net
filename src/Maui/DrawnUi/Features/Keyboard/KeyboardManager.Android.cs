@@ -1,4 +1,4 @@
-﻿#if ANDROID
+﻿#if ANDROID || DRAWNUI_ANDROID
 
 using Android.InputMethodServices;
 using Android.Views;
@@ -10,6 +10,9 @@ namespace DrawnUi.Draw;
 
 public partial class KeyboardManager
 {
+#if ANDROID
+
+    // the head without MAUI reads the keys in its DrawnUiView
     private static KeysListener _listener;
 
     public static Task GetControllers()
@@ -69,6 +72,9 @@ public partial class KeyboardManager
         //});
     }
 
+#endif
+
+    /// <summary>The key of an Android key code; one without a match is <see cref="InputKey.Unknown"/>.</summary>
     public static InputKey MapToMaui(Keycode keycode)
     {
         switch (keycode)
@@ -178,6 +184,8 @@ public partial class KeyboardManager
         }
     }
 
+#if ANDROID
+
     public class KeysListener : Java.Lang.Object, ViewTreeObserver.IOnGlobalFocusChangeListener, View.IOnKeyListener
     {
         readonly Activity _activity;
@@ -218,6 +226,8 @@ public partial class KeyboardManager
         }
 
     }
+
+#endif
 
 
 

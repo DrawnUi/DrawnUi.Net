@@ -97,6 +97,7 @@
         <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Vulkan\VulkanGpu.cs" Link="SharedAndroid\Vulkan\VulkanGpu.cs" />
         <Compile Include="..\..\Maui\DrawnUi\Platforms\Android\Vulkan\VulkanNative.cs" Link="SharedAndroid\Vulkan\VulkanNative.cs" />
         <Compile Include="..\..\Maui\DrawnUi\Super.Keyboard.Maui.cs" Link="SharedAndroid\Super.Keyboard.Maui.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Features\Keyboard\KeyboardManager.Android.cs" Link="SharedAndroid\KeyboardManager.Android.cs" />
     </ItemGroup>
 
     <!-- files shared with the WPF head: app files by relative path, touch with one id per finger -->

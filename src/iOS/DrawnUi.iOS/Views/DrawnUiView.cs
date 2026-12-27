@@ -85,6 +85,7 @@ public class DrawnUiView : UIView
         Canvas.AttachHost(this);
         Canvas.ConnectDesktopDrawable(_gpuView);
         Canvas.FrameRequested += OnFrameRequested;
+        Canvas.FocusedItemChanged += OnDrawnFocusChanged;
     }
 
     private static void EnsureSuperInitialized()
@@ -140,6 +141,7 @@ public class DrawnUiView : UIView
         link.AddToRunLoop(NSRunLoop.Main, NSRunLoopMode.Common); // Common: frames go on while a native scroll moves
         _displayLink = link;
         Canvas.Update();
+        TakeKeys();
     }
 
     // raised on the thread that changed the canvas, once until the next frame starts
@@ -247,6 +249,70 @@ public class DrawnUiView : UIView
 
     #endregion
 
+    #region Hardware keyboard
+
+    /// <summary>The canvas can have the keys of a connected keyboard; this shows no keyboard on screen.</summary>
+    public override bool CanBecomeFirstResponder => true;
+
+    // a drawn editor let go of the keyboard: the keys come back to the canvas
+    private void OnDrawnFocusChanged(object? sender, EventArgs e) => TakeKeys();
+
+    private void TakeKeys() => MainThread.BeginInvokeOnMainThread(() =>
+    {
+        if (!_disposed && Window != null && Canvas.FocusedChild is not SkiaEditor && SkiaEditor.FindFirstResponder(Window) == null)
+            BecomeFirstResponder();
+    });
+
+    /// <summary>
+    /// Keys of a connected keyboard while this view, or the native field of a drawn editor in it, has them: the canvas
+    /// navigation first, then <see cref="KeyboardManager.KeyDown"/> for the app. A key nobody used goes on to iOS.
+    /// </summary>
+    public override void PressesBegan(NSSet<UIPress> presses, UIPressesEvent evt)
+    {
+        var typing = !IsFirstResponder; // a native field has the key: the app hears it, the drawn controls do not
+        var used = false;
+        foreach (var press in presses.ToArray<UIPress>())
+        {
+            var key = KeyboardManager.MapToMaui((int)press.Type);
+            var flags = press.Key?.ModifierFlags ?? 0;
+            if (!typing && key != InputKey.Unknown)
+                Canvas.HandleKeyboardNavigation(key, flags.HasFlag(UIKeyModifierFlags.Shift));
+
+            KeyboardManager.KeyboardPressed(key, typing);
+            used |= !typing && KeyboardManager.LastKeyUsed;
+
+            // named keys (arrows, F1) come as "UIKeyInput..." texts
+            if (!typing && (flags & (UIKeyModifierFlags.Control | UIKeyModifierFlags.Command)) == 0
+                        && press.Key?.Characters is { Length: 1 or 2 } text && !char.IsControl(text[0]))
+                KeyboardManager.KeyboardChar(text);
+        }
+
+        if (!used)
+            base.PressesBegan(presses, evt);
+    }
+
+    /// <inheritdoc/>
+    public override void PressesEnded(NSSet<UIPress> presses, UIPressesEvent evt)
+    {
+        ReleaseKeys(presses);
+        base.PressesEnded(presses, evt);
+    }
+
+    /// <inheritdoc/>
+    public override void PressesCancelled(NSSet<UIPress> presses, UIPressesEvent evt)
+    {
+        ReleaseKeys(presses);
+        base.PressesCancelled(presses, evt);
+    }
+
+    private void ReleaseKeys(NSSet<UIPress> presses)
+    {
+        foreach (var press in presses.ToArray<UIPress>())
+            KeyboardManager.KeyboardReleased(KeyboardManager.MapToMaui((int)press.Type), !IsFirstResponder);
+    }
+
+    #endregion
+
     /// <summary>Stops drawing and releases the drawn tree. Call it when the view leaves for good.</summary>
     protected override void Dispose(bool disposing)
     {
@@ -256,6 +322,7 @@ public class DrawnUiView : UIView
             _displayLink?.Invalidate();
             _displayLink = null;
             Canvas.FrameRequested -= OnFrameRequested;
+            Canvas.FocusedItemChanged -= OnDrawnFocusChanged;
             Canvas.DetachHost();
             Canvas.DisconnectedHandler();
             Canvas.Dispose();
