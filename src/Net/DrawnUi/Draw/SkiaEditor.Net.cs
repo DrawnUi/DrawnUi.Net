@@ -246,8 +246,8 @@ public partial class SkiaEditor
 
         var from = extendSelection && HasSelection && _selectionMovingEdge >= 0 ? _selectionMovingEdge : CursorPosition;
         var target = VisualArrowTarget(from, right);
-        if (target < 0)
-            StubMoveCursor(right ? 1 : -1, extendSelection);
+        if (target < 0) // one character as the reader sees it: an emoji is two or more code units
+            StubMoveCursor(right ? CodeUnitsAfterCaret(Text, from, 1) : -CodeUnitsBeforeCaret(Text, from, 1), extendSelection);
         else if (target != from)
             StubMoveCursor(target - from, extendSelection);
     }
