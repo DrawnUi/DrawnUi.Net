@@ -415,6 +415,7 @@ public class SkiaMauiEntry : SkiaMauiElement, ISkiaGestureListener
     protected virtual void WhenFocusChanged(bool state)
     {
         FocusChanged?.Invoke(this, state);
+        CommandOnFocusChanged?.Execute(state);
     }
 
     protected void SetFocusInternal(bool value)
