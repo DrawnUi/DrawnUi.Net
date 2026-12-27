@@ -1088,6 +1088,9 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         12.0,
         propertyChanged: OnLookChanged);
 
+    /// <summary>
+    /// Sets the size of the caption. Default is 12.
+    /// </summary>
     public double FontSize
     {
         get { return (double)GetValue(FontSizeProperty); }
@@ -1165,7 +1168,7 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         string.Empty, propertyChanged: OnLookChanged);
 
     /// <summary>
-    /// Bind to your own content!
+    /// Sets the caption when the button uses its built-in content.
     /// </summary>
     public string Text
     {
@@ -1238,6 +1241,9 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         typeof(SkiaButton),
         null);
 
+    /// <summary>
+    /// Runs a command when the user taps the button.
+    /// </summary>
     public ICommand CommandTapped
     {
         get { return (ICommand)GetValue(CommandTappedProperty); }
@@ -1249,6 +1255,9 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         typeof(SkiaButton),
         null);
 
+    /// <summary>
+    /// Value passed to CommandTapped.
+    /// </summary>
     public object CommandTappedParameter
     {
         get { return GetValue(CommandTappedParameterProperty); }
@@ -1311,6 +1320,9 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         WhiteColor,
         propertyChanged: NeedApplyProperties);
 
+    /// <summary>
+    /// Sets the color of the built-in caption. Default is White.
+    /// </summary>
     public Color TextColor
     {
         get { return (Color)GetValue(TextColorProperty); }

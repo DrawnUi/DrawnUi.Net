@@ -16,6 +16,9 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
 #if !BROWSER && !DRAWNUI_NET
     [System.ComponentModel.TypeConverter(typeof(Microsoft.Maui.Converters.CornerRadiusTypeConverter))]
 #endif
+    /// <summary>
+    /// Rounds the corners of the button. Default is 8.
+    /// </summary>
     public CornerRadius CornerRadius
     {
         get { return (CornerRadius)GetValue(CornerRadiusProperty); }

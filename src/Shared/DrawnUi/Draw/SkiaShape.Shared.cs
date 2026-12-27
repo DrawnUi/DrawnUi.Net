@@ -45,30 +45,45 @@ namespace DrawnUi.Draw
             default(CornerRadius),
             propertyChanged: NeedInvalidateMeasure);
 
+        /// <summary>
+        /// Defines the outline when Type is set to Path.
+        /// </summary>
         public string PathData
         {
             get => (string)GetValue(PathDataProperty);
             set => SetValue(PathDataProperty, value);
         }
 
+        /// <summary>
+        /// Selects the outline, such as Rectangle, Circle, Ellipse or Path. Default is Rectangle.
+        /// </summary>
         public new ShapeType Type
         {
             get => (ShapeType)GetValue(TypeProperty);
             set => SetValue(TypeProperty, value);
         }
 
+        /// <summary>
+        /// Sets the outline thickness. Use a positive value to show the stroke. Default is 0.
+        /// </summary>
         public double StrokeWidth
         {
             get => (double)GetValue(StrokeWidthProperty);
             set => SetValue(StrokeWidthProperty, value);
         }
 
+        /// <summary>
+        /// Sets the color of the outline. Default is Gray.
+        /// </summary>
         public Color StrokeColor
         {
             get => (Color)GetValue(StrokeColorProperty);
             set => SetValue(StrokeColorProperty, value);
         }
 
+        /// <summary>
+        /// Rounds the corners of a rectangle. Default is 0.
+        /// </summary>
         public CornerRadius CornerRadius
         {
             get => (CornerRadius)GetValue(CornerRadiusProperty);

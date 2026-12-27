@@ -648,7 +648,7 @@ namespace DrawnUi.Draw
             propertyChanged: ChildrenPropertyChanged);
 
         /// <summary>
-        /// This is used by MAUI to set content from XAML. 
+        /// Controls placed directly inside this one. In XAML they go between its tags.
         /// </summary>
         public IList<SkiaControl> Children
         {
@@ -3964,6 +3964,9 @@ namespace DrawnUi.Draw
             8.0,
             propertyChanged: NeedInvalidateMeasure);
 
+        /// <summary>
+        /// Sets the gap between adjacent items in a stack or row. Default is 8.
+        /// </summary>
         public double Spacing
         {
             get { return (double)GetValue(SpacingProperty); }
@@ -10431,7 +10434,7 @@ namespace DrawnUi.Draw
         DataTemplate _itemTemplate;
 
         /// <summary>
-        /// Kind of BindableLayout.DrawnTemplate
+        /// Creates the control used to display each item in ItemsSource.
         /// </summary>
         public DataTemplate ItemTemplate
         {
