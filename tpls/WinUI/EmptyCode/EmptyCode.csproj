@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <Platforms>x64;ARM64</Platforms>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+        <SelfContained>false</SelfContained>
+        <UseWinUI>true</UseWinUI>
+        <!-- a plain exe: no MSIX package, the Windows App SDK files ship beside it -->
+        <WindowsPackageType>None</WindowsPackageType>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <!-- keeps the compiled XAML (.pri) in the published folder -->
+        <EnableMsixTooling>true</EnableMsixTooling>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>EmptyCode</RootNamespace>
+        <AssemblyName>EmptyCode</AssemblyName>
+        <Product>DrawnApp</Product>
+        <ApplicationIcon>icon.ico</ApplicationIcon>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="DrawnUi.WinUI" Version="1.11.0.15" />
+    </ItemGroup>
+
+    <!-- files the drawn UI reads, copied next to the exe and addressed by bare file name ("drawnui.svg") -->
+    <ItemGroup>
+        <Content Include="icon.ico" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="Resources\Fonts\OpenSans-Regular.ttf" Link="OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="Resources\Fonts\OpenSans-Semibold.ttf" Link="OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="Resources\Raw\dotnetbotcar.png" Link="dotnetbotcar.png" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="Resources\Raw\drawnui.svg" Link="drawnui.svg" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>
