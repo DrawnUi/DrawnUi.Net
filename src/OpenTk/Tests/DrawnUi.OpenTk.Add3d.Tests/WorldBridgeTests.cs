@@ -445,6 +445,81 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void A_color_look_matches_post_processing_and_applies_once()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+
+        // A table of 4 tiles that turns every color into its negative.
+        using var strip = new SKBitmap(16, 4, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+        for (int y = 0; y < 4; y++)
+            for (int x = 0; x < 16; x++)
+                strip.SetPixel(x, y, new SKColor((byte)(255 - x % 4 * 85), (byte)(255 - y * 85), (byte)(255 - x / 4 * 85)));
+        using var table = strip.Encode(SKEncodedImageFormat.Png, 100);
+
+        // A lit ball, blended smoke and additive light over a sky color, on their own and over each other.
+        byte[] Draw(ColorLook3D? look, PostProcessing3D? post = null, bool useTable = false)
+        {
+            using var world = new World3DGl(gr);
+            world.Add(Mesh3D.Sphere(.8f), new(.7f, .35f, .2f));
+            world.SetLighting(Vector3.Normalize(new(.4f, .8f, .5f)), Vector3.One, new(.3f), new(.1f), new(.25f, .45f, .7f));
+            for (int i = 0; i < 2; i++)
+            {
+                int emitter = world.AddParticles(new(i - .5f, .4f, 1), new ParticleSystem3D(1, Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero, 1, 1, 1, i == 0 ? new(.6f, .6f, .65f, .5f) : new(.5f, .25f, .1f, .4f), Additive: i == 1));
+                world.SetParticleState(emitter, new(i - .5f, .4f, 1), .5f);
+            }
+
+            if (useTable)
+                look = look!.Value with { Table = world.AddPicture(table.ToArray()) };
+            world.SetColorLook(look);
+            world.SetPostProcessing(post);
+            var image = world.Render(96, 96, new Camera3D(new(0, 0, 4), Vector3.Zero, 40, .05f, 100), [Matrix4x4.Identity], 1, true, false);
+            using var bitmap = new SKBitmap(96, 96, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        (double Mean, int Most) Off(byte[] a, byte[] b)
+        {
+            var d = a.Zip(b, (x, y) => Math.Abs(x - y)).ToArray();
+            output.WriteLine($"off by {d.Average():0.00}, at most {d.Max()}");
+            return (d.Average(), d.Max());
+        }
+
+        var balance = new Vector3(1.05f, 1, .9f);
+        var look = new ColorLook3D(.4f, 1.15f, 1.25f) { Balance = balance };
+        var grade = new PostProcessing3D(Exposure: .4f, Contrast: 1.15f, Saturation: 1.25f) { Balance = balance };
+        var plain = Draw(null);
+        var looked = Draw(look);
+        Assert.True(Off(plain, looked).Mean > 5);
+        Assert.Equal(plain, Draw(new ColorLook3D()));
+        // Apart where a look past white meets a blend or a smoothed edge: the pass clips after blending.
+        var graded = Draw(null, grade);
+        Assert.True(Off(looked, graded).Mean < .6);
+        Assert.InRange(looked.Zip(graded, (x, y) => Math.Abs(x - y) > 8 ? 1.0 : 0).Average(), 0, .02);
+        // With both, and with a finishing pass running for bloom, still once.
+        Assert.Equal(looked, Draw(look, grade));
+        Assert.True(Off(Draw(look, new PostProcessing3D(Bloom: .3f)), Draw(null, grade with { Bloom = .3f })) is { Most: < 2 });
+
+        var negative = plain.Select((v, i) => i % 4 == 3 ? v : (byte)(255 - v)).ToArray();
+        Assert.True(Off(negative, Draw(new ColorLook3D(), new PostProcessing3D(Bloom: .0001f), true)) is { Mean: < .6, Most: < 3 });
+        Off(negative, Draw(new ColorLook3D(), null, true));
+
+        Assert.Throws<ArgumentException>(() => Draw(new ColorLook3D(float.NaN)));
+        Assert.Throws<ArgumentException>(() => Draw(new ColorLook3D { Table = 3 }));
+    }
+
+    [Fact]
     public void One_sky_picture_lights_mirrors_and_shade_and_fades_into_the_next()
     {
         GLFWProvider.CheckForMainThread = false;
@@ -462,7 +537,8 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         using var world = new World3DGl(gr);
         world.SetLighting(new(.3f, .6f, .7f), Vector3.Zero, new(.2f, .3f, .4f), new(.1f), new(0));
         world.Add(Mesh3D.Sphere(1), Vector3.One, roughness: 1);
-        world.Add(Mesh3D.Sphere(1), Vector3.One, metallic: 1, roughness: .1f, reflection: 1);
+        int metal = world.Add(Mesh3D.Sphere(1), Vector3.One, metallic: 1, roughness: .1f);
+        world.SetSurface(metal, reflection: 1);
         Matrix4x4[] scene = [Matrix4x4.CreateTranslation(-1.1f, 0, 0), Matrix4x4.CreateTranslation(1.1f, 0, 0)];
         var camera = new Camera3D(new(0, 0, 6), Vector3.Zero, 40, .05f, 100);
         double slowest = 0;
@@ -477,24 +553,23 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
             return bitmap.Bytes;
         }
 
-        // Every frame until the sky is as set; the largest change of a pixel between two frames.
-        (byte[] Last, int Step, int Frames) Settle(byte[] last)
+        // Every frame until the sky is as set; the most values that jump by over 20 between two frames.
+        (byte[] Last, int Jumps, int Frames) Settle(byte[] last)
         {
-            int step = 0, frames = 0;
+            int jumps = 0, frames = 0;
             var limit = DateTime.UtcNow.AddSeconds(20);
             while (world.IsSkyBusy)
             {
                 Assert.True(DateTime.UtcNow < limit);
                 var now = Read();
-                for (int i = 0; i < now.Length; i++)
-                    step = Math.Max(step, Math.Abs(now[i] - last[i]));
+                jumps = Math.Max(jumps, now.Zip(last, (a, b) => Math.Abs(a - b) > 20 ? 1 : 0).Sum());
 
                 last = now;
                 frames++;
                 Thread.Sleep(5);
             }
 
-            return (Read(), step, frames);
+            return (Read(), jumps, frames);
         }
 
         byte[] File_(string name) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", name));
@@ -505,12 +580,16 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         world.SetSky(day);
         var (first, _, _) = Settle(none);
         Assert.False(none.SequenceEqual(first));
+        // The metal ball has no light of its own: what it shows is the sky.
+        int mirror = (64 * 256 + 160) * 4;
+        Assert.True(none.AsSpan(mirror, 3).SequenceEqual(new byte[3]) && first[mirror] + first[mirror + 1] + first[mirror + 2] > 30);
         slowest = 0;
         world.SetSky(studio, fadeSeconds: 1);
-        var (second, step, frames) = Settle(first);
+        var (second, jumps, frames) = Settle(first);
         Assert.False(first.SequenceEqual(second));
-        output.WriteLine($"fade: {frames} frames, largest step {step} of 255, slowest frame {slowest:0.0} ms");
-        Assert.True(frames > 20 && step < 40, $"{frames} frames, step {step}");
+        output.WriteLine($"fade: {frames} frames, at most {jumps} values jump in one, slowest frame {slowest:0.0} ms");
+        // The glint of the sun in the ball may.
+        Assert.True(frames > 20 && jumps < 150, $"{frames} frames, {jumps} of {first.Length} values jump");
         // Not asserted: a busy PC stretches any frame.
         world.SetSky(day, intensity: 1);
         Assert.True(first.SequenceEqual(Settle(second).Last));

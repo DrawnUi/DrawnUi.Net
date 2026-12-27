@@ -23,7 +23,7 @@ function Get-WorldContract([string]$Path) {
     ).WithParameterOptions('IncludeType, IncludeName, IncludeParamsRefOut, IncludeDefaultValue')
     $members=[Microsoft.CodeAnalysis.INamespaceOrTypeSymbol].GetMethod('GetMembers',[type[]]@())
     $display=[Microsoft.CodeAnalysis.ISymbol].GetMethod('ToDisplayString')
-    foreach($name in 'World3DGl','World3DGl+FrameStats','World3DGl+Map','SkiaWorld3D','WorldShaderWarmup','PointLight3D','SpotLight3D','Glow3D','VolumetricFog3D','PostProcessing3D','Rain3D','ParticleSystem3D','Camera3D','Texture3D','ImportedModel3D','ImportedPart3D','WorldHit3D','Animator3D','Clip3D','GlbFile3D','ParticleSheet3D') {
+    foreach($name in 'World3DGl','World3DGl+FrameStats','World3DGl+Map','SkiaWorld3D','WorldShaderWarmup','PointLight3D','SpotLight3D','Glow3D','VolumetricFog3D','PostProcessing3D','Rain3D','ParticleSystem3D','Camera3D','Texture3D','ImportedModel3D','ImportedPart3D','WorldHit3D','Animator3D','Clip3D','GlbFile3D','ParticleSheet3D','ColorLook3D') {
         $type=$asm.GetTypeByMetadataName("DrawnUi.Add3d.$name")
         if(!$type){throw "Missing type $name in $Path"}
         foreach($member in $members.Invoke($type,@())) {

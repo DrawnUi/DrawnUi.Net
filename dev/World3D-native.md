@@ -176,6 +176,14 @@ world.material_mut(material_id).set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
 
 C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` with `SetMap` and use `Vector3.One` for untinted texture. Default emission is zero. Negative or nonfinite inputs and overflowing products are rejected without changing material.
 
+### Color look without a pass of its own
+
+```csharp
+world.SetColorLook(new ColorLook3D(Exposure: .35f, Contrast: 1.15f, Saturation: 1.2f, Balance: new(1.06f, 1, .92f)));
+```
+
+Grades colors while materials draw, for phones and worlds without `PostProcessing3D`. The same numbers look the same in both, and colors are graded once: the look takes the place of the grading of `SetPostProcessing`, and a finishing pass that runs anyway (bloom, lens blur, volumetric fog) applies it. `Table` is a handle of `AddPicture`: a PNG strip of N tiles, N x N pixels each (256 x 16), red across a tile, green down, blue from tile to tile. Set `new ColorLook3D()` before the shaders warm up when a look comes later; its numbers then change freely.
+
 ### Picture particles
 
 `ParticleSystem3D.Sheet` draws pictures in place of soft round dots: smoke, flames, dust, debris. `AddPicture` reads the sheet once; emitters can share it.
