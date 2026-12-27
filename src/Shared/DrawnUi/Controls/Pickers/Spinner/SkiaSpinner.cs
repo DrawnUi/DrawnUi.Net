@@ -9,7 +9,7 @@ namespace DrawnUi.Controls;
 /// and allows spinning to select an item through gesture interaction.
 /// </summary>
 [ContentProperty("ItemTemplate")]
-public class SkiaSpinner : SkiaLayout
+public partial class SkiaSpinner : SkiaLayout
 {
     public SkiaSpinner()
     {

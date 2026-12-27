@@ -26,7 +26,8 @@ namespace DrawnUi.Draw
         public event EventHandler SizeChanged;
 
         /// <summary>
-        /// Stored for app code: the controls of this head react to input whatever it says.
+        /// WPF: false keeps the control and its children from taking input. The other heads only store the value:
+        /// switch input off there with RespondsToGestures or InputTransparent.
         /// </summary>
         public bool IsEnabled
         {
@@ -41,7 +42,7 @@ namespace DrawnUi.Draw
                 field = value;
                 OnPropertyChanged();
             }
-        }
+        } = true;
 
         public IList<object> Effects { get; } = new List<object>();
 

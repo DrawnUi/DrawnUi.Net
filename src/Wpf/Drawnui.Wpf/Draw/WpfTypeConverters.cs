@@ -25,7 +25,9 @@ public class DrawnColorConverter : TypeConverter
 
     /// <inheritdoc/>
     public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
-        => sourceType == typeof(string);
+        => sourceType == typeof(string)
+           || sourceType == typeof(System.Windows.Media.Color)
+           || sourceType == typeof(System.Windows.Media.SolidColorBrush);
 
     /// <inheritdoc/>
     public override bool CanConvertTo(ITypeDescriptorContext context, Type destinationType)
@@ -34,7 +36,10 @@ public class DrawnColorConverter : TypeConverter
     /// <inheritdoc/>
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {
-        if (value is not string text || string.IsNullOrWhiteSpace(text))
+        if (value is not string text)
+            return WpfValues.Convert(value, typeof(DrawnUi.Color));
+
+        if (string.IsNullOrWhiteSpace(text))
             return null;
 
         text = text.Trim();
@@ -56,6 +61,14 @@ public class DrawnColorConverter : TypeConverter
     /// <inheritdoc/>
     public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
         => value is DrawnUi.Color color ? color.ToHex() : base.ConvertTo(context, culture, value, destinationType);
+}
+
+/// <summary>Converts XAML text to a solid DrawnUI <see cref="DrawnUi.Draw.Brush"/>: <c>Background="Red"</c>.</summary>
+public class DrawnBrushConverter : DrawnColorConverter
+{
+    /// <inheritdoc/>
+    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+        => base.ConvertFrom(context, culture, value) is DrawnUi.Color color ? new DrawnUi.Draw.SolidColorBrush(color) : null;
 }
 
 /// <summary>Converts XAML text to a DrawnUI <see cref="DrawnUi.Views.Thickness"/> using WPF's parsing.</summary>

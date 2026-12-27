@@ -997,6 +997,42 @@ public partial class SkiaLayout
     private int _prefillRunning;
 
     /// <summary>
+    /// True when cells may be made, bound and measured on background threads. Cells of a DataTemplate written in WPF
+    /// XAML belong to the UI thread.
+    /// </summary>
+    internal bool CellsUseAnyThread
+    {
+        get
+        {
+#if WPF
+
+            return ItemTemplate is not WpfDataTemplate;
+
+#else
+
+            return true;
+
+#endif
+        }
+    }
+
+    /// <summary>
+    /// Runs work that makes, binds or measures cells: on a pool thread, or between two frames of the UI thread when
+    /// the cells belong to it (see <see cref="CellsUseAnyThread"/>).
+    /// </summary>
+    internal Task RunCellWork(Action work, CancellationToken token = default)
+    {
+#if WPF
+
+        if (ItemTemplate is WpfDataTemplate template)
+            return template.Run(work, token);
+
+#endif
+
+        return Task.Run(work, token);
+    }
+
+    /// <summary>
     /// Creates, in the background, the cells preparation will need while scrolling (the viewport, 2 viewports ahead,
     /// 1 behind), so they are not constructed in the middle of a scroll: a row cell builds its whole control tree, and
     /// building dozens of them while scrolling feeds .NET collections that pause the render thread.
@@ -1008,7 +1044,7 @@ public partial class SkiaLayout
         return;
 #endif
         var adapter = ChildrenFactory;
-        if (adapter == null || adapter.IsDisposed || !adapter.TemplatesAvailable)
+        if (adapter == null || adapter.IsDisposed || !adapter.TemplatesAvailable || !CellsUseAnyThread)
             return;
 
         // viewport + 2 ahead + 1 behind, plus the cells whose bakes are in flight and the window slides: measured ~6 viewports
@@ -2803,7 +2839,7 @@ public partial class SkiaLayout
         Debug.WriteLine(
             $"[SkiaLayout] Head insert measuring {count} items, constraints {constraints.Width:0.0}x{constraints.Height:0.0}px scale {scale:0.00}");
 
-        Task.Run(() =>
+        RunCellWork(() =>
         {
             try
             {
@@ -4253,7 +4289,11 @@ public partial class SkiaLayout
         // Special case for single item remeasurement
         if (context?.IsSingleItemRemeasurement == true && context.SingleItemIndex.HasValue)
         {
-            MeasureSingleItem(context.SingleItemIndex.Value, constraints, scale, cancellationToken, true);
+            if (CellsUseAnyThread)
+                MeasureSingleItem(context.SingleItemIndex.Value, constraints, scale, cancellationToken, true);
+            else
+                await RunCellWork(() => MeasureSingleItem(context.SingleItemIndex.Value, constraints, scale, cancellationToken, true),
+                    cancellationToken);
             return;
         }
 
@@ -4350,7 +4390,8 @@ public partial class SkiaLayout
                 cancellationToken);
 #else
             // Measure batch on background thread
-            var measuredBatch = await Task.Run(() => MeasureBatchInBackground(
+            List<MeasuredItemInfo> measuredBatch = null;
+            await RunCellWork(() => measuredBatch = MeasureBatchInBackground(
                 constraints, scale, currentBatchStart, itemsToMeasure, cursor,
                 cancellationToken), cancellationToken);
 #endif

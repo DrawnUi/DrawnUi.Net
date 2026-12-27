@@ -1,10 +1,9 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 using DrawnUi.Wpf;
 using Xunit;
+using static DrawnUi.Wpf.Tests.UiThread;
 
 namespace DrawnUi.Wpf.Tests;
 
@@ -87,55 +86,5 @@ public class HostReleaseTests
         host.Dispose();
         place.Children.Clear();
         return new WeakReference(host);
-    }
-
-    /// <summary>Runs the thread's messages for a moment.</summary>
-    static void Pump()
-    {
-        var frame = new DispatcherFrame();
-        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300), };
-        timer.Tick += (_, _) =>
-        {
-            timer.Stop();
-            frame.Continue = false;
-        };
-        timer.Start();
-        Dispatcher.PushFrame(frame);
-    }
-
-    static readonly Dispatcher Ui = StartUi();
-
-    /// <summary>One UI thread for every test, as in an app.</summary>
-    static Dispatcher StartUi()
-    {
-        var ready = new TaskCompletionSource<Dispatcher>();
-        var thread = new Thread(() =>
-        {
-            ready.SetResult(Dispatcher.CurrentDispatcher);
-            Dispatcher.Run();
-        })
-        {
-            IsBackground = true,
-        };
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.Start();
-        return ready.Task.Result;
-    }
-
-    static void OnUiThread(Action test)
-    {
-        ExceptionDispatchInfo failed = null;
-        Ui.Invoke(() =>
-        {
-            try
-            {
-                test();
-            }
-            catch (Exception e)
-            {
-                failed = ExceptionDispatchInfo.Capture(e);
-            }
-        });
-        failed?.Throw();
     }
 }

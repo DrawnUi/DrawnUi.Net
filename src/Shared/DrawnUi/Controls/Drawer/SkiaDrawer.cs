@@ -8,7 +8,7 @@ namespace DrawnUi.Controls
     /// Slides a panel in from an edge of the screen.
     /// </summary>
     [ContentProperty("Content")]
-    public class SkiaDrawer : SnappingLayout, IVisibilityAware
+    public partial class SkiaDrawer : SnappingLayout, IVisibilityAware
     {
         public SkiaDrawer()
         {

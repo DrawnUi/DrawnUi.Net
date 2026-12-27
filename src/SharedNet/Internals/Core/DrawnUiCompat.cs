@@ -147,46 +147,6 @@ namespace DrawnUi.Draw
         Enabled
     }
 
-
-    public static class AddGestures
-    {
-        public static IDictionary<SkiaControl, GestureListener> AttachedListeners { get; } = new Dictionary<SkiaControl, GestureListener>();
-
-        public sealed class GestureListener : ISkiaGestureListener
-        {
-            public bool InputTransparent => false;
-
-            public bool LockFocus => false;
-
-            public bool BlockGesturesBelow => false;
-
-            public bool CanDraw => true;
-
-            public string Tag => nameof(GestureListener);
-
-            public Guid Uid { get; } = Guid.NewGuid();
-
-            public int ZIndex => 0;
-
-            public DateTime? GestureListenerRegistrationTime { get; set; }
-
-            public ISkiaGestureListener OnSkiaGestureEvent(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
-            {
-                return null;
-            }
-
-            public bool SetFrameworkFocus(bool focus)
-            {
-                return false;
-            }
-
-            public bool HitIsInside(float x, float y)
-            {
-                return false;
-            }
-        }
-    }
-
     public static partial class ColorExtensions
     {
         public static DrawnUi.Color MakeDarker(this DrawnUi.Color color, double percent)

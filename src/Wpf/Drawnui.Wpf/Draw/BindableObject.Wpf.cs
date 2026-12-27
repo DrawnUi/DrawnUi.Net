@@ -42,6 +42,7 @@ namespace DrawnUi.Draw
 
             DataContextChanged += (_, e) =>
             {
+                ConnectBindings();
                 if (_syncingContext)
                     return;
 
@@ -76,6 +77,11 @@ namespace DrawnUi.Draw
 
             if (e.Property == IsEnabledProperty && this is View view)
             {
+                // A disabled parent reads as disabled on every element under it in WPF. DrawnUI's own IsEnabled
+                // already covers the children, so only the value set on this element goes to the engine.
+                if (!(bool)e.NewValue && DependencyPropertyHelper.GetValueSource(this, e.Property).IsCoerced)
+                    return;
+
                 (WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(nameof(View.IsEnabled));
                 SyncingFromMirror = true;
                 try
@@ -99,12 +105,30 @@ namespace DrawnUi.Draw
                     SyncingFromMirror = false;
                 }
             }
+            else if (e.Property.OwnerType == typeof(System.Windows.Controls.Grid))
+            {
+                // Grid.Column="1" as in a WPF Grid
+                if (e.Property == System.Windows.Controls.Grid.ColumnProperty)
+                    Grid.SetColumn(this, (int)e.NewValue);
+                else if (e.Property == System.Windows.Controls.Grid.RowProperty)
+                    Grid.SetRow(this, (int)e.NewValue);
+                else if (e.Property == System.Windows.Controls.Grid.ColumnSpanProperty)
+                    Grid.SetColumnSpan(this, (int)e.NewValue);
+                else if (e.Property == System.Windows.Controls.Grid.RowSpanProperty)
+                    Grid.SetRowSpan(this, (int)e.NewValue);
+            }
         }
 
         private void OnBindablePropertyChangedForMirror(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == null)
                 return;
+
+            if (e.PropertyName == nameof(Parent))
+            {
+                FollowParent();
+                return;
+            }
 
             var isContext = e.PropertyName == nameof(BindingContext);
             if (isContext ? _syncingContext : SyncingFromMirror)

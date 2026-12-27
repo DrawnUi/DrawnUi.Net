@@ -320,6 +320,9 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     }
 
     /// <inheritdoc/>
+    protected override System.Collections.IEnumerator LogicalChildren => new object[] { Canvas, }.GetEnumerator();
+
+    /// <inheritdoc/>
     protected override int VisualChildrenCount => _gpuView != null ? 1 : 0;
 
     /// <inheritdoc/>

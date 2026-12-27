@@ -22,7 +22,7 @@ namespace DrawnUi.Draw
         /// <returns>Task that completes when pool filling is done or cancelled</returns>
         public Task FillPoolInBackgroundAsync(int size)
         {
-            if (IsDisposed || _templatedViewsPool == null)
+            if (IsDisposed || _templatedViewsPool == null || !_parent.CellsUseAnyThread)
                 return Task.CompletedTask;
 
             lock (_fillLock)

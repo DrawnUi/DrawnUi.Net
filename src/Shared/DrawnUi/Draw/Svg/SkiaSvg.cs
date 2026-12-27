@@ -14,7 +14,7 @@ namespace DrawnUi.Draw
     /// Draws vector artwork from SVG markup or a file. Use SvgString for a small inline icon.
     /// </summary>
     [ContentProperty("SvgString")]
-    public class SkiaSvg : SkiaControl
+    public partial class SkiaSvg : SkiaControl
     {
         public static readonly BindableProperty TintColorProperty = BindableProperty.Create(nameof(TintColor),
             typeof(Color), typeof(SkiaSvg),
