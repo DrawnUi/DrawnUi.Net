@@ -96,7 +96,33 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.18
+## What's New 1.10.9.19
+
+  * SkiaPicker opens its list on WPF, OpenTK and pure WebAssembly
+  * SkiaRadioButton: TextColor sets the caption color
+  * SkiaWheelPicker follows VisibleItems and TextSelectedColor, SkiaSpinner shows its slices in both directions, SkiaTabsSelector selects its last tab for an index past the end
+  * Scroll bar with AutoHide = false shows from the start and keeps the colors you give it
+  * Long lists: keyboard focus stays with its item while you scroll, and Tab continues from rows on screen
+  * Lists: a new ItemTemplate updates the rows of a list on screen
+  * SkiaShell: tabs and toasts use your app's label font
+  * SkiaShape with a path clips its children to the outline you see
+  * Images: Source can change at any moment during a load, and pictures on screen stay there whatever the image cache limit
+  * ImageComposite redraws changes in place after a scroll, and grids redraw only the cells that changed
+  * Blazor: SkiaImage loads files your app saved (file:// sources)
+  * SkiaMasonry sizes itself without a set width
+  * A right-to-left single-line label wider than its box starts at the right edge
+  * Text inside outlined shapes gets its full height
+  * Rows beside a changed row stay complete in cached lists
+  * Fonts added without a weight are the family's Regular
+  * Images that leave the screen with a failed load stop trying until they are shown again
+  * Popup windows: a press outside closes them and taps nothing else
+  * Focused text field stays above keyboard when phone turns
+  * Windows: Home and End move to start and end of line in text fields
+  * OpenTK draws sharp on Retina Macs, closes its windows cleanly, and release builds write log messages
+  * Blazor: a control clicked or tapped shows no focus ring; the keyboard still shows it
+  * Android: a MaxFps cap stays as you set it
+
+### 1.10.9.18
 
   * Mac Catalyst: UseDrawnUi() works without startup settings
   * Content replaced on a still canvas shows at once
