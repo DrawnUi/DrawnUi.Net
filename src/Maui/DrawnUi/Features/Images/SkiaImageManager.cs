@@ -515,7 +515,15 @@ public partial class SkiaImageManager : IDisposable
         lock (lockObject)
         {
             if (_queue.Remove(item, out _, out _, ReferenceEqualityComparer.Instance))
+            {
                 _queue.Enqueue(item, priority);
+                return;
+            }
+
+            // held during a fling: it goes back to the queue at the raised priority
+            var held = _heldForFling.FindIndex(x => ReferenceEquals(x.Item, item));
+            if (held >= 0)
+                _heldForFling[held] = (item, priority);
         }
     }
 
