@@ -112,7 +112,7 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
                 Margin = new(26, 0, 0, 0),
                 FontSize = 14,
                 MaxLines = 2,
-                TextColor = Colors.Black,
+                TextColor = TextColor,
                 VerticalOptions = LayoutOptions.Center
             }
         };
@@ -174,7 +174,7 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
                 Margin = new(28, 0, 0, 0),
                 FontSize = 14,
                 MaxLines = 2,
-                TextColor = Colors.Black,
+                TextColor = TextColor,
                 VerticalOptions = LayoutOptions.Center
             }
         };
@@ -259,7 +259,7 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
                 Margin = new(28, 0, 0, 0),
                 FontSize = 14,
                 MaxLines = 2,
-                TextColor = Colors.Black,
+                TextColor = TextColor,
                 VerticalOptions = LayoutOptions.Center
             }
         };
@@ -311,7 +311,7 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
                 Margin = new(28, 0, 0, 0),
                 FontSize = 14,
                 MaxLines = 2,
-                TextColor = Colors.Black,
+                TextColor = TextColor,
                 VerticalOptions = LayoutOptions.Center
             }
         };
@@ -377,6 +377,10 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
         if (ViewText != null)
         {
             ViewText.Text = this.Text;
+
+            // only what the app set: a caption of the app's own content keeps its color
+            if (IsSet(TextColorProperty))
+                ViewText.TextColor = TextColor;
         }
 
         if (IsToggled)
@@ -502,5 +506,23 @@ public class SkiaRadioButton : SkiaToggle, ISkiaRadioButton
     {
         get { return (string)GetValue(TextProperty); }
         set { SetValue(TextProperty, value); }
+    }
+
+    /// <summary>Identifies the <see cref="TextColor"/> property.</summary>
+    public static readonly BindableProperty TextColorProperty = BindableProperty.Create(
+        nameof(TextColor),
+        typeof(Color),
+        typeof(SkiaRadioButton),
+        Colors.Black,
+        propertyChanged: NeedUpdateProperties);
+
+    /// <summary>
+    /// Color of the caption, black by default. Set a light color on a dark screen. With content of your own it colors
+    /// the label tagged "Text" once set.
+    /// </summary>
+    public Color TextColor
+    {
+        get { return (Color)GetValue(TextColorProperty); }
+        set { SetValue(TextColorProperty, value); }
     }
 }
