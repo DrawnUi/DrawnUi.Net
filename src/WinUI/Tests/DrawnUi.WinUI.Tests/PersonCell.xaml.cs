@@ -1,6 +1,6 @@
 using DrawnUi.Controls;
 
-namespace XamlTrial;
+namespace WinUiTests;
 
 /// <summary>A list row whose look is in PersonCell.xaml.</summary>
 public sealed partial class PersonCell : SkiaDynamicDrawnCell
@@ -12,18 +12,10 @@ public sealed partial class PersonCell : SkiaDynamicDrawnCell
     public PersonCell()
     {
         Made.Enqueue(Thread.CurrentThread.IsThreadPoolThread);
-        try
-        {
-            InitializeComponent();
-        }
-        catch (Exception e)
-        {
-            TrialPage.Say($"CELL pool {Thread.CurrentThread.IsThreadPoolThread}: {e.GetType().Name} {e.Message}");
-            throw;
-        }
+        InitializeComponent();
     }
 
-    /// <summary>Items given to cells so far, with the thread kind.</summary>
+    /// <summary>Items given to cells so far.</summary>
     public static System.Collections.Concurrent.ConcurrentQueue<string> Bound { get; } = new();
 
     /// <inheritdoc/>
@@ -31,6 +23,6 @@ public sealed partial class PersonCell : SkiaDynamicDrawnCell
     {
         base.SetContent(ctx);
         Caption.Text = ctx as string;
-        Bound.Enqueue($"{ctx} (pool {Thread.CurrentThread.IsThreadPoolThread})");
+        Bound.Enqueue(ctx as string);
     }
 }

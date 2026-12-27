@@ -1,7 +1,7 @@
-<UserControl x:Class="XamlTrial.LooksPage"
+<UserControl x:Class="WinUiTests.LooksPage"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:XamlTrial"
+        xmlns:local="using:WinUiTests"
         xmlns:dui="using:DrawnUi"
         xmlns:drawn="using:DrawnUi.WinUI"
         xmlns:draw="using:DrawnUi.Draw">
@@ -33,7 +33,7 @@
                 </draw:SkiaLabel.Spans>
             </draw:SkiaLabel>
 
-            <!-- extra -->
+            
         </draw:SkiaStack>
     </drawn:DrawnUiElement>
 </UserControl>

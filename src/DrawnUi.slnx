@@ -87,6 +87,10 @@
   <Folder Name="/Samples/NET/">
     <Project Path="Net/Tests/DrawnUi.Net.Tests/DrawnUi.Net.Tests.csproj" />
     <Project Path="Wpf/Tests/DrawnUi.Wpf.Tests/DrawnUi.Wpf.Tests.csproj" />
+    <Project Path="WinUI/Tests/DrawnUi.WinUI.Tests/DrawnUi.WinUI.Tests.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/Samples/OpenTK/">
     <Project Path="OpenTk/Samples/OpenTkGpuHost/OpenTkGpuHost.csproj" />

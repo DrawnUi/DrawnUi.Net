@@ -3,7 +3,7 @@ using DrawnUi.Controls;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 
-namespace XamlTrial;
+namespace WinUiTests;
 
 /// <summary>The same row as PersonCell, written in C#: it may be made on background threads.</summary>
 public sealed class PlainCell : SkiaDynamicDrawnCell
@@ -41,6 +41,6 @@ public sealed class PlainCell : SkiaDynamicDrawnCell
     {
         base.SetContent(ctx);
         _caption.Text = ctx as string;
-        PersonCell.Bound.Enqueue($"{ctx} (pool {Thread.CurrentThread.IsThreadPoolThread})");
+        PersonCell.Bound.Enqueue(ctx as string);
     }
 }

@@ -3,9 +3,9 @@ using Microsoft.UI.Xaml;
 using Setter = DrawnUi.Draw.Setter;
 using Style = DrawnUi.Draw.Style;
 
-namespace XamlTrial;
+namespace WinUiTests;
 
-/// <summary>Startup of the WinUI XAML trial.</summary>
+/// <summary>Startup of the WinUI tests.</summary>
 public partial class App : Application
 {
     private Window _window;
@@ -14,7 +14,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
-        UnhandledException += (_, e) => TrialPage.Say("UNHANDLED " + e.Exception);
+        UnhandledException += (_, e) => Tests.Crash(e.Exception);
     }
 
     /// <inheritdoc/>
@@ -32,13 +32,16 @@ public partial class App : Application
                 }))
                 .Build();
 
-            _window = new MainWindow();
-            _window.AppWindow.Show(false); // a trial run never takes the focus
+            var window = new MainWindow();
+            _window = window;
+            window.AppWindow.MoveAndResize(new Windows.Graphics.RectInt32(-20000, -20000, 900, 700));
+            window.AppWindow.IsShownInSwitchers = false;
+            window.AppWindow.Show(false); // a test run never takes the focus
+            _ = Tests.Run(window.Host);
         }
         catch (Exception e)
         {
-            TrialPage.Say("STARTUP " + e);
-            throw;
+            Tests.Crash(e);
         }
     }
 }

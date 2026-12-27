@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- Tests of the WinUI 3 host: a real window, opened off screen. Run it: "dotnet run"; the exit code is the number of failures. -->
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
@@ -13,9 +14,10 @@
         <EnableMsixTooling>true</EnableMsixTooling>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
-        <RootNamespace>XamlTrial</RootNamespace>
-        <ApplicationIcon>..\HelloWinUI\icon.ico</ApplicationIcon>
-        <ApplicationManifest>..\HelloWinUI\app.manifest</ApplicationManifest>
+        <IsPackable>false</IsPackable>
+        <RootNamespace>WinUiTests</RootNamespace>
+        <ApplicationIcon>..\..\Samples\HelloWinUI\icon.ico</ApplicationIcon>
+        <ApplicationManifest>..\..\Samples\HelloWinUI\app.manifest</ApplicationManifest>
     </PropertyGroup>
 
     <ItemGroup>

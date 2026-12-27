@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace XamlTrial;
+namespace WinUiTests;
 
 /// <summary>View model the trial page binds to.</summary>
 public class TrialModel : INotifyPropertyChanged

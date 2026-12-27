@@ -1,4 +1,4 @@
-<Application x:Class="XamlTrial.App"
+<Application x:Class="WinUiTests.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>

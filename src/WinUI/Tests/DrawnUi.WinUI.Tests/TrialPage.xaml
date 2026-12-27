@@ -1,7 +1,7 @@
-<UserControl x:Class="XamlTrial.TrialPage"
+<UserControl x:Class="WinUiTests.TrialPage"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:XamlTrial"
+        xmlns:local="using:WinUiTests"
         xmlns:drawn="using:DrawnUi.WinUI"
         xmlns:draw="using:DrawnUi.Draw">
 
