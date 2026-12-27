@@ -62,6 +62,8 @@ namespace DrawnUi.Draw
             {
                 if (_hiddenTextBox != null)
                 {
+                    CursorMoved -= Editor_CursorMoved;
+                    _hiddenTextBox.TextCompositionStarted -= HiddenTextBox_CompositionStarted;
                     _hiddenTextBox.TextChanged -= HiddenTextBox_TextChanged;
                     _hiddenTextBox.SelectionChanged -= HiddenTextBox_SelectionChanged;
                     _hiddenTextBox.GotFocus -= HiddenTextBox_GotFocus;
@@ -96,8 +98,41 @@ namespace DrawnUi.Draw
             }
         }
 
-        // TextBox is an off-screen keyboard sink — size and position are fixed.
-        public void UpdateNativePosition() { }
+        private readonly Microsoft.UI.Xaml.Media.TranslateTransform _hiddenTextBoxPlace = new();
+        private bool _placingTextBox;
+
+        /// <summary>
+        /// Keeps the invisible text box at the drawn caret: Windows opens the word list of an input method and the emoji
+        /// panel beside it. Applied after the next frame, which draws the caret at its new place.
+        /// </summary>
+        public void UpdateNativePosition()
+        {
+            if (_hiddenTextBox == null || !IsFocused || _placingTextBox || Superview is not { } canvas)
+                return;
+
+            _placingTextBox = true;
+            canvas.PostponeExecutionAfterDraw(() => MainThread.BeginInvokeOnMainThread(() =>
+            {
+                _placingTextBox = false;
+                PlaceTextBoxAtCaret();
+            }));
+        }
+
+        private void PlaceTextBoxAtCaret()
+        {
+            if (_hiddenTextBox == null || Cursor == null || RenderingScale <= 0)
+                return;
+
+            var caret = Cursor.GetSelfDrawingPosition();
+            var origin = _hiddenTextBox.ActualOffset;
+            _hiddenTextBoxPlace.X = caret.X / RenderingScale - origin.X;
+            _hiddenTextBoxPlace.Y = caret.Y / RenderingScale - origin.Y;
+        }
+
+        private void HiddenTextBox_CompositionStarted(TextBox sender, TextCompositionStartedEventArgs args) =>
+            PlaceTextBoxAtCaret(); // a scrolled page moved the caret without a caret change
+
+        private void Editor_CursorMoved(object sender, EventArgs e) => UpdateNativePosition();
 
         partial void SyncNativeText()
         {
@@ -132,6 +167,11 @@ namespace DrawnUi.Draw
                 Width = 1,
                 Height = 1,
                 Visibility = Visibility.Visible,
+                Opacity = 0,
+                // it follows the caret and taps belong to the canvas: nothing of it to hit
+                // (IsHitTestVisible = false would also stop the typed text)
+                Clip = new Microsoft.UI.Xaml.Media.RectangleGeometry(),
+                RenderTransform = _hiddenTextBoxPlace,
                 Name = "HiddenTextBox" + GenerateUniqueId(),
                 Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(1, 0, 0, 0))
             };
@@ -143,6 +183,8 @@ namespace DrawnUi.Draw
                 _hiddenTextBox,
                 Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
 
+            CursorMoved += Editor_CursorMoved;
+            _hiddenTextBox.TextCompositionStarted += HiddenTextBox_CompositionStarted;
             _hiddenTextBox.TextChanged += HiddenTextBox_TextChanged;
             _hiddenTextBox.SelectionChanged += HiddenTextBox_SelectionChanged;
             _hiddenTextBox.GotFocus += HiddenTextBox_GotFocus;
@@ -153,7 +195,12 @@ namespace DrawnUi.Draw
 
             layout.Children.Add(_hiddenTextBox);
 
-            // keep off-screen so WinUI native hit-testing never intercepts canvas taps
+            LayoutTextBox();
+        }
+
+        /// <summary>Lays the box out off screen; its transform moves it to the caret (<see cref="UpdateNativePosition"/>).</summary>
+        private void LayoutTextBox()
+        {
             _hiddenTextBox.Measure(new Windows.Foundation.Size(1, 1));
             _hiddenTextBox.Arrange(new Windows.Foundation.Rect(-10, -10, 1, 1));
         }
@@ -300,6 +347,14 @@ namespace DrawnUi.Draw
         {
             //Debug.WriteLine($"[SkiaEditor] TextChanged updatingText={_updatingText} newText='{_hiddenTextBox?.Text}'");
             _nativeTextTaken = _hiddenTextBox.Text;
+
+#if !WINUI
+
+            // MAUI's panel lays out only MAUI's views: with the line of the text before this change, End stopped short
+            LayoutTextBox();
+
+#endif
+
             if (!_updatingText)
             {
                 _updatingText = true;
@@ -409,6 +464,7 @@ namespace DrawnUi.Draw
 
         private void HiddenTextBox_GotFocus(object sender, RoutedEventArgs e)
         {
+            UpdateNativePosition();
             Debug.WriteLine($"[GotFocus] fired CursorPosition={CursorPosition} textLen={_hiddenTextBox?.Text?.Length ?? -1} FocusState={_hiddenTextBox?.FocusState}");
             if (_hiddenTextBox == null) return;
             var pos = Math.Max(0, Math.Min(CursorPosition, _hiddenTextBox.Text?.Length ?? 0));
