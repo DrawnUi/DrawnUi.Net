@@ -1347,6 +1347,10 @@ namespace DrawnUi.Draw
                             var paint = span.SetupPaint(scale, PaintDefault, FontDefault);
                             var font = span.Font;
 
+                            _anotherSpanFollows = false;
+                            for (int next = i + 1; next < layoutSpans.Count && !_anotherSpanFollows; next++)
+                                _anotherSpanFollows = !string.IsNullOrEmpty(layoutSpans[next].Text);
+
                             var lines = SplitLines(span.TextFiltered,
                                 paint,
                                 font,
@@ -2234,7 +2238,10 @@ namespace DrawnUi.Draw
                         continue;
                     }
 
-                    if (KeepSpacesOnLineBreaks && lineIndex > 0)
+                    // the space after the last word is for a caret at the end of the text, not for the middle of a line
+                    // that goes on with the next span
+                    if (KeepSpacesOnLineBreaks && lineIndex > 0
+                        && !(_anotherSpanFollows && (stackWords.Count == 0 || stackWords.Count == 1 && string.IsNullOrWhiteSpace(stackWords.Peek()))))
                     {
                         word += space;
                     }
@@ -2737,6 +2744,9 @@ namespace DrawnUi.Draw
                 height += (float)(DropShadowSize * RenderingScale + DropShadowOffsetY * RenderingScale);
             return height;
         }
+
+        /// <summary>The span being split has text of another span after it.</summary>
+        private bool _anotherSpanFollows;
 
         public void MergeSpansForLines(
                 TextSpan span,
