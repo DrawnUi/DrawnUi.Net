@@ -228,7 +228,7 @@ private async Task RefreshAsync()
 
 ## SkiaScrollLooped
 
-SkiaScrollLooped extends SkiaScroll to provide infinite, looped scrolling capabilities. This is perfect for carousels, banners, and other UI elements that should loop continuously.
+SkiaScrollLooped is a SkiaScroll that continues with its first item after the last one. Use it for a gallery people can swipe through without reaching an end.
 
 ### Basic Usage
 
@@ -247,33 +247,86 @@ SkiaScrollLooped extends SkiaScroll to provide infinite, looped scrolling capabi
 </DrawUi:SkiaScrollLooped>
 ```
 
-### Key Properties
+### News ticker
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `IsBanner` | bool | When true, behaves like a scrolling banner |
-| `CycleSpace` | double | Space between content cycles in pixels |
+One line of text comes in from the right, leaves on the left and starts again. Set `IsBanner` to true, so the end and the start are not joined, and let an animator move the content:
 
-### Banner Mode
+```csharp
+using DrawnUi.Draw;
 
-In banner mode, there's space between the end of one cycle and the beginning of the next:
+public class NewsTicker : SkiaScrollLooped
+{
+    private SkiaValueAnimator _animator;
+    private double _distance;
 
-```xml
-<DrawUi:SkiaScrollLooped 
-    Orientation="Horizontal"
-    IsBanner="True"
-    CycleSpace="100"
-    WidthRequest="400"
-    HeightRequest="200">
-    
-    <!-- Content that will repeat infinitely -->
-    <DrawUi:SkiaLabel 
-        Text="Breaking News: DrawnUi.Maui Revolutionizes Cross-Platform UI Development" 
-        FontSize="20"
-        TextColor="Red" />
-    
-</DrawUi:SkiaScrollLooped>
+    /// <summary>
+    /// Points per second.
+    /// </summary>
+    public double PointsPerSecond { get; set; } = 70;
+
+    public NewsTicker()
+    {
+        Orientation = ScrollOrientation.Horizontal;
+        IsBanner = true;
+        AutoCache = false;
+        InputTransparent = true;
+    }
+
+    protected override void OnMeasured()
+    {
+        base.OnMeasured();
+
+        // from just outside the right edge until the last letter has left on the left
+        var distance = ContentSize.Units.Width + Viewport.Units.Width;
+        if (distance <= 0 || distance == _distance)
+            return;
+
+        _distance = distance;
+
+        _animator?.Stop();
+        _animator?.Dispose();
+
+        _animator = new SkiaValueAnimator(this)
+        {
+            mMinValue = 0,
+            mMaxValue = distance,
+            Speed = distance / PointsPerSecond * 1000,
+            Easing = Easing.Linear,
+            Repeat = -1,
+            OnUpdated = value => ViewportOffsetX = (float)(Viewport.Units.Width - value)
+        };
+
+        _animator.Start();
+    }
+
+    public override void OnDisposing()
+    {
+        _animator?.Stop();
+        _animator?.Dispose();
+
+        base.OnDisposing();
+    }
+}
 ```
+
+Put it on a page like any other control. Its content can be a label, or a row with pictures and text:
+
+```csharp
+new NewsTicker
+{
+    HeightRequest = 40,
+    HorizontalOptions = LayoutOptions.Fill,
+    BackgroundColor = Colors.Black,
+    Content = new SkiaLabel("Ferry 14 leaves at 18:20 from pier 3.")
+    {
+        FontSize = 20,
+        TextColor = Colors.White,
+        UseCache = SkiaCacheType.Operations
+    }
+}
+```
+
+The label keeps its own cache, so each frame only moves a recorded picture. `AutoCache = false` stops the scroll from recording itself again on every frame. `InputTransparent = true` lets taps and swipes reach the page behind.
 
 ### Current Index Tracking
 
