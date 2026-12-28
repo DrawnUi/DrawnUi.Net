@@ -13,6 +13,10 @@ public static partial class Program
         // Reload B: offer newer published versions (version.json is written at publish).
         _ = AppHost.WatchForUpdatesAsync();
 
+        // The keyboard and screen readers reach every button and read every label.
+        SkiaButton.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleButton;
+        SkiaLabel.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleText;
+
         return Super.UseDrawnUi()
         // Same default as the DrawnUI Fiddle: labels without a FontFamily draw in FontText.
         .ConfigureStyles(styles => styles.AddStyle(new Style

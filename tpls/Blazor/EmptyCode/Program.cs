@@ -11,6 +11,10 @@ _ = AppHost.WatchForUpdatesAsync();
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 
+// The keyboard and screen readers reach every button and read every label.
+SkiaButton.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleButton;
+SkiaLabel.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleText;
+
 await Super.UseDrawnUi(builder)
     .WithBaseUrl(builder.HostEnvironment.BaseAddress)
     .WithOptions(o => o.UseDesktopKeyboard = true)
