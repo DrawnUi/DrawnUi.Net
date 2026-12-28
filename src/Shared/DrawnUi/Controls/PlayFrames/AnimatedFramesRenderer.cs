@@ -272,10 +272,21 @@
                 return;
             }
 
-            Animator.Stop();
+            IsStopping = true;
+            try
+            {
+                Animator.Stop();
+            }
+            finally
+            {
+                IsStopping = false;
+            }
 
             Update();
         }
+
+        /// <summary>Inside <see cref="Stop"/>: <see cref="OnFinished"/> was not reached by playing to the end.</summary>
+        protected bool IsStopping { get; private set; }
 
         /// <summary>
         ///     ratio 0-1

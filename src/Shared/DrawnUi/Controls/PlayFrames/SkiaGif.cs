@@ -116,6 +116,18 @@ public class SkiaGif : AnimatedFramesRenderer
         }
     }
 
+    /// <summary>Played to its end: shows <see cref="AnimatedFramesRenderer.DefaultFrame"/>. A Stop() keeps the frame it stopped at.</summary>
+    protected override void OnFinished()
+    {
+        if (!IsStopping && Animation != null)
+        {
+            ShowFrame(DefaultFrame);
+            Update();
+        }
+
+        base.OnFinished();
+    }
+
     protected override void OnAnimatorInitializing()
     {
         if (Animation != null)

@@ -294,6 +294,15 @@ public partial class SkiaSprite : AnimatedFramesRenderer
         }
     }
 
+    /// <summary>Played to its end: shows <see cref="AnimatedFramesRenderer.DefaultFrame"/>. A Stop() keeps the frame it stopped at.</summary>
+    protected override void OnFinished()
+    {
+        if (!IsStopping && SpriteSheet != null)
+            SetCurrentFrame(DefaultFrame);
+
+        base.OnFinished();
+    }
+
     /// <summary>
     /// Checks if the animator can start
     /// </summary>
