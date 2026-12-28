@@ -1063,7 +1063,24 @@ namespace DrawnUi.Views
                    && IsDirty
                    && !(UpdateLocks > 0 && StopDrawingWhenUpdateIsLocked)
                    && IsVisible
-                   && Super.EnableRendering;
+                   && Super.EnableRendering
+                   && !IsWindowMinimized();
+        }
+
+        private Microsoft.UI.Xaml.Window _nativeWindow;
+        private IntPtr _nativeWindowHandle;
+
+        // no frames nobody can see: the canvas stays dirty and draws when the window is back
+        private bool IsWindowMinimized()
+        {
+            var native = Window?.Handler?.PlatformView as Microsoft.UI.Xaml.Window;
+            if (!ReferenceEquals(native, _nativeWindow))
+            {
+                _nativeWindow = native;
+                _nativeWindowHandle = native == null ? IntPtr.Zero : WinRT.Interop.WindowNative.GetWindowHandle(native);
+            }
+
+            return _nativeWindowHandle != IntPtr.Zero && Super.IsIconic(_nativeWindowHandle);
         }
 #endif
 

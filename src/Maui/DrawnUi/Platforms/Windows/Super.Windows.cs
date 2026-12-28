@@ -23,6 +23,10 @@ namespace DrawnUi.Draw
         [DllImport("user32.dll")]
         static extern bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DEVMODE lpDevMode);
 
+        /// <summary>True while the window is minimized.</summary>
+        [DllImport("user32.dll")]
+        internal static extern bool IsIconic(IntPtr hWnd);
+
         const int VREFRESH = 116;
         const int ENUM_CURRENT_SETTINGS = -1;
 

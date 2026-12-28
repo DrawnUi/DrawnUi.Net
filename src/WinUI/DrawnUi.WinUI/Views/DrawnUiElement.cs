@@ -310,7 +310,8 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
 
     private void OnCompositionRendering(object? sender, object e)
     {
-        if (!_running)
+        // minimized: the canvas stays dirty and draws when the window is back
+        if (!_running || _hwnd != IntPtr.Zero && IsIconic(_hwnd))
             return;
 
         if (!Canvas.CheckCanDraw() || !Canvas.CanDraw)
@@ -516,6 +517,9 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
 
     [DllImport("user32.dll")]
     private static extern bool ClientToScreen(IntPtr hwnd, ref NativePoint point);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsIconic(IntPtr hwnd);
 
     // menus and the tooltip close when the window moves, resizes or loses the focus, as desktop menus do
     private void OnWindowChanged(AppWindow sender, AppWindowChangedEventArgs e)

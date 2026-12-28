@@ -621,7 +621,8 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     /// </summary>
     private void OnCompositionRendering(object sender, EventArgs e)
     {
-        if (!_running)
+        // minimized: the canvas stays dirty and draws when the window is back
+        if (!_running || _window is { WindowState: WindowState.Minimized })
             return;
 
         if (!Canvas.CheckCanDraw() || !Canvas.CanDraw)
