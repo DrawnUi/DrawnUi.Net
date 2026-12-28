@@ -342,6 +342,11 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
                     if (args.Event.Wheel.Delta != 0)
                     {
                         delta = args.Event.Wheel.Delta * ZoomSpeed;
+
+                        // WPF, OpenTK and browsers send 100 or 120 a notch: a notch zooms as on MAUI Windows (0.3)
+                        var perNotch = Superview?.WheelDeltaPerNotch ?? 0;
+                        if (perNotch > 1)
+                            delta = delta / perNotch * 0.3;
                     }
                     else
                         delta = (args.Event.Wheel.Scale - _lastPinch) * ZoomSpeed;
@@ -362,7 +367,7 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
                     }
 
                     _lastPinch = args.Event.Wheel.Scale;
-                    _zoom += delta;
+                    _zoom = ViewportZoom + delta; // from where it is now, also when it was set in code
                     _pinchCenter = args.Event.Wheel.Center;
 
                     SetZoom(_zoom, false);
@@ -394,7 +399,7 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
                 if (ZoomLocked)
                     return null;
 
-                _zoom += args.Event.Manipulation.Scale * ZoomSpeed;
+                _zoom = ViewportZoom + args.Event.Manipulation.Scale * ZoomSpeed;
                 _pinchCenter = args.Event.Manipulation.Center;
                 SetZoom(_zoom, false);
                 _zoom = ViewportZoom;
@@ -505,6 +510,7 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
         _wasPinching = false;
         _wasPanning = false;
         OffsetImage = SKPoint.Empty;
+        _animatorValue?.Stop();
         ViewportZoom = 1;
     }
 
@@ -519,13 +525,14 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
 
         Debug.WriteLine($"[SetZoom] zoom={zoom:F3}, animate={animate}, LastValue={LastValue:F3}");
 
-        if (LastValue != Value)
+        // Reset() and ViewportZoom change the zoom without SetZoom
+        if (LastValue != Value || ViewportZoom != Value && _animatorValue is not { IsRunning: true })
         {
             if (animate)
             {
                 InitializeAnimator();
 
-                var start = LastValue;
+                var start = ViewportZoom;
                 var end = Value;
 
                 if (_animatorValue.IsRunning)

@@ -335,7 +335,7 @@ public class SkiaScrollLooped : SkiaScroll
         {
             if (Orientation == ScrollOrientation.Vertical)
             {
-                var hiddenContentHeightPixels = Content.MeasuredSize.Pixels.Height - context.Destination.Height;
+                var hiddenContentHeightPixels = Content.MeasuredSize.Pixels.Height - DrawingRect.Height;
                 if (hiddenContentHeightPixels < 0)
                     hiddenContentHeightPixels = 0;
 
@@ -353,13 +353,7 @@ public class SkiaScrollLooped : SkiaScroll
                         offsetY = Content.MeasuredSize.Pixels.Height + pixelsContentOffsetY;
                     }
 
-                    var margins = GetAllMarginsInPixels(context.Scale);
-                    var childRect = new SKRect(
-                        context.Destination.Left + (float)margins.Left,
-                        context.Destination.Top + (float)margins.Top,
-                        context.Destination.Right - (float)margins.Right,
-                        context.Destination.Bottom - (float)margins.Bottom);
-
+                    var childRect = DrawingRect; // context.Destination is the area the parent gave
                     childRect.Offset(0, offsetY);
 
                     if (pixelsContentOffsetY > 0)
@@ -389,7 +383,7 @@ public class SkiaScrollLooped : SkiaScroll
             else
             if (Orientation == ScrollOrientation.Horizontal)
             {
-                var hiddenContentWidthPixels = Content.MeasuredSize.Pixels.Width - context.Destination.Width;
+                var hiddenContentWidthPixels = Content.MeasuredSize.Pixels.Width - DrawingRect.Width;
                 if (hiddenContentWidthPixels < 0)
                     hiddenContentWidthPixels = 0;
 
@@ -408,8 +402,11 @@ public class SkiaScrollLooped : SkiaScroll
                         offsetX = Content.MeasuredSize.Pixels.Width + pixelsContentOffsetX;
                     }
 
-                    var childRect = context.Destination;
+                    var childRect = DrawingRect;
                     childRect.Offset(offsetX, 0);
+
+                    if (pixelsContentOffsetX > 0)
+                        childRect.Right += hiddenContentWidthPixels;
 
                     DrawWithClipAndTransforms(context, DrawingRect, true, true, (ctx) =>
                     {

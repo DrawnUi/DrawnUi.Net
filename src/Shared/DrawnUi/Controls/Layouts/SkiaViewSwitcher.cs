@@ -328,7 +328,7 @@ namespace DrawnUi.Controls
                 tab = ResolveTab(tab);
 
                 stack = GetNavigationStack(tab);
-                if (stack.FirstOrDefault(x => x.View.GetType() == typeof(T)) is T subView)
+                if (stack.FirstOrDefault(x => x.View is T)?.View is T subView)
                 {
                     return subView;
                 }

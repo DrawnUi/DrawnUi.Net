@@ -319,6 +319,12 @@ namespace DrawnUi.Controls
         {
             if (ItemsWrapper != null && CellsPool != null && DrawingRect.Height > 1)
             {
+                if (CellsPool.Length != CellsCount) // VisibleItemCount changed at the same size
+                {
+                    ApplyVisibleItemCount();
+                    InitializeWheelPosition();
+                }
+
                 //Debug.WriteLine($"[PICKER] at {context.Destination} with {DrawingRect}");
 
                 var logicalIndexes = new int[CellsCount + 2];
