@@ -81,6 +81,71 @@ public class SnapBrightnessBringToFrontTests
         }
     }
 
+    /// <summary>
+    /// A list with a wide spacing stops on an item after a slow drag of any length, also when its snap point is let go
+    /// between two items; a list that just opened stays at its start.
+    /// </summary>
+    [Theory]
+    [InlineData(false, RelativePositionType.Start)]
+    [InlineData(false, RelativePositionType.End)]
+    [InlineData(false, RelativePositionType.Center)]
+    [InlineData(true, RelativePositionType.Start)]
+    [InlineData(true, RelativePositionType.End)]
+    [InlineData(true, RelativePositionType.Center)]
+    public void Snap_FromBetweenTwoItems(bool horizontal, RelativePositionType track)
+    {
+        for (var drag = 0; drag <= 140; drag += 10)
+        {
+            using var host = new HeadlessCanvasHost(300, 300);
+            SkiaLayout stack = horizontal ? new SkiaRow() : new SkiaStack();
+            stack.Spacing = 40;
+            stack.Children = Enumerable.Range(0, 30).Select(i => (SkiaControl)new SkiaShape
+            {
+                WidthRequest = horizontal ? 100 : 300,
+                HeightRequest = horizontal ? 300 : 100,
+                BackgroundColor = Colors.Blue,
+            }).ToList();
+            var scroll = new SkiaScroll
+            {
+                Orientation = horizontal ? ScrollOrientation.Horizontal : ScrollOrientation.Vertical,
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Fill,
+                SnapToChildren = track == RelativePositionType.Center ? SnapToChildrenType.Center : SnapToChildrenType.Side,
+                TrackIndexPosition = track,
+                TrackIndexPositionOffset = 0,
+                Content = stack,
+            };
+            host.Canvas.Content = scroll;
+            host.AdvanceFrames(20);
+            if (drag > 0)
+            {
+                new GestureRobot(host).Pan(280, 280, horizontal ? 280 - drag : 280, horizontal ? 280 : 280 - drag, durationMs: 1500, steps: 60);
+            }
+
+            host.AdvanceFrames(200);
+            var at = -(horizontal ? scroll.ViewportOffsetX : scroll.ViewportOffsetY);
+            if (drag == 0)
+                Assert.Equal(0, at, 1);
+
+            var frames = 0;
+            while (host.NeedsFrame && frames++ < 60)
+                host.RenderFrame(16);
+            Assert.True(frames < 60, $"drag {drag}: the list keeps asking for frames at rest");
+
+            if (at < 1)
+                continue; // the start of the list, it cannot go back any further
+
+            var edge = track switch
+            {
+                RelativePositionType.Start => at,
+                RelativePositionType.End => at + 300 + 40,
+                _ => at + 150 - 50,
+            };
+            var off = Math.Abs(edge - Math.Round(edge / 140) * 140);
+            Assert.True(off < 2.1, $"drag {drag} stopped at {at}, {off} from an item");
+        }
+    }
+
     [Theory]
     [InlineData(0.1f, 125, 126)]
     [InlineData(-0.1f, 74, 75)]

@@ -2147,6 +2147,51 @@ namespace DrawnUi.Draw
             return point - near < far - point ? point - near : point - far;
         }
 
+        /// <summary>
+        /// The item closer to the snap point when that point stands in the spacing between two items, null otherwise.
+        /// </summary>
+        private ContainsPointResult FindItemAroundGap(SkiaLayout layout)
+        {
+            var structure = layout.GetStackStructure();
+            if (structure == null)
+                return null;
+
+            var vertical = Orientation == ScrollOrientation.Vertical;
+            var offset = InternalViewportOffset.Pixels;
+            var point = new SKPoint(DetectIndexChildAt.X + Math.Abs(offset.X), DetectIndexChildAt.Y + Math.Abs(offset.Y));
+            var at = vertical ? point.Y : point.X;
+
+            ContainsPointResult before = null, after = null;
+            var index = -1;
+            foreach (var child in structure.GetChildren())
+            {
+                index++;
+                var area = child.Destination;
+                if (vertical ? point.X < area.Left || point.X > area.Right : point.Y < area.Top || point.Y > area.Bottom)
+                    continue;
+
+                var start = vertical ? area.Top : area.Left;
+                var end = vertical ? area.Bottom : area.Right;
+                if (start < at && end > at)
+                    return null;
+
+                if (end <= at && (before == null || end > (vertical ? before.Area.Bottom : before.Area.Right)))
+                    before = new ContainsPointResult { Index = index, Area = area };
+                else if (start >= at && (after == null || start < (vertical ? after.Area.Top : after.Area.Left)))
+                    after = new ContainsPointResult { Index = index, Area = area };
+            }
+
+            if (before == null || after == null)
+                return null;
+
+            var closer = at - (vertical ? before.Area.Bottom : before.Area.Right) < (vertical ? after.Area.Top : after.Area.Left) - at
+                ? before
+                : after;
+            closer.Point = point;
+            closer.Unmodified = new SKPoint(0, offset.Y);
+            return closer;
+        }
+
         public virtual void Snap(float maxTimeSecs)
         {
             if (OrderedScrollTo.IsValid || IsSnapping)
@@ -2158,7 +2203,8 @@ namespace DrawnUi.Draw
 
             if (Content is SkiaLayout layout)
             {
-                var hit = CurrentIndexHit;
+                // null until the first scroll: a list that opens stays where it is
+                var hit = CurrentIndexHit?.Index == -1 ? FindItemAroundGap(layout) : CurrentIndexHit;
                 if (hit?.Index > -1 && layout.ChildrenFactory.GetChildrenCount() > hit?.Index)
                 {
                     //if (hit.Unmodified == SKPoint.Empty)
