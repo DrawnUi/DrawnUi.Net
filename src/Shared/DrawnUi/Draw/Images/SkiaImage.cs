@@ -2139,6 +2139,13 @@ public class SkiaImage : SkiaControl
             if (widthConstraint > 0)
             {
                 heightConstraint = (float)(widthConstraint / aspect);
+
+                // the picture's proportions set the height only when the app did not
+                if (SizeRequest.Height >= 0)
+                {
+                    heightConstraint = Math.Max(heightConstraint,
+                        (float)(SizeRequest.Height * request.Scale + GetMarginsInPixels(request.Scale).VerticalThickness));
+                }
             }
             else if (heightConstraint > 0)
             {

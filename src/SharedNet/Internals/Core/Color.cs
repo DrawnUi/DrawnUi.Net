@@ -106,6 +106,25 @@ namespace DrawnUi
             return new Color(red / 255f, green / 255f, blue / 255f, 1f);
         }
 
+        /// <summary>
+        /// Creates a color from 0-255 channels with alpha, as MAUI's Color does. Values outside are clamped.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Color FromRgba(int red, int green, int blue, int alpha)
+        {
+            return FromRgba((byte)Math.Clamp(red, 0, 255), (byte)Math.Clamp(green, 0, 255),
+                (byte)Math.Clamp(blue, 0, 255), (byte)Math.Clamp(alpha, 0, 255));
+        }
+
+        /// <summary>
+        /// Creates an opaque color from 0-255 channels, as MAUI's Color does. Values outside are clamped.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Color FromRgb(int red, int green, int blue)
+        {
+            return FromRgba(red, green, blue, 255);
+        }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Color FromHsla(float hue, float saturation, float lightness, float alpha = 1f)
         {
