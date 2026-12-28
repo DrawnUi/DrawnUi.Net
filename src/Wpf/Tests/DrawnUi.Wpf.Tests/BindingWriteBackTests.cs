@@ -115,6 +115,32 @@ public class BindingWriteBackTests
         Assert.Equal(4, pair.Third);
     });
 
+    public class Switches
+    {
+        public bool On { get; set; }
+
+        public bool Kept { get; set; }
+    }
+
+    [Fact]
+    public void A_binding_without_a_mode_takes_the_one_the_property_declares() => OnUiThread(() =>
+    {
+        static void Toggle(SkiaControl toggle, Binding binding) => BindingOperations.SetBinding(toggle,
+            DependencyPropertyDescriptor.FromName(nameof(SkiaSwitch.IsToggled), typeof(SkiaSwitch), typeof(SkiaSwitch)).DependencyProperty, binding);
+
+        var model = new Switches();
+        var plain = new SkiaSwitch { BindingContext = model, };
+        var oneWay = new SkiaSwitch { BindingContext = model, };
+        Toggle(plain, new Binding(nameof(Switches.On)));
+        Toggle(oneWay, new Binding(nameof(Switches.Kept)) { Mode = BindingMode.OneWay, });
+        Pump();
+
+        plain.IsToggled = true;
+        oneWay.IsToggled = true;
+        Assert.True(model.On);
+        Assert.False(model.Kept);
+    });
+
     [Fact]
     public void A_value_the_view_model_corrects_is_corrected_in_the_control() => OnUiThread(() =>
     {
