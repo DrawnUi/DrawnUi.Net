@@ -9,7 +9,7 @@ Pages, popups, modals and toasts in `SkiaShell` tell you when they show, hide an
 | Call | When |
 |------|------|
 | `OnAppearing` | about to show |
-| `OnAppeared` | shown, animation done |
+| `OnAppeared` | shown |
 | `OnDisappearing` | about to hide |
 | `OnDisappeared` | hidden: covered by another page, or tab switched away |
 | `OnRemoved` | left its stack for good |
@@ -21,11 +21,19 @@ Rule of thumb: start and pause on `OnAppeared` / `OnDisappeared`, release what t
 ```csharp
 public class PlayerPage : SkiaLayout, IVisibilityAware
 {
-    public override void OnAppeared() => Video.Play();
+    public override void OnAppeared()
+    {
+        if (!Video.IsPlaying)
+            Video.Play();
+    }
+
     public override void OnDisappeared() => Video.Pause();
+
     public void OnRemoved() => Stream.Close();
 }
 ```
+
+A page that is a layout, as here, also gets `OnAppeared` at its first draw, while it may still be sliding in. It can come more than once, so start only what is not running yet.
 
 # [React](#tab/react)
 
