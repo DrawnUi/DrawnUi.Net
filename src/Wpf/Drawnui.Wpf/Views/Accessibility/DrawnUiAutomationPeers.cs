@@ -232,8 +232,11 @@ internal sealed class DrawnUiVirtualAutomationPeer : AutomationPeer, IInvokeProv
     {
         var wasValue = _node.Value;
         var wasExpanded = _node.IsExpanded;
+        var wasText = _node.Text;
         _node = node;
         _index = index;
+        if (wasText != null && node.Text != null && wasText != node.Text)
+            RaisePropertyChangedEvent(ValuePatternIdentifiers.ValueProperty, wasText, node.Text);
         if (wasExpanded != node.IsExpanded && wasExpanded.HasValue && node.IsExpanded.HasValue)
             RaisePropertyChangedEvent(ExpandCollapsePatternIdentifiers.ExpandCollapseStateProperty, ToExpandState(wasExpanded), ToExpandState(node.IsExpanded));
         if (wasValue is { } before && node.Value is { } now && before.Now != now.Now)
@@ -298,7 +301,7 @@ internal sealed class DrawnUiVirtualAutomationPeer : AutomationPeer, IInvokeProv
         PatternInterface.Toggle when _node.CanInteract && (Source?.AccessibilityIsPressed ?? _node.IsPressed).HasValue => this,
         PatternInterface.ExpandCollapse when IsExpanded.HasValue => this,
         PatternInterface.RangeValue when _node.Value.HasValue => this, // also a read-only progress bar
-        PatternInterface.Value when !string.IsNullOrEmpty(_node.Value?.Text) => this,
+        PatternInterface.Value when TypedText != null || !string.IsNullOrEmpty(_node.Value?.Text) => this,
         PatternInterface.ScrollItem => this,
         _ => null,
     };
@@ -321,11 +324,19 @@ internal sealed class DrawnUiVirtualAutomationPeer : AutomationPeer, IInvokeProv
             _parent.Element.Dispatcher.BeginInvoke(() => SkiaAccessibilityManager.SetValue(source, value));
     }
 
-    // IValueProvider: the spoken text where the number alone is not it ("65%", "20 – 80")
+    // IValueProvider: a text field's typed text; the spoken text where a number alone is not it ("65%", "20 – 80")
 
-    string IValueProvider.Value => RangeValue.Text ?? string.Empty;
-    bool IValueProvider.IsReadOnly => true;
-    void IValueProvider.SetValue(string value) { }
+    private string TypedText => Source?.GetAccessibilityText() ?? _node.Text;
+
+    string IValueProvider.Value => TypedText ?? RangeValue.Text ?? string.Empty;
+    bool IValueProvider.IsReadOnly => TypedText == null || !_node.CanInteract;
+
+    void IValueProvider.SetValue(string value)
+    {
+        var source = Source;
+        if (source != null)
+            _parent.Element.Dispatcher.BeginInvoke(() => source.OnAccessibilitySetText(value));
+    }
 
     // IScrollItemProvider: the scrolls above the node bring it into view, as keyboard focus does
 

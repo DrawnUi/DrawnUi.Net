@@ -78,6 +78,17 @@ public interface ISkiaAccessibilityNode
     bool OnAccessibilitySetValue(double value) => false;
 
     /// <summary>
+    /// The typed text of a text field, what screen readers read as its value (empty while nothing is typed); null for
+    /// other controls and for a password, whose text is never given out. Never the node's name: that stays <see cref="AccessibilityLabel"/>.
+    /// </summary>
+    string? GetAccessibilityText() => null;
+
+    /// <summary>
+    /// A screen reader or a dictation tool replaces the typed text (UI Automation Value.SetValue). True when used.
+    /// </summary>
+    bool OnAccessibilitySetText(string text) => false;
+
+    /// <summary>
     /// Registers or updates this node in the superview's <c>SkiaAccessibilityManager</c>.
     /// Called automatically on first layout; call manually when label/hint/state changes at runtime.
     /// </summary>

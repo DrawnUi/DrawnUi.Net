@@ -1,9 +1,13 @@
 using DrawnUi.Draw;
+using DrawnUi.Testing;
 using Xunit;
 
 namespace DrawnUi.Net.Tests;
 
-/// <summary>A password field never gives its typed text to screen readers or UI Automation: its name is the placeholder.</summary>
+/// <summary>
+/// A text field is named by its label or placeholder, its typed text is its value. A password field never gives its
+/// typed text to screen readers or UI Automation.
+/// </summary>
 public class EditorPasswordAccessibilityTests
 {
     [Fact]
@@ -11,12 +15,32 @@ public class EditorPasswordAccessibilityTests
     {
         var editor = new SkiaEditor { IsPassword = true, PlaceholderText = "Password", Text = "secret123" };
         Assert.Equal("Password", ((ISkiaAccessibilityNode)editor).AccessibilityLabel);
+        Assert.Null(editor.GetAccessibilityText());
+        Assert.False(editor.OnAccessibilitySetText("other"));
+        Assert.Equal("secret123", editor.Text);
     }
 
     [Fact]
-    public void A_plain_field_is_named_by_its_text()
+    public void A_plain_field_has_a_name_and_its_typed_text_as_value()
     {
-        var editor = new SkiaEditor { PlaceholderText = "Name", Text = "Nick" };
-        Assert.Equal("Nick", ((ISkiaAccessibilityNode)editor).AccessibilityLabel);
+        using var host = new HeadlessCanvasHost(300, 100);
+        host.Canvas.AccessibilityManager.MinUpdateIntervalMs = 0;
+        var editor = new SkiaEditor { PlaceholderText = "Name", WidthRequest = 200, HeightRequest = 40 };
+        host.Canvas.Content = editor;
+        host.AdvanceFrames(4);
+
+        var node = Assert.Single(host.Canvas.AccessibilityManager.Snapshot);
+        Assert.Equal(("Name", ""), (node.Label, node.Text));
+
+        editor.Text = "Nick";
+        host.AdvanceFrames(4);
+        node = Assert.Single(host.Canvas.AccessibilityManager.Snapshot);
+        Assert.Equal(("Name", "Nick"), (node.Label, node.Text));
+
+        editor.AccessibilityLabel = "First name";
+        Assert.True(editor.OnAccessibilitySetText("Anna"));
+        host.AdvanceFrames(4);
+        node = Assert.Single(host.Canvas.AccessibilityManager.Snapshot);
+        Assert.Equal(("First name", "Anna"), (node.Label, node.Text));
     }
 }

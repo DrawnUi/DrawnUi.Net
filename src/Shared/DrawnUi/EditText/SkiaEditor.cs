@@ -2354,9 +2354,21 @@ namespace DrawnUi.Draw
 
         protected override string? GetDefaultAccessibilityRole() => DefaultAccessibilityRole;
 
-        /// <summary>The typed text, else the placeholder. A password field never exposes its text: only the placeholder.</summary>
-        protected override string? DefaultAccessibilityLabel()
-            => !IsPassword && !string.IsNullOrEmpty(Text) ? Text : (string.IsNullOrEmpty(PlaceholderText) ? null : PlaceholderText);
+        /// <summary>A field is named by its placeholder unless the app gives it a name; the typed text is its value, see <see cref="GetAccessibilityText"/>.</summary>
+        protected override string? DefaultAccessibilityLabel() => string.IsNullOrEmpty(PlaceholderText) ? null : PlaceholderText;
+
+        /// <summary>The typed text, null for a password: its text is never given out.</summary>
+        public override string? GetAccessibilityText() => IsPassword ? null : Text ?? string.Empty;
+
+        /// <inheritdoc/>
+        public override bool OnAccessibilitySetText(string text)
+        {
+            if (IsPassword || !AccessibilityCanInteract)
+                return false;
+
+            Text = text ?? string.Empty;
+            return true;
+        }
 
         /// <summary>A text field is a Tab stop by default, like a native text box, with no Tapped handler needed.</summary>
         protected override bool DefaultAccessibilityCanInteract() => true;
