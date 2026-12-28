@@ -213,21 +213,20 @@ public partial class MauiEditorHandler : EditorHandler
             if (!_isSingleLine)
                 return;
 
-            var last = nfloat.Max(0, ContentSize.Width - Bounds.Width);
-            var x = TextBounds.Left > Bounds.Width ? last : 0; // right-to-left text stands at the far end of the line
-            if (IsFirstResponder && SelectedTextRange is { } selection)
-            {
-                var caret = GetCaretRectForPosition(selection.End);
-                if (nfloat.IsInfinity(caret.X) || nfloat.IsNaN(caret.X))
-                    return;
+            var position = IsFirstResponder ? SelectedTextRange?.End : BeginningOfDocument;
+            if (position == null)
+                return;
 
-                x = ContentOffset.X;
-                if (caret.Right + CaretMargin > x + Bounds.Width)
-                    x = caret.Right + CaretMargin - Bounds.Width;
-                if (caret.Left - CaretMargin < x)
-                    x = caret.Left - CaretMargin;
-                x = nfloat.Max(0, nfloat.Min(x, last));
-            }
+            var caret = GetCaretRectForPosition(position);
+            if (nfloat.IsInfinity(caret.X) || nfloat.IsNaN(caret.X))
+                return;
+
+            var x = ContentOffset.X;
+            if (caret.Right + CaretMargin > x + Bounds.Width)
+                x = caret.Right + CaretMargin - Bounds.Width;
+            if (caret.Left - CaretMargin < x)
+                x = caret.Left - CaretMargin;
+            x = nfloat.Max(0, nfloat.Min(x, ContentSize.Width - Bounds.Width));
 
             if (x != ContentOffset.X || ContentOffset.Y != 0)
                 SetContentOffset(new CGPoint(x, 0), false);
