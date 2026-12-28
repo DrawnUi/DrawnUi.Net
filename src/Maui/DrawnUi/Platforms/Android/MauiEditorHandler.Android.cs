@@ -151,7 +151,30 @@ public partial class MauiEditorHandler : EditorHandler
             _control.SetPadding(0, 0, 0, 0);
             _control.VerticalScrollBarEnabled = Control.MaxLines != 1;
             _control.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+            ApplyMaxLines();
         }
+    }
+
+    private bool _isSingleLine;
+
+    private void ApplyMaxLines()
+    {
+        if (_control == null || Control == null)
+            return;
+
+        var single = Control.MaxLines == 1;
+        if (single)
+        {
+            if (!_isSingleLine || (_control.InputType & Android.Text.InputTypes.TextFlagMultiLine) != 0)
+                _control.SetSingleLine(true);
+        }
+        else if (_isSingleLine)
+        {
+            _control.SetSingleLine(false);
+            _control.SetHorizontallyScrolling(false);
+        }
+
+        _isSingleLine = single;
     }
 
     public override void PlatformArrange(Rect frame)

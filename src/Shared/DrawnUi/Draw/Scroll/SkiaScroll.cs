@@ -3319,7 +3319,8 @@ namespace DrawnUi.Draw
                     ApplyScrollPositionToRefreshViewUnsafe();
                 }
                 //stop and hide when when back from overscroll
-                else if (RefreshIndicator.IsVisible)
+                // (an indicator smaller than RefreshShowDistance fades out before that)
+                else if (RefreshIndicator.IsVisible || wasRefreshing)
                 {
                     StopVelocityPanning();
                     HideRefreshIndicator();

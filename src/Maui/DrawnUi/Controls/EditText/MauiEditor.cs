@@ -27,7 +27,7 @@ public partial class MauiEditor : Editor, ISmartNative
     public static readonly BindableProperty MaxLinesProperty = BindableProperty.Create(nameof(MaxLines),
         typeof(int), typeof(MauiEditor), -1);
     /// <summary>
-    /// WIth 1 will behave like an ordinary Entry, with -1 (auto) or explicitly set you get an Editor
+    /// 1 makes it a single-line field that submits with Enter, any other value (-1 by default) a multiline one.
     /// </summary>
     public int MaxLines
     {

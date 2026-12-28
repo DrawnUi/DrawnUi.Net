@@ -192,7 +192,12 @@ public class RefreshIndicator : SkiaLayout, IRefreshIndicator
         }
         else if (Orientation == ScrollOrientation.Horizontal)
         {
-            if (Width > 0)
+            if (ratio <= 0)
+            {
+                TranslationX = -(float)Width;
+                opacity = 0;
+            }
+            else if (Width > 0)
             {
                 var diff = Width - ptsLimit;
 
@@ -205,7 +210,7 @@ public class RefreshIndicator : SkiaLayout, IRefreshIndicator
                 var pos = getPosition(ratio);
                 var max = getPosition(1.0f);
 
-                TranslationY = pos;
+                TranslationX = pos;
                 opacity = Math.Clamp((max / pos) * ratio, 0, 1);
             }
         }
