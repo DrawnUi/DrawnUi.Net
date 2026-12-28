@@ -136,11 +136,15 @@ public partial class Canvas
         _touchLongPressCts = cts;
         _ = Task.Delay(TouchEffect.LongPressTimeMsDefault, cts.Token).ContinueWith(t =>
         {
-            if (t.IsCanceled || !_touchStart.ContainsKey(downArgs.Id))
-                return;
+            // on the UI thread, as every other gesture
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                if (cts.IsCancellationRequested || !_touchStart.ContainsKey(downArgs.Id))
+                    return;
 
-            _touchLongPressing = true;
-            OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
+                _touchLongPressing = true;
+                OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
+            });
         }, TaskContinuationOptions.NotOnCanceled);
     }
 

@@ -60,8 +60,8 @@ public partial class SkiaEditor
             return;
 
         var shift = KeyboardManager.IsShiftPressed;
-        var ctrl = KeyboardManager.IsControlPressed || KeyboardManager.IsMetaPressed;
         var alt = KeyboardManager.IsAltPressed;
+        var ctrl = !alt && (KeyboardManager.IsControlPressed || KeyboardManager.IsMetaPressed); // AltGr comes as Ctrl + Alt and types letters
         switch (key)
         {
             case InputKey.Backspace: StubBackspace(); break;

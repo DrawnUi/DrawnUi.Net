@@ -42,13 +42,13 @@ public static class DrawnUiBuilderExtensions
 internal static class WpfStartup
 {
     private static bool _startupRan;
-    private static Window? _window;
+    private static bool _windowApplied;
 
     /// <summary>Forgets what was applied, so new settings apply again.</summary>
     public static void Reset()
     {
         _startupRan = false;
-        _window = null;
+        _windowApplied = false;
     }
 
     /// <summary>Runs the <c>Startup</c> action once, after DrawnUI is initialized.</summary>
@@ -68,10 +68,10 @@ internal static class WpfStartup
     public static void ApplyToWindow(Window window)
     {
         var settings = DrawnExtensions.StartupSettings;
-        if (settings == null || _window != null)
+        if (settings == null || _windowApplied)
             return;
 
-        _window = window;
+        _windowApplied = true;
 
         if (settings.DesktopWindow is { } size)
         {

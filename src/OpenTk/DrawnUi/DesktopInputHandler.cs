@@ -20,8 +20,9 @@ public class DesktopInputHandler
     public void OnKeyDown(KeyboardKeyEventArgs e, KeyboardState keyboardState)
     {
         var shift = keyboardState.IsKeyDown(Keys.LeftShift) || keyboardState.IsKeyDown(Keys.RightShift);
-        var ctrl = keyboardState.IsKeyDown(Keys.LeftControl) || keyboardState.IsKeyDown(Keys.RightControl);
         var alt = keyboardState.IsKeyDown(Keys.LeftAlt) || keyboardState.IsKeyDown(Keys.RightAlt);
+        // AltGr comes as Ctrl + Alt and types letters
+        var ctrl = !alt && (keyboardState.IsKeyDown(Keys.LeftControl) || keyboardState.IsKeyDown(Keys.RightControl));
         switch (e.Key)
         {
             case Keys.Backspace: _canvas.DesktopEditorBackspace(); break;

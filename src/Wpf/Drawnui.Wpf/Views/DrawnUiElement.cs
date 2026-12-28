@@ -167,7 +167,7 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
         // Copy of a selected SkiaLabel text goes to the Windows clipboard, on the UI thread.
         var uiDispatcher = Dispatcher;
-        Super.SetClipboardText ??= text => uiDispatcher.Invoke(() => Clipboard.SetText(text));
+        Super.SetClipboardText ??= text => uiDispatcher.Invoke(() => SetClipboardText(text));
 
         Canvas = createCanvas() ?? throw new InvalidOperationException("The canvas factory returned null");
         Canvas.Gestures = Gestures;
@@ -224,8 +224,9 @@ public class DrawnUiElement : FrameworkElement, IDisposable
 
         // WPF has no "destroyed" event; the hosting window closing is the end of this canvas' life.
         // Unloaded is not: it also fires on tab switches and re-parenting, after which we come back.
-        if (_window == null && Window.GetWindow(this) is { } window)
+        if (Window.GetWindow(this) is { } window && window != _window)
         {
+            DetachWindow();
             _window = window;
             _window.Closed += OnWindowClosed;
             _window.Deactivated += OnWindowDeactivated;
@@ -500,7 +501,26 @@ public class DrawnUiElement : FrameworkElement, IDisposable
         ReleaseSurface();
     }
 
-    private void OnWindowClosed(object sender, EventArgs e) => Dispose();
+    private void OnWindowClosed(object sender, EventArgs e)
+    {
+        // moved to another window meanwhile: it lives on there
+        if (Window.GetWindow(this) is { } now && now != _window)
+            DetachWindow();
+        else
+            Dispose();
+    }
+
+    private void DetachWindow()
+    {
+        if (_window == null)
+            return;
+
+        Canvas.ClosePopupWindows();
+        _window.Closed -= OnWindowClosed;
+        _window.Deactivated -= OnWindowDeactivated;
+        _window.Activated -= OnWindowActivated;
+        _window = null;
+    }
 
     private void OnWindowDeactivated(object sender, EventArgs e) => Canvas.OnWindowDeactivated();
 
@@ -527,14 +547,9 @@ public class DrawnUiElement : FrameworkElement, IDisposable
         Canvas.AccessibilityManager.RebuildSkipped -= OnAccessibilityRebuildSkipped;
         Canvas.AccessibilityManager.ReaderRefocusRequested -= OnAccessibilityReaderRefocus;
 
-        if (_window != null)
-        {
-            _window.Closed -= OnWindowClosed;
-            _window.Deactivated -= OnWindowDeactivated;
-            _window.Activated -= OnWindowActivated;
-            _window = null;
-        }
+        DetachWindow();
 
+        _gpuView?.MakeCurrentForRelease();
         Canvas.DisconnectedHandler();
         Canvas.Dispose();
 
@@ -650,6 +665,10 @@ public class DrawnUiElement : FrameworkElement, IDisposable
             {
                 ReleaseSurface(); // the pre-rendered frame did its job
                 InvalidateVisual();
+            }
+            else if (_gpuView.HasFailed)
+            {
+                DrawSoftwareFrame(frameTime);
             }
 
             return;
@@ -789,6 +808,20 @@ public class DrawnUiElement : FrameworkElement, IDisposable
         e.Handled = KeepInput && e.ChangedButton != WpfMouseButton.Right;
     }
 
+    /// <summary>The mouse was taken away while pressed (a message box, a window switch, a parent): the press ends, without a tap.</summary>
+    protected override void OnLostMouseCapture(MouseEventArgs e)
+    {
+        base.OnLostMouseCapture(e);
+
+        if (!_pointerDown)
+            return;
+
+        _pointerDown = false;
+        var point = ToCanvasPixels(e.GetPosition(this));
+        Canvas.HandleDesktopPointerUp(point.X, point.Y, ClientPixelWidth, ClientPixelHeight,
+            DescribePointer(_pressedButton, AppoMobi.Gestures.MouseButtonState.Released, e), true);
+    }
+
     /// <summary>
     /// WPF button → gesture pointer. Button numbers follow the DOM convention the browser heads use
     /// (0 left, 1 middle, 2 right, 3/4 the side buttons), so app code filters the same way everywhere.
@@ -851,6 +884,9 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     protected override void OnTouchMove(TouchEventArgs e)
     {
         base.OnTouchMove(e);
+        if (e.TouchDevice.Captured != this)
+            return; // not taken at touch down: the parent's
+
         var point = ToCanvasPixels(e.GetTouchPoint(this).Position);
         Canvas.HandleTouchMove(e.TouchDevice.Id, point.X, point.Y, ClientPixelWidth, ClientPixelHeight, TouchPointer);
         e.Handled = true;
@@ -860,6 +896,9 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     protected override void OnTouchUp(TouchEventArgs e)
     {
         base.OnTouchUp(e);
+        if (e.TouchDevice.Captured != this)
+            return;
+
         var point = ToCanvasPixels(e.GetTouchPoint(this).Position);
         Canvas.HandleTouchUp(e.TouchDevice.Id, point.X, point.Y, ClientPixelWidth, ClientPixelHeight, false, TouchPointer);
         ReleaseTouchCapture(e.TouchDevice);
@@ -1023,8 +1062,8 @@ public class DrawnUiElement : FrameworkElement, IDisposable
             KeyboardManager.KeyboardPressed(mapped);
 
         var shift = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
-        var ctrl = Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
         var alt = Keyboard.Modifiers.HasFlag(ModifierKeys.Alt);
+        var ctrl = !alt && Keyboard.Modifiers.HasFlag(ModifierKeys.Control); // AltGr comes as Ctrl + Alt and types letters
 
         switch (e.Key)
         {
@@ -1041,8 +1080,8 @@ public class DrawnUiElement : FrameworkElement, IDisposable
             case Key.C when ctrl: CopySelection(editor); break;
             case Key.X when ctrl: if (CopySelection(editor)) Canvas.DesktopEditorBackspace(); break;
             case Key.V when ctrl:
-                if (Clipboard.ContainsText())
-                    Canvas.HandleDesktopTextInput(Clipboard.GetText().Replace("\r\n", "\n"));
+                if (GetClipboardText() is { Length: > 0, } pasted)
+                    Canvas.HandleDesktopTextInput(pasted.Replace("\r\n", "\n"));
                 break;
             case Key.Tab:
                 // Tab leaves the field and moves on, Shift+Tab goes back, like a native text box: continue from
@@ -1064,8 +1103,35 @@ public class DrawnUiElement : FrameworkElement, IDisposable
         if (string.IsNullOrEmpty(selected))
             return false;
 
-        Clipboard.SetText(selected);
-        return true;
+        return SetClipboardText(selected);
+    }
+
+    // another program may hold the clipboard: WPF throws then
+    private static bool SetClipboardText(string text)
+    {
+        try
+        {
+            Clipboard.SetText(text);
+            return true;
+        }
+        catch (System.Runtime.InteropServices.ExternalException e)
+        {
+            Super.Log(e);
+            return false;
+        }
+    }
+
+    private static string GetClipboardText()
+    {
+        try
+        {
+            return Clipboard.ContainsText() ? Clipboard.GetText() : null;
+        }
+        catch (System.Runtime.InteropServices.ExternalException e)
+        {
+            Super.Log(e);
+            return null;
+        }
     }
 
     #endregion

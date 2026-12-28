@@ -151,12 +151,12 @@ public partial class DrawnUiElement
         e.Handled = KeepInput && button != PointerUpdateKind.RightButtonPressed;
     }
 
-    private void Release(PointerPoint point)
+    private void Release(PointerPoint point, bool cancelled = false)
     {
         var at = ToPixels(point.Position);
         var pointer = Describe(point, MouseButtonState.Released);
         _pressedPointer = null;
-        Canvas.HandleDesktopPointerUp(at.X, at.Y, PixelWidth, PixelHeight, pointer);
+        Canvas.HandleDesktopPointerUp(at.X, at.Y, PixelWidth, PixelHeight, pointer, cancelled);
     }
 
     // the system took the pointer (a pan of a parent, a window switch)
@@ -171,7 +171,7 @@ public partial class DrawnUiElement
         }
         else if (_pressedPointer == e.Pointer.PointerId)
         {
-            Release(point);
+            Release(point, true);
         }
     }
 
