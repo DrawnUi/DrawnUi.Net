@@ -274,25 +274,39 @@ namespace DrawnUi.Views
             if (scroll == null)
                 return;
 
-            // which way: before or after what the scroll shows now, in its content's order
-            var path = TreePath(control, scroll);
-            var direction = 1;
-            foreach (var n in Snapshot)
-            {
-                if (n.Source is SkiaControl drawn && !n.Rect.IsEmpty && ReferenceEquals(NearestDrawnScroll(drawn), scroll))
-                {
-                    direction = ComparePaths(path, TreePath(drawn, scroll)) < 0 ? -1 : 1;
-                    break;
-                }
-            }
-
             Volatile.Write(ref _reveal, new RevealRequest
             {
                 Control = control,
-                Direction = direction,
+                Direction = DirectionTo(control, scroll),
                 Deadline = DrawnUi.Draw.MonotonicTime.Ms + 3000,
             });
             control.Superview?.Update();
+        }
+
+        /// <summary>Before (-1) or after (1) what the scroll shows now, in its content's order.</summary>
+        private int DirectionTo(SkiaControl control, SkiaScroll scroll)
+        {
+            var path = TreePath(control, scroll);
+            foreach (var n in Snapshot)
+            {
+                if (n.Source is SkiaControl drawn && !n.Rect.IsEmpty && ReferenceEquals(NearestDrawnScroll(drawn), scroll))
+                    return ComparePaths(path, TreePath(drawn, scroll)) < 0 ? -1 : 1;
+            }
+
+            return 1;
+        }
+
+        /// <summary>
+        /// Where a node without a rect waits: the side of the canvas its scroll brings it in from, -1 / 1 along the
+        /// scroll's axis and 0 along the other. For readers that go by an element's place (VoiceOver).
+        /// </summary>
+        internal (int X, int Y) OffscreenSide(ISkiaAccessibilityNode node)
+        {
+            if (node is not SkiaControl control || NearestDrawnScroll(control) is not { } scroll)
+                return (0, 1);
+
+            var direction = DirectionTo(control, scroll);
+            return scroll.Orientation == ScrollOrientation.Horizontal ? (direction, 0) : (0, direction);
         }
 
         private static SkiaScroll? NearestDrawnScroll(SkiaControl control)
