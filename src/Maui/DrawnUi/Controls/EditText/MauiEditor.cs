@@ -35,6 +35,13 @@ public partial class MauiEditor : Editor, ISmartNative
         set { SetValue(MaxLinesProperty, value); }
     }
 
+    /// <summary>
+    /// Enter was pressed in a single-line field. Not Completed: the native editors raise that one when they lose the focus too.
+    /// </summary>
+    internal event EventHandler LineSubmitted;
+
+    internal void SubmitLine() => LineSubmitted?.Invoke(this, EventArgs.Empty);
+
     public static readonly BindableProperty ReturnTypeProperty = BindableProperty.Create(nameof(ReturnType),
     typeof(ReturnType),
     typeof(MauiEditor),

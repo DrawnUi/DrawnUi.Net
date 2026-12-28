@@ -293,6 +293,7 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
                 Control.Focused += OnControlFocused;
                 Control.TextChanged += OnControlTextChanged;
                 Control.Completed += OnControlCompleted;
+                Control.LineSubmitted += OnLineSubmitted;
             }
             else
             {
@@ -300,12 +301,19 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
                 Control.Focused -= OnControlFocused;
                 Control.TextChanged -= OnControlTextChanged;
                 Control.Completed -= OnControlCompleted;
+                Control.LineSubmitted -= OnLineSubmitted;
             }
         }
     }
 
 
     private void OnControlCompleted(object sender, EventArgs e)
+    {
+        if (MaxLines != 1) // a single line submits with Enter only, as an entry does
+            OnLineSubmitted(sender, e);
+    }
+
+    private void OnLineSubmitted(object sender, EventArgs e)
     {
         if (!LockFocus)
         {

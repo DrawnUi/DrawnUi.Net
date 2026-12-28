@@ -57,7 +57,7 @@ public partial class MauiEditorHandler : EditorHandler
         if (e.Key == Windows.System.VirtualKey.Enter && VirtualView is MauiEditor { MaxLines: 1 } editor)
         {
             e.Handled = true;
-            ((IEditor)editor).Completed();
+            editor.SubmitLine();
         }
     }
 

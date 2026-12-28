@@ -128,7 +128,7 @@ public partial class MauiEditorHandler : EditorHandler
         _control.RequestLayout();
         _control.Invalidate();
 
-        if (_control.Layout != null)
+        if (_control.Layout != null && !_isSingleLine) // a single line scrolls sideways with its caret
         {
             var scrollAmount = _control.Layout.GetLineTop(_control.LineCount) - _control.Height;
             // if there is no need to scroll, scrollAmount will be <=0
@@ -174,7 +174,20 @@ public partial class MauiEditorHandler : EditorHandler
             _control.SetHorizontallyScrolling(false);
         }
 
+        // only while it is a single line: a listener changes what Enter does
+        if (single && !_isSingleLine)
+            _control.EditorAction += OnEditorAction;
+        else if (!single && _isSingleLine)
+            _control.EditorAction -= OnEditorAction;
+
         _isSingleLine = single;
+    }
+
+    private void OnEditorAction(object sender, TextView.EditorActionEventArgs e)
+    {
+        e.Handled = true;
+        if (e.Event?.Action != KeyEventActions.Down) // a hardware Enter comes twice, down and up
+            Control?.SubmitLine();
     }
 
     public override void PlatformArrange(Rect frame)
@@ -189,9 +202,10 @@ public partial class MauiEditorHandler : EditorHandler
         _control = null;
 
         platformView.TextChanged -= OnTextChanged;
+        if (_isSingleLine)
+            platformView.EditorAction -= OnEditorAction;
 
         base.DisconnectHandler(platformView);
-        //platformView.EditorAction -= OnEditorAction;
 
         platformView?.Dispose();
     }
