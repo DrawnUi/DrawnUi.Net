@@ -85,6 +85,7 @@ internal sealed class DrawnUiElementAutomationPeer : FrameworkElementAutomationP
         if (next < 0 || next >= focusable.Count)
         {
             ClearVirtualFocus();
+            manager?.NotifyFocused(null);
             return false;
         }
 
@@ -135,6 +136,7 @@ internal sealed class DrawnUiElementAutomationPeer : FrameworkElementAutomationP
         // lets input controls (SkiaEditor) take / release their input sink on Tab-in / Tab-out
         previous?.Source?.OnAccessibilityFocused(false);
         peer.Source?.OnAccessibilityFocused(true);
+        _element.Canvas?.AccessibilityManager.NotifyFocused(peer.Source);
         if (peer.Source is SkiaControl control)
             SkiaScroll.EnsureVisible(control); // same as MAUI Windows: the node Tab lands on scrolls into view
 

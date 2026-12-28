@@ -103,6 +103,7 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
             FocusedPeer?.Source?.OnAccessibilityFocused(false);
             FocusedPeer?.RaisePropertyChangedEvent(AutomationElementIdentifiers.HasKeyboardFocusProperty, true, false);
             FocusedPeer = null;
+            manager?.NotifyFocused(null);
             return false;
         }
 
@@ -113,6 +114,7 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
         // native input sink — gives Tab-in/Tab-out cursor behaviour matching standard fields.
         prev?.Source?.OnAccessibilityFocused(false);
         FocusedPeer.Source?.OnAccessibilityFocused(true);
+        manager?.NotifyFocused(FocusedPeer.Source);
         if (FocusedPeer.Source is SkiaControl focusedControl)
             SkiaScroll.EnsureVisible(focusedControl);
 
@@ -146,9 +148,11 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
             GetChildren();
 
         var prev = FocusedPeer;
-        FocusedPeer = focused == null
-            ? null
-            : _cachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, focused));
+        var peer = focused == null ? null : _cachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, focused));
+        if (peer != null && ReferenceEquals(peer, prev))
+            return; // Tab moved here and told the reader already
+
+        FocusedPeer = peer;
 
         // Notify previous peer it lost focus — without this, Narrator keeps the old outline.
         if (prev != null && !ReferenceEquals(prev, FocusedPeer))
