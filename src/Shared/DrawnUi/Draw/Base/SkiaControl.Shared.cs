@@ -5623,6 +5623,12 @@ namespace DrawnUi.Draw
         /// <inheritdoc cref="ISkiaAccessibilityNode.OnAccessibilitySetValue"/>
         public virtual bool OnAccessibilitySetValue(double value) => false;
 
+        /// <inheritdoc cref="ISkiaAccessibilityNode.GetAccessibilityText"/>
+        public virtual string? GetAccessibilityText() => null;
+
+        /// <inheritdoc cref="ISkiaAccessibilityNode.OnAccessibilitySetText"/>
+        public virtual bool OnAccessibilitySetText(string text) => false;
+
         /// <summary>
         /// Whether a pointer gesture of this kind would reach this control, by the same rules the gesture dispatch
         /// applies: the control and every ancestor draw, none of them is InputTransparent, no ancestor keeps this gesture

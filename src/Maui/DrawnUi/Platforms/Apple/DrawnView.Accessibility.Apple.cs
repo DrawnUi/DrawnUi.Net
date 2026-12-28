@@ -251,6 +251,10 @@ namespace DrawnUi.Views
                 if (node == null)
                     return null;
 
+                var typed = node.Source?.GetAccessibilityText() ?? node.Text; // a text field
+                if (!string.IsNullOrEmpty(typed))
+                    return typed;
+
                 var pressed = node.Source?.AccessibilityIsPressed ?? node.IsPressed;
                 if (pressed.HasValue)
                     return pressed.Value ? "1" : "0";

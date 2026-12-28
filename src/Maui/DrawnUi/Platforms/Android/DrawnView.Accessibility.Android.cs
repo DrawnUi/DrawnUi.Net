@@ -266,12 +266,26 @@ namespace DrawnUi.Views
 
             // the live label, the snapshot is rebuilt at most once a second; none when a title text inside says it
             var label = node.NamedByChild ? string.Empty : node.Source?.AccessibilityLabel ?? node.Label ?? string.Empty;
-            if (node.Role is "text" or "heading")
-                info.Text = label;
+            var typed = node.Source?.GetAccessibilityText() ?? node.Text;
+            if (typed != null)
+            {
+                // as Android's own EditText: the typed text, and the field's name as its hint, shown while it is empty
+                var name = string.IsNullOrEmpty(node.Hint) ? label : string.IsNullOrEmpty(label) ? node.Hint : $"{label}, {node.Hint}";
+                info.Editable = node.CanInteract;
+                info.Text = typed.Length == 0 ? name : typed;
+                info.ShowingHintText = typed.Length == 0;
+                info.HintText = name;
+            }
             else
-                info.ContentDescription = label;
-            if (!string.IsNullOrEmpty(node.Hint))
-                info.HintText = node.Hint;
+            {
+                if (node.Role is "text" or "heading")
+                    info.Text = label;
+                else
+                    info.ContentDescription = label;
+                if (!string.IsNullOrEmpty(node.Hint))
+                    info.HintText = node.Hint;
+                info.Password = node.Source is SkiaEditor { IsPassword: true };
+            }
 
             info.ClassName = ClassName(node.Role);
             info.Heading = node.Role == "heading";

@@ -650,14 +650,16 @@ function a11ySet(el, name, value) {
 }
 
 // flags: 1 takes input, 2 Tab stop, 4 has a pressed state, 8 pressed, 16 has a range value, 32 vertical,
-// 64 a control role that takes no input (unavailable), 128 the active modal, 256 has an expanded state, 512 expanded
+// 64 a control role that takes no input (unavailable), 128 the active modal, 256 has an expanded state, 512 expanded,
+// 1024 a text field: its content is the typed text
 function a11yApply(el, flags, nums, o, strs, s) {
     const interactive = (flags & 1) !== 0;
     el._interactive = interactive;
     a11ySet(el, 'role', strs[s]);
     const label = strs[s + 1];
     a11ySet(el, 'aria-label', label);
-    if (el.textContent !== label) el.textContent = label; // what a live region announces
+    const content = (flags & 1024) ? strs[s + 4] : label; // what a live region announces, a text field's value
+    if (el.textContent !== content) el.textContent = content;
     a11ySet(el, 'title', strs[s + 2]);
     a11ySet(el, 'aria-live', strs[s + 3]);
     // the pressed state on the attribute its role is read from (aria-checked for a switch, see Aria.PressedStateAttribute)
