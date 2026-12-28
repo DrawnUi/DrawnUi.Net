@@ -649,6 +649,10 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
                         // Material uses less rounded corners
                         MainFrame.CornerRadius = 4;
                         break;
+                    case PrebuiltControlStyle.Material3:
+                        // half of the 40 pt height
+                        MainFrame.CornerRadius = 20;
+                        break;
                     case PrebuiltControlStyle.Windows:
                         // Windows uses subtle corners
                         MainFrame.CornerRadius = 2;
@@ -672,7 +676,7 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
                     if (shadowEffect != null)
                     {
                         effects.Remove(shadowEffect);
-                        MainFrame.VisualEffects = effects.Count > 0 ? effects : null;
+                        MainFrame.VisualEffects = effects;
                     }
                 }
 
@@ -1238,6 +1242,10 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         typeof(SkiaButton),
         null);
 
+    /// <summary>
+    /// Runs when the user taps. It runs on a background thread, so it can process data without holding up the UI; wrap
+    /// what touches native UI in <c>MainThread.BeginInvokeOnMainThread</c>.
+    /// </summary>
     public ICommand CommandTapped
     {
         get { return (ICommand)GetValue(CommandTappedProperty); }
