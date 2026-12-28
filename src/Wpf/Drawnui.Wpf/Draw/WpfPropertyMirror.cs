@@ -205,6 +205,7 @@ internal static class WpfPropertyMirror
     /// </summary>
     private static DependencyProperty Register(PropertyInfo clr, Type owner, BindableProperty bindable)
     {
+        CoerceValueCallback coerce = (d, value) => Touch(d, clr.Name, value);
         var typeDefault = clr.PropertyType.IsValueType ? Activator.CreateInstance(clr.PropertyType) : null;
         var engineDefault = bindable != null ? bindable.DefaultValue : clr.GetValue(ViewDefaults.Value);
         var useEngine = engineDefault != null
@@ -216,7 +217,7 @@ internal static class WpfPropertyMirror
             try
             {
                 return DependencyProperty.RegisterAttached(clr.Name, clr.PropertyType, owner,
-                    new FrameworkPropertyMetadata(engineDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged));
+                    new FrameworkPropertyMetadata(engineDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged, coerce));
             }
             catch (ArgumentException)
             {
@@ -225,7 +226,7 @@ internal static class WpfPropertyMirror
         }
 
         return DependencyProperty.RegisterAttached(clr.Name, clr.PropertyType, owner,
-            new FrameworkPropertyMetadata(typeDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged));
+            new FrameworkPropertyMetadata(typeDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged, coerce));
     }
 
     private static PropertyInfo MostDerived(IEnumerable<PropertyInfo> group)
@@ -256,26 +257,40 @@ internal static class WpfPropertyMirror
 
     private static void OnWpfValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not BindableObject bindable || bindable.SyncingFromMirror)
+        if (d is not BindableObject bindable)
             return;
 
         if (!GetEntries(bindable.GetType()).TryGetValue(e.Property.Name, out var entry))
             return;
 
-        // From now on this property has a WPF-side consumer (binding, style, trigger, local value),
-        // so engine writes to it are worth publishing back. Everything else stays engine-only and
-        // never touches the property system.
-        (bindable.WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(e.Property.Name);
+        // The engine's own value on its way to WPF. A view model that corrects it answers with another value.
+        if (bindable.Mirroring == e.Property.Name && Equals(entry.Get(bindable), e.NewValue))
+            return;
 
-        bindable.SyncingFromMirror = true;
+        var outer = bindable.Mirroring;
+        bindable.Mirroring = e.Property.Name;
         try
         {
             entry.Set(bindable, e.NewValue);
         }
         finally
         {
-            bindable.SyncingFromMirror = false;
+            bindable.Mirroring = outer;
         }
+    }
+
+    /// <summary>
+    /// From now on the property has a WPF-side consumer (binding, style, trigger, local value), so engine writes to
+    /// it are worth publishing back. Everything else stays engine-only and never touches the property system.
+    /// WPF asks to coerce every value it takes, also one equal to the default, which raises no change: a two-way
+    /// binding that starts at the default counts too.
+    /// </summary>
+    private static object Touch(DependencyObject d, string name, object value)
+    {
+        if (d is BindableObject bindable && bindable.Mirroring != name)
+            (bindable.WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(name);
+
+        return value;
     }
 
     /// <summary>
@@ -297,7 +312,8 @@ internal static class WpfPropertyMirror
             return;
         }
 
-        bindable.SyncingFromMirror = true;
+        var outer = bindable.Mirroring;
+        bindable.Mirroring = propertyName;
         try
         {
             // SetCurrentValue, not SetValue: publishing the engine's value must not overwrite a
@@ -310,7 +326,7 @@ internal static class WpfPropertyMirror
         }
         finally
         {
-            bindable.SyncingFromMirror = false;
+            bindable.Mirroring = outer;
         }
     }
 }

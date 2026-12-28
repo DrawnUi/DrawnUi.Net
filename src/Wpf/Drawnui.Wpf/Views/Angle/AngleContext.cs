@@ -108,6 +108,16 @@ internal class AngleContext : IDisposable
 		}
 	}
 
+	/// <summary>
+	/// Makes this context current to release its objects; when it cannot be, none is, so the names of its objects are
+	/// never deleted in the context of another canvas.
+	/// </summary>
+	public void MakeCurrentForRelease()
+	{
+		if (Egl.eglMakeCurrent(eglDisplay, eglSurface, eglSurface, eglContext) == 0)
+			Egl.eglMakeCurrent(eglDisplay, Egl.EGL_NO_SURFACE, Egl.EGL_NO_SURFACE, Egl.EGL_NO_CONTEXT);
+	}
+
 	public void Reset()
 	{
 		Cleanup();
