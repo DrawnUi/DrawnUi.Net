@@ -450,15 +450,15 @@ public class SkiaCarousel : SnappingLayout
                 progress = CurrentPosition.X;
             }
 
-            ScrollProgress = progress / progressMax;
+            ScrollProgress = progressMax == 0 ? 0 : progress / progressMax; // a single slide has no way to go
 
             if (ScrollProgress != LastScrollProgress)
             {
-                LastScrollProgress = ScrollProgress;
-
                 TransitionDirection = ScrollProgress > LastScrollProgress
                     ? LinearDirectionType.Forward
                     : LinearDirectionType.Backward;
+
+                LastScrollProgress = ScrollProgress;
                 OnScrollProgressChanged();
             }
 
@@ -1229,6 +1229,10 @@ public class SkiaCarousel : SnappingLayout
         base.OnChildAdded(child);
 
         AdaptChildren();
+
+        // the new slide gets its place before the next frame is drawn
+        _viewportDirty = true;
+        Update();
     }
 
 
@@ -1384,7 +1388,16 @@ public class SkiaCarousel : SnappingLayout
         // and an unconditional items-changed reset clobbered it back to 0 (opened the wrong/first image).
         if (SnapPoints.Any() && (SelectedIndex < 0 || SelectedIndex > snapPoints.Count - 1))
         {
-            SelectedIndex = 0;
+            // the first slide shows at once: a move to it would override the index the app sets in the first frames
+            _applyIndexInstant = SelectedIndex < 0;
+            try
+            {
+                SelectedIndex = 0;
+            }
+            finally
+            {
+                _applyIndexInstant = false;
+            }
         }
         else
         {
@@ -2105,7 +2118,9 @@ public class SkiaCarousel : SnappingLayout
                     //first pan
                     var movex = Math.Abs(args.Event.Distance.Delta.X);
                     var movey = Math.Abs(args.Event.Distance.Delta.Y);
-                    if (movex < RenderingScale * 2 || movey > movex)
+                    var along = IsVertical ? movey : movex;
+                    var across = IsVertical ? movex : movey;
+                    if (along < RenderingScale * 2 || across > along)
                     {
                         //IgnoreWrongDirection
                         wrongDirection = true;
