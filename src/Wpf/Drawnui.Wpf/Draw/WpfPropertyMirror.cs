@@ -290,20 +290,25 @@ internal static class WpfPropertyMirror
 
     private static void OnWpfValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not BindableObject bindable || bindable.SyncingFromMirror)
+        if (d is not BindableObject bindable)
             return;
 
         if (!GetEntries(bindable.GetType()).TryGetValue(e.Property.Name, out var entry))
             return;
 
-        bindable.SyncingFromMirror = true;
+        // The engine's own value on its way to WPF. A view model that corrects it answers with another value.
+        if (bindable.Mirroring == e.Property.Name && Equals(entry.Get(bindable), e.NewValue))
+            return;
+
+        var outer = bindable.Mirroring;
+        bindable.Mirroring = e.Property.Name;
         try
         {
             entry.Set(bindable, e.NewValue);
         }
         finally
         {
-            bindable.SyncingFromMirror = false;
+            bindable.Mirroring = outer;
         }
 
         // a gradient, bevel... written as the value of a property resolves names and resources through its control
@@ -322,7 +327,7 @@ internal static class WpfPropertyMirror
     /// </summary>
     private static object Touch(DependencyObject d, string name, object value)
     {
-        if (d is BindableObject { SyncingFromMirror: false, } bindable)
+        if (d is BindableObject bindable && bindable.Mirroring != name)
             (bindable.WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(name);
 
         return value;
@@ -379,7 +384,8 @@ internal static class WpfPropertyMirror
             return;
         }
 
-        bindable.SyncingFromMirror = true;
+        var outer = bindable.Mirroring;
+        bindable.Mirroring = propertyName;
         try
         {
             // SetCurrentValue, not SetValue: publishing the engine's value must not overwrite a
@@ -392,7 +398,7 @@ internal static class WpfPropertyMirror
         }
         finally
         {
-            bindable.SyncingFromMirror = false;
+            bindable.Mirroring = outer;
         }
     }
 }

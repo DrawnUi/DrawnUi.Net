@@ -17,10 +17,10 @@ namespace DrawnUi.Draw
     public partial class BindableObject : FrameworkContentElement
     {
         /// <summary>
-        /// Guards the mirror against feeding itself: a value arriving from WPF is written to the
-        /// dictionary, which raises PropertyChanged, which would otherwise write back to WPF.
+        /// The property whose value is crossing between WPF and the engine now, so it is not sent straight back.
+        /// Only this one: other properties that change in answer cross as usual.
         /// </summary>
-        internal bool SyncingFromMirror;
+        internal string Mirroring;
 
         /// <summary>
         /// Names of the properties WPF has written through the mirror. Only these are pushed back on
@@ -29,7 +29,7 @@ namespace DrawnUi.Draw
         internal HashSet<string> WpfTouched;
 
         /// <summary>
-        /// Guards only the DataContext ⇄ BindingContext hop. Deliberately not <see cref="SyncingFromMirror"/>:
+        /// Guards only the DataContext ⇄ BindingContext hop. Deliberately not <see cref="Mirroring"/>:
         /// WPF re-evaluates every binding synchronously inside a DataContext change, and those
         /// transfers must reach the engine.
         /// </summary>
@@ -72,7 +72,7 @@ namespace DrawnUi.Draw
         {
             base.OnPropertyChanged(e);
 
-            if (SyncingFromMirror)
+            if (Mirroring != null && Mirroring == e.Property.Name)
                 return;
 
             if (e.Property == IsEnabledProperty && this is View view)
@@ -83,26 +83,28 @@ namespace DrawnUi.Draw
                     return;
 
                 (WpfTouched ??= new HashSet<string>(StringComparer.Ordinal)).Add(nameof(View.IsEnabled));
-                SyncingFromMirror = true;
+                var outer = Mirroring;
+                Mirroring = nameof(View.IsEnabled);
                 try
                 {
                     view.IsEnabled = (bool)e.NewValue;
                 }
                 finally
                 {
-                    SyncingFromMirror = false;
+                    Mirroring = outer;
                 }
             }
             else if (e.Property == TagProperty && this is SkiaControl control)
             {
-                SyncingFromMirror = true;
+                var outer = Mirroring;
+                Mirroring = nameof(Tag);
                 try
                 {
                     control.Tag = e.NewValue as string ?? e.NewValue?.ToString();
                 }
                 finally
                 {
-                    SyncingFromMirror = false;
+                    Mirroring = outer;
                 }
             }
             else if (e.Property.OwnerType == typeof(System.Windows.Controls.Grid))
@@ -131,7 +133,7 @@ namespace DrawnUi.Draw
             }
 
             var isContext = e.PropertyName == nameof(BindingContext);
-            if (isContext ? _syncingContext : SyncingFromMirror)
+            if (isContext ? _syncingContext : Mirroring == e.PropertyName)
                 return;
 
             if (!isContext && (WpfTouched == null || !WpfTouched.Contains(e.PropertyName)))
@@ -160,14 +162,15 @@ namespace DrawnUi.Draw
 
             if (e.PropertyName == nameof(View.IsEnabled) && this is View view)
             {
-                SyncingFromMirror = true;
+                var outer = Mirroring;
+                Mirroring = nameof(View.IsEnabled);
                 try
                 {
                     SetCurrentValue(IsEnabledProperty, view.IsEnabled);
                 }
                 finally
                 {
-                    SyncingFromMirror = false;
+                    Mirroring = outer;
                 }
 
                 return;
