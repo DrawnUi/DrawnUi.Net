@@ -22,7 +22,7 @@ public partial class MauiEditorHandler : EditorHandler
         {
             if (text == "\n" && VirtualView is MauiEditor { MaxLines: 1 } editor)
             {
-                ((IEditor)editor).Completed();
+                editor.SubmitLine();
                 return false;
             }
 
