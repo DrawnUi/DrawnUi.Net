@@ -190,8 +190,14 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        if (_running || _disposed)
+        if (_disposed)
             return;
+
+        if (_running)
+        {
+            FollowWindow();
+            return;
+        }
 
         _running = true;
         _root = XamlRoot;
@@ -235,9 +241,15 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
-        // WinUI may raise the Unloaded of an old place after the Loaded of the new one
-        if (!_running || IsLoaded)
+        if (!_running)
             return;
+
+        // WinUI may raise the Unloaded of an old place after the Loaded of the new one
+        if (IsLoaded)
+        {
+            FollowWindow();
+            return;
+        }
 
         _running = false;
         if (_root != null)
@@ -246,6 +258,26 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
         AttachRendering(false);
         Canvas.CloseTooltipOnInput();
         DetachWindow();
+    }
+
+    /// <summary>Moved to another window without leaving the first one before: from now on it lives with the new one.</summary>
+    private bool FollowWindow()
+    {
+        if (XamlRoot is not { } root || root.Equals(_root))
+            return false;
+
+        if (_root != null)
+            _root.Changed -= OnRootChanged;
+        Canvas.CloseTooltipOnInput();
+        Canvas.ClosePopupWindows();
+        DetachWindow();
+
+        _root = root;
+        _root.Changed += OnRootChanged;
+        Super.Screen.Density = (float)DpiScale;
+        AttachWindow();
+        Canvas.Update();
+        return true;
     }
 
     private void OnRootChanged(XamlRoot sender, XamlRootChangedEventArgs args)
@@ -481,7 +513,11 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
             Canvas.OnWindowActivated();
     }
 
-    private void OnWindowDestroying(AppWindow sender, object e) => Dispose();
+    private void OnWindowDestroying(AppWindow sender, object e)
+    {
+        if (!IsLoaded || !FollowWindow())
+            Dispose();
+    }
 
     // raised on a background thread
     private void OnSystemColorsChanged(Windows.UI.ViewManagement.UISettings sender, object e) => Post(ReadSystemTheme);
