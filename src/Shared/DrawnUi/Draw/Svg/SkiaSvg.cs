@@ -503,10 +503,13 @@ namespace DrawnUi.Draw
         {
             if (bindable is SkiaSvg control)
             {
-                if (newvalue == null)
+                control._sourceVersion++;
+                if (string.IsNullOrEmpty((string)newvalue))
                 {
-                    control.SvgString = null;
-                    control.Update();
+                    if (newvalue == null)
+                        control.SvgString = null;
+                    control.LoadedString = "";
+                    control.UpdateIcon();
                 }
                 else
                 {
@@ -539,6 +542,9 @@ namespace DrawnUi.Draw
 
         // Per-instance guard: prevents re-entrant LoadSource calls on the same control.
         private SemaphoreSlim _semaphoreLoadFile = new(1, 1);
+
+        // counts Source changes: a file that arrives after Source moved on is not shown
+        private int _sourceVersion;
 
         // Static SVG source text cache — keyed by file/URL.
         private static readonly ConcurrentDictionary<string, string> _svgSourceCache =
@@ -670,7 +676,16 @@ namespace DrawnUi.Draw
                         continue;
                     }
 
-                    var svgText = await FetchSvgTextAsync(registration.Value);
+                    string svgText;
+                    try
+                    {
+                        svgText = await FetchSvgTextAsync(registration.Value);
+                    }
+                    catch (Exception)
+                    {
+                        continue; // logged where it was read; the control showing it raises its Error
+                    }
+
                     if (string.IsNullOrWhiteSpace(svgText))
                     {
                         continue;
@@ -707,7 +722,7 @@ namespace DrawnUi.Draw
             catch (Exception e)
             {
                 Trace.WriteLine($"[SkiaSvg] LoadSvgTextCoreAsync failed for {source}: {e.Message}");
-                return null;
+                throw;
             }
         }
 
@@ -716,11 +731,14 @@ namespace DrawnUi.Draw
             if (string.IsNullOrEmpty(fileName))
                 return;
 
+            var version = _sourceVersion;
             await _semaphoreLoadFile.WaitAsync();
 
             try
             {
                 var json = await FetchSvgTextAsync(fileName);
+                if (version != _sourceVersion)
+                    return;
 
                 if (!string.IsNullOrEmpty(json))
                 {
