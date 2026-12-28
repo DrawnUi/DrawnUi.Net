@@ -253,6 +253,7 @@
             if (CanPlay)
             {
                 OnAnimatorStarting();
+                Animator.Repeat = Repeat; // the animator counts its own down while playing
                 Animator.Start(delayMs);
             }
 

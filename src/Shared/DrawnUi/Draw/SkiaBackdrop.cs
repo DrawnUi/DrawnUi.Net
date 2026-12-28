@@ -70,7 +70,7 @@ public class SkiaBackdrop : ContentLayout, ISkiaGestureListener
         typeof(double),
         typeof(SkiaBackdrop),
         1.0,
-        propertyChanged: NeedChangeImageFilter);
+        propertyChanged: NeedChangeColorFilter);
 
     public double Brightness
     {
@@ -267,7 +267,7 @@ public class SkiaBackdrop : ContentLayout, ISkiaGestureListener
     private bool _warnedPicture;
 
     public static readonly BindableProperty CacheSourceProperty = BindableProperty.Create(
-        nameof(SkiaBackdrop),
+        nameof(CacheSource),
         typeof(SkiaControl),
         typeof(SkiaBackdrop),
         null,
@@ -284,6 +284,8 @@ public class SkiaBackdrop : ContentLayout, ISkiaGestureListener
     {
         if (bindable is SkiaBackdrop control)
         {
+            if (oldvalue is SkiaControl previous)
+                previous.CreatedCache -= control.OnSourceCacheChanged;
             control.AttachSource();
         }
     }
