@@ -2408,6 +2408,13 @@ namespace DrawnUi.Draw
         {
             if (bindable is SkiaEditor control)
             {
+                // a selection never reaches past the text: code can replace the text under one
+                var rest = Math.Max(0, ((string)newvalue ?? string.Empty).Length - Math.Max(0, control.CursorPosition));
+                if (control.SelectionLength > rest)
+                {
+                    control.SelectionLength = rest;
+                }
+
                 control.NotifyAccessibility();
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
