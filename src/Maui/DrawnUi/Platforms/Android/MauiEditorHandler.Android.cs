@@ -106,19 +106,19 @@ public partial class MauiEditorHandler : EditorHandler
 {
     AppCompatEditText _control;
 
-    #if NET9
-    protected override void ConnectHandler(AppCompatEditText platformView)
+    protected override void ConnectHandler(TView platformView)
     {
         base.ConnectHandler(platformView);
 
         _control = platformView;
-        //platformView.EditorAction += OnEditorAction;
+
+#if NET9
 
         platformView.TextChanged += OnTextChanged;
 
-        ApplySettings();
+#endif
+
     }
-    #endif
 
     private void OnTextChanged(object sender, TextChangedEventArgs e)
     {
@@ -148,7 +148,13 @@ public partial class MauiEditorHandler : EditorHandler
             {
                 custom.SetReturnType(Control.ReturnType);
             }
+
+#if NET9
+
             _control.SetPadding(0, 0, 0, 0);
+
+#endif
+
             _control.VerticalScrollBarEnabled = Control.MaxLines != 1;
             _control.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
             ApplyMaxLines();
@@ -243,6 +249,9 @@ public partial class MauiEditorHandler : EditorHandler
     {
         base.SetVirtualView(view);
 
+        // not before the text and the keyboard are mapped: a switch to a single line sets the native text again
+        ApplySettings();
+
         // TODO: NET8 issoto - Remove the casting once we can set the TPlatformView generic type as MauiAppCompatEditText
         if (!once && PlatformView is SubclassedAppCompatEditText editText)
             editText.SelectionChanged += MyOnSelectionChanged;
@@ -311,6 +320,21 @@ public partial class MauiEditorHandler : EditorHandler
         protected override void OnMeasure(int widthMeasureSpec, int heightMeasureSpec)
         {
             base.OnMeasure(widthMeasureSpec, heightMeasureSpec);
+        }
+
+        // DrawnUI places this view, so nobody else finishes a layout the view asks for itself (its text changed), and
+        // while one is pending Android does not scroll to the caret
+        public override bool OnPreDraw()
+        {
+            if (IsLayoutRequested && Width > 0)
+            {
+                Measure(
+                    MeasureSpec.MakeMeasureSpec(Width, MeasureSpecMode.Exactly),
+                    MeasureSpec.MakeMeasureSpec(Height, MeasureSpecMode.Exactly));
+                Layout(Left, Top, Right, Bottom);
+            }
+
+            return base.OnPreDraw();
         }
 
         protected override void OnSelectionChanged(int selStart, int selEnd)
