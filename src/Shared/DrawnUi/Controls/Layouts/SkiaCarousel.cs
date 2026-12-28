@@ -581,7 +581,9 @@ public class SkiaCarousel : SnappingLayout
     private double _ScrollAmount;
 
     /// <summary>
-    /// Scroll amount from 0 to 1 of the current (SelectedIndex) slide. Another similar but different property would be ScrollProgress. This is not linear as SelectedIndex changes earlier than 0 or 1 are attained.
+    /// Horizontal carousels only: how far the selected slide is from its resting place, as a part of the carousel width minus SidesOffset.
+    /// 0 at rest, positive while the slide comes in from the right, negative while it comes in from the left; a full slide is 1 or -1 without SidesOffset.
+    /// To attach your own control to a carousel use ScrollProgress.
     /// </summary>
     public double ScrollAmount
     {
@@ -600,9 +602,8 @@ public class SkiaCarousel : SnappingLayout
     private double _ScrollProgress;
 
     /// <summary>
-    /// Scroll progress from 0 to (numberOfSlides-1).
-    /// This is not dependent of the SelectedIndex, just reflects visible progress. Useful to create custom controls attached to carousel.
-    /// Calculated as (for horizontal): CurrentPosition.X / SnapPoints.Last().X
+    /// Scroll position from 0 at the first slide to 1 at the last one, in horizontal and vertical carousels.
+    /// Follows what is on screen, not SelectedIndex. Useful for your own controls attached to a carousel, such as a page indicator.
     /// </summary>
     public double ScrollProgress
     {
