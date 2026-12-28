@@ -313,7 +313,7 @@ public partial class SkiaRichLabel : SkiaLabel
     protected static HashSet<char> standardSymbols = new HashSet<char> { ' ', '\n', '\r', '\t' };
 
     /// <summary>
-    /// Do not let spans with non-default typeface end with standart symbols like ' ', move them to span with original typecase
+    /// Moves spaces and line breaks at the end of a fallback font span to a span with the original font.
     /// </summary>
     /// <param name="spanData"></param>
     /// <param name="originalTypeFace"></param>
@@ -383,7 +383,7 @@ public partial class SkiaRichLabel : SkiaLabel
     #region LINKS
 
     /// <summary>
-    /// Url will be inside Tag
+    /// Handles a tap on a link. The Tag of the span holds its address.
     /// </summary>
     /// <param name="span"></param>
     /// <returns></returns>

@@ -8,7 +8,7 @@ namespace DrawnUi.Draw;
 /// </summary>
 public class SkiaToggle : SkiaLayout
 {
-    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
     protected override bool ReceivesHoverByDefault => true;
 
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
@@ -36,7 +36,7 @@ public class SkiaToggle : SkiaLayout
     }
 
     /// <summary>
-    /// Base calls ApplyProperties()
+    /// Called after IsToggled changed. The base updates the look and raises Toggled.
     /// </summary>
     protected virtual void OnToggledChanged()
     {

@@ -9,7 +9,7 @@ namespace DrawnUi.Draw;
 /// </summary>
 public class SkiaSlider : SkiaLayout
 {
-    /// <summary>Default role for every instance (React parity). Set to null to make the control opt-in again.</summary>
+    /// <summary>Default screen reader role of this control type. Set to null to give a role only where an app asks for it.</summary>
     public static string? DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleSlider;
 
     protected override string? GetDefaultAccessibilityRole() => DefaultAccessibilityRole;
@@ -1126,7 +1126,7 @@ public class SkiaSlider : SkiaLayout
         FindViews();
     }
 
-    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
     protected override bool ReceivesHoverByDefault => true;
 
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)

@@ -769,7 +769,7 @@ public class SkiaSpinner : SkiaLayout
         return distanceSquared <= radius * radius; // Using squared values avoids expensive sqrt
     }
 
-    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
     protected override bool ReceivesHoverByDefault => true;
 
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)

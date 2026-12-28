@@ -41,7 +41,7 @@ public class SkiaLottie : AnimatedFramesRenderer
     }
 
     /// <summary>
-    ///     To avoid reloading same files multiple times..
+    /// Animation files already loaded, by source, so the same file is read once.
     /// </summary>
     public static ConcurrentDictionary<string, string> CachedAnimations = new();
 
