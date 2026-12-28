@@ -432,7 +432,8 @@ public class SkiaProgress : SkiaRangeBase
             }
             else
             {
-                var progressRatio = Math.Clamp((Value - Min) / (Max - Min), 0.0, 1.0);
+                var range = Max - Min;
+                var progressRatio = range > 0 ? Math.Clamp((Value - Min) / range, 0.0, 1.0) : 0.0;
                 progressWidth = totalWidth * progressRatio;
 
                 trail.XPosEnd = progressWidth;
