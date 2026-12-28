@@ -198,9 +198,11 @@
 
             OnAnimatorInitializing();
 
-            if (_delayedPlay || (AutoPlay && CheckCanStartAnimator()))
+            // PlayWhenAvailable: Start() was called before the frames were loaded
+            if (_delayedPlay || PlayWhenAvailable || (AutoPlay && CheckCanStartAnimator()))
             {
                 _delayedPlay = false;
+                PlayWhenAvailable = false;
                 Start();
             }
         }

@@ -203,10 +203,10 @@ public class SkiaGif : AnimatedFramesRenderer
         }
     }
 
-    public override void Start(int delayMs = 0)
+    /// <inheritdoc />
+    protected override bool CheckCanStartAnimator()
     {
-        if (this.Animation?.TotalFrames > 0)
-            base.Start(delayMs);
+        return Animation?.TotalFrames > 0;
     }
 
     private readonly SemaphoreSlim _semaphoreLoadFile = new(1, 1);

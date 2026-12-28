@@ -133,7 +133,7 @@ public class AnimatedFramesTimingTests
         Assert.True(smooth ? grays > 200 : grays == 0, $"{grays} gray pixels");
     }
 
-    private sealed class TestGif : GifAnimation
+    internal sealed class TestGif : GifAnimation
     {
         public TestGif(params int[] durations)
         {
