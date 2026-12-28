@@ -67,6 +67,100 @@ public class SliderRangeTests
     }
 
     [Theory]
+    [InlineData(200, 200, 40, false)] // same place: the drag's way picks the thumb
+    [InlineData(200, 200, -40, false)]
+    [InlineData(400, 400, -40, false)]
+    [InlineData(0, 0, 40, false)]
+    [InlineData(200, 200, 40, true)]
+    [InlineData(200, 200, -40, true)]
+    public void Thumbs_at_the_same_place_part_both_ways(double start, double end, int drag, bool invert)
+    {
+        var slider = Range(300, 10, invert, PrebuiltControlStyle.Unset);
+        slider.End = end;
+        slider.Start = start;
+        using var host = new HeadlessCanvasHost(400, 220, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = slider;
+        host.AdvanceFrames(4);
+
+        var x = slider.DrawingRect.Left + (float)(slider.StartThumbX + slider.SliderHeight / 2);
+        new GestureRobot(host).Pan(x, slider.DrawingRect.MidY, x + drag, slider.DrawingRect.MidY, durationMs: 300, steps: 16);
+        host.AdvanceFrames(4);
+
+        if (drag > 0 != invert)
+            Assert.True(slider.Start == start && slider.End > end, $"{slider.Start} - {slider.End}");
+        else
+            Assert.True(slider.End == end && slider.Start < start, $"{slider.Start} - {slider.End}");
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Overlapping_thumbs_the_nearer_one_is_dragged(bool dragEnd)
+    {
+        var slider = Range(300, 0, false, PrebuiltControlStyle.Unset);
+        slider.End = 216;
+        slider.Start = 200;
+        using var host = new HeadlessCanvasHost(400, 220, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = slider;
+        host.AdvanceFrames(4);
+        Assert.True(slider.EndThumbX - slider.StartThumbX < slider.SliderHeight);
+
+        // pressed on its outer half, dragged away from the other one
+        var x = slider.DrawingRect.Left + (float)((dragEnd ? slider.EndThumbX : slider.StartThumbX) + slider.SliderHeight / 2) + (dragEnd ? 6 : -6);
+        new GestureRobot(host).Pan(x, slider.DrawingRect.MidY, x + (dragEnd ? 40 : -40), slider.DrawingRect.MidY, durationMs: 300, steps: 16);
+        host.AdvanceFrames(4);
+
+        Assert.True(dragEnd ? slider.Start == 200 && slider.End > 216 : slider.End == 216 && slider.Start < 200, $"{slider.Start} - {slider.End}");
+    }
+
+    [Fact]
+    public void Keys_and_screen_readers_keep_RangeMin()
+    {
+        var slider = Range(300, 10, false, PrebuiltControlStyle.Unset);
+        slider.RangeMin = 50;
+        using var host = new HeadlessCanvasHost(400, 220, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = slider;
+        host.AdvanceFrames(4);
+
+        for (var i = 0; i < 30; i++)
+            slider.OnAccessibilityKey(InputKey.ArrowLeft);
+        Assert.Equal((80, 130), (slider.Start, slider.End));
+
+        slider.OnAccessibilitySetValue(0);
+        Assert.Equal((80, 130), (slider.Start, slider.End));
+
+        slider.Start = 380; // less than RangeMin is left up to Max
+        slider.OnAccessibilityKey(InputKey.Home);
+        Assert.Equal(400, slider.End);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Cupertino_range_thumbs_are_the_same_size(bool changedLater)
+    {
+        var slider = Range(300, 10, false, PrebuiltControlStyle.Cupertino);
+        using var host = new HeadlessCanvasHost(400, 220, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = slider;
+        host.AdvanceFrames(4);
+        if (changedLater)
+        {
+            slider.ThumbColor = Colors.Yellow;
+            host.AdvanceFrames(4);
+        }
+
+        double Circle(string thumb) => slider.FindView<SliderThumb>(thumb).Views[0].DrawingRect.Width;
+
+        for (var i = 0; i < 100 && Circle("EndThumb") == 0; i++) // ImageDoubleBuffered: a worker thread draws it
+        {
+            Thread.Sleep(10);
+            host.AdvanceFrames(1);
+        }
+
+        Assert.Equal((slider.CupertinoThumbDiameter, slider.CupertinoThumbDiameter), (Circle("StartThumb"), Circle("EndThumb")));
+    }
+
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public void Drag_FollowsTheFinger(bool range)
