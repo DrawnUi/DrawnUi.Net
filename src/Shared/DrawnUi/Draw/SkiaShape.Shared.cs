@@ -64,7 +64,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// Sets the outline thickness. Use a positive value to show the stroke. Default is 0.
+        /// Sets the outline thickness in points, or in pixels when negative. Default is 0, no outline. Needs a StrokeColor.
         /// </summary>
         public double StrokeWidth
         {

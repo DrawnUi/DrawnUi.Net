@@ -756,7 +756,7 @@ namespace DrawnUi.Draw
             150f);
 
         /// <summary>
-        /// Applyed to RefreshView
+        /// How far to pull, in points, to start a refresh. Default is 150.
         /// </summary>
         public float RefreshDistanceLimit
         {
@@ -771,7 +771,7 @@ namespace DrawnUi.Draw
             50f);
 
         /// <summary>
-        /// Applyed to RefreshView, distance in points where the refresh view will stop moving and stay here animating
+        /// Distance in points where the refresh indicator stops and stays while refreshing. Default is 50.
         /// </summary>
         public float RefreshShowDistance
         {
@@ -1031,7 +1031,7 @@ namespace DrawnUi.Draw
             true);
 
         /// <summary>
-        /// If disabled will not scroll using gestures. Scrolling will still be possible by code.
+        /// False ignores drags that start on the header. Default is true.
         /// </summary>
         public bool CanScrollUsingHeader
         {
@@ -3067,7 +3067,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// This triggers smapping checks and actions
+        /// Called when scrolling has ended. Checks whether to snap.
         /// </summary>
         protected virtual void OnScrollCompleted()
         {
