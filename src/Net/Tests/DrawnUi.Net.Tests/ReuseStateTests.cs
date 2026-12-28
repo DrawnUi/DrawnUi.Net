@@ -39,6 +39,44 @@ public class ReuseStateTests
         Assert.Equal(3, stopped);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Animator_RunAsyncCancelled_StopsAtOnce_AndRunsAgain(bool beforeStart)
+    {
+        using var host = new HeadlessCanvasHost(100, 100);
+        var box = new SkiaControl { WidthRequest = 10, HeightRequest = 10 };
+        host.Canvas.Content = box;
+        host.AdvanceFrames(2);
+        int stopped = 0, finished = 0;
+        var animator = new SkiaValueAnimator(box)
+        {
+            mMinValue = 0, mMaxValue = 1, Speed = 1000, OnStop = () => stopped++, Finished = () => finished++,
+        };
+        using var cancel = new CancellationTokenSource();
+        if (beforeStart)
+            cancel.Cancel();
+
+        var run = animator.RunAsync(null, cancel.Token);
+        host.AdvanceFrames(5);
+        cancel.Cancel();
+        var value = animator.mValue;
+        Assert.True(run.IsCompletedSuccessfully);
+        Assert.False(animator.IsRunning);
+        host.AdvanceFrames(5);
+        Assert.Equal(value, animator.mValue);
+        Assert.InRange(value, 0, 0.5);
+        Assert.Equal((1, 0), (stopped, finished));
+
+        using var unused = new CancellationTokenSource();
+        run = animator.RunAsync(() => animator.mValue = 0, unused.Token);
+        host.AdvanceFrames(80);
+        Assert.True(run.IsCompletedSuccessfully);
+        Assert.Equal((2, 1), (stopped, finished));
+        unused.Cancel(); // after its end: nothing left to stop
+        Assert.Equal(2, stopped);
+    }
+
     private class Cell : SkiaDrawnCell
     {
         public readonly List<object> Shown = new();

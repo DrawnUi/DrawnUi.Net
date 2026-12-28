@@ -948,7 +948,9 @@ public class SkiaCarousel : SnappingLayout
 
                     if (LinearSpeedMs > 0)
                     {
-                        var ratio = Math.Abs(end.X - start.X) / CellSize.Pixels.Width;
+                        var ratio = IsVertical
+                            ? Math.Abs(end.Y - start.Y) / CellSize.Pixels.Height
+                            : Math.Abs(end.X - start.X) / CellSize.Pixels.Width;
 
                         speed = ratio * LinearSpeedMs / 1000.0;
                     }
