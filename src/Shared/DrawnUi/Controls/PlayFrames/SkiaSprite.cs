@@ -312,15 +312,6 @@ public partial class SkiaSprite : AnimatedFramesRenderer
         return SpriteSheet != null && TotalFrames > 0;
     }
 
-    /// <summary>
-    /// Starts the animation with optional delay
-    /// </summary>
-    /// <param name="delayMs">Delay in milliseconds before starting</param>
-    public override void Start(int delayMs = 0)
-    {
-        if (SpriteSheet != null && TotalFrames > 0)
-            base.Start(delayMs);
-    }
 
     /// <summary>
     /// Lock object for thread-safe operations on source
