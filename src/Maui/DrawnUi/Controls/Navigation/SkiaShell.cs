@@ -1082,7 +1082,7 @@ namespace DrawnUi.Controls
                     }
                     else
                     {
-                        await modal.TranslateToAsync(0, ShellLayout.MeasuredSize.Units.Height, 250, Easing.BounceOut);
+                        await modal.TranslateToAsync(0, ShellLayout.MeasuredSize.Units.Height, 250, Easing.Linear);
 
                         removed = modal;
                     }

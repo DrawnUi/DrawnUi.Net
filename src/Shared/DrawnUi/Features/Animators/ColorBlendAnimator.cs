@@ -14,7 +14,9 @@ public class ColorBlendAnimator : ProgressAnimator
 
 	protected override void OnProgressChanged(double progress)
 	{
-		Color = GetColor(Color1, Color2, (float)progress);
+		// a spring easing goes past its end: a color stays between its two ends
+		var eased = progress >= 1 ? 1 : Math.Clamp(Easing.Ease(progress), 0, 1);
+		Color = GetColor(Color1, Color2, (float)eased);
 		OnColorChanged?.Invoke(Color);
 	}
 
@@ -75,7 +77,7 @@ public class ColorBlendAnimator : ProgressAnimator
 		Color1 = start;
 		Color2 = end;
 		Speed = msLength;
-		Easing = easing;
+		Easing = easing ?? Easing.Linear;
 		OnStop = () =>
 		{
 			tcs.SetResult(true);
