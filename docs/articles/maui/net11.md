@@ -159,7 +159,7 @@ Add the aliases for the other `SKMeshSpecification...` types the code uses the s
 
 ## Blazor, pure WebAssembly and OpenTK apps
 
-- Blazor and pure WebAssembly apps reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.0 (and its `DevServer` / `Server` packages at 11.0.0).
+- Blazor and pure WebAssembly apps reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (and its `DevServer` / `Server` packages at 11.0.1).
 - Pure WebAssembly and OpenTK apps that pin SkiaSharp's native packages themselves use the versions DrawnUI 1.11 builds with on .NET 11: `SkiaSharp.NativeAssets.WebAssembly` / `SkiaSharp.NativeAssets.Linux` 4.159.0 and `HarfBuzzSharp.NativeAssets.WebAssembly` 15.0.0.100.
 
 ## Android Debug builds by hand
