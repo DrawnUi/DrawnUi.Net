@@ -126,7 +126,8 @@ namespace DrawnUi.Views
             if (view == null)
                 return false;
 
-            var snapshot = AccessibilityManager.Snapshot;
+            // VoiceOver looks for something to say on an element without a name and scrolls its list on and on for it
+            var snapshot = Array.FindAll(AccessibilityManager.Snapshot, n => !SkiaAccessibilityManager.IsSilentGroup(n));
             var next = new Dictionary<int, DrawnUiAccessibilityElement>(snapshot.Length);
             var list = new NSObject[snapshot.Length];
             var changed = snapshot.Length != _a11yOrder.Length;
@@ -263,7 +264,7 @@ namespace DrawnUi.Views
             if (parent is not SkiaScroll scroll || r.IsEmpty)
                 return;
 
-            var (dx, dy) = scroll.RevealBy(r);
+            var (dx, dy) = scroll.RevealBy(r, margin: SkiaAccessibilityManager.ReachMargin);
             if (dx == 0 && dy == 0)
                 return;
 
@@ -381,7 +382,7 @@ namespace DrawnUi.Views
             _manager.NotifyReaderFocused(source);
             if (source is SkiaControl control)
                 PlaceAfterScroll(control);
-            SkiaAccessibilityManager.ScrollIntoView(source);
+            SkiaAccessibilityManager.ScrollIntoReach(source);
         }
 
         public override void AccessibilityElementDidLoseFocus()

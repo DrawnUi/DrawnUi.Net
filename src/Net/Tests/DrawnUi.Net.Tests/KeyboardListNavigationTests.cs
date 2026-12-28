@@ -91,6 +91,46 @@ public class KeyboardListNavigationTests
     private static void Focus(HeadlessCanvasHost host, ISkiaAccessibilityNode node) =>
         host.Canvas.AccessibilityManager.NotifyFocused(node);
 
+    /// <summary>
+    /// VoiceOver steps to the next element there is and tells the canvas once it stands there: the next row of a long list is
+    /// an element by then, in both directions, and the unnamed list is no stop.
+    /// </summary>
+    [Fact]
+    public void RecycledList_AReaderSteppingFromElementToElement_MeetsEveryRow()
+    {
+        var (host, _, stack) = TemplatedList(64);
+        using var _ = host;
+        stack.Spacing = 10; // a row scrolled just into view shows nothing of the next one
+        host.AdvanceFrames(4);
+        var manager = host.Canvas.AccessibilityManager;
+        ISkiaAccessibilityNode at = null;
+
+        void Step(int by)
+        {
+            var rows = manager.Snapshot.Where(n => n.Label?.StartsWith("item") == true).Select(n => n.Label).ToList();
+            var next = at == null ? 0 : rows.IndexOf(at.AccessibilityLabel) + by;
+            Assert.InRange(next, 0, rows.Count - 1);
+            at = Cell(stack, int.Parse(rows[next][5..]));
+            manager.NotifyReaderFocused(at);
+            SkiaAccessibilityManager.ScrollIntoReach(at);
+            host.AdvanceFrames(30);
+        }
+        Assert.Contains(manager.Snapshot, n => n.Role == Aria.RoleList && SkiaAccessibilityManager.IsSilentGroup(n));
+        for (var i = 0; i < 64; i++)
+        {
+            Step(1);
+            Assert.Equal($"item {i}", at.AccessibilityLabel);
+            var rect = at.GetAccessibilityPixelRect();
+            Assert.True(rect.Top >= -0.5f && rect.Bottom <= 300.5f, $"item {i} not in the viewport: {rect}");
+        }
+
+        for (var i = 62; i >= 0; i--)
+        {
+            Step(-1);
+            Assert.Equal($"item {i}", at.AccessibilityLabel);
+        }
+    }
+
     [Fact]
     public void RecycledList_ArrowsWalkEveryItem_ScrollingUnrealizedCellsIn()
     {

@@ -145,6 +145,27 @@ namespace DrawnUi.Views
                 SkiaScroll.EnsureVisible(control);
         }
 
+        /// <summary>The share of the viewport <see cref="ScrollIntoReach"/> keeps free before and after the node.</summary>
+        internal const float ReachMargin = 0.3f;
+
+        /// <summary>
+        /// For a reader that steps from element to element and has only what is drawn (VoiceOver): the node is scrolled in with
+        /// room around it, so the rows of a list before and after it are drawn, and are elements, before the reader steps on.
+        /// </summary>
+        public static void ScrollIntoReach(ISkiaAccessibilityNode? node)
+        {
+            if (node is SkiaControl control)
+                SkiaScroll.EnsureVisible(control, 0.25f, 8f, ReachMargin);
+        }
+
+        /// <summary>
+        /// A group (list, toolbar...) without a name of its own has nothing to say: a reader that stops on elements only
+        /// goes straight to what it holds.
+        /// </summary>
+        public static bool IsSilentGroup(AccessibilityNode node) =>
+            DrawnUi.Models.Aria.IsCompositeRole(node.Role)
+            && (node.NamedByChild || string.IsNullOrEmpty(node.Source?.AccessibilityLabel ?? node.Label));
+
         /// <summary>
         /// A screen reader pages from the node: the nearest scroll above it that can move that way (<see cref="SkiaScroll.AccessibilityPage"/>).
         /// False when none can, so the reader says there is nothing more; <paramref name="probe"/> only answers that.
@@ -257,6 +278,7 @@ namespace DrawnUi.Views
             public SkiaControl Control = null!;
             public int Direction;
             public bool Jumped;
+            public float Margin;
             public long Deadline;
         }
 
@@ -268,7 +290,9 @@ namespace DrawnUi.Views
         /// is drawn, then <see cref="SkiaScroll.EnsureVisible"/> places it. Keyboard focus moving to such a control
         /// (Tab) and a screen reader's scroll-into-view come here. One at a time: a newer one replaces it.
         /// </summary>
-        public void Reveal(SkiaControl control)
+        public void Reveal(SkiaControl control) => Reveal(control, 0);
+
+        internal void Reveal(SkiaControl control, float margin)
         {
             var scroll = NearestDrawnScroll(control);
             if (scroll == null)
@@ -278,6 +302,7 @@ namespace DrawnUi.Views
             {
                 Control = control,
                 Direction = DirectionTo(control, scroll),
+                Margin = margin,
                 Deadline = DrawnUi.Draw.MonotonicTime.Ms + 3000,
             });
             control.Superview?.Update();
@@ -336,7 +361,7 @@ namespace DrawnUi.Views
             if (!control.GetAccessibilityPixelRect().IsEmpty)
             {
                 Interlocked.CompareExchange(ref _reveal, null, request);
-                SkiaScroll.EnsureVisible(control); // drawn now: the usual placement, padding included
+                SkiaScroll.EnsureVisible(control, 0.25f, 8f, request.Margin); // drawn now: the usual placement, padding included
                 return;
             }
 

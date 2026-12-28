@@ -1414,7 +1414,11 @@ public partial class SkiaScroll
     /// Scrolls every enclosing SkiaScroll so <paramref name="control"/> is inside its viewport
     /// (used when keyboard / screen-reader focus lands on an off-screen node). No-op when already visible.
     /// </summary>
-    public static void EnsureVisible(SkiaControl control, float maxTimeSecs = 0.25f, float paddingPts = 8f)
+    public static void EnsureVisible(SkiaControl control, float maxTimeSecs = 0.25f, float paddingPts = 8f) =>
+        EnsureVisible(control, maxTimeSecs, paddingPts, 0);
+
+    /// <summary>The same, keeping <paramref name="margin"/> (a share of the viewport) free around the control, see <see cref="RevealBy"/>.</summary>
+    internal static void EnsureVisible(SkiaControl control, float maxTimeSecs, float paddingPts, float margin)
     {
         var parent = control?.Parent;
         while (parent is SkiaControl p)
@@ -1427,10 +1431,10 @@ public partial class SkiaScroll
                 if (r.IsEmpty)
                 {
                     // scrolled out of view, so not drawn and without a rect: scrolled in over the next frames
-                    control.Superview?.AccessibilityManager.Reveal(control);
+                    control.Superview?.AccessibilityManager.Reveal(control, margin);
                     return;
                 }
-                var (dx, dy) = scroll.RevealBy(r, paddingPts);
+                var (dx, dy) = scroll.RevealBy(r, paddingPts, margin);
                 if (dx != 0 || dy != 0)
                 {
                     var offset = scroll.InternalViewportOffset.Units;
@@ -1441,16 +1445,37 @@ public partial class SkiaScroll
         }
     }
 
-    /// <summary>How far, in points, the content moves until <paramref name="r"/> (canvas pixels) is inside the viewport.</summary>
-    internal (float X, float Y) RevealBy(SKRect r, float paddingPts = 8f)
+    /// <summary>
+    /// How far, in points, the content moves until <paramref name="r"/> (canvas pixels) is inside the viewport. With a
+    /// <paramref name="margin"/> this share of the viewport stays free before and after it along the scroll, as far as there
+    /// is room and content: what comes next is drawn already.
+    /// </summary>
+    internal (float X, float Y) RevealBy(SKRect r, float paddingPts = 8f, float margin = 0)
     {
         var scale = (float)RenderingScale;
         var v = SKRect.Create(GetSelfDrawingPosition(), LastDrawnAt.Size);
+        if (margin > 0)
+        {
+            paddingPts = 0;
+            var along = Orientation == ScrollOrientation.Horizontal ? v.Width : v.Height;
+            var length = Orientation == ScrollOrientation.Horizontal ? r.Width : r.Height;
+            var free = Math.Min(along * margin, (along - length) / 2 - 1);
+            if (free > 0)
+                r.Inflate(Orientation == ScrollOrientation.Horizontal ? free : 0, Orientation == ScrollOrientation.Horizontal ? 0 : free);
+        }
+
         float dx = 0, dy = 0;
         if (r.Top < v.Top) dy = (v.Top - r.Top) / scale + paddingPts;
         else if (r.Bottom > v.Bottom) dy = -((r.Bottom - v.Bottom) / scale + paddingPts);
         if (r.Left < v.Left) dx = (v.Left - r.Left) / scale + paddingPts;
         else if (r.Right > v.Right) dx = -((r.Right - v.Right) / scale + paddingPts);
+        if (margin > 0)
+        {
+            var offset = InternalViewportOffset.Units;
+            var target = ClampOffsetHard(offset.X + dx, offset.Y + dy);
+            return (target.X - offset.X, target.Y - offset.Y);
+        }
+
         return (dx, dy);
     }
 
