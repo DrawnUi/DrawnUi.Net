@@ -214,14 +214,10 @@ public partial class SkiaScroll
     bool _clampOffsetToBoundsPending;
 
     /// <summary>
-    /// Called on draw after the bounds changed (see InitializeViewport).
-    /// The draw path's content-size clamp does not cover this: SetMeasured already copies the content
-    /// size into _lastContentSize during the measure pass, so after any re-measure the draw never sees a
-    /// change. Shrinking content (fewer items) then left the viewport parked past its end forever with
-    /// nothing on screen (device 2026-09-10, FiltersCamera looks strip: 38 looks -> 14, offset -1890
-    /// against a max of -1791). Guards: settled measurement (MeasureVisible extents are transient
-    /// mid-flight), and no clamp under a live gesture, fling/bounce or pull-to-refresh, where being past
-    /// the edge is intentional.
+    /// Called on draw after the bounds changed (see InitializeViewport): brings the offset back inside the
+    /// content after it gets smaller. Waits for a settled measurement (MeasureVisible extents are transient
+    /// mid-flight) and while a gesture, fling, bounce or pull to refresh runs, where being past the edge is
+    /// intentional.
     /// </summary>
     protected virtual void ClampOffsetToBoundsIfPending()
     {
