@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using DrawnUi;
 using DrawnUi.Controls;
 using DrawnUi.Draw;
@@ -56,7 +57,7 @@ public class InstantScrollFrameTests
     [InlineData(true)]
     public void Instant_ScrollTo_draws_after_a_row_showed_something(bool showed)
     {
-        var rows = new List<Row>();
+        var rows = new ConcurrentQueue<Row>(); // cells are also prepared on a background thread
         var scroll = new SkiaScroll
         {
             HorizontalOptions = LayoutOptions.Fill,
@@ -70,7 +71,7 @@ public class InstantScrollFrameTests
                 ItemTemplate = new DataTemplate(() =>
                 {
                     var row = new Row();
-                    rows.Add(row);
+                    rows.Enqueue(row);
                     return row;
                 }),
             },
