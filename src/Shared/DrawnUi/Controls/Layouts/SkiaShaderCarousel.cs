@@ -64,8 +64,8 @@ public class SkiaShaderCarousel : SkiaCarousel
 
     /// <summary>
     /// Raw SkSL source of the transition, alternative to <see cref="TransitionShader"/> when the code does not
-    /// come from a packaged file (generated, downloaded, user-edited). Used when <see cref="TransitionShader"/>
-    /// is not set; it has the same form, <c>main</c> included, and the same template. Can be changed at any time.
+    /// come from a packaged file (generated, downloaded, user-edited). Set one of the two: when both
+    /// are set, this code is used. It has the same form, <c>main</c> included, and the same template. Can be changed at any time.
     /// </summary>
     public string TransitionShaderCode
     {
