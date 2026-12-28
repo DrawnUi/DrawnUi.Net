@@ -1479,6 +1479,20 @@ namespace DrawnUi.Views
             if (any) _dirty = true;
         }
 
+        // the thread drawing a frame now, 0 between frames; how many frames started
+        private int _frameThread;
+        private int _framesStarted;
+
+        /// <summary>
+        /// A frame starts drawing. Until it ends, a control it has not reached yet looks like one that left the screen
+        /// (<see cref="SkiaControl.WasInLastFrame"/>), so no other thread may publish a snapshot meanwhile.
+        /// </summary>
+        internal void OnFrameStart()
+        {
+            Interlocked.Increment(ref _framesStarted);
+            Volatile.Write(ref _frameThread, Environment.CurrentManagedThreadId);
+        }
+
         /// <summary>
         /// Called from DrawnView.OnFinalizeRendering. Rebuilds snapshot at most once per MinUpdateIntervalMs,
         /// also when no node changed: drawn frames can move nodes (scrolling, animations), and the snapshot
@@ -1486,6 +1500,7 @@ namespace DrawnUi.Views
         /// </summary>
         internal void OnFrameEnd(float scale)
         {
+            Volatile.Write(ref _frameThread, 0);
             if (ModalsMaybe || ActiveModal != null)
                 UpdateActiveModal();
             ProcessPendingFocus(scale);
@@ -1521,6 +1536,14 @@ namespace DrawnUi.Views
             if (!_stale)
                 return false;
 
+            // another thread is in the middle of a frame: that frame's end rebuilds
+            var drawing = Volatile.Read(ref _frameThread);
+            if (drawing != 0 && drawing != Environment.CurrentManagedThreadId)
+            {
+                _lastRebuildTick = 0;
+                return false;
+            }
+
             var before = Snapshot;
             Rebuild(scale);
             return !ReferenceEquals(before, Snapshot);
@@ -1538,6 +1561,7 @@ namespace DrawnUi.Views
         private void RebuildLocked(float scale)
         {
             var before = Snapshot;
+            var frames = Volatile.Read(ref _framesStarted);
             _dirty = false;
             _stale = false;
             _lastRebuildTick = DrawnUi.Draw.MonotonicTime.Ms;
@@ -1571,6 +1595,15 @@ namespace DrawnUi.Views
             OrderLocked();
 
             var snapshot = BuildSaidOnce(scale);
+
+            // a frame started on another thread meanwhile: half of these nodes may be missing, that frame's end rebuilds
+            if (frames != Volatile.Read(ref _framesStarted))
+            {
+                _lastRebuildTick = 0;
+                _dirty = true;
+                _stale = true;
+                return;
+            }
 
             // same nodes, same metadata, same rects: keep the old array and stay silent, so platform layers
             // do not raise StructureChanged (and AT does not re-traverse the tree) once per interval for nothing

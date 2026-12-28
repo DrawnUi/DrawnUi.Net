@@ -2128,6 +2128,7 @@ namespace DrawnUi.Views
             TimeDrawingStarted = DateTime.Now;
             _renderingThread = Environment.CurrentManagedThreadId;
             IsRendering = true;
+            AccessibilityManager.OnFrameStart();
 
             IsDirty = false; //any control can set to true after that
             OnFrameStarted();
