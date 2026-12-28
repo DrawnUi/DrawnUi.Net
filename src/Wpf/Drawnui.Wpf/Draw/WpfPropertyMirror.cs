@@ -212,12 +212,17 @@ internal static class WpfPropertyMirror
             ? clr.PropertyType.IsInstanceOfType(engineDefault)
             : !clr.PropertyType.IsValueType || Nullable.GetUnderlyingType(clr.PropertyType) != null;
 
+        // as on MAUI: IsToggled, Text, SelectedIndex... write back without Mode=TwoWay in the binding
+        var options = bindable?.DefaultBindingMode == BindingMode.TwoWay
+            ? FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
+            : FrameworkPropertyMetadataOptions.None;
+
         if (useEngine)
         {
             try
             {
                 return DependencyProperty.RegisterAttached(clr.Name, clr.PropertyType, owner,
-                    new FrameworkPropertyMetadata(engineDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged, coerce));
+                    new FrameworkPropertyMetadata(engineDefault, options, OnWpfValueChanged, coerce));
             }
             catch (ArgumentException)
             {
@@ -226,7 +231,7 @@ internal static class WpfPropertyMirror
         }
 
         return DependencyProperty.RegisterAttached(clr.Name, clr.PropertyType, owner,
-            new FrameworkPropertyMetadata(typeDefault, FrameworkPropertyMetadataOptions.None, OnWpfValueChanged, coerce));
+            new FrameworkPropertyMetadata(typeDefault, options, OnWpfValueChanged, coerce));
     }
 
     private static PropertyInfo MostDerived(IEnumerable<PropertyInfo> group)

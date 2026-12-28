@@ -354,6 +354,9 @@ namespace DrawnUi.Draw
 
         internal Func<BindableObject, object, object> CoerceValue { get; }
 
+        /// <summary>The mode of a binding that names none.</summary>
+        public BindingMode DefaultBindingMode { get; private init; }
+
         public static BindableProperty Create(
             string propertyName,
             Type returnType,
@@ -386,7 +389,7 @@ namespace DrawnUi.Draw
             Action<BindableObject, object, object> propertyChanged = null,
             Func<BindableObject, object, object> coerceValue = null)
         {
-            return Create(
+            return new BindableProperty(
                 propertyName,
                 returnType,
                 declaringType,
@@ -394,7 +397,10 @@ namespace DrawnUi.Draw
                 defaultValueCreator,
                 validateValue,
                 propertyChanged,
-                coerceValue);
+                coerceValue)
+            {
+                DefaultBindingMode = defaultBindingMode,
+            };
         }
 
         internal object GetDefaultValue(BindableObject bindable)
