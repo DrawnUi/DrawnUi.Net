@@ -1430,12 +1430,7 @@ public partial class SkiaScroll
                     control.Superview?.AccessibilityManager.Reveal(control);
                     return;
                 }
-                var v = SKRect.Create(scroll.GetSelfDrawingPosition(), scroll.LastDrawnAt.Size);
-                float dx = 0, dy = 0;
-                if (r.Top < v.Top) dy = (v.Top - r.Top) / scale + paddingPts;
-                else if (r.Bottom > v.Bottom) dy = -((r.Bottom - v.Bottom) / scale + paddingPts);
-                if (r.Left < v.Left) dx = (v.Left - r.Left) / scale + paddingPts;
-                else if (r.Right > v.Right) dx = -((r.Right - v.Right) / scale + paddingPts);
+                var (dx, dy) = scroll.RevealBy(r, paddingPts);
                 if (dx != 0 || dy != 0)
                 {
                     var offset = scroll.InternalViewportOffset.Units;
@@ -1444,6 +1439,19 @@ public partial class SkiaScroll
             }
             parent = p.Parent;
         }
+    }
+
+    /// <summary>How far, in points, the content moves until <paramref name="r"/> (canvas pixels) is inside the viewport.</summary>
+    internal (float X, float Y) RevealBy(SKRect r, float paddingPts = 8f)
+    {
+        var scale = (float)RenderingScale;
+        var v = SKRect.Create(GetSelfDrawingPosition(), LastDrawnAt.Size);
+        float dx = 0, dy = 0;
+        if (r.Top < v.Top) dy = (v.Top - r.Top) / scale + paddingPts;
+        else if (r.Bottom > v.Bottom) dy = -((r.Bottom - v.Bottom) / scale + paddingPts);
+        if (r.Left < v.Left) dx = (v.Left - r.Left) / scale + paddingPts;
+        else if (r.Right > v.Right) dx = -((r.Right - v.Right) / scale + paddingPts);
+        return (dx, dy);
     }
 
     public void ScrollToTop(float maxTimeSecs)
