@@ -249,6 +249,24 @@ namespace DrawnUi.Views
 
         private ISkiaAccessibilityNode Source => Node?.Source;
 
+        // iOS draws the VoiceOver ring once, at the frame the element has on focus: give it the place the scroll will bring it to
+        private void PlaceAfterScroll(SkiaControl control)
+        {
+            var parent = control.Parent;
+            while (parent is SkiaControl p and not SkiaScroll)
+                parent = p.Parent;
+            var r = control.GetAccessibilityPixelRect();
+            if (parent is not SkiaScroll scroll || r.IsEmpty)
+                return;
+
+            var (dx, dy) = scroll.RevealBy(r);
+            if (dx == 0 && dy == 0)
+                return;
+
+            var scale = scroll.RenderingScale;
+            AccessibilityFrameInContainerSpace = new CGRect(r.Left / scale + dx, r.Top / scale + dy, r.Width / scale, r.Height / scale);
+        }
+
         public void Update(AccessibilityNode node, CGRect canvas)
         {
             Node = node;
@@ -357,6 +375,8 @@ namespace DrawnUi.Views
             if (source == null)
                 return;
             _manager.NotifyReaderFocused(source);
+            if (source is SkiaControl control)
+                PlaceAfterScroll(control);
             SkiaAccessibilityManager.ScrollIntoView(source);
         }
 
