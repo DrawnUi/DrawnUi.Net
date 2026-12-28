@@ -254,6 +254,11 @@ namespace DrawnUi.Views
 
         private ISkiaAccessibilityNode Source => Node?.Source;
 
+        // VoiceOver has just moved here and the scroll that brings the element in is running: until then a snapshot has
+        // it somewhere on the way, and the ring would be drawn there
+        private long _placedUntil;
+        private const int ScrollInMs = 600;
+
         // iOS draws the VoiceOver ring once, at the frame the element has on focus: give it the place the scroll will bring it to
         private void PlaceAfterScroll(SkiaControl control)
         {
@@ -270,6 +275,7 @@ namespace DrawnUi.Views
 
             var scale = scroll.RenderingScale;
             AccessibilityFrameInContainerSpace = new CGRect(r.Left / scale + dx, r.Top / scale + dy, r.Width / scale, r.Height / scale);
+            _placedUntil = Environment.TickCount64 + ScrollInMs;
         }
 
         public void Update(AccessibilityNode node, CGRect canvas)
@@ -283,7 +289,7 @@ namespace DrawnUi.Views
                 var side = _manager.OffscreenSide(node.Source);
                 AccessibilityFrameInContainerSpace = new CGRect(side.X * (canvas.Width + 8), side.Y * (canvas.Height + 8), canvas.Width, canvas.Height);
             }
-            else
+            else if (Environment.TickCount64 >= _placedUntil)
             {
                 AccessibilityFrameInContainerSpace = new CGRect(r.Left, r.Top, r.Width, r.Height);
             }
