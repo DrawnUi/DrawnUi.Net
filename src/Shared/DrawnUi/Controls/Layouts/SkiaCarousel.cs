@@ -2026,6 +2026,18 @@ public class SkiaCarousel : SnappingLayout
         return consumed;
     }
 
+    /// <summary>
+    /// A slow finger never moves 2 points in one event, so its drag starts here: 8 points from where it went down, at
+    /// least twice as far along the carousel as across. A scroll around keeps a drag that goes its way.
+    /// </summary>
+    private bool IsSlowDragAlong(PointF total)
+    {
+        var along = Math.Abs(IsVertical ? total.Y : total.X);
+        var across = Math.Abs(IsVertical ? total.X : total.Y);
+
+        return along >= RenderingScale * 8 && along >= across * 2;
+    }
+
     private ISkiaGestureListener ProcessCarouselGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
     {
         if (ReceivesHover)
@@ -2121,7 +2133,7 @@ public class SkiaCarousel : SnappingLayout
                     var movey = Math.Abs(args.Event.Distance.Delta.Y);
                     var along = IsVertical ? movey : movex;
                     var across = IsVertical ? movex : movey;
-                    if (along < RenderingScale * 2 || across > along)
+                    if ((along < RenderingScale * 2 || across > along) && !IsSlowDragAlong(args.Event.Distance.Total))
                     {
                         //IgnoreWrongDirection
                         wrongDirection = true;
