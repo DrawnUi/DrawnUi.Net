@@ -7616,7 +7616,9 @@ namespace DrawnUi.Draw
             RenderingScale = context.Scale;
             NeedUpdate = false;
 
-            var frame = Superview?.FrameNumber ?? 0;
+            long frame = context.Context.RecordedInFrame;
+            if (frame == 0)
+                frame = Superview?.FrameNumber ?? 0;
             RenderedFrame = frame;
             if (Parent is SkiaControl renderingParent)
                 renderingParent._childrenRenderedFrame = frame;

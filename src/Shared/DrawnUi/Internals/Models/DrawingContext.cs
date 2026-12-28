@@ -139,6 +139,7 @@ public struct DrawingContext
             Canvas = surface.Canvas,
             Surface = surface,
             FrameTimeNanos = Context.FrameTimeNanos,
+            RecordedInFrame = (uint)(Context.Superview?.FrameNumber ?? 0),
         };
         // drawn 1:1 into the bitmap; an image cache takes a folded opacity at its blit
         var recording = this.WithContext(ctx);
@@ -157,6 +158,7 @@ public struct DrawingContext
             Canvas = recorder.BeginRecording(cacheRecordingArea),
             Surface = Context.Surface,
             FrameTimeNanos = Context.FrameTimeNanos,
+            RecordedInFrame = (uint)(Context.Superview?.FrameNumber ?? 0),
         };
         return this.WithContext(ctx);
     }
@@ -222,6 +224,12 @@ public class SkiaDrawingContext
     public bool IsRecycled { get; set; }
 
     /// <summary>
+    /// Canvas frame in which recording into this context began, 0 when it draws the frame itself. A background recording
+    /// runs on while new frames begin: all it draws belongs to this one frame. uint fits the padding of this object, which is made for every record.
+    /// </summary>
+    internal uint RecordedInFrame { get; set; }
+
+    /// <summary>
     /// Recording a picture that will be drawn scaled, turned, skewed or projected (the recording control's own
     /// transforms or an ancestor's): images blitted into it are recorded with smooth sampling.
     /// </summary>
@@ -258,6 +266,7 @@ public class SkiaDrawingContext
             Canvas = surface.Canvas,
             Surface = surface,
             FrameTimeNanos = this.FrameTimeNanos,
+            RecordedInFrame = (uint)(Superview?.FrameNumber ?? 0),
         };
     }
 
@@ -272,6 +281,7 @@ public class SkiaDrawingContext
             Canvas = recorder.BeginRecording(cacheRecordingArea),
             Surface = this.Surface,
             FrameTimeNanos = this.FrameTimeNanos,
+            RecordedInFrame = (uint)(Superview?.FrameNumber ?? 0),
         };
     }
 
