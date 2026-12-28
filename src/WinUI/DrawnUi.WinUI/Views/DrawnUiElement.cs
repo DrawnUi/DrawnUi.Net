@@ -223,13 +223,7 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
             }
             else
             {
-                _cpuView = new SKXamlCanvas
-                {
-                    IsHitTestVisible = false,
-                };
-                _cpuView.PaintSurface += DrawSoftwareFrame;
-                Children.Insert(0, _cpuView);
-                Canvas.ConnectDesktopDrawable(_cpuDrawable);
+                ShowSoftwareView();
             }
         }
 
@@ -338,10 +332,37 @@ public partial class DrawnUiElement : Panel, IDrawnUiA11yHost, IDisposable
         }
 
         _frameTime = _clock.Next(time);
-        if (_gpuView != null)
+        if (_gpuView != null && !_gpuView.HasNoSurface)
+        {
+            if (_cpuView != null)
+                HideSoftwareView();
             _gpuView.Update(_frameTime);
-        else
-            _cpuView?.Invalidate();
+            return;
+        }
+
+        if (_cpuView == null)
+            ShowSoftwareView();
+        _cpuView!.Invalidate();
+    }
+
+    // the only view of a software canvas; over the GPU view while the GPU has no surface of this size
+    private void ShowSoftwareView()
+    {
+        _cpuView = new SKXamlCanvas
+        {
+            IsHitTestVisible = false,
+        };
+        _cpuView.PaintSurface += DrawSoftwareFrame;
+        Children.Insert(_gpuView == null ? 0 : 1, _cpuView);
+        Canvas.ConnectDesktopDrawable(_cpuDrawable);
+    }
+
+    private void HideSoftwareView()
+    {
+        _cpuView!.PaintSurface -= DrawSoftwareFrame;
+        Children.Remove(_cpuView);
+        _cpuView = null;
+        Canvas.ConnectDesktopDrawable(_gpuView!);
     }
 
     private bool DrawGpuFrame(SKSurface surface, SKRect rect)

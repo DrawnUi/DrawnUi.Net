@@ -235,6 +235,9 @@ public class DrawnSwapChainPanel : SwapChainPanel
 
 	internal Canvas? OwnerCanvas { get; set; }
 
+	/// <summary>Loaded and sized, but the GPU gave no surface: taller or wider than its largest texture.</summary>
+	internal bool HasNoSurface => isLoaded && ActualWidth > 0 && ActualHeight > 0 && glesContext?.HasSurface != true;
+
 	private bool PrepareWindowSurface()
 	{
 		// Keep existing resize probe for embedded views and workers that cannot read XAML bounds.
