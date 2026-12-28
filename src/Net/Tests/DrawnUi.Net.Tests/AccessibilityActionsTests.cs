@@ -88,6 +88,62 @@ public class AccessibilityActionsTests
         Assert.Same(first, manager.ReaderNode);
     }
 
+    sealed class PaintHook : SkiaControl
+    {
+        public Action? OnPaint;
+
+        protected override void Paint(DrawingContext ctx)
+        {
+            base.Paint(ctx);
+            OnPaint?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// The heads refresh a stale snapshot from a timer thread. In the middle of a frame the controls not drawn yet must
+    /// not count as gone, or the reader is sent to the top of the page.
+    /// </summary>
+    [Fact]
+    public void RefreshFromAnotherThreadInMidFrame_KeepsTheReaderOnItsNode_FrameEndRebuilds()
+    {
+        using var host = new HeadlessCanvasHost(400, 400);
+        var manager = host.Canvas.AccessibilityManager;
+        manager.MinUpdateIntervalMs = 0;
+        manager.IsScreenReaderRunning = () => true;
+
+        SkiaButton Button(string text) => new() { Text = text, WidthRequest = 120, HeightRequest = 40, AccessibilityRole = Aria.RoleButton };
+        var hook = new PaintHook { WidthRequest = 10, HeightRequest = 10 };
+        var later = Button("Later");
+        host.Canvas.Content = new SkiaStack { Children = { Button("Menu"), hook, later } };
+        host.AdvanceFrames(3);
+
+        AccessibilityNode? moved = null;
+        manager.ReaderRefocusRequested += n => moved = n;
+        manager.NotifyReaderFocused(later);
+
+        manager.MinUpdateIntervalMs = 100000; // frames from now on leave the snapshot stale
+        host.Canvas.Update();
+        host.AdvanceFrames(2);
+        later.AccessibilityLabel = "Later, changed";
+
+        var refreshed = true;
+        hook.OnPaint = () =>
+        {
+            hook.OnPaint = null;
+            var timer = new Thread(() => refreshed = manager.RefreshIfStale(1f)); // a task could run on this very thread
+            timer.Start();
+            timer.Join();
+        };
+        hook.Update();
+        host.AdvanceFrames(1);
+
+        Assert.Null(hook.OnPaint);
+        Assert.False(refreshed);
+        Assert.Null(moved);
+        Assert.Same(later, manager.ReaderNode);
+        Assert.Contains(manager.Snapshot, n => n.Label == "Later, changed"); // rebuilt at the end of that frame
+    }
+
     [Fact]
     public void EveryNameIsSaidOnce_ControlKeepsIt_CardLetsItsTitleSayIt_SelectableTextStays()
     {
