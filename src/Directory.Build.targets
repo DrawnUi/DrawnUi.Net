@@ -28,8 +28,8 @@
         <DrawnUiHarfBuzzSharpVersion>14.2.0</DrawnUiHarfBuzzSharpVersion>
     </PropertyGroup>
     <PropertyGroup Condition="$(TargetFramework.StartsWith('net11.0'))">
-        <DrawnUiSkiaSharpVersion>4.159.0-rc.1.26567.13</DrawnUiSkiaSharpVersion>
-        <DrawnUiHarfBuzzSharpVersion>15.0.0.100-rc.1.26567.13</DrawnUiHarfBuzzSharpVersion>
+        <DrawnUiSkiaSharpVersion>4.159.0</DrawnUiSkiaSharpVersion>
+        <DrawnUiHarfBuzzSharpVersion>15.0.0.100</DrawnUiHarfBuzzSharpVersion>
         <!-- DrawnUi.Draw.Meshes draws through Skia's own SkMesh on GPU canvases -->
         <DefineConstants>$(DefineConstants);SKIASHARP_MESH</DefineConstants>
     </PropertyGroup>

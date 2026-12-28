@@ -16,8 +16,8 @@
 
     <ItemGroup>
         <PackageReference Include="DrawnUi.Blazor.Wasm" Version="1.11.0.15" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
     </ItemGroup>
     <!-- Version: read by AppHost (reload A) and published as wwwroot/version.json (reload B). Raise it every release. -->
     <PropertyGroup>
