@@ -465,7 +465,7 @@ public class SkiaShaderCarousel : SkiaCarousel
 
         // phase 1: finish the interrupted transition fast. Speed derives from LinearSpeedMs
         // (ms per slide), so scale it to cover the remaining distance in InterruptedTransitionMs.
-        var cell = IsVertical ? CellSize.Pixels.Height : CellSize.Pixels.Width;
+        var cell = IsVertical ? CellSize.Units.Height : CellSize.Units.Width;
         var remaining = IsVertical
             ? Math.Abs(_gestureOrigin.Y - CurrentPosition.Y)
             : Math.Abs(_gestureOrigin.X - CurrentPosition.X);
