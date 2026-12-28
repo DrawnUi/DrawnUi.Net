@@ -214,8 +214,10 @@ public class FrameTimeInterpolator
 
 #if ONPLATFORM
         _framerate = Super.MaxFps > 0 ? Super.MaxFps : Super.GetDisplayRefreshRate(DEFAULT_TARGET_FPS);
-#else
+#elif DRAWNUI_NET
         _framerate = Super.MaxFps > 0 ? Super.MaxFps : Super.RefreshRate > 0 ? Super.RefreshRate : DEFAULT_TARGET_FPS;
+#else
+        _framerate = Super.MaxFps > 0 ? Super.MaxFps : DEFAULT_TARGET_FPS;
 #endif
 
         _targetFps = _framerate;
