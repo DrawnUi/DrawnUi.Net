@@ -227,6 +227,30 @@ Dirt on a car: a second `AddMarks`, `SetParent(dirt, body)`, and `PlaceMark(dirt
 
 On a wet road, give the marks the roughness and reflection of the road (`SetSurface(marks, reflection: ...)`). Screen reflections then lie over paint and asphalt alike, and dirt on a car shows in its mirror image too.
 
+Marks are an ordinary object, so what changes the ground under them changes them too: `SetSurface`, `SetMap(marks, Map.Wear, ...)` and `SetWetness(marks, ...)` when the road gets wet.
+
+### Big surfaces in stretches
+
+Terrain, a road or long walls in one mesh are drawn whole even when a corner of them is in view. `AddStretches` cuts such a surface into stretches of ground: those out of sight are skipped, and far ones show a simple version that meets the full ones without a gap.
+
+```csharp
+// In Build: an object that carries the far material (fewer pictures), itself hidden. Optional.
+int plain = world.Add(Mesh3D.Cuboid(1, 1, 1), new(.3f, .5f, .2f));
+world.SetVisible(plain, false);
+
+int hills = world.AddStretches(terrain, new(.3f, .5f, .2f), new Stretches3D(Size: 128, Far: 180, Error: 1.1f, FarMaterial: plain), roughness: .9f);
+
+// A quality setting moves the distance later. Infinity for both keeps every stretch full.
+world.SetDistantRange(hills, far * .95f, far);
+```
+
+- It is one object with one transform. `SetMap`, `SetSurface`, `SetWetness`, `SetTint`, `SetVisible`, `PlaceMark` and `Pick` take its index and mean all of it. It has far versions of its own, so `SetDistantLod` refuses it.
+- `Far` counts from the camera to the nearest point of a stretch. Choose `Error` near one pixel at `Far`: `Far * 2 * tan(field of view / 2) / picture height`. More is fine for rough rock, less for straight edges next to the road.
+- `Size: float.PositiveInfinity` keeps a small thing, an island or a stand, in one stretch.
+- The simple versions are made in the call: call it while loading. The surface never bends later; it can move.
+- `SetDistantRange` also moves the distances of `SetDistantLod`.
+- An older native library draws the surface whole.
+
 ### Ambient occlusion
 
 Soft shade in corners, under and between objects.
