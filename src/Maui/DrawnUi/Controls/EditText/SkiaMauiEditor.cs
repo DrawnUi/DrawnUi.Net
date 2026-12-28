@@ -44,13 +44,41 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
             // }
         }
 
+#if IOS || MACCATALYST
+
+        if (args.Type == TouchActionResult.Tapped)
+        {
+            ClaimFocusIfFree();
+        }
+
+#else
+
         if (args.Type == TouchActionResult.Down)
         {
             ClaimFocus();
         }
 
+#endif
+
         return this;
     }
+
+#if IOS || MACCATALYST
+
+    /// <summary>
+    /// The native text view takes the focus of a tap itself and puts the caret under the finger, but only when nobody
+    /// focused it before the finger lifted. So the focus is claimed only for a tap that it did not get.
+    /// </summary>
+    private void ClaimFocusIfFree()
+    {
+        Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), () =>
+        {
+            if (!IsFocused && !IsDisposed)
+                ClaimFocus();
+        });
+    }
+
+#endif
 
     /// <summary>
     /// We consume gestures ourselves, so the native control might never see the touch.
