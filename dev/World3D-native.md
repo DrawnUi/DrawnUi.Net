@@ -262,6 +262,21 @@ world.SetPostProcessing(new(Bloom: .35f));
 - Cost in Full HD on an Intel Arc with bloom on: about 0.2 to 0.3 ms without MSAA, 1.1 to 1.5 ms with MSAA 4x. It takes twice the memory for the frame. Meant for High and Ultra on desktop.
 - Set it before the shaders warm up; `WorldFeatures3D` switches it at run time. OpenGL and WebGL2 draw it; Metal, Vulkan and graphics chips without float targets draw the scene without it.
 
+### Sharpening the finished picture
+
+A world drawn below the screen's resolution (a phone at a third or half of its pixels) looks soft once it is scaled up. `Sharpen` makes it crisper.
+
+```csharp
+scene.Sharpen = 0.5f; // SkiaWorld3D
+world.Sharpen = 0.5f; // World3DGl, render thread
+```
+
+- 0 is off (default): the same pixels and the same passes as without it. 1 is the most. Values that are not a number, infinite or negative count as 0.
+- Contrast adaptive: soft detail gains most, an edge that is strong already gains little. Each pixel stays between its neighbours' values, so there are no halos.
+- One full-screen pass, the last one: scene, post-processing, SMAA, sharpening. So the steps SMAA smoothed stay smooth. What depth of field blurs stays blurred.
+- Works with and without HDR and a color look, on OpenGL, WebGL2, Vulkan and Metal.
+- Set it before the shaders warm up. Changing the amount later costs nothing; the first change from 0 makes one small shader.
+
 ### Near shadows
 
 One shadow map over 200 m has texels of 10 cm. Two small ones in front of the camera make them a few millimeters.

@@ -146,6 +146,8 @@ public class SkiaWorld3D : SkiaControl
     public bool Msaa { get; set; } = true;
     /// <inheritdoc cref="World3DGl.Smaa"/>
     public bool? Smaa { get; set; }
+    /// <inheritdoc cref="World3DGl.Sharpen"/>
+    public float Sharpen { get; set; }
     /// <inheritdoc cref="World3DGl.SpecializedShaders"/>
     public bool SpecializedShaders { get; set; }
     int msaaSamples = 4;
@@ -483,6 +485,7 @@ public class SkiaWorld3D : SkiaControl
         }
         world.MsaaSamples = MsaaSamples;
         world.Smaa = Smaa;
+        world.Sharpen = Sharpen;
         world.SpecializedShaders = SpecializedShaders;
     }
 

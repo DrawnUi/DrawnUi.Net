@@ -368,6 +368,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_smaa_v1(ulong id, uint on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_sharpen_v1(ulong id, float amount);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_specialized_shaders_v1(ulong id, uint on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern void dui_add3d_log_enabled_v1(int on);
@@ -439,12 +441,20 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     // what the native world has: it starts with SMAA off, the usual shaders and a silent log
     uint _smaaSent;
+    float _sharpenSent;
     bool _specializedSent;
     static bool _logSent;
 
     /// <summary>SMAA edge antialiasing on the finished image, after post-processing, with or without MSAA. Off by default:
     /// null and false both leave it out.</summary>
     public bool? Smaa { get; set; }
+
+    /// <summary>Sharpens the finished picture, 0 (default, no such pass) to 1. For a world drawn below the screen's
+    /// resolution, which looks soft once scaled up. Contrast adaptive: soft detail gains most, an edge that is strong
+    /// already gains little and gets no halo. One pass over the picture after post-processing and SMAA; what the lens
+    /// blur softens stays soft. OpenGL, WebGL2, Vulkan and Metal. Set it before the shaders warm up; changing the amount
+    /// is free. Not a number, infinite and negative count as 0, above 1 as 1.</summary>
+    public float Sharpen { get; set; }
 
     /// <summary>While the world draws, smaller shaders are made in the background for each material, with only what the
     /// material uses; each one takes over when it is ready. The picture stays the same. Off by default. Vulkan, Metal and
@@ -464,6 +474,18 @@ public sealed unsafe partial class World3DGl : IDisposable
             if (dui_world_smaa_v1(_id, smaa) == 0)
                 throw new World3DDeviceException("World3D SMAA update failed.");
             _smaaSent = smaa;
+        }
+
+        var sharpen = float.IsFinite(Sharpen) ? Math.Clamp(Sharpen, 0, 1) : 0;
+        if (sharpen != _sharpenSent && !IsMissing(nameof(Sharpen)))
+        {
+            try
+            {
+                if (dui_world_sharpen_v1(_id, sharpen) == 0)
+                    throw new World3DDeviceException("World3D sharpening update failed.");
+                _sharpenSent = sharpen;
+            }
+            catch (EntryPointNotFoundException) { Missing(nameof(Sharpen)); }
         }
 
         if (SpecializedShaders != _specializedSent)
@@ -490,7 +512,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// Makes a coming state of the scene ready while the current one keeps drawing, so the change itself does not pause
     /// (weather, time of day, a quality level). The change runs at once on a copy of the world: this world keeps what it
     /// has. When <see cref="IsStateReady"/> says so, make the same change on this world. Render thread.
-    /// <para>The change can set visibility, lighting, fog, effects, material values and uniforms, <see cref="Smaa"/>,
+    /// <para>The change can set visibility, lighting, fog, effects, material values and uniforms, <see cref="Smaa"/>, <see cref="Sharpen"/>,
     /// <see cref="MsaaSamples"/> and the other settings of this world. It cannot add objects or upload pictures: do that
     /// before. For a fade prepare both its middle and its end, one state per frame.</para>
     /// <para>Vulkan, Metal and OpenGL with parallel shader compile (most drivers and browsers) prepare in the background.
@@ -510,8 +532,8 @@ public sealed unsafe partial class World3DGl : IDisposable
         FreeStates();
 
         // the native setters change the copy, so what this side knows of the live world comes back afterwards
-        var live = (_mirrorY, _disabledFeatures, _smaaSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
-            shutter, Smaa, SpecializedShaders, MsaaSamples);
+        var live = (_mirrorY, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+            shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples);
 
         if (dui_world_prepare_begin_v1(_id) == 0)
             throw new World3DDeviceException("World3D could not begin a prepared state.");
@@ -529,8 +551,8 @@ public sealed unsafe partial class World3DGl : IDisposable
         {
             state = dui_world_prepare_end_v1(_id, (uint)FrameSamples(msaa), screenReflections ? 1u : 0u);
             _preparing = false;
-            (_mirrorY, _disabledFeatures, _smaaSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
-                shutter, Smaa, SpecializedShaders, MsaaSamples) = live;
+            (_mirrorY, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+                shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples) = live;
 
             if (!changed && state != 0)
                 dui_world_state_free_v1(_id, state);

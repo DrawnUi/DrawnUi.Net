@@ -587,6 +587,100 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Sharpening_makes_edges_crisper_and_stays_within_the_picture()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gl = GRGlInterface.Create();
+        using var gr = GRContext.CreateGl(gl);
+        using var world = new World3DGl(gr);
+
+        // A tilted grey bar before a darker wall: every edge a slanted one, softened by SMAA or MSAA.
+        world.SetSurface(world.Add(Mesh3D.Cuboid(1.4f, .5f, .1f), new(.45f), roughness: .9f), unlit: true, exposure: 1);
+        world.SetSurface(world.Add(Mesh3D.Cuboid(20, 20, .1f), new(.2f), roughness: .9f), unlit: true, exposure: 1);
+        Matrix4x4[] at = [Matrix4x4.CreateRotationZ(.4f), Matrix4x4.CreateTranslation(0, 0, -3)];
+        world.SetLighting(Vector3.UnitY, new(1), new(.2f), new(.2f), Vector3.Zero);
+        var camera = new Camera3D(new(0, 0, 3), Vector3.Zero, 50, .1f, 50);
+        SKBitmap Draw()
+        {
+            var seen = new SKBitmap(160, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(world.Render(160, 128, camera, at, 1, msaa: world.Smaa != true).ReadPixels(seen.Info, seen.GetPixels(), seen.RowBytes, 0, 0));
+            Assert.Equal(OpenTK.Graphics.OpenGL.ErrorCode.NoError, OpenTK.Graphics.OpenGL.GL.GetError());
+            return seen;
+        }
+
+        static int Steps(SKBitmap b) => Enumerable.Range(0, 128).Sum(y => Enumerable.Range(1, 159).Sum(x =>
+            (b.GetPixel(x, y).Green - b.GetPixel(x - 1, y).Green) * (b.GetPixel(x, y).Green - b.GetPixel(x - 1, y).Green)));
+
+        foreach (var (name, fx, hdr, smaa, look) in new (string, PostProcessing3D?, bool, bool, ColorLook3D?)[]
+                 {
+                     ("alone", null, false, false, null),
+                     ("smoothed", null, false, true, null),
+                     ("look", null, false, true, new(Contrast: 1.2f)),
+                     ("finish", new() { Exposure = .1f }, false, false, null),
+                     ("hdr", null, true, true, new(Contrast: 1.2f)),
+                 })
+        {
+            world.SetPostProcessing(fx);
+            world.SetHdr(hdr);
+            world.SetColorLook(look);
+            world.Smaa = smaa;
+            world.Sharpen = 0;
+            using var soft = Draw();
+            var passes = world.Stats.Batches;
+
+            // What counts as 0 changes no pixel and adds no pass.
+            foreach (var none in new[] { -1, float.NaN, float.PositiveInfinity })
+            {
+                world.Sharpen = none;
+                using var same = Draw();
+                Assert.Equal(soft.Bytes, same.Bytes);
+                Assert.Equal(passes, world.Stats.Batches);
+            }
+
+            world.Sharpen = .5f;
+            using var half = Draw();
+            Assert.Equal(passes + 1, world.Stats.Batches);
+            world.Sharpen = 1;
+            using var full = Draw();
+            world.Sharpen = 7;
+            using var above = Draw();
+            Assert.Equal(full.Bytes, above.Bytes);
+            Assert.True(Steps(soft) < Steps(half) && Steps(half) < Steps(full), $"{name}: {Steps(soft)} {Steps(half)} {Steps(full)}");
+
+            // Each pixel stays between the smoothed picture's own five there, so the smoothing is what was sharpened.
+            for (var y = 1; y < 127; y++)
+                for (var x = 1; x < 159; x++)
+                {
+                    int[] near = [soft.GetPixel(x, y).Green, soft.GetPixel(x - 1, y).Green, soft.GetPixel(x + 1, y).Green, soft.GetPixel(x, y - 1).Green, soft.GetPixel(x, y + 1).Green];
+                    Assert.InRange(full.GetPixel(x, y).Green, near.Min(), near.Max());
+                }
+
+            world.Sharpen = 0;
+            using var off = Draw();
+            Assert.Equal(soft.Bytes, off.Bytes);
+        }
+
+        // Everything far out of focus: the lens blur stays as it is.
+        world.SetHdr(false);
+        world.SetPostProcessing(new() { FocusDistance = .5f, FocusRange = .1f, BlurPixels = 6 });
+        using var blurred = Draw();
+        Assert.True(Steps(blurred) > 0);
+        world.Sharpen = 1;
+        using var still = Draw();
+        Assert.Equal(blurred.Bytes, still.Bytes);
+    }
+
+    [Fact]
     public void Marks_lie_on_what_they_are_put_on_and_fade()
     {
         GLFWProvider.CheckForMainThread = false;
