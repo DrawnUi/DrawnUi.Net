@@ -1123,7 +1123,7 @@ internal sealed unsafe partial class Renderer3D
                 var one = COLOR_ATTACHMENT0;
                 Gl.glDrawBuffers(1, &one);
             }
-            if (hdr && Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
+            if (hdr && !Drawable(second, samples, w, h))
             {
                 // No multisampled half floats here: drawn without, the last pass smooths the edges (FXAA).
                 samples = 1;

@@ -1,5 +1,6 @@
 #if WORLD_BRIDGE
 using System.Numerics;
+using System.Runtime.InteropServices;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using SkiaSharp;
@@ -586,6 +587,98 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Throws<ArgumentException>(() => world.SetNearShadows(-1));
     }
 
+    /// <summary>Rolling ground 96 x 48 in two stretches: one object, one transform.</summary>
+    [Fact]
+    public void Stretches_draw_the_same_ground_skip_what_is_out_of_sight_and_turn_simple_far_away()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gl = GRGlInterface.Create();
+        using var gr = GRContext.CreateGl(gl);
+        using var world = new World3DGl(gr);
+        List<Vector3> points = [], normals = [];
+        List<Vector2> uvs = [];
+        List<uint> triangles = [];
+        for (uint z = 0; z <= 48; z++)
+            for (uint x = 0; x <= 24; x++)
+            {
+                points.Add(new(x * 2f - 24, MathF.Sin(x * .4f) + MathF.Cos(z * .21f) * 2, z * 2f - 48));
+                normals.Add(Vector3.UnitY);
+                uvs.Add(new(x * .1f, z * .1f));
+                uint a = z * 25 + x;
+                if (x < 24 && z < 48)
+                    triangles.AddRange([a, a + 25, a + 1, a + 1, a + 25, a + 26]);
+            }
+
+        var ground = Mesh3D.FromIndexed(CollectionsMarshal.AsSpan(points), CollectionsMarshal.AsSpan(normals),
+            CollectionsMarshal.AsSpan(triangles), CollectionsMarshal.AsSpan(uvs));
+        int whole = world.Add(ground, new(.3f, .6f, .2f));
+        int far = world.Add(Mesh3D.Cuboid(1, 1, 1), new(.9f, .1f, .1f));
+        int cut = world.AddStretches(ground, new(.3f, .6f, .2f), new Stretches3D(Size: 48, Far: 300, Error: .5f, FarMaterial: far));
+        Assert.Equal(2, cut);
+        Assert.Equal(3, world.Count);
+        world.SetVisible(far, false);
+        world.SetLighting(new(.4f, 1, .4f), Vector3.One, new(.5f), new(.2f), new(.1f), 0);
+
+        var place = Matrix4x4.CreateRotationY(.3f) * Matrix4x4.CreateTranslation(5, 0, -3);
+        Matrix4x4[] transforms = [place, Matrix4x4.Identity, place];
+        byte[] Read(Camera3D camera)
+        {
+            var image = world.Render(256, 256, camera, transforms);
+            using var bitmap = new SKBitmap(256, 256, SKColorType.Rgba8888, SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        int Difference(byte[] a, byte[] b) => a.Zip(b, (x, y) => Math.Abs(x - y)).Max();
+        double Red(byte[] a) => a.Where((_, i) => i % 4 == 0).Average(v => v);
+
+        var above = new Camera3D(new(5, 110, 30), new(5, 0, -3), 50, .1f, 2000);
+        world.SetVisible(cut, false);
+        var one = Read(above);
+        world.SetVisible(whole, false);
+        world.SetVisible(cut, true);
+        var both = Read(above);
+        Assert.True(Difference(one, both) <= 2, $"{Difference(one, both)}");
+        Assert.Equal(2304UL, world.Stats.Triangles);
+
+        // Standing at one end and looking away from the other: half of the ground is left.
+        var end = Vector3.Transform(new(0, 6, 24), place);
+        Read(new Camera3D(end, Vector3.Transform(new(0, 0, 60), place), 50, .1f, 2000));
+        Assert.Equal(1152UL, world.Stats.Triangles);
+
+        // A quality setting pulls the simple versions, with their own material, into the same view.
+        world.SetDistantRange(cut, 19, 20);
+        var simple = Read(above);
+        Assert.InRange(world.Stats.Triangles, 1UL, 800UL);
+        Assert.True(Red(simple) > Red(both) + 10, $"{Red(simple)} {Red(both)}");
+        world.SetDistantRange(cut, float.PositiveInfinity, float.PositiveInfinity);
+        Assert.True(both.SequenceEqual(Read(above)));
+
+        // One object: its material, tint and what lies under the pointer.
+        world.SetTint(cut, new(.2f, .2f, .2f, 1));
+        Assert.True(Difference(both, Read(above)) > 20);
+        world.SetTint(cut, Vector4.One);
+        world.SetMaterial(cut, new Vector4(0, 0, 1, 1));
+        Assert.True(Difference(both, Read(above)) > 20);
+        Assert.Equal(cut, world.Pick(.5f, .5f, 1)?.Index);
+
+        Assert.Throws<ArgumentException>(() => world.AddStretches(ground, Vector3.One, default));
+        Assert.Throws<ArgumentException>(() => world.AddStretches(ground, Vector3.One, new Stretches3D(FarMaterial: 9)));
+        Assert.Throws<ArgumentException>(() => world.SetDistantRange(cut, 3, 2));
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.SetDistantRange(9, 1, 2));
+        Assert.Equal(3, world.Count);
+    }
+
     [Fact]
     public void Sharpening_makes_edges_crisper_and_stays_within_the_picture()
     {
@@ -745,6 +838,17 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         at[1] = Matrix4x4.CreateTranslation(0, .5f, 2.4f);
         Draw();
         Assert.True(Red(At(-.3f, 2.5f)) && Green(At(.3f, 2.5f)));
+
+        // Marks follow the surface under them: rain on the road darkens the mark too.
+        var dry = At(-1.5f, 0);
+        using var rain = new SKBitmap(4, 4, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+        rain.Erase(SKColors.White);
+        using var wear = rain.Encode(SKEncodedImageFormat.Png, 100);
+        world.SetMapFile(road, World3DGl.Map.Wear, wear.ToArray());
+        world.SetWetness(road, 1, .4f, .8f);
+        Draw();
+        Assert.True(At(-1.5f, 0).Red < dry.Red - 10, $"{dry} {At(-1.5f, 0)}");
+        world.SetWetness(road, 0);
 
         // Removed, off, and wrong ones.
         Assert.True(world.RemoveMark(dirt, spot) && !world.RemoveMark(dirt, spot));

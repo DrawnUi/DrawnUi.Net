@@ -51,6 +51,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)SkiaModel3D.Daylight.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.Daylight.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.Spatial.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Stretches3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Surface3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Warmup3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.cs" />

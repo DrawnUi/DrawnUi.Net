@@ -458,7 +458,8 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     /// <summary>While the world draws, smaller shaders are made in the background for each material, with only what the
     /// material uses; each one takes over when it is ready. The picture stays the same. Off by default. Vulkan, Metal and
-    /// OpenGL; OpenGL without parallel shader compile makes one program per frame, on the render thread.</summary>
+    /// OpenGL; OpenGL without parallel shader compile, such as some phone browsers, makes them in the warm-up instead
+    /// (longer loading) and never while drawing. Set it before the shaders warm up.</summary>
     public bool SpecializedShaders { get; set; }
 
     /// <summary>Hands the settings changed since the last call to the native world, before it draws or warms up.</summary>
