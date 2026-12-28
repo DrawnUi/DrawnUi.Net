@@ -51,6 +51,21 @@ public partial class SkiaRichLabel : SkiaLabel
         set => SetValue(MarkdownEnabledProperty, value);
     }
 
+    // the spans of the new text are not built yet when it changes: screen readers are told after, or they read the old one
+    private bool _textNotTold;
+
+    /// <inheritdoc/>
+    protected override void OnTextInternalChanged() => _textNotTold = true;
+
+    private void OnSpansBuilt()
+    {
+        if (!_textNotTold)
+            return;
+
+        _textNotTold = false;
+        base.OnTextInternalChanged();
+    }
+
     #region FAST PROBE CACHE
 
     private readonly record struct RichWordKey(

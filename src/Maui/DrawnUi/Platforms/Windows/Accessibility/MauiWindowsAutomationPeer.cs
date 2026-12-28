@@ -49,6 +49,25 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
     {
         GetChildrenCore();
         RaiseStructureChangedEvent(AutomationStructureChangeType.ChildrenInvalidated, null);
+
+        if (_liveWaiting.Count == 0)
+            return;
+
+        foreach (var peer in _cachedChildren.Where(p => p.Source != null && _liveWaiting.Contains(p.Source)))
+            peer.RaiseLiveRegionChanged();
+        _liveWaiting.Clear();
+    }
+
+    // live regions that changed before they had a peer (an empty status text has no size, so no node): read once they have
+    private readonly HashSet<ISkiaAccessibilityNode> _liveWaiting = new();
+
+    internal void NotifyLiveRegion(ISkiaAccessibilityNode node)
+    {
+        EnsureChildrenCached();
+        if (_cachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, node)) is { } peer)
+            peer.RaiseLiveRegionChanged();
+        else
+            _liveWaiting.Add(node);
     }
 
     internal void ClearVirtualFocus()
@@ -71,9 +90,9 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
         if (focusable.Count == 0)
             focusable = _cachedChildren;
 
-        int current = FocusedPeer == null
-            ? manager?.TabStart(focusable.Select(p => p.Source), forward) ?? (forward ? -1 : focusable.Count)
-            : focusable.IndexOf(FocusedPeer);
+        int current = FocusedPeer == null ? -1 : focusable.IndexOf(FocusedPeer);
+        if (current < 0) // nothing in focus, or a control that takes no input any more
+            current = manager?.TabStart(focusable.Select(p => p.Source), forward, FocusedPeer?.Source) ?? (forward ? -1 : focusable.Count);
         int next    = forward ? current + 1 : current - 1;
         if (manager?.KeyboardScope != null || manager?.ActiveModal != null)
             next = (next + focusable.Count) % focusable.Count; // inside an open popup Tab goes round, it never leaves

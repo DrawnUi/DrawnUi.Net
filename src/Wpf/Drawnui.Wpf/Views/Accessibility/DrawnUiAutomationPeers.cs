@@ -37,7 +37,18 @@ internal sealed class DrawnUiElementAutomationPeer : FrameworkElementAutomationP
     {
         ResetChildrenCache();
         RaiseAutomationEvent(AutomationEvents.StructureChanged);
+
+        if (_liveWaiting.Count == 0)
+            return;
+
+        GetChildrenCore();
+        foreach (var peer in _children.Where(p => _liveWaiting.Contains(p.Source)))
+            peer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        _liveWaiting.Clear();
     }
+
+    // live regions that changed before they had a peer (an empty status text has no size, so no node): read once they have
+    private readonly HashSet<ISkiaAccessibilityNode> _liveWaiting = new();
 
     internal void ClearVirtualFocus()
     {
@@ -65,9 +76,9 @@ internal sealed class DrawnUiElementAutomationPeer : FrameworkElementAutomationP
         if (focusable.Count == 0)
             return false;
 
-        var current = FocusedPeer == null
-            ? manager?.TabStart(focusable.Select(p => p.Source), forward) ?? (forward ? -1 : focusable.Count)
-            : focusable.IndexOf(FocusedPeer);
+        var current = FocusedPeer == null ? -1 : focusable.IndexOf(FocusedPeer);
+        if (current < 0) // nothing in focus, or a control that takes no input any more
+            current = manager?.TabStart(focusable.Select(p => p.Source), forward, FocusedPeer?.Source) ?? (forward ? -1 : focusable.Count);
         var next = forward ? current + 1 : current - 1;
         if (manager?.KeyboardScope != null || manager?.ActiveModal != null)
             next = (next + focusable.Count) % focusable.Count; // inside an open popup Tab goes round, it never leaves
@@ -110,7 +121,10 @@ internal sealed class DrawnUiElementAutomationPeer : FrameworkElementAutomationP
     internal void NotifyLiveRegion(ISkiaAccessibilityNode node)
     {
         EnsureChildren();
-        _children.FirstOrDefault(p => ReferenceEquals(p.Source, node))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        if (_children.FirstOrDefault(p => ReferenceEquals(p.Source, node)) is { } peer)
+            peer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        else
+            _liveWaiting.Add(node);
     }
 
     private void SetFocused(DrawnUiVirtualAutomationPeer peer)

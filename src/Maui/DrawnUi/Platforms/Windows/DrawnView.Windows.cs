@@ -761,13 +761,7 @@ namespace DrawnUi.Views
             if (host == null) return;
             MainThread.BeginInvokeOnMainThread(() =>
             {
-                var peer = (host.A11yPeer as DrawnUi.Draw.DrawnUiAutomationPeer);
-                if (peer == null) return;
-                // Ensure children are populated
-                if (peer.CachedChildren.Count == 0)
-                    peer.EnsureChildrenCached();
-                var virtualPeer = peer.CachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, node));
-                virtualPeer?.RaiseLiveRegionChanged();
+                (host.A11yPeer as DrawnUi.Draw.DrawnUiAutomationPeer)?.NotifyLiveRegion(node);
             });
         }
 
