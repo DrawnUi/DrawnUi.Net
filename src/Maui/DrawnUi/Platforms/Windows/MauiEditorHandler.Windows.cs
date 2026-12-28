@@ -23,6 +23,7 @@ public partial class MauiEditorHandler : EditorHandler
 
         //platformView.EditorAction += OnEditorAction;
         platformView.TextChanged += OnTextChanged;
+        platformView.KeyDown += OnSingleLineKeyDown;
 
         ApplySettings();
     }
@@ -34,6 +35,29 @@ public partial class MauiEditorHandler : EditorHandler
             _control.Background = null; // new Microsoft.UI.Xaml.Media.SolidColorBrush(Colors.Transparent.ToWindowsColor());
             _control.BorderBrush = null;
             _control.Padding = new Microsoft.UI.Xaml.Thickness(0, 0, 0, 0);
+            ApplyMaxLines();
+        }
+    }
+
+    private void ApplyMaxLines()
+    {
+        if (_control == null || VirtualView is not MauiEditor editor)
+            return;
+
+        var single = editor.MaxLines == 1;
+        if (_control.AcceptsReturn != single)
+            return; // already so
+
+        _control.AcceptsReturn = !single;
+        _control.TextWrapping = single ? Microsoft.UI.Xaml.TextWrapping.NoWrap : Microsoft.UI.Xaml.TextWrapping.Wrap;
+    }
+
+    private void OnSingleLineKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Enter && VirtualView is MauiEditor { MaxLines: 1 } editor)
+        {
+            e.Handled = true;
+            ((IEditor)editor).Completed();
         }
     }
 
@@ -67,6 +91,7 @@ public partial class MauiEditorHandler : EditorHandler
 
         //platformView.EditorAction -= OnEditorAction;
         platformView.TextChanged -= OnTextChanged;
+        platformView.KeyDown -= OnSingleLineKeyDown;
     }
 
     public int CountLines { get; set; }

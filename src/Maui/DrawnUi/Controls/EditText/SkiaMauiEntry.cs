@@ -468,7 +468,8 @@ public class SkiaMauiEntry : SkiaMauiElement, ISkiaGestureListener
         typeof(int), typeof(SkiaMauiEntry), 1);
 
     /// <summary>
-    /// WIth 1 will behave like an ordinary Entry, with -1 (auto) or explicitly set you get an Editor
+    /// 1 (the default) is a single-line field. Other values make it multiline on Android only: the native field of the
+    /// other platforms has one line, use <see cref="SkiaMauiEditor"/> for several lines everywhere.
     /// </summary>
     public int MaxLines
     {

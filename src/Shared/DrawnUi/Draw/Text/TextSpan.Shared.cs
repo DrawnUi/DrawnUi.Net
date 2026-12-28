@@ -74,7 +74,9 @@ public partial class TextSpan : IDisposable
                 if (AutoFindFont && !_fontAutoSet && TypeFace != null)
                 {
                     FontDetectedWith = 0;
-                    var typeFace = SkiaFontManager.MatchCharacter(glyph.Symbol);
+                    var typeFace = _foundTypeFace?.ContainsGlyph(glyph.Symbol) == true
+                        ? _foundTypeFace // found for an earlier text
+                        : SkiaFontManager.MatchCharacter(glyph.Symbol);
                     if (typeFace != null)
                     {
                         FontDetectedWith = glyph.Symbol;
@@ -86,6 +88,9 @@ public partial class TextSpan : IDisposable
 //                        }
 //#endif
                         _fontAutoSet = true;
+                        _ownTypeFace = TypeFace;
+                        _hadSetFont = HasSetFont;
+                        _foundTypeFace = typeFace;
                         TypeFace = typeFace;
                         CheckGlyphsCanBeRendered();
                         return;
@@ -303,6 +308,24 @@ public partial class TextSpan : IDisposable
     }
 
     protected bool _fontAutoSet;
+    private SKTypeface _ownTypeFace; // before AutoFindFont switched to _foundTypeFace
+    private SKTypeface _foundTypeFace;
+    private bool _hadSetFont;
+
+    /// <summary>Another text: back to the font the span had before <see cref="AutoFindFont"/> switched it, the next check starts from there.</summary>
+    private void ResetFoundFont()
+    {
+        if (!_fontAutoSet)
+            return;
+
+        _fontAutoSet = false;
+        if (_ownTypeFace == null || !ReferenceEquals(TypeFace, _foundTypeFace))
+            return; // the app has set another font since
+
+        TypeFace = _ownTypeFace;
+        HasSetFont = _hadSetFont;
+        FontDetectedWith = 0;
+    }
 
     protected virtual void UpdateFont()
     {

@@ -57,7 +57,7 @@ public class SkiaValueAnimator : AnimatorBase
     {
         if (!isRunning)
         {
-            tcs?.SetResult(true);
+            tcs?.TrySetResult(true); // Start() after a finished RunAsync stops with that task already completed
         }
 
         base.OnRunningStateChanged(isRunning);

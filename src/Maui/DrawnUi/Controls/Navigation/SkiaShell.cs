@@ -486,16 +486,14 @@ namespace DrawnUi.Controls
 
             await AwaitNavigationLock();
 
-            if (notify)
-            {
-                if (!NotifyAndCheckCanNavigate(page as SkiaControl, null, NavigationSource.Push))
-                    return;
-            }
-
             try
             {
+                if (notify && !NotifyAndCheckCanNavigate(page as SkiaControl, null, NavigationSource.Push))
+                    return;
+
                 NavigationLayout.PushView(page as SkiaControl, animated, false);
                 NavigationStackScreens.AddLast(new PageInStack { Page = page });
+                OnPagesStackChanged(NavigationStackScreens.Count);
 
                 if (notify)
                     OnNavigated(new(page as SkiaControl, null, NavigationSource.Push));
@@ -625,6 +623,8 @@ namespace DrawnUi.Controls
                     NavigationStackScreens.RemoveLast();
 
                     RemoveFromCurrentRouteNodes(inStack.Page as SkiaControl);
+
+                    OnPagesStackChanged(NavigationStackScreens.Count);
 
                     OnNavigated(new(inStack.Page as SkiaControl, CurrentRouteAuto, NavigationSource.Pop));
 
@@ -1220,9 +1220,9 @@ namespace DrawnUi.Controls
                 {
                     await RemoveModal(modal, animated);
 
-                    OnNavigated(new(modal, CurrentRouteAuto, NavigationSource.Pop));
+                    OnNavigated(new(removed, CurrentRouteAuto, NavigationSource.Pop));
 
-                    return modal;
+                    return removed;
                 }
                 // closing the drawer above usually took it out already (LeaveModalStack)
                 if (NavigationStackModals.Remove(inStack))
@@ -1573,7 +1573,7 @@ namespace DrawnUi.Controls
                     await UnfreezeRootLayout(popup, false);
             }
             await Popups.CloseAll();
-            OnToastsStackChanged(Popups.NavigationStack.Count);
+            OnPopupsStackChanged(Popups.NavigationStack.Count);
         }
 
         /// <summary>
@@ -2308,7 +2308,10 @@ namespace DrawnUi.Controls
                 }
 
                 if (removed != null)
+                {
+                    OnPagesStackChanged(0);
                     OnNavigated(new(removed.Page as SkiaControl, CurrentRouteAuto, NavigationSource.Pop));
+                }
             }
             finally
             {
@@ -2459,11 +2462,10 @@ namespace DrawnUi.Controls
                 else if (page.BindingContext != null)
                 {
                     var type = page.BindingContext.GetType();
-                    var t = type.GetAttribute<QueryPropertyAttribute>();
-                    if (t is QueryPropertyAttribute attribute)
+                    foreach (QueryPropertyAttribute attribute in type.GetCustomAttributes(typeof(QueryPropertyAttribute), true))
                     {
-                        Reflection.TrySetPropertyValue(page.BindingContext, attribute.Name,
-                            arguments[attribute.QueryId]);
+                        if (arguments.TryGetValue(attribute.QueryId, out var value))
+                            Reflection.TrySetPropertyValue(page.BindingContext, attribute.Name, value);
                     }
                 }
             }
