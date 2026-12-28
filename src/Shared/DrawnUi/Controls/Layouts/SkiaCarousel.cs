@@ -949,8 +949,8 @@ public class SkiaCarousel : SnappingLayout
                     if (LinearSpeedMs > 0)
                     {
                         var ratio = IsVertical
-                            ? Math.Abs(end.Y - start.Y) / CellSize.Pixels.Height
-                            : Math.Abs(end.X - start.X) / CellSize.Pixels.Width;
+                            ? Math.Abs(end.Y - start.Y) / CellSize.Units.Height
+                            : Math.Abs(end.X - start.X) / CellSize.Units.Width;
 
                         speed = ratio * LinearSpeedMs / 1000.0;
                     }
@@ -1888,9 +1888,8 @@ public class SkiaCarousel : SnappingLayout
         0.0);
 
     /// <summary>
-    /// How long would a whole auto-sliding take, if `Bounces` is `False`.
-    /// If set (>0) will be used for automatic scrolls instead of using manual velocity.
-    /// For bouncing carousel
+    /// Milliseconds a whole slide takes to come when `Bounces` is `False`, the same on every screen density; a part of a
+    /// slide takes its share. 0 (default): the time follows the velocity. Not used when `Bounces` is `True`.
     /// </summary>
     public double LinearSpeedMs
     {
