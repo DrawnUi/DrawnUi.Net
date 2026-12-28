@@ -80,8 +80,7 @@ public partial class SkiaScroll
             if (_viewportOffsetY != value)
             {
                 _viewportOffsetY = value;
-                if (!NeedUpdate)
-                    Update();
+                Update();
                 //OnPropertyChanged();
             }
         }
@@ -98,8 +97,7 @@ public partial class SkiaScroll
             if (_viewportOffsetX != value)
             {
                 _viewportOffsetX = value;
-                if (!NeedUpdate)
-                    Update();
+                Update();
                 //OnPropertyChanged();
             }
         }

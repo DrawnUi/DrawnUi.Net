@@ -9125,6 +9125,13 @@ namespace DrawnUi.Draw
                 NeedUpdateFrontCache = true;
                 NeedUpdate = true;
 
+#if DRAWNUI_NET
+
+                // the canvas asks for no frame from inside its own draw: this mark alone brings none
+                _updatedWhileDrawing = Superview is { IsDrawingOnCurrentThread: true };
+
+#endif
+
                 // A hidden control (or one under a hidden ancestor: the climb stops at the first hidden level)
                 // stays marked dirty but asks for no frame: nothing of it is drawn. A live control behind a
                 // pushed screen (a camera preview) used to cost a whole canvas frame per update. Showing it
@@ -9151,6 +9158,8 @@ namespace DrawnUi.Draw
         }
 
         private int _updatedFromThread;
+
+        private bool _updatedWhileDrawing;
         private volatile bool _neededUpdate;
         protected long UpdatedRendering;
         protected long UpdatedInvalidation;
@@ -9160,7 +9169,10 @@ namespace DrawnUi.Draw
         /// </summary>
         public virtual void Update()
         {
-            if (UpdateLocks > 0 || NeedUpdate && Thread.CurrentThread.ManagedThreadId == _updatedFromThread)
+            // marked during a draw, so without a frame on its way: this update has to ask for it
+            var needsFrame = _updatedWhileDrawing && Superview is { IsDrawingOnCurrentThread: false };
+
+            if (UpdateLocks > 0 || !needsFrame && NeedUpdate && Thread.CurrentThread.ManagedThreadId == _updatedFromThread)
             {
                 return;
             }
@@ -9172,7 +9184,7 @@ namespace DrawnUi.Draw
 
             Updated?.Invoke(this, null);
 
-            if (NeedUpdate && UpdatedRendering == RenderCount)
+            if (!needsFrame && NeedUpdate && UpdatedRendering == RenderCount)
             {
                 return;
             }
