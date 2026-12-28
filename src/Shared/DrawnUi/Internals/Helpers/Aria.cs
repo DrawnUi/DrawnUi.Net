@@ -135,12 +135,12 @@ namespace DrawnUi.Models
 
         /// <summary>
         /// Roles whose content is their look, not more nodes (ARIA "children presentational": button, check box, radio,
-        /// switch, tab, option, slider, progress bar, image...): a screen reader says the control's name once, never the
+        /// switch, tab, option, slider, progress bar, image..., and a text field, whose typed text is its value): a screen reader says the control's name once, never the
         /// texts inside it again. A link, a group, a list keep their content.
         /// </summary>
         public static bool ChildrenArePresentational(string? role) => role is "button" or "checkbox" or "radio" or "switch"
             or "tab" or "option" or "slider" or "progressbar" or "meter" or "scrollbar" or "separator" or "img"
-            or "menuitemcheckbox" or "menuitemradio";
+            or "menuitemcheckbox" or "menuitemradio" or "textbox" or "searchbox";
 
         /// <summary>
         /// The ARIA attribute that carries a node's pressed state (<c>AccessibilityIsPressed</c>) for its role: aria-checked
