@@ -205,8 +205,8 @@ namespace DrawnUi.Views
             if (source == null)
                 return;
 
-            var forward = SkiaAccessibilityManager.Page(source, true, true, probe: true) || SkiaAccessibilityManager.Page(source, false, true, probe: true);
-            var backward = SkiaAccessibilityManager.Page(source, true, false, probe: true) || SkiaAccessibilityManager.Page(source, false, false, probe: true);
+            var forward = SkiaAccessibilityManager.PageNearest(source, true, probe: true);
+            var backward = SkiaAccessibilityManager.PageNearest(source, false, probe: true);
             if (forward)
                 info.AddAction(AccessibilityNodeInfoCompat.ActionScrollForward);
             if (backward)
@@ -220,7 +220,7 @@ namespace DrawnUi.Views
             {
                 var source = Find(AccessibilityFocusedVirtualViewId)?.Source;
                 var forward = action == AccessibilityNodeInfoCompat.ActionScrollForward;
-                if (source != null && (SkiaAccessibilityManager.Page(source, true, forward) || SkiaAccessibilityManager.Page(source, false, forward)))
+                if (source != null && SkiaAccessibilityManager.PageNearest(source, forward))
                     return true;
             }
 

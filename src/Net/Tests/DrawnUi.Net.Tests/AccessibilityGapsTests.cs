@@ -175,4 +175,30 @@ public class AccessibilityGapsTests
         host.AdvanceFrames(120);
         Assert.Equal(header > 0 ? new[] { "Page", "Handle" } : new[] { "Page" }, Labels(host));
     }
+
+    [Fact]
+    public void ASheetAlwaysFlaggedModal_LeavesThePageAlone_WhileItsDrawerIsClosed()
+    {
+        var sheet = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, BackgroundColor = Colors.White, AccessibilityModal = true, AccessibilityLabel = "Sheet" };
+        sheet.AddSubView(Box("Close", Aria.RoleButton, 0, 5, 100, 40, true));
+        var drawer = new SkiaDrawer
+        {
+            Direction = DrawerDirection.FromBottom,
+            HeightRequest = 250,
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.End,
+            Content = sheet,
+        };
+        using var host = Show(Page(Box("Page", Aria.RoleButton, 0, 0, 100, 40, true), drawer));
+
+        Assert.Equal(new[] { "Page" }, Labels(host));
+
+        drawer.IsOpen = true;
+        host.AdvanceFrames(120);
+        Assert.Equal(new[] { "Sheet", "Close" }, Labels(host));
+
+        drawer.IsOpen = false;
+        host.AdvanceFrames(120);
+        Assert.Equal(new[] { "Page" }, Labels(host));
+    }
 }
