@@ -103,6 +103,7 @@ public class DrawnUiView : UIView
         Super.Init();
         Super.StartKeyboardTracking();
         Super.StartThermalTracking();
+        Super.StartAppStateTracking();
         Super.Screen.Density = UIScreen.MainScreen.Scale;
         Super.Screen.WidthDip = UIScreen.MainScreen.Bounds.Width;
         Super.Screen.HeightDip = UIScreen.MainScreen.Bounds.Height;
@@ -174,6 +175,10 @@ public class DrawnUiView : UIView
     private void OnTick(CADisplayLink link)
     {
         if (_disposed)
+            return;
+
+        // iOS allows no GPU work in the background, where an app with background time still gets ticks
+        if (UIApplication.SharedApplication.ApplicationState == UIApplicationState.Background)
             return;
 
         if (Super.MaxFps > 0 && link.TargetTimestamp - _lastTick < 1.0 / Super.MaxFps - 0.001)

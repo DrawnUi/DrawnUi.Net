@@ -125,6 +125,7 @@ public class DrawnUiView : FrameLayout
         });
         Super.Init();
         Super.StartThermalTracking();
+        Super.StartAppStateTracking(context);
         var metrics = context.Resources!.DisplayMetrics!;
         Super.Screen.Density = metrics.Density;
         Super.Screen.WidthDip = metrics.WidthPixels / metrics.Density;

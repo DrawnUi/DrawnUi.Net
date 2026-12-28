@@ -38,6 +38,13 @@ public partial class Super
         _thermalService.StateChanged += OnThermalStateChanged;
     }
 
+    // OnNativeAppPaused / OnNativeAppResumed at the same moments as on the MAUI head
+    internal static void StartAppStateTracking()
+    {
+        UIApplication.Notifications.ObserveDidBecomeActive((_, _) => OnWentForeground());
+        UIApplication.Notifications.ObserveWillResignActive((_, _) => OnWentBackground());
+    }
+
     // The hosting DrawnUiView draws every frame itself on its display link, so its Metal view never runs a clock of its own.
     internal static void RegisterMetalView(SKMetalViewRetained view)
     {

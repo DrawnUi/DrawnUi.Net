@@ -37,4 +37,35 @@ public partial class Super
         OnThermalStateChanged(_thermalService.CurrentState);
         _thermalService.StateChanged += OnThermalStateChanged;
     }
+
+    // OnNativeAppPaused / OnNativeAppResumed at the same moments as on the MAUI head
+    internal static void StartAppStateTracking(Context context) =>
+        (context.ApplicationContext as Android.App.Application)?.RegisterActivityLifecycleCallbacks(new AppState());
+
+    private sealed class AppState : Java.Lang.Object, Android.App.Application.IActivityLifecycleCallbacks
+    {
+        public void OnActivityResumed(Android.App.Activity activity) => OnWentForeground();
+
+        public void OnActivityPaused(Android.App.Activity activity) => OnWentBackground();
+
+        public void OnActivityCreated(Android.App.Activity activity, Android.OS.Bundle? savedInstanceState)
+        {
+        }
+
+        public void OnActivityStarted(Android.App.Activity activity)
+        {
+        }
+
+        public void OnActivityStopped(Android.App.Activity activity)
+        {
+        }
+
+        public void OnActivitySaveInstanceState(Android.App.Activity activity, Android.OS.Bundle outState)
+        {
+        }
+
+        public void OnActivityDestroyed(Android.App.Activity activity)
+        {
+        }
+    }
 }
