@@ -43,4 +43,27 @@ public class EditorPasswordAccessibilityTests
         node = Assert.Single(host.Canvas.AccessibilityManager.Snapshot);
         Assert.Equal(("First name", "Anna"), (node.Label, node.Text));
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void What_a_field_draws_is_not_read_again(bool password)
+    {
+        using var host = new HeadlessCanvasHost(300, 100);
+        host.Canvas.AccessibilityManager.MinUpdateIntervalMs = 0;
+        var editor = new SkiaEditor { PlaceholderText = "Name", Text = "Nick", IsPassword = password, WidthRequest = 200, HeightRequest = 40 };
+        host.Canvas.Content = editor;
+        host.AdvanceFrames(4);
+
+        // as with SkiaLabel.DefaultAccessibilityRole = Aria.RoleText, set here on this field's own labels only
+        foreach (var label in Labels(editor))
+            label.AccessibilityRole = DrawnUi.Models.Aria.RoleText;
+        editor.Update();
+        host.AdvanceFrames(4);
+
+        Assert.Equal("Name", Assert.Single(host.Canvas.AccessibilityManager.Snapshot).Label);
+    }
+
+    private static IEnumerable<SkiaLabel> Labels(SkiaControl control) =>
+        control.Views.SelectMany(x => x is SkiaLabel label ? new[] { label } : Labels(x));
 }
