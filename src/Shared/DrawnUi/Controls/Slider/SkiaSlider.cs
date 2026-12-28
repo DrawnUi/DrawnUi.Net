@@ -27,9 +27,12 @@ public class SkiaSlider : SkiaLayout
         if (!RespondsToGestures)
             return false;
 
-        End = Math.Clamp(AdjustToStepValue(value, Min, Step), EnableRange ? Start : Min, Max);
+        End = Math.Clamp(AdjustToStepValue(value, Min, Step), LowestEnd, Max);
         return true;
     }
+
+    /// <summary>The lowest value <see cref="End"/> can take: in range mode it stays <see cref="RangeMin"/> above <see cref="Start"/>, as when dragged.</summary>
+    private double LowestEnd => EnableRange ? Math.Min(Start + RangeMin, Max) : Min;
 
     protected override bool DefaultAccessibilityCanInteract() => RespondsToGestures;
 
@@ -47,7 +50,7 @@ public class SkiaSlider : SkiaLayout
     /// <summary>
     /// Keyboard adjustment while the slider holds keyboard focus: Right / Up increase and Left / Down decrease by
     /// <see cref="Step"/> (a hundredth of the range when Step is 0), PageUp / PageDown move a tenth of the range,
-    /// Home / End go to <see cref="Min"/> / <see cref="Max"/>. A ranged slider moves its <see cref="End"/> thumb, which stops at <see cref="Start"/>.
+    /// Home / End go to <see cref="Min"/> / <see cref="Max"/>. A ranged slider moves its <see cref="End"/> thumb, which stops <see cref="RangeMin"/> above <see cref="Start"/>.
     /// </summary>
     public override bool OnAccessibilityKey(InputKey key)
     {
@@ -57,7 +60,7 @@ public class SkiaSlider : SkiaLayout
         var range = Max - Min;
         var small = Step > 0 ? Step : range / 100.0;
         var large = Math.Max(small, range / 10.0);
-        var low = EnableRange ? Start : Min;
+        var low = LowestEnd;
 
         double value;
         switch (key)
@@ -390,8 +393,8 @@ public class SkiaSlider : SkiaLayout
                 }.Assign(out EndThumb)
                 .ObserveProperties(() => Trail, me =>
                 {
-                    me.HeightRequest = CupertinoThumbDiameter;
-                    me.WidthRequest = CupertinoThumbDiameter;
+                    me.HeightRequest = CupertinoThumbSize;
+                    me.WidthRequest = CupertinoThumbSize;
                 }, x => x.Height)
                 .ObserveProperties(this, me => me.TranslationX = this.EndThumbX,
                     x => x.EndThumbX),
@@ -400,12 +403,14 @@ public class SkiaSlider : SkiaLayout
         if (EnableRange)
         {
             // Extra vertical space so thumb drop-shadows are not clipped by the track container (see SliderHeight default above).
-            var thumbSize = CupertinoThumbDiameter + 4;
+            var thumbSize = CupertinoThumbSize;
 
             // Adjust end-thumb for shadow room; trail edges follow thumb centers via UpdateTrailGeometry.
             EndThumb.Top     = 2;
             EndThumb.Left    = 6;
             EndThumb.Padding = new Thickness(2);
+            EndThumb.HeightRequest = thumbSize;
+            EndThumb.WidthRequest = thumbSize;
 
             StartThumb = new SliderThumb()
             {
@@ -930,6 +935,9 @@ public class SkiaSlider : SkiaLayout
         }
     }
 
+    /// <summary>A Cupertino thumb with the 2 pt around it that keep its shadow whole in range mode: both circles show <see cref="CupertinoThumbDiameter"/>.</summary>
+    private double CupertinoThumbSize => EnableRange ? CupertinoThumbDiameter + 4 : CupertinoThumbDiameter;
+
     /// <summary>
     /// Updates the appearance of the Cupertino slider based on the current property values
     /// </summary>
@@ -954,8 +962,8 @@ public class SkiaSlider : SkiaLayout
         SelectedTrail.BackgroundColor = TrackSelectedColor;
 
         // Update end thumb size and border
-        EndThumb.HeightRequest = CupertinoThumbDiameter;
-        EndThumb.WidthRequest = CupertinoThumbDiameter;
+        EndThumb.HeightRequest = CupertinoThumbSize;
+        EndThumb.WidthRequest = CupertinoThumbSize;
 
         var thumbShape = EndThumb.Children.FirstOrDefault(c => c is SkiaShape) as SkiaShape;
         if (thumbShape != null)
@@ -967,8 +975,8 @@ public class SkiaSlider : SkiaLayout
         // Update start thumb if range mode is active
         if (StartThumb != null)
         {
-            StartThumb.HeightRequest = CupertinoThumbDiameter;
-            StartThumb.WidthRequest = CupertinoThumbDiameter;
+            StartThumb.HeightRequest = CupertinoThumbSize;
+            StartThumb.WidthRequest = CupertinoThumbSize;
 
             var startThumbShape = StartThumb.Children.FirstOrDefault(c => c is SkiaShape) as SkiaShape;
             if (startThumbShape != null)
@@ -1117,6 +1125,9 @@ public class SkiaSlider : SkiaLayout
     /// </summary>
     protected RangeZone touchArea;
 
+    // pressed where both thumbs stand: the first move decides which one is dragged
+    private bool _thumbsTogether;
+
     protected Vector2 _panningStartOffsetPts;
 
     protected override void OnLayoutChanged()
@@ -1202,20 +1213,20 @@ public class SkiaSlider : SkiaLayout
                 var locationX = relativeX / RenderingScale; //from pix to pts
                 var locationY = relativeY / RenderingScale; //from pix to pts
 
-                if (EnableRange && locationX >= StartThumbX - moreHotspotSize &&
-                    locationX <= StartThumbX + SliderHeight + moreHotspotSize)
+                var onStart = EnableRange && locationX >= StartThumbX - moreHotspotSize &&
+                              locationX <= StartThumbX + SliderHeight + moreHotspotSize;
+                var onEnd = locationX >= EndThumbX - moreHotspotSize &&
+                            locationX <= EndThumbX + SliderHeight + moreHotspotSize;
+                _thumbsTogether = false;
+                if (onStart && onEnd)
                 {
-                    touchArea = RangeZone.Start;
+                    // both under the finger: the nearer one; at the same place the way of the drag tells which
+                    _thumbsTogether = Math.Abs(StartThumbX - EndThumbX) < 1;
+                    var center = locationX - SliderHeight / 2;
+                    onStart = Math.Abs(center - StartThumbX) <= Math.Abs(center - EndThumbX);
                 }
-                else if (locationX >= EndThumbX - moreHotspotSize &&
-                         locationX <= EndThumbX + SliderHeight + moreHotspotSize)
-                {
-                    touchArea = RangeZone.End;
-                }
-                else
-                {
-                    touchArea = RangeZone.Unknown;
-                }
+
+                touchArea = onStart ? RangeZone.Start : onEnd ? RangeZone.End : RangeZone.Unknown;
 
                 bool onTrail = true;
                 if (Trail != null)
@@ -1291,6 +1302,11 @@ public class SkiaSlider : SkiaLayout
 
                 IsUserPanning = true;
 
+                if (_thumbsTogether && args.Event.Distance.Delta.X != 0)
+                {
+                    _thumbsTogether = false;
+                    touchArea = args.Event.Distance.Delta.X > 0 != Invert ? RangeZone.End : RangeZone.Start;
+                }
 
                 //synch this
                 if (touchArea == RangeZone.Start)
