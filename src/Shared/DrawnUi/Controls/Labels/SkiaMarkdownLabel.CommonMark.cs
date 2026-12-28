@@ -80,6 +80,7 @@ public partial class SkiaRichLabel : SkiaLabel
             }
             finally
             {
+                OnSpansBuilt();
             }
         }
     }

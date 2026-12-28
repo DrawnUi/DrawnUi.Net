@@ -115,14 +115,7 @@ public partial class DrawnUiElement
         UpdateFocusRing();
     });
 
-    private void OnA11yLiveRegion(ISkiaAccessibilityNode node) => Post(() =>
-    {
-        if (_peer == null)
-            return;
-
-        _peer.EnsureChildrenCached();
-        _peer.CachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, node))?.RaiseLiveRegionChanged();
-    });
+    private void OnA11yLiveRegion(ISkiaAccessibilityNode node) => Post(() => _peer?.NotifyLiveRegion(node));
 
     private bool HasKeyboard => FocusState != FocusState.Unfocused;
 

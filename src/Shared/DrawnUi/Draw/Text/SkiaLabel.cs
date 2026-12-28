@@ -4881,6 +4881,19 @@ namespace DrawnUi.Draw
         #region GESTURES
 
         /// <summary>
+        /// Enter, Space or a screen reader's activation: a label whose whole text is a link follows it, wherever the text
+        /// lies in the label's box. Any other label is tapped as every control.
+        /// </summary>
+        public override void OnAccessibilityActivated()
+        {
+            var texts = Spans.Where(span => !string.IsNullOrWhiteSpace(span.Text)).ToList();
+            if (texts.Count > 0 && texts.All(span => span.HasTapHandler))
+                OnSpanTapped(texts[0]);
+            else
+                base.OnAccessibilityActivated();
+        }
+
+        /// <summary>
         /// Return null if you wish not to consume
         /// </summary>
         /// <param name="span"></param>

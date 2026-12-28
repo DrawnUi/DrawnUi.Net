@@ -878,11 +878,26 @@ namespace DrawnUi.Views
 
         /// <summary>
         /// For the heads: where Tab starts among <paramref name="stops"/> while nothing has the focus. Before the first stop
-        /// (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away.
+        /// (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away. With
+        /// <paramref name="from"/>, a node in focus that is no stop any more (a button that disabled itself), from its place
+        /// in the page.
         /// </summary>
-        public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward)
+        public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward, ISkiaAccessibilityNode? from = null)
         {
             var list = stops.ToList();
+            if (from != null)
+            {
+                var order = IsInSnapshot(from) ? Snapshot : _focusOrder;
+                int Place(ISkiaAccessibilityNode? node) => Array.FindIndex(order, n => ReferenceEquals(n.Source, node));
+
+                var place = Place(from);
+                if (place >= 0)
+                {
+                    var before = list.FindLastIndex(stop => Place(stop) is var at && at >= 0 && at < place);
+                    return forward ? before : before + 1;
+                }
+            }
+
             if (_rowLost is { } row)
             {
                 bool Inside(ISkiaAccessibilityNode? node) => node != null && IsDescendantOrSelf(node, row.List);
@@ -938,7 +953,7 @@ namespace DrawnUi.Views
         /// <summary>
         /// The Tab stop after <paramref name="from"/> in reading order (<see cref="IsTabStop"/>, interactive nodes only),
         /// or the one before it for Shift+Tab. Null past either end: keyboard focus leaves the drawn nodes and the next
-        /// Tab starts over. From a node that is not a stop it starts at the first / last stop. The order the MAUI Windows
+        /// Tab starts over. From a node that is no stop it goes on from its place in the page. The order the MAUI Windows
         /// and WPF accessibility peers walk, for heads that have no such layer (MAUI Mac Catalyst).
         /// </summary>
         public ISkiaAccessibilityNode? NextTabStop(ISkiaAccessibilityNode? from, bool forward)
@@ -952,7 +967,7 @@ namespace DrawnUi.Views
 
             var current = from == null ? -1 : stops.IndexOf(from);
             if (current < 0)
-                current = TabStart(stops, forward);
+                current = TabStart(stops, forward, from);
             var next = forward ? current + 1 : current - 1;
             if ((KeyboardScope != null || ActiveModal != null) && stops.Count > 0)
                 next = (next + stops.Count) % stops.Count; // inside an open popup Tab goes round, it never leaves
@@ -1589,6 +1604,9 @@ namespace DrawnUi.Views
                 // rect (Tab reaches it and the scroll brings it into view, as browsers do)
                 if ((px.Width <= 0 || px.Height <= 0) && !ScrolledOut(control))
                     continue;
+                // in the part of a drawer that is slid away: not heard until the drawer opens (its header stays)
+                if (InClosedDrawer(control, px))
+                    continue;
                 _sortBuffer.Add((node, px));
             }
 
@@ -1792,8 +1810,8 @@ namespace DrawnUi.Views
         /// <summary>
         /// Page order (drawnui-cross, as DrawnUi.React and DrawnUi.Rust): the nodes of a scroll take the scroll's place
         /// among the others and are ordered inside it, so content scrolled above or below the viewport never lands
-        /// before a fixed header or after a footer. Outside scrolls: by top, a row (tops within half the smaller height)
-        /// read left to right. Inside a scroll: tree order, the order of its content, which also holds for the nodes
+        /// before a fixed header or after a footer. Outside scrolls: by top, a row (tops or middles within half the smaller
+        /// height) read left to right, a container before what it holds. Inside a scroll: tree order, the order of its content, which also holds for the nodes
         /// scrolled out of view that have no rect (the Tab order of browsers is the document order too).
         /// </summary>
         private void OrderLocked()
@@ -1819,16 +1837,15 @@ namespace DrawnUi.Views
 
             _topBuffer.Sort(TopComparer);
 
-            // reading order: nodes whose tops are within half the smaller height form one row, read left to right,
-            // so a row of vertically centered controls of different heights keeps its visual order
+            // reading order: nodes whose tops or middles are within half the smaller height form one row, read left to
+            // right, so a row of vertically centered controls of different heights keeps its visual order. A container
+            // is no measure for what it holds
             var rowStart = 0;
             for (int i = 1; i <= _topBuffer.Count; i++)
             {
                 if (i < _topBuffer.Count)
                 {
-                    var first = _topBuffer[rowStart].Rect;
-                    var next = _topBuffer[i].Rect;
-                    if (next.Top - first.Top < Math.Min(first.Height, next.Height) / 2)
+                    if (JoinsRow(rowStart, i))
                         continue;
                 }
 
@@ -1861,14 +1878,47 @@ namespace DrawnUi.Views
         private readonly Dictionary<SkiaScroll, List<(ISkiaAccessibilityNode Node, SKRect Rect)>> _groups = new();
         private readonly List<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)> _topBuffer = new();
 
+        // one row with every node already in it: beside the middle of a tall picture, a text is not in its title's row
+        private bool JoinsRow(int rowStart, int index)
+        {
+            var next = _topBuffer[index];
+            for (var i = rowStart; i < index; i++)
+            {
+                var member = _topBuffer[i];
+                if (IsDescendantOrSelf(next.Node, member.Node))
+                    continue;
+
+                var half = Math.Min(member.Rect.Height, next.Rect.Height) / 2;
+                if (next.Rect.Top - member.Rect.Top >= half && Math.Abs(next.Rect.MidY - member.Rect.MidY) >= half)
+                    return false;
+            }
+            return true;
+        }
+
         private static readonly Comparison<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)> TopComparer = (a, b) =>
         {
             var cmp = a.Rect.Top.CompareTo(b.Rect.Top);
-            return cmp != 0 ? cmp : a.Rect.Left.CompareTo(b.Rect.Left);
+            if (cmp == 0)
+                cmp = a.Rect.Left.CompareTo(b.Rect.Left);
+            return cmp != 0 ? cmp : Depth(a.Node).CompareTo(Depth(b.Node)); // a container before what it holds
         };
 
         private static readonly IComparer<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)> TopLeftComparer =
-            Comparer<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)>.Create((a, b) => a.Rect.Left.CompareTo(b.Rect.Left));
+            Comparer<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)>.Create((a, b) =>
+            {
+                var cmp = a.Rect.Left.CompareTo(b.Rect.Left);
+                if (cmp == 0)
+                    cmp = a.Rect.Top.CompareTo(b.Rect.Top);
+                return cmp != 0 ? cmp : Depth(a.Node).CompareTo(Depth(b.Node));
+            });
+
+        private static int Depth(ISkiaAccessibilityNode node)
+        {
+            var depth = 0;
+            for (var p = (node as SkiaControl)?.Parent as SkiaControl; p != null; p = p.Parent as SkiaControl)
+                depth++;
+            return depth;
+        }
 
         /// <summary>The outermost scroll around <paramref name="control"/> that is on screen, null when none is.</summary>
         private static SkiaScroll? OutermostDrawnScroll(SkiaControl? control)
@@ -1880,6 +1930,29 @@ namespace DrawnUi.Views
                     found = scroll;
             }
             return found;
+        }
+
+        /// <summary>
+        /// A control a <see cref="DrawnUi.Controls.SkiaDrawer"/> has slid out of the place it takes when open. The drawer moves as a whole,
+        /// so its open place is its own rect without its translation; a control scrolled out inside it counts by its scroll.
+        /// </summary>
+        private static bool InClosedDrawer(SkiaControl control, SKRect rect)
+        {
+            for (var p = control; p != null; p = p.Parent as SkiaControl)
+            {
+                if (rect.Width <= 0 || rect.Height <= 0)
+                    rect = p is SkiaScroll ? p.GetAccessibilityPixelRect() : rect;
+
+                if (p is not DrawnUi.Controls.SkiaDrawer drawer || drawer.TranslationX == 0 && drawer.TranslationY == 0)
+                    continue;
+
+                var open = drawer.GetAccessibilityPixelRect();
+                open.Offset((float)(-drawer.TranslationX * drawer.RenderingScale), (float)(-drawer.TranslationY * drawer.RenderingScale));
+                if (Math.Min(rect.Right, open.Right) - Math.Max(rect.Left, open.Left) <= 1
+                    || Math.Min(rect.Bottom, open.Bottom) - Math.Max(rect.Top, open.Top) <= 1)
+                    return true;
+            }
+            return false;
         }
 
         /// <summary>
