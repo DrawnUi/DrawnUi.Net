@@ -483,11 +483,10 @@ public partial class SkiaSprite : AnimatedFramesRenderer
             if (bitmap == null || bitmap == SpriteSheet || IsDisposed) return;
 
             var wasPlaying = IsPlaying;
-            SKBitmap kill = null;
+            var kill = SpriteSheet;
 
             if (wasPlaying)
             {
-                kill = SpriteSheet;
                 Stop();
             }
 

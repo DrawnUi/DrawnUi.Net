@@ -545,11 +545,10 @@ public class SkiaLottie : AnimatedFramesRenderer
             if (animation == null || animation == Animation || IsDisposed) return;
 
             var wasPlaying = IsPlaying;
-            Animation kill = null;
+            var kill = Animation;
 
             if (wasPlaying)
             {
-                kill = Animation;
                 Stop();
             }
 

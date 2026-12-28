@@ -173,11 +173,10 @@ public class SkiaGif : AnimatedFramesRenderer
             if (animation == null || animation == Animation || IsDisposed) return;
 
             var wasPlaying = IsPlaying;
-            GifAnimation kill = null;
+            var kill = Animation;
 
             if (wasPlaying)
             {
-                kill = Animation;
                 Stop();
             }
 
