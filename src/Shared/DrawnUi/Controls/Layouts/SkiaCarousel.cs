@@ -509,7 +509,7 @@ public class SkiaCarousel : SnappingLayout
                 foreach (var cell in visibleElements)
                 {
                     var view = ChildrenFactory.GetViewForIndex(cell.ControlIndex);
-                    if (IsTemplated)
+                    if (IsTemplated && view != null)
                         cellsToRelease.Add(view);
 
                     //Debug.Write($"[Carousel] {Tag} obtained cell for index {cell.ControlIndex}, visible {cell.IsVisible}");
@@ -534,6 +534,16 @@ public class SkiaCarousel : SnappingLayout
                     if (cell.IsVisible) //but handle gestures only for visible views
                     {
                         drawn++;
+
+                        if (cell.ControlIndex == SelectedIndex && _slideShown != SelectedIndex)
+                        {
+                            _slideShown = SelectedIndex;
+                            if (_accessibilityTurn) // focus goes to the new slide in this frame, not a second later
+                            {
+                                _accessibilityTurn = false;
+                                Superview?.AccessibilityManager.ForceRebuildOnNextFrame();
+                            }
+                        }
 
                         //used by gestures etc..
                         cell.Drawn.Set(view.DrawingRect.Left, view.DrawingRect.Top, view.DrawingRect.Right,
@@ -1767,6 +1777,53 @@ public class SkiaCarousel : SnappingLayout
             SelectedIndex = MaxIndex;
         }
     }
+
+    #region ACCESSIBILITY
+
+    // the selected slide, once it came on screen: until then keyboard and screen readers keep the one before
+    private int _slideShown = -1;
+
+    private bool _accessibilityTurn;
+
+    /// <summary>
+    /// Whether keyboard and screen readers stop inside this slide: only inside the current one. The neighbours that peek in
+    /// at the sides are reached by turning the carousel, so Tab always leaves it, also when it is looped.
+    /// </summary>
+    internal bool IsCurrentSlide(SkiaControl slide) =>
+        _slideShown < 0 || (IsTemplated ? slide.ContextIndex : Views.IndexOf(slide)) == _slideShown;
+
+    /// <summary>
+    /// The arrow keys along the carousel (Left / Right, Up / Down when <see cref="IsVertical"/>) turn it by one slide while
+    /// keyboard focus is inside it and the control in focus does not use them. Never with RespondsToGestures = false.
+    /// </summary>
+    public override bool OnAccessibilityKey(InputKey key) =>
+        key == (IsVertical ? InputKey.ArrowDown : InputKey.ArrowRight) ? AccessibilityPage(IsVertical, true, false)
+        : key == (IsVertical ? InputKey.ArrowUp : InputKey.ArrowLeft) && AccessibilityPage(IsVertical, false, false);
+
+    /// <summary>
+    /// Turns the carousel by one slide for the keyboard or a screen reader. False when it cannot turn that way;
+    /// <paramref name="probe"/> only answers that.
+    /// </summary>
+    internal bool AccessibilityPage(bool vertical, bool forward, bool probe)
+    {
+        if (vertical != IsVertical || MaxIndex < 1 || !IsLooped && (forward ? IsAtEnd : IsAtStart)
+            || !CanReceiveGesture(TouchActionResult.Panning))
+            return false;
+
+        if (!probe)
+        {
+            _accessibilityTurn = true;
+            if (forward)
+                GoNext();
+            else
+                GoPrev();
+            Update();
+        }
+
+        return true;
+    }
+
+    #endregion
 
     public virtual bool IsAtStart
     {

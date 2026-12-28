@@ -153,7 +153,25 @@ namespace DrawnUi.Views
         {
             for (var parent = (node as SkiaControl)?.Parent; parent is SkiaControl control; parent = control.Parent)
             {
-                if (control is SkiaScroll scroll && scroll.AccessibilityPage(vertical, forward, probe))
+                if (control is SkiaScroll scroll && scroll.AccessibilityPage(vertical, forward, probe)
+                    || control is DrawnUi.Controls.SkiaCarousel carousel && carousel.AccessibilityPage(vertical, forward, probe))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// The same for a reader that pages forward or back without a direction (TalkBack): the nearest scroll or carousel
+        /// above the node that can move, whichever way it goes.
+        /// </summary>
+        public static bool PageNearest(ISkiaAccessibilityNode? node, bool forward, bool probe = false)
+        {
+            for (var parent = (node as SkiaControl)?.Parent; parent is SkiaControl control; parent = control.Parent)
+            {
+                if (control is SkiaScroll scroll
+                    && (scroll.AccessibilityPage(true, forward, probe) || scroll.AccessibilityPage(false, forward, probe))
+                    || control is DrawnUi.Controls.SkiaCarousel carousel && carousel.AccessibilityPage(carousel.IsVertical, forward, probe))
                     return true;
             }
 
@@ -194,7 +212,22 @@ namespace DrawnUi.Views
                 return true;
             }
 
-            return node is SkiaControl focused && focused.Superview?.AccessibilityManager.MoveInGroup(focused, key) == true;
+            return node is SkiaControl focused
+                   && (focused.Superview?.AccessibilityManager.MoveInGroup(focused, key) == true || TurnCarousel(focused, key));
+        }
+
+        /// <summary>
+        /// Arrow keys that neither the control in focus nor its group use turn the carousel around it; focus then goes to the
+        /// first control of the slide that comes (<see cref="NextStopAfter"/>).
+        /// </summary>
+        private static bool TurnCarousel(SkiaControl focused, InputKey key)
+        {
+            for (var p = focused.Parent as SkiaControl; p != null; p = p.Parent as SkiaControl)
+            {
+                if (p is DrawnUi.Controls.SkiaCarousel carousel && carousel.OnAccessibilityKey(key))
+                    return true;
+            }
+            return false;
         }
 
         #region Arrow-key groups
@@ -397,7 +430,8 @@ namespace DrawnUi.Views
                 var modal = pair.Key;
                 any = true;
                 if (modal.IsDisposed || !modal.IsVisible || modal.Opacity <= 0 || IsHiddenByAncestor(modal)
-                    || !ReferenceEquals(modal.Superview?.AccessibilityManager, this) || !modal.WasInLastFrame())
+                    || !ReferenceEquals(modal.Superview?.AccessibilityManager, this) || !modal.WasInLastFrame()
+                    || InClosedDrawer(modal, modal.GetAccessibilityPixelRect())) // a sheet always flagged modal counts once it slides in
                     continue;
                 if (next == null || IsDrawnAbove(modal, next))
                     next = modal;
@@ -1039,7 +1073,7 @@ namespace DrawnUi.Views
                 return null;
             for (var child = control; child?.Parent is SkiaControl parent; child = parent)
             {
-                if (parent is SkiaLayout { IsTemplated: true } list)
+                if (parent is SkiaLayout { IsTemplated: true } list and not DrawnUi.Controls.SkiaCarousel) // Tab leaves a carousel after its current slide
                 {
                     cell = child;
                     return list;
@@ -1611,6 +1645,9 @@ namespace DrawnUi.Views
                 // in the part of a drawer that is slid away: not heard until the drawer opens (its header stays)
                 if (InClosedDrawer(control, px))
                     continue;
+                // on another slide than the current one (a neighbour peeking in at the side): reached by turning the carousel
+                if (InOtherSlide(control))
+                    continue;
                 _sortBuffer.Add((node, px));
             }
 
@@ -1667,7 +1704,8 @@ namespace DrawnUi.Views
             var reader = ReaderNode;
             if (reader != null && Array.FindIndex(snapshot, n => ReferenceEquals(n.Source, reader)) < 0)
             {
-                var next = Array.Find(snapshot, n => n.CanInteract || !string.IsNullOrEmpty(n.Label));
+                var next = Array.Find(snapshot, n => InSameCarousel(n.Source, reader) && (n.CanInteract || !string.IsNullOrEmpty(n.Label)))
+                           ?? Array.Find(snapshot, n => n.CanInteract || !string.IsNullOrEmpty(n.Label));
                 ReaderNode = next?.Source;
                 if (next != null)
                     ReaderRefocusRequested?.Invoke(next);
@@ -1680,13 +1718,17 @@ namespace DrawnUi.Views
         /// </summary>
         private ISkiaAccessibilityNode? NextStopAfter(AccessibilityNode[] before, ISkiaAccessibilityNode gone, AccessibilityNode[] now)
         {
-            var at = Array.FindIndex(before, n => ReferenceEquals(n.Source, gone));
-            if (at < 0)
-                return null;
-
             bool Usable(ISkiaAccessibilityNode? node) =>
                 node is { AccessibilityCanInteract: true } && IsTabStop(node)
                 && Array.FindIndex(now, n => ReferenceEquals(n.Source, node)) >= 0;
+
+            // its carousel turned: the first control of the slide that came
+            if (Array.Find(now, n => InSameCarousel(n.Source, gone) && Usable(n.Source))?.Source is { } onSlide)
+                return onSlide;
+
+            var at = Array.FindIndex(before, n => ReferenceEquals(n.Source, gone));
+            if (at < 0)
+                return null;
 
             for (var i = at + 1; i < before.Length; i++)
             {
@@ -1955,6 +1997,28 @@ namespace DrawnUi.Views
                 if (Math.Min(rect.Right, open.Right) - Math.Max(rect.Left, open.Left) <= 1
                     || Math.Min(rect.Bottom, open.Bottom) - Math.Max(rect.Top, open.Top) <= 1)
                     return true;
+            }
+            return false;
+        }
+
+        /// <summary>On a slide of a <see cref="DrawnUi.Controls.SkiaCarousel"/> that is not its current one.</summary>
+        private static bool InOtherSlide(SkiaControl control)
+        {
+            for (var slide = control; slide?.Parent is SkiaControl parent; slide = parent)
+            {
+                if (parent is DrawnUi.Controls.SkiaCarousel carousel && !carousel.IsCurrentSlide(slide))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary><paramref name="node"/> is inside the carousel nearest to <paramref name="other"/>.</summary>
+        private static bool InSameCarousel(ISkiaAccessibilityNode? node, ISkiaAccessibilityNode other)
+        {
+            for (var p = (other as SkiaControl)?.Parent as SkiaControl; p != null; p = p.Parent as SkiaControl)
+            {
+                if (p is DrawnUi.Controls.SkiaCarousel)
+                    return node != null && !ReferenceEquals(node, p) && IsDescendantOrSelf(node, p);
             }
             return false;
         }
