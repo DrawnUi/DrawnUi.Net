@@ -4,7 +4,7 @@ description: "DrawnUI scroll controls: fast scrolling with virtualization, infin
 
 # Scroll Controls
 
-DrawnUI provides powerful scrolling containers that offer high-performance scrolling with advanced features like virtualization, infinite scrolling, and pull-to-refresh. This article covers the scroll controls available in the framework.
+SkiaScroll moves content that is larger than the screen, from a short form to an endless feed that loads more items and refreshes when pulled. SkiaScrollLooped repeats its content without an end.
 
 ## SkiaScroll
 
@@ -338,25 +338,41 @@ var scrollLooped = new SkiaScrollLooped
     Orientation = ScrollOrientation.Horizontal,
     TrackIndexPosition = RelativePositionType.Center,
     WidthRequest = 400,
-    HeightRequest = 200
-};
-
-scrollLooped.IndexChanged += (s, index) => {
-    Console.WriteLine($"Current visible index: {index}");
-};
+    HeightRequest = 200,
+    Content = new SkiaRow
+    {
+        Children =
+        {
+            new SkiaLabel("Lucerne")
+            {
+                WidthRequest = 240
+            },
+            new SkiaLabel("Positano")
+            {
+                WidthRequest = 240
+            },
+            new SkiaLabel("Kawaguchi")
+            {
+                WidthRequest = 240
+            }
+        }
+    }
+}
+.Adapt(me => me.IndexChanged += (_, index) => Debug.WriteLine($"Center item {index}"));
 ```
 
 ## Advanced Usage
 
-### Creating a Card Carousel
+### Row of cards
+
+Cards follow each other without an end. When each card should stop in the middle, use [SkiaCarousel](carousels.md).
 
 ```xml
 <DrawUi:SkiaScrollLooped 
     x:Name="Carousel"
     Orientation="Horizontal"
     WidthRequest="400"
-    HeightRequest="300"
-    SnapToChildren="Center">
+    HeightRequest="300">
     
     <DrawUi:SkiaLayout Type="Row" Spacing="20" Padding="20,0">
         <!-- Card 1 -->
@@ -402,14 +418,13 @@ scrollLooped.IndexChanged += (s, index) => {
 </DrawUi:SkiaScrollLooped>
 ```
 
-### Infinite Image Gallery
+### Looped image gallery
 
 ```xml
 <DrawUi:SkiaScrollLooped 
     Orientation="Horizontal"
     WidthRequest="400"
-    HeightRequest="400"
-    SnapToChildren="Center">
+    HeightRequest="400">
     
     <DrawUi:SkiaLayout Type="Row">
         <DrawUi:SkiaImage Source="image1.jpg" WidthRequest="400" HeightRequest="400" />
