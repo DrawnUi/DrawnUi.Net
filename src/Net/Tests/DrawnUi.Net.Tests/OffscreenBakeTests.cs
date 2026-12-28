@@ -345,6 +345,57 @@ public class OffscreenBakeTests
     }
 }
 
+/// <summary>A background recording goes on while the canvas draws further frames.</summary>
+public class RecordingAcrossFramesTests
+{
+    private sealed class Slow : SkiaControl
+    {
+        public readonly ManualResetEventSlim Reached = new();
+        public readonly ManualResetEventSlim Go = new();
+        public int PaintedOnThread;
+
+        protected override void Paint(DrawingContext ctx)
+        {
+            PaintedOnThread = Environment.CurrentManagedThreadId;
+            Reached.Set();
+            Go.Wait(5000);
+            base.Paint(ctx);
+        }
+    }
+
+    [Fact]
+    public void EveryChildOfTheRecording_CountsAsDrawn()
+    {
+        using var host = new HeadlessCanvasHost(300, 300, scale: 1f, background: Colors.Black);
+        var first = new SkiaShape { BackgroundColor = Colors.Red, WidthRequest = 50, HeightRequest = 20 };
+        var slow = new Slow { WidthRequest = 50, HeightRequest = 20 };
+        var last = new SkiaShape { BackgroundColor = Colors.Red, WidthRequest = 50, HeightRequest = 20 };
+        host.Canvas.Content = new SkiaStack
+        {
+            UseCache = SkiaCacheType.ImageDoubleBuffered,
+            Children = { first, slow, last },
+        };
+
+        host.RenderFrame();
+        Assert.True(slow.Reached.Wait(5000));
+        Assert.NotEqual(Environment.CurrentManagedThreadId, slow.PaintedOnThread);
+        host.AdvanceFrames(5); // frames begin and end while the recording is half way
+        slow.Go.Set();
+
+        for (var i = 0; i < 200 && !last.WasInLastFrame(); i++)
+        {
+            Thread.Sleep(5);
+            host.RenderFrame();
+        }
+        host.AdvanceFrames(5);
+
+        Assert.True(last.WasInLastFrame());
+        Assert.True(slow.WasInLastFrame());
+        Assert.True(first.WasInLastFrame());
+        Assert.False(first.GetAccessibilityPixelRect().IsEmpty);
+    }
+}
+
 [CollectionDefinition("Multithreaded", DisableParallelization = true)]
 public class MultithreadedCollection
 {
