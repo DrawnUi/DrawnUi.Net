@@ -1024,9 +1024,9 @@ public class SkiaShell : SkiaLayer
         next.IsVisible = true;
 
         await Task.WhenAll(
-            next.TranslateToAsync(0, 0, (uint)TabsAnimationSpeed, Easing.SpringOut),
+            next.TranslateToAsync(0, 0, (uint)TabsAnimationSpeed, SkiaViewSwitcher.Custom),
             next.FadeToAsync(1, (uint)TabsAnimationSpeed, Easing.Linear),
-            previous.TranslateToAsync(-direction * width, 0, (uint)TabsAnimationSpeed, Easing.SpringOut));
+            previous.TranslateToAsync(-direction * width, 0, (uint)TabsAnimationSpeed, SkiaViewSwitcher.Custom));
 
         previous.IsVisible = false;
         previous.TranslationX = 0;

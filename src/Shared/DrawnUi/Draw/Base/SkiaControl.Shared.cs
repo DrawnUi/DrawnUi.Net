@@ -1195,7 +1195,8 @@ namespace DrawnUi.Draw
             {
                 if (!cancel.IsCancellationRequested)
                 {
-                    callback?.Invoke(value);
+                    // the end is exact whatever the easing's own rounding gives there
+                    callback?.Invoke(value >= 1 ? 1 : easing.Ease(value));
                 }
             };
 
@@ -1256,7 +1257,8 @@ namespace DrawnUi.Draw
                 await AnimateAsync(
                     (value) =>
                     {
-                        this.Opacity = startOpacity + (end - startOpacity) * value;
+                        // a spring easing goes past its end: opacity stays between 0 and 1
+                        this.Opacity = Math.Clamp(startOpacity + (end - startOpacity) * value, 0, 1);
                         //Debug.WriteLine($"[ANIM] Opacity: {this.Opacity}");
                     },
                     null,
