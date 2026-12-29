@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- what DrawnUi.Blazor.Xaml, DrawnUi.Wpf.Xaml and DrawnUi.WinUI.Xaml share: the runtime files, and the generator with its build file in the package -->
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>7c0b3a54-9d0e-4c55-9a7f-2f6d6b1f5e21</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>DrawnUi.Xaml</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)AddGestures.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Application.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Bindings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DynamicResources.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LiveValues.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MarkupExtensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PlainProperties.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ResourceExtensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Resources.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Triggers.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)VisualStates.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)XamlValue.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- built first, never referenced: it goes into the package as an analyzer -->
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\DrawnUi.Xaml.SourceGen.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" SetTargetFramework="TargetFramework=netstandard2.0" PrivateAssets="all" />
+    <None Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\bin\$(Configuration)\netstandard2.0\DrawnUi.Xaml.SourceGen.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\Maui\LICENSE.txt" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)build\DrawnUi.Xaml.targets" Pack="true" PackagePath="build" Visible="false" />
+    <None Include="$(MSBuildProjectDirectory)\build\$(MSBuildProjectName).targets" Pack="true" PackagePath="build" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\icon128.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

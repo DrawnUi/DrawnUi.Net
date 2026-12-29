@@ -1,19 +1,11 @@
 <Project>
   <!--
-    Import at the end of a DrawnUI project, then list the XAML files:
-      <DrawnXaml Include="Content\Screen.xaml" />
+    What the build of an app does with its <DrawnXaml Include="Content\Screen.xaml" /> files. A package imports it by itself, a project inside
+    this repository through DrawnUi.Xaml.Source.targets.
     A file outside the project folder takes the path it has in its own app through Link:
       <DrawnXaml Include="..\Client\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
-
-    DrawnXamlTarget, set in the project before the import, says what it draws with: Web (default), WinUI or Wpf.
-    A target is a project src\DrawnUi.Xaml.<target> that compiles the runtime files against that head's package.
+    DrawnXamlTarget says what it draws with: Web, WinUI or Wpf.
   -->
-  <PropertyGroup>
-    <DrawnXamlTarget Condition="'$(DrawnXamlTarget)' == ''">Web</DrawnXamlTarget>
-    <_DrawnXamlRuntime>$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml\DrawnUi.Xaml.csproj</_DrawnXamlRuntime>
-    <_DrawnXamlRuntime Condition="'$(DrawnXamlTarget)' != 'Web'">$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml.$(DrawnXamlTarget)\DrawnUi.Xaml.$(DrawnXamlTarget).csproj</_DrawnXamlRuntime>
-  </PropertyGroup>
-
   <PropertyGroup>
     <!-- x:Reference is resolved at build time, no runtime name scopes -->
     <DefineConstants>$(DefineConstants);_MAUIXAML_SG_NAMESCOPE_DISABLE</DefineConstants>
@@ -21,8 +13,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(_DrawnXamlRuntime)" />
-    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\DrawnUi.Xaml.SourceGen\DrawnUi.Xaml.SourceGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" />
     <!-- WinUI and WPF have their own Application, Window, Binding...: there a file that needs these types names the namespace itself -->
     <Using Include="DrawnUi.Xaml" Condition="'$(DrawnXamlTarget)' != 'WinUI' And '$(DrawnXamlTarget)' != 'Wpf'" />
   </ItemGroup>
@@ -45,8 +35,4 @@
     <AdditionalFiles Include="@(DrawnXaml)" Exclude="@(DrawnXaml->HasMetadata('Link'))" XamlPath="%(Identity)" GenKind="Xaml" />
     <AdditionalFiles Update="@(DrawnXaml)" Inflator="SourceGen" RelativePath="%(XamlPath)" TargetPath="%(XamlPath)" ManifestResourceName="$(AssemblyName).$([System.String]::Copy('%(XamlPath)').Replace('\','.').Replace('/','.'))" />
   </ItemGroup>
-
-  <Target Name="CheckDrawnXamlTarget" BeforeTargets="CollectPackageReferences;ResolveProjectReferences">
-    <Error Condition="!Exists('$(_DrawnXamlRuntime)')" Text="DrawnXamlTarget '$(DrawnXamlTarget)' is not known. Use Web, WinUI or Wpf." />
-  </Target>
 </Project>

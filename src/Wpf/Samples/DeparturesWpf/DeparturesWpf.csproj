@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -14,9 +14,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\Shared\Board.cs" Link="Shared\Board.cs" />
-    <DrawnXaml Include="..\Shared\App.xaml" Link="Shared\App.xaml" />
-    <DrawnXaml Include="..\Shared\BoardScreen.xaml" Link="Shared\BoardScreen.xaml" />
+    <Compile Include="..\..\..\Shared\Samples\Departures\Board.cs" Link="Shared\Board.cs" />
+    <DrawnXaml Include="..\..\..\Shared\Samples\Departures\App.xaml" Link="Shared\App.xaml" />
+    <DrawnXaml Include="..\..\..\Shared\Samples\Departures\BoardScreen.xaml" Link="Shared\BoardScreen.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -29,6 +29,6 @@
     <Content Include="fonts\OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <Import Project="..\..\build\DrawnUi.Xaml.targets" />
+  <Import Project="..\..\..\SharedXaml\build\DrawnUi.Xaml.Source.targets" />
 
 </Project>

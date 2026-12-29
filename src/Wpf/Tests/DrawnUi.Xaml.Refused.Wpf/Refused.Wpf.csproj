@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- must NOT build, as Blazor\Tests\DrawnUi.Xaml.Refused: the same native classes, for WPF -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <DrawnXamlTarget>Wpf</DrawnXamlTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="DrawnUi.Xaml" />
+    <Compile Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Refused\Native.xaml.cs" Link="Native.xaml.cs" />
+    <DrawnXaml Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Refused\Native.xaml" Link="Native.xaml" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\SharedXaml\build\DrawnUi.Xaml.Source.targets" />
+
+</Project>

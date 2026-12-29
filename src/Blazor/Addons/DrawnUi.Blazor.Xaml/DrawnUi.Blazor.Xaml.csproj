@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>MAUI XAML for DrawnUI.NET in Blazor WebAssembly</Title>
+        <PackageId>DrawnUi.Blazor.Xaml</PackageId>
+        <Description>Compiles .NET MAUI XAML with DrawnUI controls to C# while a Blazor WebAssembly app builds: same XAML files in your MAUI app and here</Description>
+        <PackageTags>blazor wasm xaml maui drawnui skia skiasharp draw source-generator</PackageTags>
+        <TargetFrameworks>net10.0</TargetFrameworks>
+        <!-- the .NET 11 SDK (packing uses it, see nugets/global.json) adds the .NET 11 target -->
+        <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0;net11.0</TargetFrameworks>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <!-- the generator looks its types up in this assembly, on every head -->
+        <AssemblyName>DrawnUi.Xaml</AssemblyName>
+        <RootNamespace>DrawnUi.Xaml</RootNamespace>
+        <PackageIcon>icon128.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.Wasm\DrawnUi.Blazor.Wasm.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedXaml\SharedXaml.projitems" Label="Shared" />
+
+</Project>

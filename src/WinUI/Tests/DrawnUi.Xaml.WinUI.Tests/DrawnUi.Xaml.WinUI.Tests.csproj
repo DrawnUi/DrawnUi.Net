@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- the checks of tests\DrawnUi.Xaml.Tests on the WinUI runtime -->
+  <!-- the checks of Blazor\Tests\DrawnUi.Xaml.Tests on the WinUI runtime -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
@@ -13,19 +13,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
-    <RestoreAdditionalProjectSources Condition="Exists('C:\Nugets')">C:\Nugets</RestoreAdditionalProjectSources>
     <DrawnXamlTarget>WinUI</DrawnXamlTarget>
   </PropertyGroup>
 
   <ItemGroup>
     <Using Include="DrawnUi.Xaml" />
-    <Compile Include="..\DrawnUi.Xaml.Tests\Program.cs" Link="Program.cs" />
-    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\App.xaml" Link="App.xaml" />
-    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Live.xaml" Link="Live.xaml" />
-    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
-    <DrawnXaml Include="..\DrawnUi.Xaml.Tests\Screen.xaml" Link="Screen.xaml" />
+    <Compile Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Tests\Program.cs" Link="Program.cs" />
+    <DrawnXaml Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Tests\App.xaml" Link="App.xaml" />
+    <DrawnXaml Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Tests\Live.xaml" Link="Live.xaml" />
+    <DrawnXaml Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Tests\Resources\Colors.xaml" Link="Resources\Colors.xaml" />
+    <DrawnXaml Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Tests\Screen.xaml" Link="Screen.xaml" />
   </ItemGroup>
 
-  <Import Project="..\..\build\DrawnUi.Xaml.targets" />
+  <Import Project="..\..\..\SharedXaml\build\DrawnUi.Xaml.Source.targets" />
 
 </Project>

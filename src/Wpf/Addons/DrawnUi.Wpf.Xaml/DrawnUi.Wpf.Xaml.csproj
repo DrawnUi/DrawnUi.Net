@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>MAUI XAML for DrawnUI.NET in WPF</Title>
+        <PackageId>DrawnUi.Wpf.Xaml</PackageId>
+        <Description>Compiles .NET MAUI XAML with DrawnUI controls to C# while a WPF app builds: same XAML files in your MAUI app and here</Description>
+        <PackageTags>wpf windows desktop xaml maui drawnui skia skiasharp draw source-generator</PackageTags>
+        <TargetFrameworks>net10.0-windows</TargetFrameworks>
+        <!-- the .NET 11 SDK (packing uses it, see nugets/global.json) adds the .NET 11 target -->
+        <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0-windows;net11.0-windows</TargetFrameworks>
+        <UseWPF>true</UseWPF>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <!-- the generator looks its types up in this assembly, on every head -->
+        <AssemblyName>DrawnUi.Xaml</AssemblyName>
+        <RootNamespace>DrawnUi.Xaml</RootNamespace>
+        <PackageIcon>icon128.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <DefineConstants>$(DefineConstants);DESKTOP;WPF</DefineConstants>
+        <!-- a DrawnUI object is a native element here: Application has its own Resources and Dispatcher -->
+        <NoWarn>$(NoWarn);CS0108</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Drawnui.Wpf\DrawnUi.Wpf.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedXaml\SharedXaml.projitems" Label="Shared" />
+
+</Project>
