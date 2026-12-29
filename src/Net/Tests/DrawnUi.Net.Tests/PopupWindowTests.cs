@@ -1,4 +1,4 @@
-﻿using DrawnUi.Draw;
+using DrawnUi.Draw;
 using DrawnUi.Models;
 using DrawnUi.Testing;
 using DrawnUi.Views;
@@ -103,6 +103,29 @@ public class PopupWindowTests
 
         Tap(host, 50, 300); // the next press works again
         Assert.Equal(new[] { "background" }, tapped);
+    }
+
+    [Theory]
+    [InlineData(AppoMobi.Gestures.PointerDeviceType.Mouse, 1)] // a right click elsewhere: the next menu opens there
+    [InlineData(AppoMobi.Gestures.PointerDeviceType.Touch, 0)] // a finger held down only closes the open one
+    public void ContextMenuRequestOfThePressThatClosedAMenu(AppoMobi.Gestures.PointerDeviceType device, int expected)
+    {
+        using var host = Scene(out _, out var tapped);
+        var requests = 0;
+        ((SkiaControl)host.Canvas.Content).ContextMenu = (_, _) =>
+        {
+            requests++;
+            return true;
+        };
+        var id = host.Canvas.OpenPopupWindow(Menu(new List<string>(), "A", "B"), new SKPoint(150, 150));
+        host.AdvanceFrames(3);
+
+        Tap(host, 50, 300);
+        host.Canvas.HandleDesktopContextMenu(50, 300, W, H, device);
+
+        Assert.False(host.Canvas.IsPopupWindowOpen(id));
+        Assert.Equal(expected, requests);
+        Assert.Empty(tapped);
     }
 
     [Fact]
