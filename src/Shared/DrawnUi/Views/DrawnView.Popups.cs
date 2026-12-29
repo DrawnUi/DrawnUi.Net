@@ -37,7 +37,7 @@ namespace DrawnUi.Views
             {
                 // back to the control it opens from (a menu title, a button); opened at a point (a context menu): to
                 // where the keyboard was, unless that is inside a popup closing now (Left / Right in a menu bar)
-                popup.ReturnFocus = anchor.Control
+                popup.ReturnFocus = NodeOf(anchor.Control)
                                     ?? (KeyboardFocusNode is SkiaControl keyboard && !_popupLayer.Contains(keyboard) ? keyboard : null);
                 AccessibilityManager.RequestFocusInside(content);
             }
@@ -53,6 +53,15 @@ namespace DrawnUi.Views
 
             Update();
             return popup.Id;
+        }
+
+        // the control itself, or the one it is a part of (the frame of a picker), which the keyboard can go back to
+        private static SkiaControl NodeOf(SkiaControl control)
+        {
+            var node = control;
+            while (node != null && !node.IsAccessibilityElement)
+                node = node.Parent as SkiaControl;
+            return node ?? control;
         }
 
         /// <summary>Closes the popup window (nothing when it is closed already).</summary>

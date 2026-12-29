@@ -582,6 +582,9 @@ public partial class SkiaLayout
         public bool IsSingleItemRemeasurement { get; set; }
         public int? SingleItemIndex { get; set; }
         public int? EndMeasuringAt { get; set; }
+
+        /// <summary>Called when an insert pass has measured and staged all its rows.</summary>
+        internal Action Completed { get; set; }
     }
 
     /// <summary>
@@ -635,6 +638,23 @@ public partial class SkiaLayout
     private const int DIRECT_SHIFT_THRESHOLD = 1000;
     private readonly Dictionary<int, int> _indexOffsets = new();
     private readonly HashSet<int> _removedIndices = new();
+
+    /// <summary>
+    /// Local indexes of rows inserted among the measured ones or given another item, not measured yet
+    /// (<see cref="MeasuringStrategy.MeasureVisible"/> lists). Render thread only.
+    /// </summary>
+    private readonly SortedSet<int> _rowsToMeasure = new();
+    private long _rowsToMeasureStamp;
+    private RowsPass _rowsPass;
+
+    /// <summary>A background pass measuring a run of <see cref="_rowsToMeasure"/>.</summary>
+    private sealed class RowsPass
+    {
+        public int Epoch;
+        public int Start;
+        public int Count;
+        public volatile bool Done; // every row of the run was measured and staged
+    }
 
     /// <summary>
     /// Information about a measured item for sliding window management
@@ -1934,12 +1954,21 @@ public partial class SkiaLayout
         lock (_structureChangesLock)
         {
             // no changes first: GetStackStructure makes a new empty structure when there is none, every frame
-            if (_pendingStructureChanges.Count == 0 || GetStackStructure() == null)
-                return;
+            if (_pendingStructureChanges.Count > 0)
+            {
+                if (GetStackStructure() == null)
+                    return;
 
-            // Copy and clear in one atomic operation
-            changesToProcess = new List<StructureChange>(_pendingStructureChanges);
-            _pendingStructureChanges.Clear();
+                // Copy and clear in one atomic operation
+                changesToProcess = new List<StructureChange>(_pendingStructureChanges);
+                _pendingStructureChanges.Clear();
+            }
+        }
+
+        if (changesToProcess == null)
+        {
+            MeasureWaitingRows();
+            return;
         }
 
         // Process all changes outside the lock for maximum performance
@@ -2044,8 +2073,119 @@ public partial class SkiaLayout
         }
 
         SyncAdapterToLastChange();
+        MeasureWaitingRows();
 
         //Debug.WriteLine($"[StackStructure] Applied {changesToProcess.Count} structure changes. Measured: {MeasuredItemsPercentage:P1}");
+    }
+
+    /// <summary>
+    /// Rows [<paramref name="start"/>, <paramref name="start"/> + <paramref name="count"/>) among the measured ones show
+    /// new items: they are measured in the background and then take their place in the structure.
+    /// </summary>
+    private void AddRowsToMeasure(int start, int count)
+    {
+        if (_rowsToMeasureStamp != MeasureStamp)
+        {
+            _rowsToMeasure.Clear();
+            _rowsToMeasureStamp = MeasureStamp;
+        }
+
+        for (var i = start; i < start + count; i++)
+        {
+            _measuredItems.TryRemove(i, out _);
+            _rowsToMeasure.Add(i);
+        }
+
+        _rowsPass = null; // a pass that ended measured the rows as they were
+    }
+
+    /// <summary>
+    /// A change at local index <paramref name="from"/> or after it moves the rows while a head insert is measured, which
+    /// drops the measured block: the block is measured again, or, when the change is inside it, its rows wait for their
+    /// measure with the others. Called before that change is applied.
+    /// </summary>
+    private void KeepHeadInsert(int from)
+    {
+        if (!HeadInsertInFlight || _headInsertItems == null)
+            return;
+
+        _pendingHeadInsert = null;
+        _headInsertAgain = from >= _headInsertItems.Count;
+        if (!_headInsertAgain)
+        {
+            AddRowsToMeasure(0, _headInsertItems.Count);
+            _headInsertItems = null;
+        }
+    }
+
+    /// <summary>Items were inserted (offset above 0) or removed before local index <paramref name="startIndex"/>.</summary>
+    private void ShiftRowsToMeasure(int startIndex, int offset)
+    {
+        if (_rowsToMeasure.Count == 0)
+            return;
+
+        var shifted = _rowsToMeasure.Where(i => i < Math.Min(startIndex, startIndex + offset)).ToList();
+        shifted.AddRange(_rowsToMeasure.Where(i => i >= startIndex).Select(i => i + offset));
+        _rowsToMeasure.Clear();
+        _rowsToMeasure.UnionWith(shifted);
+    }
+
+    /// <summary>
+    /// Starts the background pass for the first run of rows waiting for a measure, one run at a time: every row above
+    /// it has its place then, so its own place is known. Called on the render thread when no change is staged.
+    /// </summary>
+    private void MeasureWaitingRows()
+    {
+        if (_headInsertAgain && !_headInsertMeasuring && !HeadRemoveInFlight)
+        {
+            _headInsertAgain = false;
+            if (_headInsertStamp == MeasureStamp && StackStructure != null)
+                StartHeadInsertMeasurement(_headInsertItems, _headInsertItems.Count, MeasureStamp);
+        }
+
+        if (_rowsToMeasure.Count == 0 || HeadInsertInFlight || HeadRemoveInFlight)
+            return;
+
+        if (_rowsToMeasureStamp != MeasureStamp || StackStructure == null)
+        {
+            _rowsToMeasure.Clear(); // the whole list was measured again
+            return;
+        }
+
+        if (_isBackgroundMeasuring && _rowsPass != null && _rowsPass.Epoch == _itemsShiftEpoch)
+            return;
+
+        lock (_structureChangesLock)
+        {
+            if (_pendingStructureChanges.Count > 0)
+                return;
+        }
+
+        if (_rowsPass is { Done: true } done && done.Epoch == _itemsShiftEpoch)
+            _rowsToMeasure.RemoveWhere(i => i >= done.Start && i < done.Start + done.Count);
+
+        _rowsPass = null;
+        _rowsToMeasure.RemoveWhere(i => i > LastMeasuredIndexLocal); // the pass for the rest of the list takes them
+        if (_rowsToMeasure.Count == 0)
+            return;
+
+        var start = _rowsToMeasure.Min;
+        var count = 1;
+        while (_rowsToMeasure.Contains(start + count))
+            count++;
+
+        CancelBackgroundMeasurement(); // goes on after this one, from the next draw
+        var pass = new RowsPass { Epoch = _itemsShiftEpoch, Start = start, Count = count };
+        _rowsPass = pass;
+        StartBackgroundMeasurement(new SKRect(0, 0, _lastMeasuredForWidth, _lastMeasuredForHeight), RenderingScale, start,
+            new BackgroundMeasurementContext
+            {
+                InsertAtIndex = start,
+                InsertCount = count,
+                StartMeasuringFrom = start,
+                EndMeasuringAt = start + count - 1,
+                Completed = () => pass.Done = true
+            });
     }
 
     /// <summary>The newest collection change staged and its source, written under <see cref="_structureChangesLock"/>.</summary>
@@ -2124,8 +2264,10 @@ public partial class SkiaLayout
                         }
                         else
                         {
-                            InsertRowsAtPosition(allRows, change.InsertAtIndex.Value);
+                            InsertRowsAtPosition(allRows);
                         }
+
+                        OnStructureChanged();
                     }
                     else
                     {
@@ -2344,99 +2486,58 @@ public partial class SkiaLayout
     }
 
     /// <summary>
-    /// Inserts rows at a specific position in the StackStructure
+    /// Puts measured rows at their indexes: they replace the cells that had these indexes (rows given another item),
+    /// and the rows after them move by the difference. Indexes were already shifted when the change was applied.
     /// </summary>
-    private void InsertRowsAtPosition(List<List<ControlInStack>> newRows, int insertAtIndex)
+    private void InsertRowsAtPosition(List<List<ControlInStack>> newRows)
     {
-        // For now, we'll use a simplified approach since DynamicGrid doesn't have direct insert
-        // We'll rebuild the structure with the new rows inserted at the correct position
-
-        var existingCells = StackStructure.GetChildren().ToList();
-        var allCells = new List<ControlInStack>();
-
-        // Add cells before insert position
-        allCells.AddRange(existingCells.Where(c => c.ControlIndex < insertAtIndex));
-
-        // Add new cells
-        foreach (var row in newRows)
+        lock (LockMeasure)
         {
-            allCells.AddRange(row);
-        }
+            var newCells = newRows.SelectMany(row => row).OrderBy(c => c.ControlIndex).ToList();
+            var first = newCells[0].ControlIndex;
+            var last = newCells[^1].ControlIndex;
+            var horizontal = Type == LayoutType.Row;
 
-        // Add cells after insert position (with shifted indices)
-        var cellsAfter = existingCells.Where(c => c.ControlIndex >= insertAtIndex).ToList();
-        foreach (var cell in cellsAfter)
-        {
-            cell.ControlIndex += newRows.SelectMany(r => r).Count(); // Shift indices
-        }
+            var cells = StackStructure.GetChildren()
+                .Where(c => c != null && c.ControlIndex >= 0 && (c.ControlIndex < first || c.ControlIndex > last))
+                .OrderBy(c => c.ControlIndex).ToList();
 
-        allCells.AddRange(cellsAfter);
-
-        // Rebuild structure with all cells
-        var rebuiltRows = new List<List<ControlInStack>>();
-        var columnsCount = (Split > 0) ? Split : 1;
-        var currentRow = new List<ControlInStack>(columnsCount);
-        var orderedCells = allCells.OrderBy(c => c.ControlIndex).ToList();
-
-        for (int i = 0; i < orderedCells.Count; i++)
-        {
-            var cell = orderedCells[i];
-            currentRow.Add(cell);
-
-            // Check if this is the last item and we should apply DynamicColumns logic
-            bool isLastItem = (i == orderedCells.Count - 1);
-            bool shouldCompleteRow = currentRow.Count >= columnsCount;
-
-            // Apply DynamicColumns logic: if this is the last item and we have fewer items than columnsCount,
-            // complete the row even if it's not full (when DynamicColumns = true)
-            if (DynamicColumns && isLastItem && currentRow.Count < columnsCount)
+            var next = cells.Find(c => c.ControlIndex > last);
+            if (next != null)
             {
-                shouldCompleteRow = true;
+                var end = newCells.Max(c => horizontal
+                    ? c.Area.Left + c.Measured.Pixels.Width
+                    : c.Area.Top + c.Measured.Pixels.Height) + (float)(Spacing * RenderingScale);
+                var delta = end - (horizontal ? next.Area.Left : next.Area.Top);
+
+                if (Math.Abs(delta) > 0.1f)
+                {
+                    var dx = horizontal ? delta : 0f;
+                    var dy = horizontal ? 0f : delta;
+
+                    // the structure and the measured items can hold distinct instances: each one once
+                    var followers = new HashSet<ControlInStack>(cells.Where(c => c.ControlIndex > last));
+                    foreach (var kvp in _measuredItems)
+                    {
+                        // the next batch of the same run is measured where it belongs already
+                        if (kvp.Key > last && kvp.Value?.Cell != null && !_rowsToMeasure.Contains(kvp.Key))
+                            followers.Add(kvp.Value.Cell);
+                    }
+
+                    foreach (var cell in followers)
+                    {
+                        cell.Area = new SKRect(cell.Area.Left + dx, cell.Area.Top + dy,
+                            cell.Area.Right + dx, cell.Area.Bottom + dy);
+                        cell.Destination = new SKRect(cell.Destination.Left + dx, cell.Destination.Top + dy,
+                            cell.Destination.Right + dx, cell.Destination.Bottom + dy);
+                    }
+                }
             }
 
-            if (shouldCompleteRow)
-            {
-                rebuiltRows.Add(currentRow);
-                currentRow = new List<ControlInStack>(columnsCount);
-            }
+            cells.AddRange(newCells);
+            cells.Sort((a, b) => a.ControlIndex.CompareTo(b.ControlIndex));
+            RebuildStructureFromCells(cells);
         }
-
-        // Add incomplete row if it has items (fallback for non-DynamicColumns case)
-        if (currentRow.Count > 0)
-        {
-            rebuiltRows.Add(currentRow);
-        }
-
-        // Replace the entire structure
-        StackStructure = new LayoutStructure(rebuiltRows);
-
-        //Debug.WriteLine($"[StackStructure] Rebuilt with {newRows.Count} rows inserted at index {insertAtIndex}");
-    }
-
-    /// <summary>
-    /// Triggers insert-aware background measurement for new items
-    /// </summary>
-    private void TriggerInsertAwareBackgroundMeasurement(int insertAtIndex, int insertCount)
-    {
-        if (!IsTemplated || EffectiveItemsSource == null)
-            return;
-
-        // Create context for insert operation
-        var context = new BackgroundMeasurementContext
-        {
-            InsertAtIndex = insertAtIndex,
-            InsertCount = insertCount,
-            StartMeasuringFrom = insertAtIndex
-        };
-
-        // Get current constraints from last measurement
-        var constraints = new SKRect(0, 0, _lastMeasuredForWidth, _lastMeasuredForHeight);
-        var scale = RenderingScale;
-
-        // Start background measurement with insert context
-        StartBackgroundMeasurement(constraints, scale, insertAtIndex, context);
-
-        //Debug.WriteLine($"[StackStructure] Started insert-aware background measurement for {insertCount} items at index {insertAtIndex}");
     }
 
     /// <summary>
@@ -2517,10 +2618,8 @@ public partial class SkiaLayout
                     // Insert in middle of measured items - shift existing measurements
                     ShiftMeasurementIndices(change.StartIndex, change.Count);
 
-                    // Trigger insert-aware background measurement for new items
-                    TriggerInsertAwareBackgroundMeasurement(change.StartIndex, change.Count);
-
-                    //Debug.WriteLine($"[StackStructure] MeasureVisible: Shifted measurements and triggered insert-aware background measurement");
+                    // the new rows are measured in the background, then the rows after them move
+                    AddRowsToMeasure(change.StartIndex, change.Count);
                 }
                 else
                 {
@@ -2745,6 +2844,9 @@ public partial class SkiaLayout
 
     private HeadInsertRebase _pendingHeadInsert;
     private volatile bool _headInsertMeasuring;
+    private List<object> _headInsertItems; // of the head insert in flight
+    private long _headInsertStamp;
+    private bool _headInsertAgain; // another change dropped its measure
 
     /// <summary>
     /// A measured head-insert block or a head-remove trim is ready and must be committed by
@@ -2756,7 +2858,7 @@ public partial class SkiaLayout
     /// True while a head insert is measuring or waiting for commit: tail background
     /// measurement must not run concurrently (it would integrate stale positions).
     /// </summary>
-    public bool HeadInsertInFlight => _headInsertMeasuring || _pendingHeadInsert != null;
+    public bool HeadInsertInFlight => _headInsertMeasuring || _pendingHeadInsert != null || _headInsertAgain;
 
     /// <summary>
     /// True while ANY collection structure change is staged, measuring or waiting for its
@@ -2795,6 +2897,8 @@ public partial class SkiaLayout
         var epoch = _itemsShiftEpoch; // captured AFTER the head shift; another shift invalidates us
 
         _headInsertMeasuring = true;
+        _headInsertItems = items;
+        _headInsertStamp = stamp;
 
         Debug.WriteLine(
             $"[SkiaLayout] Head insert measuring {count} items, constraints {constraints.Width:0.0}x{constraints.Height:0.0}px scale {scale:0.00}");
@@ -3194,7 +3298,9 @@ public partial class SkiaLayout
 
             // nothing exists after the removed tail so no indices shift, but in-flight
             // background batches may still target the removed range — invalidate them
+            KeepHeadInsert(change.StartIndex);
             _itemsShiftEpoch++;
+            _rowsToMeasure.RemoveWhere(i => i >= change.StartIndex);
 
             if (LastMeasuredIndexLocal >= change.StartIndex)
             {
@@ -3504,6 +3610,25 @@ public partial class SkiaLayout
             return;
         }
 
+        // The same number of items: every row keeps its place and shows its new item, then takes the new item's size.
+        if (MeasureItemsStrategy == MeasuringStrategy.MeasureVisible && removeCount == change.Count)
+        {
+            var measured = Math.Min(change.Count, LastMeasuredIndexLocal + 1 - change.StartIndex);
+            if (measured > 0)
+            {
+                if (HeadInsertInFlight && change.StartIndex < _headInsertItems?.Count)
+                {
+                    KeepHeadInsert(change.StartIndex); // the block is measured with the item it had
+                    _itemsShiftEpoch++;
+                }
+
+                AddRowsToMeasure(change.StartIndex, measured);
+            }
+
+            OnStructureChanged();
+            return;
+        }
+
         // Partial Replace: Split into Remove + Add in same frame.
         // Remove uses OldCount (entries actually present), Add uses Count (new items).
         // A range Replace that shrinks the collection has OldCount > Count; reusing Count for the
@@ -3555,6 +3680,13 @@ public partial class SkiaLayout
     {
         //Debug.WriteLine($"[StackStructure] Moving item from index {change.StartIndex} to {change.TargetIndex}");
 
+        // a row still waiting for its measure takes the wait along: the moved range is measured with it
+        if (_rowsToMeasure.Count > 0 && _rowsToMeasureStamp == MeasureStamp)
+        {
+            var first = Math.Min(change.StartIndex, change.TargetIndex);
+            AddRowsToMeasure(first, Math.Max(change.StartIndex, change.TargetIndex) + Math.Max(1, change.Count) - first);
+        }
+
         OnStructureChanged();
     }
 
@@ -3570,6 +3702,9 @@ public partial class SkiaLayout
         _measuredItems.Clear();
         _indexOffsets.Clear();
         _removedIndices.Clear();
+        _rowsToMeasure.Clear();
+        _headInsertAgain = false;
+        _headInsertItems = null;
         LastMeasuredIndexLocal = -1;
         FirstMeasuredIndexLocal = -1;
         ChildrenFactory.TemplatesInvalidated = true;
@@ -3598,6 +3733,9 @@ public partial class SkiaLayout
         _measuredItems.Clear();
         _indexOffsets.Clear();
         _removedIndices.Clear();
+        _rowsToMeasure.Clear();
+        _headInsertAgain = false;
+        _headInsertItems = null;
         LastMeasuredIndexLocal = -1;
         FirstMeasuredIndexLocal = -1;
         _itemsShiftEpoch++; // drop any in-flight background measurement batches from the old window
@@ -3837,10 +3975,13 @@ public partial class SkiaLayout
     /// </summary>
     private void ShiftMeasurementIndices(int startIndex, int offset)
     {
+        KeepHeadInsert(Math.Min(startIndex, startIndex + offset));
+
         // Invalidate any in-flight background measurement batch: it was measured against
         // pre-shift indices/positions and would corrupt the structure if integrated late
         // (cancellation is cooperative, a straggler batch can still try to land).
         _itemsShiftEpoch++;
+        ShiftRowsToMeasure(startIndex, offset);
 
         // ONE walk of the concurrent dictionary: snapshot affected entries here and hand them to the
         // shifter. Separate `.Keys.Count(...)` + LINQ `Where/OrderBy/ToList` walks measured 41+7ms
@@ -4265,8 +4406,16 @@ public partial class SkiaLayout
         }
 
         var totalItems = itemsSource.Count;
+        var batchSize = BackgroundMeasurementBatchSize;
+        if (context?.IsInsertOperation == true)
+        {
+            totalItems = Math.Min(totalItems, startIndex + context.InsertCount ?? totalItems);
+            if (Split > 1)
+                batchSize = (batchSize + Split - 1) / Split * Split; // whole rows: the rows after them move
+        }
+
         var currentBatchStart = startIndex;
-        var maxIterations = Math.Max(1, (totalItems / BackgroundMeasurementBatchSize) + 10); // Safety limit
+        var maxIterations = Math.Max(1, (totalItems / batchSize) + 10); // Safety limit
         var iterationCount = 0;
 
         //Debug.WriteLine($"[MeasureVisible] Starting measurement from {startIndex} of {totalItems} total items");
@@ -4304,7 +4453,7 @@ public partial class SkiaLayout
             }
 
             iterationCount++;
-            var batchEnd = Math.Min(currentBatchStart + BackgroundMeasurementBatchSize, totalItems);
+            var batchEnd = Math.Min(currentBatchStart + batchSize, totalItems);
             var itemsToMeasure = batchEnd - currentBatchStart;
 
             // Safety check to prevent infinite loops
@@ -4395,6 +4544,9 @@ public partial class SkiaLayout
         }
 
         //Debug.WriteLine($"[MeasureVisible] Completed background measurement up to index {_backgroundMeasurementProgress}");
+
+        if (currentBatchStart >= totalItems && !cancellationToken.IsCancellationRequested)
+            context?.Completed?.Invoke();
 
         Repaint();
     }

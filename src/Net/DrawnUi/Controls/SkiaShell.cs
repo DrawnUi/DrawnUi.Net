@@ -115,6 +115,7 @@ public class SkiaShell : SkiaLayer
         public ShellArguments Arguments;
         public SkiaControl Host;
         public SkiaControl View;
+        public ISkiaAccessibilityNode OpenedFrom; // what had the keyboard when the page opened, gets it back on Back
     }
 
     private sealed class Overlay
@@ -614,7 +615,14 @@ public class SkiaShell : SkiaLayer
             var view = BuildRoute(name, args);
             var stack = Stack;
             var host = BuildPageHost(name, view, stack.Count == 0);
-            stack.Add(new PageEntry { Route = route, Arguments = args, Host = host, View = view });
+            stack.Add(new PageEntry
+            {
+                Route = route,
+                Arguments = args,
+                Host = host,
+                View = view,
+                OpenedFrom = Superview?.KeyboardFocusNode ?? Superview?.AccessibilityManager.FocusedNode,
+            });
 
             host.ZIndex = stack.Count;
             SendAppearing(view);
@@ -651,6 +659,7 @@ public class SkiaShell : SkiaLayer
             return false;
 
         _navigating = true;
+        var focus = Superview?.HasKeyboardIn(entry.Host) == true ? entry.OpenedFrom : null;
         try
         {
             SendDisappearing(entry.View);
@@ -658,6 +667,8 @@ public class SkiaShell : SkiaLayer
             if (animated)
                 await entry.Host.TranslateToAsync(CanvasWidthPoints(), 0, (uint)PagesAnimationSpeed, Easing.CubicIn);
 
+            if (focus != null)
+                Superview?.AccessibilityManager.RequestFocusReturn(focus);
             _tabContainers[_selectedTab].RemoveSubView(entry.Host);
             stack.Remove(entry);
             OnLayersChanged(entry.View); // before Dispose: a disposed view is not notified
@@ -731,6 +742,8 @@ public class SkiaShell : SkiaLayer
         // They are never shown on the way either: no appeared / disappeared for pages passed through.
         var hold = _holdLayers;
         _holdLayers = true;
+        if (Stack.Count > 1 && Superview?.HasKeyboardIn(Stack[^1].Host) == true)
+            Stack[^1].OpenedFrom = Stack[0].OpenedFrom; // back to what opened the first page, not to a page passed through
         try
         {
             while (Stack.Count > 1)
