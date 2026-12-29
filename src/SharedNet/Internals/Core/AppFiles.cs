@@ -8,7 +8,7 @@ internal static class AppFiles
     /// Contents/Resources inside it on a Mac, where the program lies in another folder.
     /// </summary>
     public static string Directory { get; } =
-#if DRAWNUI_IOS
+#if DRAWNUI_IOS || DRAWNUI_MACOS
         Foundation.NSBundle.MainBundle.ResourcePath;
 #else
         AppContext.BaseDirectory;
