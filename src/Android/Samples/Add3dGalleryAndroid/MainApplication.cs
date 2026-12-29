@@ -4,7 +4,7 @@ using Android.Runtime;
 namespace Add3dGallery;
 
 /// <summary>Startup: the font aliases the shared pages ask for.</summary>
-[Android.App.Application(Label = "DrawnUI 3D", Icon = "@mipmap/appicon", Theme = "@style/GalleryTheme", AllowBackup = true, SupportsRtl = true)]
+[Android.App.Application(Label = "3D .NET", Icon = "@mipmap/appicon", Theme = "@style/GalleryTheme", AllowBackup = true, SupportsRtl = true)]
 public class MainApplication : Android.App.Application
 {
     public MainApplication(IntPtr handle, JniHandleOwnership ownership) : base(handle, ownership)

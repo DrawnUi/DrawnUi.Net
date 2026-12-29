@@ -22,7 +22,7 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         var view = new DrawnUiView(); // first: it initializes DrawnUI
         view.Canvas.BackgroundColor = Theme.Header;
 
-        var root = new GalleryRoot("Add3D addon to DrawnUI.NET for iOS", "src/iOS/Samples/Add3dGalleryIos");
+        var root = new GalleryRoot("DrawnUI.NET for iOS", "src/iOS/Samples/Add3dGalleryIos");
         view.Content = root;
         view.SafeAreaChanged += (_, _) =>
             root.Padding = new Thickness(Super.Screen.LeftInset, Super.Screen.TopInset, Super.Screen.RightInset, Super.Screen.BottomInset);
