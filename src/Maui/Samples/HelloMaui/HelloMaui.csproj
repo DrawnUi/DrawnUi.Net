@@ -5,7 +5,7 @@
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
         <ApplicationId>com.drawnui.hellomaui</ApplicationId>
-        <ApplicationTitle>DrawnUI for MAUI</ApplicationTitle>
+        <ApplicationTitle>DrawnUI MAUI</ApplicationTitle>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1</ApplicationVersion>
 

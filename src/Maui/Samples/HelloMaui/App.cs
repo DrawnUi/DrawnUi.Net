@@ -25,7 +25,7 @@ public class App : Application
     /// <inheritdoc/>
     protected override Window CreateWindow(IActivationState activationState)
     {
-        var window = new Window(new HelloShell()) { Title = "DrawnUI for MAUI" };
+        var window = new Window(new HelloShell()) { Title = Hello.HelloHead.Title };
         // a hidden window gets no frames: the Pong page pauses its game
         window.Stopped += (_, _) => Hello.HelloHead.SetMinimized(true);
         window.Resumed += (_, _) => Hello.HelloHead.SetMinimized(false);
