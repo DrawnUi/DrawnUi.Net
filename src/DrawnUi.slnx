@@ -47,13 +47,11 @@
     <Project Path="MacCatalyst/DrawnUi.MacCatalyst/DrawnUi.MacCatalyst.csproj" />
     <Project Path="MacCatalyst/Addons/DrawnUi.MacCatalyst.Game/DrawnUi.MacCatalyst.Game.csproj" />
     <Project Path="MacCatalyst/Addons/DrawnUi.MacCatalyst.Add3d/DrawnUi.MacCatalyst.Add3d.csproj" />
-    <Project Path="MacOS/DrawnUi.MacOS/DrawnUi.MacOS.csproj" />
-    <Project Path="MacOS/Addons/DrawnUi.MacOS.Game/DrawnUi.MacOS.Game.csproj" />
-    <Project Path="MacOS/Addons/DrawnUi.MacOS.Add3d/DrawnUi.MacOS.Add3d.csproj" />
   </Folder>
   <Folder Name="/Lib/MacOS/">
     <Project Path="MacOS/DrawnUi.MacOS/DrawnUi.MacOS.csproj" />
     <Project Path="MacOS/Addons/DrawnUi.MacOS.Game/DrawnUi.MacOS.Game.csproj" />
+    <Project Path="MacOS/Addons/DrawnUi.MacOS.Add3d/DrawnUi.MacOS.Add3d.csproj" />
   </Folder>
   <Folder Name="/Lib/iOS/">
     <Project Path="iOS/DrawnUi.iOS/DrawnUi.iOS.csproj" />
@@ -135,10 +133,9 @@
   <Folder Name="/Samples/Mac/">
     <Project Path="MacCatalyst/Samples/Add3dGalleryMacCatalyst/Add3dGalleryMacCatalyst.csproj" />
     <Project Path="MacCatalyst/Samples/HelloMacCatalyst/HelloMacCatalyst.csproj" />
-    <Project Path="MacOS/Samples/Add3dGalleryMacOS/Add3dGalleryMacOS.csproj" />
-    <Project Path="MacOS/Samples/HelloMacOS/HelloMacOS.csproj" />
   </Folder>
   <Folder Name="/Samples/MacOS/">
+    <Project Path="MacOS/Samples/Add3dGalleryMacOS/Add3dGalleryMacOS.csproj" />
     <Project Path="MacOS/Samples/HelloMacOS/HelloMacOS.csproj" />
   </Folder>
   <Folder Name="/Samples/iOS/">

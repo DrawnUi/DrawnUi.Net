@@ -23,6 +23,9 @@
         <ProjectReference Include="..\..\Addons\DrawnUi.iOS.Add3d\DrawnUi.iOS.Add3d.csproj" />
     </ItemGroup>
 
+    <!-- PNG files stay readable for SkiaSharp; the NuGet package brings this along -->
+    <Import Project="..\..\DrawnUi.iOS\DrawnUi.iOS.props" />
+
     <!-- DrawnUI resolves "fonts/..." in the app bundle -->
     <ItemGroup>
         <BundleResource Include="$(GalleryFonts)OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
