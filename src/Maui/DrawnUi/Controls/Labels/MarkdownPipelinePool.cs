@@ -2,7 +2,6 @@
 
 using System.Collections.Concurrent;
 using Markdig;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace DrawnUi.Draw
 {
