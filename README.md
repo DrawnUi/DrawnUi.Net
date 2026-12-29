@@ -8,7 +8,8 @@
 
 Build rich, fluid UI by drawing it. Every control is painted on one hardware-accelerated canvas by DrawnUI, a
 rendering engine on [SkiaSharp](https://github.com/mono/SkiaSharp) that works along your framework: .NET MAUI,
-Blazor, WebAssembly, WPF and OpenTK. Compose it in C# code, XAML or Razor, the way you already work.
+WPF, WinUI 3, OpenTK, Blazor and WebAssembly, or a native .NET app for Android, iOS or Mac. Compose it in C# code,
+XAML or Razor, the way you already work.
 
 **.NET 9 apps:** use the 1.10.9.x packages, which target .NET 9 and .NET 10. Version 1.11 and later target .NET 10 and .NET 11.
 
@@ -47,12 +48,22 @@ Content = new Canvas
 
 ## Packages
 
+DrawnUI for .NET MAUI:
+
 * `DrawnUi.Maui` - Android, iOS, Mac Catalyst and Windows.
+
+DrawnUI.NET, no MAUI needed:
+
+* `DrawnUi.Wpf` - drawn controls inside WPF windows.
+* `DrawnUi.WinUI` - drawn controls inside WinUI 3 windows.
+* `DrawnUi.Android` - native Android apps.
+* `DrawnUi.iOS` - native iPhone and iPad apps.
+* `DrawnUi.MacCatalyst` - Mac Catalyst apps.
+* `DrawnUi.MacOS` - native Mac apps (AppKit), macOS 14 or newer.
+* `DrawnUi.OpenTk` - Windows, Linux and macOS desktops.
 * `DrawnUi.Blazor.Wasm` - Blazor WebAssembly in the browser.
 * `DrawnUi.Blazor.Server` - drawn surfaces served by Blazor Server.
 * `DrawnUi.Web` - pure WebAssembly in the browser, no Blazor needed.
-* `DrawnUi.Wpf` - drawn controls inside WPF windows.
-* `DrawnUi.OpenTk` - Windows and Linux desktops.
 * `DrawnUi.Net` - rendering on any .NET host: console, server, tests.
 
 ## One family
@@ -87,8 +98,9 @@ Please star ⭐ if you like it!
 
 ## Addons
 
-* Create games: `DrawnUi.Maui.Game`, `DrawnUi.Blazor.Game`, `DrawnUi.Web.Game`, `DrawnUi.OpenTk.Game`, `DrawnUi.Wpf.Game`.
-* Real 3D models inside your screens: `DrawnUi.Maui.Add3d`, `DrawnUi.Blazor.Add3d`, `DrawnUi.Web.Add3d`, `DrawnUi.Wpf.Add3d`, `DrawnUi.OpenTk.Add3d` - see [3D](https://drawnui.net/articles/add3d.html).
+* Create games: `DrawnUi.Maui.Game`, `DrawnUi.Wpf.Game`, `DrawnUi.WinUI.Game`, `DrawnUi.Android.Game`, `DrawnUi.iOS.Game`, `DrawnUi.MacCatalyst.Game`, `DrawnUi.MacOS.Game`, `DrawnUi.OpenTk.Game`, `DrawnUi.Blazor.Game`, `DrawnUi.Web.Game`, `DrawnUi.Net.Game`.
+* Real 3D models inside your screens: `DrawnUi.Maui.Add3d`, `DrawnUi.Wpf.Add3d`, `DrawnUi.WinUI.Add3d`, `DrawnUi.Android.Add3d`, `DrawnUi.iOS.Add3d`, `DrawnUi.MacCatalyst.Add3d`, `DrawnUi.MacOS.Add3d`, `DrawnUi.OpenTk.Add3d`, `DrawnUi.Blazor.Add3d`, `DrawnUi.Web.Add3d` - see [3D](https://drawnui.net/articles/add3d.html). `DrawnUi.Add3d.Ktx2` adds KTX2 textures.
+* One MAUI XAML file with DrawnUI controls for several apps: `DrawnUi.Wpf.Xaml`, `DrawnUi.WinUI.Xaml`, `DrawnUi.Blazor.Xaml` - see [how to use it](https://github.com/DrawnUi/DrawnUi.Net/blob/main/src/SharedXaml/README.md).
 * .NET MAUI only: `DrawnUi.MauiGraphics`
 * .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
 * .NET MAUI only: `DrawnUi.Maui.Camera` - [Separate repo](https://github.com/taublast/DrawnUi.Maui.Camera).
@@ -110,7 +122,25 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.11.0.14
+## What's New 1.11.0.15
+
+  * New platforms, no MAUI needed: DrawnUI.NET for WinUI 3, Android, iOS, Mac Catalyst and macOS, each with its own package and [starter app](https://github.com/DrawnUi/DrawnUi.Net/tree/main/tpls)
+  * One MAUI XAML file for several apps: `DrawnUi.Wpf.Xaml`, `DrawnUi.WinUI.Xaml` and `DrawnUi.Blazor.Xaml` compile it to C# while your app builds. See [how to use it](https://github.com/DrawnUi/DrawnUi.Net/blob/main/src/SharedXaml/README.md)
+  * WPF XAML: data templates, styles, triggers and dynamic resources work on drawn controls, and bindings use the mode each property declares
+  * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
+  * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
+  * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
+  * Screen readers read every text of a list row, walk whole lists, and read a text field with its name, text and hint
+  * Keyboard: going back returns focus to the control that opened the page, and Enter or Space opens a SkiaPicker on its chosen item
+  * SkiaCarousel follows slow drags, shows slides added while it is on screen, and turns with the arrow keys
+  * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
+  * Easing shapes TranslateToAsync, ScaleToAsync, RotateToAsync, FadeToAsync and color animations
+  * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
+  * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
+
+### 1.11.0.14
 
   * SkiaPicker opens its list on WPF, OpenTK and pure WebAssembly
   * SkiaRadioButton: TextColor sets the caption color
