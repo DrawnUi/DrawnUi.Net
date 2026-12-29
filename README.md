@@ -96,7 +96,21 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 🤩 [Fiddle](https://drawfiddle.com)   
 ⛹️ [Pong in pure WASM](https://pong.appomobi.com/)
 
-## What's New 1.10.9.19
+## What's New 1.10.9.20
+
+  * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in MAUI XAML. A short tap stays a tap while your app is busy
+  * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
+  * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
+  * Screen readers read every text of a list row, walk whole lists, and read a text field with its name, text and hint
+  * Keyboard: going back returns focus to the control that opened the page, and Enter or Space opens a SkiaPicker on its chosen item
+  * SkiaCarousel follows slow drags, shows slides added while it is on screen, and turns with the arrow keys
+  * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
+  * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * WPF: bindings use the mode each property declares, and Tab moves between native and drawn controls
+  * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
+
+### 1.10.9.19
 
   * SkiaPicker opens its list on WPF, OpenTK and pure WebAssembly
   * SkiaRadioButton: TextColor sets the caption color
