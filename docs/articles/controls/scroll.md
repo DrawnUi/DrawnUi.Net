@@ -84,6 +84,7 @@ The zoom properties control the behavior:
 | `ViewportOffsetX` | float | Horizontal scroll position |
 | `ViewportOffsetY` | float | Vertical scroll position |
 | `UseVirtual` | bool | Read-only. True for scrolls that draw their content themselves instead of a measured `Content` tree (`VirtualScroll`, wheel pickers); templated lists virtualize through their layout instead |
+| `AutoCache` | bool | Default true. Draws the resting scroll from one recorded picture, see [Automatic cache](#automatic-cache) |
 | `RespondsToGestures` | bool | Default true. Set false and the scroll ignores pan, fling and mouse wheel; scrolling by code (`ScrollTo...`, offsets) keeps working. Prefer it over `Orientation="Neither"` when the scroll must stay scrollable from code |
 
 ### Scrolling Behavior Properties
@@ -184,6 +185,65 @@ Virtualization is on by default: a templated layout inside a `SkiaScroll` draws 
 ```
 
 How rows get measured is `MeasureItemsStrategy` on the layout: `MeasureAll` (default) measures every item, so rows of any height come out exact; `MeasureFirst` measures one row and gives every row its size, for lists whose rows all share one height; `MeasureVisible` measures what is on screen and the rest in background, for thousands of uneven rows. See [Scrolling Lists](lists.md) to pick a setup.
+
+### Automatic cache
+
+`AutoCache` is on by default. While the scroll rests, it draws what is visible from one recorded picture. While it moves, it draws with the `UseCache` you set on it. A changed row, an image that arrives and an added item show at once.
+
+Set `AutoCache = false` on a scroll when:
+
+- its content holds a [SkiaBackdrop](layouts.md#skiabackdrop), because the glass copies what is behind it each time it is drawn
+- its content holds [native fields](native-integration.md), whose parents need no cache either
+- your code moves it on every frame through `ViewportOffsetX` or `ViewportOffsetY`, like the [news ticker](#news-ticker)
+
+Here a glass caption lies over a photo inside the scroll:
+
+```csharp
+new SkiaScroll
+{
+    AutoCache = false, // the glass follows what is behind it
+    HorizontalOptions = LayoutOptions.Fill,
+    VerticalOptions = LayoutOptions.Fill,
+    Content = new SkiaLayer
+    {
+        HeightRequest = 240,
+        Children =
+        {
+            new SkiaImage
+            {
+                Source = "harbor.jpg",
+                Aspect = TransformAspect.AspectCover,
+            }.Fill(),
+
+            new SkiaShape
+            {
+                UseCache = SkiaCacheType.None,
+                HeightRequest = 72,
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.End,
+                Children =
+                {
+                    new SkiaBackdrop
+                    {
+                        Blur = 12,
+                        BackgroundColor = Color.Parse("#66101828"),
+                    }.Fill(),
+
+                    new SkiaLabel("Old harbor")
+                    {
+                        FontSize = 20,
+                        TextColor = Colors.White,
+                    }.Center(),
+                }
+            },
+        }
+    }
+}
+```
+
+A photo and its glass can also share one parent with `UseCache = SkiaCacheType.Image`. Then the scroll keeps `AutoCache` on.
+
+`SkiaDrawer` has the same property and works the other way round: it draws from a recorded picture while it slides, and with your `UseCache` at rest.
 
 ### Forms and the on-screen keyboard
 
