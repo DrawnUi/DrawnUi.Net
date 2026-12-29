@@ -42,6 +42,9 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     /// <summary>The GPU context, one for all views.</summary>
     public GRContext? GRContext => _context;
 
+    /// <summary>The Metal queue all views draw with: work put on it while a frame is painted runs before that frame.</summary>
+    public IMTLCommandQueue? Queue => _queue;
+
     /// <summary>Paints one frame into the supplied surface.</summary>
     public Func<SKSurface, SKRect, bool>? OnDraw { get; set; }
 
