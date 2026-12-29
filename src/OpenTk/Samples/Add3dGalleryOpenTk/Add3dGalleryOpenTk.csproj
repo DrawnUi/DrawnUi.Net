@@ -9,7 +9,7 @@
         <LangVersion>latest</LangVersion>
         <RootNamespace>Add3dGallery</RootNamespace>
         <AssemblyName>Add3dGalleryOpenTk</AssemblyName>
-        <Title>DrawnUI 3D for OpenTK</Title>
+        <Title>DrawnUI.NET 3D for OpenTK</Title>
         <ApplicationIcon>icon.ico</ApplicationIcon>
         <RuntimeIdentifiers>win-x64;linux-x64;linux-arm64</RuntimeIdentifiers>
     </PropertyGroup>
