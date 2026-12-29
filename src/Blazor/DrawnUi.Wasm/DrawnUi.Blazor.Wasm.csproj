@@ -9,7 +9,7 @@
     <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
     <CreatePackage>false</CreatePackage>
     <PackageId>DrawnUi.Blazor.Wasm</PackageId>
-    <Title>DrawnUI for Blazor WebAssembly</Title>
+    <Title>DrawnUI.NET for Blazor WebAssembly</Title>
     <Description>Browser and WebAssembly runtime package for DrawnUI Blazor experiences.</Description>
     <PackageTags>drawnui blazor wasm webassembly skia skiasharp</PackageTags>
   </PropertyGroup>

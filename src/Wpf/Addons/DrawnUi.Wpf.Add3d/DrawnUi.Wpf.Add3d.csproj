@@ -2,7 +2,7 @@
     <!--using Directory.Build.props-->
 
     <PropertyGroup>
-        <Title>3D add-on to DrawnUI for WPF</Title>
+        <Title>3D add-on to DrawnUI.NET for WPF</Title>
         <PackageId>DrawnUi.Wpf.Add3d</PackageId>
         <Description>3D models in a DrawnUI screen inside a WPF window: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
         <PackageTags>wpf drawnui skia skiasharp 3d gltf glb game desktop windows</PackageTags>

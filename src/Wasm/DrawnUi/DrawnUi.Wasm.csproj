@@ -15,7 +15,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for Web (Pure WASM)</Title>
+        <Title>DrawnUI.NET for Web (Pure WASM)</Title>
         <PackageId>DrawnUi.Web</PackageId>
         <Description>DrawnUI rendering engine for pure WebAssembly - no Blazor required.</Description>
         <PackageTags>drawnui web wasm webassembly skia skiasharp canvas</PackageTags>

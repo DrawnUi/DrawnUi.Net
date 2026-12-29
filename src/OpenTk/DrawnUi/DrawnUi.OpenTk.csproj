@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Title>DrawnUI for OpenTK</Title>
+    <Title>DrawnUI.NET for OpenTK</Title>
     <PackageId>DrawnUi.OpenTk</PackageId>
     <Description>OpenTK GPU host for DrawnUI — native window with OpenGL context and SkiaSharp GPU surface. Supports Windows and Linux.</Description>
     <PackageTags>drawnui opentk opengl skia skiasharp desktop linux windows</PackageTags>

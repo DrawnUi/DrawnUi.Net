@@ -105,7 +105,7 @@ public partial class MainWindow : Window
                     Margin = new Thickness(0, 40, 0, 0),
                     Children = new List<SkiaControl> { main },
                 },
-                new AppMenuBar("DrawnUI for WPF", () => $"DrawnUi.Wpf {VersionOf(typeof(DrawnUiElement))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                new AppMenuBar("DrawnUI.NET for WPF", () => $"DrawnUi.Wpf {VersionOf(typeof(DrawnUiElement))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
                 {
                     VerticalOptions = LayoutOptions.Start,
                     ZIndex = 100,

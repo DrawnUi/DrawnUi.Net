@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Title>3D add-on to DrawnUI for pure Web (WASM)</Title>
+        <Title>3D add-on to DrawnUI.NET for pure Web (WASM)</Title>
         <PackageId>DrawnUi.Web.Add3d</PackageId>
         <Description>3D models in a DrawnUI screen on pure WebAssembly (no Blazor): glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
         <PackageTags>web wasm webassembly drawnui skia skiasharp 3d gltf glb webgl game</PackageTags>

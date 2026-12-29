@@ -79,7 +79,7 @@ canvas.WasDrawn += preload;
 var nativeSettings = new NativeWindowSettings
 {
     ClientSize = new Vector2i(980, 820),
-    Title = "DrawnUI for OpenTK",
+    Title = "DrawnUI.NET for OpenTK",
     API = ContextAPI.OpenGL,
     Profile = ContextProfile.Core,
     // Windows has GL 4.6; Mesa (Linux) gives 3.3 and macOS 4.1, which also needs a forward-compatible core context

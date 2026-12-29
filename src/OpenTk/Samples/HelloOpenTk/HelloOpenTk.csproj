@@ -7,7 +7,7 @@
         <Nullable>disable</Nullable>
         <RootNamespace>HelloOpenTk</RootNamespace>
         <AssemblyName>HelloOpenTk</AssemblyName>
-        <Title>DrawnUI for OpenTK</Title>
+        <Title>DrawnUI.NET for OpenTK</Title>
         <ApplicationIcon>icon.ico</ApplicationIcon>
         <RuntimeIdentifiers>win-x64;linux-x64;linux-arm64</RuntimeIdentifiers>
     </PropertyGroup>

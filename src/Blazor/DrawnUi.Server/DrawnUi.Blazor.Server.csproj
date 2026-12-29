@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Title>DrawnUI for Blazor Server</Title>
+    <Title>DrawnUI.NET for Blazor Server</Title>
     <PackageId>DrawnUi.Blazor.Server</PackageId>
     <Description>Server-side hosting primitives for DrawnUI Blazor experiences.</Description>
     <PackageTags>drawnui blazor server skia skiasharp</PackageTags>

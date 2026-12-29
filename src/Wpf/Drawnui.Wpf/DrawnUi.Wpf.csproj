@@ -10,7 +10,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for WPF</Title>
+        <Title>DrawnUI.NET for WPF</Title>
         <PackageId>DrawnUi.Wpf</PackageId>
         <Description>WPF host for DrawnUI — SkiaSharp rendering surface with WPF dependency properties, so drawn controls take part in WPF data binding, styles and triggers.</Description>
         <PackageTags>drawnui wpf skia skiasharp desktop windows</PackageTags>

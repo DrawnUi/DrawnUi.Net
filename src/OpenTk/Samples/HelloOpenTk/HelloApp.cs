@@ -92,7 +92,7 @@ public static class HelloApp
                     Margin = new Thickness(0, 40, 0, 0),
                     Children = new List<SkiaControl> { main },
                 },
-                new AppMenuBar("DrawnUI for OpenTK", () => $"DrawnUi.OpenTk {VersionOf(typeof(DrawnUiWindow))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
+                new AppMenuBar("DrawnUI.NET for OpenTK", () => $"DrawnUi.OpenTk {VersionOf(typeof(DrawnUiWindow))} · SkiaSharp {VersionOf(typeof(SKCanvas))}")
                 {
                     VerticalOptions = LayoutOptions.Start,
                     ZIndex = 100,

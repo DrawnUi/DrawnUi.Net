@@ -1,4 +1,4 @@
-# DrawnUI for WPF
+# DrawnUI.NET for WPF
 
 `DrawnUi.Wpf` hosts the DrawnUI rendering engine inside a WPF window. One `DrawnUiElement` is a
 normal `FrameworkElement`; everything inside it is drawn with SkiaSharp, on the GPU through ANGLE

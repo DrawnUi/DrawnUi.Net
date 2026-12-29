@@ -2,7 +2,7 @@
     <!--using Directory.Build.props-->
 
     <PropertyGroup>
-        <Title>3D add-on to DrawnUI for OpenTK</Title>
+        <Title>3D add-on to DrawnUI.NET for OpenTK</Title>
         <PackageId>DrawnUi.OpenTk.Add3d</PackageId>
         <Description>3D models in a DrawnUI screen with OpenTK on Windows and Linux: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
         <PackageTags>opentk drawnui skia skiasharp 3d gltf glb opengl game desktop linux windows</PackageTags>
