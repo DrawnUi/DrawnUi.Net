@@ -11,6 +11,11 @@ public class MainPage : DrawnUiBasePage
     /// the "perf" intent extra on Android (adb shell am start ... --es perf globechip). Results go to the console / logcat.</summary>
     public static string PerfRequest = Environment.GetEnvironmentVariable("ADD3D_PERF");
 
+    /// <summary>The platform as the app's header names it.</summary>
+    static string PlatformName => DeviceInfo.Platform == DevicePlatform.WinUI ? "Windows"
+        : DeviceInfo.Platform == DevicePlatform.MacCatalyst ? "Mac"
+        : DeviceInfo.Platform.ToString();
+
     /// <summary>Builds the page.</summary>
     public MainPage()
     {
@@ -26,7 +31,7 @@ public class MainPage : DrawnUiBasePage
                     Gestures = GesturesMode.Enabled,
                     HorizontalOptions = LayoutOptions.Fill,
                     VerticalOptions = LayoutOptions.Fill,
-                    Content = new GalleryRoot("Add3D addon to DrawnUI for .NET MAUI", "src/Maui/Samples/Add3dGalleryMaui").Assign(out _root),
+                    Content = new GalleryRoot($"DrawnUI for .NET MAUI on {PlatformName}", "src/Maui/Samples/Add3dGalleryMaui").Assign(out _root),
                 }.Assign(out _canvas)
             }
         };

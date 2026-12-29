@@ -5,7 +5,7 @@
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
 
         <ApplicationId>com.appomobi.add3dgallery</ApplicationId>
-        <ApplicationTitle>DrawnUI 3D</ApplicationTitle>
+        <ApplicationTitle>3D MAUI</ApplicationTitle>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1</ApplicationVersion>
 
