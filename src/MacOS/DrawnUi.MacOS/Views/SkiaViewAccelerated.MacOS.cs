@@ -21,6 +21,7 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     private long _requestedTime;
     private long _lastFrameNanos;
     private int _framesInFlight;
+    private bool _withLayout;
 
     /// <summary>Creates the view.</summary>
     public SkiaViewAccelerated() : base(CGRect.Empty, _device ??= MTLDevice.SystemDefault)
@@ -90,6 +91,24 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         return _lastFrameNanos != before;
     }
 
+    /// <summary>
+    /// Paints one frame that reaches the screen together with the size change being laid out, so the layer never shows an
+    /// older, smaller picture in its new size. Not while a frame is being painted. False when nothing was painted.
+    /// </summary>
+    internal bool UpdateWithLayout()
+    {
+        _withLayout = PresentsWithTransaction = true;
+        try
+        {
+            // the display link gives its frames a time slightly ahead: time never runs backwards
+            return Update(Math.Max(Super.GetCurrentTimeNanos(), FrameTime + 1));
+        }
+        finally
+        {
+            _withLayout = PresentsWithTransaction = false;
+        }
+    }
+
     /// <summary>Redraws the view.</summary>
     public void InvalidateSurface() => Update();
 
@@ -114,8 +133,8 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         if (OnDraw == null || _context == null || _queue == null || Window == null || width <= 0 || height <= 0)
             return;
 
-        // the GPU still holds the earlier frames: taking a drawable would block the main thread
-        if (Volatile.Read(ref _framesInFlight) >= MaxFramesInFlight)
+        // the GPU still holds the earlier frames: taking a drawable would block the main thread (a resize waits for it)
+        if (!_withLayout && Volatile.Read(ref _framesInFlight) >= MaxFramesInFlight)
             return;
 
         IsDrawing = true;
@@ -173,8 +192,18 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         blit.EndEncoding();
         Interlocked.Increment(ref _framesInFlight);
         buffer.AddCompletedHandler(_ => Interlocked.Decrement(ref _framesInFlight));
-        buffer.PresentDrawable(drawable);
-        buffer.Commit();
+        if (_withLayout)
+        {
+            buffer.Commit();
+            buffer.WaitUntilScheduled();
+            drawable.Present(); // in the transaction that resizes the layer
+        }
+        else
+        {
+            buffer.PresentDrawable(drawable);
+            buffer.Commit();
+        }
+
         return true;
     }
 

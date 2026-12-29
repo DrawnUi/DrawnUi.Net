@@ -177,6 +177,11 @@ public partial class DrawnUiView : NSView, INSTextInputClient
 
         _gpuView.Frame = Bounds;
         Canvas.Update();
+
+        // a frame of the display link would come after the new size is on screen
+        if (Window != null && !Bounds.IsEmpty && Canvas.CheckCanDraw() && Canvas.CanDraw
+            && _gpuView.UpdateWithLayout() && _gpuView.PresentMissed)
+            Canvas.Update();
     }
 
     /// <inheritdoc/>
