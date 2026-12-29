@@ -99,4 +99,19 @@ public class MultiTapTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new SkiaLayer().OnTapped(0, me => { }));
     }
+
+    [Fact]
+    public void QuickEnterPresses_CountAsTaps()
+    {
+        var (host, _, box) = Create();
+        using var _1 = host;
+        var multi = 0;
+        box.OnTapped(2, me => multi++);
+        host.AdvanceFrames(2, 16);
+
+        Assert.True(SkiaAccessibilityManager.Activate(box));
+        Assert.Equal(0, multi);
+        Assert.True(SkiaAccessibilityManager.Activate(box));
+        Assert.Equal(1, multi);
+    }
 }
