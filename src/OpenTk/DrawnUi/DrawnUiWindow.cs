@@ -55,6 +55,10 @@ public class DrawnUiWindow : GameWindow
     public DrawnUiWindow(GameWindowSettings gameSettings, NativeWindowSettings nativeSettings, Canvas canvas)
         : base(gameSettings, HideUntilCentered(nativeSettings))
     {
+        // GLFW keeps this hint for the whole process: windows the app opens itself get their usual context
+        if (IsAngle)
+            GLFW.WindowHint(WindowHintContextApi.ContextCreationApi, ContextApi.NativeContextApi);
+
         _canvas = canvas;
         _gestures = new DesktopGestureHandler(canvas);
     }
