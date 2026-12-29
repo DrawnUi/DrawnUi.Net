@@ -43,8 +43,8 @@
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
   </Folder>
   <Folder Name="/Lib/Mac/">
-    <Project Path="Mac/DrawnUi.Mac/DrawnUi.Mac.csproj" />
-    <Project Path="Mac/Addons/DrawnUi.Mac.Game/DrawnUi.Mac.Game.csproj" />
+    <Project Path="MacCatalyst/DrawnUi.MacCatalyst/DrawnUi.MacCatalyst.csproj" />
+    <Project Path="MacCatalyst/Addons/DrawnUi.MacCatalyst.Game/DrawnUi.MacCatalyst.Game.csproj" />
   </Folder>
   <Folder Name="/Lib/iOS/">
     <Project Path="iOS/DrawnUi.iOS/DrawnUi.iOS.csproj" />
@@ -118,7 +118,7 @@
     </Project>
   </Folder>
   <Folder Name="/Samples/Mac/">
-    <Project Path="Mac/Samples/HelloMac/HelloMac.csproj" />
+    <Project Path="MacCatalyst/Samples/HelloMacCatalyst/HelloMacCatalyst.csproj" />
   </Folder>
   <Folder Name="/Samples/iOS/">
     <Project Path="iOS/Samples/HelloIos/HelloIos.csproj" />

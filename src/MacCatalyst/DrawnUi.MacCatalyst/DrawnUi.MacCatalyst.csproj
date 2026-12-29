@@ -13,8 +13,8 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for Mac</Title>
-        <PackageId>DrawnUi.Mac</PackageId>
+        <Title>DrawnUI for Mac Catalyst</Title>
+        <PackageId>DrawnUi.MacCatalyst</PackageId>
         <Description>Mac host for DrawnUI: Metal canvas for .NET Mac Catalyst apps with mouse, trackpad, keyboard and VoiceOver. No MAUI needed.</Description>
         <PackageTags>drawnui mac macos maccatalyst metal skia skiasharp</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -24,7 +24,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <DefineConstants>$(DefineConstants);DRAWNUI_MAC</DefineConstants>
+        <DefineConstants>$(DefineConstants);DRAWNUI_MACCATALYST</DefineConstants>
     </PropertyGroup>
 
     <Import Project="..\..\iOS\DrawnUi.iOS\DrawnUi.Apple.props" />

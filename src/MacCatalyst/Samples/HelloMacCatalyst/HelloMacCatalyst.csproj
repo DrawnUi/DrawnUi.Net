@@ -6,20 +6,20 @@
         <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
-        <RootNamespace>HelloMac</RootNamespace>
-        <AssemblyName>HelloMac</AssemblyName>
-        <ApplicationId>net.drawnui.hellomac</ApplicationId>
+        <RootNamespace>HelloMacCatalyst</RootNamespace>
+        <AssemblyName>HelloMacCatalyst</AssemblyName>
+        <ApplicationId>net.drawnui.hellomaccatalyst</ApplicationId>
         <ApplicationTitle>DrawnUI</ApplicationTitle>
         <ApplicationVersion>1</ApplicationVersion>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <AppIcon>AppIcon</AppIcon>
-        <DefineConstants>$(DefineConstants);HELLO_MAC</DefineConstants>
+        <DefineConstants>$(DefineConstants);HELLO_MACCATALYST</DefineConstants>
         <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\DrawnUi.Mac\DrawnUi.Mac.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.Mac.Game\DrawnUi.Mac.Game.csproj" />
+        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Game\DrawnUi.MacCatalyst.Game.csproj" />
     </ItemGroup>
 
     <!-- startup and window: the files of HelloIos -->

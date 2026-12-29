@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Title>Game creation addon to DrawnUI for Mac</Title>
-        <PackageId>DrawnUi.Mac.Game</PackageId>
+        <Title>Game creation addon to DrawnUI for Mac Catalyst</Title>
+        <PackageId>DrawnUi.MacCatalyst.Game</PackageId>
         <Description>Base class for implementing a game with SkiaSharp in a Mac app without MAUI</Description>
         <PackageTags>mac macos maccatalyst drawnui skia skiasharp draw game</PackageTags>
         <Packable>true</Packable>
@@ -18,8 +18,8 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;DRAWNUI_MAC;NET;DRAWNUI_NET</DefineConstants>
-        <!-- Same as DrawnUi.Mac: the net*-maccatalyst TFM must not read as the MAUI head in shared code. -->
+        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;DRAWNUI_MACCATALYST;NET;DRAWNUI_NET</DefineConstants>
+        <!-- Same as DrawnUi.MacCatalyst: the net*-maccatalyst TFM must not read as the MAUI head in shared code. -->
         <DefineConstants>;$(DefineConstants);</DefineConstants>
         <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
     </PropertyGroup>
@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\DrawnUi.Mac\DrawnUi.Mac.csproj" />
+        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
     </ItemGroup>
 
     <Import Project="..\..\..\SharedGame\SharedGame.projitems" Label="Shared" />
