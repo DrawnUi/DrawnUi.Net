@@ -94,4 +94,41 @@ public class EditorTouchDragScrollsTests
 
         Assert.True(editor.IsFocused);
     }
+
+    /// <summary>A mouse drag over the text selects it, forward and back, also when its press gave the field the focus; the
+    /// page around the field stays, and a click afterwards selects nothing.</summary>
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    public void Mouse_DragOverTheText_SelectsIt(bool focused, bool back)
+    {
+        var (host, scroll, editor) = Scene();
+        using var _ = host;
+        editor.Text = "one two three four five";
+        if (focused)
+            editor.IsFocused = true;
+        Settle(host);
+        var robot = new GestureRobot(host) { Device = PointerDeviceType.Mouse };
+        var (from, to) = back ? (120, 5) : (5, 120);
+
+        robot.PointerDown(from, 215);
+        for (var i = 1; i <= 8; i++)
+            robot.PointerMoveTo(from + (to - from) * i / 8.0, 215 + i);
+        var dragged = editor.GetSelectedText();
+        robot.PointerUp();
+        Settle(host);
+
+        _out.WriteLine($"'{dragged}', offset {scroll.ViewportOffsetY}");
+        Assert.True(dragged?.Length >= 6, $"selected '{dragged}'");
+        Assert.StartsWith(dragged, editor.Text);
+        Assert.Equal(dragged, editor.GetSelectedText());
+        Assert.True(editor.IsFocused);
+        Assert.Equal(0, scroll.ViewportOffsetY);
+
+        robot.Tap(60, 215);
+        Settle(host);
+        Assert.Equal("", editor.GetSelectedText() ?? "");
+    }
 }

@@ -6,7 +6,26 @@ namespace Hello;
 /// and accessibility, its shell and the window's minimized state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for MAUI";
+    /// <summary>The framework and the platform the app runs on.</summary>
+    public const string Title = "DrawnUI for .NET MAUI on " + Platform;
+
+#if ANDROID
+
+    private const string Platform = "Android";
+
+#elif MACCATALYST
+
+    private const string Platform = "Mac";
+
+#elif IOS
+
+    private const string Platform = "iOS";
+
+#else
+
+    private const string Platform = "Windows";
+
+#endif
 
     public const string AccessibilityNote = "MAUI Windows: every node is a virtual UI Automation peer under the canvas (role, name, help text, toggle state, live regions); Narrator reads and activates them. Other MAUI platforms keep the snapshot without publishing it yet.";
 
