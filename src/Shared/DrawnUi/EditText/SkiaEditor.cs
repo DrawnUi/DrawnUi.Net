@@ -820,24 +820,25 @@ namespace DrawnUi.Draw
                             return Math.Min(stop, Text?.Length ?? stop);
                         }
 
-                        var posInline = 0;
-                        var prevX = 0f;
-                        foreach (var charX in lineGlyphs)
+                        // the letter edge nearest to the point, the smaller index on a tie
+                        var nearest = 0;
+                        var last = lineGlyphs[^1];
+                        var distance = float.MaxValue;
+                        for (var i = 0; i <= lineGlyphs.Length; i++)
                         {
-                            //we are checking x vs next char in line, not not current
-                            if (prevX <= posX && posX <= charX.Position)
+                            var edge = i < lineGlyphs.Length ? lineGlyphs[i].Position : last.Position + last.Width;
+                            var toEdge = Math.Abs(edge - posX);
+                            if (toEdge < distance)
                             {
-                                return firstPosInLine + posInline;
+                                distance = toEdge;
+                                nearest = i;
                             }
-                            prevX = charX.Position;
-                            posInline++;
                         }
 
-                        //if we fallen here means we clicked outside the line.
-                        var endPos = firstPosInLine + posInline;
+                        var endPos = firstPosInLine + nearest;
                         // If the glyph array included a trailing editor break, step back so cursor lands
                         // at end-of-line rather than at the start of the next line.
-                        if (Text != null && endPos > 0 && endPos - 1 < Text.Length && IsEditorBreak(Text[endPos - 1]))
+                        if (Text != null && endPos > firstPosInLine && endPos - 1 < Text.Length && IsEditorBreak(Text[endPos - 1]))
                             endPos--;
                         // clamp — glyph array can have N+1 slots for N chars (end-of-text sentinel)
                         return Math.Min(endPos, Text?.Length ?? endPos);
@@ -1006,6 +1007,9 @@ namespace DrawnUi.Draw
             }
 
             PlaceCaretAndFocus(pos);
+            // a mouse drag from here selects, as in any desktop text field; a finger never gets here (see above)
+            _selectionAnchor = pos;
+            _selectionDragMode = SelectionDragMode.ExtendFromAnchor;
             return this;
             break;
 
