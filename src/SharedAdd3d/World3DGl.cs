@@ -499,7 +499,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     bool _specializedSent;
     static bool _logSent;
 
-    /// <summary>SMAA edge antialiasing on the finished image, after post-processing, with or without MSAA. Off by default:
+    /// <summary>SMAA edge antialiasing on the finished image, after post-processing. Use it with MSAA off:
+    /// over an MSAA picture it only softens. Off by default:
     /// null and false both leave it out.</summary>
     public bool? Smaa { get; set; }
 
