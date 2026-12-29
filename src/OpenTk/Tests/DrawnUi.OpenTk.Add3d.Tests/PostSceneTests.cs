@@ -43,6 +43,40 @@ public class PostSceneTests
         }
     }
 
+    /// <summary>Android's depth step (Renderer3D.Prepass) changes how a frame is drawn, never what it shows.</summary>
+    [Fact]
+    public void Depth_step_keeps_the_picture()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var context = GRContext.CreateGl();
+        var was = Renderer3D.Prepass;
+        try
+        {
+            List<(string Name, SKBitmap Picture)> All(bool prepass)
+            {
+                Renderer3D.Prepass = prepass;
+                return PostScene.Pictures().Select(p => (p.Item1, SKBitmap.Decode(PostScene.Draw(p.Item2, context)))).ToList();
+            }
+
+            foreach (var ((name, plain), (_, stepped)) in All(false).Zip(All(true)))
+                Assert.True(Difference(plain, stepped) < 0.05, $"{name} differs by {Difference(plain, stepped)}");
+        }
+        finally
+        {
+            Renderer3D.Prepass = was;
+        }
+    }
+
     /// <summary>The mean difference of a color channel, 0 to 255.</summary>
     static double Difference(SKBitmap a, SKBitmap b)
     {
