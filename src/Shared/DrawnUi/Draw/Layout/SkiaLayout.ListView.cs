@@ -2042,6 +2042,21 @@ public partial class SkiaLayout
                 continue; //fixes fast remeasuring artifacts
             }
 
+            // rows put at the top right after rows left it, or while the rows put there before are measured: that ends
+            // first, and this change follows with all that come after it, in their order
+            if ((_pendingHeadRemove != null || _headInsertMeasuring) && change.Type == StructureChangeType.Add && change.StartIndex == 0
+                && MeasureItemsStrategy == MeasuringStrategy.MeasureVisible && LastMeasuredIndexLocal >= 0)
+            {
+                lock (_structureChangesLock)
+                {
+                    _pendingStructureChanges.InsertRange(0, changesToProcess.Skip(changesToProcess.IndexOf(change)));
+                }
+
+                Repaint();
+                Superview?.RequestNextFrame();
+                return;
+            }
+
             switch (change.Type)
             {
                 case StructureChangeType.BackgroundMeasurement:
@@ -2606,15 +2621,6 @@ public partial class SkiaLayout
 
                 if (change.StartIndex == 0 && LastMeasuredIndexLocal >= 0)
                 {
-                    if (_pendingHeadRemove != null)
-                    {
-                        // degenerate overlap: a head insert raced an uncommitted head trim — their
-                        // offset compensations cannot be merged, rebuild cleanly instead
-                        _pendingHeadRemove = null;
-                        Invalidate();
-                        return;
-                    }
-
                     // SERIALIZE concurrent head inserts (send-spam): a second StartIndex==0 must NEVER fall
                     // through to the middle-insert branch below — that path bumps _itemsShiftEpoch, which makes
                     // the in-flight head-insert commit drop (Epoch != _itemsShiftEpoch) and shifts indices twice,
@@ -3394,19 +3400,21 @@ public partial class SkiaLayout
             return;
         }
 
-        if (pending.Epoch != _itemsShiftEpoch || StackStructure == null || StackStructure.GetCount() == 0)
+        // another change landed between trim and commit: the dead space is what lies above the first row now
+        var first = pending.Epoch == _itemsShiftEpoch ? null : StackStructure?.GetChildren().FirstOrDefault(c => c.ControlIndex == 0);
+
+        if (pending.Epoch != _itemsShiftEpoch && first == null || StackStructure == null || StackStructure.GetCount() == 0)
         {
-            // another index shift landed between trim and commit: positions were translated
-            // under different assumptions, the dead space cannot be reclaimed consistently —
-            // force a clean rebuild instead of leaving a permanent gap above the content
+            // the first row is not in place: force a clean rebuild instead of leaving a permanent gap above the content
             Debug.WriteLine("[SkiaLayout] Head remove commit dropped (shifted meanwhile), forcing rebuild");
             Invalidate();
             return;
         }
 
+        float blockShift;
         lock (LockMeasure)
         {
-            var blockShift = pending.Shift;
+            blockShift = first?.Destination.Top ?? pending.Shift;
 
             // structure and measurement cache can hold distinct ControlInStack instances —
             // cover both, each instance once
@@ -3445,7 +3453,7 @@ public partial class SkiaLayout
         // Pure-translation reclaim: cells moved -blockShift, the scroll offset compensated, so next frame
         // destination.Top moves +blockShift. Let a self-caching subclass re-anchor its coordinate-baked
         // plane by that delta (no re-record) instead of blitting it stale at the old offset (a blink).
-        OnContentTranslatedVertically(pending.Shift);
+        OnContentTranslatedVertically(blockShift);
 
         Repaint();
     }
@@ -3494,7 +3502,7 @@ public partial class SkiaLayout
 
             if (MeasureItemsStrategy is MeasuringStrategy.MeasureVisible or MeasuringStrategy.MeasureFirst
                 && StackStructure != null && StackStructure.GetCount() > 0
-                && !HeadInsertInFlight && _pendingHeadRemove == null)
+                && !HeadInsertInFlight && (_pendingHeadRemove == null || change.StartIndex == 0)) // more rows off the top: one reclaim for all
             {
                 // Window-trim fast paths for a bounded in-memory ItemsSource (LoadMore both
                 // directions with a capped window): structure-preserving, no remeasure, no reset.
