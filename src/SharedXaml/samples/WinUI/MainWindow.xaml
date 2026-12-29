@@ -1,0 +1,29 @@
+<Window
+    x:Class="DeparturesWinUI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:drawn="using:DrawnUi.WinUI"
+    Title="Departures: WinUI page with a drawn screen">
+
+    <Grid Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- native controls -->
+        <StackPanel Padding="24" Spacing="20">
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Native WinUI controls" />
+            <TextBox Header="Station" Text="{x:Bind Model.Station, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ToggleSwitch Header="Line 12 is late" IsOn="{x:Bind Second.IsLate, Mode=TwoWay}" />
+            <Button HorizontalAlignment="Stretch" Click="AddClicked" Content="Add a departure" />
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                <Run Text="Followed on the drawn screen:" />
+                <Run Text="{x:Bind Model.Followed, Mode=OneWay}" />
+            </TextBlock>
+        </StackPanel>
+
+        <!-- the screen from BoardScreen.xaml -->
+        <drawn:DrawnUiElement x:Name="Drawn" Grid.Column="1" />
+    </Grid>
+</Window>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<draw:SkiaGrid
+    x:Class="Departures.BoardScreen"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:local="clr-namespace:Departures"
+    x:DataType="local:Board"
+    Padding="28,24"
+    BackgroundColor="#10161F"
+    ColumnDefinitions="*"
+    RowDefinitions="Auto,*,Auto"
+    RowSpacing="18"
+    VerticalOptions="Fill">
+
+    <draw:SkiaStack Spacing="4" UseCache="Operations">
+        <draw:SkiaLabel x:Name="Station" Style="{x:StaticResource Heading}" Text="{Binding Station}" />
+        <draw:SkiaLabel Style="{x:StaticResource Small}" Text="{Binding Followed, StringFormat='Following {0}. Tap a departure to follow it.'}" />
+    </draw:SkiaStack>
+
+    <draw:SkiaScroll Grid.Row="1" HorizontalOptions="Fill" VerticalOptions="Fill">
+        <draw:SkiaStack
+            x:Name="List"
+            AccessibilityLabel="Departures"
+            AccessibilityRole="list"
+            ItemsSource="{Binding Items}"
+            Spacing="10">
+            <draw:SkiaLayout.ItemTemplate>
+                <DataTemplate x:DataType="local:Departure">
+                    <local:Row
+                        draw:AddGestures.AnimationTapped="Ripple"
+                        draw:AddGestures.CommandTapped="{Binding CommandFollow}"
+                        BackgroundColor="{StaticResource Card}"
+                        CornerRadius="12"
+                        HeightRequest="72"
+                        HorizontalOptions="Fill"
+                        ReceivesHover="True"
+                        StrokeColor="{StaticResource Card}"
+                        StrokeWidth="2"
+                        UseCache="Image">
+                        <draw:SkiaControl.Triggers>
+                            <DataTrigger
+                                Binding="{Binding Source={RelativeSource Self}, Path=IsHovered}"
+                                TargetType="draw:SkiaShape"
+                                Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource CardHover}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsFollowed}" TargetType="draw:SkiaShape" Value="True">
+                                <Setter Property="StrokeColor" Value="{StaticResource Accent}" />
+                            </DataTrigger>
+                        </draw:SkiaControl.Triggers>
+
+                        <draw:SkiaShape
+                            Margin="16,0"
+                            BackgroundColor="{StaticResource Accent}"
+                            CornerRadius="8"
+                            HeightRequest="40"
+                            VerticalOptions="Center"
+                            WidthRequest="52">
+                            <draw:SkiaLabel
+                                FontFamily="FontTextTitle"
+                                FontSize="17"
+                                HorizontalOptions="Center"
+                                Text="{Binding Line}"
+                                TextColor="#10161F"
+                                VerticalOptions="Center" />
+                        </draw:SkiaShape>
+
+                        <draw:SkiaStack Margin="84,0,120,0" Spacing="2" VerticalOptions="Center">
+                            <draw:SkiaLabel MaxLines="1" Style="{x:StaticResource Strong}" Text="{Binding Direction}" />
+                            <draw:SkiaLabel Style="{x:StaticResource Small}" Text="{Binding Platform, StringFormat='Platform {0}'}" />
+                        </draw:SkiaStack>
+
+                        <draw:SkiaLabel
+                            Margin="0,0,18,0"
+                            HorizontalOptions="End"
+                            Style="{x:StaticResource Strong}"
+                            Text="{Binding Wait}"
+                            VerticalOptions="Center">
+                            <draw:SkiaControl.Triggers>
+                                <DataTrigger Binding="{Binding IsLate}" TargetType="draw:SkiaLabel" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Late}" />
+                                </DataTrigger>
+                            </draw:SkiaControl.Triggers>
+                        </draw:SkiaLabel>
+                    </local:Row>
+                </DataTemplate>
+            </draw:SkiaLayout.ItemTemplate>
+        </draw:SkiaStack>
+    </draw:SkiaScroll>
+
+    <draw:SkiaLabel
+        x:Name="Footer"
+        Grid.Row="2"
+        Style="{x:StaticResource Small}">
+        <draw:SkiaLabel.Text>
+            <OnPlatform x:TypeArguments="x:String" Default="Drawn from MAUI XAML in a browser">
+                <On Platform="WinUI" Value="Drawn from MAUI XAML inside a WinUI 3 page" />
+                <On Platform="WPF" Value="Drawn from MAUI XAML inside a WPF window" />
+            </OnPlatform>
+        </draw:SkiaLabel.Text>
+    </draw:SkiaLabel>
+</draw:SkiaGrid>

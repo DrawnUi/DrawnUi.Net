@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<draw:SkiaLayout
+    x:Class="Sample.Live"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:local="clr-namespace:Sample"
+    Tag="root"
+    x:DataType="local:Model"
+    BackgroundColor="{DynamicResource Page}">
+
+    <draw:SkiaLabel x:Name="Theme" Text="t" TextColor="{AppThemeBinding Light=Red, Dark=Blue}" />
+    <draw:SkiaLabel x:Name="Resource" Text="{DynamicResource Missing}" TextColor="{DynamicResource Page}" />
+    <draw:SkiaLabel x:Name="Styled" Style="{StaticResource Themed}" />
+    <draw:SkiaLabel x:Name="StyledOwn" Style="{StaticResource Themed}" Text="own" TextColor="White" />
+    <draw:SkiaLabel x:Name="StyleLast" FontSize="12" Text="own" Style="{StaticResource Enabled}" />
+    <draw:SkiaLabel x:Name="StyledChild" Style="{StaticResource ThemedChild}" />
+    <draw:SkiaLabel x:Name="States" Style="{StaticResource Stateful}" Text="s" TextColor="White" />
+    <draw:SkiaLabel x:Name="StatesTwin" Style="{StaticResource Stateful}" Text="s" TextColor="White" />
+
+    <draw:SkiaLabel x:Name="Own" Opacity="0.8" Text="s">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="Common">
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Property="FontSize" Value="20" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                    <VisualState.Setters>
+                        <Setter Property="Opacity" Value="0.2" />
+                        <Setter Property="Text" Value="{Binding Speed, StringFormat='{0}!'}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+    </draw:SkiaLabel>
+
+    <draw:SkiaLabel x:Name="Dim" Style="{StaticResource Dimmed}" Text="d" />
+    <draw:SkiaLabel x:Name="DimChild" Style="{StaticResource DimmedChild}" Text="d" />
+
+    <draw:SkiaLabel x:Name="Inline" IsEnabled="False" Text="i">
+        <draw:SkiaLabel.Style>
+            <Style TargetType="draw:SkiaLabel">
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" TargetType="draw:SkiaLabel" Value="False">
+                        <Setter Property="Opacity" Value="0.6" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </draw:SkiaLabel.Style>
+    </draw:SkiaLabel>
+
+    <draw:SkiaLayout x:Name="Local">
+        <draw:SkiaLayout.Resources>
+            <Color x:Key="Page">Purple</Color>
+            <x:Double x:Key="Small">9</x:Double>
+        </draw:SkiaLayout.Resources>
+        <draw:SkiaLabel x:Name="LocalLabel" FontSize="{StaticResource Small}" Text="l" TextColor="{DynamicResource Page}" />
+    </draw:SkiaLayout>
+
+    <draw:SkiaLayout x:Name="Scope">
+        <draw:SkiaLayout.Resources>
+            <DataTemplate x:Key="Cell">
+                <draw:SkiaLabel Text="cell" />
+            </DataTemplate>
+            <Style TargetType="draw:SkiaLabel">
+                <Setter Property="FontSize" Value="31" />
+                <Setter Property="TextColor" Value="{DynamicResource Page}" />
+            </Style>
+            <Style ApplyToDerivedTypes="True" TargetType="{x:Type draw:SkiaShape}">
+                <Setter Property="Opacity" Value="0.7" />
+            </Style>
+        </draw:SkiaLayout.Resources>
+        <draw:SkiaLabel x:Name="Scoped" Text="s" />
+        <draw:SkiaLabel x:Name="ScopedOwn" FontSize="12" Text="s" />
+        <draw:SkiaLabel x:Name="ScopedNamed" Style="{StaticResource Dimmed}" Text="s" />
+        <draw:SkiaRichLabel x:Name="ScopedDerived" Text="s" />
+        <local:TapShape x:Name="ScopedShape" />
+        <draw:SkiaLayout x:Name="ScopedList" ItemTemplate="{StaticResource Cell}" />
+        <draw:SkiaLayout x:Name="ScopedInline">
+            <draw:SkiaLayout.ItemTemplate>
+                <DataTemplate>
+                    <draw:SkiaLabel Text="cell" />
+                </DataTemplate>
+            </draw:SkiaLayout.ItemTemplate>
+        </draw:SkiaLayout>
+        <draw:SkiaLayout>
+            <draw:SkiaLayout.Resources>
+                <ResourceDictionary>
+                    <Style TargetType="draw:SkiaLabel">
+                        <Setter Property="FontSize" Value="41" />
+                    </Style>
+                </ResourceDictionary>
+            </draw:SkiaLayout.Resources>
+            <draw:SkiaLabel x:Name="Nearest" Text="s" />
+        </draw:SkiaLayout>
+    </draw:SkiaLayout>
+
+    <draw:SkiaLayout x:Name="Panel" Tag="panel">
+        <draw:SkiaLabel
+            x:Name="Ancestor"
+            Text="{Binding Source={RelativeSource AncestorType={x:Type draw:SkiaLayout}}, Path=Tag}" />
+        <draw:SkiaLabel
+            x:Name="Second"
+            Text="{Binding Source={RelativeSource Mode=FindAncestor, AncestorType={x:Type draw:SkiaLayout}, AncestorLevel=2}, Path=Tag}" />
+        <draw:SkiaLabel
+            x:Name="Context"
+            Text="{Binding Source={RelativeSource AncestorType={x:Type local:Model}}, Path=Speed}" />
+        <draw:SkiaLabel x:Name="Triggered" Text="a" TextColor="White">
+            <draw:SkiaControl.Triggers>
+                <DataTrigger Binding="{Binding Ready}" TargetType="draw:SkiaLabel" Value="True">
+                    <Setter Property="TextColor" Value="{AppThemeBinding Light=Red, Dark=Blue}" />
+                    <Setter Property="Text" Value="{Binding Speed}" />
+                </DataTrigger>
+            </draw:SkiaControl.Triggers>
+        </draw:SkiaLabel>
+    </draw:SkiaLayout>
+</draw:SkiaLayout>

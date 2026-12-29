@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="Sample.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:local="clr-namespace:Sample">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Colors.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <local:StatesConverter x:Key="StatesConverter" />
+            <x:Double x:Key="Big">28</x:Double>
+            <x:String x:Key="Hello">Hello from resources</x:String>
+            <Style x:Key="Enabled" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="{StaticResource Accent}" />
+                <Setter Property="FontSize" Value="{StaticResource Big}" />
+            </Style>
+            <Color x:Key="Page">#101010</Color>
+            <Style x:Key="Themed" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=Red, Dark=Blue}" />
+                <Setter Property="BackgroundColor" Value="{DynamicResource Page}" />
+                <Setter Property="Text" Value="{Binding Speed}" />
+                <Setter Property="IsVisible" Value="{Binding Ready}" />
+            </Style>
+            <Style x:Key="ThemedChild" BasedOn="{StaticResource Themed}" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="Green" />
+            </Style>
+            <Style x:Key="Dimmed" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="White" />
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" TargetType="draw:SkiaLabel" Value="False">
+                        <Setter Property="Opacity" Value="0.4" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="DimmedChild" BasedOn="{StaticResource Dimmed}" TargetType="draw:SkiaLabel">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Ready}" TargetType="draw:SkiaLabel" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource Page}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="Stateful" TargetType="draw:SkiaLabel">
+                <Setter Property="Opacity" Value="0.9" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="Disabled">
+                                <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="0.3" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                        <VisualStateGroup x:Name="Speeds">
+                            <VisualState x:Name="Fast">
+                                <VisualState.StateTriggers>
+                                    <StateTrigger IsActive="{Binding Ready}" />
+                                </VisualState.StateTriggers>
+                                <VisualState.Setters>
+                                    <Setter Property="TextColor" Value="{DynamicResource Page}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Known">
+                                <VisualState.StateTriggers>
+                                    <CompareStateTrigger Property="{Binding Speed}" Value="7" />
+                                </VisualState.StateTriggers>
+                                <VisualState.Setters>
+                                    <Setter Property="TextColor" Value="Yellow" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+            <Style x:Key="Disabled" TargetType="draw:SkiaLabel">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=Gray, Dark=White}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

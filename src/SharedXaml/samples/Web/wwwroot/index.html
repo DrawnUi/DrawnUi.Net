@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Departures: MAUI XAML in the browser</title>
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="icon" href="favicon.ico" />
+    <meta name="theme-color" content="#10161F" />
+    <style>
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #10161F; }
+        #app, .drawn-host { height: 100%; display: flex; flex-direction: column; }
+        .drawn-host > * { flex: 1 1 auto; min-height: 0; }
+        #app, canvas { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+        .boot { margin: auto; color: #9FB0C6; font: 14px system-ui, sans-serif; }
+    </style>
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app"><div class="boot">Loading…</div></div>
+    <script>document.getElementById("app").addEventListener("contextmenu", e => e.preventDefault(), { capture: true });</script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+
+</html>

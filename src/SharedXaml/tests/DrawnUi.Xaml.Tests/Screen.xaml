@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<draw:SkiaGrid
+    x:Class="Sample.Screen"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+    xmlns:local="clr-namespace:Sample"
+    x:DataType="local:Model"
+    ColumnDefinitions="*,Auto,40"
+    Padding="8,4"
+    RowSpacing="{x:Static local:Model.Gap}">
+
+    <draw:SkiaLabel
+        x:Name="Title"
+        Grid.Row="1"
+        Grid.Column="2"
+        FontSize="14"
+        HorizontalOptions="Center"
+        IsVisible="{Binding Ready}"
+        Text="{Binding Speed, StringFormat='{0} km/h'}">
+        <draw:SkiaControl.Triggers>
+            <DataTrigger
+                Binding="{Binding States, Converter={StaticResource StatesConverter}, ConverterParameter='Normal'}"
+                TargetType="draw:SkiaLabel"
+                Value="True">
+                <Setter Property="Style" Value="{x:StaticResource Enabled}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding States, Converter={StaticResource StatesConverter}, ConverterParameter='Disabled'}"
+                TargetType="draw:SkiaLabel"
+                Value="True">
+                <Setter Property="Style" Value="{x:StaticResource Disabled}" />
+                <Setter Property="Opacity" Value="0.5" />
+            </DataTrigger>
+        </draw:SkiaControl.Triggers>
+    </draw:SkiaLabel>
+
+    <draw:SkiaLabel
+        x:Name="Mirror"
+        IsVisible="{Binding Source={RelativeSource Self}, Path=Text, Converter={StaticResource StatesConverter}, ConverterParameter='text'}"
+        Text="{Binding Source={x:Reference Title}, Path=Text}"
+        TextColor="{StaticResource Accent}" />
+
+    <draw:SkiaLabel x:Name="Submit" IsEnabled="{Binding Ready}" Text="Submit">
+        <draw:SkiaControl.Triggers>
+            <DataTrigger
+                Binding="{Binding Source={x:Reference Submit}, Path=IsEnabled}"
+                TargetType="draw:SkiaControl"
+                Value="False">
+                <Setter Property="Opacity" Value="0.4" />
+            </DataTrigger>
+        </draw:SkiaControl.Triggers>
+    </draw:SkiaLabel>
+
+    <draw:SkiaRichLabel x:Name="Rich" Style="{x:StaticResource Disabled}" Text="Derived" />
+
+    <draw:SkiaLabel x:Name="Always" Text="{Binding Source={x:Reference Always}, Path=IsEnabled}" />
+
+    <draw:SkiaLabel x:Name="Nested" Text="{Binding Car.Name}" TranslationX="{OnPlatform Default=3, iOS=5}" />
+
+    <draw:SkiaSlider x:Name="Slider" End="{Binding Level}" />
+
+    <draw:SkiaLayout x:Name="List" Type="Column" ItemsSource="{Binding Items}">
+        <draw:SkiaLayout.ItemTemplate>
+            <DataTemplate x:DataType="local:Car">
+                <draw:SkiaLabel Text="{Binding Name}" />
+            </DataTemplate>
+        </draw:SkiaLayout.ItemTemplate>
+    </draw:SkiaLayout>
+
+    <draw:SkiaLabel x:Name="Greeting" Text="{StaticResource Hello}" />
+
+    <local:TapShape
+        x:Name="Button"
+        draw:AddGestures.AnimationTapped="Ripple"
+        draw:AddGestures.CommandTapped="{Binding CommandTap}"
+        draw:AddGestures.TouchEffectColor="White" />
+</draw:SkiaGrid>
