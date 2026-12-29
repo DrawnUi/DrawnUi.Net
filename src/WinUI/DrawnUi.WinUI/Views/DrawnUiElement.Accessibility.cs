@@ -101,7 +101,9 @@ public partial class DrawnUiElement
         if (node == null && _peer?.FocusedPeer != null)
             return; // a late "nothing" after focus already moved on
 
-        _peer?.NotifyFocusChanged(node);
+        // the app may set the focus before any key was pressed: Enter then goes to that control
+        var peer = node == null ? _peer : EnsurePeer();
+        peer?.NotifyFocusChanged(node);
         UpdateFocusRing();
     });
 

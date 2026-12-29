@@ -566,7 +566,13 @@ namespace DrawnUi.Views
                 IsVisible = HasAny;
             }
             if (_swallowPress)
-                return this;
+            {
+                // the right click that closed a menu opens the next one where it was, as desktop menus do; a finger held
+                // down only closes it
+                return args.Type == TouchActionResult.ContextMenu && args.Event.Pointer?.DeviceType != PointerDeviceType.Touch
+                    ? null
+                    : this;
+            }
 
             if (!HasInteractive)
             {
