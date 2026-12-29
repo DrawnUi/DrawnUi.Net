@@ -23,6 +23,7 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     private long _lastFrameNanos;
     private int _framesInFlight;
     private bool _withLayout;
+    private long _resizedAt;
 
     /// <summary>Creates the view.</summary>
     public SkiaViewAccelerated() : base(CGRect.Empty, _device ??= MTLDevice.SystemDefault)
@@ -38,9 +39,6 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         AutoResizeDrawable = true;
         Paused = true; // the hosting DrawnUiView draws on its display link
         EnableSetNeedsDisplay = false;
-        // every frame goes out with its Core Animation transaction: a resize and its picture reach the screen together, and
-        // the layer never changes the way it presents, which could show it empty for a moment
-        PresentsWithTransaction = true;
         Delegate = this;
     }
 
@@ -101,7 +99,8 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     /// </summary>
     internal bool UpdateWithLayout()
     {
-        _withLayout = true;
+        _withLayout = PresentsWithTransaction = true;
+        _resizedAt = Super.GetCurrentTimeNanos();
         try
         {
             // the display link gives its frames a time slightly ahead: time never runs backwards
@@ -140,6 +139,11 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         // the GPU still holds the earlier frames: taking a drawable would block the main thread (a resize waits for it)
         if (!_withLayout && Volatile.Read(ref _framesInFlight) >= MaxFramesInFlight)
             return;
+
+        // the frames between two steps of a resize go the same way as those of its layouts; waiting for the GPU to take each
+        // frame costs time, so it ends with the resize
+        if (PresentsWithTransaction && !_withLayout && Super.GetCurrentTimeNanos() - _resizedAt > 250_000_000)
+            PresentsWithTransaction = false;
 
         IsDrawing = true;
         try
@@ -196,11 +200,19 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         blit.EndEncoding();
         Interlocked.Increment(ref _framesInFlight);
         buffer.AddCompletedHandler(_ => Interlocked.Decrement(ref _framesInFlight));
-        buffer.Commit();
-        buffer.WaitUntilScheduled();
-        CATransaction.Begin(); // during a layout this one belongs to the transaction that resizes the layer
-        drawable.Present();
-        CATransaction.Commit();
+        if (PresentsWithTransaction)
+        {
+            buffer.Commit();
+            buffer.WaitUntilScheduled();
+            CATransaction.Begin(); // during a layout this one belongs to the transaction that resizes the layer
+            drawable.Present();
+            CATransaction.Commit();
+        }
+        else
+        {
+            buffer.PresentDrawable(drawable);
+            buffer.Commit();
+        }
 
         return true;
     }
