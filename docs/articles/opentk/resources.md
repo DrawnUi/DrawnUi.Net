@@ -1,5 +1,5 @@
 ---
-description: "Load images, Lottie files and fonts in DrawnUI on OpenTK: copy raw assets to the output directory and reference them by path."
+description: "Load images, Lottie files and fonts in DrawnUI.NET for OpenTK: copy raw assets to the output directory and reference them by path."
 ---
 
 # OpenTK Resources (Images, Lottie, Fonts)
@@ -87,6 +87,6 @@ needed `ShaderCode` / `TransitionShaderCode` with the file's text.
 
 ## See also
 
-- [DrawnUI for OpenTK](index.md) — initialization, fonts
+- [DrawnUI.NET for OpenTK](index.md) — initialization, fonts
 - [OpenTK Samples](samples.md) — `OpenTkPong` uses exactly this `Content Include` pattern for `Images/**` and `fonts/**`
 - [Platforms and Packages](../platforms.md)

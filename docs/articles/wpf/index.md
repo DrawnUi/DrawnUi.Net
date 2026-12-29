@@ -3,7 +3,7 @@ description: "Host DrawnUI canvases in WPF: DrawnUiElement is a normal Framework
 title: "WPF Controls Drawn with Skia"
 ---
 
-# DrawnUI for WPF
+# DrawnUI.NET for WPF
 
 Host DrawnUI canvases inside a WPF window. `DrawnUiElement` is a normal `FrameworkElement`: place it anywhere in your XAML, put drawn controls inside, bind them to your view model, style them with WPF styles. Rendering is SkiaSharp, on the GPU through ANGLE (Direct3D shared texture) or in software.
 

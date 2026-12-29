@@ -93,8 +93,8 @@ builder.UseDrawnUi();
 - **[Blazor Migration](blazor/migration.md)** - Adoption strategy for existing Blazor apps
 - **[Blazor FAQ](blazor/faq.md)** - Package choice, migration path, and support boundaries
 - **[DrawnUi.Web](web/index.md)** - Pure WebAssembly host (no Blazor): standalone fully drawn web apps and games
-- **[DrawnUI for OpenTK](opentk/index.md)** - OpenTK `GameWindow` host: games, GPU tools, and desktop apps on Windows/Linux
-- **[DrawnUI for WPF](wpf/index.md)** - `DrawnUiElement` inside a WPF window: drawn controls in WPF XAML with bindings and styles
+- **[DrawnUI.NET for OpenTK](opentk/index.md)** - OpenTK `GameWindow` host: games, GPU tools, and desktop apps on Windows/Linux
+- **[DrawnUI.NET for WPF](wpf/index.md)** - `DrawnUiElement` inside a WPF window: drawn controls in WPF XAML with bindings and styles
 - **[DrawnUi.Net](net/index.md)** - Platform-agnostic rendering, harnesses, and headless workflows
 - **[DrawnUI for React](react/index.md)** - The same engine in TypeScript on CanvasKit, composed with React
 - **[DrawnUI for Rust](rust/index.md)** - The same engine in Rust for Windows, macOS, Linux, iOS, Android and the browser

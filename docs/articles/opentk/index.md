@@ -3,7 +3,7 @@ description: "Run DrawnUI canvases inside an OpenTK GameWindow on Windows and Li
 title: "OpenTK UI Drawn with Skia"
 ---
 
-# DrawnUI for OpenTK
+# DrawnUI.NET for OpenTK
 
 Run DrawnUI canvases inside an OpenTK `GameWindow` on Windows and Linux.
 

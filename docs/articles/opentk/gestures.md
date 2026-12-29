@@ -1,5 +1,5 @@
 ---
-description: "Input and window features for DrawnUI on OpenTK: keyboard, mouse and gestures, and routing key events to drawn controls and games."
+description: "Input and window features for DrawnUI.NET for OpenTK: keyboard, mouse and gestures, and routing key events to drawn controls and games."
 ---
 
 # OpenTK Input and Window Features

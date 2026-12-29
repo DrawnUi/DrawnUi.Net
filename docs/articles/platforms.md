@@ -113,7 +113,7 @@ Two integration paths:
 
 Start here:
 
-- [DrawnUI for OpenTK](opentk/index.md)
+- [DrawnUI.NET for OpenTK](opentk/index.md)
 
 ## WPF (Windows)
 
@@ -137,7 +137,7 @@ Use it for:
 
 Start here:
 
-- [DrawnUI for WPF](wpf/index.md)
+- [DrawnUI.NET for WPF](wpf/index.md)
 - [WPF Samples](wpf/samples.md)
 
 ## Pure .NET

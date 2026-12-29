@@ -81,7 +81,7 @@ Choose the sample that matches your host model:
 
 ## Related
 
-- [DrawnUI for OpenTK](index.md)
+- [DrawnUI.NET for OpenTK](index.md)
 - [Window Patterns](window.md)
 - [Input and Window Features](gestures.md)
 - [OpenTK FAQ](faq.md)
