@@ -194,7 +194,7 @@ Set `AutoCache = false` on a scroll when:
 
 - its content holds a [SkiaBackdrop](layouts.md#skiabackdrop), because the glass copies what is behind it each time it is drawn
 - its content holds [native fields](native-integration.md), whose parents need no cache either
-- your code moves it on every frame through `ViewportOffsetX` or `ViewportOffsetY`, like the [news ticker](#news-ticker)
+- your code moves it on every frame through `ViewportOffsetX` or `ViewportOffsetY`, like the [news ticker](#news-ticker). With [ScrollBy](#scrolling-by-a-distance) instead, `AutoCache` can stay on, because the scroll then counts as moving
 
 Here a glass caption lies over a photo inside the scroll:
 
