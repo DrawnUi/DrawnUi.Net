@@ -11,7 +11,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for Android</Title>
+        <Title>DrawnUI.NET for Android</Title>
         <PackageId>DrawnUi.Android</PackageId>
         <Description>Android host for DrawnUI: Vulkan or OpenGL canvas for .NET Android apps, side by side with Android views. No MAUI needed.</Description>
         <PackageTags>drawnui android vulkan opengl skia skiasharp</PackageTags>

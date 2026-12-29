@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <PackageId>DrawnUi.MacOS.Game</PackageId>
-        <Title>Game creation addon to DrawnUI for macOS</Title>
+        <Title>Game creation addon to DrawnUI.NET for macOS</Title>
         <Description>Base class for implementing a game with SkiaSharp in a native macOS app</Description>
         <PackageTags>mac macos appkit drawnui skia skiasharp draw game</PackageTags>
         <PackageIcon>icon128.png</PackageIcon>

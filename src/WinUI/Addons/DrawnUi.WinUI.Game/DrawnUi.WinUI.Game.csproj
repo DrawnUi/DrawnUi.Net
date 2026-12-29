@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Title>Game creation addon to DrawnUI for WinUI 3</Title>
+        <Title>Game creation addon to DrawnUI.NET for WinUI 3</Title>
         <PackageId>DrawnUi.WinUI.Game</PackageId>
         <Description>Base class for implementing a game with SkiaSharp inside a WinUI 3 window</Description>
         <PackageTags>winui winui3 drawnui skia skiasharp draw game desktop windows</PackageTags>

@@ -1,4 +1,4 @@
-# DrawnUI for Mac Catalyst
+# DrawnUI.NET for Mac Catalyst
 
 `DrawnUi.MacCatalyst` hosts the DrawnUI rendering engine in a .NET Mac Catalyst app. One `DrawnUiView` is a normal `UIView`: make it the
 view of a controller or put it beside UIKit views. Everything inside it is drawn with SkiaSharp on Metal. No MAUI needed.

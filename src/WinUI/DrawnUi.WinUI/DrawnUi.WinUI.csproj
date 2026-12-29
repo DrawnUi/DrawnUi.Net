@@ -13,7 +13,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for WinUI 3</Title>
+        <Title>DrawnUI.NET for WinUI 3</Title>
         <PackageId>DrawnUi.WinUI</PackageId>
         <Description>WinUI 3 host for DrawnUI: GPU canvas for Windows App SDK apps, side by side with native controls. No MAUI needed.</Description>
         <PackageTags>drawnui winui winui3 windowsappsdk skia skiasharp desktop windows</PackageTags>

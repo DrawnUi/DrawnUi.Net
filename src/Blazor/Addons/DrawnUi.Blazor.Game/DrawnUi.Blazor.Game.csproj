@@ -2,7 +2,7 @@
     <!--using Directory.Build.props-->
 
     <PropertyGroup>
-        <Title>Game creation addon to DrawnUI for Blazor</Title>
+        <Title>Game creation addon to DrawnUI.NET for Blazor</Title>
         <PackageId>DrawnUi.Blazor.Game</PackageId>
         <Description>Base class for implementing a game with SkiaSharp in Blazor WebAssembly</Description>
         <PackageTags>blazor drawnui skia skiasharp draw game wasm</PackageTags>

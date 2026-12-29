@@ -13,7 +13,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for Mac Catalyst</Title>
+        <Title>DrawnUI.NET for Mac Catalyst</Title>
         <PackageId>DrawnUi.MacCatalyst</PackageId>
         <Description>Mac host for DrawnUI: Metal canvas for .NET Mac Catalyst apps with mouse, trackpad, keyboard and VoiceOver. No MAUI needed.</Description>
         <PackageTags>drawnui mac macos maccatalyst metal skia skiasharp</PackageTags>

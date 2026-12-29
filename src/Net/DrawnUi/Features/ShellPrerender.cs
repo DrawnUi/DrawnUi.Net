@@ -33,7 +33,7 @@ public static class ShellPrerender
     /// A run that finds a problem (two pages with one address, a folder it did not make, a page that did not open)
     /// writes nothing it should not, prints the problems and sets the process exit code to 1.
     /// </summary>
-    /// <param name="title">The app's name, added to every page title ("Pong - DrawnUI for Blazor").</param>
+    /// <param name="title">The app's name, added to every page title ("Pong - DrawnUI.NET for Blazor").</param>
     /// <param name="makeContent">Builds the app's content; it holds a <see cref="SkiaShell"/>. Called once per page.</param>
     public static bool RunIfRequested(string title, Func<SkiaControl> makeContent, int width = 1280, int height = 800)
     {

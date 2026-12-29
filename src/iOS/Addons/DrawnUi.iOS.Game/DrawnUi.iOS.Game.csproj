@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Title>Game creation addon to DrawnUI for iOS</Title>
+        <Title>Game creation addon to DrawnUI.NET for iOS</Title>
         <PackageId>DrawnUi.iOS.Game</PackageId>
         <Description>Base class for implementing a game with SkiaSharp in an iOS app without MAUI</Description>
         <PackageTags>ios uikit drawnui skia skiasharp draw game</PackageTags>

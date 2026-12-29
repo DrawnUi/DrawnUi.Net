@@ -1,4 +1,4 @@
-# DrawnUI for WinUI 3
+# DrawnUI.NET for WinUI 3
 
 `DrawnUi.WinUI` hosts the DrawnUI rendering engine inside a WinUI 3 (Windows App SDK) window. One
 `DrawnUiElement` is a normal WinUI element: put it anywhere in a page, beside native controls, as many

@@ -8,7 +8,7 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
         <RootNamespace>DrawnUi.MacOS</RootNamespace>
-        <Title>DrawnUI for macOS</Title>
+        <Title>DrawnUI.NET for macOS</Title>
         <PackageId>DrawnUi.MacOS</PackageId>
         <Description>Native macOS (AppKit) host for DrawnUI: a Metal canvas as a normal NSView, with mouse, trackpad, keyboard and VoiceOver. No MAUI, no Mac Catalyst.</Description>
         <PackageTags>drawnui mac macos appkit metal skia skiasharp</PackageTags>

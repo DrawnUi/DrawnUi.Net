@@ -11,7 +11,7 @@ namespace Hello;
 /// and accessibility, and the window's minimized state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for WinUI 3";
+    public const string Title = "DrawnUI.NET for WinUI 3";
 
     public const string AccessibilityNote = "WinUI 3 head: every node is a UI Automation peer under the canvas pane (role, name, help text, Invoke / Toggle patterns, live regions). Tab / Shift+Tab walk the interactive nodes with a focus ring, Enter or Space activates, Escape leaves.";
 
