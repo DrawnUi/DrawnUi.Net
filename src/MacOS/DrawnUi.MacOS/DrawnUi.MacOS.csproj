@@ -10,8 +10,12 @@
         <RootNamespace>DrawnUi.MacOS</RootNamespace>
         <Title>DrawnUI for macOS</Title>
         <PackageId>DrawnUi.MacOS</PackageId>
-        <Description>Native macOS (AppKit) host for DrawnUI: a Metal canvas as a normal NSView. No MAUI, no Mac Catalyst.</Description>
+        <Description>Native macOS (AppKit) host for DrawnUI: a Metal canvas as a normal NSView, with mouse, trackpad, keyboard and VoiceOver. No MAUI, no Mac Catalyst.</Description>
+        <PackageTags>drawnui mac macos appkit metal skia skiasharp</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>icon128.png</PackageIcon>
         <CreatePackage>false</CreatePackage>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
         <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
     </PropertyGroup>
@@ -55,6 +59,13 @@
         <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Features\Pdf\Pdf.cs" />
         <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Draw\Base\VisualTreeHandler.cs" />
         <Compile Remove="..\..\Net\DrawnUi\Views\SkiaViewAccelerated.Net.cs" />
+    </ItemGroup>
+
+    <!-- the targets file goes with the package: every app that uses it needs it to build -->
+    <ItemGroup>
+        <None Include="DrawnUi.MacOS.targets" Pack="true" PackagePath="buildTransitive" />
+        <None Include="..\README.md" Link="README.md" Pack="true" PackagePath="\" />
+        <None Include="..\..\..\icon128.png" Link="icon128.png" Pack="true" PackagePath="\" />
     </ItemGroup>
 
 </Project>

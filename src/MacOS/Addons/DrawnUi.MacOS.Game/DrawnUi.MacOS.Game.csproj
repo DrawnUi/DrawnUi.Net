@@ -1,6 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <PackageId>DrawnUi.MacOS.Game</PackageId>
+        <Title>Game creation addon to DrawnUI for macOS</Title>
+        <Description>Base class for implementing a game with SkiaSharp in a native macOS app</Description>
+        <PackageTags>mac macos appkit drawnui skia skiasharp draw game</PackageTags>
+        <PackageIcon>icon128.png</PackageIcon>
         <CreatePackage>false</CreatePackage>
         <TargetFrameworks>net10.0-macos;net11.0-macos</TargetFrameworks>
         <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
@@ -17,6 +21,7 @@
         <Using Remove="AppKit" />
         <Using Remove="CoreGraphics" />
         <Using Remove="Foundation" />
+        <None Include="..\..\..\..\icon128.png" Link="icon128.png" Pack="true" PackagePath="\" />
         <ProjectReference Include="..\..\DrawnUi.MacOS\DrawnUi.MacOS.csproj" />
     </ItemGroup>
     <Import Project="..\..\..\SharedGame\SharedGame.projitems" Label="Shared" />

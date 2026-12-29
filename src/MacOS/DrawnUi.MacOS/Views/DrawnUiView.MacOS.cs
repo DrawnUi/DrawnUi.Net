@@ -50,6 +50,7 @@ public partial class DrawnUiView : NSView, INSTextInputClient
         Canvas = createCanvas() ?? throw new InvalidOperationException("The canvas factory returned null");
         Canvas.RenderingMode = RenderingModeType.Accelerated;
         Canvas.Gestures = _gestures;
+        Canvas.NativeHost = this;
 
         _gpuView = new SkiaViewAccelerated { OnDraw = DrawFrame };
         AddSubview(_gpuView);
@@ -319,6 +320,10 @@ public partial class DrawnUiView : NSView, INSTextInputClient
 
     #endregion
 
+    /// <summary>A light tap on a Force Touch trackpad; other pointing devices give none.</summary>
+    internal void PerformHapticClick() =>
+        NSHapticFeedbackManager.DefaultPerformer.PerformFeedback(NSHapticFeedbackPattern.Alignment, NSHapticFeedbackPerformanceTime.Default);
+
     #region Keyboard
 
     /// <inheritdoc/>
@@ -463,6 +468,14 @@ public partial class DrawnUiView : NSView, INSTextInputClient
 
     private static string TextOf(NSObject value) => (value as NSAttributedString)?.Value ?? value.ToString();
 
+    private static SKRect CaretRect(SkiaEditor editor)
+    {
+        var caret = editor.Cursor?.GetAccessibilityPixelRect() ?? SKRect.Empty;
+        return caret.IsEmpty ? editor.LastDrawnAt : caret;
+    }
+
+    private SKRect _markedRect;
+
     // the composition stands in the editor as normal text, from here, until it is finished
     private int _markedAt;
 
@@ -481,6 +494,8 @@ public partial class DrawnUiView : NSView, INSTextInputClient
         if (Editor is not { } editor)
             return;
 
+        if (_marked.Length == 0)
+            _markedRect = CaretRect(editor);
         var value = TextOf(text);
         ReplaceText(value, replacementRange);
         _markedAt = Math.Max(0, editor.CursorPosition - value.Length);
@@ -549,7 +564,7 @@ public partial class DrawnUiView : NSView, INSTextInputClient
     [Export("validAttributesForMarkedText")]
     public NSString[] ValidAttributesForMarkedText => [];
 
-    /// <summary>Where the system puts its panels (accents, emoji, input methods): below the focused editor.</summary>
+    /// <summary>Where the system puts its panels (accents, emoji, input methods): at the caret of the focused editor.</summary>
     [Export("firstRectForCharacterRange:actualRange:")]
     public CGRect GetFirstRect(NSRange characterRange, out NSRange actualRange)
     {
@@ -557,7 +572,8 @@ public partial class DrawnUiView : NSView, INSTextInputClient
         if (Editor is not { } editor || Window == null)
             return CGRect.Empty;
 
-        var r = editor.LastDrawnAt;
+        // the candidate list of an input method stays where the composition began
+        var r = _marked.Length > 0 && !_markedRect.IsEmpty ? _markedRect : CaretRect(editor);
         var local = new CGRect(r.Left / Scale, r.Top / Scale, 1, r.Height / Scale);
         return Window.ConvertRectToScreen(ConvertRectToView(local, null));
     }
@@ -577,6 +593,7 @@ public partial class DrawnUiView : NSView, INSTextInputClient
             StopWatching();
             ReleaseAccessibility();
             Canvas.FrameRequested -= OnFrameRequested;
+            Canvas.NativeHost = null;
             Canvas.DisconnectedHandler();
             Canvas.Dispose();
             _gpuView.RemoveFromSuperview();
