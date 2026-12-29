@@ -1,4 +1,4 @@
-# DrawnUI for Android
+# DrawnUI.NET for Android
 
 `DrawnUi.Android` hosts the DrawnUI rendering engine in a .NET Android app. One `DrawnUiView` is a normal `View`: make it the
 whole activity or put it beside Android views. Everything inside it is drawn with SkiaSharp on the GPU. No MAUI needed.
@@ -42,6 +42,7 @@ Fonts, images, Lottie and `.sksl` files are read from the app's assets:
 ```csharp
 using DrawnUi.Draw;
 using DrawnUi.Droid;
+using DrawnUi.Views;
 
 [Activity(MainLauncher = true)]
 public class MainActivity : Activity

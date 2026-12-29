@@ -141,7 +141,7 @@ public partial class KeyboardManager
         case 2096: return InputKey.Numpad8;
         case 2097: return InputKey.Numpad9;
 
-#if DRAWNUI_IOS
+#if DRAWNUI_IOS && !DRAWNUI_MACCATALYST
 
         // on Mac Catalyst the Edit menu brings the Command shortcuts
         case 2227: return InputKey.MetaLeft;

@@ -105,6 +105,12 @@ namespace DrawnUi.Views
             if (node == null || !node.AccessibilityCanInteract)
                 return false;
 
+            // End, then Enter at once: the focus is on its way to another item of the list, the key is for that one
+            if (node is SkiaControl { Superview: { } canvas }
+                && ReferenceEquals(canvas.KeyboardFocusNode ?? canvas.AccessibilityManager.FocusedNode, node)
+                && canvas.AccessibilityManager.ActivateOnArrival())
+                return true;
+
             node.OnAccessibilityActivated();
             RefreshAfterAction(node);
             return true;
@@ -269,9 +275,23 @@ namespace DrawnUi.Views
             public bool ScrollIssued;
             /// <summary>Focus the item's last interactive node, not its first (Shift+Tab into it).</summary>
             public bool Last;
+            /// <summary>Enter or Space came before the item was reached: it is activated once it has the focus.</summary>
+            public bool Activate;
         }
 
         private GroupFocusRequest? _groupRequest;
+
+        /// <summary>The keyboard focus is on its way to an item: that item is activated when it gets there. False when none is.</summary>
+        private bool ActivateOnArrival()
+        {
+            lock (_groupRequestLock)
+            {
+                if (_groupRequest == null)
+                    return false;
+                _groupRequest.Activate = true;
+                return true;
+            }
+        }
 
         private sealed class RevealRequest
         {
@@ -657,6 +677,8 @@ namespace DrawnUi.Views
         {
             if (IsScrolledAway(_rowFocus) && IsDescendantOrSelf(gone, _rowFocus!.Cell))
                 return null; // a list item scrolled off the screen: nothing takes its focus over
+            if (_rowFocus is { } row && IsDescendantOrSelf(gone, row.Cell) && WaitsForReplacement(row))
+                return null; // the row with its new data takes it
             var listed = Array.Find(Snapshot, n => ReferenceEquals(n.Source, gone));
             if (listed is { CanInteract: true } && IsTabStop(gone))
                 return null;
@@ -681,6 +703,7 @@ namespace DrawnUi.Views
             FocusFromKeyboard(next, scale);
         }
         private long _accessibilityFocusDeadline;
+        private bool _appFocusRing; // the ring showed when the app asked: the control holding it may be gone by the frame end
         private bool _appFocusRequested; // until the frame end: the app said where the focus goes, a popup's return gives way
 
         /// <summary>
@@ -693,6 +716,7 @@ namespace DrawnUi.Views
         public void RequestAccessibilityFocus(SkiaControl control)
         {
             _appFocusRequested = true;
+            _appFocusRing = control?.Superview?.KeyboardFocusNode != null;
             Volatile.Write(ref _focusReturn, null);
             _accessibilityFocusDeadline = DrawnUi.Draw.MonotonicTime.Ms + 3000;
             Volatile.Write(ref _accessibilityFocusTarget, control);
@@ -716,7 +740,9 @@ namespace DrawnUi.Views
                     {
                         _accessibilityFocusTarget = null;
                         var canvas = wanted.Superview;
-                        var ring = canvas?.KeyboardFocusNode != null;
+                        var ring = _appFocusRing || canvas?.KeyboardFocusNode != null;
+                        // no neighbour takes over from a control that went away: the app said where the focus goes
+                        Volatile.Write(ref _keyboardHandOff, null);
                         FocusFromKeyboard(wanted, scale);
                         if (!ring && canvas != null)
                             canvas.KeyboardFocusNode = null; // the reader moved, the ring stays hidden
@@ -743,7 +769,11 @@ namespace DrawnUi.Views
                         if (n.Source is SkiaControl { AccessibilityCanInteract: true } source && IsDescendantOrSelf(source, inside))
                         {
                             _focusInside = null;
-                            FocusFromKeyboard(source, scale);
+                            // a list to choose from opens on what is chosen
+                            var chosen = n.Role != DrawnUi.Models.Aria.RoleOption ? null : Array.Find(Snapshot, o =>
+                                o.Role == n.Role && o.IsPressed == true && o.Source is SkiaControl { AccessibilityCanInteract: true } option
+                                && IsDescendantOrSelf(option, inside))?.Source;
+                            FocusFromKeyboard(chosen ?? source, scale);
                             break;
                         }
                     }
@@ -835,6 +865,8 @@ namespace DrawnUi.Views
             public SkiaControl Cell = null!;
             public object? Item;
             public int Index;
+            public int Count; // items in the list when Index was right
+            public long ReplacedDeadline; // its item was replaced: until when the focus waits for the row showing the new one
         }
 
         private RowFocus? _rowFocus; // the row that holds the focus
@@ -851,7 +883,7 @@ namespace DrawnUi.Views
             for (var child = control; child?.Parent is SkiaControl parent; child = parent)
             {
                 if (parent is SkiaLayout { IsTemplated: true } list)
-                    return new RowFocus { List = list, Cell = child, Item = child.BindingContext, Index = IndexOf(list, child) };
+                    return new RowFocus { List = list, Cell = child, Item = child.BindingContext, Index = IndexOf(list, child), Count = ItemCount(list) };
             }
 
             return null;
@@ -883,11 +915,31 @@ namespace DrawnUi.Views
                 return;
 
             if (Equals(row.Cell.BindingContext, row.Item))
-                return; // also a row waiting unused with its old item: RebuildLocked decides once it left the snapshot
+            {
+                if (row.Cell.WasInLastFrame())
+                {
+                    var at = IndexOf(row.List, row.Cell);
+                    if (Equals(ItemInSource(row.List, at), row.Item))
+                    {
+                        row.Index = at;
+                        row.Count = ItemCount(row.List);
+                    }
+
+                    return;
+                }
+
+                // a row waiting unused with its old item: RebuildLocked decides once it left the snapshot
+                if (IndexInSource(row) < 0)
+                    FocusReplacement(row, scale);
+                return;
+            }
 
             var index = IndexInSource(row);
             if (index < 0)
             {
+                if (FocusReplacement(row, scale) || WaitsForReplacement(row))
+                    return;
+
                 _rowFocus = RowOf(row.Cell) ?? row; // the item was removed: the focus stays at its place in the list
                 return;
             }
@@ -906,6 +958,80 @@ namespace DrawnUi.Views
             }
 
             LoseRow(row);
+        }
+
+        private static object? ItemInSource(SkiaLayout list, int index)
+        {
+            var source = list.ItemsWindow?.Source ?? list.EffectiveItemsSource;
+            try
+            {
+                return source != null && index >= 0 && index < source.Count ? source[index] : null;
+            }
+            catch (ArgumentOutOfRangeException) // the app is changing the list on its own thread
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// The focused item was replaced by another one at its place (fresh data for the same row) and another row shows
+        /// it: the focus goes to the same control there. False when the item was removed instead, or no row shows it yet.
+        /// </summary>
+        private bool FocusReplacement(RowFocus row, float scale)
+        {
+            if (ItemCount(row.List) != row.Count
+                || ItemAt(row.List, row.Index) is not { } next || ReferenceEquals(next, row.Cell) || !next.WasInLastFrame()
+                || !Equals(next.BindingContext, ItemInSource(row.List, row.Index)))
+                return false;
+
+            var canvas = row.List.Superview;
+            var focused = canvas?.KeyboardFocusNode ?? FocusedNode;
+            if (focused == null || !IsDescendantOrSelf(focused, row.Cell)
+                || (SamePlace((SkiaControl)focused, row.Cell, next) ?? FindTarget(next)) is not { } node)
+                return false;
+
+            var ring = canvas?.KeyboardFocusNode != null;
+            FocusFromKeyboard(node, scale);
+            if (!ring && canvas != null)
+                canvas.KeyboardFocusNode = null;
+            return true;
+        }
+
+        /// <summary>
+        /// The focused item was replaced by another one at its place and no row shows that one yet (a list measured in the
+        /// background): the focus waits for it, a second at most, instead of going to a neighbour.
+        /// </summary>
+        private static bool WaitsForReplacement(RowFocus? row)
+        {
+            if (row == null || IndexInSource(row) >= 0 || ItemCount(row.List) != row.Count || !row.List.WasInLastFrame()
+                || ReferenceEquals(ItemAt(row.List, row.Index), row.Cell))
+                return false;
+
+            var now = DrawnUi.Draw.MonotonicTime.Ms;
+            if (row.ReplacedDeadline == 0)
+                row.ReplacedDeadline = now + 1000;
+            if (now > row.ReplacedDeadline)
+                return false;
+
+            row.List.Update();
+            return true;
+        }
+
+        /// <summary>The control of <paramref name="to"/> at the place <paramref name="control"/> has in <paramref name="from"/>, null when it cannot take the focus.</summary>
+        private static ISkiaAccessibilityNode? SamePlace(SkiaControl control, SkiaControl from, SkiaControl to)
+        {
+            var found = SamePlaceView(control, from, to);
+            return found is { IsAccessibilityElement: true, AccessibilityCanInteract: true } ? found : null;
+        }
+
+        private static SkiaControl? SamePlaceView(SkiaControl control, SkiaControl from, SkiaControl to)
+        {
+            if (ReferenceEquals(control, from))
+                return to;
+            if (control.Parent is not SkiaControl parent || SamePlaceView(parent, from, to) is not { } same)
+                return null;
+            var place = parent.Views.IndexOf(control);
+            return place >= 0 && place < same.Views.Count ? same.Views[place] : null;
         }
 
         /// <summary>The focused row was scrolled off the screen: its item is still in the list, and the list is still shown.</summary>
@@ -940,10 +1066,14 @@ namespace DrawnUi.Views
 
         /// <summary>
         /// Arrow keys, Home / End, PageUp / PageDown while nothing has the focus because its list item was scrolled away: they
-        /// go on from that item, which its list scrolls in. False when there is no such item: the key is not ours.
+        /// go on from that item, which its list scrolls in. Enter and Space while the focus is on its way to an item activate
+        /// that one. False when there is no such item: the key is not ours.
         /// </summary>
         public bool MoveFromLostRow(InputKey key)
         {
+            if (key is InputKey.Enter or InputKey.Space)
+                return ActivateOnArrival();
+
             var row = _rowLost;
             if (row == null || row.List.IsDisposed || !DrawnUi.Models.Aria.IsCompositeRole(row.List.AccessibilityRole)
                 || !row.List.WasInLastFrame() || IsOutsideModal(row.List))
@@ -1429,6 +1559,8 @@ namespace DrawnUi.Views
                 {
                     ClearGroupRequest(request);
                     FocusFromKeyboard(node, scale);
+                    if (request.Activate)
+                        MainThread.BeginInvokeOnMainThread(() => Activate(node)); // app code runs where a key press runs it
                     return;
                 }
 
@@ -1557,18 +1689,22 @@ namespace DrawnUi.Views
             }
         }
 
-        public void UnregisterSubtree(ISkiaAccessibilityNode root)
+        public void UnregisterSubtree(ISkiaAccessibilityNode root) => TakeSubtree(root);
+
+        /// <summary>Unregisters the nodes of a subtree and returns them, null when it had none.</summary>
+        internal List<ISkiaAccessibilityNode>? TakeSubtree(ISkiaAccessibilityNode root)
         {
-            bool any = false;
+            List<ISkiaAccessibilityNode>? taken = null;
             foreach (var key in _nodes.Keys)
             {
                 if (IsDescendantOrSelf(key, root) && _nodes.TryRemove(key, out _))
                 {
                     key.OnAccessibilityUnregistered();
-                    any = true;
+                    (taken ??= new()).Add(key);
                 }
             }
-            if (any) _dirty = true;
+            if (taken != null) _dirty = true;
+            return taken;
         }
 
         // the thread drawing a frame now, 0 between frames; how many frames started
@@ -1716,6 +1852,13 @@ namespace DrawnUi.Views
             else if (FocusedNode != null && IsScrolledAway(_rowFocus))
                 LoseRow(_rowFocus!); // before the heads drop its element: with a screen reader or without
             Changed?.Invoke();
+
+            if (FocusedNode is { } waiting && Array.FindIndex(snapshot, n => ReferenceEquals(n.Source, waiting)) < 0
+                && WaitsForReplacement(_rowFocus))
+            {
+                _dirty = true; // looked at again once the row is there, or the wait is over
+                return;
+            }
 
             if (!IsScreenReaderRunning())
             {

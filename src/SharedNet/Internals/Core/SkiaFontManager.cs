@@ -209,7 +209,7 @@ namespace DrawnUi.Draw
 #endif
 
             if (!Path.IsPathRooted(path))
-                path = Path.Combine(AppContext.BaseDirectory, path);
+                path = Path.Combine(AppFiles.Directory, path);
 
             if (!File.Exists(path))
                 return;

@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using DrawnUi.Draw;
 using DrawnUi.Testing;
@@ -33,7 +33,7 @@ public static class ShellPrerender
     /// A run that finds a problem (two pages with one address, a folder it did not make, a page that did not open)
     /// writes nothing it should not, prints the problems and sets the process exit code to 1.
     /// </summary>
-    /// <param name="title">The app's name, added to every page title ("Pong - DrawnUI for Blazor").</param>
+    /// <param name="title">The app's name, added to every page title ("Pong - DrawnUI.NET for Blazor").</param>
     /// <param name="makeContent">Builds the app's content; it holds a <see cref="SkiaShell"/>. Called once per page.</param>
     public static bool RunIfRequested(string title, Func<SkiaControl> makeContent, int width = 1280, int height = 800)
     {
@@ -131,7 +131,7 @@ public static class ShellPrerender
             errors.Add($"{mapPath} was not made by the pre-render and stays; move it or rename it.");
 
         var links = pages.Select(p => (p.Slug, p.Title)).ToList();
-        var map = JsonSerializer.Serialize(pages.ToDictionary(p => p.Route, p => p.Slug));
+        var map = new JsonObject(pages.ToDictionary(p => p.Route, p => (JsonNode)p.Slug)).ToJsonString();
 
         // The home page keeps the site's own title (and its link preview titles) unless the app set one.
         var homeTitle = shell.PageTitle("", title) ?? (TitleTag.IsMatch(template) ? "" : title);

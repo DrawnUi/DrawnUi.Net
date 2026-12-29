@@ -1,9 +1,9 @@
-# DrawnUI for iOS
+# DrawnUI.NET for iOS
 
 `DrawnUi.iOS` hosts the DrawnUI rendering engine in a .NET iOS app. One `DrawnUiView` is a normal `UIView`: make it the
 view of a controller or put it beside UIKit views. Everything inside it is drawn with SkiaSharp on Metal. No MAUI needed.
 
-.NET 10 and .NET 11 (`net10.0-ios`, `net11.0-ios`), iOS 15 and newer. For Mac Catalyst use `DrawnUi.Maui`.
+.NET 10 and .NET 11 (`net10.0-ios`, `net11.0-ios`), iOS 15 and newer. For the Mac use `DrawnUi.MacCatalyst`.
 
 ## Install
 
@@ -42,6 +42,7 @@ Fonts, images, Lottie and `.sksl` files are read from the app bundle:
 ```csharp
 using DrawnUi.Apple;
 using DrawnUi.Draw;
+using DrawnUi.Views;
 
 public class MainController : UIViewController
 {

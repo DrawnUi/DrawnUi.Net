@@ -232,7 +232,11 @@ public sealed class AppMenuBar : SkiaShape
                         using (pixels)
                         using (var png = pixels.Encode(SKEncodedImageFormat.Png, 100))
                         {
-                            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "DrawnUI");
+                            // Mac Catalyst names a folder inside Documents as MyPictures
+                            var pictures = OperatingSystem.IsMacCatalyst()
+                                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Pictures")
+                                : Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+                            var folder = Path.Combine(pictures, "DrawnUI");
                             Directory.CreateDirectory(folder);
                             var path = Path.Combine(folder, $"{HelloHead.Title.Replace(' ', '-')}-{DateTime.Now:yyyyMMdd-HHmmss}.png");
                             using (var file = File.Create(path))

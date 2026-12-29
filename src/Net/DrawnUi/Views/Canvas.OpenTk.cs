@@ -305,18 +305,14 @@ public partial class Canvas
         CancelDesktopLongPress();
         var cts = new System.Threading.CancellationTokenSource();
         _desktopLongPressCts = cts;
-        _ = System.Threading.Tasks.Task.Delay(TouchEffect.LongPressTimeMsDefault, cts.Token).ContinueWith(t =>
+        _ = MainThread.RunAfterInput(TouchEffect.LongPressTimeMsDefault, cts.Token, () =>
         {
-            // on the UI thread, as every other gesture
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                if (cts.IsCancellationRequested || _desktopPointerDownArgs == null)
-                    return;
+            if (_desktopPointerDownArgs == null)
+                return;
 
-                _desktopLongPressFired = true;
-                OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
-            });
-        }, System.Threading.Tasks.TaskContinuationOptions.NotOnCanceled);
+            _desktopLongPressFired = true;
+            OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
+        });
     }
 
     private void CancelDesktopLongPress()

@@ -391,7 +391,9 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     private void OnAccessibilityFocusChanged(ISkiaAccessibilityNode node) => Dispatcher.BeginInvoke(() =>
     {
         Canvas.AccessibilityManager.NotifyReaderFocused(node);
-        _peer?.NotifyFocusChanged(node);
+        // the app may set the focus before any key was pressed: Enter then goes to that control
+        var peer = node == null ? _peer : EnsurePeer();
+        peer?.NotifyFocusChanged(node);
         InvalidateFocusRing();
     });
 
@@ -411,10 +413,31 @@ public class DrawnUiElement : FrameworkElement, IDisposable
     }
 
     /// <inheritdoc/>
+    protected override void OnGotKeyboardFocus(KeyboardFocusChangedEventArgs e)
+    {
+        base.OnGotKeyboardFocus(e);
+
+        // Tab came in from the native control before or after: the first or the last drawn control. Coming back to the
+        // window (no old focus) keeps the control that had the keyboard
+        if (ReferenceEquals(e.NewFocus, this) && e.OldFocus != null && !_pointerDown
+            && e.KeyboardDevice.IsKeyDown(Key.Tab) && EnsurePeer() is { FocusedPeer: null } peer)
+        {
+            _keyboardNavigating = true;
+            peer.MoveFocus(!e.KeyboardDevice.Modifiers.HasFlag(ModifierKeys.Shift));
+        }
+
+        InvalidateFocusRing();
+    }
+
+    /// <inheritdoc/>
     protected override void OnLostKeyboardFocus(KeyboardFocusChangedEventArgs e)
     {
         base.OnLostKeyboardFocus(e);
-        _peer?.ClearVirtualFocus();
+
+        // another window is in front: WPF gives the keyboard back to this element when its window returns, so the
+        // drawn control (a field being typed in) keeps its focus meanwhile
+        if (_window is not { IsActive: false })
+            _peer?.ClearVirtualFocus();
         InvalidateFocusRing();
     }
 

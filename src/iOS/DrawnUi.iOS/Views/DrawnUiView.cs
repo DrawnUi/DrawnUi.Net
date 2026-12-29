@@ -16,7 +16,7 @@ namespace DrawnUi.Apple;
 /// </code>
 /// </summary>
 [Register("DrawnUiView")]
-public class DrawnUiView : UIView
+public partial class DrawnUiView : UIView
 {
     private static bool _superInitialized;
 
@@ -86,7 +86,13 @@ public class DrawnUiView : UIView
         Canvas.ConnectDesktopDrawable(_gpuView);
         Canvas.FrameRequested += OnFrameRequested;
         Canvas.FocusedItemChanged += OnDrawnFocusChanged;
+        AttachPlatformInput();
     }
+
+    /// <summary>Input only one of the Apple heads has (Mac: DrawnUiView.Mac.cs).</summary>
+    partial void AttachPlatformInput();
+
+    partial void DetachPlatformInput();
 
     private static void EnsureSuperInitialized()
     {
@@ -98,7 +104,7 @@ public class DrawnUiView : UIView
             action => NSRunLoop.Main.BeginInvokeOnMainThread(action),
             () => NSThread.IsMain);
 
-        Super.Services ??= new AppPackageServices(NSBundle.MainBundle.BundlePath);
+        Super.Services ??= new AppPackageServices(AppFiles.Directory);
         Super.SetClipboardText ??= text => MainThread.BeginInvokeOnMainThread(() => UIPasteboard.General.String = text);
         Super.Init();
         Super.StartKeyboardTracking();
@@ -253,18 +259,43 @@ public class DrawnUiView : UIView
 
     private void Release(NSSet touches, bool cancelled)
     {
+#if DRAWNUI_MACCATALYST
+
+        if (TryMouse(touches, cancelled ? UITouchPhase.Cancelled : UITouchPhase.Ended))
+            return;
+
+#endif
+
         Send(touches, (id, x, y, w, h) => Canvas.HandleTouchUp(id, x, y, w, h, cancelled));
         foreach (var touch in touches.Cast<UITouch>())
             _touchIds.Remove(touch.Handle);
     }
 
     /// <inheritdoc/>
-    public override void TouchesBegan(NSSet touches, UIEvent? evt) =>
+    public override void TouchesBegan(NSSet touches, UIEvent? evt)
+    {
+#if DRAWNUI_MACCATALYST
+
+        if (TryMouse(touches, UITouchPhase.Began, evt))
+            return;
+
+#endif
+
         Send(touches, (id, x, y, w, h) => Canvas.HandleTouchDown(id, x, y, w, h));
+    }
 
     /// <inheritdoc/>
-    public override void TouchesMoved(NSSet touches, UIEvent? evt) =>
+    public override void TouchesMoved(NSSet touches, UIEvent? evt)
+    {
+#if DRAWNUI_MACCATALYST
+
+        if (TryMouse(touches, UITouchPhase.Moved))
+            return;
+
+#endif
+
         Send(touches, (id, x, y, w, h) => Canvas.HandleTouchMove(id, x, y, w, h));
+    }
 
     /// <inheritdoc/>
     public override void TouchesEnded(NSSet touches, UIEvent? evt) => Release(touches, false);
@@ -308,6 +339,16 @@ public class DrawnUiView : UIView
         {
             var key = KeyboardManager.MapToMaui((int)press.Type);
             var flags = press.Key?.ModifierFlags ?? 0;
+#if DRAWNUI_MACCATALYST
+
+            if (!typing && key == InputKey.Tab && !TakeTab())
+            {
+                used = true;
+                continue;
+            }
+
+#endif
+
             if (!typing && key != InputKey.Unknown)
                 Canvas.HandleKeyboardNavigation(key, flags.HasFlag(UIKeyModifierFlags.Shift));
 
@@ -356,6 +397,7 @@ public class DrawnUiView : UIView
             _displayLink = null;
             Canvas.FrameRequested -= OnFrameRequested;
             Canvas.FocusedItemChanged -= OnDrawnFocusChanged;
+            DetachPlatformInput();
             Canvas.DetachHost();
             Canvas.DisconnectedHandler();
             Canvas.Dispose();

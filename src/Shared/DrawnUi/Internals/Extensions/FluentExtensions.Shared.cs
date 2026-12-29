@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.ComponentModel;
 using System.Linq;
 using System.Linq.Expressions;
@@ -1385,10 +1385,30 @@ namespace DrawnUi.Draw
             where T : SkiaControl
             where TSource : INotifyPropertyChanged
         {
+            // One subscription at a time: a recycled cell listens to the item it shows now, not to the earlier ones
+            TSource observed = default;
+            PropertyChangedEventHandler observedHandler = null;
+
+            void Unsubscribe()
+            {
+                if (observedHandler == null)
+                    return;
+
+                observed.PropertyChanged -= observedHandler;
+                observedHandler = null;
+                observed = default;
+            }
+
             // Local method to handle subscription and initial call
             void SubscribeToViewModel(TSource tvm)
             {
-                Observe(control, tvm, (me, prop) => { InvokeCallback(me, tvm, prop); });
+                Unsubscribe();
+
+                observed = tvm;
+                observedHandler = (sender, args) => InvokeCallback(control, tvm, args.PropertyName);
+                tvm.PropertyChanged += observedHandler;
+
+                InvokeCallback(control, tvm, nameof(SkiaControl.BindingContext));
             }
 
             // Local method to safely invoke the callback
@@ -1425,8 +1445,12 @@ namespace DrawnUi.Draw
                 {
                     // Set up the actual subscription
                     SubscribeToViewModel(tvm);
+                    return;
                 }
-                else if (control.BindingContext != null && debugTypeMismatch)
+
+                Unsubscribe();
+
+                if (control.BindingContext != null && debugTypeMismatch)
                 {
                     // BindingContext changed but is still the wrong type - log a warning
                     Trace.WriteLine(
@@ -1439,6 +1463,7 @@ namespace DrawnUi.Draw
             control.ExecuteUponDisposal[subscriptionKey] = () =>
             {
                 control.ApplyingBindingContext -= ControlOnApplyingBindingContext;
+                Unsubscribe();
             };
 
             return control;

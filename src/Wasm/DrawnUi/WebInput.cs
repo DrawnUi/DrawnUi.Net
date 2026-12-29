@@ -68,25 +68,21 @@ public static partial class WebInput
         CancelLongPress();
         _longPressFired = false;
         if (button == 0 && ActiveTouchIds.Count == 1)
-            _ = LongPressAfterDelay(args);
+            ScheduleLongPress(args);
     }
 
-    static async Task LongPressAfterDelay(TouchActionEventArgs downArgs)
+    static void ScheduleLongPress(TouchActionEventArgs downArgs)
     {
         var cts = new CancellationTokenSource();
         _longPressCts = cts;
-        try
+        _ = MainThread.RunAfterInput(TouchEffect.LongPressTimeMsDefault, cts.Token, () =>
         {
-            await Task.Delay(TouchEffect.LongPressTimeMsDefault, cts.Token);
-        }
-        catch (TaskCanceledException)
-        {
-            return;
-        }
-        if (cts.IsCancellationRequested || !ReferenceEquals(PointerDownArgs.GetValueOrDefault(downArgs.Id), downArgs))
-            return;
-        _longPressFired = true;
-        TargetCanvas?.OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
+            if (!ReferenceEquals(PointerDownArgs.GetValueOrDefault(downArgs.Id), downArgs))
+                return;
+
+            _longPressFired = true;
+            TargetCanvas?.OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
+        });
     }
 
     static void CancelLongPress()

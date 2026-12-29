@@ -10,7 +10,7 @@ namespace Hello;
 /// and accessibility, and the window's minimized state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for iOS";
+    public const string Title = "DrawnUI.NET for iOS";
 
     public const string AccessibilityNote = "iOS head: VoiceOver reads every node (role, name, hint, value). Swipe walks the nodes, a double tap activates, swipe up / down adjusts a slider, three fingers page a scroll.";
 

@@ -1,0 +1,17 @@
+<Project>
+    <!-- Why this touches private targets of the macOS SDK: the SDK gives every dylib a longer install name before it links the
+         app (_ComputeDynamicLibrariesToReidentify, _InstallNameTool). libHarfBuzzSharp.dylib 15.0.0.100 has no room in its header
+         for it, so the build stops with "install_name_tool: ... larger updated load commands do not fit". The SDK has no public
+         switch for one file that we know of. The library keeps its own @rpath name here, and the app gets the matching rpath.
+         Remove both targets once HarfBuzzSharp ships a library linked with -headerpad_max_install_names. -->
+    <Target Name="DrawnUiKeepHarfBuzzName" AfterTargets="_ComputeDynamicLibrariesToReidentify">
+        <ItemGroup>
+            <_DynamicLibraryToReidentify Remove="@(_DynamicLibraryToReidentify)" Condition="'%(Filename)' == 'libHarfBuzzSharp'" />
+        </ItemGroup>
+    </Target>
+    <Target Name="DrawnUiHarfBuzzRpath" BeforeTargets="_LinkNativeExecutable">
+        <ItemGroup>
+            <_CustomLinkFlags Include="-Wl,-rpath,@executable_path/../MonoBundle" />
+        </ItemGroup>
+    </Target>
+</Project>

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>Game creation addon to DrawnUI.NET for Mac Catalyst</Title>
+        <PackageId>DrawnUi.MacCatalyst.Game</PackageId>
+        <Description>Base class for implementing a game with SkiaSharp in a Mac app without MAUI</Description>
+        <PackageTags>mac macos maccatalyst drawnui skia skiasharp draw game</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <TargetFrameworks>net10.0-maccatalyst;net11.0-maccatalyst</TargetFrameworks>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <!-- the lowest the .NET 11 SDK builds for -->
+        <SupportedOSPlatformVersion Condition="$(TargetFramework.StartsWith('net11.0'))">17.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <PackageIcon>icon128.png</PackageIcon>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;DRAWNUI_MACCATALYST;NET;DRAWNUI_NET</DefineConstants>
+        <!-- Same as DrawnUi.MacCatalyst: the net*-maccatalyst TFM must not read as the MAUI head in shared code. -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <Target Name="DrawnUiStripMauiIosDefine" BeforeTargets="CoreCompile">
+        <PropertyGroup>
+            <DefineConstants>;$(DefineConstants);</DefineConstants>
+            <DefineConstants>$(DefineConstants.Replace(';IOS;', ';').Replace(';MACCATALYST;', ';'))</DefineConstants>
+        </PropertyGroup>
+    </Target>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\..\icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedGame\SharedGame.projitems" Label="Shared" />
+
+</Project>

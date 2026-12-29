@@ -1,0 +1,130 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0-maccatalyst</TargetFramework>
+        <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>HelloMacCatalyst</RootNamespace>
+        <AssemblyName>HelloMacCatalyst</AssemblyName>
+        <ApplicationId>net.drawnui.hellomaccatalyst</ApplicationId>
+        <ApplicationTitle>DrawnUI.NET Catalyst</ApplicationTitle>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <AppIcon>AppIcon</AppIcon>
+        <DefineConstants>$(DefineConstants);HELLO_MACCATALYST</DefineConstants>
+        <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Game\DrawnUi.MacCatalyst.Game.csproj" />
+    </ItemGroup>
+
+    <!-- startup and window: the files of HelloIos -->
+    <ItemGroup>
+        <Compile Include="..\..\..\iOS\Samples\HelloIos\AppDelegate.cs" Link="AppDelegate.cs" />
+        <Compile Include="..\..\..\iOS\Samples\HelloIos\Main.cs" Link="Main.cs" />
+        <Compile Include="..\..\..\iOS\Samples\HelloIos\SceneDelegate.cs" Link="SceneDelegate.cs" />
+    </ItemGroup>
+
+    <!-- the screens every .NET Hello app shows, and the game of the Pong page -->
+    <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
+    <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
+
+    <!-- the HelloWpf assets in the app bundle: DrawnUI resolves "fonts/..." and "images/..." there -->
+    <ItemGroup Label="fonts">
+        <BundleResource Include="$(HelloAssets)fonts\NotoSansMathSymbols-Subset.ttf" LogicalName="fonts/NotoSansMathSymbols-Subset.ttf" />
+        <BundleResource Include="$(HelloAssets)fonts\NotoSansSymbols2-Subset.ttf" LogicalName="fonts/NotoSansSymbols2-Subset.ttf" />
+        <BundleResource Include="$(HelloAssets)fonts\OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
+        <BundleResource Include="$(HelloAssets)fonts\OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
+        <BundleResource Include="$(HelloAssets)fonts\Orbitron-Regular.ttf" LogicalName="fonts/Orbitron-Regular.ttf" />
+    </ItemGroup>
+
+    <ItemGroup Label="images">
+        <BundleResource Include="$(HelloAssets)images\8.jpg" LogicalName="images/8.jpg" />
+        <BundleResource Include="$(HelloAssets)images\baboon.jpg" LogicalName="images/baboon.jpg" />
+        <BundleResource Include="$(HelloAssets)images\banana.gif" LogicalName="images/banana.gif" />
+        <BundleResource Include="$(HelloAssets)images\drawnui.svg" LogicalName="images/drawnui.svg" />
+        <BundleResource Include="$(HelloAssets)images\dungeon.jpg" LogicalName="images/dungeon.jpg" />
+        <BundleResource Include="$(HelloAssets)images\glass2.jpg" LogicalName="images/glass2.jpg" />
+        <BundleResource Include="$(HelloAssets)images\hugrobot2.jpg" LogicalName="images/hugrobot2.jpg" />
+        <BundleResource Include="$(HelloAssets)images\nebula.jpg" LogicalName="images/nebula.jpg" />
+    </ItemGroup>
+
+    <ItemGroup Label="lottie">
+        <BundleResource Include="$(HelloAssets)lottie\ok.json" LogicalName="lottie/ok.json" />
+        <BundleResource Include="$(HelloAssets)lottie\shield.json" LogicalName="lottie/shield.json" />
+    </ItemGroup>
+
+    <ItemGroup Label="anims">
+        <BundleResource Include="$(HelloAssets)anims\BlueWarrior\Warrior_Attack1.png" LogicalName="anims/BlueWarrior/Warrior_Attack1.png" />
+        <BundleResource Include="$(HelloAssets)anims\BlueWarrior\Warrior_Attack2.png" LogicalName="anims/BlueWarrior/Warrior_Attack2.png" />
+        <BundleResource Include="$(HelloAssets)anims\BlueWarrior\Warrior_Guard.png" LogicalName="anims/BlueWarrior/Warrior_Guard.png" />
+        <BundleResource Include="$(HelloAssets)anims\BlueWarrior\Warrior_Idle.png" LogicalName="anims/BlueWarrior/Warrior_Idle.png" />
+        <BundleResource Include="$(HelloAssets)anims\BlueWarrior\Warrior_Run.png" LogicalName="anims/BlueWarrior/Warrior_Run.png" />
+        <BundleResource Include="$(HelloAssets)anims\RedWarrior\Warrior_Attack1.png" LogicalName="anims/RedWarrior/Warrior_Attack1.png" />
+        <BundleResource Include="$(HelloAssets)anims\RedWarrior\Warrior_Attack2.png" LogicalName="anims/RedWarrior/Warrior_Attack2.png" />
+        <BundleResource Include="$(HelloAssets)anims\RedWarrior\Warrior_Guard.png" LogicalName="anims/RedWarrior/Warrior_Guard.png" />
+        <BundleResource Include="$(HelloAssets)anims\RedWarrior\Warrior_Idle.png" LogicalName="anims/RedWarrior/Warrior_Idle.png" />
+        <BundleResource Include="$(HelloAssets)anims\RedWarrior\Warrior_Run.png" LogicalName="anims/RedWarrior/Warrior_Run.png" />
+        <BundleResource Include="$(HelloAssets)anims\Trees\Tree1.png" LogicalName="anims/Trees/Tree1.png" />
+        <BundleResource Include="$(HelloAssets)anims\Trees\Tree2.png" LogicalName="anims/Trees/Tree2.png" />
+    </ItemGroup>
+
+    <ItemGroup Label="shaders">
+        <BundleResource Include="$(HelloAssets)shaders\blit.sksl" LogicalName="shaders/blit.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\ripples.sksl" LogicalName="shaders/ripples.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\bookflip.sksl" LogicalName="shaders/transitions/bookflip.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\bounce.sksl" LogicalName="shaders/transitions/bounce.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\bowtiehorizontal.sksl" LogicalName="shaders/transitions/bowtiehorizontal.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\bowtievertical.sksl" LogicalName="shaders/transitions/bowtievertical.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\butterflywavescrawler.sksl" LogicalName="shaders/transitions/butterflywavescrawler.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\circlecrop.sksl" LogicalName="shaders/transitions/circlecrop.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\circleopen.sksl" LogicalName="shaders/transitions/circleopen.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\colorphase.sksl" LogicalName="shaders/transitions/colorphase.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\crosshatch.sksl" LogicalName="shaders/transitions/crosshatch.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\crosswarp.sksl" LogicalName="shaders/transitions/crosswarp.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\crosszoom.sksl" LogicalName="shaders/transitions/crosszoom.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\cube.sksl" LogicalName="shaders/transitions/cube.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\doorway.sksl" LogicalName="shaders/transitions/doorway.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\dreamy.sksl" LogicalName="shaders/transitions/dreamy.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\dreamyzoom.sksl" LogicalName="shaders/transitions/dreamyzoom.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\edgetransition.sksl" LogicalName="shaders/transitions/edgetransition.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\fade.sksl" LogicalName="shaders/transitions/fade.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\fadecolor.sksl" LogicalName="shaders/transitions/fadecolor.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\fadegrayscale.sksl" LogicalName="shaders/transitions/fadegrayscale.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\filmburn.sksl" LogicalName="shaders/transitions/filmburn.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\flyeye.sksl" LogicalName="shaders/transitions/flyeye.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\heart.sksl" LogicalName="shaders/transitions/heart.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\kaleidoscope.sksl" LogicalName="shaders/transitions/kaleidoscope.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\linearblur.sksl" LogicalName="shaders/transitions/linearblur.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\morph.sksl" LogicalName="shaders/transitions/morph.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\mosaic.sksl" LogicalName="shaders/transitions/mosaic.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\pagecurl.sksl" LogicalName="shaders/transitions/pagecurl.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\pagecurlbtm.sksl" LogicalName="shaders/transitions/pagecurlbtm.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\pixelize.sksl" LogicalName="shaders/transitions/pixelize.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\radial.sksl" LogicalName="shaders/transitions/radial.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\rectangle.sksl" LogicalName="shaders/transitions/rectangle.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\rectanglecrop.sksl" LogicalName="shaders/transitions/rectanglecrop.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\rolls.sksl" LogicalName="shaders/transitions/rolls.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\scalein.sksl" LogicalName="shaders/transitions/scalein.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\squeeze.sksl" LogicalName="shaders/transitions/squeeze.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\squeezewire.sksl" LogicalName="shaders/transitions/squeezewire.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\stereoviewer.sksl" LogicalName="shaders/transitions/stereoviewer.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\swap.sksl" LogicalName="shaders/transitions/swap.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\swirl.sksl" LogicalName="shaders/transitions/swirl.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\tangentmotionblur.sksl" LogicalName="shaders/transitions/tangentmotionblur.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\tvstatic.sksl" LogicalName="shaders/transitions/tvstatic.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\waterdrop.sksl" LogicalName="shaders/transitions/waterdrop.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\wind.sksl" LogicalName="shaders/transitions/wind.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\windowblinds.sksl" LogicalName="shaders/transitions/windowblinds.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\windowslice.sksl" LogicalName="shaders/transitions/windowslice.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\wipedown.sksl" LogicalName="shaders/transitions/wipedown.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\wipeleft.sksl" LogicalName="shaders/transitions/wipeleft.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\wiperight.sksl" LogicalName="shaders/transitions/wiperight.sksl" />
+        <BundleResource Include="$(HelloAssets)shaders\transitions\wipeup.sksl" LogicalName="shaders/transitions/wipeup.sksl" />
+    </ItemGroup>
+
+</Project>

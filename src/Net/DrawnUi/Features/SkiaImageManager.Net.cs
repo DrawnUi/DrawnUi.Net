@@ -718,7 +718,7 @@ public partial class SkiaImageManager : IDisposable
             source = source[..query];
         if (File.Exists(source))
             return source;
-        var combined = Path.Combine(AppContext.BaseDirectory, source);
+        var combined = Path.Combine(AppFiles.Directory, source);
         return File.Exists(combined) ? combined : null;
     }
 }
