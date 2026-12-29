@@ -210,12 +210,13 @@ public class DrawnUiView : FrameLayout
 
         PostTick(); // looks again at the next refresh, until the render thread took this change
 
-        var refresh = 1_000_000_000L / (Super.RefreshRate > 0 ? Super.RefreshRate : 60);
+        // whole nanoseconds: a float loses the time of a phone that has been on for hours
+        var refresh = (long)(1_000_000_000L / (Super.RefreshRate > 0 ? Super.RefreshRate : 60));
         if (!Canvas.WantsFrame || Super.MaxFps > 0 && nanos - _lastTick < 1_000_000_000.0 / Super.MaxFps - refresh / 2)
             return;
 
         _lastTick = nanos;
-        _gpuView.Update((long)(nanos + refresh)); // on screen at the next refresh
+        _gpuView.Update(nanos + refresh); // on screen at the next refresh
     }
 
     // render thread
