@@ -63,6 +63,9 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     /// <summary>True once at least one frame has been painted.</summary>
     public bool HasDrawn { get; private set; }
 
+    /// <summary>True when the last painted frame did not reach the screen: it needs another one.</summary>
+    internal bool PresentMissed { get; private set; }
+
     /// <summary>Timestamp of the frame being drawn, in nanoseconds.</summary>
     public long FrameTime { get; private set; }
 
@@ -138,7 +141,7 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
             surface.Flush();
             _context.Flush();
             HasDrawn = true;
-            Present(width, height);
+            PresentMissed = !Present(width, height);
         }
         catch (Exception e)
         {
@@ -151,15 +154,15 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         }
     }
 
-    private void Present(int width, int height)
+    private bool Present(int width, int height)
     {
         var drawable = CurrentDrawable; // taken last: waiting for it overlaps the render
         if (drawable?.Texture == null || (int)drawable.Texture.Width != width || (int)drawable.Texture.Height != height)
-            return;
+            return false;
 
         using var buffer = _queue!.CommandBuffer();
         if (buffer == null)
-            return;
+            return false;
 
         using var blit = buffer.BlitCommandEncoder;
         blit.CopyFromTexture(_texture!, 0, 0, new MTLOrigin(0, 0, 0), new MTLSize(width, height, 1),
@@ -169,6 +172,7 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         buffer.AddCompletedHandler(_ => Interlocked.Decrement(ref _framesInFlight));
         buffer.PresentDrawable(drawable);
         buffer.Commit();
+        return true;
     }
 
     /// <inheritdoc/>
