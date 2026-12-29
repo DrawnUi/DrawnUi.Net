@@ -11,6 +11,9 @@ namespace DrawnUi.Controls
         {
         }
 
+        /// <summary>The rows belong to the wheel inside: the picker itself is a plain layout, also with its own ItemTemplate.</summary>
+        public override bool IsTemplated => false;
+
         protected virtual void AttachScroller(SkiaWheelScroll scroller)
         {
             if (scroller != null)
