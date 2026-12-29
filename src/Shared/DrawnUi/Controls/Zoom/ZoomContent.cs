@@ -6,14 +6,8 @@ using System.Drawing;
 namespace DrawnUi.Draw;
 
 /// <summary>
-/// Wrapper to zoom and pan content by changing the rendering scale so not affecting quality, this is not a transform.
-///
-/// DEBUG INSTRUCTIONS:
-/// - Key debug outputs are enabled for pan movements and clamp operations
-/// - Call DumpDebugState() manually to get a full state dump
-/// - Uncomment debug sections in DrawViews, MeasureContent, ComputeContentScale for frame-by-frame debugging
-/// - Watch for [ClampOffsetImage] CLAMPED! messages to see when pan limits are hit
-/// - The DebugSummary provides comprehensive state when hitting pan limits
+/// Zooms and pans content that fills it, such as a picture. The content is drawn into a larger area, not
+/// stretched by a transform. Give it content with Fill options: a child with a fixed size does not grow.
 /// </summary>
 public class ZoomContent : ContentLayout, ISkiaGestureListener
 {
@@ -118,8 +112,8 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
         false);
 
     /// <summary>
-    /// When false (default), panning centers the zoom on the finger position (finger "sticks" to content).
-    /// When true, panning moves the content like a scroll view (content moves in same direction as finger).
+    /// False (default): the content moves against the finger, as when the finger moves the view over it.
+    /// True: the content moves with the finger, as in a scroll.
     /// </summary>
     public bool InvertPan
     {
