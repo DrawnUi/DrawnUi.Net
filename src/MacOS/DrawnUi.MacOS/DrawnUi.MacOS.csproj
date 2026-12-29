@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net11.0-macos</TargetFramework>
+        <TargetFrameworks>net10.0-macos;net11.0-macos</TargetFrameworks>
         <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -44,6 +44,7 @@
     <ItemGroup>
         <Compile Include="..\..\Net\DrawnUi\**\*.cs" Exclude="..\..\Net\DrawnUi\obj\**\*.cs;..\..\Net\DrawnUi\bin\**\*.cs" />
         <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\ThermalStateService.Apple.cs" Link="SharedApple\ThermalStateService.Apple.cs" />
         <Compile Include="..\..\Wpf\Drawnui.Wpf\Draw\SkiaEditor.Wpf.cs" Link="SharedWpf\SkiaEditor.Wpf.cs" />
     </ItemGroup>
 

@@ -12,7 +12,7 @@ public static class HelloHead
 {
     public const string Title = "DrawnUI for macOS";
 
-    public const string AccessibilityNote = "macOS head: Tab and Shift+Tab walk the controls, the arrow keys move inside a group, Enter and Space activate. VoiceOver: not in this prototype yet.";
+    public const string AccessibilityNote = "macOS head: Tab and Shift+Tab walk the controls, the arrow keys move inside a group, Enter and Space activate. VoiceOver reads every node: role, name, hint, value.";
 
     public const string EditorNote = "A focused drawn editor is a macOS text input client: accents, the emoji panel and the Edit menu work.";
 

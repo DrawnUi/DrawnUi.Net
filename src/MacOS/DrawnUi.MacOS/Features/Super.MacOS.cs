@@ -8,6 +8,7 @@ namespace DrawnUi.Draw;
 public partial class Super
 {
     private static bool _macInitialized;
+    private static ThermalStateService? _thermalService;
 
     internal static void InitMacOS()
     {
@@ -27,6 +28,9 @@ public partial class Super
         SetScreen(screen);
         NSNotificationCenter.DefaultCenter.AddObserver(NSApplication.DidBecomeActiveNotification, _ => OnWentForeground());
         NSNotificationCenter.DefaultCenter.AddObserver(NSApplication.DidHideNotification, _ => OnWentBackground());
+        _thermalService = new ThermalStateService();
+        OnThermalStateChanged(_thermalService.CurrentState);
+        _thermalService.StateChanged += OnThermalStateChanged;
         DrawnExtensions.StartupSettings?.Startup?.Invoke(Services);
     }
 

@@ -1,4 +1,4 @@
-using System.Reflection;
+using System.Globalization;
 using AppKit;
 using CoreGraphics;
 using DrawnUi.Draw;
@@ -32,6 +32,11 @@ public class AppDelegate : NSApplicationDelegate
     public override void DidFinishLaunching(NSNotification notification)
     {
         BuildMenu();
+
+        // Numbers in captions read the same on every machine ("0.005", never "0,005").
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
         Super.UseDrawnUi().ConfigureFonts(fonts => fonts
             .AddFont("fonts/OpenSans-Regular.ttf", "FontText")
             .AddFont("fonts/OpenSans-Semibold.ttf", "FontText", FontWeight.SemiBold)
@@ -53,6 +58,10 @@ public class AppDelegate : NSApplicationDelegate
                     Setters = { new Setter { Property = SkiaButton.FontFamilyProperty, Value = "FontText" } },
                 }))
             .Build();
+
+        // Every label is read as text, every button is a button, as in the React demo.
+        SkiaLabel.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleText;
+        SkiaButton.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleButton;
 
         var view = new DrawnUiView();
         view.Canvas.BackgroundColor = HelloRoot.Background;

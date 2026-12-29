@@ -17,7 +17,7 @@ namespace DrawnUi.MacOS;
 /// </code>
 /// </summary>
 [Register("DrawnUiView")]
-public class DrawnUiView : NSView, INSTextInputClient
+public partial class DrawnUiView : NSView, INSTextInputClient
 {
     private readonly SkiaViewAccelerated _gpuView;
     private CADisplayLink? _link;
@@ -235,6 +235,7 @@ public class DrawnUiView : NSView, INSTextInputClient
     /// <inheritdoc/>
     public override void MouseDown(NSEvent theEvent)
     {
+        EndComposition();
         Window?.MakeFirstResponder(this);
         _pressIsMenu = theEvent.ModifierFlags.HasFlag(NSEventModifierMask.ControlKeyMask);
         if (_pressIsMenu)
@@ -462,23 +463,58 @@ public class DrawnUiView : NSView, INSTextInputClient
 
     private static string TextOf(NSObject value) => (value as NSAttributedString)?.Value ?? value.ToString();
 
+    // the composition stands in the editor as normal text, from here, until it is finished
+    private int _markedAt;
+
     /// <summary>Typed text, an accent, an emoji, a finished composition.</summary>
     [Export("insertText:replacementRange:")]
     public void InsertText(NSObject text, NSRange replacementRange)
     {
+        ReplaceText(TextOf(text), replacementRange);
         _marked = string.Empty;
+    }
+
+    /// <summary>A composition in progress (an input method, a dead key): shown in place while it is typed.</summary>
+    [Export("setMarkedText:selectedRange:replacementRange:")]
+    public void SetMarkedText(NSObject text, NSRange selectedRange, NSRange replacementRange)
+    {
         if (Editor is not { } editor)
             return;
 
-        // the accent panel replaces the letter before the caret
-        if (replacementRange.Location != NSRange.NotFound && replacementRange.Length > 0)
-            editor.StubSelectRange((int)replacementRange.Location, (int)replacementRange.Length);
-        Canvas.HandleDesktopTextInput(TextOf(text));
+        var value = TextOf(text);
+        ReplaceText(value, replacementRange);
+        _markedAt = Math.Max(0, editor.CursorPosition - value.Length);
+        _marked = value;
+        if (value.Length > 0 && selectedRange.Location != NSRange.NotFound && selectedRange.Location + selectedRange.Length <= value.Length)
+            editor.StubSelectRange(_markedAt + (int)selectedRange.Location, (int)selectedRange.Length);
     }
 
-    /// <summary>A composition in progress; it shows once it is finished.</summary>
-    [Export("setMarkedText:selectedRange:replacementRange:")]
-    public void SetMarkedText(NSObject text, NSRange selectedRange, NSRange replacementRange) => _marked = TextOf(text);
+    private void ReplaceText(string text, NSRange replacementRange)
+    {
+        if (Editor is not { } editor)
+            return;
+
+        if (_marked.Length > 0)
+            editor.StubSelectRange(_markedAt, _marked.Length);
+        else if (replacementRange.Location != NSRange.NotFound && replacementRange.Length > 0)
+            editor.StubSelectRange((int)replacementRange.Location, (int)replacementRange.Length); // the accent panel: the letter before the caret
+
+        if (text.Length > 0)
+            Canvas.HandleDesktopTextInput(text);
+        else if (_marked.Length > 0)
+            Canvas.DesktopEditorBackspace();
+        Canvas.Update();
+    }
+
+    // a click or a focus change ends the composition; what is typed stays
+    private void EndComposition()
+    {
+        if (_marked.Length == 0)
+            return;
+
+        _marked = string.Empty;
+        InputContext?.DiscardMarkedText();
+    }
 
     /// <inheritdoc/>
     [Export("unmarkText")]
@@ -490,9 +526,7 @@ public class DrawnUiView : NSView, INSTextInputClient
 
     /// <inheritdoc/>
     [Export("markedRange")]
-    public NSRange MarkedRange => _marked.Length > 0 && Editor is { } editor
-        ? new NSRange(editor.CursorPosition, _marked.Length)
-        : new NSRange(NSRange.NotFound, 0);
+    public NSRange MarkedRange => _marked.Length > 0 ? new NSRange(_markedAt, _marked.Length) : new NSRange(NSRange.NotFound, 0);
 
     /// <inheritdoc/>
     [Export("selectedRange")]
@@ -541,6 +575,7 @@ public class DrawnUiView : NSView, INSTextInputClient
         {
             _disposed = true;
             StopWatching();
+            ReleaseAccessibility();
             Canvas.FrameRequested -= OnFrameRequested;
             Canvas.DisconnectedHandler();
             Canvas.Dispose();

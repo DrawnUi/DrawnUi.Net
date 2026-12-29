@@ -2,7 +2,7 @@
     <PropertyGroup>
         <PackageId>DrawnUi.MacOS.Game</PackageId>
         <CreatePackage>false</CreatePackage>
-        <TargetFramework>net11.0-macos</TargetFramework>
+        <TargetFrameworks>net10.0-macos;net11.0-macos</TargetFrameworks>
         <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>

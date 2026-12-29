@@ -10,10 +10,16 @@
         <AssemblyName>HelloMacOS</AssemblyName>
         <ApplicationId>net.drawnui.hellomacos</ApplicationId>
         <ApplicationTitle>DrawnUI macOS</ApplicationTitle>
+        <AppIcon>AppIcon</AppIcon>
         <ApplicationVersion>1</ApplicationVersion>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <DefineConstants>$(DefineConstants);HELLO_MAC</DefineConstants>
         <HelloAssets>..\..\..\Wpf\Samples\HelloWpf\</HelloAssets>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <!-- macOS trims nothing unless asked: a third of the size -->
+        <TrimMode>full</TrimMode>
     </PropertyGroup>
 
     <ItemGroup>
