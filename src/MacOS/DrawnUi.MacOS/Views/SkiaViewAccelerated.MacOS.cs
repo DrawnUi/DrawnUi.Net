@@ -1,3 +1,4 @@
+using CoreAnimation;
 using CoreGraphics;
 using Metal;
 using MetalKit;
@@ -37,6 +38,9 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         AutoResizeDrawable = true;
         Paused = true; // the hosting DrawnUiView draws on its display link
         EnableSetNeedsDisplay = false;
+        // every frame goes out with its Core Animation transaction: a resize and its picture reach the screen together, and
+        // the layer never changes the way it presents, which could show it empty for a moment
+        PresentsWithTransaction = true;
         Delegate = this;
     }
 
@@ -97,7 +101,7 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     /// </summary>
     internal bool UpdateWithLayout()
     {
-        _withLayout = PresentsWithTransaction = true;
+        _withLayout = true;
         try
         {
             // the display link gives its frames a time slightly ahead: time never runs backwards
@@ -105,7 +109,7 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         }
         finally
         {
-            _withLayout = PresentsWithTransaction = false;
+            _withLayout = false;
         }
     }
 
@@ -192,17 +196,11 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         blit.EndEncoding();
         Interlocked.Increment(ref _framesInFlight);
         buffer.AddCompletedHandler(_ => Interlocked.Decrement(ref _framesInFlight));
-        if (_withLayout)
-        {
-            buffer.Commit();
-            buffer.WaitUntilScheduled();
-            drawable.Present(); // in the transaction that resizes the layer
-        }
-        else
-        {
-            buffer.PresentDrawable(drawable);
-            buffer.Commit();
-        }
+        buffer.Commit();
+        buffer.WaitUntilScheduled();
+        CATransaction.Begin(); // during a layout this one belongs to the transaction that resizes the layer
+        drawable.Present();
+        CATransaction.Commit();
 
         return true;
     }

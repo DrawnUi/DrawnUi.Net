@@ -110,6 +110,7 @@ public partial class DrawnUiView : NSView, INSTextInputClient
             if (weak.TryGetTarget(out var view))
                 view.Canvas.OnWindowDeactivated(); // open menus close
         }, Window);
+        Canvas.SetWindowActive(Window.IsKeyWindow); // a window opened behind another app is told neither
 
         // follows the display the window is on, also a 120 Hz one
         _link = GetDisplayLink(this, new Selector("drawnUiTick:"));
