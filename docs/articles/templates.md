@@ -60,7 +60,7 @@ The published folder holds everything the app needs. Its `.pdb` files are only f
 - **App icon.** Every .NET app template has one, and MAUI adds a splash screen.
 - **Keyboard.** MAUI listens to hardware keys on desktop (`UseDesktopKeyboard`).
 - **Web: new versions and saved settings.** The Blazor and WebAssembly templates reload once when a new deploy arrives, check for newer versions every 30 minutes with a "New version available" bar, and keep settings across reloads. See [New versions and saved settings](web/getting-started.md#new-versions-and-saved-settings).
-- **Publishing.** The OpenTK template publishes one trimmed executable per platform; see its `README.md`.
+- **Publishing.** The OpenTK template publishes one trimmed executable per platform; see its `README.md`. The Mac Catalyst and macOS templates trim Release builds with `TrimMode` set to `full`. For a much smaller Mac Catalyst app, also set `PublishReadyToRun` to `false` in the `.csproj`; the app then takes slightly longer to start.
 
 ## Related
 
