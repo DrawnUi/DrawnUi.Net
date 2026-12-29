@@ -589,6 +589,61 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
 
     /// <summary>Rolling ground 96 x 48 in two stretches: one object, one transform.</summary>
     [Fact]
+    public void The_mirror_shows_the_lighter_mesh_and_the_camera_does_not()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gl = GRGlInterface.Create();
+        using var gr = GRContext.CreateGl(gl);
+        using var world = new World3DGl(gr);
+        int box = world.Add(Mesh3D.Cuboid(1, 1, 1), new(1, .7f, .2f));
+        int floor = world.Add(Mesh3D.Cuboid(30, .1f, 30), new(.12f), roughness: .08f, reflection: 1);
+        int low = world.Add(Mesh3D.Cuboid(1, .4f, 1), new(1, .7f, .2f));
+        int group = world.AddGroup();
+        world.SetVisible(low, false);
+        world.SetReceiver(floor, true);
+        world.SetPlane([box], 0);
+        world.SetLighting(new(.4f, 1, .6f), Vector3.One, new(.5f), new(.3f), new(.1f), 0);
+
+        var camera = new Camera3D(new(0, 1.6f, 6.5f), new(0, .7f, 0), 50, .1f, 100);
+        Matrix4x4[] transforms = [Matrix4x4.CreateTranslation(0, 1, 0), Matrix4x4.CreateTranslation(0, -.05f, 0),
+            Matrix4x4.Identity, Matrix4x4.Identity];
+        byte[] Read()
+        {
+            var image = world.Render(256, 256, camera, transforms, screenReflections: true);
+            Assert.True(world.Stats.PlanarBatches > 0);
+            using var bitmap = new SKBitmap(256, 256, SKColorType.Rgba8888, SKAlphaType.Opaque);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        int Changed(byte[] a, byte[] b, bool top) => a.Zip(b, (x, y) => Math.Abs(x - y))
+            .Skip(top ? 0 : a.Length / 2).Take(a.Length / 2).Count(d => d > 30);
+
+        var full = Read();
+        world.SetPlanarMesh(box, low);
+        var light = Read();
+        Assert.True(Changed(full, light, top: false) > 300, $"mirror: {Changed(full, light, top: false)}");
+        Assert.True(Changed(full, light, top: true) < 30, $"camera: {Changed(full, light, top: true)}");
+        world.SetPlanarMesh(box, null);
+        Assert.Equal(full, Read());
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.SetPlanarMesh(99, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.SetPlanarMesh(box, box));
+        Assert.Throws<ArgumentException>(() => world.SetPlanarMesh(group, low));
+        Assert.Throws<ArgumentException>(() => world.SetPlanarMesh(box, group));
+    }
+
+    [Fact]
     public void Stretches_draw_the_same_ground_skip_what_is_out_of_sight_and_turn_simple_far_away()
     {
         GLFWProvider.CheckForMainThread = false;

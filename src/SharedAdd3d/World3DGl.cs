@@ -849,6 +849,10 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_lod_v1(ulong id,int index,int template,float near,float far);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_planar_mesh_v1(ulong id, int index, int template);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_visible_v1(ulong id,int index,uint enabled);
 
@@ -962,6 +966,34 @@ public sealed unsafe partial class World3DGl : IDisposable
     {
         Check();
         if(dui_world_lod_v1(_id,index,-1,0,0)==0) throw new ArgumentOutOfRangeException(nameof(index));
+    }
+
+    /// <summary>
+    /// The planar mirror (<see cref="SetPlane"/>) shows the base mesh and material of <paramref name="template"/> for
+    /// this object, near or far. Its picture there is smaller and blurred, so a lighter mesh looks the same and costs
+    /// less. Hide a dedicated template with SetVisible; both meshes need the same local origin. Null: what the camera sees.
+    /// </summary>
+    public void SetPlanarMesh(int index, int? template)
+    {
+        Check();
+        if ((uint)index >= (uint)Count)
+            throw new ArgumentOutOfRangeException(nameof(index));
+
+        if (template is { } t && ((uint)t >= (uint)Count || t == index))
+            throw new ArgumentOutOfRangeException(nameof(template));
+
+        if (IsMissing(nameof(SetPlanarMesh)))
+            return;
+
+        try
+        {
+            if (dui_world_planar_mesh_v1(_id, index, template ?? -1) == 0)
+                throw new ArgumentException("A group or a surface in stretches has no mesh of its own.");
+        }
+        catch (EntryPointNotFoundException)
+        {
+            Missing(nameof(SetPlanarMesh));
+        }
     }
 
     /// <summary>Mark moving opaque mesh instance. Uses projected velocity relative to camera.</summary>
