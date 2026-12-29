@@ -181,16 +181,16 @@ public static class SkiaImageEffects
     }
 
     /// <summary>
-    /// This effect inverts the colors in an image. NOT WORKING!
+    /// This effect inverts the colors in an image.
     /// </summary>
     /// <returns></returns>
     public static SKColorFilter InvertColors()
     {
         return SKColorFilter.CreateColorMatrix(new float[]
         {
-            -1, 0, 0, 0, 255,
-            0, -1, 0, 0, 255,
-            0, 0, -1, 0, 255,
+            -1, 0, 0, 0, 1,
+            0, -1, 0, 0, 1,
+            0, 0, -1, 0, 1,
             0, 0, 0, 1, 0
         });
     }
@@ -247,9 +247,9 @@ public static class SkiaImageEffects
     {
         return SKColorFilter.CreateColorMatrix(new float[]
         {
-            1, 0, 0, 0, amount * 255,
-            0, 1, 0, 0, amount * 255,
-            0, 0, 1, 0, amount * 255,
+            1, 0, 0, 0, amount,
+            0, 1, 0, 0, amount,
+            0, 0, 1, 0, amount,
             0, 0, 0, 1, 0
         });
     }

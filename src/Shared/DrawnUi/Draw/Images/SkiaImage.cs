@@ -1517,7 +1517,7 @@ public class SkiaImage : SkiaControl
                         => SkiaImageEffects.Saturation((float)Saturation),
 
                     SkiaImageEffect.Brightness when Brightness >= 1.0
-                        => SkiaImageEffects.Brightness((float)Brightness),
+                        => SkiaImageEffects.Brightness((float)Brightness - 1f), // 1 = as it is
 
                     SkiaImageEffect.TSL when BackgroundColor != Colors.Transparent
                         => SkiaImageEffects.TintSL(BackgroundColor, (float)Saturation, (float)Brightness,
