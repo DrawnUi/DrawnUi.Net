@@ -309,7 +309,7 @@ namespace DrawnUi.Draw
 
         /// <summary>
         /// Extra buffer zone for avoiding recycling  
-        /// Default is 500pts - increase for less jaggy scroll, decrease for more memory efficiency
+        /// Default is 100pts - increase for less jaggy scroll, decrease for more memory efficiency
         /// </summary>
         public double RecyclingBuffer
         {
