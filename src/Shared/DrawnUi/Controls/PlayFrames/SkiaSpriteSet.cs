@@ -29,10 +29,19 @@ public class SkiaSpriteSet : ContentLayout
 
     protected override void MeasureSelf(SKRect destination, float widthRequest, float heightRequest, float scale)
     {
-        NeedMeasure = false;
+        // a state switch inside a layout keeps the size; a new size request, or no parent to measure it, does not
+        var request = (widthRequest, heightRequest);
+        if (Parent is SkiaControl && request == _sizeRequest)
+        {
+            NeedMeasure = false;
+            return;
+        }
 
-        //base.MeasureSelf(destination, widthRequest, heightRequest, scale);
+        _sizeRequest = request;
+        base.MeasureSelf(destination, widthRequest, heightRequest, scale);
     }
+
+    (float, float) _sizeRequest;
 
     readonly Dictionary<int, SkiaSprite> _sprites = new();
     SkiaSprite _active;
