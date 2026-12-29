@@ -153,6 +153,9 @@ public sealed class AppMenuBar : SkiaShape
             return;
         Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
         Superview.AccessibilityManager.FocusChanged += OnFocusMoved;
+        Superview.WindowActiveChanged -= OnWindowActiveChanged;
+        Superview.WindowActiveChanged += OnWindowActiveChanged;
+        PaintBar();
     }
 
     public override void OnDisposing()
@@ -409,6 +412,8 @@ public sealed class AppMenuBar : SkiaShape
     private void PaintBar()
     {
         var open = IsOpen ? _open : -1;
+        // a desktop window behind another one has gray titles (CanExit: the head runs in a window of its own)
+        var color = HelloHead.CanExit && Superview?.IsWindowActive == false ? Muted : Colors.White;
         foreach (var index in Enumerable.Range(0, _titles.Length).Append(Hamburger))
         {
             var node = TitleNode(index);
@@ -416,6 +421,10 @@ public sealed class AppMenuBar : SkiaShape
             var hover = !strong && !_keys && index == _hovered;
             node.BackgroundColor = strong ? Selected : hover ? Hover : Colors.Transparent;
             node.AccessibilityIsExpanded = index == open;
+            if (node.Children[0] is SkiaSvg icon)
+                icon.TintColor = color;
+            else if (node.Children[0] is SkiaLabel label)
+                label.TextColor = color;
         }
     }
 
@@ -882,8 +891,6 @@ public sealed class AppMenuBar : SkiaShape
             return;
         _onBar = true;
         _back = Superview.KeyboardFocusNode as SkiaControl;
-        Superview.WindowActiveChanged -= OnWindowActiveChanged;
-        Superview.WindowActiveChanged += OnWindowActiveChanged;
     }
 
     // Tab (or a screen reader) moved the keyboard focus off the bar and its menus: the bar lets go and leaves the
@@ -923,17 +930,16 @@ public sealed class AppMenuBar : SkiaShape
         return false;
     }
 
-    // another window took the keyboard: the bar lets go of it, as desktop menu bars do
+    // another window took the keyboard: the bar lets go of it and its titles turn gray, as desktop menu bars do
     private void OnWindowActiveChanged(object sender, bool active)
     {
         if (!active && _onBar)
             LeaveBar();
+        PaintBar();
     }
 
     private void LeaveBar()
     {
-        if (Superview != null)
-            Superview.WindowActiveChanged -= OnWindowActiveChanged;
         CloseMenu();
         _title = -1;
         _keys = false;

@@ -417,6 +417,29 @@ public class AppMenuBarTests
         Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
     }
 
+    /// <summary>The titles (the hamburger in a narrow window) are gray while another window is in front, white again after.</summary>
+    [Theory]
+    [InlineData(1000)]
+    [InlineData(400)]
+    public void Titles_are_gray_while_the_window_is_inactive(int width)
+    {
+        using var app = new App(width);
+        var file = (SkiaLabel)Find(app.Bar, c => c.AccessibilityLabel == "File").Children[0];
+        var menu = (SkiaSvg)Find(app.Bar, c => c.AccessibilityLabel == "Menu").Children[0];
+        Assert.Equal(DrawnUi.Draw.Colors.White, file.TextColor);
+        Assert.Equal(DrawnUi.Draw.Colors.White, menu.TintColor);
+
+        app.Host.Canvas.OnWindowDeactivated();
+        app.Settle();
+        Assert.Equal(DrawnUi.Color.Parse("#ADB5BD"), file.TextColor);
+        Assert.Equal(DrawnUi.Color.Parse("#ADB5BD"), menu.TintColor);
+
+        app.Host.Canvas.OnWindowActivated();
+        app.Settle();
+        Assert.Equal(DrawnUi.Draw.Colors.White, file.TextColor);
+        Assert.Equal(DrawnUi.Draw.Colors.White, menu.TintColor);
+    }
+
     /// <summary>Alt alone, then Tab: the keyboard leaves the bar for the page, and the bar shows nothing lit.</summary>
     [Fact]
     public void Tab_takes_the_keyboard_off_the_bar()
