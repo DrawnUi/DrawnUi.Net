@@ -1399,7 +1399,7 @@ namespace DrawnUi.Draw
                         _selectionControl.SelectionStart = selectionStart;
                         _selectionControl.SelectionLength = ToLayoutIndex(CursorPosition + SelectionLength) - selectionStart;
                         _selectionControl.SelectionColor = SelectionColor;
-                        _selectionControl.Invalidate();
+                        _selectionControl.Update(); // the lines may be new: drawn again, never measured
                     }
                 }
 
@@ -1513,7 +1513,9 @@ namespace DrawnUi.Draw
                 }
             }
 
-            Invalidate();
+            // a caret changes no size: measuring here would give the label new lines, which place the caret again, on and on
+            if (moved)
+                Update();
         }
 
         /// <summary>
