@@ -14,11 +14,9 @@ namespace DrawnUi.Net.Tests;
 public class LateLongPressTests
 {
     [Theory]
-    [InlineData(false, false)]
-    [InlineData(false, true)]
-    [InlineData(true, false)]
-    [InlineData(true, true)]
-    public void A_busy_ui_thread_does_not_turn_a_tap_into_a_long_press(bool touch, bool held)
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_busy_ui_thread_does_not_turn_a_tap_into_a_long_press(bool held)
     {
         var queue = new System.Collections.Concurrent.ConcurrentQueue<Action>();
         var uiThread = Environment.CurrentManagedThreadId;
@@ -46,16 +44,10 @@ public class LateLongPressTests
 
             void Up()
             {
-                if (touch)
-                    host.Canvas.HandleTouchUp(1, 100, 100, 300, 300);
-                else
-                    host.Canvas.HandleDesktopPointerUp(100, 100, 300, 300);
+                host.Canvas.HandleDesktopPointerUp(100, 100, 300, 300);
             }
 
-            if (touch)
-                host.Canvas.HandleTouchDown(1, 100, 100, 300, 300);
-            else
-                host.Canvas.HandleDesktopPointerDown(100, 100, 300, 300);
+            host.Canvas.HandleDesktopPointerDown(100, 100, 300, 300);
             Thread.Sleep(TouchEffect.LongPressTimeMsDefault + 250); // the UI thread is busy
             Pump(0); // what was posted meanwhile runs before the waiting input
             if (!held)

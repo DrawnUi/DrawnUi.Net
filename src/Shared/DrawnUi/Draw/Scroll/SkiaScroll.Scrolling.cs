@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace DrawnUi.Draw;
@@ -227,11 +227,7 @@ public partial class SkiaScroll
             return;
         _clampOffsetToBoundsPending = false;
 
-        bool measureSettled = !(Content is SkiaLayout mvl && mvl.IsTemplated
-                                && mvl.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible
-                                && mvl.LastMeasuredIndexLocal < (mvl.EffectiveItemsSource?.Count ?? 0) - 1);
-
-        if (measureSettled && !IsUserPanning && !IsScrolling && !IsRefreshing)
+        if (IsContentMeasured && !IsUserPanning && !IsScrolling && !IsRefreshing)
         {
             var overscroll = CalculateOverscrollDistance((float)ViewportOffsetX, (float)ViewportOffsetY);
             if (overscroll.X != 0)
@@ -248,6 +244,14 @@ public partial class SkiaScroll
     }
 
     bool onceAfterInitializeViewport;
+
+    /// <summary>
+    /// False while a MeasureVisible list still measures its rows in the background: the content's extent is a guess
+    /// then, so an offset cut to it is for the frame only and never written back.
+    /// </summary>
+    bool IsContentMeasured => !(Content is SkiaLayout list && list.IsTemplated
+                                && list.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible
+                                && list.LastMeasuredIndexLocal < (list.EffectiveItemsSource?.Count ?? 0) - 1);
 
     public bool IsViewportReady { get; protected set; }
 
