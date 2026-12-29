@@ -863,18 +863,39 @@ namespace DrawnUi.Views
         private SKPaint _keyboardFocusPaint;
 
         /// <summary>
+        /// Moves the keyboard and screen-reader focus to <paramref name="control"/> at the end of the next frame, for app
+        /// code such as a custom menu that moves its highlight. A control not drawn yet gets it once it is, within 3
+        /// seconds. The focus ring keeps its state: it shows only if the keyboard is in use. A text field is reached, not
+        /// opened for typing: set its <c>IsFocused</c> for that.
+        /// </summary>
+        public void SetAccessibilityFocus(SkiaControl control) => AccessibilityManager.RequestAccessibilityFocus(control);
+
+        /// <summary>
+        /// For the shells: the keyboard is in <paramref name="page"/>, which is about to close (its Back button, or a key
+        /// that closes it), so the control the page was opened from gets it back.
+        /// </summary>
+        internal bool HasKeyboardIn(SkiaControl page)
+        {
+            if (KeyboardFocusNode is not SkiaControl focused)
+                return KeyboardManager.IsDispatchingKeyDown;
+
+            IDrawnBase current = focused;
+            while (current is SkiaControl control)
+            {
+                if (ReferenceEquals(control, page))
+                    return true;
+                current = control.Parent;
+            }
+
+            return false;
+        }
+
+        /// <summary>
         /// Accessibility node that keyboard navigation (Tab) moved to, set by the head (MAUI Windows, WPF, Blazor).
         /// The canvas outlines it on top of every frame, following it while it scrolls (heads with their own outline
         /// override <see cref="DrawKeyboardFocus"/>), and every <see cref="SkiaScroll"/> around it keeps its scroll bars
         /// visible. Null hides both. Pointer input clears it, keyboard focus itself stays with the accessibility layer.
         /// </summary>
-        /// <summary>
-        /// Moves the keyboard and screen-reader focus to <paramref name="control"/> at the end of the next frame, for app
-        /// code such as a custom menu that moves its highlight. A control not drawn yet gets it once it is, within 3
-        /// seconds. The focus ring keeps its state: it shows only if the keyboard is in use.
-        /// </summary>
-        public void SetAccessibilityFocus(SkiaControl control) => AccessibilityManager.RequestAccessibilityFocus(control);
-
         public ISkiaAccessibilityNode KeyboardFocusNode
         {
             get => _keyboardFocusNode;
