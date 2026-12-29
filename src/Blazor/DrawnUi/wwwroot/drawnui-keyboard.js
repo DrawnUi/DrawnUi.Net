@@ -178,6 +178,18 @@ function applyComposition(state, next) {
     state.composing = next;
 }
 
+// While the textarea has the page focus a screen reader is on it: it carries the field's name, text and hint, taken from
+// the field's overlay element. Without the focus it is hidden from readers.
+function nameTextInput(el, owner, focused) {
+    if (focused) el.removeAttribute("aria-hidden");
+    else el.setAttribute("aria-hidden", "true");
+    const label = focused && owner ? owner.getAttribute("aria-label") : null;
+    const about = focused && owner ? [owner.textContent.trim(), owner.getAttribute("title")].filter(x => x).join(", ") : null;
+    for (const [name, value] of [["aria-label", label], ["aria-description", about]])
+        if (value) el.setAttribute(name, value);
+        else el.removeAttribute(name);
+}
+
 function ensureTextInput(state) {
     if (state.textInput) return state.textInput;
     const el = document.createElement("textarea");
@@ -221,6 +233,8 @@ function ensureTextInput(state) {
         e.preventDefault();
         if (text) sendText(text);
     });
+    el.addEventListener("focus", () => nameTextInput(el, state.textOwner, true));
+    el.addEventListener("blur", () => nameTextInput(el, null, false));
     el.addEventListener("compositionstart", () => { state.composing = ""; });
     el.addEventListener("compositionupdate", e => applyComposition(state, e.data || ""));
     el.addEventListener("compositionend", e => {
