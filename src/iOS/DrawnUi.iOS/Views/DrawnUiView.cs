@@ -104,7 +104,7 @@ public partial class DrawnUiView : UIView
             action => NSRunLoop.Main.BeginInvokeOnMainThread(action),
             () => NSThread.IsMain);
 
-        Super.Services ??= new AppPackageServices(NSBundle.MainBundle.BundlePath);
+        Super.Services ??= new AppPackageServices(AppFiles.Directory);
         Super.SetClipboardText ??= text => MainThread.BeginInvokeOnMainThread(() => UIPasteboard.General.String = text);
         Super.Init();
         Super.StartKeyboardTracking();

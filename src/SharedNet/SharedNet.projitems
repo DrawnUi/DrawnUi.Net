@@ -58,6 +58,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\LayoutAlignment.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\LayoutOptions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\LinearGradientBrush.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\AppFiles.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\MainThread.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\Point.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Internals\Core\RadialGradientBrush.cs" />

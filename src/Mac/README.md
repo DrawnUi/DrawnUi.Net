@@ -3,7 +3,7 @@
 `DrawnUi.Mac` hosts the DrawnUI rendering engine in a .NET Mac Catalyst app. One `DrawnUiView` is a normal `UIView`: make it the
 view of a controller or put it beside UIKit views. Everything inside it is drawn with SkiaSharp on Metal. No MAUI needed.
 
-.NET 10 and .NET 11 (`net10.0-maccatalyst`, `net11.0-maccatalyst`), macOS 12 and newer.
+.NET 10 and .NET 11 (`net10.0-maccatalyst`, `net11.0-maccatalyst`), macOS 12 and newer on .NET 10, macOS 14 and newer on .NET 11.
 
 ## Install
 

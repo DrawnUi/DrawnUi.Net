@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -16,7 +16,7 @@ public static class SkSl
     private static string LocalPackagePath(string fileName) =>
         Path.IsPathRooted(fileName)
             ? fileName
-            : Path.Combine(AppContext.BaseDirectory, fileName.Replace('/', Path.DirectorySeparatorChar));
+            : Path.Combine(AppFiles.Directory, fileName.Replace('/', Path.DirectorySeparatorChar));
 
     private static Stream OpenLocalPackageFile(string fileName)
     {
