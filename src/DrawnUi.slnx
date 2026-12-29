@@ -7,14 +7,17 @@
   <Folder Name="/Addons/">
     <Project Path="Blazor/Addons/DrawnUi.Blazor.Add3d/DrawnUi.Blazor.Add3d.csproj" />
     <Project Path="Blazor/Addons/DrawnUi.Blazor.Game/DrawnUi.Blazor.Game.csproj" />
+    <Project Path="Blazor/Addons/DrawnUi.Blazor.Xaml/DrawnUi.Blazor.Xaml.csproj" />
     <Project Path="Maui/Addons/DrawnUi.Maui.Add3d/DrawnUi.Maui.Add3d.csproj" />
     <Project Path="Maui/Addons/DrawnUi.Maui.Game/DrawnUi.Maui.Game.csproj" />
     <Project Path="Maui/Addons/DrawnUi.Maui.MapsUi/DrawnUi.Maui.MapsUi.csproj" />
     <Project Path="Maui/Addons/DrawnUi.MauiGraphics/DrawnUi.MauiGraphics.csproj" />
     <Project Path="OpenTk/Addons/DrawnUi.OpenTk.Add3d/DrawnUi.OpenTk.Add3d.csproj" />
     <Project Path="OpenTk/Addons/DrawnUi.OpenTk.Game/DrawnUi.OpenTk.Game.csproj" />
+    <Project Path="Shared/Addons/DrawnUi.Xaml.SourceGen/DrawnUi.Xaml.SourceGen.csproj" />
     <Project Path="SharedAdd3d/SharedAdd3d.shproj" />
     <Project Path="SharedGame/SharedGame.shproj" />
+    <Project Path="SharedXaml/SharedXaml.shproj" />
     <Project Path="Wasm/Addons/DrawnUi.Wasm.Add3d/DrawnUi.Wasm.Add3d.csproj" />
     <Project Path="Wasm/Addons/DrawnUi.Wasm.Game/DrawnUi.Wasm.Game.csproj" />
   </Folder>
@@ -42,6 +45,7 @@
     <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Add3d/DrawnUi.WinUI.Add3d.csproj" />
+    <Project Path="WinUI/Addons/DrawnUi.WinUI.Xaml/DrawnUi.WinUI.Xaml.csproj" />
   </Folder>
   <Folder Name="/Lib/Mac/">
     <Project Path="MacCatalyst/DrawnUi.MacCatalyst/DrawnUi.MacCatalyst.csproj" />
@@ -67,11 +71,13 @@
     <Project Path="Wpf/Drawnui.Wpf/DrawnUi.Wpf.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Game/DrawnUi.Wpf.Game.csproj" />
+    <Project Path="Wpf/Addons/DrawnUi.Wpf.Xaml/DrawnUi.Wpf.Xaml.csproj" />
   </Folder>
   <Folder Name="/Samples/" />
   <Folder Name="/Samples/Blazor/">
     <Project Path="Blazor/Samples/Add3dGallery/Add3dGallery.csproj" />
     <Project Path="Blazor/Samples/AtelierBlazor/AtelierBlazor.csproj" />
+    <Project Path="Blazor/Samples/DeparturesWeb/DeparturesWeb.csproj" />
     <Project Path="Blazor/Samples/IslesBlazor/IslesBlazor.csproj" />
     <Project Path="Blazor/Samples/BlazorSandbox/BlazorSandbox.csproj" />
     <Project Path="Blazor/Samples/BlazorSandboxServer/BlazorSandboxServer/BlazorSandboxServer.csproj" />
@@ -125,6 +131,7 @@
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|*" Project="x64" />
     </Project>
+    <Project Path="WinUI/Samples/DeparturesWinUI/DeparturesWinUI.csproj" />
     <Project Path="WinUI/Samples/HelloWinUI/HelloWinUI.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|*" Project="x64" />
@@ -148,6 +155,7 @@
   </Folder>
   <Folder Name="/Samples/WPF/">
     <Project Path="Wpf/Samples/Add3dGalleryWpf/Add3dGalleryWpf.csproj" />
+    <Project Path="Wpf/Samples/DeparturesWpf/DeparturesWpf.csproj" />
     <Project Path="Wpf/Samples/HelloWpf/HelloWpf.csproj" />
     <Project Path="Wpf/Samples/WpfPong/WpfPong.csproj" />
     <Project Path="Wpf/Samples/WpfSandbox/WpfSandbox.csproj" />

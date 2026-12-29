@@ -1,23 +1,23 @@
 """Imports the .NET MAUI XAML source generator and points it at DrawnUI's own types.
 
-usage: python -I dev/import-maui.py <checkout of dotnet/maui at tag 10.0.80>
+usage: python -I dev/xaml/import-maui.py <checkout of dotnet/maui at tag 10.0.80>
 
 Every Microsoft.Maui.* type name the generator looks up or writes becomes:
-  - the DrawnUI type of the same name when the web package has one (dev/webtypes.txt);
+  - the DrawnUI type of the same name when the web package has one (dev/xaml/webtypes.txt);
     the desktop packages have the same names
-  - DrawnUi.Xaml.<Type> otherwise (written by hand in src/DrawnUi.Xaml)
-Files under src/DrawnUi.Xaml.SourceGen/Maui are output: change this script, never them.
+  - DrawnUi.Xaml.<Type> otherwise (written by hand in src/SharedXaml)
+Files under src/Shared/Addons/DrawnUi.Xaml.SourceGen/Maui are output: change this script, never them.
 """
 import re, shutil, sys
 from pathlib import Path
 
 maui = Path(sys.argv[1]).resolve()
-root = Path(__file__).resolve().parent.parent
-out = root / "src/DrawnUi.Xaml.SourceGen/Maui"
+root = Path(__file__).resolve().parent.parent.parent
+out = root / "src/Shared/Addons/DrawnUi.Xaml.SourceGen/Maui"
 gen = maui / "src/Controls/src/SourceGen"
 
 web = {}
-for line in (root / "dev/webtypes.txt").read_text(encoding="utf-8-sig").split():
+for line in (root / "dev/xaml/webtypes.txt").read_text(encoding="utf-8-sig").split():
     name = line.rsplit(".", 1)[1]
     # DrawnUi.Draw wins over DrawnUi.Blazor.Views when both have the name
     if name not in web or line.startswith("DrawnUi.Draw."):

@@ -6,32 +6,22 @@ It is a Roslyn source generator: XAML becomes C# while the project builds, there
 
 ## Use
 
-At the end of the project file:
+Add the package of your app: `DrawnUi.Blazor.Xaml`, `DrawnUi.Wpf.Xaml` or `DrawnUi.WinUI.Xaml`. Then list the XAML files in the project file:
 
 ```xml
 <ItemGroup>
   <DrawnXaml Include="..\Client\App.xaml" Link="App.xaml" />
   <DrawnXaml Include="..\Client\Content\Screen.xaml" Link="Content\Screen.xaml" />
 </ItemGroup>
-
-<Import Project="..\DrawnUi.Xaml\build\DrawnUi.Xaml.targets" />
 ```
 
-## Targets
+## Packages
 
-`DrawnXamlTarget`, set in the project before the import, says what the project draws with:
-
-| Value | Draws with | `OnPlatform` takes |
+| Package | Draws with | `OnPlatform` takes |
 |---|---|---|
-| `Web`, or not set | `DrawnUi.Blazor.Wasm` | `Default` |
-| `Wpf` | `DrawnUi.Wpf` | `WPF`, then `Default` |
-| `WinUI` | `DrawnUi.WinUI` | `WinUI`, then `Default` |
-
-```xml
-<PropertyGroup>
-  <DrawnXamlTarget>Wpf</DrawnXamlTarget>
-</PropertyGroup>
-```
+| `DrawnUi.Blazor.Xaml` | `DrawnUi.Blazor.Wasm` | `Default` |
+| `DrawnUi.Wpf.Xaml` | `DrawnUi.Wpf` | `WPF`, then `Default` |
+| `DrawnUi.WinUI.Xaml` | `DrawnUi.WinUI` | `WinUI`, then `Default` |
 
 In a WPF or WinUI project:
 
@@ -52,9 +42,7 @@ A value for WPF goes into the element form of `OnPlatform`, because MAUI's `{OnP
 
 The canvas hands its binding context to what it draws: set it on the canvas (`DataContext` of `DrawnUiElement`), not on the screen.
 
-A new target is one project, `src/DrawnUi.Xaml.<Target>`, that compiles the files of `src/DrawnUi.Xaml` against that head's package with the `DESKTOP` symbol. OpenTK can follow this way.
-
-`samples/Web`, `samples/Wpf` and `samples/WinUI` show the same screen, `samples/Shared/BoardScreen.xaml`.
+The Departures samples, `src/Blazor/Samples/DeparturesWeb`, `src/Wpf/Samples/DeparturesWpf` and `src/WinUI/Samples/DeparturesWinUI`, show the same screen, `src/Shared/Samples/Departures/BoardScreen.xaml`.
 
 ## Everything is drawn
 
@@ -70,7 +58,7 @@ A native MAUI class in XAML stops the build with the file and the line:
 - `RelativeSource`: `Self`, `FindAncestor`, `FindAncestorBindingContext`, with `AncestorLevel`; the source is looked up again when the control moves
 - styles with `BasedOn`, resources of the app and of a control, merged dictionaries, `DataTemplate`
 - a `Setter` takes a plain value, a `{Binding}`, `{DynamicResource}` or `{AppThemeBinding}`, in styles, triggers and visual states
-- `StaticResource`, `DynamicResource`, `x:Static`, `x:Type`, `OnPlatform` (see Targets)
+- `StaticResource`, `DynamicResource`, `x:Static`, `x:Type`, `OnPlatform` (see Packages)
 - `AppThemeBinding` follows `Application.UserAppTheme` while the app runs; in WPF also the theme chosen in Windows. In WinUI the theme of the host is read at the start, in a browser it is light
 - `DataTrigger` and `Trigger`, on a control and in `Style.Triggers`
 - visual states, on a control and in a style: `Normal` and `Disabled` follow `IsEnabled`, others come from `VisualStateManager.GoToState` or from `StateTrigger` and `CompareStateTrigger`
@@ -86,12 +74,12 @@ A `Style` without `x:Key` in the app's resources reaches every control of its ty
 
 `IsVisible`, `InputTransparent` and `IsEnabled` are plain C# properties outside MAUI: bindings and setters reach them through `PlainProperties`. A control with `IsEnabled="False"` takes no input.
 
-## Layout
+## In this repository
 
-- `src/DrawnUi.Xaml.SourceGen`: the generator. `Maui/` is .NET MAUI's own XAML generator, written there by `dev/import-maui.py`; change the script, not the files.
-- `src/DrawnUi.Xaml`: what generated code calls at runtime.
-- `src/DrawnUi.Xaml.Wpf`, `src/DrawnUi.Xaml.WinUI`: the same files compiled for WPF and for WinUI.
-- `build/DrawnUi.Xaml.targets`: imported by the app.
-- `dev/test.ps1`: all checks, for the web, WPF and WinUI (Windows).
+- `src/Shared/Addons/DrawnUi.Xaml.SourceGen`: the generator. `Maui/` is .NET MAUI's own XAML generator, written there by `dev/xaml/import-maui.py`; change the script, not the files.
+- `src/SharedXaml`: what generated code calls at runtime, and the build file of the packages.
+- `src/<head>/Addons/DrawnUi.<head>.Xaml`: the packages. They compile the same files, WPF and WinUI with the `DESKTOP` symbol.
+- `dev/xaml/test.ps1`: all checks, for the web, WPF and WinUI (Windows).
+- A project in this repository imports `src/SharedXaml/build/DrawnUi.Xaml.Source.targets` at its end instead of using a package.
 
-`src/DrawnUi.Xaml.SourceGen/Maui` comes from [dotnet/maui](https://github.com/dotnet/maui) 10.0.80, MIT, see `LICENSE.txt` there.
+`src/Shared/Addons/DrawnUi.Xaml.SourceGen/Maui` comes from [dotnet/maui](https://github.com/dotnet/maui) 10.0.80, MIT, see `LICENSE.txt` there.

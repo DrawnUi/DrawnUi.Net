@@ -29,6 +29,10 @@ dotnet pack ..\src\MacOS\Addons\DrawnUi.MacOS.Game\DrawnUi.MacOS.Game.csproj -c 
 dotnet pack ..\src\iOS\Addons\DrawnUi.iOS.Game\DrawnUi.iOS.Game.csproj -c Release
 dotnet pack ..\src\Android\Addons\DrawnUi.Android.Game\DrawnUi.Android.Game.csproj -c Release
 
+dotnet pack ..\src\Blazor\Addons\DrawnUi.Blazor.Xaml\DrawnUi.Blazor.Xaml.csproj -c Release
+dotnet pack ..\src\Wpf\Addons\DrawnUi.Wpf.Xaml\DrawnUi.Wpf.Xaml.csproj -c Release
+dotnet pack ..\src\WinUI\Addons\DrawnUi.WinUI.Xaml\DrawnUi.WinUI.Xaml.csproj -c Release
+
 dotnet pack ..\src\Blazor\Addons\DrawnUi.Blazor.Add3d\DrawnUi.Blazor.Add3d.csproj -c Release
 dotnet pack ..\src\OpenTk\Addons\DrawnUi.OpenTk.Add3d\DrawnUi.OpenTk.Add3d.csproj -c Release
 dotnet pack ..\src\Maui\Addons\DrawnUi.Maui.Add3d\DrawnUi.Maui.Add3d.csproj -c Release
