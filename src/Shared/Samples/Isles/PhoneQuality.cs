@@ -7,7 +7,7 @@ public sealed partial class IslesPage
 
     /// <summary>
     /// Phone settings: at least half of the screen's own resolution, SMAA in place of MSAA, reflections with fewer and
-    /// shorter rays. Bloom, volumetric fog and most of the rain drops are left out in Conditions.
+    /// shorter rays. Far and mirrored islands use lighter models (Scene). Bloom, volumetric fog and most of the rain drops are left out in Conditions.
     /// </summary>
     void SetPhoneQuality()
     {
@@ -23,7 +23,7 @@ public sealed partial class IslesPage
 
         view.Msaa = false;
         view.Smaa = true;
-        view.ScreenReflectionSettings = new(8, 12);
+        view.ScreenReflectionSettings = new(4, 12);
         view.SpecializedShaders = true;
         bloom = false;
     }

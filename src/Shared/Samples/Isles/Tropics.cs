@@ -30,9 +30,9 @@ public sealed partial class IslesPage
         return Mesh3D.FromIndexed(p,n,index,uv);
     }
 
-    static Mesh3D Headland(float seed)
+    static Mesh3D Headland(float seed,int columns=84,int rows=38)
     {
-        return Patch(84,38,(u,v)=>{
+        return Patch(columns,rows,(u,v)=>{
             float a=u*Tau;
             float ridge=Sin(5*a+seed+v)+.41f*Cos(13*a+3*v)+.22f*Cos(24*a-v*8);
             float r=(.013f+Pow(1-v,.77f))*(1+.123f*ridge+.022f*Cos(9*a+v*29));
