@@ -1,0 +1,24 @@
+<Project>
+
+    <!-- For an app that references the Apple add-ons (iOS, Mac Catalyst, macOS) as projects: a NativeReference does not
+         flow through a ProjectReference. The NuGet packages link the same libraries by themselves.
+         Models and scenes need the Metal translator. World3D (-p:Add3DWorldApple=<drawnui_add3d.xcframework>) needs its
+         own library, built from drawnui-net-native, which has the translator in it: never link both. -->
+    <ItemGroup Condition="'$(Add3DWorldApple)' == ''">
+        <NativeReference Include="$(MSBuildThisFileDirectory)..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\Native\drawnui_add3d_glsl.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <SmartLink>true</SmartLink>
+        </NativeReference>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(Add3DWorldApple)' != ''">
+        <NativeReference Include="$(Add3DWorldApple)">
+            <Kind>Static</Kind>
+            <SmartLink>true</SmartLink>
+            <IsCxx>true</IsCxx>
+            <Frameworks>Metal QuartzCore CoreFoundation CoreGraphics CoreText ImageIO</Frameworks>
+        </NativeReference>
+    </ItemGroup>
+
+</Project>

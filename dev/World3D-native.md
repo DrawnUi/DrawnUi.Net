@@ -21,7 +21,7 @@ view.VisibilityDistance = settings.ViewDistance; // float? in world units
 
 Rust equivalent is `world.visibility_distance = settings.view_distance` with `Option<f32>`. Use positive finite values above near plane. Effective far never exceeds configured camera far. Main camera, depth effects and bounded sea mirror submissions follow this depth. Mirror meshes crossing limit can still draw. Shadow and probe ranges stay independent. Apps own graphics presets, device thresholds, horizon fade and transitions.
 
-Hosts without MAUI: `DrawnUi.Android.Add3d`, `DrawnUi.iOS.Add3d`, `DrawnUi.MacCatalyst.Add3d` and `DrawnUi.MacOS.Add3d` compile the Vulkan and Metal renderers of `DrawnUi.Maui.Add3d` by link; the three Apple ones share `src/iOS/Addons/DrawnUi.iOS.Add3d/DrawnUi.Apple.Add3d.props`. Their projects keep `ANDROID` / `IOS` / `MACCATALYST` / `MACOS` defined (the 3D sources use them for the GPU API) and add `DRAWNUI_NET`. Everything that depends on the app framework, the canvas's system view, its Metal device and queue and the cache folder, lives in `src/SharedAdd3d/PlatformCanvas.cs`: extend that file, never add a MAUI type to a renderer.
+Hosts without MAUI: `DrawnUi.Android.Add3d`, `DrawnUi.iOS.Add3d`, `DrawnUi.MacCatalyst.Add3d` and `DrawnUi.MacOS.Add3d` compile the Vulkan and Metal renderers of `DrawnUi.Maui.Add3d` by link; the three Apple ones share `src/iOS/Addons/DrawnUi.iOS.Add3d/DrawnUi.Apple.Add3d.props`. Their projects keep `ANDROID` / `IOS` / `MACCATALYST` / `MACOS` defined (the 3D sources use them for the GPU API) and add `DRAWNUI_NET`. Everything that depends on the app framework, the canvas's system view, its Metal device and queue and the cache folder, lives in `src/SharedAdd3d/PlatformCanvas.cs`: extend that file, never add a MAUI type to a renderer. An app that references the Apple add-ons as projects imports `DrawnUi.Apple.Add3d.App.props` beside that props file: it links the translator, or with `-p:Add3DWorldApple=<drawnui_add3d.xcframework>` the World3D library instead.
 
 Build matching bridge for each target. `dui_world_visibility_v1` receives world handle and float distance, with zero reserved for reset. Unchanged limits add no native calls. Use `dev/check-add3d-api.ps1 -RequireWorld` for managed signatures and `dev/check-world-bridge.ps1` for imports. Static archives (browser, Apple) also need `-AudioAssembly <DrawnUi.Audio.dll>`: they are the only Rust library in the app, so the check requires the audio decoders in them, and on Apple the GLSL translator (crate `drawnui-net-native`, not `drawnui-add3d`). Exercise reset with WPF or Android World3DSmoke before shipping.
 
@@ -37,17 +37,21 @@ ARM64 Catalyst validation used Rust target `aarch64-apple-ios-macabi` and a sepa
 
 A normal `DrawnUi.Maui.Add3d` pack includes the Metal GLSL translator for Model and Scene. Apple World3D is a **pack-time** option. To include it, supply `Add3DWorldApple` with an absolute path to the World3D static XCFramework. This enables the managed Metal bridge in the Apple assemblies and ships the native code in the same package. Use distinct local prerelease versions for the two variants. NuGet caches by package ID and version.
 
-Build the matching DrawnUi.Rust `drawnui-add3d` crate with `net-world` as a static library for each intended target. Use the appropriate Skia binaries or source configuration for each target, including the Catalyst settings above. For example, from the Rust root, with separate target-specific Skia configuration in place, run the following for each Rust triple.
+Build the matching DrawnUi.Rust `drawnui-net-native` crate for each intended target: one static library with World3D, the GLSL translator for models and scenes, and the DrawnUi.Audio decoders, because two Rust static libraries cannot share one app. It needs a DrawnUi.Audio checkout beside DrawnUi.Rust. Use the appropriate Skia binaries or source configuration for each target, including the Catalyst settings above. For example, from the Rust root, with separate target-specific Skia configuration in place, run the following for each Rust triple.
 
 ```sh
-cargo rustc --locked --release -p drawnui-add3d --features net-world \
-  --target "$triple" --lib --crate-type staticlib
+cargo build --release --manifest-path drawnui-net-native/Cargo.toml --target "$triple"
 ```
+
+Name each slice `libdrawnui_add3d.a`, the name the package targets look for. For native macOS (`DrawnUi.MacOS.Add3d`) add the slices `aarch64-apple-darwin` and `x86_64-apple-darwin`, joined with `lipo`.
 
 For an arm64 device, simulator and Catalyst package, assemble the three slices. Use a fresh output directory and adjust the Cargo target root if needed.
 
 ```sh
-root="${CARGO_TARGET_DIR:-$PWD/target}"
+root="${CARGO_TARGET_DIR:-$PWD/drawnui-net-native/target}"
+for t in aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-ios-macabi; do
+  cp "$root/$t/release/libdrawnui_net_native.a" "$root/$t/release/libdrawnui_add3d.a"
+done
 export APPLE_WORLD="$(mktemp -d)/drawnui_add3d.xcframework"
 xcodebuild -create-xcframework \
   -library "$root/aarch64-apple-ios/release/libdrawnui_add3d.a" \

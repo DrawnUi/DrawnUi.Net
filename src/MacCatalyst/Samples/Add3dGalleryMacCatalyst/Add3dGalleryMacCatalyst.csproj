@@ -40,13 +40,7 @@
     <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
     <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
 
-    <!-- The add-on's Metal translator: a NativeReference does not flow through a ProjectReference. The NuGet package links it by itself. -->
-    <ItemGroup>
-        <NativeReference Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\Native\drawnui_add3d_glsl.xcframework">
-            <Kind>Static</Kind>
-            <ForceLoad>true</ForceLoad>
-            <SmartLink>true</SmartLink>
-        </NativeReference>
-    </ItemGroup>
+    <!-- the add-on's native library -->
+    <Import Project="..\..\..\iOS\Addons\DrawnUi.iOS.Add3d\DrawnUi.Apple.Add3d.App.props" />
 
 </Project>
