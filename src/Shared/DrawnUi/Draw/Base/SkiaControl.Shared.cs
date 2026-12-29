@@ -7300,7 +7300,9 @@ namespace DrawnUi.Draw
 
                     GestureListeners?.Clear();
 
-                    VisualEffects?.Clear();
+                    // an array given by the app cannot be cleared, the cleanup goes on
+                    if (VisualEffects is { IsReadOnly: false } effects)
+                        effects.Clear();
 
                     OnDisposing();
 
