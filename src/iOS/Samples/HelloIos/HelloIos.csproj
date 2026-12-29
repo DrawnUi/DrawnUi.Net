@@ -21,6 +21,9 @@
         <ProjectReference Include="..\..\Addons\DrawnUi.iOS.Game\DrawnUi.iOS.Game.csproj" />
     </ItemGroup>
 
+    <!-- apps on the NuGet package get this file from it -->
+    <Import Project="..\..\DrawnUi.iOS\DrawnUi.iOS.props" />
+
     <!-- the screens every .NET Hello app shows, and the game of the Pong page -->
     <Import Project="..\..\..\Shared\Samples\Pong.Shared\Pong.Shared.projitems" Label="Shared" />
     <Import Project="..\..\..\Shared\Samples\Hello.Shared\Hello.Shared.projitems" Label="Shared" />
