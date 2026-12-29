@@ -3673,8 +3673,7 @@ public partial class SkiaLayout
     /// against a reorder in view and one far above the viewport, both strategies).
     /// Two things deliberately NOT done: no Remove + Add split like Replace uses (its add re-inserts an
     /// unmeasured slot, so the list loses that row's height and the scroll drifts by a row), and no
-    /// UpdateProgressiveContentSize (a move cannot change the extent, and that estimator derives the
-    /// height from first.Top..last.Bottom, which drops the layout padding).
+    /// UpdateProgressiveContentSize (a move cannot change the extent).
     /// </remarks>
     private void ApplyMoveChange(StructureChange change)
     {
@@ -4274,6 +4273,9 @@ public partial class SkiaLayout
                 //Debug.WriteLine($"[SkiaLayout] {progress:P1} measured - estimate: {newContentHeight:F1}px");
             }
 
+            // the rows only: the measured size holds the layout's padding and margins too
+            newContentHeight += (float)GetAllMarginsInPixels(RenderingScale).VerticalThickness;
+
             // CRITICAL: Never allow content size to shrink dramatically during scrolling
             // This prevents the "huge empty space" issue when scrolling fast
             var currentHeight = MeasuredSize.Pixels.Height;
@@ -4346,6 +4348,8 @@ public partial class SkiaLayout
                 Debug.WriteLine(
                     $"[SkiaLayout] {progress:P1} measured - structure-based estimate: {newContentWidth:F1}px");
             }
+
+            newContentWidth += (float)GetAllMarginsInPixels(RenderingScale).HorizontalThickness;
 
             var currentWidth = MeasuredSize.Pixels.Width;
 
