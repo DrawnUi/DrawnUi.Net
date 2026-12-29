@@ -103,7 +103,7 @@ public class AppDelegate : NSApplicationDelegate
         }
 
         var app = Add("DrawnUI");
-        app.AddItem(new NSMenuItem("Quit DrawnUI", new Selector("terminate:"), "q"));
+        app.AddItem(new NSMenuItem("Quit DrawnUI.NET macOS", new Selector("terminate:"), "q"));
         var edit = Add("Edit");
         edit.AddItem(new NSMenuItem("Cut", new Selector("cut:"), "x"));
         edit.AddItem(new NSMenuItem("Copy", new Selector("copy:"), "c"));

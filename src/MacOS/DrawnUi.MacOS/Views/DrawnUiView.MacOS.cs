@@ -116,7 +116,9 @@ public partial class DrawnUiView : NSView, INSTextInputClient
         _link.AddToRunLoop(NSRunLoop.Main, NSRunLoopMode.Common);
         Super.SetScreen(Window.Screen);
         ReadSystemTheme();
-        Window.MakeFirstResponder(this);
+        // a native field beside this view keeps the keyboard
+        if (Window.FirstResponder is not { } responder || responder.Handle == Window.Handle)
+            Window.MakeFirstResponder(this);
         Canvas.Update();
     }
 
@@ -154,7 +156,8 @@ public partial class DrawnUiView : NSView, INSTextInputClient
         }
 
         _lastTick = link.TargetTimestamp;
-        _gpuView.Update((long)(link.TargetTimestamp * 1_000_000_000.0));
+        if (_gpuView.Update((long)(link.TargetTimestamp * 1_000_000_000.0)) && _gpuView.PresentMissed)
+            Canvas.Update(); // the canvas counts that frame as drawn: on a still screen its last change would never show
     }
 
     private bool DrawFrame(SKSurface surface, SKRect rect)

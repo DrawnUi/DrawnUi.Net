@@ -301,7 +301,7 @@ internal sealed class DrawnUiAccessibilityElement : NSAccessibilityElement
     internal NSString? Subrole() => Node?.Role switch
     {
         "switch" => new NSString("AXSwitch"),
-        "button" when Pressed.HasValue => new NSString("AXToggle"),
+        "button" when Pressed.HasValue => new NSString("AXSwitch"), // VoiceOver never says "off" for an AXToggle
         "tab" => new NSString("AXTabButton"),
         "searchbox" => new NSString("AXSearchField"),
         "textbox" when Source is SkiaEditor { IsPassword: true } => new NSString("AXSecureTextField"),
@@ -334,9 +334,8 @@ internal sealed class DrawnUiAccessibilityElement : NSAccessibilityElement
             return new NSString(Typed ?? string.Empty);
         if (Pressed is { } pressed)
             return NSNumber.FromInt32(pressed ? 1 : 0);
-        if (Range is { } range)
-            return NSNumber.FromDouble(range.Now);
-        return Node.Role == "heading" ? NSNumber.FromInt32(1) : null;
+        // a heading's value would be its level, which a node does not know
+        return Range is { } range ? NSNumber.FromDouble(range.Now) : null;
     }
 
     [Export("setAccessibilityValue:")]
