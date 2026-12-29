@@ -134,7 +134,7 @@ Use this register to answer what exists, where it works and what is missing. For
 
 | Feature | Stage | Rust | C# | Evidence and limits |
 |---|---|---|---|---|
-| Browser WebGL2 | Alpha | Coast | Blazor and standalone Wasm | Both browser hosts exercised. Visibility measured in Blazor Isles at 260 with configured far 500. |
+| Browser WebGL2 | Alpha | Coast | Blazor and standalone Wasm | Both browser hosts exercised. Visibility measured in Blazor Isles at 260 with configured far 500. Branch add3d-next, 2026-12-29, Chrome on Windows: Rust gallery, Blazor gallery (every scene) and Blazor Isles draw right, no console errors. |
 | Windows x64 | Alpha | OpenGL | WPF, MAUI Windows, OpenTK | WPF visibility and reset passed. ARM64 runtime and distribution open. |
 | Android Vulkan | Alpha | WorldCheck | MAUI 9 and 10 | BV8800. Visibility verified on .NET 10. Real device loss and frame pacing remain open. |
 | Apple Metal | Alpha | M1 Coast reported | AppKit, Catalyst, iOS Simulator, iPhone 16 Pro | Visibility draws 2 → 1 → 2 on all 4. iPhone Debug and Release passed parenting, LOD, 10/10 warm-up and combined effects with 0 Metal validation errors. Fixed-size AppKit window on M1. Intel Mac pending. |
