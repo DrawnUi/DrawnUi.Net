@@ -975,9 +975,12 @@ public class SkiaImage : SkiaControl
         nameof(Darken),
         typeof(double),
         typeof(SkiaImage),
-        5.0,
+        0.2,
         propertyChanged: NeedChangeColorFIlter);
 
+    /// <summary>
+    /// For <see cref="AddEffect"/> Darken: the share of black added, 0 = as it is, 1 = black. Default 0.2.
+    /// </summary>
     public double Darken
     {
         get { return (double)GetValue(DarkenProperty); }
@@ -988,9 +991,12 @@ public class SkiaImage : SkiaControl
         nameof(Lighten),
         typeof(double),
         typeof(SkiaImage),
-        5.0,
-        propertyChanged: NeedDraw);
+        0.2,
+        propertyChanged: NeedChangeColorFIlter);
 
+    /// <summary>
+    /// For <see cref="AddEffect"/> Lighten: the share of white added, 0 = as it is, 1 = white. Default 0.2.
+    /// </summary>
     public double Lighten
     {
         get { return (double)GetValue(LightenProperty); }
@@ -1517,7 +1523,7 @@ public class SkiaImage : SkiaControl
                         => SkiaImageEffects.Saturation((float)Saturation),
 
                     SkiaImageEffect.Brightness when Brightness >= 1.0
-                        => SkiaImageEffects.Brightness((float)Brightness),
+                        => SkiaImageEffects.Brightness((float)Brightness - 1f), // 1 = as it is
 
                     SkiaImageEffect.TSL when BackgroundColor != Colors.Transparent
                         => SkiaImageEffects.TintSL(BackgroundColor, (float)Saturation, (float)Brightness,

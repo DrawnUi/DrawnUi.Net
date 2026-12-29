@@ -269,8 +269,8 @@ public class ImagesPage : SkiaLayer
                 i.ColorTint = Color.Parse("#0D6EFD");
                 i.EffectBlendMode = SKBlendMode.Multiply;
             }),
-            Effect("Darken=80", i => { i.AddEffect = SkiaImageEffect.Darken; i.Darken = 80; }),
-            Effect("Lighten=80", i => { i.AddEffect = SkiaImageEffect.Lighten; i.Lighten = 80; }),
+            Effect("Darken=0.3", i => { i.AddEffect = SkiaImageEffect.Darken; i.Darken = 0.3; }),
+            Effect("Lighten=0.3", i => { i.AddEffect = SkiaImageEffect.Lighten; i.Lighten = 0.3; }),
             Effect("Contrast=1.5", i => { i.AddEffect = SkiaImageEffect.Contrast; i.Contrast = 1.5; }),
             Effect("Saturation=2", i => { i.AddEffect = SkiaImageEffect.Saturation; i.Saturation = 2; }),
             Effect("Blur=3", i => i.Blur = 3),

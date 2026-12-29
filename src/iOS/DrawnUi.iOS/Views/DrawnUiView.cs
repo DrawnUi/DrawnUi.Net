@@ -259,7 +259,7 @@ public partial class DrawnUiView : UIView
 
     private void Release(NSSet touches, bool cancelled)
     {
-#if DRAWNUI_MAC
+#if DRAWNUI_MACCATALYST
 
         if (TryMouse(touches, cancelled ? UITouchPhase.Cancelled : UITouchPhase.Ended))
             return;
@@ -274,9 +274,9 @@ public partial class DrawnUiView : UIView
     /// <inheritdoc/>
     public override void TouchesBegan(NSSet touches, UIEvent? evt)
     {
-#if DRAWNUI_MAC
+#if DRAWNUI_MACCATALYST
 
-        if (TryMouse(touches, UITouchPhase.Began))
+        if (TryMouse(touches, UITouchPhase.Began, evt))
             return;
 
 #endif
@@ -287,7 +287,7 @@ public partial class DrawnUiView : UIView
     /// <inheritdoc/>
     public override void TouchesMoved(NSSet touches, UIEvent? evt)
     {
-#if DRAWNUI_MAC
+#if DRAWNUI_MACCATALYST
 
         if (TryMouse(touches, UITouchPhase.Moved))
             return;
@@ -339,7 +339,7 @@ public partial class DrawnUiView : UIView
         {
             var key = KeyboardManager.MapToMaui((int)press.Type);
             var flags = press.Key?.ModifierFlags ?? 0;
-#if DRAWNUI_MAC
+#if DRAWNUI_MACCATALYST
 
             if (!typing && key == InputKey.Tab && !TakeTab())
             {

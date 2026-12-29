@@ -1,6 +1,6 @@
-# DrawnUI for Mac
+# DrawnUI for Mac Catalyst
 
-`DrawnUi.Mac` hosts the DrawnUI rendering engine in a .NET Mac Catalyst app. One `DrawnUiView` is a normal `UIView`: make it the
+`DrawnUi.MacCatalyst` hosts the DrawnUI rendering engine in a .NET Mac Catalyst app. One `DrawnUiView` is a normal `UIView`: make it the
 view of a controller or put it beside UIKit views. Everything inside it is drawn with SkiaSharp on Metal. No MAUI needed.
 
 .NET 10 and .NET 11 (`net10.0-maccatalyst`, `net11.0-maccatalyst`), macOS 12 and newer on .NET 10, macOS 14 and newer on .NET 11.
@@ -8,10 +8,10 @@ view of a controller or put it beside UIKit views. Everything inside it is drawn
 ## Install
 
 ```bash
-dotnet add package DrawnUi.Mac
+dotnet add package DrawnUi.MacCatalyst
 ```
 
-For games add `DrawnUi.Mac.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
+For games add `DrawnUi.MacCatalyst.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
 
 ## Startup
 
@@ -77,6 +77,6 @@ An idle canvas draws nothing. Call `Dispose()` on a view you remove for good.
 
 ## Samples
 
-[HelloMac](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Mac/Samples/HelloMac): the full demo, one page per feature.
+[HelloMacCatalyst](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/MacCatalyst/Samples/HelloMacCatalyst): the full demo, one page per feature.
 
 Docs: https://drawnui.net

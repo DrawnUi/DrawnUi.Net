@@ -897,6 +897,15 @@ function editorKeyDown(e, used) {
     onKeyDown?.(e.code, false, used, null); // its text comes from the textarea's input
 }
 
+// While the textarea has the page focus a screen reader is on it: it carries the field's name, text and hint, taken from
+// the field's overlay element. Without the focus it is hidden from readers.
+function nameTextInput(el, focused) {
+    const owner = focused ? _a11y?.map.get(textInputOwner) : null;
+    a11ySet(el, 'aria-hidden', focused ? null : 'true');
+    a11ySet(el, 'aria-label', owner?.getAttribute('aria-label'));
+    a11ySet(el, 'aria-description', owner && [owner.textContent.trim(), owner.getAttribute('title')].filter(x => x).join(', '));
+}
+
 function ensureTextInput() {
     if (textInputEl) return textInputEl;
     const el = document.createElement('textarea');
@@ -935,6 +944,8 @@ function ensureTextInput() {
                 break;
         }
     });
+    el.addEventListener('focus', () => nameTextInput(el, true));
+    el.addEventListener('blur', () => nameTextInput(el, false));
     el.addEventListener('compositionstart', () => { composing = ''; });
     el.addEventListener('compositionupdate', e => applyComposition(e.data || ''));
     el.addEventListener('compositionend', e => {
@@ -999,6 +1010,7 @@ export function textInputFocus(focus, ownerId, soft) {
     if (focus) {
         placeTextInput(el, soft ? null : _a11y?.map.get(ownerId));
         if (document.activeElement !== el) el.focus({ preventScroll: true });
+        else nameTextInput(el, true); // it moved from another field
         restTextInput();
     } else {
         placeTextInput(el, null);

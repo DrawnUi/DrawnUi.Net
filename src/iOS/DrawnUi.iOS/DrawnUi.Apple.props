@@ -1,6 +1,6 @@
 <Project>
 
-    <!-- What the heads without MAUI on Apple systems have in common: DrawnUi.iOS and DrawnUi.Mac (Mac Catalyst). Their folders lie
+    <!-- What the heads without MAUI on Apple systems have in common: DrawnUi.iOS and DrawnUi.MacCatalyst. Their folders lie
          at the same depth, so the relative paths read the same from both. -->
 
     <PropertyGroup>

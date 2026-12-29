@@ -22,7 +22,8 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
     private Action<double, double, bool>? _onScroll;
     private CGPoint? _mouse; // where the pointer is over this view, null when it is elsewhere
     private bool _mouseDown;
-    private bool _pressStoppedScroll;
+    private bool _pressIgnored; // it stopped a coasting list or opened a context menu
+    private long _contextMenuMs = -1000;
     private double _wheelRestX;
     private double _wheelRestY;
 
@@ -84,7 +85,7 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
     private float PixelHeight => (float)Bounds.Height * PixelScale;
 
     // UIKit marks clicks as pointer touches only when Info.plist sets UIApplicationSupportsIndirectInputEvents
-    private bool TryMouse(NSSet touches, UITouchPhase phase)
+    private bool TryMouse(NSSet touches, UITouchPhase phase, UIEvent? evt = null)
     {
         if (touches.AnyObject is not UITouch { Type: UITouchType.IndirectPointer } touch)
             return false;
@@ -98,19 +99,26 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
                 _mouseDown = true;
                 _mouse = at;
                 // a click that stopped a coasting list only stops it, as in native Mac apps
-                _pressStoppedScroll = MacScrollEvents.StopCoasting();
-                if (!_pressStoppedScroll)
+                _pressIgnored = MacScrollEvents.StopCoasting();
+                if (!_pressIgnored && evt?.ModifierFlags.HasFlag(UIKeyModifierFlags.Control) == true)
+                {
+                    // UIKit asks for the menu of a Control-click only for the first one
+                    _pressIgnored = true;
+                    OpenContextMenu(at);
+                }
+
+                if (!_pressIgnored)
                     Canvas.HandleDesktopPointerDown(x, y, PixelWidth, PixelHeight, LeftButton(MouseButtonState.Pressed));
                 break;
 
             case UITouchPhase.Moved:
-                if (!_pressStoppedScroll)
+                if (!_pressIgnored)
                     Canvas.HandleDesktopPointerMove(x, y, true, PixelWidth, PixelHeight, LeftButton(MouseButtonState.Pressed));
                 break;
 
             default:
                 _mouseDown = false;
-                if (!_pressStoppedScroll)
+                if (!_pressIgnored)
                     Canvas.HandleDesktopPointerUp(x, y, PixelWidth, PixelHeight, LeftButton(MouseButtonState.Released),
                         phase == UITouchPhase.Cancelled);
                 break;
@@ -151,10 +159,19 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
     [Export("contextMenuInteraction:configurationForMenuAtLocation:")]
     public UIContextMenuConfiguration? GetConfigurationForMenu(UIContextMenuInteraction interaction, CGPoint location)
     {
-        if (!_disposed && Gestures != GesturesMode.Disabled)
-            Canvas.HandleDesktopContextMenu((float)location.X * PixelScale, (float)location.Y * PixelScale, PixelWidth, PixelHeight,
-                PointerDeviceType.Mouse);
+        OpenContextMenu(location);
         return null;
+    }
+
+    private void OpenContextMenu(CGPoint location)
+    {
+        var now = MonotonicTime.Ms;
+        if (_disposed || Gestures == GesturesMode.Disabled || now - _contextMenuMs < 200) // one click can come both ways
+            return;
+
+        _contextMenuMs = now;
+        Canvas.HandleDesktopContextMenu((float)location.X * PixelScale, (float)location.Y * PixelScale, PixelWidth, PixelHeight,
+            PointerDeviceType.Mouse);
     }
 
     // macOS sends its own coasting after a trackpad swipe, so a list follows the curve every Mac app has

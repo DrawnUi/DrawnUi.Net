@@ -492,7 +492,11 @@ namespace DrawnUi.Controls
                     return;
 
                 NavigationLayout.PushView(page as SkiaControl, animated, false);
-                NavigationStackScreens.AddLast(new PageInStack { Page = page });
+                NavigationStackScreens.AddLast(new PageInStack
+                {
+                    Page = page,
+                    OpenedFrom = Canvas?.KeyboardFocusNode ?? Canvas?.AccessibilityManager.FocusedNode,
+                });
                 OnPagesStackChanged(NavigationStackScreens.Count);
 
                 if (notify)
@@ -618,6 +622,7 @@ namespace DrawnUi.Controls
                     if (!NotifyAndCheckCanNavigate(inStack.Page as SkiaControl, inStack.Route, NavigationSource.Pop))
                         return null;
 
+                    ReturnKeyboard(inStack.Page as SkiaControl, inStack);
                     await NavigationLayout.PopPage();
 
                     NavigationStackScreens.RemoveLast();
@@ -642,6 +647,13 @@ namespace DrawnUi.Controls
         #endregion
 
         #region HELPERS
+
+        /// <summary>The page closes with the keyboard in it: what <paramref name="opened"/> was opened from gets it back.</summary>
+        private void ReturnKeyboard(SkiaControl closing, PageInStack opened)
+        {
+            if (closing != null && opened?.OpenedFrom is { } focus && Canvas?.HasKeyboardIn(closing) == true)
+                Canvas.AccessibilityManager.RequestFocusReturn(focus);
+        }
 
         SKColor GetAverageColor(SKImage image)
         {
@@ -2295,6 +2307,7 @@ namespace DrawnUi.Controls
 
             try
             {
+                ReturnKeyboard(NavigationStackScreens.LastOrDefault()?.Page as SkiaControl, NavigationStackScreens.FirstOrDefault());
                 NavigationLayout.PopAllTabsToRoot();
 
                 // the screens it took off leave the stack and the route too, as PopAsync does for one: CurrentRouteAuto,
@@ -2342,6 +2355,9 @@ namespace DrawnUi.Controls
             public string Route { get; set; }
             public IDictionary<string, object> Arguments { get; set; }
             public BindableObject Page { get; set; }
+
+            // what had the keyboard when the page opened, gets it back on Back
+            internal ISkiaAccessibilityNode OpenedFrom { get; set; }
         }
 
 

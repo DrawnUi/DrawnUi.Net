@@ -45,7 +45,7 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         };
         Window.MakeKeyAndVisible();
 
-#if HELLO_MAC
+#if HELLO_MACCATALYST
 
         windowScene.Title = HelloHead.Title;
         if (windowScene.SizeRestrictions is { } limits)

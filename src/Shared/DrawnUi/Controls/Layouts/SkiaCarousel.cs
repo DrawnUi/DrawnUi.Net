@@ -2094,8 +2094,6 @@ public class SkiaCarousel : SnappingLayout
             // we will re-snap on Up.
             _snapIfNoPanOnUp = _isSnapping != null || InTransition;
 
-            // a swipe that catches a snap in flight starts from the slide that snap was going to
-            _gestureHome = _snapIfNoPanOnUp && SnapPoints.Contains(CurrentSnap) ? CurrentSnap : FindNearestAnchor(CurrentPosition);
 
             AnimatorRange.Stop();
             VectorAnimatorSpring?.Stop();
@@ -2105,6 +2103,10 @@ public class SkiaCarousel : SnappingLayout
             _isSnapping = null;
 
             FixPosition();
+
+            // a swipe that catches a snap in flight starts from the slide that snap was going to; read after FixPosition,
+            // which moves a looped wrap in progress to the other end of the strip
+            _gestureHome = _snapIfNoPanOnUp && SnapPoints.Contains(CurrentSnap) ? CurrentSnap : FindNearestAnchor(CurrentPosition);
 
             _panningOffset = CurrentPosition;
             _panningStartOffset = CurrentPosition;

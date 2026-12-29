@@ -82,7 +82,7 @@ namespace DrawnUi.Views
 
         public IMTLCommandQueue Queue { get; protected set; }
 
-#if DRAWNUI_MAC
+#if DRAWNUI_MACCATALYST
 
         private static bool IsVirtualDevice => false;
 
