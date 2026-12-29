@@ -562,8 +562,8 @@ public class AppMenuBarTests
 
         app.Host.Canvas.OnWindowDeactivated();
         app.Settle();
-        Assert.Equal(DrawnUi.Color.Parse("#ADB5BD"), file.TextColor);
-        Assert.Equal(DrawnUi.Color.Parse("#ADB5BD"), menu.TintColor);
+        Assert.Equal(DrawnUi.Color.Parse("#6C757D"), file.TextColor);
+        Assert.Equal(DrawnUi.Color.Parse("#6C757D"), menu.TintColor);
 
         app.Host.Canvas.OnWindowActivated();
         app.Settle();

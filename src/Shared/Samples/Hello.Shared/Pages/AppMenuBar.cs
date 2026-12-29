@@ -25,6 +25,7 @@ public sealed class AppMenuBar : SkiaShape
     private static readonly Color Selected = Color.Parse("#0D6EFD");
     private static readonly Color LineHover = Color.Parse("#343B52");
     private static readonly Color Muted = Color.Parse("#ADB5BD");
+    private static readonly Color Inactive = Color.Parse("#6C757D"); // the titles of a window behind another one
     private static readonly Color Edge = Color.Parse("#3B4256");
     private static readonly Color Accent = Color.Parse("#6EA8FE");
 
@@ -427,7 +428,7 @@ public sealed class AppMenuBar : SkiaShape
     {
         var open = IsOpen ? _open : -1;
         // a desktop window behind another one has gray titles (CanExit: the head runs in a window of its own)
-        var color = HelloHead.CanExit && Superview?.IsWindowActive == false ? Muted : Colors.White;
+        var color = HelloHead.CanExit && Superview?.IsWindowActive == false ? Inactive : Colors.White;
         foreach (var index in Enumerable.Range(0, _titles.Length).Append(Hamburger))
         {
             var node = TitleNode(index);
