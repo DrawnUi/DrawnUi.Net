@@ -359,6 +359,8 @@ The first call changes only a copy, so the picture on screen stays as it is. It 
 
 In .NET, some settings live on the control itself, such as `DisabledFeatures` or `Smaa`. Inside the method set them on `world`, and when the look is ready set them on the control.
 
+Smooth edges come from one method at a time. `SkiaWorld3D` starts with MSAA. If you choose SMAA instead, turn MSAA off as well: `Msaa = false` and `Smaa = true` on the control, `world.msaa = false` and `world.smaa = true` in Rust. Both together make the picture softer and cost one more pass. In a settings panel, let turning one on turn the other off.
+
 Same code works on every platform. Vulkan, Metal and most OpenGL drivers and browsers build shaders in the background. An OpenGL driver that cannot do this builds them one per frame, and a big one can hold a frame. If your app has a loading screen, prepare the looks you know you will need there.
 
 There is one more switch, off by default: `SpecializedShaders = true` on the control, `world.specialized_shaders = true` in Rust. World3D then makes a smaller shader for each material while the scene draws. The picture stays the same, and each frame costs the GPU a little less.
