@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <PackageId>DrawnUi.MacOS.Game</PackageId>
+        <CreatePackage>false</CreatePackage>
+        <TargetFramework>net11.0-macos</TargetFramework>
+        <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <DefineConstants>$(DefineConstants);DRAWNUI_MACOS;NET;DRAWNUI_NET</DefineConstants>
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+    <ItemGroup>
+        <Using Remove="AppKit" />
+        <Using Remove="CoreGraphics" />
+        <Using Remove="Foundation" />
+        <ProjectReference Include="..\..\DrawnUi.MacOS\DrawnUi.MacOS.csproj" />
+    </ItemGroup>
+    <Import Project="..\..\..\SharedGame\SharedGame.projitems" Label="Shared" />
+</Project>
