@@ -323,8 +323,6 @@ Blazor and the pure WebAssembly head (`DrawnUi.Web`) render the canvas as usual 
 
 On WebAssembly the overlay is created by `drawnui-web.js` right after your `<canvas>` element, with no app code. Overlay elements never take the pointer (`pointer-events: none`): every gesture and hover stays with the canvas. The canvas draws the focus ring.
 
-**IMPORTANT (Blazor)**: the accessibility overlay and canvas hover on the same control are mutually exclusive. If you add accessibility metadata to a drawn control, it stops receiving `Pointer` gestures and cannot react to hover. The matching accessibility DOM element catches them instead. Other gestures work as usual.
-
 ### Windows (UI Automation)
 
 .NET MAUI Windows, WPF and OpenTK on Windows expose drawn controls through UI Automation. Every node of the snapshot becomes a virtual element under the canvas:
