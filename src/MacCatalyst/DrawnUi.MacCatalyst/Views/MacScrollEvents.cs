@@ -41,7 +41,8 @@ internal static unsafe class MacScrollEvents
             return;
 
         delegate* unmanaged<IntPtr, IntPtr, IntPtr> trampoline = &OnEvent;
-        using var block = new BlockLiteral(trampoline, null, typeof(MacScrollEvents), nameof(OnEvent));
+        // NSEvent (NSEvent), spelled out: looking it up by the method's name fails in a fully trimmed app
+        using var block = new BlockLiteral(trampoline, null, "@@?@");
         _monitor = SendAddMonitor(Class.GetHandle("NSEvent"),
             Selector.GetHandle("addLocalMonitorForEventsMatchingMask:handler:"), ScrollWheelMask, &block);
     }
