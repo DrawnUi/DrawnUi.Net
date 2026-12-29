@@ -3154,6 +3154,15 @@ namespace DrawnUi.Draw
         private bool _autoCacheContent;
         private SkiaCacheType _cacheType;
 
+        /// <inheritdoc />
+        protected override void OnAutoCacheChanged()
+        {
+            base.OnAutoCacheChanged();
+
+            if (!AutoCache && Content != null && UseCache == SkiaCacheType.Operations)
+                UseCache = _cacheType;
+        }
+
         protected virtual void ApplyAutoCache()
         {
             if (Content != null && AutoCache)
@@ -4128,7 +4137,8 @@ namespace DrawnUi.Draw
                     AddSubView(view);
                 }
 
-                _cacheType = UseCache;
+                if (oldContent == null || UseCache != SkiaCacheType.Operations) // else it is the automatic one
+                    _cacheType = UseCache;
                 _autoCacheContent = AutoCache;
                 ApplyAutoCache();
             }
