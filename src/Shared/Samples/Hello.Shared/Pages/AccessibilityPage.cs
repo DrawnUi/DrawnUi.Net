@@ -13,6 +13,7 @@ namespace Hello.Pages;
 public class AccessibilityPage : SkiaLayer
 {
     private SkiaLabel _snapshot;
+    private SkiaLabel _activated;
     private SkiaButton _counter;
     private SkiaButton _sound;
     private SkiaButton _dark;
@@ -49,7 +50,9 @@ public class AccessibilityPage : SkiaLayer
                         },
 
                         Card("Accessibility snapshot (Canvas.AccessibilityManager)",
-                            new SkiaLabel("Nodes in the snapshot: … · focused: none · last activated: -") { FontSize = 14, TextColor = Color.Parse("#DEE2E6"), HorizontalOptions = LayoutOptions.Fill, AccessibilityRole = Aria.RoleStatus, AccessibilityLive = Aria.LivePolite }.Assign(out _snapshot),
+                            new SkiaLabel("Nodes in the snapshot: … · focused: none") { FontSize = 14, TextColor = Color.Parse("#DEE2E6"), HorizontalOptions = LayoutOptions.Fill }.Assign(out _snapshot),
+                            // a live region of its own: readers announce what was activated, not every focus move
+                            new SkiaLabel("Last activated: -") { FontSize = 14, TextColor = Color.Parse("#DEE2E6"), HorizontalOptions = LayoutOptions.Fill, AccessibilityRole = Aria.RoleStatus, AccessibilityLive = Aria.LivePolite }.Assign(out _activated),
                             new SkiaLabel(HelloHead.AccessibilityNote)
                             {
                                 FontSize = 12, TextColor = Color.Parse("#ADB5BD"), HorizontalOptions = LayoutOptions.Fill,
@@ -230,7 +233,8 @@ public class AccessibilityPage : SkiaLayer
         if (manager == null)
             return;
 
-        _snapshot.Text = $"Nodes in the snapshot: {manager.Snapshot.Length} · focused: {manager.FocusedNode?.AccessibilityLabel ?? "none"} · last activated: {_lastActivated}";
+        _snapshot.Text = $"Nodes in the snapshot: {manager.Snapshot.Length} · focused: {manager.FocusedNode?.AccessibilityLabel ?? "none"}";
+        _activated.Text = $"Last activated: {_lastActivated}";
     }
 
     /// <summary>An item of a keyboard group: a SkiaShape button that reports itself as activated.</summary>
