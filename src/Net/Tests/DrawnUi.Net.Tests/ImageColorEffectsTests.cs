@@ -12,6 +12,8 @@ public class ImageColorEffectsTests
     [InlineData(SkiaImageEffect.InvertColors, 1.0, 55, 155, 205)]
     [InlineData(SkiaImageEffect.Brightness, 1.0, 200, 100, 50)]
     [InlineData(SkiaImageEffect.Brightness, 1.2, 251, 151, 101)]
+    [InlineData(SkiaImageEffect.Darken, 1.0, 149, 49, 0)]
+    [InlineData(SkiaImageEffect.Lighten, 1.0, 251, 151, 101)]
     public void Effect_draws_the_expected_color(SkiaImageEffect effect, double brightness, int red, int green, int blue)
     {
         var bitmap = new SKBitmap(20, 20);
