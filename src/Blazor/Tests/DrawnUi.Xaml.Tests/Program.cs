@@ -68,9 +68,11 @@ public class Model : Notifier
         set => Set(ref _car, value);
     }
 
-    public int Taps { get; private set; }
+    int _taps;
 
-    public System.Windows.Input.ICommand CommandTap => field ??= new System.Windows.Input.Command(() => Taps++);
+    public int Taps => _taps;
+
+    public System.Windows.Input.ICommand CommandTap => field ??= new System.Windows.Input.Command(() => Interlocked.Increment(ref _taps)); // no UI thread without a window: two taps may count at once
 
     public string DoubleTaps { get; private set; } = "";
 
