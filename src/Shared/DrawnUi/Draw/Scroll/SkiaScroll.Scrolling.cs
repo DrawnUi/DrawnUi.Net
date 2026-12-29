@@ -403,7 +403,10 @@ public partial class SkiaScroll
 
         this.UpdateVisibleIndex();
 
-        ExecuteDelayedScrollOrders();
+        // a parent may measure this scroll at several sizes before the final one: an index order waits for Draw, which
+        // runs it every frame on the final layout
+        if (!OrderedScrollToIndex.IsSet)
+            ExecuteDelayedScrollOrders();
 
         if (CheckNeedToSnap())
             Snap(0);

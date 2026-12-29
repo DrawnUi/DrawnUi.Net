@@ -4503,7 +4503,9 @@ namespace DrawnUi.Draw
                 var keyboardTop = (float)((Superview.Height - AdaptToKeyboardSize) * scale);
                 var visibleBottom = Math.Min(viewport.Bottom, keyboardTop);
 
-                var needScrollMore = (field.Bottom - visibleBottom) / scale + AdaptToKeyboardGap;
+                // the gap gives way when there is little room, so the field's top is not lifted out of the viewport
+                var room = Math.Max(0, (visibleBottom - viewport.Top - field.Height) / scale);
+                var needScrollMore = (field.Bottom - visibleBottom) / scale + Math.Min(AdaptToKeyboardGap, room);
                 if (needScrollMore > 0)
                     _scrollTo = this.ViewportOffsetY - needScrollMore;
             }
