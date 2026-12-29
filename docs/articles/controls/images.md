@@ -51,13 +51,13 @@ SkiaImage is the core image control in DrawnUI, providing efficient image loadin
 | `AddEffect` | SkiaImageEffect | None | Built-in image effect (None, Sepia, Tint, BlackAndWhite, etc.) |
 | `ColorTint` | Color | Transparent | Tint color for image effect |
 | `EffectBlendMode` | SKBlendMode | SrcIn | Blend mode for effects |
-| `Brightness` | double | 1.0 | Adjusts image brightness (≥1.0) |
+| `Brightness` | double | 1.0 | 1 = as it is, 1.2 = 20% of white added (≥1.0) |
 | `Contrast` | double | 1.0 | Adjusts image contrast (≥1.0) |
 | `Saturation` | double | 0.0 | Adjusts image saturation (≥0) |
 | `Blur` | double | 0.0 | Applies blur effect |
 | `Gamma` | double | 1.0 | Adjusts gamma (≥0) |
-| `Darken` | double | 5.0 | Darkens the image |
-| `Lighten` | double | 5.0 | Lightens the image |
+| `Darken` | double | 0.2 | Share of black added: 0 = as it is, 1 = black |
+| `Lighten` | double | 0.2 | Share of white added: 0 = as it is, 1 = white |
 
 `Brightness`, `Contrast`, `Saturation`, `Gamma`, `Darken` and `Lighten` are read only by the matching `AddEffect` value. `Blur` works on its own.
 
