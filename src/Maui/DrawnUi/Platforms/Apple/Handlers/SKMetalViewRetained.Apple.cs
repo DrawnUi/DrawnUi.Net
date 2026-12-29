@@ -465,6 +465,11 @@ namespace DrawnUi.Views
         // ── CPU pre-rendering ────────────────────────────────────────────────────
 
         /// <summary>
+        /// Asked once, when the first picture could be painted ahead of the first frame. False leaves it to that frame.
+        /// </summary>
+        protected virtual bool CanPreRender() => true;
+
+        /// <summary>
         /// CPU PRE-RENDERING OPTIMIZATION
         /// Performs initial rendering on CPU surface before Metal initializes
         /// This eliminates blank canvas during view initialization
@@ -483,6 +488,8 @@ namespace DrawnUi.Views
             }
 
             _preRenderingAttempted = true;
+            if (!CanPreRender())
+                return;
 
             try
             {

@@ -80,6 +80,7 @@ public partial class DrawnUiView : UIView
         _gpuView = new SkiaViewAccelerated
         {
             OnDraw = DrawFrame,
+            HostReady = () => !HoldsFirstFrame(),
         };
         AddSubview(_gpuView);
         Canvas.AttachHost(this);
@@ -93,6 +94,16 @@ public partial class DrawnUiView : UIView
     partial void AttachPlatformInput();
 
     partial void DetachPlatformInput();
+
+    /// <summary>Whether the first frame waits for something its head is told late.</summary>
+    partial void HoldFirstFrame(ref bool hold);
+
+    private bool HoldsFirstFrame()
+    {
+        var hold = false;
+        HoldFirstFrame(ref hold);
+        return hold;
+    }
 
     private static void EnsureSuperInitialized()
     {
@@ -196,6 +207,9 @@ public partial class DrawnUiView : UIView
                 link.Paused = true; // an idle canvas costs nothing until it asks for a frame
             return;
         }
+
+        if (_lastTick == 0 && HoldsFirstFrame())
+            return;
 
         _lastTick = link.TargetTimestamp;
         _gpuView.Update((long)(link.TargetTimestamp * 1_000_000_000.0));

@@ -208,6 +208,12 @@ public partial class DrawnView
     {
         Super.OnFrame -= OnFrame;
         Super.OnFrame += OnFrame;
+
+#if MACCATALYST
+
+        _windowFocus ??= new MacWindowFocus(this);
+
+#endif
     } 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -226,8 +232,21 @@ public partial class DrawnView
                && IsVisible && Super.EnableRendering;
     }
 
+#if MACCATALYST
+
+    private MacWindowFocus _windowFocus;
+
+#endif
+
     protected virtual void DisposePlatform()
     {
+#if MACCATALYST
+
+        _windowFocus?.Dispose();
+        _windowFocus = null;
+
+#endif
+
         Super.OnFrame -= OnFrame;
         ReleaseAccessibility();
     }

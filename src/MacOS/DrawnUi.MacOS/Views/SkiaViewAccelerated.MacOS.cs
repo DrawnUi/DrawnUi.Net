@@ -1,3 +1,4 @@
+using CoreAnimation;
 using CoreGraphics;
 using Metal;
 using MetalKit;
@@ -21,6 +22,8 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
     private long _requestedTime;
     private long _lastFrameNanos;
     private int _framesInFlight;
+    private bool _withLayout;
+    private long _resizedAt;
 
     /// <summary>Creates the view.</summary>
     public SkiaViewAccelerated() : base(CGRect.Empty, _device ??= MTLDevice.SystemDefault)
@@ -90,6 +93,25 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         return _lastFrameNanos != before;
     }
 
+    /// <summary>
+    /// Paints one frame that reaches the screen together with the size change being laid out, so the layer never shows an
+    /// older, smaller picture in its new size. Not while a frame is being painted. False when nothing was painted.
+    /// </summary>
+    internal bool UpdateWithLayout()
+    {
+        _withLayout = PresentsWithTransaction = true;
+        _resizedAt = Super.GetCurrentTimeNanos();
+        try
+        {
+            // the display link gives its frames a time slightly ahead: time never runs backwards
+            return Update(Math.Max(Super.GetCurrentTimeNanos(), FrameTime + 1));
+        }
+        finally
+        {
+            _withLayout = false;
+        }
+    }
+
     /// <summary>Redraws the view.</summary>
     public void InvalidateSurface() => Update();
 
@@ -114,9 +136,14 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         if (OnDraw == null || _context == null || _queue == null || Window == null || width <= 0 || height <= 0)
             return;
 
-        // the GPU still holds the earlier frames: taking a drawable would block the main thread
-        if (Volatile.Read(ref _framesInFlight) >= MaxFramesInFlight)
+        // the GPU still holds the earlier frames: taking a drawable would block the main thread (a resize waits for it)
+        if (!_withLayout && Volatile.Read(ref _framesInFlight) >= MaxFramesInFlight)
             return;
+
+        // the frames between two steps of a resize go the same way as those of its layouts; waiting for the GPU to take each
+        // frame costs time, so it ends with the resize
+        if (PresentsWithTransaction && !_withLayout && Super.GetCurrentTimeNanos() - _resizedAt > 250_000_000)
+            PresentsWithTransaction = false;
 
         IsDrawing = true;
         try
@@ -173,8 +200,20 @@ public class SkiaViewAccelerated : MTKView, IMTKViewDelegate, ISkiaDrawable
         blit.EndEncoding();
         Interlocked.Increment(ref _framesInFlight);
         buffer.AddCompletedHandler(_ => Interlocked.Decrement(ref _framesInFlight));
-        buffer.PresentDrawable(drawable);
-        buffer.Commit();
+        if (PresentsWithTransaction)
+        {
+            buffer.Commit();
+            buffer.WaitUntilScheduled();
+            CATransaction.Begin(); // during a layout this one belongs to the transaction that resizes the layer
+            drawable.Present();
+            CATransaction.Commit();
+        }
+        else
+        {
+            buffer.PresentDrawable(drawable);
+            buffer.Commit();
+        }
+
         return true;
     }
 

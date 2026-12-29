@@ -25,6 +25,9 @@ public partial class SkiaViewAccelerated : SKMetalViewRetained, ISkiaDrawable
     /// <summary>Paints one frame into the supplied surface.</summary>
     public Func<SKSurface, SKRect, bool>? OnDraw { get; set; }
 
+    /// <summary>Whether the host has what the first picture needs already at the first layout.</summary>
+    internal Func<bool>? HostReady { get; init; }
+
     /// <summary>The surface of the frame being drawn.</summary>
     public SKSurface? Surface { get; private set; }
 
@@ -93,6 +96,9 @@ public partial class SkiaViewAccelerated : SKMetalViewRetained, ISkiaDrawable
             IsDrawing = false;
         }
     }
+
+    /// <inheritdoc/>
+    protected override bool CanPreRender() => HostReady?.Invoke() ?? true;
 
     /// <inheritdoc/>
     protected override void Dispose(bool disposing)

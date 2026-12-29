@@ -110,6 +110,7 @@ public partial class DrawnUiView : NSView, INSTextInputClient
             if (weak.TryGetTarget(out var view))
                 view.Canvas.OnWindowDeactivated(); // open menus close
         }, Window);
+        Canvas.SetWindowActive(Window.IsKeyWindow); // a window opened behind another app is told neither
 
         // follows the display the window is on, also a 120 Hz one
         _link = GetDisplayLink(this, new Selector("drawnUiTick:"));
@@ -177,6 +178,11 @@ public partial class DrawnUiView : NSView, INSTextInputClient
 
         _gpuView.Frame = Bounds;
         Canvas.Update();
+
+        // a frame of the display link would come after the new size is on screen
+        if (Window != null && !Bounds.IsEmpty && Canvas.CheckCanDraw() && Canvas.CanDraw
+            && _gpuView.UpdateWithLayout() && _gpuView.PresentMissed)
+            Canvas.Update();
     }
 
     /// <inheritdoc/>

@@ -4562,7 +4562,7 @@ namespace DrawnUi.Draw
             string.Empty, propertyChanged: NeedInvalidateMeasure);
 
         /// <summary>
-        /// The character to be taken for its width when want digits to simulate Mono, for example "8", default is null.
+        /// The character to be taken for its width when want digits to simulate Mono, for example "8". Empty by default.
         /// </summary>
         public string MonoForDigits
         {
