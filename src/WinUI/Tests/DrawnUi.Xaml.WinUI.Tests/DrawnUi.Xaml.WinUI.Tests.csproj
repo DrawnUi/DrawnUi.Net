@@ -25,6 +25,6 @@
     <DrawnXaml Include="..\..\..\Blazor\Tests\DrawnUi.Xaml.Tests\Screen.xaml" Link="Screen.xaml" />
   </ItemGroup>
 
-  <Import Project="..\..\..\SharedXaml\build\DrawnUi.Xaml.Source.targets" />
+  <Import Project="..\..\..\SharedXaml\DrawnUi.Xaml.Source.targets" />
 
 </Project>

@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    For projects inside this repository: import at the end of the project. Apps reference a package instead.
+    DrawnXamlTarget, set in the project before the import, says what it draws with: Web (default), WinUI or Wpf.
+  -->
+  <PropertyGroup>
+    <DrawnXamlTarget Condition="'$(DrawnXamlTarget)' == ''">Web</DrawnXamlTarget>
+    <_DrawnXamlHead>$(DrawnXamlTarget)</_DrawnXamlHead>
+    <_DrawnXamlHead Condition="'$(DrawnXamlTarget)' == 'Web'">Blazor</_DrawnXamlHead>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\$(_DrawnXamlHead)\Addons\DrawnUi.$(_DrawnXamlHead).Xaml\DrawnUi.$(_DrawnXamlHead).Xaml.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\DrawnUi.Xaml.SourceGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" />
+  </ItemGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)DrawnUi.Xaml.targets" />
+</Project>

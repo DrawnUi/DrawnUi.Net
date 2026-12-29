@@ -24,6 +24,6 @@
     <DrawnXaml Include="..\..\..\Shared\Samples\Departures\BoardScreen.xaml" Link="Shared\BoardScreen.xaml" />
   </ItemGroup>
 
-  <Import Project="..\..\..\SharedXaml\build\DrawnUi.Xaml.Source.targets" />
+  <Import Project="..\..\..\SharedXaml\DrawnUi.Xaml.Source.targets" />
 
 </Project>

@@ -24,14 +24,17 @@
     <Compile Include="$(MSBuildThisFileDirectory)Triggers.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)VisualStates.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)XamlValue.cs" />
+    <!-- internal in the library: the same count of quick taps here -->
+    <Compile Include="$(MSBuildThisFileDirectory)..\Shared\DrawnUi\Draw\Base\MultiTapCounter.cs" />
+    <Using Include="AppoMobi.Gestures" />
   </ItemGroup>
   <ItemGroup>
     <!-- built first, never referenced: it goes into the package as an analyzer -->
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\DrawnUi.Xaml.SourceGen.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" SetTargetFramework="TargetFramework=netstandard2.0" PrivateAssets="all" />
     <None Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\bin\$(Configuration)\netstandard2.0\DrawnUi.Xaml.SourceGen.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)..\Shared\Addons\DrawnUi.Xaml.SourceGen\Maui\LICENSE.txt" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
-    <None Include="$(MSBuildThisFileDirectory)build\DrawnUi.Xaml.targets" Pack="true" PackagePath="build" Visible="false" />
-    <None Include="$(MSBuildProjectDirectory)\build\$(MSBuildProjectName).targets" Pack="true" PackagePath="build" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)DrawnUi.Xaml.targets" Pack="true" PackagePath="build" Visible="false" />
+    <None Include="$(MSBuildProjectDirectory)\$(MSBuildProjectName).targets" Pack="true" PackagePath="build" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)..\..\icon128.png" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>

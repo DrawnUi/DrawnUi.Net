@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <DrawnXamlTarget>Wpf</DrawnXamlTarget>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)DrawnUi.Xaml.targets" />
+</Project>

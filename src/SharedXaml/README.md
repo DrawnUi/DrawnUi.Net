@@ -62,7 +62,7 @@ A native MAUI class in XAML stops the build with the file and the line:
 - `AppThemeBinding` follows `Application.UserAppTheme` while the app runs; in WPF also the theme chosen in Windows. In WinUI the theme of the host is read at the start, in a browser it is light
 - `DataTrigger` and `Trigger`, on a control and in `Style.Triggers`
 - visual states, on a control and in a style: `Normal` and `Disabled` follow `IsEnabled`, others come from `VisualStateManager.GoToState` or from `StateTrigger` and `CompareStateTrigger`
-- `AddGestures`: `CommandTapped`, `CommandLongPressing` with their parameters, `CommandPressed`, `AnimationTapped`, `AnimationPressed`, `TouchEffectColor`
+- `AddGestures`: `CommandTapped`, `CommandMultiTapped` (with `MultiTapCount` and `MultiTapGapMs`), `CommandLongPressing` with their parameters, `CommandPressed`, `AnimationTapped`, `AnimationPressed`, `TouchEffectColor`
 
 What wins, as on MAUI: a visual state, then a trigger, then the control's own value, then its style.
 
@@ -80,6 +80,6 @@ A `Style` without `x:Key` in the app's resources reaches every control of its ty
 - `src/SharedXaml`: what generated code calls at runtime, and the build file of the packages.
 - `src/<head>/Addons/DrawnUi.<head>.Xaml`: the packages. They compile the same files, WPF and WinUI with the `DESKTOP` symbol.
 - `dev/xaml/test.ps1`: all checks, for the web, WPF and WinUI (Windows).
-- A project in this repository imports `src/SharedXaml/build/DrawnUi.Xaml.Source.targets` at its end instead of using a package.
+- A project in this repository imports `src/SharedXaml/DrawnUi.Xaml.Source.targets` at its end instead of using a package.
 
 `src/Shared/Addons/DrawnUi.Xaml.SourceGen/Maui` comes from [dotnet/maui](https://github.com/dotnet/maui) 10.0.80, MIT, see `LICENSE.txt` there.

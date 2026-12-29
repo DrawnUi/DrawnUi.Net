@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <DrawnXamlTarget>Web</DrawnXamlTarget>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)DrawnUi.Xaml.targets" />
+</Project>

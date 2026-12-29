@@ -72,6 +72,10 @@ public class Model : Notifier
 
     public System.Windows.Input.ICommand CommandTap => field ??= new System.Windows.Input.Command(() => Taps++);
 
+    public string DoubleTaps { get; private set; } = "";
+
+    public System.Windows.Input.ICommand CommandDoubleTap => field ??= new System.Windows.Input.Command(parameter => DoubleTaps += parameter);
+
     public List<Car> Items { get; } = [new Car { Name = "First" }];
 }
 
@@ -90,7 +94,14 @@ public class StatesConverter : IValueConverter
 /// <summary>Raises a tap without a canvas under the control.</summary>
 public class TapShape : SkiaShape
 {
-    public void Tap() => SendTapped(this, SkiaGesturesParameters.Empty, GestureEventProcessingInfo.Empty, false);
+    public void Tap()
+    {
+        var touch = new AppoMobi.Gestures.TouchActionEventArgs(1, AppoMobi.Gestures.TouchActionType.Released, new System.Drawing.PointF(20, 20), null, 1f)
+        {
+            Timestamp = DateTime.UtcNow
+        };
+        SendTapped(this, new SkiaGesturesParameters { Type = AppoMobi.Gestures.TouchActionResult.Tapped, Event = touch }, GestureEventProcessingInfo.Empty, false);
+    }
 }
 
 public partial class App : Application
@@ -409,6 +420,13 @@ static class Program
         screen.TapShape.Tap();
         Thread.Sleep(200);
         Check("tap runs the command", model.Taps, 1);
+        Check("one tap is no double tap", model.DoubleTaps, "");
+
+        screen.TapShape.Tap();
+        screen.TapShape.Tap();
+        Thread.Sleep(200);
+        Check("every tap runs the tap command", model.Taps, 3);
+        Check("a double tap runs once, with its parameter", model.DoubleTaps, "two");
         Check("a command makes a button", screen.TapShape.AccessibilityCanInteract, true);
         Check("no command, no button", screen.TitleLabel.AccessibilityCanInteract, false);
 

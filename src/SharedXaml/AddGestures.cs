@@ -21,6 +21,21 @@ public static class AddGestures
 
     public static readonly BindableProperty CommandTappedParameterProperty = Create("CommandTappedParameter", typeof(object));
 
+    /// <summary>
+    /// Runs on the last of MultiTapCount quick taps (2 by default, a double tap). CommandTapped on the same control
+    /// still runs on every tap.
+    /// </summary>
+    public static readonly BindableProperty CommandMultiTappedProperty = Create("CommandMultiTapped", typeof(ICommand));
+
+    /// <summary>Parameter of the multi-tap command, the control's BindingContext when not set.</summary>
+    public static readonly BindableProperty CommandMultiTappedParameterProperty = Create("CommandMultiTappedParameter", typeof(object));
+
+    /// <summary>How many quick taps run the multi-tap command, 2 by default.</summary>
+    public static readonly BindableProperty MultiTapCountProperty = Create("MultiTapCount", typeof(int), 2);
+
+    /// <summary>Longest pause between two taps in milliseconds, -1 (default) for TouchEffect.MultiTapGapMsDefault.</summary>
+    public static readonly BindableProperty MultiTapGapMsProperty = Create("MultiTapGapMs", typeof(int), -1);
+
     public static readonly BindableProperty CommandLongPressingProperty = Create("CommandLongPressing", typeof(ICommand));
 
     public static readonly BindableProperty CommandLongPressingParameterProperty = Create("CommandLongPressingParameter", typeof(object));
@@ -40,6 +55,22 @@ public static class AddGestures
     public static object GetCommandTappedParameter(BindableObject view) => view.GetValue(CommandTappedParameterProperty);
 
     public static void SetCommandTappedParameter(BindableObject view, object value) => view.SetValue(CommandTappedParameterProperty, value);
+
+    public static ICommand GetCommandMultiTapped(BindableObject view) => (ICommand)view.GetValue(CommandMultiTappedProperty);
+
+    public static void SetCommandMultiTapped(BindableObject view, ICommand value) => view.SetValue(CommandMultiTappedProperty, value);
+
+    public static object GetCommandMultiTappedParameter(BindableObject view) => view.GetValue(CommandMultiTappedParameterProperty);
+
+    public static void SetCommandMultiTappedParameter(BindableObject view, object value) => view.SetValue(CommandMultiTappedParameterProperty, value);
+
+    public static int GetMultiTapCount(BindableObject view) => (int)view.GetValue(MultiTapCountProperty);
+
+    public static void SetMultiTapCount(BindableObject view, int value) => view.SetValue(MultiTapCountProperty, value);
+
+    public static int GetMultiTapGapMs(BindableObject view) => (int)view.GetValue(MultiTapGapMsProperty);
+
+    public static void SetMultiTapGapMs(BindableObject view, int value) => view.SetValue(MultiTapGapMsProperty, value);
 
     public static ICommand GetCommandLongPressing(BindableObject view) => (ICommand)view.GetValue(CommandLongPressingProperty);
 
@@ -108,7 +139,9 @@ public static class AddGestures
     /// <summary>Which events of one control are used now: a control without a command must let taps through.</summary>
     sealed class Attached
     {
+        readonly MultiTapCounter _taps = new();
         bool _tapped;
+        bool _multiTapped;
         bool _longPressing;
         bool _gestures;
 
@@ -121,6 +154,15 @@ public static class AddGestures
                     control.Tapped += OnTapped;
                 else
                     control.Tapped -= OnTapped;
+            }
+
+            if (_multiTapped != (GetCommandMultiTapped(control) != null))
+            {
+                _multiTapped = !_multiTapped;
+                if (_multiTapped)
+                    control.Tapped += OnMultiTapped;
+                else
+                    control.Tapped -= OnMultiTapped;
             }
 
             if (_longPressing != (GetCommandLongPressing(control) != null))
@@ -154,6 +196,16 @@ public static class AddGestures
 
             Play(control, GetAnimationTapped(control), e.Parameters, e.ProcessingInfo);
             Run(command, GetCommandTappedParameter(control), control);
+        }
+
+        void OnMultiTapped(object sender, ControlTappedEventArgs e)
+        {
+            var control = (SkiaControl)sender;
+            if (GetCommandMultiTapped(control) is { } command
+                && _taps.Add(control, e.Parameters, GetMultiTapCount(control), GetMultiTapGapMs(control)))
+            {
+                Run(command, GetCommandMultiTappedParameter(control), control);
+            }
         }
 
         static void OnLongPressing(object sender, ControlTappedEventArgs e)

@@ -11,6 +11,6 @@
     <DrawnXaml Include="Native.xaml" />
   </ItemGroup>
 
-  <Import Project="..\..\..\SharedXaml\build\DrawnUi.Xaml.Source.targets" />
+  <Import Project="..\..\..\SharedXaml\DrawnUi.Xaml.Source.targets" />
 
 </Project>

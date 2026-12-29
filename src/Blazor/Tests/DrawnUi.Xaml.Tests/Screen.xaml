@@ -73,6 +73,9 @@
     <local:TapShape
         x:Name="Button"
         draw:AddGestures.AnimationTapped="Ripple"
+        draw:AddGestures.CommandMultiTapped="{Binding CommandDoubleTap}"
+        draw:AddGestures.CommandMultiTappedParameter="two"
         draw:AddGestures.CommandTapped="{Binding CommandTap}"
+        draw:AddGestures.MultiTapGapMs="5000"
         draw:AddGestures.TouchEffectColor="White" />
 </draw:SkiaGrid>
