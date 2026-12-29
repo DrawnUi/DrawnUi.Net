@@ -1,4 +1,4 @@
-# DrawnUI for macOS
+# DrawnUI.NET for macOS
 
 `DrawnUi.MacOS` hosts the DrawnUI rendering engine in a native .NET macOS app (AppKit). One `DrawnUiView` is a normal `NSView`: make it
 the content of a window or put it beside AppKit views. Everything inside it is drawn with SkiaSharp on Metal. No MAUI, no Mac Catalyst.

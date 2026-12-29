@@ -1,4 +1,4 @@
-# DrawnUI for OpenTK
+# DrawnUI.NET for OpenTK
 
 Run DrawnUI canvases inside an OpenTK `GameWindow` on Windows and Linux.  
 Two integration paths are available depending on whether you own the window or not.

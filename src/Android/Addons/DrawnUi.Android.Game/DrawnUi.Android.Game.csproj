@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Title>Game creation addon to DrawnUI for Android</Title>
+        <Title>Game creation addon to DrawnUI.NET for Android</Title>
         <PackageId>DrawnUi.Android.Game</PackageId>
         <Description>Base class for implementing a game with SkiaSharp in an Android app without MAUI</Description>
         <PackageTags>android drawnui skia skiasharp draw game</PackageTags>

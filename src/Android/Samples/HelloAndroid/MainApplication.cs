@@ -5,7 +5,7 @@ using DrawnUi.Draw;
 namespace HelloAndroid;
 
 /// <summary>Startup, the same shape as on the other DrawnUI heads: Super.UseDrawnUi()...Build(), then the activity.</summary>
-[Android.App.Application(Label = "DrawnUI", Icon = "@mipmap/appicon", Theme = "@style/HelloTheme", AllowBackup = true, SupportsRtl = true)]
+[Android.App.Application(Label = "DrawnUI.NET", Icon = "@mipmap/appicon", Theme = "@style/HelloTheme", AllowBackup = true, SupportsRtl = true)]
 public class MainApplication : Android.App.Application
 {
     public MainApplication(IntPtr handle, JniHandleOwnership ownership) : base(handle, ownership)

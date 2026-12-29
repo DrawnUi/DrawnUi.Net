@@ -10,7 +10,7 @@ namespace Hello;
 /// and accessibility, and the window's minimized state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for Android";
+    public const string Title = "DrawnUI.NET for Android";
 
     public const string AccessibilityNote = "Android head: TalkBack reads every node (role, name, hint, value). Explore by touch, swipe walks the nodes, a double tap activates, the volume keys adjust a slider.";
 

@@ -63,7 +63,7 @@ SkiaControl Build()
             shell.Titles.Add(route, article.Title);
         }
         shell.PageMeta.Add(route, new PageMeta(route).WithTitle(article.Title)
-            .WithImage("og.jpg", "DrawnUI for Blazor"));
+            .WithImage("og.jpg", "DrawnUI.NET for Blazor"));
     }
     return shell;
 }

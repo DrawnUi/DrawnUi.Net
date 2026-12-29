@@ -20,4 +20,4 @@ if (-not $NoBuild) {
 
 # X11, not Wayland (WAYLAND_DISPLAY unset). The wsl call must stay alive while the app runs: a background process.
 Start-Process wsl -ArgumentList "-d $Distro -e bash -c `"cd ~/hello-opentk && env -u WAYLAND_DISPLAY DISPLAY=:0 ./HelloOpenTk`"" -WindowStyle Hidden
-Write-Host "HelloOpenTk started in WSL ($Distro): window 'DrawnUI for OpenTK ($Distro)'"
+Write-Host "HelloOpenTk started in WSL ($Distro): window 'DrawnUI.NET for OpenTK ($Distro)'"

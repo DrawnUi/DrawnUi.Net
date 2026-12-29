@@ -1,6 +1,6 @@
-# DrawnUI for Blazor
+# DrawnUI.NET for Blazor
 
-DrawnUI for Blazor brings the DrawnUI rendering and control model to Blazor in three package identities and two runtime shapes:
+DrawnUI.NET for Blazor brings the DrawnUI rendering and control model to Blazor in three package identities and two runtime shapes:
 
 - `DrawnUi.Blazor.Core` as the shared implementation foundation
 - `DrawnUi.Blazor.Wasm` for browser-side / WebAssembly rendering

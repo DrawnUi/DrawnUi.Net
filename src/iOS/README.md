@@ -1,4 +1,4 @@
-# DrawnUI for iOS
+# DrawnUI.NET for iOS
 
 `DrawnUi.iOS` hosts the DrawnUI rendering engine in a .NET iOS app. One `DrawnUiView` is a normal `UIView`: make it the
 view of a controller or put it beside UIKit views. Everything inside it is drawn with SkiaSharp on Metal. No MAUI needed.

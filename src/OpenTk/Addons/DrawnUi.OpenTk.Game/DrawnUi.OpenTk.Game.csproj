@@ -2,7 +2,7 @@
     <!--using Directory.Build.props-->
 
     <PropertyGroup>
-        <Title>Game creation addon to DrawnUI for OpenTK</Title>
+        <Title>Game creation addon to DrawnUI.NET for OpenTK</Title>
         <PackageId>DrawnUi.OpenTk.Game</PackageId>
         <Description>Base class for implementing a game with SkiaSharp using OpenTK on Windows and Linux</Description>
         <PackageTags>opentk drawnui skia skiasharp draw game desktop linux windows</PackageTags>

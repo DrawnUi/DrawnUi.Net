@@ -10,7 +10,7 @@ namespace Hello;
 /// and accessibility, and the window's minimized state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for Mac Catalyst";
+    public const string Title = "DrawnUI.NET for Mac Catalyst";
 
     public const string AccessibilityNote = "Mac head: Tab and Shift+Tab walk the controls, the arrow keys move inside a group, Enter and Space activate. VoiceOver reads every node: role, name, hint, value.";
 
