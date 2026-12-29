@@ -15,9 +15,18 @@
     <Compile Include="$(MSBuildThisFileDirectory)SkiaWorld3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)World3DChecks.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)World3DGl.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WorldInteraction3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Animator3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WorldSky3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlbFile3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ParticleSheet3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ColorLook3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Mark3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AmbientOcclusion3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dFluent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Particles3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PlatformCanvas.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Lod3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Scatter2D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Simplify3D.cs" />
@@ -43,6 +52,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)SkiaModel3D.Daylight.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.Daylight.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.Spatial.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Stretches3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Surface3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Warmup3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkiaScene3D.cs" />

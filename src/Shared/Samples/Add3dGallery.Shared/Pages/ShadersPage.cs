@@ -130,6 +130,37 @@ public partial class ShadersPage : SkiaLayer
         return view;
     }
 
+    /// <summary>A 3D view with <paramref name="text"/> over its middle until its file is there.</summary>
+    static SkiaLayer Loading(SkiaModel3D view, string text)
+    {
+        SkiaLabel label = null;
+
+        void Show(SkiaModel3D me)
+        {
+            label.IsVisible = me.LoadState != LoadState3D.Ready;
+            label.Text = me.LoadState == LoadState3D.Failed ? "This model did not load. Check the connection and open the page again." : text;
+        }
+
+        view.LoadStateChanged += (_, _) => Show(view);
+        return new SkiaLayer
+        {
+            Children =
+            {
+                view,
+                new SkiaLabel(text)
+                {
+                    FontSize = 16,
+                    FontFamily = Theme.Title,
+                    TextColor = Theme.Page,
+                    HorizontalTextAlignment = DrawTextAlignment.Center,
+                    HorizontalOptions = LayoutOptions.Center,
+                    VerticalOptions = LayoutOptions.Center,
+                    InputTransparent = true,
+                }.Assign(out label).Initialize(_ => Show(view)),
+            }
+        };
+    }
+
     readonly List<(SkiaLayout Box, float Width, float Height)> _fitted = new();
     readonly List<(SkiaLayout Row, float Width)> _tiles = new();
 

@@ -30,13 +30,41 @@ public class SkiaMauiEntry : SkiaMauiElement, ISkiaGestureListener
     {
         //Debug.WriteLine($"[SkiaMauiEntry] consuming '{args.Type}'");
 
+#if IOS || MACCATALYST
+
+        if (args.Type == TouchActionResult.Tapped)
+        {
+            ClaimFocusIfFree();
+        }
+
+#else
+
         if (args.Type == TouchActionResult.Down)
         {
             ClaimFocus();
         }
 
+#endif
+
         return this;
     }
+
+#if IOS || MACCATALYST
+
+    /// <summary>
+    /// The native text field takes the focus of a tap itself and puts the caret under the finger, but only when nobody
+    /// focused it before the finger lifted. So the focus is claimed only for a tap that it did not get.
+    /// </summary>
+    private void ClaimFocusIfFree()
+    {
+        Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), () =>
+        {
+            if (!IsFocused && !IsDisposed)
+                ClaimFocus();
+        });
+    }
+
+#endif
 
     /// <summary>
     /// We consume gestures ourselves, so the native control might never see the touch.
@@ -415,6 +443,7 @@ public class SkiaMauiEntry : SkiaMauiElement, ISkiaGestureListener
     protected virtual void WhenFocusChanged(bool state)
     {
         FocusChanged?.Invoke(this, state);
+        CommandOnFocusChanged?.Execute(state);
     }
 
     protected void SetFocusInternal(bool value)
@@ -467,7 +496,8 @@ public class SkiaMauiEntry : SkiaMauiElement, ISkiaGestureListener
         typeof(int), typeof(SkiaMauiEntry), 1);
 
     /// <summary>
-    /// WIth 1 will behave like an ordinary Entry, with -1 (auto) or explicitly set you get an Editor
+    /// 1 (the default) is a single-line field. Other values make it multiline on Android only: the native field of the
+    /// other platforms has one line, use <see cref="SkiaMauiEditor"/> for several lines everywhere.
     /// </summary>
     public int MaxLines
     {

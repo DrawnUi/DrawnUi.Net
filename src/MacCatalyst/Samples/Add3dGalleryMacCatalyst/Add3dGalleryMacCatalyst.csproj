@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0-maccatalyst</TargetFramework>
+        <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RootNamespace>Add3dGallery</RootNamespace>
+        <AssemblyName>Add3dGalleryMacCatalyst</AssemblyName>
+        <ApplicationId>net.drawnui.add3dgallerycatalyst</ApplicationId>
+        <ApplicationTitle>3D Catalyst</ApplicationTitle>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <AppIcon>AppIcon</AppIcon>
+        <GalleryFonts>..\..\..\Maui\Samples\Add3dGalleryMaui\Resources\Fonts\</GalleryFonts>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Game\DrawnUi.MacCatalyst.Game.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Add3d\DrawnUi.MacCatalyst.Add3d.csproj" />
+    </ItemGroup>
+
+    <!-- startup and window: the files of Add3dGalleryIos -->
+    <ItemGroup>
+        <Compile Include="..\..\..\iOS\Samples\Add3dGalleryIos\AppDelegate.cs" Link="AppDelegate.cs" />
+        <Compile Include="..\..\..\iOS\Samples\Add3dGalleryIos\GlobalUsings.cs" Link="GlobalUsings.cs" />
+        <Compile Include="..\..\..\iOS\Samples\Add3dGalleryIos\Main.cs" Link="Main.cs" />
+        <Compile Include="..\..\..\iOS\Samples\Add3dGalleryIos\SceneDelegate.cs" Link="SceneDelegate.cs" />
+    </ItemGroup>
+
+    <!-- DrawnUI resolves "fonts/..." in the app bundle -->
+    <ItemGroup>
+        <BundleResource Include="$(GalleryFonts)OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
+        <BundleResource Include="$(GalleryFonts)OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
+    </ItemGroup>
+
+    <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
+    <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
+
+    <!-- the add-on's native library -->
+    <Import Project="..\..\..\iOS\Addons\DrawnUi.iOS.Add3d\DrawnUi.Apple.Add3d.App.props" />
+
+</Project>

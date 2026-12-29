@@ -1,7 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using CoreAnimation;
 using Foundation;
-using Microsoft.Maui.Handlers;
 using DrawnUi.Draw;
 
 namespace DrawnUi;

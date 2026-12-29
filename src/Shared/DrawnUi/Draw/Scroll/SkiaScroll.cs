@@ -760,7 +760,7 @@ namespace DrawnUi.Draw
             150f);
 
         /// <summary>
-        /// Applyed to RefreshView
+        /// How far to pull, in points, to start a refresh. Default is 150.
         /// </summary>
         public float RefreshDistanceLimit
         {
@@ -775,7 +775,7 @@ namespace DrawnUi.Draw
             50f);
 
         /// <summary>
-        /// Applyed to RefreshView, distance in points where the refresh view will stop moving and stay here animating
+        /// Distance in points where the refresh indicator stops and stays while refreshing. Default is 50.
         /// </summary>
         public float RefreshShowDistance
         {
@@ -1035,7 +1035,7 @@ namespace DrawnUi.Draw
             true);
 
         /// <summary>
-        /// If disabled will not scroll using gestures. Scrolling will still be possible by code.
+        /// False ignores drags that start on the header. Default is true.
         /// </summary>
         public bool CanScrollUsingHeader
         {
@@ -2054,6 +2054,10 @@ namespace DrawnUi.Draw
 
                         if (isValid && childInfo.Measured != null)
                         {
+                            // rows are placed from 0 and drawn after the layout's padding and margins: added where the
+                            // row's end or middle is aligned, a row aligned to the start keeps that space before it
+                            var insets = layout.GetAllMarginsInPixels((float)layout.RenderingScale);
+
                             if (Orientation == ScrollOrientation.Horizontal)
                             {
                                 //todo rework
@@ -2061,11 +2065,11 @@ namespace DrawnUi.Draw
 
                                 if (option == RelativePositionType.End)
                                 {
-                                    offset = childOffset - (this.Viewport.Units.Width - childInfo.Measured.Units.Width);
+                                    offset = childOffset + (float)(insets.Left / layout.RenderingScale) - (this.Viewport.Units.Width - childInfo.Measured.Units.Width);
                                 }
                                 else if (option == RelativePositionType.Center)
                                 {
-                                    offset = childOffset -
+                                    offset = childOffset + (float)(insets.Left / layout.RenderingScale) -
                                              (this.Viewport.Units.Width - childInfo.Measured.Units.Width) / 2f;
                                 }
                                 else
@@ -2086,12 +2090,12 @@ namespace DrawnUi.Draw
 
                                     if (option == RelativePositionType.End)
                                     {
-                                        offset = childOffset -
+                                        offset = childOffset + (float)(insets.Top / layout.RenderingScale) -
                                                  (this.Viewport.Units.Height - childInfo.Measured.Units.Height);
                                     }
                                     else if (option == RelativePositionType.Center)
                                     {
-                                        offset = childOffset -
+                                        offset = childOffset + (float)(insets.Top / layout.RenderingScale) -
                                                  (this.Viewport.Units.Height - childInfo.Measured.Units.Height) / 2f;
                                     }
                                     else
@@ -2138,6 +2142,60 @@ namespace DrawnUi.Draw
             return ret;
         }
 
+        /// <summary>
+        /// The move that brings the snap point to the closer of two item edges, 0 when it already stands on one:
+        /// a point on the edge between two items belongs to both.
+        /// </summary>
+        private static float MoveToNearestEdge(float point, float near, float far)
+        {
+            return point - near < far - point ? point - near : point - far;
+        }
+
+        /// <summary>
+        /// The item closer to the snap point when that point stands in the spacing between two items, null otherwise.
+        /// </summary>
+        private ContainsPointResult FindItemAroundGap(SkiaLayout layout)
+        {
+            var structure = layout.GetStackStructure();
+            if (structure == null)
+                return null;
+
+            var vertical = Orientation == ScrollOrientation.Vertical;
+            var offset = InternalViewportOffset.Pixels;
+            var point = new SKPoint(DetectIndexChildAt.X + Math.Abs(offset.X), DetectIndexChildAt.Y + Math.Abs(offset.Y));
+            var at = vertical ? point.Y : point.X;
+
+            ContainsPointResult before = null, after = null;
+            var index = -1;
+            foreach (var child in structure.GetChildren())
+            {
+                index++;
+                var area = child.Destination;
+                if (vertical ? point.X < area.Left || point.X > area.Right : point.Y < area.Top || point.Y > area.Bottom)
+                    continue;
+
+                var start = vertical ? area.Top : area.Left;
+                var end = vertical ? area.Bottom : area.Right;
+                if (start < at && end > at)
+                    return null;
+
+                if (end <= at && (before == null || end > (vertical ? before.Area.Bottom : before.Area.Right)))
+                    before = new ContainsPointResult { Index = index, Area = area };
+                else if (start >= at && (after == null || start < (vertical ? after.Area.Top : after.Area.Left)))
+                    after = new ContainsPointResult { Index = index, Area = area };
+            }
+
+            if (before == null || after == null)
+                return null;
+
+            var closer = at - (vertical ? before.Area.Bottom : before.Area.Right) < (vertical ? after.Area.Top : after.Area.Left) - at
+                ? before
+                : after;
+            closer.Point = point;
+            closer.Unmodified = new SKPoint(0, offset.Y);
+            return closer;
+        }
+
         public virtual void Snap(float maxTimeSecs)
         {
             if (OrderedScrollTo.IsValid || IsSnapping)
@@ -2149,7 +2207,8 @@ namespace DrawnUi.Draw
 
             if (Content is SkiaLayout layout)
             {
-                var hit = CurrentIndexHit;
+                // null until the first scroll: a list that opens stays where it is
+                var hit = CurrentIndexHit?.Index == -1 ? FindItemAroundGap(layout) : CurrentIndexHit;
                 if (hit?.Index > -1 && layout.ChildrenFactory.GetChildrenCount() > hit?.Index)
                 {
                     //if (hit.Unmodified == SKPoint.Empty)
@@ -2174,11 +2233,13 @@ namespace DrawnUi.Draw
                         {
                             if (TrackIndexPosition == RelativePositionType.Start)
                             {
-                                needMove = hit.Point.Y - hit.Area.Bottom;
+                                needMove = MoveToNearestEdge(hit.Point.Y, hit.Area.Top,
+                                    hit.Area.Bottom + (float)(layout.Spacing * layout.RenderingScale));
                             }
                             else if (TrackIndexPosition == RelativePositionType.End)
                             {
-                                needMove = -(hit.Area.Bottom - hit.Point.Y);
+                                needMove = MoveToNearestEdge(hit.Point.Y,
+                                    hit.Area.Top - (float)(layout.Spacing * layout.RenderingScale), hit.Area.Bottom);
                             }
                         }
 
@@ -2195,7 +2256,8 @@ namespace DrawnUi.Draw
                             _animatorFlingX.Stop();
                             _animatorFlingY.Stop();
 
-                            ScrollTo(ViewportOffsetX, ViewportOffsetY + needOffsetY / layout.RenderingScale,
+                            // Unmodified.Y already holds the current offset, so this is the final position
+                            ScrollTo(ViewportOffsetX, needOffsetY / layout.RenderingScale,
                                 AutoScrollingSpeedMs, true);
 
                             return;
@@ -2222,7 +2284,8 @@ namespace DrawnUi.Draw
                             }
                             else if (TrackIndexPosition == RelativePositionType.End)
                             {
-                                needMove = -(hit.Area.Right - hit.Point.X);
+                                needMove = MoveToNearestEdge(hit.Point.X,
+                                    hit.Area.Left - (float)(layout.Spacing * layout.RenderingScale), hit.Area.Right);
                                 //needOffsetX += needMove;
                             }
                         }
@@ -2874,7 +2937,8 @@ namespace DrawnUi.Draw
                     ScrollTo(0, 0, 0, false);
                 }
 
-                forceSyncOffsets = true;
+                // rows still being measured: a scrolled list keeps its place and comes back to it
+                forceSyncOffsets |= IsContentMeasured;
             }
 
             if (forceSyncOffsets)
@@ -3071,7 +3135,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// This triggers smapping checks and actions
+        /// Called when scrolling has ended. Checks whether to snap.
         /// </summary>
         protected virtual void OnScrollCompleted()
         {
@@ -3093,6 +3157,15 @@ namespace DrawnUi.Draw
 
         private bool _autoCacheContent;
         private SkiaCacheType _cacheType;
+
+        /// <inheritdoc />
+        protected override void OnAutoCacheChanged()
+        {
+            base.OnAutoCacheChanged();
+
+            if (!AutoCache && Content != null && UseCache == SkiaCacheType.Operations)
+                UseCache = _cacheType;
+        }
 
         protected virtual void ApplyAutoCache()
         {
@@ -3189,7 +3262,7 @@ namespace DrawnUi.Draw
                 {
                     if (OverscrollDistance.Y <= RefreshShowDistance)
                     {
-                        SetScrollOffset(DrawingRect, _updatedViewportForPixY, overscroll, _zoomedScale, RenderingScale,
+                        SetScrollOffset(DrawingRect, _updatedViewportForPixX, overscroll, _zoomedScale, RenderingScale,
                             true);
                     }
                     RefreshIndicator.SetDragRatio(ratio, InternalViewportOffset.Units.Y, RefreshShowDistance, RefreshDistanceLimit);
@@ -3198,7 +3271,7 @@ namespace DrawnUi.Draw
                 {
                     if (OverscrollDistance.X <= RefreshShowDistance)
                     {
-                        SetScrollOffset(DrawingRect, overscroll, _updatedViewportForPixX, _zoomedScale, RenderingScale,
+                        SetScrollOffset(DrawingRect, overscroll, _updatedViewportForPixY, _zoomedScale, RenderingScale,
                             true);
                     }
                     RefreshIndicator.SetDragRatio(ratio, InternalViewportOffset.Units.X, RefreshShowDistance, RefreshDistanceLimit);
@@ -3263,7 +3336,8 @@ namespace DrawnUi.Draw
                     ApplyScrollPositionToRefreshViewUnsafe();
                 }
                 //stop and hide when when back from overscroll
-                else if (RefreshIndicator.IsVisible)
+                // (an indicator smaller than RefreshShowDistance fades out before that)
+                else if (RefreshIndicator.IsVisible || wasRefreshing)
                 {
                     StopVelocityPanning();
                     HideRefreshIndicator();
@@ -3617,9 +3691,7 @@ namespace DrawnUi.Draw
                         // rebase) the progressive ContentSize is transiently tiny — a sticky write-back
                         // then DESTROYS a just-compensated offset (engage anchor teleported to newest).
                         // Unsettled frames keep the per-frame visual clamp (posX/posY) only.
-                        bool measureSettled = !(Content is SkiaLayout mvl && mvl.IsTemplated
-                            && mvl.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible
-                            && mvl.LastMeasuredIndexLocal < (mvl.EffectiveItemsSource?.Count ?? 0) - 1);
+                        bool measureSettled = IsContentMeasured;
 
                         if (overscrollPoints.Y != 0 && measureSettled)
                         {
@@ -4069,7 +4141,8 @@ namespace DrawnUi.Draw
                     AddSubView(view);
                 }
 
-                _cacheType = UseCache;
+                if (oldContent == null || UseCache != SkiaCacheType.Operations) // else it is the automatic one
+                    _cacheType = UseCache;
                 _autoCacheContent = AutoCache;
                 ApplyAutoCache();
             }
@@ -4430,7 +4503,9 @@ namespace DrawnUi.Draw
                 var keyboardTop = (float)((Superview.Height - AdaptToKeyboardSize) * scale);
                 var visibleBottom = Math.Min(viewport.Bottom, keyboardTop);
 
-                var needScrollMore = (field.Bottom - visibleBottom) / scale + AdaptToKeyboardGap;
+                // the gap gives way when there is little room, so the field's top is not lifted out of the viewport
+                var room = Math.Max(0, (visibleBottom - viewport.Top - field.Height) / scale);
+                var needScrollMore = (field.Bottom - visibleBottom) / scale + Math.Min(AdaptToKeyboardGap, room);
                 if (needScrollMore > 0)
                     _scrollTo = this.ViewportOffsetY - needScrollMore;
             }

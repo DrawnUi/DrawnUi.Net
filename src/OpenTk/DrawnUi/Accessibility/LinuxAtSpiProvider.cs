@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.Versioning;
+using System.Text;
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using Tmds.DBus.Protocol;
@@ -29,6 +30,7 @@ internal sealed class LinuxAtSpiProvider : IDisposable
     private const string IComponent = "org.a11y.atspi.Component";
     private const string IAction = "org.a11y.atspi.Action";
     private const string IValue = "org.a11y.atspi.Value";
+    private const string IText = "org.a11y.atspi.Text";
     private const string ICache = "org.a11y.atspi.Cache";
     private const string IProperties = "org.freedesktop.DBus.Properties";
     private const string IEventObject = "org.a11y.atspi.Event.Object";
@@ -523,6 +525,8 @@ internal sealed class LinuxAtSpiProvider : IDisposable
             list.Add(IAction);
         if (node.Value != null)
             list.Add(IValue);
+        if (node.Text != null)
+            list.Add(IText);
         return list.ToArray();
     }
 
@@ -612,6 +616,7 @@ internal sealed class LinuxAtSpiProvider : IDisposable
             IAccessible when kind != Kind.Cache => HandleAccessible(context, target, member),
             IComponent when kind is Kind.Frame or Kind.Node => HandleComponent(context, target, member),
             IAction when node is { CanInteract: true } => HandleAction(context, node, member),
+            IText when node is { Text: not null } => HandleText(context, node, member),
             IApplication when kind == Kind.Root && member == "GetLocale" => Reply(context, "s", (ref MessageWriter w) => w.WriteString(string.Empty)),
             ICache when kind == Kind.Cache && member == "GetItems" => Reply(context, "a((so)(so)(so)iiassusau)", (ref MessageWriter w) => WriteCacheItems(ref w, nodes)),
             _ => false,
@@ -812,6 +817,121 @@ internal sealed class LinuxAtSpiProvider : IDisposable
         }
     }
 
+    // A text field's typed text. Offsets count characters (code points), the editor's own count UTF-16 units.
+    private static string TypedText(AccessibilityNode node) => node.Source?.GetAccessibilityText() ?? node.Text ?? string.Empty;
+
+    private static int CharacterCount(string text, int units) => text[..Math.Clamp(units, 0, text.Length)].EnumerateRunes().Count();
+
+    private static int CaretOffset(AccessibilityNode node) =>
+        node.Source is SkiaEditor editor ? CharacterCount(TypedText(node), editor.CursorPosition) : 0;
+
+    private static string Slice(Rune[] text, int start, int end)
+    {
+        var part = new StringBuilder();
+        for (var i = start; i < end; i++)
+            part.Append(text[i].ToString());
+        return part.ToString();
+    }
+
+    private bool HandleText(MethodContext context, AccessibilityNode node, string member)
+    {
+        var source = TypedText(node);
+        var text = source.EnumerateRunes().ToArray();
+        switch (member)
+        {
+            case "GetText":
+            {
+                var reader = context.Request.GetBodyReader();
+                int start = reader.ReadInt32(), end = reader.ReadInt32();
+                end = end < 0 ? text.Length : Math.Min(end, text.Length);
+                start = Math.Clamp(start, 0, end);
+                return Reply(context, "s", (ref MessageWriter w) => w.WriteString(Slice(text, start, end)));
+            }
+            case "GetCharacterAtOffset":
+            {
+                var at = context.Request.GetBodyReader().ReadInt32();
+                return Reply(context, "i", (ref MessageWriter w) => w.WriteInt32(at >= 0 && at < text.Length ? text[at].Value : 0));
+            }
+            case "GetStringAtOffset": // 0 character, 1 word, 2 sentence, 3 line, 4 paragraph
+            case "GetTextAtOffset": // 0 character, 1 and 2 word, 3 and 4 sentence, 5 and 6 line
+            {
+                var reader = context.Request.GetBodyReader();
+                var at = Math.Clamp(reader.ReadInt32(), 0, text.Length);
+                var unit = reader.ReadUInt32();
+                var word = unit == 1 || unit == 2 && member == "GetTextAtOffset";
+                int start = at, end = Math.Min(at + 1, text.Length);
+                if (unit != 0)
+                {
+                    // ponytail: a sentence reads as its line, soft-wrapped lines as one; the field's own line layout if a reader needs it
+                    bool Ends(Rune c) => word ? Rune.IsWhiteSpace(c) : c.Value == '\n';
+
+                    while (start > 0 && !Ends(text[start - 1]))
+                        start--;
+                    end = at;
+                    while (end < text.Length && !Ends(text[end]))
+                        end++;
+                    if (end < text.Length)
+                        end++; // the space or line end belongs to what it ends
+                }
+
+                return Reply(context, "sii", (ref MessageWriter w) =>
+                {
+                    w.WriteString(Slice(text, start, end));
+                    w.WriteInt32(start);
+                    w.WriteInt32(end);
+                });
+            }
+            case "GetNSelections":
+                return Reply(context, "i", (ref MessageWriter w) => w.WriteInt32(node.Source is SkiaEditor { SelectionLength: > 0 } ? 1 : 0));
+            case "GetSelection":
+            {
+                var start = CaretOffset(node);
+                var end = node.Source is SkiaEditor editor ? CharacterCount(source, editor.CursorPosition + editor.SelectionLength) : start;
+                return Reply(context, "ii", (ref MessageWriter w) =>
+                {
+                    w.WriteInt32(start);
+                    w.WriteInt32(end);
+                });
+            }
+            case "GetAttributes":
+            case "GetAttributeRun":
+                return Reply(context, "a{ss}ii", (ref MessageWriter w) =>
+                {
+                    var dictionary = w.WriteDictionaryStart();
+                    w.WriteDictionaryEnd(dictionary);
+                    w.WriteInt32(0);
+                    w.WriteInt32(text.Length);
+                });
+            case "GetDefaultAttributes":
+            case "GetDefaultAttributeSet":
+                return Reply(context, "a{ss}", (ref MessageWriter w) =>
+                {
+                    var dictionary = w.WriteDictionaryStart();
+                    w.WriteDictionaryEnd(dictionary);
+                });
+            case "GetCharacterExtents":
+            case "GetRangeExtents":
+            {
+                var reader = context.Request.GetBodyReader();
+                reader.ReadInt32();
+                if (member == "GetRangeExtents")
+                    reader.ReadInt32();
+                var field = Extents(node, reader.ReadUInt32());
+                return Reply(context, "iiii", (ref MessageWriter w) =>
+                {
+                    w.WriteInt32(field.X);
+                    w.WriteInt32(field.Y);
+                    w.WriteInt32(field.Width);
+                    w.WriteInt32(field.Height);
+                });
+            }
+            case "SetCaretOffset":
+                return Reply(context, "b", (ref MessageWriter w) => w.WriteBool(false));
+            default:
+                return false;
+        }
+    }
+
     private bool HandleProperties(MethodContext context, Target t, string member)
     {
         var reader = context.Request.GetBodyReader();
@@ -877,12 +997,15 @@ internal sealed class LinuxAtSpiProvider : IDisposable
     private static readonly string[] ActionProperties = ["NActions"];
     private static readonly string[] ValueProperties = ["MinimumValue", "MaximumValue", "MinimumIncrement", "CurrentValue", "Text"];
 
+    private static readonly string[] TextProperties = ["CharacterCount", "CaretOffset"];
+
     private static string[] PropertyNames(string iface) => iface switch
     {
         IAccessible => AccessibleProperties,
         IApplication => ApplicationProperties,
         IAction => ActionProperties,
         IValue => ValueProperties,
+        IText => TextProperties,
         _ => [],
     };
 
@@ -892,6 +1015,7 @@ internal sealed class LinuxAtSpiProvider : IDisposable
         IApplication => t.Kind == Kind.Root && Array.IndexOf(ApplicationProperties, name) >= 0,
         IAction => t.Node is { CanInteract: true } && name == "NActions",
         IValue => t.Node?.Value != null && Array.IndexOf(ValueProperties, name) >= 0,
+        IText => t.Node?.Text != null && Array.IndexOf(TextProperties, name) >= 0,
         _ => false,
     };
 
@@ -941,6 +1065,12 @@ internal sealed class LinuxAtSpiProvider : IDisposable
                 break;
             case (IAction, "NActions"):
                 w.WriteVariantInt32(1);
+                break;
+            case (IText, "CharacterCount"):
+                w.WriteVariantInt32(TypedText(t.Node!).EnumerateRunes().Count());
+                break;
+            case (IText, "CaretOffset"):
+                w.WriteVariantInt32(CaretOffset(t.Node!));
                 break;
             case (IValue, _):
                 // the live value: an adjust is read back at once, the snapshot follows on the next frame

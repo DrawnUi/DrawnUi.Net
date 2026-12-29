@@ -1,0 +1,31 @@
+<Window x:Class="DrawnUi.Wpf.Tests.CompiledLists"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:draw="http://schemas.appomobi.com/drawnUi/2023/draw"
+        Width="400" Height="300" Left="-20000" Top="-20000" WindowStartupLocation="Manual"
+        ShowActivated="False" ShowInTaskbar="False">
+    <draw:DrawnUiElement>
+        <draw:SkiaStack>
+            <draw:SkiaLabel x:Name="Label" FontSize="20">
+                <draw:TextSpan Text="one " />
+                <draw:TextSpan Text="two" TextColor="Red" />
+            </draw:SkiaLabel>
+            <draw:SkiaShape x:Name="Card" WidthRequest="80" HeightRequest="30" BackgroundColor="Teal">
+                <draw:SkiaShape.Shadows>
+                    <x:Array Type="{x:Type draw:SkiaShadow}">
+                        <draw:SkiaShadow X="2" Y="2" Blur="4" Color="Black" />
+                        <draw:SkiaShadow X="4" Y="2" Blur="4" Color="Red" />
+                    </x:Array>
+                </draw:SkiaShape.Shadows>
+                <draw:SkiaShape.VisualEffects>
+                    <x:Array Type="{x:Type draw:SkiaEffect}">
+                        <draw:ChainDropShadowsEffect>
+                            <draw:SkiaShadow X="2" Y="2" Blur="4" Color="Black" />
+                            <draw:SkiaShadow X="3" Y="2" Blur="4" Color="Blue" />
+                        </draw:ChainDropShadowsEffect>
+                    </x:Array>
+                </draw:SkiaShape.VisualEffects>
+            </draw:SkiaShape>
+        </draw:SkiaStack>
+    </draw:DrawnUiElement>
+</Window>

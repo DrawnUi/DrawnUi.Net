@@ -4,7 +4,7 @@
 /// and accessibility, and the page's hidden state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for Blazor";
+    public const string Title = "DrawnUI.NET for Blazor";
 
     /// <summary>The library package the menu's version line names.</summary>
     public const string LibraryName = "DrawnUi.Blazor";

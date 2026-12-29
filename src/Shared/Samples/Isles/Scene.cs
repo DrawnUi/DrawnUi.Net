@@ -88,27 +88,53 @@ public sealed partial class IslesPage
                 Place(fronds,new(.049f,.119f,.028f),crown,i);
             }
         }
-        foreach(var (key,batch) in batches){
-            var mesh=key.Item1;
+        var undergrowth=new HashSet<int>();
+        var pictures=new Dictionary<string,Texture3D>();
+        Texture3D Picture(string name)=>pictures.TryGetValue(name,out var p)?p:pictures[name]=Texture3D.Decode(Asset(name));
+        // Same look for an island model and for its lighter twin.
+        int Model(Mesh3D shape,Mesh3D mesh,V color,int copies){
             bool foliage=mesh==green||mesh==fern||mesh==leaves||mesh==fronds;
-            int id=w.Add(mesh,key.Item2,batch.Count,roughness:foliage||mesh==trunk?.93f:.57f);
+            int id=w.Add(shape,color,copies,roughness:foliage||mesh==trunk?.93f:.57f);
             if(mesh==leaves||mesh==fronds)w.SetSurface(id,doubleSided:true);
             if(mesh==trunk)w.SetMap(id,World3DGl.Map.Base,Bark());
             if(mesh==hill||mesh==stone||mesh==ridge){
                 string prefix=mesh==hill?"cliff_side":"aerial_grass_rock";
-                w.SetMap(id,World3DGl.Map.Base,Texture3D.Decode(Asset(prefix+"_diff.jpg")));
-                w.SetMap(id,World3DGl.Map.Normal,Texture3D.Decode(Asset(prefix+"_nor_gl.jpg")));
+                w.SetMap(id,World3DGl.Map.Base,Picture(prefix+"_diff.jpg"));
+                w.SetMap(id,World3DGl.Map.Normal,Picture(prefix+"_nor_gl.jpg"));
             }
             if(rocks.Contains(mesh))w.SetMap(id,World3DGl.Map.Base,rockMap);
             if(mesh==green||mesh==fern){
                 w.SetMap(id,World3DGl.Map.Base,mesh==green?leafMap:fernMap,false);
                 w.SetSurface(id,alphaCutoff:.37f,doubleSided:true,castsShadow:false);
             }
+            return id;
+        }
+        var first=new Dictionary<Mesh3D,int>();
+        foreach(var (key,batch) in batches){
+            var mesh=key.Item1;
+            int id=first[mesh]=Model(mesh,mesh,key.Item2,batch.Count);
+            // Phones leave bushes and ferns out of the water mirror: palms, rocks and hills cover them there.
+            if(Phone&&(mesh==green||mesh==fern))undergrowth.UnionWith(Enumerable.Range(id,batch.Count));
             foreach(var (mat,island) in batch){group.Add(island);local.Add(mat);
                 flex.Add(mesh==leaves?.106f:mesh==fronds?.074f:mesh==fern?.039f:mesh==green?.02f:0);}
         }
-        w.SetPlane(Enumerable.Range(boat,foam-boat).Concat(Enumerable.Range(land,w.Count-land)).ToArray());
+        w.SetPlane(Enumerable.Range(boat,foam-boat).Concat(Enumerable.Range(land,w.Count-land)).Where(i=>!undergrowth.Contains(i)).ToArray());
         w.SetReceiver(water,true);
+        if(Phone){
+            // A far or mirrored model is a few pixels per detail: phones draw a lighter twin there.
+            foreach(var (mesh,light,distance) in new[]{
+                (leaves,Palm(true,3),52f),(fronds,Palm(false,3),52f),
+                (rocks[0],Scan("rock_moss_set_01-0-far.mesh"),28f),(rocks[1],Scan("rock_moss_set_01-2-far.mesh"),28f),(rocks[2],Scan("rock_moss_set_01-3-far.mesh"),28f),
+                (hill,Headland(12,48,20),48f),(stone,Headland(4,48,20),48f)}){
+                var (key,copies)=batches.First(b=>b.Key.Item1==mesh);
+                int twin=Model(light,mesh,key.Item2,1);
+                w.SetVisible(twin,false);
+                for(int i=first[mesh];i<first[mesh]+copies.Count;i++){
+                    w.SetPlanarMesh(i,twin);
+                    w.SetDistantLod(i,twin,distance,distance*1.15f);
+                }
+            }
+        }
         InstallLights(w);
     }
     void Pose(M[] m){
@@ -131,7 +157,7 @@ public sealed partial class IslesPage
         }
         Fly(m);
         WakePose(m);
-        for(int i=land;i<m.Length;i++){
+        for(int i=land;i<land+group.Count;i++){
             var p=local[marker+i-land];
             float sway=flex[i-land];
             if(sway>0){

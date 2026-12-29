@@ -22,6 +22,8 @@ namespace DrawnUi.Views
         private DrawnUiAccessibilityHelper _a11yHelper;
         private System.Threading.Timer _a11yRefresh;
 
+#if !DRAWNUI_ANDROID // there the hosting view wires itself: DrawnView.Droid.cs, AttachHost
+
         partial void OnCanvasViewChangedPlatform()
         {
             TryWireAccessibility();
@@ -51,6 +53,8 @@ namespace DrawnUi.Views
 
             canvasView.HandlerChanged += OnHandlerChanged;
         }
+
+#endif
 
         private void WireAccessibility(View view)
         {
@@ -205,8 +209,8 @@ namespace DrawnUi.Views
             if (source == null)
                 return;
 
-            var forward = SkiaAccessibilityManager.Page(source, true, true, probe: true) || SkiaAccessibilityManager.Page(source, false, true, probe: true);
-            var backward = SkiaAccessibilityManager.Page(source, true, false, probe: true) || SkiaAccessibilityManager.Page(source, false, false, probe: true);
+            var forward = SkiaAccessibilityManager.PageNearest(source, true, probe: true);
+            var backward = SkiaAccessibilityManager.PageNearest(source, false, probe: true);
             if (forward)
                 info.AddAction(AccessibilityNodeInfoCompat.ActionScrollForward);
             if (backward)
@@ -220,7 +224,7 @@ namespace DrawnUi.Views
             {
                 var source = Find(AccessibilityFocusedVirtualViewId)?.Source;
                 var forward = action == AccessibilityNodeInfoCompat.ActionScrollForward;
-                if (source != null && (SkiaAccessibilityManager.Page(source, true, forward) || SkiaAccessibilityManager.Page(source, false, forward)))
+                if (source != null && SkiaAccessibilityManager.PageNearest(source, forward))
                     return true;
             }
 
@@ -266,12 +270,26 @@ namespace DrawnUi.Views
 
             // the live label, the snapshot is rebuilt at most once a second; none when a title text inside says it
             var label = node.NamedByChild ? string.Empty : node.Source?.AccessibilityLabel ?? node.Label ?? string.Empty;
-            if (node.Role is "text" or "heading")
-                info.Text = label;
+            var typed = node.Source?.GetAccessibilityText() ?? node.Text;
+            if (typed != null)
+            {
+                // as Android's own EditText: the typed text, and the field's name as its hint, shown while it is empty
+                var name = string.IsNullOrEmpty(node.Hint) ? label : string.IsNullOrEmpty(label) ? node.Hint : $"{label}, {node.Hint}";
+                info.Editable = node.CanInteract;
+                info.Text = typed.Length == 0 ? name : typed;
+                info.ShowingHintText = typed.Length == 0;
+                info.HintText = name;
+            }
             else
-                info.ContentDescription = label;
-            if (!string.IsNullOrEmpty(node.Hint))
-                info.HintText = node.Hint;
+            {
+                if (node.Role is "text" or "heading")
+                    info.Text = label;
+                else
+                    info.ContentDescription = label;
+                if (!string.IsNullOrEmpty(node.Hint))
+                    info.HintText = node.Hint;
+                info.Password = node.Source is SkiaEditor { IsPassword: true };
+            }
 
             info.ClassName = ClassName(node.Role);
             info.Heading = node.Role == "heading";

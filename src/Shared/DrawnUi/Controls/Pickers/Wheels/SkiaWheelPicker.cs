@@ -1,7 +1,7 @@
 namespace DrawnUi.Controls
 {
     [ContentProperty("ItemTemplate")]
-    public class SkiaWheelPicker : SkiaLayout
+    public partial class SkiaWheelPicker : SkiaLayout
     {
         public SkiaWheelScroll Scroller { get; private set; }
 
@@ -10,6 +10,9 @@ namespace DrawnUi.Controls
         public SkiaWheelPicker()
         {
         }
+
+        /// <summary>The rows belong to the wheel inside: the picker itself is a plain layout, also with its own ItemTemplate.</summary>
+        public override bool IsTemplated => false;
 
         protected virtual void AttachScroller(SkiaWheelScroll scroller)
         {

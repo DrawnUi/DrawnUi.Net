@@ -75,27 +75,34 @@ namespace DrawnUi.Views
         {
             var top = Super.KeyboardTop;
             double covered = 0;
+            double room = 0;
             if (!double.IsNaN(top))
             {
                 var bottom = GetBottomOnScreen();
                 if (!double.IsNaN(bottom))
+                {
                     covered = Math.Max(0, bottom - top);
+                    // The canvas ends right at the keyboard: the system shrank the window for it (Android's
+                    // AdjustResize). Nothing is covered, but the field can be below the new edge: one point of room
+                    // has the scroll bring it in with its gap.
+                    room = Math.Abs(bottom - top) < 1 ? 1 : covered;
+                }
             }
             KeyboardCovered = covered;
 
             SkiaScroll scroll = null;
-            if (covered > 0 && FocusedChild is SkiaEditor { IsFocused: true } editor)
+            if (room > 0 && FocusedChild is SkiaEditor { IsFocused: true } editor)
             {
                 scroll = FindKeyboardScroll(editor);
                 if (scroll != null)
                 {
                     scroll.AdaptToKeyboardFor = editor;
-                    scroll.AdaptToKeyboardSize = covered;
+                    scroll.AdaptToKeyboardSize = room;
                 }
             }
 
             // keyboard up, no focused field (between two fields): the adapted scroll keeps its room
-            if (covered > 0 && scroll == null)
+            if (room > 0 && scroll == null)
                 return;
 
             // the keyboard closed, or the field moved to another scroll: the scroll this canvas adapted lets go
@@ -139,6 +146,20 @@ namespace DrawnUi.Views
             if (Handler?.PlatformView is UIKit.UIView view && view.Window != null)
             {
                 var r = view.ConvertRectToView(view.Bounds, null);
+                return (double)(r.Y + r.Height);
+            }
+#elif DRAWNUI_ANDROID
+            if (NativeHost is { IsAttachedToWindow: true, Height: > 0 } host)
+            {
+                var loc = new int[2];
+                host.GetLocationOnScreen(loc);
+                var density = host.Resources?.DisplayMetrics?.Density ?? 1f;
+                return (loc[1] + host.Height) / density;
+            }
+#elif DRAWNUI_IOS
+            if (NativeHost is { Window: not null } host)
+            {
+                var r = host.ConvertRectToView(host.Bounds, null);
                 return (double)(r.Y + r.Height);
             }
 #endif

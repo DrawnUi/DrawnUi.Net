@@ -1,0 +1,17 @@
+<UserControl x:Class="WinUiTests.ListPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:WinUiTests"
+        xmlns:drawn="using:DrawnUi.WinUI"
+        xmlns:draw="using:DrawnUi.Draw">
+
+    <drawn:DrawnUiElement x:Name="Drawn">
+        <draw:SkiaScroll x:Name="Scroll" HorizontalOptions="Fill" VerticalOptions="Fill" BackgroundColor="#212529">
+            <draw:SkiaStack x:Name="Rows" Spacing="6" Padding="16" RecyclingTemplate="Enabled" MeasureItemsStrategy="MeasureVisible">
+                <draw:SkiaStack.ItemTemplate>
+                    <drawn:CellTemplate Cell="local:PersonCell" />
+                </draw:SkiaStack.ItemTemplate>
+            </draw:SkiaStack>
+        </draw:SkiaScroll>
+    </drawn:DrawnUiElement>
+</UserControl>

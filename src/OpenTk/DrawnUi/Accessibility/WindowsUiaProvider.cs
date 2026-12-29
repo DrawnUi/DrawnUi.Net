@@ -173,7 +173,7 @@ internal sealed class VirtualElementProvider
         UiaPatternId.Toggle when _node.CanInteract && (_node.Source?.AccessibilityIsPressed ?? _node.IsPressed).HasValue => this,
         UiaPatternId.ExpandCollapse when IsExpanded.HasValue => this,
         UiaPatternId.RangeValue when _node.Value.HasValue => this, // also a read-only progress bar
-        UiaPatternId.Value when !string.IsNullOrEmpty(_node.Value?.Text) => this,
+        UiaPatternId.Value when TypedText != null || !string.IsNullOrEmpty(_node.Value?.Text) => this,
         UiaPatternId.ScrollItem => this,
         _ => null
     };
@@ -203,10 +203,16 @@ internal sealed class VirtualElementProvider
             MainThread.BeginInvokeOnMainThread(() => SkiaAccessibilityManager.SetValue(source, val));
     }
 
-    // Value: the spoken text where the number alone is not it ("65%", "20 – 80")
-    string IUiaValueProvider.Value => RangeValue.Text ?? string.Empty;
-    bool IUiaValueProvider.IsReadOnly => true;
-    void IUiaValueProvider.SetValue(string val) { }
+    // Value: a text field's typed text; the spoken text where a number alone is not it ("65%", "20 – 80")
+    private string? TypedText => _node.Source?.GetAccessibilityText() ?? _node.Text;
+    string IUiaValueProvider.Value => TypedText ?? RangeValue.Text ?? string.Empty;
+    bool IUiaValueProvider.IsReadOnly => TypedText == null || !_node.CanInteract;
+    void IUiaValueProvider.SetValue(string val)
+    {
+        var source = _node.Source;
+        if (source != null)
+            MainThread.BeginInvokeOnMainThread(() => source.OnAccessibilitySetText(val));
+    }
 
     // ScrollItem: the scrolls above the node bring it into view, as keyboard focus does
     void IUiaScrollItemProvider.ScrollIntoView()

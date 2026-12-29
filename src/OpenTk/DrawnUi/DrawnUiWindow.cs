@@ -55,6 +55,10 @@ public class DrawnUiWindow : GameWindow
     public DrawnUiWindow(GameWindowSettings gameSettings, NativeWindowSettings nativeSettings, Canvas canvas)
         : base(gameSettings, HideUntilCentered(nativeSettings))
     {
+        // GLFW keeps this hint for the whole process: windows the app opens itself get their usual context
+        if (IsAngle)
+            GLFW.WindowHint(WindowHintContextApi.ContextCreationApi, ContextApi.NativeContextApi);
+
         _canvas = canvas;
         _gestures = new DesktopGestureHandler(canvas);
     }
@@ -543,8 +547,9 @@ public class DrawnUiWindow : GameWindow
     {
         base.OnKeyDown(e);
         var shift = KeyboardState.IsKeyDown(Keys.LeftShift) || KeyboardState.IsKeyDown(Keys.RightShift);
-        var ctrl = KeyboardState.IsKeyDown(Keys.LeftControl) || KeyboardState.IsKeyDown(Keys.RightControl);
         var alt = KeyboardState.IsKeyDown(Keys.LeftAlt) || KeyboardState.IsKeyDown(Keys.RightAlt);
+        // AltGr comes as Ctrl + Alt and types letters
+        var ctrl = !alt && (KeyboardState.IsKeyDown(Keys.LeftControl) || KeyboardState.IsKeyDown(Keys.RightControl));
         switch (e.Key)
         {
             case Keys.F11: ToggleFullscreen(); return;

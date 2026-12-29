@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-#if !(IOS || MACCATALYST) // Apple heads draw with Metal only: no GL entry points, no OpenGLES framework linked
+#if !(IOS || MACCATALYST || MACOS) // Apple heads draw with Metal only: no GL entry points, no OpenGLES framework linked
 
 namespace DrawnUi.Add3d;
 
@@ -60,6 +60,7 @@ internal static unsafe class Gl
     static delegate* unmanaged<uint, uint, int, int, void> _glRenderbufferStorage;
     static delegate* unmanaged<uint, int, uint, int, int, void> _glRenderbufferStorageMultisample;
     static delegate* unmanaged<uint, uint, uint, int, int*, void> _glGetInternalformativ;
+    static delegate* unmanaged<uint, int, uint*, void> _glInvalidateFramebuffer;
     static delegate* unmanaged<uint, uint, void> _glVertexAttribDivisor;
     static delegate* unmanaged<uint, int, uint, nint, int, void> _glDrawElementsInstanced;
     static delegate* unmanaged<uint, int, int, int, int, int, uint, uint, void*, void> _glTexSubImage2D;
@@ -160,6 +161,8 @@ internal static unsafe class Gl
         _glTexSubImage2D = (delegate* unmanaged<uint, int, int, int, int, int, uint, uint, void*, void>)Load("glTexSubImage2D");
         // OpenGL 4.2: optional, a 3.3 context reports no sample list (desktop GPUs have every count).
         _glGetInternalformativ = (delegate* unmanaged<uint, uint, uint, int, int*, void>)OpenTK.Windowing.GraphicsLibraryFramework.GLFW.GetProcAddress("glGetInternalformativ");
+        // OpenGL 4.3: optional, only spares memory traffic.
+        _glInvalidateFramebuffer = (delegate* unmanaged<uint, int, uint*, void>)OpenTK.Windowing.GraphicsLibraryFramework.GLFW.GetProcAddress("glInvalidateFramebuffer");
         _glBlitFramebuffer = (delegate* unmanaged<int, int, int, int, int, int, int, int, uint, uint, void>)Load("glBlitFramebuffer");
         _glGetIntegerv = (delegate* unmanaged<uint, int*, void>)Load("glGetIntegerv");
         _glGenFramebuffers = (delegate* unmanaged<int, uint*, void>)Load("glGenFramebuffers");
@@ -268,6 +271,12 @@ internal static unsafe class Gl
         else
             _glGetInternalformativ(target, internalformat, pname, count, values);
     }
+    public static void glInvalidateFramebuffer(uint target, int count, uint* attachments)
+    {
+        if (_glInvalidateFramebuffer != null)
+            _glInvalidateFramebuffer(target, count, attachments);
+    }
+
     public static void glBlitFramebuffer(int srcX0, int srcY0, int srcX1, int srcY1, int dstX0, int dstY0, int dstX1, int dstY1, uint mask, uint filter) => _glBlitFramebuffer(srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter);
     public static void glGetIntegerv(uint pname, int* data) => _glGetIntegerv(pname, data);
     public static void glGenFramebuffers(int n, uint* framebuffers) => _glGenFramebuffers(n, framebuffers);
@@ -373,6 +382,7 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glDrawElementsInstanced(uint mode, int count, uint type, nint offset, int instances);
     [DllImport(Lib)] public static extern void glTexSubImage2D(uint target, int level, int x, int y, int width, int height, uint format, uint type, void* pixels);
     [DllImport(Lib)] public static extern void glGetInternalformativ(uint target, uint internalformat, uint pname, int count, int* values);
+    [DllImport(Lib)] public static extern void glInvalidateFramebuffer(uint target, int count, uint* attachments);
     [DllImport(Lib)] public static extern void glBlitFramebuffer(int srcX0, int srcY0, int srcX1, int srcY1, int dstX0, int dstY0, int dstX1, int dstY1, uint mask, uint filter);
     [DllImport(Lib)] public static extern void glGetIntegerv(uint pname, int* data);
     [DllImport(Lib)] public static extern void glGenFramebuffers(int n, uint* framebuffers);

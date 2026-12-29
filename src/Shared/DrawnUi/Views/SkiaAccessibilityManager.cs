@@ -13,6 +13,9 @@ namespace DrawnUi.Views
         /// <summary>The value of a range control (slider, progress bar), null for other nodes.</summary>
         public AccessibilityValue? Value { get; init; }
 
+        /// <summary>The typed text of a text field, see <see cref="ISkiaAccessibilityNode.GetAccessibilityText"/>; null for other nodes and for a password.</summary>
+        public string? Text { get; init; }
+
         /// <summary>A control that opens something (a menu title, a dropdown): open (true) or closed (false); null when it opens nothing.</summary>
         public bool? IsExpanded { get; init; }
 
@@ -36,6 +39,7 @@ namespace DrawnUi.Views
                 Source = node,
                 Id = node.AccessibilityId,
                 Value = node.GetAccessibilityValue(),
+                Text = node.GetAccessibilityText(),
                 IsExpanded = node.AccessibilityIsExpanded
             };
         }
@@ -101,6 +105,12 @@ namespace DrawnUi.Views
             if (node == null || !node.AccessibilityCanInteract)
                 return false;
 
+            // End, then Enter at once: the focus is on its way to another item of the list, the key is for that one
+            if (node is SkiaControl { Superview: { } canvas }
+                && ReferenceEquals(canvas.KeyboardFocusNode ?? canvas.AccessibilityManager.FocusedNode, node)
+                && canvas.AccessibilityManager.ActivateOnArrival())
+                return true;
+
             node.OnAccessibilityActivated();
             RefreshAfterAction(node);
             return true;
@@ -141,6 +151,27 @@ namespace DrawnUi.Views
                 SkiaScroll.EnsureVisible(control);
         }
 
+        /// <summary>The share of the viewport <see cref="ScrollIntoReach"/> keeps free before and after the node.</summary>
+        internal const float ReachMargin = 0.3f;
+
+        /// <summary>
+        /// For a reader that steps from element to element and has only what is drawn (VoiceOver): the node is scrolled in with
+        /// room around it, so the rows of a list before and after it are drawn, and are elements, before the reader steps on.
+        /// </summary>
+        public static void ScrollIntoReach(ISkiaAccessibilityNode? node)
+        {
+            if (node is SkiaControl control)
+                SkiaScroll.EnsureVisible(control, 0.25f, 8f, ReachMargin);
+        }
+
+        /// <summary>
+        /// A group (list, toolbar...) without a name of its own has nothing to say: a reader that stops on elements only
+        /// goes straight to what it holds.
+        /// </summary>
+        public static bool IsSilentGroup(AccessibilityNode node) =>
+            DrawnUi.Models.Aria.IsCompositeRole(node.Role)
+            && (node.NamedByChild || string.IsNullOrEmpty(node.Source?.AccessibilityLabel ?? node.Label));
+
         /// <summary>
         /// A screen reader pages from the node: the nearest scroll above it that can move that way (<see cref="SkiaScroll.AccessibilityPage"/>).
         /// False when none can, so the reader says there is nothing more; <paramref name="probe"/> only answers that.
@@ -149,7 +180,25 @@ namespace DrawnUi.Views
         {
             for (var parent = (node as SkiaControl)?.Parent; parent is SkiaControl control; parent = control.Parent)
             {
-                if (control is SkiaScroll scroll && scroll.AccessibilityPage(vertical, forward, probe))
+                if (control is SkiaScroll scroll && scroll.AccessibilityPage(vertical, forward, probe)
+                    || control is DrawnUi.Controls.SkiaCarousel carousel && carousel.AccessibilityPage(vertical, forward, probe))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// The same for a reader that pages forward or back without a direction (TalkBack): the nearest scroll or carousel
+        /// above the node that can move, whichever way it goes.
+        /// </summary>
+        public static bool PageNearest(ISkiaAccessibilityNode? node, bool forward, bool probe = false)
+        {
+            for (var parent = (node as SkiaControl)?.Parent; parent is SkiaControl control; parent = control.Parent)
+            {
+                if (control is SkiaScroll scroll
+                    && (scroll.AccessibilityPage(true, forward, probe) || scroll.AccessibilityPage(false, forward, probe))
+                    || control is DrawnUi.Controls.SkiaCarousel carousel && carousel.AccessibilityPage(carousel.IsVertical, forward, probe))
                     return true;
             }
 
@@ -190,7 +239,22 @@ namespace DrawnUi.Views
                 return true;
             }
 
-            return node is SkiaControl focused && focused.Superview?.AccessibilityManager.MoveInGroup(focused, key) == true;
+            return node is SkiaControl focused
+                   && (focused.Superview?.AccessibilityManager.MoveInGroup(focused, key) == true || TurnCarousel(focused, key));
+        }
+
+        /// <summary>
+        /// Arrow keys that neither the control in focus nor its group use turn the carousel around it; focus then goes to the
+        /// first control of the slide that comes (<see cref="NextStopAfter"/>).
+        /// </summary>
+        private static bool TurnCarousel(SkiaControl focused, InputKey key)
+        {
+            for (var p = focused.Parent as SkiaControl; p != null; p = p.Parent as SkiaControl)
+            {
+                if (p is DrawnUi.Controls.SkiaCarousel carousel && carousel.OnAccessibilityKey(key))
+                    return true;
+            }
+            return false;
         }
 
         #region Arrow-key groups
@@ -211,15 +275,30 @@ namespace DrawnUi.Views
             public bool ScrollIssued;
             /// <summary>Focus the item's last interactive node, not its first (Shift+Tab into it).</summary>
             public bool Last;
+            /// <summary>Enter or Space came before the item was reached: it is activated once it has the focus.</summary>
+            public bool Activate;
         }
 
         private GroupFocusRequest? _groupRequest;
+
+        /// <summary>The keyboard focus is on its way to an item: that item is activated when it gets there. False when none is.</summary>
+        private bool ActivateOnArrival()
+        {
+            lock (_groupRequestLock)
+            {
+                if (_groupRequest == null)
+                    return false;
+                _groupRequest.Activate = true;
+                return true;
+            }
+        }
 
         private sealed class RevealRequest
         {
             public SkiaControl Control = null!;
             public int Direction;
             public bool Jumped;
+            public float Margin;
             public long Deadline;
         }
 
@@ -231,31 +310,48 @@ namespace DrawnUi.Views
         /// is drawn, then <see cref="SkiaScroll.EnsureVisible"/> places it. Keyboard focus moving to such a control
         /// (Tab) and a screen reader's scroll-into-view come here. One at a time: a newer one replaces it.
         /// </summary>
-        public void Reveal(SkiaControl control)
+        public void Reveal(SkiaControl control) => Reveal(control, 0);
+
+        internal void Reveal(SkiaControl control, float margin)
         {
             var scroll = NearestDrawnScroll(control);
             if (scroll == null)
                 return;
 
-            // which way: before or after what the scroll shows now, in its content's order
-            var path = TreePath(control, scroll);
-            var direction = 1;
-            foreach (var n in Snapshot)
-            {
-                if (n.Source is SkiaControl drawn && !n.Rect.IsEmpty && ReferenceEquals(NearestDrawnScroll(drawn), scroll))
-                {
-                    direction = ComparePaths(path, TreePath(drawn, scroll)) < 0 ? -1 : 1;
-                    break;
-                }
-            }
-
             Volatile.Write(ref _reveal, new RevealRequest
             {
                 Control = control,
-                Direction = direction,
+                Direction = DirectionTo(control, scroll),
+                Margin = margin,
                 Deadline = DrawnUi.Draw.MonotonicTime.Ms + 3000,
             });
             control.Superview?.Update();
+        }
+
+        /// <summary>Before (-1) or after (1) what the scroll shows now, in its content's order.</summary>
+        private int DirectionTo(SkiaControl control, SkiaScroll scroll)
+        {
+            var path = TreePath(control, scroll);
+            foreach (var n in Snapshot)
+            {
+                if (n.Source is SkiaControl drawn && !n.Rect.IsEmpty && ReferenceEquals(NearestDrawnScroll(drawn), scroll))
+                    return ComparePaths(path, TreePath(drawn, scroll)) < 0 ? -1 : 1;
+            }
+
+            return 1;
+        }
+
+        /// <summary>
+        /// Where a node without a rect waits: the side of the canvas its scroll brings it in from, -1 / 1 along the
+        /// scroll's axis and 0 along the other. For readers that go by an element's place (VoiceOver).
+        /// </summary>
+        internal (int X, int Y) OffscreenSide(ISkiaAccessibilityNode node)
+        {
+            if (node is not SkiaControl control || NearestDrawnScroll(control) is not { } scroll)
+                return (0, 1);
+
+            var direction = DirectionTo(control, scroll);
+            return scroll.Orientation == ScrollOrientation.Horizontal ? (direction, 0) : (0, direction);
         }
 
         private static SkiaScroll? NearestDrawnScroll(SkiaControl control)
@@ -285,7 +381,7 @@ namespace DrawnUi.Views
             if (!control.GetAccessibilityPixelRect().IsEmpty)
             {
                 Interlocked.CompareExchange(ref _reveal, null, request);
-                SkiaScroll.EnsureVisible(control); // drawn now: the usual placement, padding included
+                SkiaScroll.EnsureVisible(control, 0.25f, 8f, request.Margin); // drawn now: the usual placement, padding included
                 return;
             }
 
@@ -393,7 +489,8 @@ namespace DrawnUi.Views
                 var modal = pair.Key;
                 any = true;
                 if (modal.IsDisposed || !modal.IsVisible || modal.Opacity <= 0 || IsHiddenByAncestor(modal)
-                    || !ReferenceEquals(modal.Superview?.AccessibilityManager, this) || !modal.WasInLastFrame())
+                    || !ReferenceEquals(modal.Superview?.AccessibilityManager, this) || !modal.WasInLastFrame()
+                    || InClosedDrawer(modal, modal.GetAccessibilityPixelRect())) // a sheet always flagged modal counts once it slides in
                     continue;
                 if (next == null || IsDrawnAbove(modal, next))
                     next = modal;
@@ -580,6 +677,8 @@ namespace DrawnUi.Views
         {
             if (IsScrolledAway(_rowFocus) && IsDescendantOrSelf(gone, _rowFocus!.Cell))
                 return null; // a list item scrolled off the screen: nothing takes its focus over
+            if (_rowFocus is { } row && IsDescendantOrSelf(gone, row.Cell) && WaitsForReplacement(row))
+                return null; // the row with its new data takes it
             var listed = Array.Find(Snapshot, n => ReferenceEquals(n.Source, gone));
             if (listed is { CanInteract: true } && IsTabStop(gone))
                 return null;
@@ -604,6 +703,7 @@ namespace DrawnUi.Views
             FocusFromKeyboard(next, scale);
         }
         private long _accessibilityFocusDeadline;
+        private bool _appFocusRing; // the ring showed when the app asked: the control holding it may be gone by the frame end
         private bool _appFocusRequested; // until the frame end: the app said where the focus goes, a popup's return gives way
 
         /// <summary>
@@ -616,6 +716,7 @@ namespace DrawnUi.Views
         public void RequestAccessibilityFocus(SkiaControl control)
         {
             _appFocusRequested = true;
+            _appFocusRing = control?.Superview?.KeyboardFocusNode != null;
             Volatile.Write(ref _focusReturn, null);
             _accessibilityFocusDeadline = DrawnUi.Draw.MonotonicTime.Ms + 3000;
             Volatile.Write(ref _accessibilityFocusTarget, control);
@@ -639,7 +740,9 @@ namespace DrawnUi.Views
                     {
                         _accessibilityFocusTarget = null;
                         var canvas = wanted.Superview;
-                        var ring = canvas?.KeyboardFocusNode != null;
+                        var ring = _appFocusRing || canvas?.KeyboardFocusNode != null;
+                        // no neighbour takes over from a control that went away: the app said where the focus goes
+                        Volatile.Write(ref _keyboardHandOff, null);
                         FocusFromKeyboard(wanted, scale);
                         if (!ring && canvas != null)
                             canvas.KeyboardFocusNode = null; // the reader moved, the ring stays hidden
@@ -666,7 +769,11 @@ namespace DrawnUi.Views
                         if (n.Source is SkiaControl { AccessibilityCanInteract: true } source && IsDescendantOrSelf(source, inside))
                         {
                             _focusInside = null;
-                            FocusFromKeyboard(source, scale);
+                            // a list to choose from opens on what is chosen
+                            var chosen = n.Role != DrawnUi.Models.Aria.RoleOption ? null : Array.Find(Snapshot, o =>
+                                o.Role == n.Role && o.IsPressed == true && o.Source is SkiaControl { AccessibilityCanInteract: true } option
+                                && IsDescendantOrSelf(option, inside))?.Source;
+                            FocusFromKeyboard(chosen ?? source, scale);
                             break;
                         }
                     }
@@ -758,6 +865,8 @@ namespace DrawnUi.Views
             public SkiaControl Cell = null!;
             public object? Item;
             public int Index;
+            public int Count; // items in the list when Index was right
+            public long ReplacedDeadline; // its item was replaced: until when the focus waits for the row showing the new one
         }
 
         private RowFocus? _rowFocus; // the row that holds the focus
@@ -774,7 +883,7 @@ namespace DrawnUi.Views
             for (var child = control; child?.Parent is SkiaControl parent; child = parent)
             {
                 if (parent is SkiaLayout { IsTemplated: true } list)
-                    return new RowFocus { List = list, Cell = child, Item = child.BindingContext, Index = IndexOf(list, child) };
+                    return new RowFocus { List = list, Cell = child, Item = child.BindingContext, Index = IndexOf(list, child), Count = ItemCount(list) };
             }
 
             return null;
@@ -806,11 +915,31 @@ namespace DrawnUi.Views
                 return;
 
             if (Equals(row.Cell.BindingContext, row.Item))
-                return; // also a row waiting unused with its old item: RebuildLocked decides once it left the snapshot
+            {
+                if (row.Cell.WasInLastFrame())
+                {
+                    var at = IndexOf(row.List, row.Cell);
+                    if (Equals(ItemInSource(row.List, at), row.Item))
+                    {
+                        row.Index = at;
+                        row.Count = ItemCount(row.List);
+                    }
+
+                    return;
+                }
+
+                // a row waiting unused with its old item: RebuildLocked decides once it left the snapshot
+                if (IndexInSource(row) < 0)
+                    FocusReplacement(row, scale);
+                return;
+            }
 
             var index = IndexInSource(row);
             if (index < 0)
             {
+                if (FocusReplacement(row, scale) || WaitsForReplacement(row))
+                    return;
+
                 _rowFocus = RowOf(row.Cell) ?? row; // the item was removed: the focus stays at its place in the list
                 return;
             }
@@ -829,6 +958,80 @@ namespace DrawnUi.Views
             }
 
             LoseRow(row);
+        }
+
+        private static object? ItemInSource(SkiaLayout list, int index)
+        {
+            var source = list.ItemsWindow?.Source ?? list.EffectiveItemsSource;
+            try
+            {
+                return source != null && index >= 0 && index < source.Count ? source[index] : null;
+            }
+            catch (ArgumentOutOfRangeException) // the app is changing the list on its own thread
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// The focused item was replaced by another one at its place (fresh data for the same row) and another row shows
+        /// it: the focus goes to the same control there. False when the item was removed instead, or no row shows it yet.
+        /// </summary>
+        private bool FocusReplacement(RowFocus row, float scale)
+        {
+            if (ItemCount(row.List) != row.Count
+                || ItemAt(row.List, row.Index) is not { } next || ReferenceEquals(next, row.Cell) || !next.WasInLastFrame()
+                || !Equals(next.BindingContext, ItemInSource(row.List, row.Index)))
+                return false;
+
+            var canvas = row.List.Superview;
+            var focused = canvas?.KeyboardFocusNode ?? FocusedNode;
+            if (focused == null || !IsDescendantOrSelf(focused, row.Cell)
+                || (SamePlace((SkiaControl)focused, row.Cell, next) ?? FindTarget(next)) is not { } node)
+                return false;
+
+            var ring = canvas?.KeyboardFocusNode != null;
+            FocusFromKeyboard(node, scale);
+            if (!ring && canvas != null)
+                canvas.KeyboardFocusNode = null;
+            return true;
+        }
+
+        /// <summary>
+        /// The focused item was replaced by another one at its place and no row shows that one yet (a list measured in the
+        /// background): the focus waits for it, a second at most, instead of going to a neighbour.
+        /// </summary>
+        private static bool WaitsForReplacement(RowFocus? row)
+        {
+            if (row == null || IndexInSource(row) >= 0 || ItemCount(row.List) != row.Count || !row.List.WasInLastFrame()
+                || ReferenceEquals(ItemAt(row.List, row.Index), row.Cell))
+                return false;
+
+            var now = DrawnUi.Draw.MonotonicTime.Ms;
+            if (row.ReplacedDeadline == 0)
+                row.ReplacedDeadline = now + 1000;
+            if (now > row.ReplacedDeadline)
+                return false;
+
+            row.List.Update();
+            return true;
+        }
+
+        /// <summary>The control of <paramref name="to"/> at the place <paramref name="control"/> has in <paramref name="from"/>, null when it cannot take the focus.</summary>
+        private static ISkiaAccessibilityNode? SamePlace(SkiaControl control, SkiaControl from, SkiaControl to)
+        {
+            var found = SamePlaceView(control, from, to);
+            return found is { IsAccessibilityElement: true, AccessibilityCanInteract: true } ? found : null;
+        }
+
+        private static SkiaControl? SamePlaceView(SkiaControl control, SkiaControl from, SkiaControl to)
+        {
+            if (ReferenceEquals(control, from))
+                return to;
+            if (control.Parent is not SkiaControl parent || SamePlaceView(parent, from, to) is not { } same)
+                return null;
+            var place = parent.Views.IndexOf(control);
+            return place >= 0 && place < same.Views.Count ? same.Views[place] : null;
         }
 
         /// <summary>The focused row was scrolled off the screen: its item is still in the list, and the list is still shown.</summary>
@@ -863,10 +1066,14 @@ namespace DrawnUi.Views
 
         /// <summary>
         /// Arrow keys, Home / End, PageUp / PageDown while nothing has the focus because its list item was scrolled away: they
-        /// go on from that item, which its list scrolls in. False when there is no such item: the key is not ours.
+        /// go on from that item, which its list scrolls in. Enter and Space while the focus is on its way to an item activate
+        /// that one. False when there is no such item: the key is not ours.
         /// </summary>
         public bool MoveFromLostRow(InputKey key)
         {
+            if (key is InputKey.Enter or InputKey.Space)
+                return ActivateOnArrival();
+
             var row = _rowLost;
             if (row == null || row.List.IsDisposed || !DrawnUi.Models.Aria.IsCompositeRole(row.List.AccessibilityRole)
                 || !row.List.WasInLastFrame() || IsOutsideModal(row.List))
@@ -878,11 +1085,26 @@ namespace DrawnUi.Views
 
         /// <summary>
         /// For the heads: where Tab starts among <paramref name="stops"/> while nothing has the focus. Before the first stop
-        /// (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away.
+        /// (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away. With
+        /// <paramref name="from"/>, a node in focus that is no stop any more (a button that disabled itself), from its place
+        /// in the page.
         /// </summary>
-        public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward)
+        public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward, ISkiaAccessibilityNode? from = null)
         {
             var list = stops.ToList();
+            if (from != null)
+            {
+                var order = IsInSnapshot(from) ? Snapshot : _focusOrder;
+                int Place(ISkiaAccessibilityNode? node) => Array.FindIndex(order, n => ReferenceEquals(n.Source, node));
+
+                var place = Place(from);
+                if (place >= 0)
+                {
+                    var before = list.FindLastIndex(stop => Place(stop) is var at && at >= 0 && at < place);
+                    return forward ? before : before + 1;
+                }
+            }
+
             if (_rowLost is { } row)
             {
                 bool Inside(ISkiaAccessibilityNode? node) => node != null && IsDescendantOrSelf(node, row.List);
@@ -938,7 +1160,7 @@ namespace DrawnUi.Views
         /// <summary>
         /// The Tab stop after <paramref name="from"/> in reading order (<see cref="IsTabStop"/>, interactive nodes only),
         /// or the one before it for Shift+Tab. Null past either end: keyboard focus leaves the drawn nodes and the next
-        /// Tab starts over. From a node that is not a stop it starts at the first / last stop. The order the MAUI Windows
+        /// Tab starts over. From a node that is no stop it goes on from its place in the page. The order the MAUI Windows
         /// and WPF accessibility peers walk, for heads that have no such layer (MAUI Mac Catalyst).
         /// </summary>
         public ISkiaAccessibilityNode? NextTabStop(ISkiaAccessibilityNode? from, bool forward)
@@ -952,7 +1174,7 @@ namespace DrawnUi.Views
 
             var current = from == null ? -1 : stops.IndexOf(from);
             if (current < 0)
-                current = TabStart(stops, forward);
+                current = TabStart(stops, forward, from);
             var next = forward ? current + 1 : current - 1;
             if ((KeyboardScope != null || ActiveModal != null) && stops.Count > 0)
                 next = (next + stops.Count) % stops.Count; // inside an open popup Tab goes round, it never leaves
@@ -1020,7 +1242,7 @@ namespace DrawnUi.Views
                 return null;
             for (var child = control; child?.Parent is SkiaControl parent; child = parent)
             {
-                if (parent is SkiaLayout { IsTemplated: true } list)
+                if (parent is SkiaLayout { IsTemplated: true } list and not DrawnUi.Controls.SkiaCarousel) // Tab leaves a carousel after its current slide
                 {
                     cell = child;
                     return list;
@@ -1337,6 +1559,8 @@ namespace DrawnUi.Views
                 {
                     ClearGroupRequest(request);
                     FocusFromKeyboard(node, scale);
+                    if (request.Activate)
+                        MainThread.BeginInvokeOnMainThread(() => Activate(node)); // app code runs where a key press runs it
                     return;
                 }
 
@@ -1465,18 +1689,36 @@ namespace DrawnUi.Views
             }
         }
 
-        public void UnregisterSubtree(ISkiaAccessibilityNode root)
+        public void UnregisterSubtree(ISkiaAccessibilityNode root) => TakeSubtree(root);
+
+        /// <summary>Unregisters the nodes of a subtree and returns them, null when it had none.</summary>
+        internal List<ISkiaAccessibilityNode>? TakeSubtree(ISkiaAccessibilityNode root)
         {
-            bool any = false;
+            List<ISkiaAccessibilityNode>? taken = null;
             foreach (var key in _nodes.Keys)
             {
                 if (IsDescendantOrSelf(key, root) && _nodes.TryRemove(key, out _))
                 {
                     key.OnAccessibilityUnregistered();
-                    any = true;
+                    (taken ??= new()).Add(key);
                 }
             }
-            if (any) _dirty = true;
+            if (taken != null) _dirty = true;
+            return taken;
+        }
+
+        // the thread drawing a frame now, 0 between frames; how many frames started
+        private int _frameThread;
+        private int _framesStarted;
+
+        /// <summary>
+        /// A frame starts drawing. Until it ends, a control it has not reached yet looks like one that left the screen
+        /// (<see cref="SkiaControl.WasInLastFrame"/>), so no other thread may publish a snapshot meanwhile.
+        /// </summary>
+        internal void OnFrameStart()
+        {
+            Interlocked.Increment(ref _framesStarted);
+            Volatile.Write(ref _frameThread, Environment.CurrentManagedThreadId);
         }
 
         /// <summary>
@@ -1486,6 +1728,7 @@ namespace DrawnUi.Views
         /// </summary>
         internal void OnFrameEnd(float scale)
         {
+            Volatile.Write(ref _frameThread, 0);
             if (ModalsMaybe || ActiveModal != null)
                 UpdateActiveModal();
             ProcessPendingFocus(scale);
@@ -1521,6 +1764,14 @@ namespace DrawnUi.Views
             if (!_stale)
                 return false;
 
+            // another thread is in the middle of a frame: that frame's end rebuilds
+            var drawing = Volatile.Read(ref _frameThread);
+            if (drawing != 0 && drawing != Environment.CurrentManagedThreadId)
+            {
+                _lastRebuildTick = 0;
+                return false;
+            }
+
             var before = Snapshot;
             Rebuild(scale);
             return !ReferenceEquals(before, Snapshot);
@@ -1538,6 +1789,7 @@ namespace DrawnUi.Views
         private void RebuildLocked(float scale)
         {
             var before = Snapshot;
+            var frames = Volatile.Read(ref _framesStarted);
             _dirty = false;
             _stale = false;
             _lastRebuildTick = DrawnUi.Draw.MonotonicTime.Ms;
@@ -1565,12 +1817,27 @@ namespace DrawnUi.Views
                 // rect (Tab reaches it and the scroll brings it into view, as browsers do)
                 if ((px.Width <= 0 || px.Height <= 0) && !ScrolledOut(control))
                     continue;
+                // in the part of a drawer that is slid away: not heard until the drawer opens (its header stays)
+                if (InClosedDrawer(control, px))
+                    continue;
+                // on another slide than the current one (a neighbour peeking in at the side): reached by turning the carousel
+                if (InOtherSlide(control))
+                    continue;
                 _sortBuffer.Add((node, px));
             }
 
             OrderLocked();
 
             var snapshot = BuildSaidOnce(scale);
+
+            // a frame started on another thread meanwhile: half of these nodes may be missing, that frame's end rebuilds
+            if (frames != Volatile.Read(ref _framesStarted))
+            {
+                _lastRebuildTick = 0;
+                _dirty = true;
+                _stale = true;
+                return;
+            }
 
             // same nodes, same metadata, same rects: keep the old array and stay silent, so platform layers
             // do not raise StructureChanged (and AT does not re-traverse the tree) once per interval for nothing
@@ -1585,6 +1852,13 @@ namespace DrawnUi.Views
             else if (FocusedNode != null && IsScrolledAway(_rowFocus))
                 LoseRow(_rowFocus!); // before the heads drop its element: with a screen reader or without
             Changed?.Invoke();
+
+            if (FocusedNode is { } waiting && Array.FindIndex(snapshot, n => ReferenceEquals(n.Source, waiting)) < 0
+                && WaitsForReplacement(_rowFocus))
+            {
+                _dirty = true; // looked at again once the row is there, or the wait is over
+                return;
+            }
 
             if (!IsScreenReaderRunning())
             {
@@ -1612,7 +1886,8 @@ namespace DrawnUi.Views
             var reader = ReaderNode;
             if (reader != null && Array.FindIndex(snapshot, n => ReferenceEquals(n.Source, reader)) < 0)
             {
-                var next = Array.Find(snapshot, n => n.CanInteract || !string.IsNullOrEmpty(n.Label));
+                var next = Array.Find(snapshot, n => InSameCarousel(n.Source, reader) && (n.CanInteract || !string.IsNullOrEmpty(n.Label)))
+                           ?? Array.Find(snapshot, n => n.CanInteract || !string.IsNullOrEmpty(n.Label));
                 ReaderNode = next?.Source;
                 if (next != null)
                     ReaderRefocusRequested?.Invoke(next);
@@ -1625,13 +1900,17 @@ namespace DrawnUi.Views
         /// </summary>
         private ISkiaAccessibilityNode? NextStopAfter(AccessibilityNode[] before, ISkiaAccessibilityNode gone, AccessibilityNode[] now)
         {
-            var at = Array.FindIndex(before, n => ReferenceEquals(n.Source, gone));
-            if (at < 0)
-                return null;
-
             bool Usable(ISkiaAccessibilityNode? node) =>
                 node is { AccessibilityCanInteract: true } && IsTabStop(node)
                 && Array.FindIndex(now, n => ReferenceEquals(n.Source, node)) >= 0;
+
+            // its carousel turned: the first control of the slide that came
+            if (Array.Find(now, n => InSameCarousel(n.Source, gone) && Usable(n.Source))?.Source is { } onSlide)
+                return onSlide;
+
+            var at = Array.FindIndex(before, n => ReferenceEquals(n.Source, gone));
+            if (at < 0)
+                return null;
 
             for (var i = at + 1; i < before.Length; i++)
             {
@@ -1735,7 +2014,7 @@ namespace DrawnUi.Views
                 var y = b[i];
                 if (!ReferenceEquals(x.Source, y.Source)
                     || x.Label != y.Label || x.Hint != y.Hint || x.Role != y.Role
-                    || x.CanInteract != y.CanInteract || x.IsPressed != y.IsPressed || x.IsExpanded != y.IsExpanded || x.Live != y.Live || x.Value != y.Value
+                    || x.CanInteract != y.CanInteract || x.IsPressed != y.IsPressed || x.IsExpanded != y.IsExpanded || x.Live != y.Live || x.Value != y.Value || x.Text != y.Text
                     || x.NamedByChild != y.NamedByChild
                     || Math.Abs(x.Rect.Left - y.Rect.Left) > 0.5f || Math.Abs(x.Rect.Top - y.Rect.Top) > 0.5f
                     || Math.Abs(x.Rect.Right - y.Rect.Right) > 0.5f || Math.Abs(x.Rect.Bottom - y.Rect.Bottom) > 0.5f)
@@ -1759,8 +2038,8 @@ namespace DrawnUi.Views
         /// <summary>
         /// Page order (drawnui-cross, as DrawnUi.React and DrawnUi.Rust): the nodes of a scroll take the scroll's place
         /// among the others and are ordered inside it, so content scrolled above or below the viewport never lands
-        /// before a fixed header or after a footer. Outside scrolls: by top, a row (tops within half the smaller height)
-        /// read left to right. Inside a scroll: tree order, the order of its content, which also holds for the nodes
+        /// before a fixed header or after a footer. Outside scrolls: by top, a row (tops or middles within half the smaller
+        /// height) read left to right, a container before what it holds. Inside a scroll: tree order, the order of its content, which also holds for the nodes
         /// scrolled out of view that have no rect (the Tab order of browsers is the document order too).
         /// </summary>
         private void OrderLocked()
@@ -1786,16 +2065,15 @@ namespace DrawnUi.Views
 
             _topBuffer.Sort(TopComparer);
 
-            // reading order: nodes whose tops are within half the smaller height form one row, read left to right,
-            // so a row of vertically centered controls of different heights keeps its visual order
+            // reading order: nodes whose tops or middles are within half the smaller height form one row, read left to
+            // right, so a row of vertically centered controls of different heights keeps its visual order. A container
+            // is no measure for what it holds
             var rowStart = 0;
             for (int i = 1; i <= _topBuffer.Count; i++)
             {
                 if (i < _topBuffer.Count)
                 {
-                    var first = _topBuffer[rowStart].Rect;
-                    var next = _topBuffer[i].Rect;
-                    if (next.Top - first.Top < Math.Min(first.Height, next.Height) / 2)
+                    if (JoinsRow(rowStart, i))
                         continue;
                 }
 
@@ -1828,14 +2106,47 @@ namespace DrawnUi.Views
         private readonly Dictionary<SkiaScroll, List<(ISkiaAccessibilityNode Node, SKRect Rect)>> _groups = new();
         private readonly List<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)> _topBuffer = new();
 
+        // one row with every node already in it: beside the middle of a tall picture, a text is not in its title's row
+        private bool JoinsRow(int rowStart, int index)
+        {
+            var next = _topBuffer[index];
+            for (var i = rowStart; i < index; i++)
+            {
+                var member = _topBuffer[i];
+                if (IsDescendantOrSelf(next.Node, member.Node))
+                    continue;
+
+                var half = Math.Min(member.Rect.Height, next.Rect.Height) / 2;
+                if (next.Rect.Top - member.Rect.Top >= half && Math.Abs(next.Rect.MidY - member.Rect.MidY) >= half)
+                    return false;
+            }
+            return true;
+        }
+
         private static readonly Comparison<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)> TopComparer = (a, b) =>
         {
             var cmp = a.Rect.Top.CompareTo(b.Rect.Top);
-            return cmp != 0 ? cmp : a.Rect.Left.CompareTo(b.Rect.Left);
+            if (cmp == 0)
+                cmp = a.Rect.Left.CompareTo(b.Rect.Left);
+            return cmp != 0 ? cmp : Depth(a.Node).CompareTo(Depth(b.Node)); // a container before what it holds
         };
 
         private static readonly IComparer<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)> TopLeftComparer =
-            Comparer<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)>.Create((a, b) => a.Rect.Left.CompareTo(b.Rect.Left));
+            Comparer<(ISkiaAccessibilityNode Node, SKRect Rect, SkiaScroll? Scroll)>.Create((a, b) =>
+            {
+                var cmp = a.Rect.Left.CompareTo(b.Rect.Left);
+                if (cmp == 0)
+                    cmp = a.Rect.Top.CompareTo(b.Rect.Top);
+                return cmp != 0 ? cmp : Depth(a.Node).CompareTo(Depth(b.Node));
+            });
+
+        private static int Depth(ISkiaAccessibilityNode node)
+        {
+            var depth = 0;
+            for (var p = (node as SkiaControl)?.Parent as SkiaControl; p != null; p = p.Parent as SkiaControl)
+                depth++;
+            return depth;
+        }
 
         /// <summary>The outermost scroll around <paramref name="control"/> that is on screen, null when none is.</summary>
         private static SkiaScroll? OutermostDrawnScroll(SkiaControl? control)
@@ -1847,6 +2158,51 @@ namespace DrawnUi.Views
                     found = scroll;
             }
             return found;
+        }
+
+        /// <summary>
+        /// A control a <see cref="DrawnUi.Controls.SkiaDrawer"/> has slid out of the place it takes when open. The drawer moves as a whole,
+        /// so its open place is its own rect without its translation; a control scrolled out inside it counts by its scroll.
+        /// </summary>
+        private static bool InClosedDrawer(SkiaControl control, SKRect rect)
+        {
+            for (var p = control; p != null; p = p.Parent as SkiaControl)
+            {
+                if (rect.Width <= 0 || rect.Height <= 0)
+                    rect = p is SkiaScroll ? p.GetAccessibilityPixelRect() : rect;
+
+                if (p is not DrawnUi.Controls.SkiaDrawer drawer || drawer.TranslationX == 0 && drawer.TranslationY == 0)
+                    continue;
+
+                var open = drawer.GetAccessibilityPixelRect();
+                open.Offset((float)(-drawer.TranslationX * drawer.RenderingScale), (float)(-drawer.TranslationY * drawer.RenderingScale));
+                if (Math.Min(rect.Right, open.Right) - Math.Max(rect.Left, open.Left) <= 1
+                    || Math.Min(rect.Bottom, open.Bottom) - Math.Max(rect.Top, open.Top) <= 1)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>On a slide of a <see cref="DrawnUi.Controls.SkiaCarousel"/> that is not its current one.</summary>
+        private static bool InOtherSlide(SkiaControl control)
+        {
+            for (var slide = control; slide?.Parent is SkiaControl parent; slide = parent)
+            {
+                if (parent is DrawnUi.Controls.SkiaCarousel carousel && !carousel.IsCurrentSlide(slide))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary><paramref name="node"/> is inside the carousel nearest to <paramref name="other"/>.</summary>
+        private static bool InSameCarousel(ISkiaAccessibilityNode? node, ISkiaAccessibilityNode other)
+        {
+            for (var p = (other as SkiaControl)?.Parent as SkiaControl; p != null; p = p.Parent as SkiaControl)
+            {
+                if (p is DrawnUi.Controls.SkiaCarousel)
+                    return node != null && !ReferenceEquals(node, p) && IsDescendantOrSelf(node, p);
+            }
+            return false;
         }
 
         /// <summary>

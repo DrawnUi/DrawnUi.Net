@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net10.0-macos;net11.0-macos</TargetFrameworks>
+        <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>DrawnUi.MacOS</RootNamespace>
+        <Title>DrawnUI.NET for macOS</Title>
+        <PackageId>DrawnUi.MacOS</PackageId>
+        <Description>Native macOS (AppKit) host for DrawnUI: a Metal canvas as a normal NSView, with mouse, trackpad, keyboard and VoiceOver. No MAUI, no Mac Catalyst.</Description>
+        <PackageTags>drawnui mac macos appkit metal skia skiasharp</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>icon128.png</PackageIcon>
+        <CreatePackage>false</CreatePackage>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_MACOS;NET;DRAWNUI_NET</DefineConstants>
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <!-- shared files name their types without AppKit in view -->
+    <ItemGroup>
+        <Using Remove="AppKit" />
+        <Using Remove="CoreGraphics" />
+        <Using Remove="Foundation" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.13" />
+        <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
+        <PackageReference Include="CommonMark.NET" Version="0.15.1" />
+        <PackageReference Include="EasyCaching.InMemory" Version="1.9.2" />
+        <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.6" />
+        <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="Svg.Skia" Version="4.9.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\..\Net\DrawnUi\**\*.cs" Exclude="..\..\Net\DrawnUi\obj\**\*.cs;..\..\Net\DrawnUi\bin\**\*.cs" />
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\ThermalStateService.Apple.cs" Link="SharedApple\ThermalStateService.Apple.cs" />
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Draw\SkiaEditor.Wpf.cs" Link="SharedWpf\SkiaEditor.Wpf.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\Shared\DrawnUi\Shared.projitems" Label="Shared" />
+    <Import Project="..\..\SharedNet\SharedNet.projitems" Label="SharedNet" />
+
+    <ItemGroup>
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Features\Pdf\Pdf.cs" />
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Draw\Base\VisualTreeHandler.cs" />
+        <Compile Remove="..\..\Net\DrawnUi\Views\SkiaViewAccelerated.Net.cs" />
+    </ItemGroup>
+
+    <!-- the targets file goes with the package: every app that uses it needs it to build -->
+    <ItemGroup>
+        <None Include="DrawnUi.MacOS.targets" Pack="true" PackagePath="buildTransitive" />
+        <None Include="..\README.md" Link="README.md" Pack="true" PackagePath="\" />
+        <None Include="..\..\..\icon128.png" Link="icon128.png" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+</Project>

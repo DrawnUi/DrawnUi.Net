@@ -25,7 +25,7 @@ Super.UseDrawnUi()
     }))
     .Build();
 
-var root = new GalleryRoot("Add3D addon to DrawnUI for OpenTK", "src/OpenTk/Samples/Add3dGalleryOpenTk");
+var root = new GalleryRoot("DrawnUI.NET for OpenTK", "src/OpenTk/Samples/Add3dGalleryOpenTk");
 // ADD3D_PERF=mobs (globe, globechip...) measures the gallery; results go to the console.
 var perf = Environment.GetEnvironmentVariable("ADD3D_PERF");
 if (!string.IsNullOrEmpty(perf))
@@ -46,7 +46,7 @@ var canvas = new Canvas
 var nativeSettings = new NativeWindowSettings
 {
     ClientSize = new Vector2i(980, 820),
-    Title = "DrawnUI 3D Demo",
+    Title = "DrawnUI 3D Demo (OpenTK)",
     API = ContextAPI.OpenGL,
     Profile = ContextProfile.Core,
     // Windows has GL 4.6; Mesa (Linux) gives 3.3 and macOS 4.1, which also needs a forward-compatible core context

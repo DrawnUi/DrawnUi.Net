@@ -548,6 +548,29 @@ public class AppMenuBarTests
         Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
     }
 
+    /// <summary>The titles (the hamburger in a narrow window) are gray while another window is in front, white again after.</summary>
+    [Theory]
+    [InlineData(1000)]
+    [InlineData(400)]
+    public void Titles_are_gray_while_the_window_is_inactive(int width)
+    {
+        using var app = new App(width);
+        var file = (SkiaLabel)Find(app.Bar, c => c.AccessibilityLabel == "File").Children[0];
+        var menu = (SkiaSvg)Find(app.Bar, c => c.AccessibilityLabel == "Menu").Children[0];
+        Assert.Equal(DrawnUi.Draw.Colors.White, file.TextColor);
+        Assert.Equal(DrawnUi.Draw.Colors.White, menu.TintColor);
+
+        app.Host.Canvas.OnWindowDeactivated();
+        app.Settle();
+        Assert.Equal(DrawnUi.Color.Parse("#6C757D"), file.TextColor);
+        Assert.Equal(DrawnUi.Color.Parse("#6C757D"), menu.TintColor);
+
+        app.Host.Canvas.OnWindowActivated();
+        app.Settle();
+        Assert.Equal(DrawnUi.Draw.Colors.White, file.TextColor);
+        Assert.Equal(DrawnUi.Draw.Colors.White, menu.TintColor);
+    }
+
     /// <summary>Alt alone, then Tab: the keyboard leaves the bar for the page, and the bar shows nothing lit.</summary>
     [Fact]
     public void Tab_takes_the_keyboard_off_the_bar()
@@ -563,6 +586,36 @@ public class AppMenuBarTests
         app.Press(InputKey.Tab);
         Assert.Equal(DrawnUi.Draw.Colors.Transparent, file.BackgroundColor);
         Assert.Equal("", app.Lines);
+    }
+
+    /// <summary>Tab onto a title or the hamburger shows where the keyboard is; Tab on, or a press on the page, clears it.</summary>
+    [Theory]
+    [InlineData(1000, "File")]
+    [InlineData(400, "Menu")]
+    public void Tab_onto_the_bar_lights_the_title(int width, string label)
+    {
+        using var app = new App(width);
+        var title = Find(app.Bar, c => c.AccessibilityLabel == label && c.AccessibilityRole == Aria.RoleMenuItem);
+        app.Shell.RootContent.AddSubView(new SkiaShape { WidthRequest = 100, HeightRequest = 60, AccessibilityRole = Aria.RoleButton, AccessibilityLabel = "Card", AccessibilityCanInteract = true });
+        app.Settle();
+        void TabTo()
+        {
+            for (var i = 0; i < 8 && !ReferenceEquals(app.Host.Canvas.KeyboardFocusNode, title); i++)
+                app.Press(InputKey.Tab);
+        }
+
+        TabTo();
+        Assert.Same(title, app.Host.Canvas.KeyboardFocusNode);
+        Assert.Equal(Color.Parse("#0D6EFD"), title.BackgroundColor);
+        app.Press(InputKey.Tab);
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, title.BackgroundColor);
+
+        TabTo();
+        Assert.Equal(Color.Parse("#0D6EFD"), title.BackgroundColor);
+        app.Host.Canvas.HandleDesktopPointerDown(width / 2, 500, width, 700); // the page
+        app.Host.Canvas.HandleDesktopPointerUp(width / 2, 500, width, 700);
+        app.Settle();
+        Assert.Equal(DrawnUi.Draw.Colors.Transparent, title.BackgroundColor);
     }
 
     [Fact]

@@ -91,9 +91,12 @@ public class SkiaDrawnCell : SkiaLayout, ISkiaCell
         FreeContext();
     }
 
+    private bool _hasPlainContent; // the item shown has no INotifyPropertyChanged, so Context stays null
+
     protected virtual void FreeContext()
     {
         Context = null;
+        _hasPlainContent = false;
     }
 
     protected virtual void AttachContext(object ctx)
@@ -113,7 +116,7 @@ public class SkiaDrawnCell : SkiaLayout, ISkiaCell
 
         var ctx = BindingContext;
 
-        if (ctx != Context && !_isAttaching)
+        if ((ctx != Context || ctx == null && _hasPlainContent) && !_isAttaching)
         {
             _isAttaching = true;
 
@@ -125,6 +128,7 @@ public class SkiaDrawnCell : SkiaLayout, ISkiaCell
 
                 SetContent(ctx);
                 AttachContext(ctx);
+                _hasPlainContent = ctx != null && Context == null;
 
                 LockUpdate(false);
             }

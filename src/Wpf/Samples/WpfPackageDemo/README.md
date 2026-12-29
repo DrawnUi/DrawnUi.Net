@@ -1,6 +1,6 @@
 # WpfPackageDemo
 
-The WpfSandbox app, consuming **DrawnUI for WPF from the `DrawnUi.Wpf` NuGet package** rather than
+The WpfSandbox app, consuming **DrawnUI.NET for WPF from the `DrawnUi.Wpf` NuGet package** rather than
 from a project reference: XAML-declared drawn controls, WPF `{Binding}` to a view model, a WPF style.
 
 `dotnet run` here. The referenced version is the library version from `src/Directory.Build.targets`,

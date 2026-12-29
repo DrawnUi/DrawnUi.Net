@@ -128,6 +128,8 @@ public class SkiaImageTiles : SkiaImage
     /// </summary>
     protected SkiaImage Tile { get; set; }
 
+    private LoadedImageSource _tileSource;
+
     SKPaint _layerPaint;
     int _layerRestore = -1;
 
@@ -178,7 +180,22 @@ public class SkiaImageTiles : SkiaImage
 
         if (TileWidth > 0 && TileHeight > 0 && image != null)
         {
-            Tile = CreateTile(TileWidth, TileHeight, image);
+            if (Tile != null && ReferenceEquals(_tileSource, image))
+            {
+                // same picture: the tile only takes the new look
+                Tile.Aspect = TileAspect;
+                Tile.RescalingQuality = RescalingQuality;
+                Tile.WidthRequest = TileWidth;
+                Tile.HeightRequest = TileHeight;
+            }
+            else
+            {
+                var old = Tile;
+                Tile = CreateTile(TileWidth, TileHeight, image);
+                _tileSource = image;
+                DisposeObject(old);
+            }
+
             DrawTiles = true;
         }
         else
@@ -344,7 +361,9 @@ public class SkiaImageTiles : SkiaImage
     {
         base.OnDisposing();
 
+        Tile?.Dispose();
         Tile = null;
+        _tileSource = null;
         _layerPaint?.Dispose();
         _layerPaint = null;
 

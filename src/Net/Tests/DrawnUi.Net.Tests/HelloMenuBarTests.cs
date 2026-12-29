@@ -148,6 +148,19 @@ public class HelloMenuBarTests
         Assert.Equal("", bar.LitTitles);
     }
 
+    /// <summary>Tab onto the bar lights the title it lands on, the next Tab clears it.</summary>
+    [Fact]
+    public void Tab_onto_the_bar_lights_the_title()
+    {
+        using var bar = new Bar(true);
+        for (var i = 0; i < 12 && bar.Focus != "File"; i++)
+            bar.Press(InputKey.Tab);
+        Assert.Equal("File", bar.Focus);
+        Assert.Equal("File", bar.LitTitles);
+        bar.Press(InputKey.Tab);
+        Assert.Equal("", bar.LitTitles);
+    }
+
     /// <summary>Alt alone, then Tab: the keyboard leaves the bar for the next control, and the bar shows nothing lit.</summary>
     [Fact]
     public void Tab_takes_the_keyboard_off_the_bar_to_the_next_control()

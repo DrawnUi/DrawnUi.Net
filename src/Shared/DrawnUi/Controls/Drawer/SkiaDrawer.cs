@@ -8,7 +8,7 @@ namespace DrawnUi.Controls
     /// Slides a panel in from an edge of the screen.
     /// </summary>
     [ContentProperty("Content")]
-    public class SkiaDrawer : SnappingLayout, IVisibilityAware
+    public partial class SkiaDrawer : SnappingLayout, IVisibilityAware
     {
         public SkiaDrawer()
         {
@@ -124,6 +124,15 @@ namespace DrawnUi.Controls
 
         private bool _autoCacheContent;
         private SkiaCacheType _cacheType;
+
+        /// <inheritdoc />
+        protected override void OnAutoCacheChanged()
+        {
+            base.OnAutoCacheChanged();
+
+            if (!AutoCache && Content != null && UseCache == SkiaCacheType.Operations)
+                UseCache = _cacheType;
+        }
 
         protected virtual void ApplyAutoCache()
         {
@@ -301,7 +310,8 @@ namespace DrawnUi.Controls
                     AddSubView(view);
                 }
 
-                _cacheType = UseCache;
+                if (oldContent == null || UseCache != SkiaCacheType.Operations) // else it is the automatic one
+                    _cacheType = UseCache;
                 _autoCacheContent = AutoCache;
                 ApplyAutoCache();
             }
@@ -685,7 +695,7 @@ namespace DrawnUi.Controls
         private bool _childOwnsGesture;
         private bool _gestureRejected;
 
-        /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+        /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
         protected override bool ReceivesHoverByDefault => true;
 
         public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args,

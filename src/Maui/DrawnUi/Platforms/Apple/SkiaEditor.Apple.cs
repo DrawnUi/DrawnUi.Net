@@ -220,7 +220,16 @@ namespace DrawnUi.Draw
         {
             try
             {
+
+#if DRAWNUI_IOS
+
+                _layout = Superview?.NativeHost;
+
+#else
+
                 _layout = (UIView)Superview?.Handler?.PlatformView;
+
+#endif
 
                 System.Diagnostics.Debug.WriteLine("[SkiaEditor] SetFocusNative " + focus);
 
@@ -335,7 +344,7 @@ namespace DrawnUi.Draw
             return view == null || !responder.IsDescendantOfView(view);
         }
 
-        static UIView FindFirstResponder(UIView root)
+        internal static UIView FindFirstResponder(UIView root)
         {
             if (root == null)
                 return null;

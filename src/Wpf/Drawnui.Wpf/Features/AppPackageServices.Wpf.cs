@@ -6,6 +6,14 @@ using System.Net.Http;
 
 namespace DrawnUi.WinUI;
 
+#elif DRAWNUI_ANDROID
+
+namespace DrawnUi.Droid;
+
+#elif DRAWNUI_IOS
+
+namespace DrawnUi.Apple;
+
 #else
 
 namespace DrawnUi.Wpf;
@@ -37,6 +45,26 @@ public sealed class AppPackageServices : IServiceProvider
             Super.Services = new AppPackageServices(AppContext.BaseDirectory);
     }
 
+#if DRAWNUI_ANDROID
+
+    /// <summary>Bytes of an Android asset ("images/logo.png"), null when the app has none under that name.</summary>
+    public static byte[] ReadAsset(string name)
+    {
+        try
+        {
+            using var asset = Android.App.Application.Context.Assets.Open(name);
+            using var copy = new MemoryStream();
+            asset.CopyTo(copy);
+            return copy.ToArray();
+        }
+        catch (Exception e) when (e is Java.IO.IOException or IOException)
+        {
+            return null;
+        }
+    }
+
+#endif
+
     /// <inheritdoc/>
     public object GetService(Type serviceType) => serviceType == typeof(HttpClient) ? _client : null;
 
@@ -55,6 +83,18 @@ public sealed class AppPackageServices : IServiceProvider
                 return await base.SendAsync(request, cancellationToken);
 
             var relative = Uri.UnescapeDataString(request.RequestUri.AbsolutePath).TrimStart('/');
+
+#if DRAWNUI_ANDROID
+
+            // files of the app are assets inside the apk, never on disk
+            var asset = await Task.Run(() => ReadAsset(relative), cancellationToken);
+            if (asset == null)
+                return new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request };
+
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(asset), RequestMessage = request };
+
+#else
+
             var full = Path.GetFullPath(Path.Combine(_root, relative));
 
             // stay inside the package root
@@ -63,6 +103,9 @@ public sealed class AppPackageServices : IServiceProvider
 
             var bytes = await File.ReadAllBytesAsync(full, cancellationToken);
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes), RequestMessage = request };
+
+#endif
+
         }
     }
 }

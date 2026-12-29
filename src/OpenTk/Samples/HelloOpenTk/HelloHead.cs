@@ -11,7 +11,7 @@ namespace Hello;
 /// and accessibility, and the window's minimized state.</summary>
 public static class HelloHead
 {
-    public const string Title = "DrawnUI for OpenTK";
+    public const string Title = "DrawnUI.NET for OpenTK";
 
     public const string AccessibilityNote = "OpenTK head: every node is published to UI Automation on Windows and to AT-SPI on Linux (role, name, help text, value, live regions), so Narrator and Orca read it. Tab, the arrow keys in groups, Enter and Space work as on the other desktop heads.";
 

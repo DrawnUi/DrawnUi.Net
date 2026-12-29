@@ -30,6 +30,49 @@ public class SkiaWorld3DFailureTests
     private static void Draw(SkiaWorld3D view, GRContext gr) => view.RenderWorld(gr, 100, 100, 1);
 
     [Fact]
+    public async Task Rejected_model_waits_for_corrected_input_or_new_context()
+    {
+        var gr = Context();
+        int calls = 0;
+        bool corrected = false;
+        var view = World(w =>
+        {
+            calls++;
+            if (!corrected) throw new InvalidDataException("bad GLB");
+            w.Add();
+        });
+        var first = view.WarmUpAsync();
+        var error = Assert.Throws<InvalidDataException>(() => Draw(view, gr));
+        Assert.Same(error, await Assert.ThrowsAsync<InvalidDataException>(() => first));
+        for (int i = 0; i < 50; ++i) Draw(view, gr);
+        Assert.Equal((1, 1, 1, 0), (calls, World3DGl.Created, World3DGl.Disposed, World3DGl.Frames));
+        var later = view.WarmUpAsync();
+        Draw(view, gr);
+        Assert.Same(error, await Assert.ThrowsAsync<InvalidDataException>(() => later));
+        var other = Context();
+        Assert.Throws<InvalidDataException>(() => Draw(view, other));
+        corrected = true;
+        view.Build = view.Build;
+        Draw(view, other);
+        Assert.Equal((3, 2, 1), (calls, World3DGl.Disposed, World3DGl.Frames));
+    }
+
+    [Fact]
+    public void Empty_build_explains_missing_objects_once_and_can_recover()
+    {
+        var gr = Context();
+        var view = World(_ => { });
+        var error = Assert.Throws<ArgumentException>(() => Draw(view, gr));
+        Assert.Contains("Build added no objects", error.Message);
+        Draw(view, gr);
+        Assert.Null(view.World);
+        Assert.Equal(1, World3DGl.Created);
+        view.Build = w => w.Add();
+        Draw(view, gr);
+        Assert.Equal(1, World3DGl.Frames);
+    }
+
+    [Fact]
     public void A_wrong_camera_throws_on_every_frame()
     {
         var good = new Camera3D(new(0, 0, 6), Vector3.Zero, 50, .05f, 500);

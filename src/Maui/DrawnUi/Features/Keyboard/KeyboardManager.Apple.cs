@@ -1,4 +1,4 @@
-#if MACCATALYST
+#if MACCATALYST || DRAWNUI_IOS
 
 
 namespace DrawnUi.Draw;
@@ -49,16 +49,16 @@ public partial class KeyboardManager
         case 2080: return InputKey.ArrowLeft;
         case 2081: return InputKey.ArrowDown;
         case 2082: return InputKey.ArrowUp;
-        case 2030: return InputKey.Digit0;
-        case 2031: return InputKey.Digit1;
-        case 2032: return InputKey.Digit2;
-        case 2033: return InputKey.Digit3;
-        case 2034: return InputKey.Digit4;
-        case 2035: return InputKey.Digit5;
-        case 2036: return InputKey.Digit6;
-        case 2037: return InputKey.Digit7;
-        case 2038: return InputKey.Digit8;
-        case 2039: return InputKey.Digit9;
+        case 2030: return InputKey.Digit1;
+        case 2031: return InputKey.Digit2;
+        case 2032: return InputKey.Digit3;
+        case 2033: return InputKey.Digit4;
+        case 2034: return InputKey.Digit5;
+        case 2035: return InputKey.Digit6;
+        case 2036: return InputKey.Digit7;
+        case 2037: return InputKey.Digit8;
+        case 2038: return InputKey.Digit9;
+        case 2039: return InputKey.Digit0;
 
         case 2004: return InputKey.KeyA;
         case 2005: return InputKey.KeyB;
@@ -90,7 +90,7 @@ public partial class KeyboardManager
         case 2057: return InputKey.CapsLock;
 
         case 2117: return InputKey.Insert;
-        //case VirtualKey.Delete: return InputKey.Delete;
+        case 2076: return InputKey.Delete;
         case 2104: return InputKey.PrintScreen;
         case 2074: return InputKey.Home;
         case 2077: return InputKey.End;
@@ -141,7 +141,13 @@ public partial class KeyboardManager
         case 2096: return InputKey.Numpad8;
         case 2097: return InputKey.Numpad9;
 
-        //case CommandLeft: return InputKey.MetaLeft;
+#if DRAWNUI_IOS && !DRAWNUI_MACCATALYST
+
+        // on Mac Catalyst the Edit menu brings the Command shortcuts
+        case 2227: return InputKey.MetaLeft;
+        case 2231: return InputKey.MetaRight;
+
+#endif
 
         case 2084: return InputKey.NumpadDivide;
         case 2085: return InputKey.NumpadMultiply;

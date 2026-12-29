@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Text;
 #if !BROWSER && !DRAWNUI_NET
@@ -14,7 +14,7 @@ namespace DrawnUi.Draw
     /// Draws vector artwork from SVG markup or a file. Use SvgString for a small inline icon.
     /// </summary>
     [ContentProperty("SvgString")]
-    public class SkiaSvg : SkiaControl
+    public partial class SkiaSvg : SkiaControl
     {
         public static readonly BindableProperty TintColorProperty = BindableProperty.Create(nameof(TintColor),
             typeof(Color), typeof(SkiaSvg),
@@ -307,6 +307,9 @@ namespace DrawnUi.Draw
             false,
             BindingMode.OneWayToSource);
 
+        /// <summary>
+        /// True while there is a picture to draw: false without a source, while it loads, and when its text is not an SVG.
+        /// </summary>
         public bool HasContent
         {
             get { return (bool)GetValue(HasContentProperty); }
@@ -343,7 +346,8 @@ namespace DrawnUi.Draw
                 if (_loadedString != value)
                 {
                     _loadedString = value;
-                    HasContent = !string.IsNullOrEmpty(value);
+                    if (string.IsNullOrEmpty(value))
+                        HasContent = false; // true once the text made a picture, see UpdateIcon
                 }
             }
         }
@@ -473,7 +477,7 @@ namespace DrawnUi.Draw
 
             if (!string.IsNullOrEmpty(LoadedString))
             {
-                CreateSvg(LoadedString);
+                HasContent = CreateSvg(LoadedString);
             }
 
             Update();
@@ -515,10 +519,13 @@ namespace DrawnUi.Draw
         {
             if (bindable is SkiaSvg control)
             {
-                if (newvalue == null)
+                control._sourceVersion++;
+                if (string.IsNullOrEmpty((string)newvalue))
                 {
-                    control.SvgString = null;
-                    control.Update();
+                    if (newvalue == null)
+                        control.SvgString = null;
+                    control.LoadedString = "";
+                    control.UpdateIcon();
                 }
                 else
                 {
@@ -554,6 +561,9 @@ namespace DrawnUi.Draw
 
         // Per-instance guard: prevents re-entrant LoadSource calls on the same control.
         private SemaphoreSlim _semaphoreLoadFile = new(1, 1);
+
+        // counts Source changes: a file that arrives after Source moved on is not shown
+        private int _sourceVersion;
 
         // Static SVG source text cache — keyed by file/URL.
         private static readonly ConcurrentDictionary<string, string> _svgSourceCache =
@@ -685,7 +695,16 @@ namespace DrawnUi.Draw
                         continue;
                     }
 
-                    var svgText = await FetchSvgTextAsync(registration.Value);
+                    string svgText;
+                    try
+                    {
+                        svgText = await FetchSvgTextAsync(registration.Value);
+                    }
+                    catch (Exception)
+                    {
+                        continue; // logged where it was read; the control showing it raises its Error
+                    }
+
                     if (string.IsNullOrWhiteSpace(svgText))
                     {
                         continue;
@@ -722,7 +741,7 @@ namespace DrawnUi.Draw
             catch (Exception e)
             {
                 Trace.WriteLine($"[SkiaSvg] LoadSvgTextCoreAsync failed for {source}: {e.Message}");
-                return null;
+                throw;
             }
         }
 
@@ -731,16 +750,21 @@ namespace DrawnUi.Draw
             if (string.IsNullOrEmpty(fileName))
                 return;
 
+            var version = _sourceVersion;
             await _semaphoreLoadFile.WaitAsync();
 
             try
             {
                 var json = await FetchSvgTextAsync(fileName);
+                if (version != _sourceVersion)
+                    return;
 
                 if (!string.IsNullOrEmpty(json))
                 {
                     UpdateImageFromString(json);
                     UpdateIcon();
+                    if (!HasContent)
+                        throw new FormatException($"{fileName} is not an SVG picture");
                     Success?.Invoke(this, fileName);
                 }
             }

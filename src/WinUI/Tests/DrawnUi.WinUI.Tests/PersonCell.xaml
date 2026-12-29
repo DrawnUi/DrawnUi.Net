@@ -1,0 +1,11 @@
+<cells:SkiaDynamicDrawnCell x:Class="WinUiTests.PersonCell"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:draw="using:DrawnUi.Draw"
+        xmlns:cells="using:DrawnUi.Controls"
+        HorizontalOptions="Fill" UseCache="Image">
+
+    <draw:SkiaShape BackgroundColor="#2B3035" CornerRadius="8" Padding="12,8" HorizontalOptions="Fill">
+        <draw:SkiaLabel x:Name="Caption" TextColor="White" FontSize="16" />
+    </draw:SkiaShape>
+</cells:SkiaDynamicDrawnCell>

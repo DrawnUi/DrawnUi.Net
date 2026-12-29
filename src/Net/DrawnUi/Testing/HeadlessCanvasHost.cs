@@ -252,10 +252,10 @@ public sealed class HeadlessCanvasHost : IDisposable
         return maxRun;
     }
 
-    /// <summary>Saves the current surface contents to a PNG file (useful for visual diffing).</summary>
     /// <summary>Snapshot of the current surface (caller disposes). Encode it yourself for streaming.</summary>
     public SKImage Snapshot() => _surface.Snapshot();
 
+    /// <summary>Saves the current surface contents to a PNG file (useful for visual diffing).</summary>
     public void SavePng(string filePath)
     {
         using var image = _surface.Snapshot();

@@ -128,7 +128,10 @@ internal static class CellPreparationService
 
             try
             {
-                layout.PrepareCellOffthread(index);
+                if (layout.CellsUseAnyThread)
+                    layout.PrepareCellOffthread(index);
+                else
+                    layout.RunCellWork(() => layout.PrepareCellOffthread(index)).Wait();
             }
             catch (Exception e)
             {

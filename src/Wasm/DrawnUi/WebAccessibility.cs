@@ -113,6 +113,9 @@ internal static partial class WebAccessibility
             if (node.IsExpanded is { } expanded)
                 flags |= expanded ? 768 : 256;
 
+            if (node.Role is "textbox" or "searchbox")
+                flags |= 1024; // its content is the typed text, not its name
+
             // the active modal: the overlay itself becomes the dialog (role, name, aria-modal), so readers leave the page
             // around the canvas alone; its controls are the overlay's other elements, all inside it
             if (node.Source != null && ReferenceEquals(node.Source, manager.ActiveModalNode))
@@ -138,7 +141,7 @@ internal static partial class WebAccessibility
             strs[s + 1] = node.Label ?? string.Empty;
             strs[s + 2] = node.Hint ?? string.Empty;
             strs[s + 3] = node.Live ?? string.Empty;
-            strs[s + 4] = node.Value?.Text ?? string.Empty;
+            strs[s + 4] = node.Value?.Text ?? node.Text ?? string.Empty;
             strs[s + 5] = DrawnUi.Models.Aria.PressedStateAttribute(node.Role);
         }
 

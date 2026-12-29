@@ -282,47 +282,44 @@ public class SnappingPage : SkiaLayer
                         VerticalOptions = LayoutOptions.End,
                         HorizontalOptions = LayoutOptions.Fill,
                         Bounces = true,
-                        Children = new List<SkiaControl>
+                        Content = new SkiaShape
                         {
-                            new SkiaShape
+                            Type = ShapeType.Rectangle,
+                            CornerRadius = new CornerRadius(20, 20, 0, 0),
+                            BackgroundColor = Color.Parse("#F5F5F5"),
+                            HorizontalOptions = LayoutOptions.Fill,
+                            VerticalOptions = LayoutOptions.Fill,
+                            Shadows = { new SkiaShadow { X = 0, Y = -2, Blur = 8, Opacity = 0.4, Color = Colors.Black } },
+                            Children = new List<SkiaControl>
                             {
-                                Type = ShapeType.Rectangle,
-                                CornerRadius = new CornerRadius(20, 20, 0, 0),
-                                BackgroundColor = Color.Parse("#F5F5F5"),
-                                HorizontalOptions = LayoutOptions.Fill,
-                                VerticalOptions = LayoutOptions.Fill,
-                                Shadows = { new SkiaShadow { X = 0, Y = -2, Blur = 8, Opacity = 0.4, Color = Colors.Black } },
-                                Children = new List<SkiaControl>
+                                new SkiaStack
                                 {
-                                    new SkiaStack
+                                    Spacing = 0,
+                                    HorizontalOptions = LayoutOptions.Fill,
+                                    Children = new List<SkiaControl>
                                     {
-                                        Spacing = 0,
-                                        HorizontalOptions = LayoutOptions.Fill,
-                                        Children = new List<SkiaControl>
+                                        // top corners only, like a MAUI CornerRadius="20,20,0,0"
+                                        new SkiaShape
                                         {
-                                            // top corners only, like a MAUI CornerRadius="20,20,0,0"
-                                            new SkiaShape
+                                            Type = ShapeType.Rectangle, CornerRadius = new CornerRadius(20, 20, 0, 0), BackgroundColor = Color.Parse("#0D6EFD"), HeightRequest = 56, HorizontalOptions = LayoutOptions.Fill,
+                                            Children = new List<SkiaControl>
                                             {
-                                                Type = ShapeType.Rectangle, CornerRadius = new CornerRadius(20, 20, 0, 0), BackgroundColor = Color.Parse("#0D6EFD"), HeightRequest = 56, HorizontalOptions = LayoutOptions.Fill,
-                                                Children = new List<SkiaControl>
-                                                {
-                                                    new SkiaShape { Type = ShapeType.Rectangle, CornerRadius = 3, BackgroundColor = Colors.White, WidthRequest = 44, HeightRequest = 5, HorizontalOptions = LayoutOptions.Center, Margin = new Thickness(0, 8, 0, 0) },
-                                                    new SkiaLabel("Drag me") { FontSize = 16, FontFamily = "FontTextBold", TextColor = Colors.White, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Margin = new Thickness(0, 10, 0, 0) },
-                                                },
+                                                new SkiaShape { Type = ShapeType.Rectangle, CornerRadius = 3, BackgroundColor = Colors.White, WidthRequest = 44, HeightRequest = 5, HorizontalOptions = LayoutOptions.Center, Margin = new Thickness(0, 8, 0, 0) },
+                                                new SkiaLabel("Drag me") { FontSize = 16, FontFamily = "FontTextBold", TextColor = Colors.White, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Margin = new Thickness(0, 10, 0, 0) },
                                             },
-                                            new SkiaStack
+                                        },
+                                        new SkiaStack
+                                        {
+                                            Spacing = 12,
+                                            Padding = new Thickness(20),
+                                            Children = new List<SkiaControl>
                                             {
-                                                Spacing = 12,
-                                                Padding = new Thickness(20),
-                                                Children = new List<SkiaControl>
+                                                new SkiaLabel("Drawer content") { FontSize = 20, FontFamily = "FontTextBold", TextColor = Color.Parse("#111827") },
+                                                new SkiaLabel("Everything inside is a normal drawn tree: buttons keep working, the drawer only takes vertical drags. Release with a flick to snap open or closed.")
                                                 {
-                                                    new SkiaLabel("Drawer content") { FontSize = 20, FontFamily = "FontTextBold", TextColor = Color.Parse("#111827") },
-                                                    new SkiaLabel("Everything inside is a normal drawn tree: buttons keep working, the drawer only takes vertical drags. Release with a flick to snap open or closed.")
-                                                    {
-                                                        FontSize = 14, TextColor = Color.Parse("#374151"), HorizontalOptions = LayoutOptions.Fill,
-                                                    },
-                                                    new SkiaButton("Close") { ControlStyle = PrebuiltControlStyle.Material }.OnTapped(me => _drawer.Close()),
+                                                    FontSize = 14, TextColor = Color.Parse("#374151"), HorizontalOptions = LayoutOptions.Fill,
                                                 },
+                                                new SkiaButton("Close") { ControlStyle = PrebuiltControlStyle.Material }.OnTapped(me => _drawer.Close()),
                                             },
                                         },
                                     },

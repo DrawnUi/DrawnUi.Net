@@ -7,7 +7,7 @@
 /// </summary>
 public class SkiaCheckbox : SkiaToggle
 {
-    /// <summary>Default role for every instance (React parity). Set to null to make the control opt-in again.</summary>
+    /// <summary>Default screen reader role of this control type. Set to null to give a role only where an app asks for it.</summary>
     public static string? DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleCheckbox;
 
     protected override string? GetDefaultAccessibilityRole() => DefaultAccessibilityRole;

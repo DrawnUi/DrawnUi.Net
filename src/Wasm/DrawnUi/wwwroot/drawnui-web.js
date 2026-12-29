@@ -651,14 +651,16 @@ function a11ySet(el, name, value) {
 }
 
 // flags: 1 takes input, 2 Tab stop, 4 has a pressed state, 8 pressed, 16 has a range value, 32 vertical,
-// 64 a control role that takes no input (unavailable), 128 the active modal, 256 has an expanded state, 512 expanded
+// 64 a control role that takes no input (unavailable), 128 the active modal, 256 has an expanded state, 512 expanded,
+// 1024 a text field: its content is the typed text
 function a11yApply(el, flags, nums, o, strs, s) {
     const interactive = (flags & 1) !== 0;
     el._interactive = interactive;
     a11ySet(el, 'role', strs[s]);
     const label = strs[s + 1];
     a11ySet(el, 'aria-label', label);
-    if (el.textContent !== label) el.textContent = label; // what a live region announces
+    const content = (flags & 1024) ? strs[s + 4] : label; // what a live region announces, a text field's value
+    if (el.textContent !== content) el.textContent = content;
     a11ySet(el, 'title', strs[s + 2]);
     a11ySet(el, 'aria-live', strs[s + 3]);
     // the pressed state on the attribute its role is read from (aria-checked for a switch, see Aria.PressedStateAttribute)
@@ -895,6 +897,15 @@ function editorKeyDown(e, used) {
     onKeyDown?.(e.code, false, used, null); // its text comes from the textarea's input
 }
 
+// While the textarea has the page focus a screen reader is on it: it carries the field's name, text and hint, taken from
+// the field's overlay element. Without the focus it is hidden from readers.
+function nameTextInput(el, focused) {
+    const owner = focused ? _a11y?.map.get(textInputOwner) : null;
+    a11ySet(el, 'aria-hidden', focused ? null : 'true');
+    a11ySet(el, 'aria-label', owner?.getAttribute('aria-label'));
+    a11ySet(el, 'aria-description', owner && [owner.textContent.trim(), owner.getAttribute('title')].filter(x => x).join(', '));
+}
+
 function ensureTextInput() {
     if (textInputEl) return textInputEl;
     const el = document.createElement('textarea');
@@ -933,6 +944,8 @@ function ensureTextInput() {
                 break;
         }
     });
+    el.addEventListener('focus', () => nameTextInput(el, true));
+    el.addEventListener('blur', () => nameTextInput(el, false));
     el.addEventListener('compositionstart', () => { composing = ''; });
     el.addEventListener('compositionupdate', e => applyComposition(e.data || ''));
     el.addEventListener('compositionend', e => {
@@ -997,6 +1010,7 @@ export function textInputFocus(focus, ownerId, soft) {
     if (focus) {
         placeTextInput(el, soft ? null : _a11y?.map.get(ownerId));
         if (document.activeElement !== el) el.focus({ preventScroll: true });
+        else nameTextInput(el, true); // it moved from another field
         restTextInput();
     } else {
         placeTextInput(el, null);

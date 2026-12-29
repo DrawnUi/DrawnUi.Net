@@ -103,6 +103,54 @@ public class KeyboardFollowCanvasTests
         }
     }
 
+    [Theory]
+    [InlineData(44, 344)] // no room for the whole gap: the field's top is level with the scroll's top
+    [InlineData(80, 350)] // taller than the room: its end, where the caret of a long text is, sits on the keyboard
+    public void LittleRoomUnderAHeader_TheGapGivesWay(double height, float bottom)
+    {
+        using var host = new HeadlessCanvasHost(new PageCanvas(), 400, 800, 1f, Colors.Black);
+        SkiaEditor field;
+        host.Canvas.Content = new SkiaGrid
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            RowSpacing = 0,
+            Children =
+            {
+                new SkiaScroll
+                {
+                    AdaptToKeyboardAuto = true,
+                    AdaptToKeyboardGap = 16,
+                    HorizontalOptions = LayoutOptions.Fill,
+                    VerticalOptions = LayoutOptions.Fill,
+                    Content = new SkiaStack
+                    {
+                        Spacing = 0,
+                        Children =
+                        {
+                            new SkiaShape { HeightRequest = 200, HorizontalOptions = LayoutOptions.Fill },
+                            new SkiaEditor { MaxLines = 1, HeightRequest = height, FontSize = 16, HorizontalOptions = LayoutOptions.Fill }.Assign(out field),
+                            new SkiaShape { HeightRequest = 800, HorizontalOptions = LayoutOptions.Fill },
+                        }
+                    }
+                }.WithRow(1),
+            },
+        }.WithColumnDefinitions("*").WithRowDefinitions("300,*");
+        Settle(host);
+        try
+        {
+            field.IsFocused = true;
+            Settle(host);
+            Keyboard(350); // 50 left under the header of 300
+            Settle(host);
+            _out.WriteLine($"field {field.GetAccessibilityPixelRect()}");
+            Assert.Equal(bottom, Bottom(field), 1.0);
+        }
+        finally
+        {
+            Keyboard(double.NaN);
+        }
+    }
     [Fact]
     public void KeyboardBlink_FullHeightForAMoment_DoesNotDropTheField()
     {
@@ -175,6 +223,45 @@ public class KeyboardFollowCanvasTests
                 Assert.InRange(Bottom(second), 44, keyboard - 14);
                 Assert.Equal(height - keyboard, scroll.AdaptToKeyboardSize, 1);
             }
+        }
+        finally
+        {
+            Keyboard(double.NaN);
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WindowShrinksForTheKeyboard_FocusedFieldIsBroughtIn(bool keyboardFirst)
+    {
+        // Android's AdjustResize: the window ends where the keyboard starts, nothing of the canvas is covered
+        var (host, scroll, _, second) = Form(auto: true);
+        using var _ = host;
+        try
+        {
+            second.IsFocused = true;
+            Settle(host);
+
+            if (keyboardFirst)
+            {
+                Keyboard(500);
+                Settle(host);
+            }
+
+            ((PageCanvas)host.Canvas).BottomOnScreen = 500;
+            host.Resize(400, 500);
+            Settle(host);
+            Keyboard(500);
+            Settle(host);
+
+            _out.WriteLine($"bottom {Bottom(second)}, covered {host.Canvas.KeyboardCovered}");
+            Assert.InRange(Bottom(second), 44, 486);
+            Assert.Equal(0, host.Canvas.KeyboardCovered, 1);
+
+            Keyboard(double.NaN);
+            Settle(host);
+            Assert.Null(scroll.AdaptToKeyboardFor);
         }
         finally
         {

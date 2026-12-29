@@ -16,7 +16,7 @@ internal sealed partial class Renderer3D
     internal static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
 }
 
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
 /// <summary>
 /// GL: the passes after the scene, as DrawnUI for Rust's render.rs. With bloom the scene is drawn into a half-float
 /// frame (light brighter than white kept), its bright parts blurred over a chain of smaller frames and added back, then
@@ -309,6 +309,32 @@ internal sealed unsafe partial class Renderer3D
         t.Post = null;
     }
 
+#if BROWSER
+    static readonly List<(uint Second, int Samples, int W, int H)> _drawable = [];
+#endif
+
+    /// <summary>
+    /// Whether the bound half-float frame can be drawn into. Browsers finish all earlier GPU work before they answer,
+    /// so there an answer also holds for later frames of its kind up to that size.
+    /// </summary>
+    static bool Drawable(uint second, int samples, int w, int h)
+    {
+#if BROWSER
+        foreach (var known in _drawable)
+            if (known.Second == second && known.Samples == samples && w <= known.W && h <= known.H)
+                return true;
+#endif
+
+        var yes = Gl.glCheckFramebufferStatus(FRAMEBUFFER) == FRAMEBUFFER_COMPLETE;
+
+#if BROWSER
+        if (yes)
+            _drawable.Add((second, samples, w, h));
+#endif
+
+        return yes;
+    }
+
     /// <summary>The bloom frames of this size (made or re-made here), null without bloom or where the GL cannot draw half floats.</summary>
     static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, bool shafts, int w, int h, bool readDepth = false)
     {
@@ -326,7 +352,7 @@ internal sealed unsafe partial class Renderer3D
         Gl.glBindRenderbuffer(RENDERBUFFER, depth);
         Gl.glRenderbufferStorage(RENDERBUFFER, DEPTH_COMPONENT24, w, h);
         Gl.glFramebufferRenderbuffer(FRAMEBUFFER, DEPTH_ATTACHMENT, RENDERBUFFER, depth);
-        var complete = Gl.glCheckFramebufferStatus(FRAMEBUFFER) == FRAMEBUFFER_COMPLETE;
+        var complete = Drawable(0, 1, w, h);
         var down = new List<Level>();
         // The chain starts at a quarter of the size: the bright pass's 4 reads cover 4 x 4.
         int sw = w / 2, sh = h / 2;

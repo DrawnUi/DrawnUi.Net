@@ -5,7 +5,7 @@ using DrawnUi.Infrastructure.Xaml;
 namespace DrawnUi.Draw;
 
 [ContentProperty("Shadows")]
-public class ChainDropShadowsEffect : BaseChainedEffect
+public partial class ChainDropShadowsEffect : BaseChainedEffect
 {
     #region PROPERTIES
 

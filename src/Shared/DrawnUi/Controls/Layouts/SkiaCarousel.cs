@@ -450,15 +450,15 @@ public class SkiaCarousel : SnappingLayout
                 progress = CurrentPosition.X;
             }
 
-            ScrollProgress = progress / progressMax;
+            ScrollProgress = progressMax == 0 ? 0 : progress / progressMax; // a single slide has no way to go
 
             if (ScrollProgress != LastScrollProgress)
             {
-                LastScrollProgress = ScrollProgress;
-
                 TransitionDirection = ScrollProgress > LastScrollProgress
                     ? LinearDirectionType.Forward
                     : LinearDirectionType.Backward;
+
+                LastScrollProgress = ScrollProgress;
                 OnScrollProgressChanged();
             }
 
@@ -509,7 +509,7 @@ public class SkiaCarousel : SnappingLayout
                 foreach (var cell in visibleElements)
                 {
                     var view = ChildrenFactory.GetViewForIndex(cell.ControlIndex);
-                    if (IsTemplated)
+                    if (IsTemplated && view != null)
                         cellsToRelease.Add(view);
 
                     //Debug.Write($"[Carousel] {Tag} obtained cell for index {cell.ControlIndex}, visible {cell.IsVisible}");
@@ -534,6 +534,16 @@ public class SkiaCarousel : SnappingLayout
                     if (cell.IsVisible) //but handle gestures only for visible views
                     {
                         drawn++;
+
+                        if (cell.ControlIndex == SelectedIndex && _slideShown != SelectedIndex)
+                        {
+                            _slideShown = SelectedIndex;
+                            if (_accessibilityTurn) // focus goes to the new slide in this frame, not a second later
+                            {
+                                _accessibilityTurn = false;
+                                Superview?.AccessibilityManager.ForceRebuildOnNextFrame();
+                            }
+                        }
 
                         //used by gestures etc..
                         cell.Drawn.Set(view.DrawingRect.Left, view.DrawingRect.Top, view.DrawingRect.Right,
@@ -581,7 +591,9 @@ public class SkiaCarousel : SnappingLayout
     private double _ScrollAmount;
 
     /// <summary>
-    /// Scroll amount from 0 to 1 of the current (SelectedIndex) slide. Another similar but different property would be ScrollProgress. This is not linear as SelectedIndex changes earlier than 0 or 1 are attained.
+    /// Horizontal carousels only: how far the selected slide is from its resting place, as a part of the carousel width minus SidesOffset.
+    /// 0 at rest, positive while the slide comes in from the right, negative while it comes in from the left; a full slide is 1 or -1 without SidesOffset.
+    /// To attach your own control to a carousel use ScrollProgress.
     /// </summary>
     public double ScrollAmount
     {
@@ -600,9 +612,8 @@ public class SkiaCarousel : SnappingLayout
     private double _ScrollProgress;
 
     /// <summary>
-    /// Scroll progress from 0 to (numberOfSlides-1).
-    /// This is not dependent of the SelectedIndex, just reflects visible progress. Useful to create custom controls attached to carousel.
-    /// Calculated as (for horizontal): CurrentPosition.X / SnapPoints.Last().X
+    /// Scroll position from 0 at the first slide to 1 at the last one, in horizontal and vertical carousels.
+    /// Follows what is on screen, not SelectedIndex. Useful for your own controls attached to a carousel, such as a page indicator.
     /// </summary>
     public double ScrollProgress
     {
@@ -938,7 +949,9 @@ public class SkiaCarousel : SnappingLayout
 
                     if (LinearSpeedMs > 0)
                     {
-                        var ratio = Math.Abs(end.X - start.X) / CellSize.Pixels.Width;
+                        var ratio = IsVertical
+                            ? Math.Abs(end.Y - start.Y) / CellSize.Units.Height
+                            : Math.Abs(end.X - start.X) / CellSize.Units.Width;
 
                         speed = ratio * LinearSpeedMs / 1000.0;
                     }
@@ -1219,6 +1232,10 @@ public class SkiaCarousel : SnappingLayout
         base.OnChildAdded(child);
 
         AdaptChildren();
+
+        // the new slide gets its place before the next frame is drawn
+        _viewportDirty = true;
+        Update();
     }
 
 
@@ -1227,12 +1244,6 @@ public class SkiaCarousel : SnappingLayout
     protected override void OnLayoutChanged()
     {
         base.OnLayoutChanged();
-
-        if (DynamicSize)
-        {
-            SetupViewport(); // it sizes itself to the selected slide: at once, never a frame drawn at the old size
-            return;
-        }
 
         // set up when the carousel draws, at its final size: a parent's measure pass can arrange it at a provisional size
         // first (a stack measuring at an unbounded width), and setting up the slides for that size moved the position
@@ -1256,16 +1267,10 @@ public class SkiaCarousel : SnappingLayout
                 Init();
             }
 
-            if (DynamicSize && SelectedIndex >= 0)
-            {
-                if (!ChildrenInitialized)
-                {
-                    InitializeChildren();
-                }
-
-                ApplyDynamicSize(SelectedIndex);
-            }
-            else if (!ChildrenInitialized || Width != _initializedSize.Width || Height != _initializedSize.Height
+            // DynamicSize: the height follows the selected slide, the places of the slides along the width stay
+            var heightCounts = !DynamicSize || IsVertical;
+            if (!ChildrenInitialized || Width != _initializedSize.Width
+                     || heightCounts && Height != _initializedSize.Height
                      || ChildrenFactory.GetChildrenCount() != ChildrenTotal)
             {
                 InitializeChildren();
@@ -1386,7 +1391,16 @@ public class SkiaCarousel : SnappingLayout
         // and an unconditional items-changed reset clobbered it back to 0 (opened the wrong/first image).
         if (SnapPoints.Any() && (SelectedIndex < 0 || SelectedIndex > snapPoints.Count - 1))
         {
-            SelectedIndex = 0;
+            // the first slide shows at once: a move to it would override the index the app sets in the first frames
+            _applyIndexInstant = SelectedIndex < 0;
+            try
+            {
+                SelectedIndex = 0;
+            }
+            finally
+            {
+                _applyIndexInstant = false;
+            }
         }
         else
         {
@@ -1594,7 +1608,7 @@ public class SkiaCarousel : SnappingLayout
     /// <summary>
     /// When specific dimension is adapting to children size, will use max child dimension if False,
     /// otherwise will change size when children with different dimension size are selected. Default is false.
-    /// If true, requires MeasureAllItems to be set to all items.
+    /// For slides from ItemsSource, height only: leave HeightRequest unset, the carousel is as tall as the selected slide.
     /// </summary>
     public bool DynamicSize
     {
@@ -1635,40 +1649,47 @@ public class SkiaCarousel : SnappingLayout
     }
 
 
+    private int _measuredSlide = -1; // DynamicSize: the slide the carousel was measured by
+
+    private bool SizedBySelectedSlide => DynamicSize && IsTemplated && NeedAutoHeight;
+
+    /// <summary>
+    /// With <see cref="DynamicSize"/> and no height set, asks for a new measure when slide <paramref name="index"/> is not
+    /// the one the carousel is sized by.
+    /// </summary>
     protected virtual void ApplyDynamicSize(int index)
     {
-        if (ChildrenFactory.TemplatesAvailable)
-        {
-            var cell = ChildrenFactory.GetViewForIndex(index);
-            if (cell != null && !cell.NeedMeasure)
-            {
-                if (this.NeedAutoHeight)
-                {
-                    {
-                        var height = cell.MeasuredSize.Units.Height;
-                        if (height >= 0)
-                        {
-                            //Trace.WriteLine($"[DH] {height:0.0}");
-                            this.ViewportHeightLimit = height;
-                        }
-                    }
-                }
+        if (SizedBySelectedSlide && index != _measuredSlide)
+            InvalidateMeasure();
+    }
 
-                if (this.NeedAutoWidth)
+    /// <inheritdoc/>
+    public override ScaledSize MeasureAbsolute(SKRect rectForChildrenPixels, float scale)
+    {
+        var index = SelectedIndex;
+        if (SizedBySelectedSlide && index >= 0 && index < ChildrenFactory.GetChildrenCount())
+        {
+            // the selected slide itself: the views alive now are those on screen, any of the slides or none
+            var slide = ChildrenFactory.GetViewForIndex(index);
+            if (slide != null)
+            {
+                try
                 {
-                    {
-                        var width = cell.MeasuredSize.Units.Width;
-                        if (width >= 0)
-                        {
-                            //this.ViewportWidthLimit = width;
-                        }
-                    }
+                    var measured = MeasureChild(slide, rectForChildrenPixels.Width, rectForChildrenPixels.Height, scale);
+                    _measuredSlide = index;
+                    var width = NeedAutoWidth || !float.IsFinite(rectForChildrenPixels.Width)
+                        ? measured.Pixels.Width
+                        : rectForChildrenPixels.Width;
+                    return ScaledSize.FromPixels(width, measured.Pixels.Height, scale);
+                }
+                finally
+                {
+                    ChildrenFactory.ReleaseViewInUseForIndex(index, slide);
                 }
             }
-
-            if (IsTemplated)
-                ChildrenFactory.ReleaseViewInUseForIndex(cell.ContextIndex, cell);
         }
+
+        return base.MeasureAbsolute(rectForChildrenPixels, scale);
     }
 
     /// <summary>
@@ -1773,6 +1794,53 @@ public class SkiaCarousel : SnappingLayout
         }
     }
 
+    #region ACCESSIBILITY
+
+    // the selected slide, once it came on screen: until then keyboard and screen readers keep the one before
+    private int _slideShown = -1;
+
+    private bool _accessibilityTurn;
+
+    /// <summary>
+    /// Whether keyboard and screen readers stop inside this slide: only inside the current one. The neighbours that peek in
+    /// at the sides are reached by turning the carousel, so Tab always leaves it, also when it is looped.
+    /// </summary>
+    internal bool IsCurrentSlide(SkiaControl slide) =>
+        _slideShown < 0 || (IsTemplated ? slide.ContextIndex : Views.IndexOf(slide)) == _slideShown;
+
+    /// <summary>
+    /// The arrow keys along the carousel (Left / Right, Up / Down when <see cref="IsVertical"/>) turn it by one slide while
+    /// keyboard focus is inside it and the control in focus does not use them. Never with RespondsToGestures = false.
+    /// </summary>
+    public override bool OnAccessibilityKey(InputKey key) =>
+        key == (IsVertical ? InputKey.ArrowDown : InputKey.ArrowRight) ? AccessibilityPage(IsVertical, true, false)
+        : key == (IsVertical ? InputKey.ArrowUp : InputKey.ArrowLeft) && AccessibilityPage(IsVertical, false, false);
+
+    /// <summary>
+    /// Turns the carousel by one slide for the keyboard or a screen reader. False when it cannot turn that way;
+    /// <paramref name="probe"/> only answers that.
+    /// </summary>
+    internal bool AccessibilityPage(bool vertical, bool forward, bool probe)
+    {
+        if (vertical != IsVertical || MaxIndex < 1 || !IsLooped && (forward ? IsAtEnd : IsAtStart)
+            || !CanReceiveGesture(TouchActionResult.Panning))
+            return false;
+
+        if (!probe)
+        {
+            _accessibilityTurn = true;
+            if (forward)
+                GoNext();
+            else
+                GoPrev();
+            Update();
+        }
+
+        return true;
+    }
+
+    #endregion
+
     public virtual bool IsAtStart
     {
         get { return SelectedIndex == 0; }
@@ -1797,6 +1865,8 @@ public class SkiaCarousel : SnappingLayout
             OnPropertyChanged(nameof(IsAtEnd));
         });
 
+        ApplyDynamicSize(index);
+
         if (!LayoutReady || _isSnapping != null)
             return;
 
@@ -1809,11 +1879,6 @@ public class SkiaCarousel : SnappingLayout
         {
             ApplyIndex(_applyIndexInstant);
         }
-
-        if (DynamicSize && SelectedIndex >= 0)
-        {
-            ApplyDynamicSize(SelectedIndex);
-        }
     }
 
 
@@ -1824,9 +1889,8 @@ public class SkiaCarousel : SnappingLayout
         0.0);
 
     /// <summary>
-    /// How long would a whole auto-sliding take, if `Bounces` is `False`.
-    /// If set (>0) will be used for automatic scrolls instead of using manual velocity.
-    /// For bouncing carousel
+    /// Milliseconds a whole slide takes to come when `Bounces` is `False`, the same on every screen density; a part of a
+    /// slide takes its share. 0 (default): the time follows the velocity. Not used when `Bounces` is `True`.
     /// </summary>
     public double LinearSpeedMs
     {
@@ -1947,7 +2011,7 @@ public class SkiaCarousel : SnappingLayout
 
     protected VelocityAccumulator VelocityAccumulator { get; } = new();
 
-    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
     protected override bool ReceivesHoverByDefault => true;
 
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
@@ -1961,6 +2025,18 @@ public class SkiaCarousel : SnappingLayout
             IsUserFocused = false;
 
         return consumed;
+    }
+
+    /// <summary>
+    /// A slow finger never moves 2 points in one event, so its drag starts here: 8 points from where it went down, at
+    /// least twice as far along the carousel as across. A scroll around keeps a drag that goes its way.
+    /// </summary>
+    private bool IsSlowDragAlong(PointF total)
+    {
+        var along = Math.Abs(IsVertical ? total.Y : total.X);
+        var across = Math.Abs(IsVertical ? total.X : total.Y);
+
+        return along >= RenderingScale * 8 && along >= across * 2;
     }
 
     private ISkiaGestureListener ProcessCarouselGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)
@@ -2019,8 +2095,6 @@ public class SkiaCarousel : SnappingLayout
             // we will re-snap on Up.
             _snapIfNoPanOnUp = _isSnapping != null || InTransition;
 
-            // a swipe that catches a snap in flight starts from the slide that snap was going to
-            _gestureHome = _snapIfNoPanOnUp && SnapPoints.Contains(CurrentSnap) ? CurrentSnap : FindNearestAnchor(CurrentPosition);
 
             AnimatorRange.Stop();
             VectorAnimatorSpring?.Stop();
@@ -2030,6 +2104,10 @@ public class SkiaCarousel : SnappingLayout
             _isSnapping = null;
 
             FixPosition();
+
+            // a swipe that catches a snap in flight starts from the slide that snap was going to; read after FixPosition,
+            // which moves a looped wrap in progress to the other end of the strip
+            _gestureHome = _snapIfNoPanOnUp && SnapPoints.Contains(CurrentSnap) ? CurrentSnap : FindNearestAnchor(CurrentPosition);
 
             _panningOffset = CurrentPosition;
             _panningStartOffset = CurrentPosition;
@@ -2056,7 +2134,9 @@ public class SkiaCarousel : SnappingLayout
                     //first pan
                     var movex = Math.Abs(args.Event.Distance.Delta.X);
                     var movey = Math.Abs(args.Event.Distance.Delta.Y);
-                    if (movex < RenderingScale * 2 || movey > movex)
+                    var along = IsVertical ? movey : movex;
+                    var across = IsVertical ? movex : movey;
+                    if ((along < RenderingScale * 2 || across > along) && !IsSlowDragAlong(args.Event.Distance.Total))
                     {
                         //IgnoreWrongDirection
                         wrongDirection = true;

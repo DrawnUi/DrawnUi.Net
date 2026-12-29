@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- Back reaches the canvas on Android 16 and newer too -->
+	<application android:enableOnBackInvokedCallback="false" />
+	<uses-permission android:name="android.permission.INTERNET" />
+</manifest>

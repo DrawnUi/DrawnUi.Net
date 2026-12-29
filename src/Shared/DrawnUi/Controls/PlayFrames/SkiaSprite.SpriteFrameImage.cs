@@ -189,7 +189,14 @@ namespace DrawnUi.Controls
 
                 if (source.Bitmap != null)
                 {
-                    ctx.Context.Canvas.DrawBitmap(source.Bitmap, srcRect, display, activePaint);
+                    if (RescalingQuality != FilterQuality.None)
+                    {
+                        ctx.Context.Canvas.DrawBitmap(source.Bitmap, srcRect, display, SkiaSamplingOptions.GetSamplingOptions(RescalingQuality, false), activePaint);
+                    }
+                    else
+                    {
+                        ctx.Context.Canvas.DrawBitmap(source.Bitmap, srcRect, display, activePaint);
+                    }
                 }
                 else if (source.Image != null)
                 {

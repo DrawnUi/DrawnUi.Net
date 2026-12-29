@@ -2,7 +2,7 @@ namespace DrawnUi.Draw;
 
 public partial class Super
 {
-#if ANDROID
+#if ANDROID || DRAWNUI_ANDROID
     static Android.Views.View _keyboardDecor;
 
     /// <summary>
@@ -39,7 +39,7 @@ public partial class Super
     }
 #endif
 
-#if IOS
+#if IOS || DRAWNUI_IOS
     static Foundation.NSObject _keyboardFrameObserver, _keyboardHideObserver;
 
     /// <summary>

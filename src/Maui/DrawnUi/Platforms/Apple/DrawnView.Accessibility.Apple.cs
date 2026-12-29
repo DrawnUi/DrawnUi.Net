@@ -19,9 +19,13 @@ namespace DrawnUi.Views
 
         private UIView _a11yView;
         private Dictionary<int, DrawnUiAccessibilityElement> _a11yElements = new();
+        private int[] _a11yOrder = []; // node ids as VoiceOver has them
+        private bool _a11yLayoutChanged; // VoiceOver was not told yet
         private NSObject _a11yStatusObserver;
         private System.Threading.Timer _a11yRefresh;
         private volatile bool _a11yOn;
+
+#if !DRAWNUI_IOS // there the hosting view wires itself: DrawnView.iOS.cs, AttachHost
 
         partial void OnCanvasViewChangedPlatform()
         {
@@ -52,6 +56,8 @@ namespace DrawnUi.Views
 
             canvasView.HandlerChanged += OnHandlerChanged;
         }
+
+#endif
 
         private void WireAccessibility(UIView view)
         {
@@ -89,6 +95,8 @@ namespace DrawnUi.Views
             foreach (var element in _a11yElements.Values)
                 element.Node = null;
             _a11yElements = new();
+            _a11yOrder = [];
+            _a11yLayoutChanged = false;
             // an empty array, never null: the binding's SetValueForKey throws ArgumentNullException for a null value,
             // which crashed every canvas teardown (GitHub #361)
             if (view != null && view.Handle != IntPtr.Zero)
@@ -99,32 +107,45 @@ namespace DrawnUi.Views
         private void OnA11yStatusChanged()
         {
             _a11yOn = OperatingSystem.IsMacCatalyst() || UIAccessibility.IsVoiceOverRunning || UIAccessibility.IsSwitchControlRunning;
-            if (_a11yOn)
-                UpdateA11yElements();
+            if (!_a11yOn)
+                return;
+
+            // nobody refreshed the snapshot while no reader ran: it may still be from the middle of a page transition
+            AccessibilityManager.RefreshIfStale(RenderingScale);
+            UpdateA11yElements();
         }
 
         /// <summary>
         /// UI thread: the elements follow the snapshot. An element keeps its node id across rebuilds, so VoiceOver keeps its
         /// place; an element whose node left gets no node and does nothing if VoiceOver still holds it.
+        /// Returns false when the same elements stand in the same order and only their places or texts changed.
         /// </summary>
-        private void UpdateA11yElements()
+        private bool UpdateA11yElements()
         {
             var view = _a11yView;
             if (view == null)
-                return;
+                return false;
 
-            var snapshot = AccessibilityManager.Snapshot;
+            // VoiceOver looks for something to say on an element without a name and scrolls its list on and on for it
+            var snapshot = Array.FindAll(AccessibilityManager.Snapshot, n => !SkiaAccessibilityManager.IsSilentGroup(n));
             var next = new Dictionary<int, DrawnUiAccessibilityElement>(snapshot.Length);
             var list = new NSObject[snapshot.Length];
+            var changed = snapshot.Length != _a11yOrder.Length;
+            var order = new int[snapshot.Length];
             for (var i = 0; i < snapshot.Length; i++)
             {
                 var node = snapshot[i];
                 if (!_a11yElements.TryGetValue(node.Id, out var element))
                     element = new DrawnUiAccessibilityElement(view, AccessibilityManager);
-                element.Update(node);
+                element.Update(node, view.Bounds);
                 next[node.Id] = element;
                 list[i] = element;
+                order[i] = node.Id;
+                changed = changed || _a11yOrder[i] != node.Id;
             }
+
+            if (!changed)
+                return false;
 
             foreach (var (id, element) in _a11yElements)
             {
@@ -133,7 +154,9 @@ namespace DrawnUi.Views
             }
 
             _a11yElements = next;
+            _a11yOrder = order;
             view.SetValueForKey(NSArray.FromNSObjects(list), AccessibilityElementsKey);
+            return true;
         }
 
         // rendering thread: VoiceOver learns the new nodes on the UI thread
@@ -146,7 +169,19 @@ namespace DrawnUi.Views
             {
                 if (_a11yView == null)
                     return;
-                UpdateA11yElements();
+                _a11yLayoutChanged |= UpdateA11yElements();
+                DrawnUiAccessibilityElement on = null;
+                if (AccessibilityManager.ReaderNode is { } reader)
+                    _a11yElements.TryGetValue(reader.AccessibilityId, out on);
+
+                // iOS answers LayoutChanged up to a second later and sends VoiceOver to the first element if the one it is
+                // on has no place on the screen then. So it is told only when elements came, left or moved in the order,
+                // never after a mere scroll, and not while its element is still being scrolled in: the snapshot after
+                // that scroll tells it.
+                if (!_a11yLayoutChanged || on is { Node.Rect.IsEmpty: true })
+                    return;
+
+                _a11yLayoutChanged = false;
                 UIAccessibility.PostNotification(UIAccessibilityPostNotification.LayoutChanged, null);
             });
         }
@@ -219,11 +254,45 @@ namespace DrawnUi.Views
 
         private ISkiaAccessibilityNode Source => Node?.Source;
 
-        public void Update(AccessibilityNode node)
+        // VoiceOver has just moved here and the scroll that brings the element in is running: until then a snapshot has
+        // it somewhere on the way, and the ring would be drawn there
+        private long _placedUntil;
+        private const int ScrollInMs = 600;
+
+        // iOS draws the VoiceOver ring once, at the frame the element has on focus: give it the place the scroll will bring it to
+        private void PlaceAfterScroll(SkiaControl control)
+        {
+            var parent = control.Parent;
+            while (parent is SkiaControl p and not SkiaScroll)
+                parent = p.Parent;
+            var r = control.GetAccessibilityPixelRect();
+            if (parent is not SkiaScroll scroll || r.IsEmpty)
+                return;
+
+            var (dx, dy) = scroll.RevealBy(r, margin: SkiaAccessibilityManager.ReachMargin);
+            if (dx == 0 && dy == 0)
+                return;
+
+            var scale = scroll.RenderingScale;
+            AccessibilityFrameInContainerSpace = new CGRect(r.Left / scale + dx, r.Top / scale + dy, r.Width / scale, r.Height / scale);
+            _placedUntil = Environment.TickCount64 + ScrollInMs;
+        }
+
+        public void Update(AccessibilityNode node, CGRect canvas)
         {
             Node = node;
             var r = node.Rect; // units = points
-            AccessibilityFrameInContainerSpace = new CGRect(r.Left, r.Top, r.Width, r.Height);
+            if (r.IsEmpty)
+            {
+                // scrolled out of view: VoiceOver steps over an element without a size, and scrolls toward its place. It
+                // waits just outside the canvas, where no finger finds it, on the side the scroll brings it in from.
+                var side = _manager.OffscreenSide(node.Source);
+                AccessibilityFrameInContainerSpace = new CGRect(side.X * (canvas.Width + 8), side.Y * (canvas.Height + 8), canvas.Width, canvas.Height);
+            }
+            else if (Environment.TickCount64 >= _placedUntil)
+            {
+                AccessibilityFrameInContainerSpace = new CGRect(r.Left, r.Top, r.Width, r.Height);
+            }
             AccessibilityHint = string.IsNullOrEmpty(node.Hint) ? null : node.Hint;
             AccessibilityTraits = Traits(node);
         }
@@ -250,6 +319,10 @@ namespace DrawnUi.Views
                 var node = Node;
                 if (node == null)
                     return null;
+
+                var typed = node.Source?.GetAccessibilityText() ?? node.Text; // a text field
+                if (!string.IsNullOrEmpty(typed))
+                    return typed;
 
                 var pressed = node.Source?.AccessibilityIsPressed ?? node.IsPressed;
                 if (pressed.HasValue)
@@ -313,7 +386,9 @@ namespace DrawnUi.Views
             if (source == null)
                 return;
             _manager.NotifyReaderFocused(source);
-            SkiaAccessibilityManager.ScrollIntoView(source);
+            if (source is SkiaControl control)
+                PlaceAfterScroll(control);
+            SkiaAccessibilityManager.ScrollIntoReach(source);
         }
 
         public override void AccessibilityElementDidLoseFocus()

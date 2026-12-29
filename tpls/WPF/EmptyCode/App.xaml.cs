@@ -20,6 +20,10 @@ public partial class App : System.Windows.Application
             })
             .Build();
 
+        // The keyboard and screen readers reach every button and read every label.
+        SkiaButton.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleButton;
+        SkiaLabel.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleText;
+
         new MainWindow().Show();
     }
 }

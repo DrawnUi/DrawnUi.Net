@@ -410,7 +410,14 @@ public partial class SkiaControl
         typeof(bool),
         typeof(SkiaControl),
         false,
-        propertyChanged: NeedDraw);
+        propertyChanged: (b, o, n) => { if (b is SkiaControl c) c.OnAutoCacheChanged(); NeedDraw(b, o, n); });
+
+    /// <summary>
+    /// <see cref="AutoCache"/> was switched: a control that manages its own cache gives back the app's one when it goes off.
+    /// </summary>
+    protected virtual void OnAutoCacheChanged()
+    {
+    }
 
     /// <summary>
     /// Control will be responsible for controlling cache instead of using UseCache property.

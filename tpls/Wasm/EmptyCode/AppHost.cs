@@ -1,6 +1,9 @@
 using System.Reflection;
 using System.Runtime.InteropServices.JavaScript;
+using System.Runtime.Versioning;
 using System.Text.Json;
+
+[assembly: SupportedOSPlatform("browser")]
 
 namespace EmptyCode;
 

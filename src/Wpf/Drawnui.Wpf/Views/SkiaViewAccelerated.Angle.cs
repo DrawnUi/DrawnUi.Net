@@ -40,7 +40,7 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 	private int _width;
 	private int _height;
 	private long _lastFrameNanos;
-	private bool _failed;
+	private (int Width, int Height)? _failedSize;
 
 	/// <summary>Creates the view. GPU objects are created on the first frame that has a size.</summary>
 	public SkiaViewAccelerated()
@@ -72,6 +72,12 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 	/// <summary>True once at least one frame has been painted.</summary>
 	public bool HasDrawn { get; private set; }
 
+	/// <summary>
+	/// The GPU could not draw at the present size (taller than its texture limit, device lost): the host draws in
+	/// software. Tried again when the size changes or the device comes back.
+	/// </summary>
+	internal bool HasFailed => _failedSize != null && _failedSize == PixelSize;
+
 	/// <summary>Timestamp of the frame being drawn, in nanoseconds.</summary>
 	public long FrameTime { get; private set; }
 
@@ -85,15 +91,15 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 	/// </summary>
 	public bool Update(long nanos = 0)
 	{
-		if (_failed || OnDraw == null || !Super.EnableRendering || !_image.IsFrontBufferAvailable)
-			return false;
-
-		if (!EnsureSurface())
+		if (HasFailed || OnDraw == null || !Super.EnableRendering || !_image.IsFrontBufferAvailable)
 			return false;
 
 		IsDrawing = true;
 		try
 		{
+			if (!EnsureSurface())
+				return false;
+
 			// The D3DImage protocol: lock, draw into the back buffer, mark it dirty, unlock. WPF's render
 			// thread copies the texture only outside the lock, so it never picks up a half-drawn frame;
 			// drawing outside the lock let a copy overlap the next frame's GL writes and showed as
@@ -127,7 +133,9 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 		catch (Exception e)
 		{
 			Super.Log(e);
-			_failed = true;
+			_failedSize = PixelSize;
+			ReleaseGpu();
+			InvalidateVisual();
 			return false;
 		}
 		finally
@@ -150,11 +158,18 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 		FrameTime = nanoseconds;
 	}
 
+	private (int Width, int Height) PixelSize
+	{
+		get
+		{
+			var dpi = VisualTreeHelper.GetDpi(this);
+			return ((int)Math.Ceiling(ActualWidth * dpi.DpiScaleX), (int)Math.Ceiling(ActualHeight * dpi.DpiScaleY));
+		}
+	}
+
 	private bool EnsureSurface()
 	{
-		var dpi = VisualTreeHelper.GetDpi(this);
-		var width = (int)Math.Ceiling(ActualWidth * dpi.DpiScaleX);
-		var height = (int)Math.Ceiling(ActualHeight * dpi.DpiScaleY);
+		var (width, height) = PixelSize;
 
 		if (width <= 0 || height <= 0)
 			return false;
@@ -241,6 +256,7 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 		if ((bool)e.NewValue)
 		{
 			// Device came back: everything GPU-side is stale, including Skia's caches.
+			_failedSize = null;
 			ReleaseSurface();
 			Super.NeedGlobalUpdate();
 		}
@@ -255,15 +271,23 @@ public partial class SkiaViewAccelerated : FrameworkElement, ISkiaDrawable
 			drawingContext.DrawImage(_image, new WpfRect(0, 0, ActualWidth, ActualHeight));
 	}
 
+	/// <summary>Before the canvas releases its GPU caches: they are deleted in the context current at that moment.</summary>
+	internal void MakeCurrentForRelease() => _gl?.MakeCurrentForRelease();
+
 	/// <summary>Releases surface, Skia context, EGL context and Direct3D objects.</summary>
 	public void Dispose()
 	{
 		_image.IsFrontBufferAvailableChanged -= OnFrontBufferAvailableChanged;
+		ReleaseGpu();
+	}
+
+	private void ReleaseGpu()
+	{
 		ReleaseSurface();
 
 		if (GRContext != null)
 		{
-			_gl?.MakeCurrent();
+			_gl?.MakeCurrentForRelease();
 			GRContext.AbandonContext(false);
 			GRContext.Dispose();
 			GRContext = null;

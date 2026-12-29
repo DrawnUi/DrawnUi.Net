@@ -222,7 +222,7 @@ public partial class TextSpan : Element //we subclassed Element only to be able 
 
         if (propertyName.IsEither(nameof(Text), nameof(AutoFindFont)))
         {
-            _fontAutoSet = false;
+            ResetFoundFont();
         }
     }
 

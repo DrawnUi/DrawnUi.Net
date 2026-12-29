@@ -1,9 +1,8 @@
-﻿using System.Collections;
+using System.Collections;
 using System.ComponentModel;
 using System.Linq;
 using System.Linq.Expressions;
 using DrawnUi.Controls;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace DrawnUi.Draw
 {
@@ -1385,10 +1384,30 @@ namespace DrawnUi.Draw
             where T : SkiaControl
             where TSource : INotifyPropertyChanged
         {
+            // One subscription at a time: a recycled cell listens to the item it shows now, not to the earlier ones
+            TSource observed = default;
+            PropertyChangedEventHandler observedHandler = null;
+
+            void Unsubscribe()
+            {
+                if (observedHandler == null)
+                    return;
+
+                observed.PropertyChanged -= observedHandler;
+                observedHandler = null;
+                observed = default;
+            }
+
             // Local method to handle subscription and initial call
             void SubscribeToViewModel(TSource tvm)
             {
-                Observe(control, tvm, (me, prop) => { InvokeCallback(me, tvm, prop); });
+                Unsubscribe();
+
+                observed = tvm;
+                observedHandler = (sender, args) => InvokeCallback(control, tvm, args.PropertyName);
+                tvm.PropertyChanged += observedHandler;
+
+                InvokeCallback(control, tvm, nameof(SkiaControl.BindingContext));
             }
 
             // Local method to safely invoke the callback
@@ -1425,8 +1444,12 @@ namespace DrawnUi.Draw
                 {
                     // Set up the actual subscription
                     SubscribeToViewModel(tvm);
+                    return;
                 }
-                else if (control.BindingContext != null && debugTypeMismatch)
+
+                Unsubscribe();
+
+                if (control.BindingContext != null && debugTypeMismatch)
                 {
                     // BindingContext changed but is still the wrong type - log a warning
                     Trace.WriteLine(
@@ -1439,6 +1462,7 @@ namespace DrawnUi.Draw
             control.ExecuteUponDisposal[subscriptionKey] = () =>
             {
                 control.ApplyingBindingContext -= ControlOnApplyingBindingContext;
+                Unsubscribe();
             };
 
             return control;
@@ -1668,6 +1692,38 @@ namespace DrawnUi.Draw
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Runs <paramref name="action"/> on the last of <paramref name="numberOfTaps"/> quick taps (2 = double tap),
+        /// then counting starts over. The taps must land close together, in a recycled cell on the same item. A usual
+        /// <c>OnTapped</c> on the same control still runs on every tap.
+        /// </summary>
+        /// <param name="view">The control</param>
+        /// <param name="numberOfTaps">How many taps, 1 or more</param>
+        /// <param name="action">What to run</param>
+        /// <param name="maxGapMs">Longest pause between two taps in milliseconds, by default
+        /// <c>TouchEffect.MultiTapGapMsDefault</c> (350)</param>
+        /// <example><code>photo.OnTapped(2, me => ToggleZoom())</code></example>
+        public static T OnTapped<T>(this T view, int numberOfTaps, Action<T> action, int maxGapMs = -1)
+            where T : SkiaControl
+        {
+            return view.OnTapped(numberOfTaps, (me, args) => action?.Invoke(me), maxGapMs);
+        }
+
+        /// <inheritdoc cref="OnTapped{T}(T, int, Action{T}, int)"/>
+        public static T OnTapped<T>(this T view, int numberOfTaps, Action<T, ControlTappedEventArgs> action,
+            int maxGapMs = -1) where T : SkiaControl
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(numberOfTaps, 1);
+
+            var taps = new MultiTapCounter();
+
+            return view.OnTapped((me, args) =>
+            {
+                if (taps.Add(me, args.Parameters, numberOfTaps, maxGapMs))
+                    action?.Invoke(me, args);
+            });
         }
 
         public static T OnTapped<T>(this T view, Action<T, ControlTappedEventArgs> action) where T : SkiaControl

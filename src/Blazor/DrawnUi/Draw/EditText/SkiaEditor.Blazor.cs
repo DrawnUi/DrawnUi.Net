@@ -71,8 +71,8 @@ public partial class SkiaEditor : SkiaShape, ISkiaGestureListener
             return;
 
         var shift = KeyboardManager.IsShiftPressed;
-        var ctrl = KeyboardManager.IsControlPressed;
         var alt = KeyboardManager.IsAltPressed;
+        var ctrl = !alt && KeyboardManager.IsControlPressed; // AltGr comes as Ctrl + Alt and types letters
 
         switch (key)
         {

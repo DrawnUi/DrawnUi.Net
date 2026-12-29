@@ -102,7 +102,7 @@ public sealed partial class IslesPage
                 new(1.33f,1.21f,2.23f),new(0,-9.8f,0),.61f,.023f,.073f,
                 new(.81f,.96f,1,.71f),Seed:(uint)(32+side)),boat);
         sprayLeft=Spray(-1);sprayRight=Spray(1);
-        rain=w.AddRain(RainCenter,new Rain3D(Count:8200,HalfWidth:21,HalfDepth:24,
+        rain=w.AddRain(RainCenter,new Rain3D(Count:Phone?2700:8200,HalfWidth:21,HalfDepth:24,
             Wind:new(2.2f,.48f),FallSpeed:12.8f,Shutter:.017f,Width:.014f,RippleRadius:.17f,
             Color:new(.81f,.9f,1,.48f)));
     }
@@ -123,7 +123,7 @@ public sealed partial class IslesPage
             lastLight=mode*Weather.Length+weather;
             w.SetLighting(sun,color*(2.1f*direct*light),new V(.33f,.425f,.55f)*ambient,
                 new V(.11f,.16f,.2f)*ambient,new V(.17f,.64f,.93f)*ambient,1024,42,new(0,0,-10),
-                fog?.0036f:storm?.013f:.0028f,.104f);
+                fog?(Phone?.016f:.0036f):storm?.013f:.0028f,.104f);
             V haze=fog?new(.41f,.5f,.57f):storm?new(.25f,.33f,.4f):new(.34f,.46f,.62f);
             w.SetEnvironmentLight(ambient,haze*(.35f*ambient+.65f*Sqrt(ambient)),color*(.59f*direct*light));
             for(int i=0;i<TrailCount;i++)w.SetTint(wake+i,new Vector4(1,1,1,.23f+.77f*ambient));
@@ -134,7 +134,7 @@ public sealed partial class IslesPage
         V mist=mode switch{
             1=>new(.54f,.39f,.29f),5=>new(.54f,.42f,.4f),
             2=>new(.039f,.072f,.13f),3=>new(.013f,.029f,.058f),_=>new(.38f,.51f,.59f)};
-        w.SetVolumetricFog(fog?new VolumetricFog3D(
+        w.SetVolumetricFog(fog&&!Phone?new VolumetricFog3D(
             Density:.036f,BaseHeight:.42f,HeightFalloff:.39f,Start:6,Color:mist,
             SunColor:color*(light*.36f),Offset:new(0,0,-distance),Wind:new(1.65f,0,.32f),
             Scale:19,Variation:.94f,Distance:135,Steps:16,Divisor:2,LightScatter:.83f):null);
@@ -142,9 +142,12 @@ public sealed partial class IslesPage
         float foamAlpha=Math.Clamp((speed-2)/12,.03f,1)*(.22f+.78f*ambient);
         w.SetParticleState(sprayLeft,new(-1.08f,.04f,1.4f),time,foamAlpha);
         w.SetParticleState(sprayRight,new(1.08f,.04f,1.4f),time,foamAlpha);
-        w.SetPostProcessing(new PostProcessing3D(Bloom:bloom?(light<.3f?.67f:.23f):0,
+        float contrast=grade?(light<.3f?.963f:1.05f):1,saturation=grade?(storm?.52f:fog?.68f:1.1f):1;
+        // Phones color the materials while they draw. The finishing pass runs only for bloom and focus.
+        if(Phone)w.SetColorLook(new(exposure,contrast,saturation));
+        w.SetPostProcessing(Phone&&!bloom&&!focus?null:new PostProcessing3D(Bloom:bloom?(light<.3f?.67f:.23f):0,
             Threshold:light<.3f?.62f:.86f,FocusDistance:camera switch{2=>14,3=>26,_=>9},
             FocusRange:camera==3?12:4,BlurPixels:focus?5:0,Exposure:exposure,
-            Contrast:grade?(light<.3f?.963f:1.05f):1,Saturation:grade?(storm?.52f:fog?.68f:1.1f):1));
+            Contrast:contrast,Saturation:saturation));
     }
 }

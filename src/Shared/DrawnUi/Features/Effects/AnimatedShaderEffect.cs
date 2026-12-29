@@ -22,6 +22,9 @@ public class AnimatedShaderEffect : SkiaShaderEffect
         Completed?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>
+    /// Raised once for each run: when it reaches the end, or when Stop(), Dispose() or a new Play() cuts it short.
+    /// </summary>
     public event EventHandler Completed;
 
     /// <summary>
@@ -84,7 +87,7 @@ public class AnimatedShaderEffect : SkiaShaderEffect
     }
 
     /// <summary>
-    /// Stops the animation without firing Completed.
+    /// Stops the animation. Raises Completed if it was running, so unsubscribe first to stop without the handler.
     /// </summary>
     public virtual void Stop()
     {

@@ -68,6 +68,9 @@ public sealed partial class IslesPage : DrawnGame
 
         HorizontalOptions=VerticalOptions=LayoutOptions.Fill;
 
+        if (Phone)
+            SetPhoneQuality();
+
         view.Build=Build;
 
         view.Frame=RenderPose;

@@ -69,7 +69,71 @@ public class AnimatedFramesTimingTests
         return (host.FrameTimeNanos - start) / 1_000_000.0;
     }
 
-    private sealed class TestGif : GifAnimation
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(5, 5)]
+    [InlineData(-1, 7)]
+    public void Played_once_ends_on_DefaultFrame(int defaultFrame, int shown)
+    {
+        using var sheet = CreateSheet(4, 2);
+        var sprite = Sprite(4, 2, 10);
+        sprite.DefaultFrame = defaultFrame;
+        using var host = Host(sprite);
+        sprite.SetSpriteSheet(sheet, false);
+        host.RenderFrame(0);
+        PlayOnceMs(host, sprite);
+        Assert.Equal(shown, ShownFrame(host));
+
+        var gif = new SkiaGif { AutoPlay = false, DefaultFrame = defaultFrame, WidthRequest = 40, HeightRequest = 40 };
+        using var gifHost = Host(gif);
+        gif.SetAnimation(new TestGif(50, 50, 50, 50, 50, 50, 50, 50), false);
+        gifHost.RenderFrame(0);
+        PlayOnceMs(gifHost, gif);
+        Assert.Same(((TestGif)gif.Animation).FrameAt(shown), gif.Animation.Frame);
+        for (var i = 0; i < 100 && ShownFrame(gifHost) != shown; i++) // SkiaGif is ImageDoubleBuffered: a worker thread draws it
+            Thread.Sleep(10);
+        Assert.Equal(shown, ShownFrame(gifHost));
+    }
+
+    [Fact]
+    public void Stop_keeps_the_frame_it_stopped_at()
+    {
+        using var sheet = CreateSheet(4, 2);
+        var sprite = Sprite(4, 2, 10);
+        sprite.DefaultFrame = -1;
+        using var host = Host(sprite);
+        sprite.SetSpriteSheet(sheet, false);
+        host.RenderFrame(0);
+        sprite.Start();
+        host.RenderFrame(10);
+        for (var i = 0; i < 25; i++)
+            host.RenderFrame(10);
+        sprite.Stop();
+        Assert.Equal(2, ShownFrame(host));
+    }
+
+    [Theory]
+    [InlineData(FilterQuality.None, false)]
+    [InlineData(FilterQuality.Medium, true)]
+    public void Enlarged_sprite_follows_RescalingQuality(FilterQuality quality, bool smooth)
+    {
+        using var sheet = new SKBitmap(4, 4);
+        for (var x = 0; x < 4; x++)
+            for (var y = 0; y < 4; y++)
+                sheet.SetPixel(x, y, (x + y) % 2 == 0 ? SKColors.White : SKColors.Black);
+        var sprite = Sprite(1, 1, 10);
+        sprite.Display.RescalingQuality = quality;
+        using var host = Host(sprite);
+        sprite.SetSpriteSheet(sheet, false);
+        host.AdvanceFrames(3);
+
+        using var image = host.Snapshot();
+        using var bitmap = SKBitmap.FromImage(image);
+        var grays = bitmap.Pixels.Count(p => p.Red is > 30 and < 225);
+        Assert.True(smooth ? grays > 200 : grays == 0, $"{grays} gray pixels");
+    }
+
+    internal sealed class TestGif : GifAnimation
     {
         public TestGif(params int[] durations)
         {

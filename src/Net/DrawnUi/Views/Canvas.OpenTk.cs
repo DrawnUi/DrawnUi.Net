@@ -120,7 +120,8 @@ public partial class Canvas
         }
     }
 
-    public void HandleDesktopPointerUp(float x, float y, float clientW, float clientH, PointerData? pointer = null)
+    /// <summary>The pressed button was released, or the system took the pointer away (<paramref name="cancelled"/>: no tap).</summary>
+    public void HandleDesktopPointerUp(float x, float y, float clientW, float clientH, PointerData? pointer = null, bool cancelled = false)
     {
         CancelDesktopLongPress();
 
@@ -128,7 +129,8 @@ public partial class Canvas
             return;
 
         var location = new PointF(x, y);
-        var args = MakeDesktopTouchArgs(TouchActionType.Released, location, clientW, clientH);
+        var type = cancelled ? TouchActionType.Cancelled : TouchActionType.Released;
+        var args = MakeDesktopTouchArgs(type, location, clientW, clientH);
         args.Pointer = pointer;
         args.IsInContact = false;
 
@@ -136,11 +138,11 @@ public partial class Canvas
             TouchActionEventArgs.FillDistanceInfo(args, _desktopPreviousArgs);
 
         var threshold = TouchEffect.TappedCancelMoveThresholdPoints * Math.Max(0.1f, TouchEffect.Density);
-        if (!_desktopLongPressFired && Math.Abs(args.Distance.Total.X) < threshold && Math.Abs(args.Distance.Total.Y) < threshold)
+        if (!cancelled && !_desktopLongPressFired && Math.Abs(args.Distance.Total.X) < threshold && Math.Abs(args.Distance.Total.Y) < threshold)
             OnGestureEvent(TouchActionType.Released, args, TouchActionResult.Tapped);
         _desktopLongPressFired = false;
 
-        OnGestureEvent(TouchActionType.Released, args, TouchActionResult.Up);
+        OnGestureEvent(type, args, TouchActionResult.Up);
         _desktopPointerDownArgs = null;
         _desktopPreviousArgs = null;
         _desktopTrail.Clear();
@@ -303,13 +305,14 @@ public partial class Canvas
         CancelDesktopLongPress();
         var cts = new System.Threading.CancellationTokenSource();
         _desktopLongPressCts = cts;
-        _ = System.Threading.Tasks.Task.Delay(TouchEffect.LongPressTimeMsDefault, cts.Token).ContinueWith(t =>
+        _ = MainThread.RunAfterInput(TouchEffect.LongPressTimeMsDefault, cts.Token, () =>
         {
-            if (t.IsCanceled || _desktopPointerDownArgs == null)
+            if (_desktopPointerDownArgs == null)
                 return;
+
             _desktopLongPressFired = true;
             OnGestureEvent(TouchActionType.Pressing, downArgs, TouchActionResult.LongPressing);
-        }, System.Threading.Tasks.TaskContinuationOptions.NotOnCanceled);
+        });
     }
 
     private void CancelDesktopLongPress()

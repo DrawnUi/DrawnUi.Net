@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Resources;
 using static DrawnUi.Draw.SkiaShape;
 using SKBlendMode = SkiaSharp.SKBlendMode;
@@ -161,7 +161,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// DrawingRect size changed
+        /// Called when the drawn size has changed.
         /// </summary>
         protected virtual void OnLayoutChanged()
         {
@@ -968,9 +968,8 @@ namespace DrawnUi.Draw
         partial void SetValueFromStyleDefault(BindableProperty property, object value, ref bool handled);
 
         /// <summary>
-        /// Called by InitializeDefaultContent, can be used by controls to create default content for different ControlStyles. This is needed for example for MAUI controls to work with XAML without extra code.
-        /// After the call InitializeDefaultContent with set DefaultContentCreated = true;
-        /// You don't need to call SkiaControl base.CreateDefaultContent it's empty.
+        /// Override it to build the default content of a control, for example one look for each ControlStyle.
+        /// The base implementation is empty.
         /// Cache child references without a null-guard (or reset them in <see cref="RebuildDefaultContent"/>):
         /// a rebuild disposes the previous children and calls this again.
         /// </summary>
@@ -1195,7 +1194,8 @@ namespace DrawnUi.Draw
             {
                 if (!cancel.IsCancellationRequested)
                 {
-                    callback?.Invoke(value);
+                    // the end is exact whatever the easing's own rounding gives there
+                    callback?.Invoke(value >= 1 ? 1 : easing.Ease(value));
                 }
             };
 
@@ -1256,7 +1256,8 @@ namespace DrawnUi.Draw
                 await AnimateAsync(
                     (value) =>
                     {
-                        this.Opacity = startOpacity + (end - startOpacity) * value;
+                        // a spring easing goes past its end: opacity stays between 0 and 1
+                        this.Opacity = Math.Clamp(startOpacity + (end - startOpacity) * value, 0, 1);
                         //Debug.WriteLine($"[ANIM] Opacity: {this.Opacity}");
                     },
                     null,
@@ -3289,7 +3290,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// Base performs some cleanup actions with Superview
+        /// Called when the control is disposed. An override must call the base.
         /// </summary>
         public virtual void OnDisposing()
         {
@@ -3302,6 +3303,7 @@ namespace DrawnUi.Draw
             Superview?.UnregisterGestureListener(this as ISkiaGestureListener);
             Superview?.UnregisterAllAnimatorsByParent(this);
             _parkedAnimators = null;
+            _parkedNodes = null;
             Superview?.AccessibilityManager.UnregisterSubtree(this);
             if (_accessibilityModal)
                 SkiaAccessibilityManager.Modals.Remove(this);
@@ -4419,6 +4421,7 @@ namespace DrawnUi.Draw
         /// Available size in pixels for layout: <see cref="DefineAvailableSize"/> when a subclass overrides it, else the same
         /// computation without allocating (it runs for every control arranged or measured).
         /// </summary>
+        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2070", Justification = "An override trimming kept is found; a missing method takes the overridden path, which is right for both.")]
         SKSize AvailablePixels(SKRect destination, float widthRequest, float heightRequest, float scale, bool useModifiers = true)
         {
             var type = GetType();
@@ -5635,6 +5638,12 @@ namespace DrawnUi.Draw
 
         /// <inheritdoc cref="ISkiaAccessibilityNode.OnAccessibilitySetValue"/>
         public virtual bool OnAccessibilitySetValue(double value) => false;
+
+        /// <inheritdoc cref="ISkiaAccessibilityNode.GetAccessibilityText"/>
+        public virtual string? GetAccessibilityText() => null;
+
+        /// <inheritdoc cref="ISkiaAccessibilityNode.OnAccessibilitySetText"/>
+        public virtual bool OnAccessibilitySetText(string text) => false;
 
         /// <summary>
         /// Whether a pointer gesture of this kind would reach this control, by the same rules the gesture dispatch
@@ -7291,7 +7300,9 @@ namespace DrawnUi.Draw
 
                     GestureListeners?.Clear();
 
-                    VisualEffects?.Clear();
+                    // an array given by the app cannot be cleared, the cleanup goes on
+                    if (VisualEffects is { IsReadOnly: false } effects)
+                        effects.Clear();
 
                     OnDisposing();
 
@@ -7608,7 +7619,9 @@ namespace DrawnUi.Draw
             RenderingScale = context.Scale;
             NeedUpdate = false;
 
-            var frame = Superview?.FrameNumber ?? 0;
+            long frame = context.Context.RecordedInFrame;
+            if (frame == 0)
+                frame = Superview?.FrameNumber ?? 0;
             RenderedFrame = frame;
             if (Parent is SkiaControl renderingParent)
                 renderingParent._childrenRenderedFrame = frame;
@@ -7682,6 +7695,7 @@ namespace DrawnUi.Draw
         /// True when this control's type overrides none of the named drawing methods of <paramref name="owner"/>: a
         /// subclass that draws more of its own keeps the opacity layer (cached per type).
         /// </summary>
+        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2080", Justification = "Only overrides trimming kept can run, and those are found.")]
         protected bool DrawsAsOwner(Type owner, params string[] methods)
         {
             return _drawsAsOwner.GetOrAdd((GetType(), owner), static (key, names) =>
@@ -9142,6 +9156,13 @@ namespace DrawnUi.Draw
                 NeedUpdateFrontCache = true;
                 NeedUpdate = true;
 
+#if DRAWNUI_NET
+
+                // the canvas asks for no frame from inside its own draw: this mark alone brings none
+                _updatedWhileDrawing = Superview is { IsDrawingOnCurrentThread: true };
+
+#endif
+
                 // A hidden control (or one under a hidden ancestor: the climb stops at the first hidden level)
                 // stays marked dirty but asks for no frame: nothing of it is drawn. A live control behind a
                 // pushed screen (a camera preview) used to cost a whole canvas frame per update. Showing it
@@ -9168,6 +9189,8 @@ namespace DrawnUi.Draw
         }
 
         private int _updatedFromThread;
+
+        private bool _updatedWhileDrawing;
         private volatile bool _neededUpdate;
         protected long UpdatedRendering;
         protected long UpdatedInvalidation;
@@ -9177,7 +9200,10 @@ namespace DrawnUi.Draw
         /// </summary>
         public virtual void Update()
         {
-            if (UpdateLocks > 0 || NeedUpdate && Thread.CurrentThread.ManagedThreadId == _updatedFromThread)
+            // marked during a draw, so without a frame on its way: this update has to ask for it
+            var needsFrame = _updatedWhileDrawing && Superview is { IsDrawingOnCurrentThread: false };
+
+            if (UpdateLocks > 0 || !needsFrame && NeedUpdate && Thread.CurrentThread.ManagedThreadId == _updatedFromThread)
             {
                 return;
             }
@@ -9189,7 +9215,7 @@ namespace DrawnUi.Draw
 
             Updated?.Invoke(this, null);
 
-            if (NeedUpdate && UpdatedRendering == RenderCount)
+            if (!needsFrame && NeedUpdate && UpdatedRendering == RenderCount)
             {
                 return;
             }
@@ -9713,6 +9739,7 @@ namespace DrawnUi.Draw
                 bool needKick = false;
                 _lastAnimatorManager = Superview;
                 ResumeParkedAnimators();
+                ResumeParkedNodes();
                 while (PendingUnattachedAnimators.TryTake(out var animator))
                 {
                     Superview.AddAnimator(animator);
@@ -9757,6 +9784,31 @@ namespace DrawnUi.Draw
                     return true;
             }
             return false;
+        }
+
+        // what screen readers and the keyboard reached in this subtree when it was removed
+        private List<ISkiaAccessibilityNode>? _parkedNodes;
+
+        /// <summary>
+        /// Attached again: the nodes of this subtree are on the page again. They would register at their next layout, which
+        /// a pooled list row that comes back with the same item does not get.
+        /// </summary>
+        private void ResumeParkedNodes()
+        {
+            if (_parkedNodes == null || IsDisposed || Parent == null || Superview is not { } canvas)
+                return;
+
+            var parked = _parkedNodes;
+            _parkedNodes = null;
+            foreach (var node in parked)
+            {
+                if (node is not SkiaControl { IsDisposed: false, IsVisible: true } control || !IsSelfOrAncestorOf(control))
+                    continue;
+
+                control.Superview = canvas;
+                if (!control._registeredWithAccessibility)
+                    control.NotifyAccessibility();
+            }
         }
 
         /// <summary>Attached again: the animators parked when this subtree was removed go back to the canvas.</summary>
@@ -10283,6 +10335,8 @@ namespace DrawnUi.Draw
 
             if (newvalue != null)
             {
+                ResumeParkedNodes(); // also a pooled list row, which gets its parent without SetParent
+
                 // First attach: the object initializer / fluent chain that built this control has completed.
                 RunExecuteAfterCreated();
 
@@ -10346,7 +10400,8 @@ namespace DrawnUi.Draw
                     //kill accessibility
                     if (iAmAccessibilityNode != null)
                     {
-                        Superview?.AccessibilityManager.UnregisterSubtree(iAmAccessibilityNode);
+                        if (Superview?.AccessibilityManager.TakeSubtree(iAmAccessibilityNode) is { } nodes)
+                            (_parkedNodes ??= new()).AddRange(nodes);
                     }
 
                     // the animations of this subtree pause while it is off the canvas, and resume when it comes back:

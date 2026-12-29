@@ -32,7 +32,7 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>What the last Draw on this thread did with its pick (RenderStyle.Pick) and the picks answered since.</summary>
     internal static PickReport Picks => _picks ??= new PickReport();
 
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
     // Apple heads draw with Metal only (MetalRenderer3D): no GL code is compiled there, so the app links no OpenGLES
     // (Mac Catalyst has none).
     const uint ARRAY_BUFFER = 0x8892, ELEMENT_ARRAY_BUFFER = 0x8893, STATIC_DRAW = 0x88E4, DYNAMIC_DRAW = 0x88E8, STREAM_DRAW = 0x88E0;
@@ -255,6 +255,16 @@ internal sealed unsafe partial class Renderer3D
     const int InstanceFloats = 36;
     /// <summary>DRAWNUI_3D_DEBUG=noinst draws every surface on its own (as DrawnUI for Rust's flag).</summary>
     static readonly bool NoInstancing = Environment.GetEnvironmentVariable("DRAWNUI_3D_DEBUG")?.Contains("noinst") == true;
+
+    /// <summary>
+    /// The frame's opaque surfaces write their depth first, then each pixel is lit once, as the Vulkan renderer does: a
+    /// tiled phone GPU otherwise lights every surface behind the nearest one. Desktop and browser GPUs draw in one step.
+    /// </summary>
+    internal static bool Prepass = OperatingSystem.IsAndroid();
+
+    /// <summary>Shadow-map taps per side without a count from the app: 4 samples on Android, as with Vulkan there, else 16.</summary>
+    static readonly int DefaultShadowGrid = OperatingSystem.IsAndroid() ? 2 : 4;
+
     /// <summary>The texture unit of the joint rows, read by the vertex shader (above the shadow maps).</summary>
     const uint JointUnit = 16, MorphUnit = 17;
     /// <summary>Texels a row of the joint texture holds (a joint matrix is 4 of them), and the rows it may have (the least every GL ES 3 device has).</summary>
@@ -410,7 +420,7 @@ internal sealed unsafe partial class Renderer3D
             VulkanRenderer3D.Release(target);
             return;
         }
-#elif IOS || MACCATALYST
+#elif IOS || MACCATALYST || MACOS
         if (target.Native != null)
         {
             MetalRenderer3D.Release(target);
@@ -419,7 +429,7 @@ internal sealed unsafe partial class Renderer3D
 #endif
         target.Image?.Dispose();
         target.Image = null;
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
         // Its GL objects are deleted by the renderer of the context that made them, at its next draw.
         if (target.Context is GRContext gr && Renderers.TryGetValue(gr, out var owner))
             lock (owner._released)
@@ -427,7 +437,7 @@ internal sealed unsafe partial class Renderer3D
 #endif
     }
 
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || MACOS
     /// <summary>Metal builds the plain program with its device, at the first draw: nothing to start ahead before it.</summary>
     internal static bool StartProgram(GRContext gr) => false;
 
@@ -1123,7 +1133,7 @@ internal sealed unsafe partial class Renderer3D
                 var one = COLOR_ATTACHMENT0;
                 Gl.glDrawBuffers(1, &one);
             }
-            if (hdr && Gl.glCheckFramebufferStatus(FRAMEBUFFER) != FRAMEBUFFER_COMPLETE)
+            if (hdr && !Drawable(second, samples, w, h))
             {
                 // No multisampled half floats here: drawn without, the last pass smooths the edges (FXAA).
                 samples = 1;
@@ -1281,13 +1291,13 @@ internal sealed unsafe partial class Renderer3D
 #if ANDROID
             if (gr.Backend == GRBackend.Vulkan)
                 return VulkanRenderer3D.Draw(canvas, gr, target, items, count, style, viewProj, w, h);
-#elif IOS || MACCATALYST
+#elif IOS || MACCATALYST || MACOS
             if (gr.Backend == GRBackend.Metal)
                 return MetalRenderer3D.Draw(canvas, gr, target, items, count, style, viewProj, w, h);
 #endif
             return null;
         }
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || MACOS
         return null;
     }
 #else
@@ -1314,8 +1324,10 @@ internal sealed unsafe partial class Renderer3D
         var casters = shadows?.Casters ?? Array.Empty<Caster>();
         // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
         var maps = Math.Min(casters.Length, Shadows3D.MaxCasters);
-        // taps per side; 16 samples (4) is this renderer's default filter, so it keys the same program as 0
-        var grid = shadows?.Grid is int g and not 4 ? g : 0;
+        // taps per side; 16 samples (4) is the shader text's own filter, so it keys the same program as 0
+        var grid = shadows?.Grid is int g and > 0 ? g : DefaultShadowGrid;
+        if (grid == 4)
+            grid = 0;
         var skins = false;
         for (var o = 0; o < count && !skins; o++)
             skins = items[o].Scene.Skins.Length > 0;
@@ -1666,6 +1678,10 @@ internal sealed unsafe partial class Renderer3D
         Gl.glDisable(CULL_FACE);
         Gl.glDisable(BLEND);
         Gl.glDepthMask(1);
+        // Nothing reads the depth after the scene, nor the samples once resolved: a tiling GPU then never writes them to memory.
+        var spent = stackalloc uint[] { DEPTH_ATTACHMENT, COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+        Gl.glInvalidateFramebuffer(FRAMEBUFFER, 1, spent);
         if (target.MsaaFrame != 0)
         {
             Gl.glBindFramebuffer(READ_FRAMEBUFFER, target.MsaaFrame);
@@ -1686,6 +1702,7 @@ internal sealed unsafe partial class Renderer3D
             }
             else
                 Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+            Gl.glInvalidateFramebuffer(READ_FRAMEBUFFER, second != 0 ? 2 : 1, spent + 1);
         }
         if (post != null)
         {
@@ -1882,6 +1899,8 @@ internal sealed unsafe partial class Renderer3D
         public Mirror? Mirror;
         Program3D _current;
         bool _outlinePass;
+        /// <summary>The step that writes depth only, before the lit one (<see cref="Prepass"/>).</summary>
+        bool _depthOnly;
         /// <summary>The camera of the frame before (mirrored in the mirror's pass); this frame's without one.</summary>
         Matrix4x4 CameraBefore => _style.Before is { } b ? (Mirror is { } m ? m.Matrix * b : b) : _viewProj;
         /// <summary>This pass draws some surfaces instanced (<see cref="Renderer3D._batch"/>).</summary>
@@ -1952,7 +1971,8 @@ internal sealed unsafe partial class Renderer3D
             _current = p;
             var u = p.U;
             Gl.glUseProgram(p.Id);
-            Gl.glUniform1i(u.Pick, Kind);
+            // 4 = depth only: placed as the lit step places it (3 would place it for a light), the lighting skipped.
+            Gl.glUniform1i(u.Pick, _depthOnly ? 4 : Kind);
             Gl.glUniform1i(u.OutlinePass, _outlinePass ? 1 : 0);
             Gl.glUniform1f(u.Outline, _outlinePass ? _style.Outline : 0);
             _r._state.Texture = 0;
@@ -2036,14 +2056,31 @@ internal sealed unsafe partial class Renderer3D
                 }
                 // Equal surfaces of several objects: one instanced draw, led by the first of them.
                 _batched = !NoInstancing && !_style.DisableAutoInstance && !(_outlinePass && _style.OutlineTarget != null) && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
-                for (var o = 0; o < count; o++)
-                    // Snow and rain are never picked (a tap goes through them) and cast no shadow.
-                    if ((!_batched || !_r._followers[o]) && (Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
-                        DrawItem(o, items[o], blendPass);
+                if (Prepass && pass == 1 && Kind == 0 && Mirror == null)
+                {
+                    _depthOnly = true;
+                    Gl.glColorMask(0, 0, 0, 0);
+                    DrawItems(items, count, false);
+                    Gl.glColorMask(1, 1, 1, 1);
+                    _depthOnly = false;
+                    // The program in use still skips the lighting: its values for this step go in again.
+                    _current = null;
+                    Gl.glDepthFunc(LEQUAL);
+                }
+                DrawItems(items, count, blendPass);
                 RestoreElements();
             }
+            Gl.glDepthFunc(LESS);
             Gl.glDisable(BLEND);
             Gl.glDepthMask(1);
+        }
+
+        void DrawItems(RenderItem[] items, int count, bool blendPass)
+        {
+            for (var o = 0; o < count; o++)
+                // Snow and rain are never picked (a tap goes through them) and cast no shadow.
+                if ((!_batched || !_r._followers[o]) && (Kind == 0 || items[o].Key != Particles3D.Key) && !(Kind == 3 && items[o].Blob))
+                    DrawItem(o, items[o], blendPass);
         }
 
         /// <summary>The program a surface draws with and its cut, as the draw loop picks them.</summary>
@@ -2311,7 +2348,8 @@ internal sealed unsafe partial class Renderer3D
                     var program = ProgramOf(item, p, skinned, out var material, out var changed, out var cut);
                     var trans = changed.Transmission ?? material?.Transmission ?? default;
                     var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
-                    if (changed.Hidden || blend != blendPass)
+                    // A cut surface leaves holes: it writes its depth where it is lit.
+                    if (changed.Hidden || blend != blendPass || _depthOnly && cut > 0)
                         continue;
                     if (!kept && p.TargetCount == 0 && !_frustum.MayShow(item, i, p, Kind == 3))
                         continue;

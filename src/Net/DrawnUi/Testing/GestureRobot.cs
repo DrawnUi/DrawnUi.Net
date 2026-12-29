@@ -25,7 +25,7 @@ public sealed class GestureRobot
     }
 
     /// <summary>
-    /// Device the events report (mouse, touch, pen); null sends no pointer data, as before.
+    /// Device the events report (mouse, touch, pen); null sends no pointer data.
     /// </summary>
     public PointerDeviceType? Device { get; set; }
 

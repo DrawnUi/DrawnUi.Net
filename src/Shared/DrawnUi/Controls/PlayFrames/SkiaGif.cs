@@ -116,6 +116,18 @@ public class SkiaGif : AnimatedFramesRenderer
         }
     }
 
+    /// <summary>Played to its end: shows <see cref="AnimatedFramesRenderer.DefaultFrame"/>. A Stop() keeps the frame it stopped at.</summary>
+    protected override void OnFinished()
+    {
+        if (!IsStopping && Animation != null)
+        {
+            ShowFrame(DefaultFrame);
+            Update();
+        }
+
+        base.OnFinished();
+    }
+
     protected override void OnAnimatorInitializing()
     {
         if (Animation != null)
@@ -161,11 +173,10 @@ public class SkiaGif : AnimatedFramesRenderer
             if (animation == null || animation == Animation || IsDisposed) return;
 
             var wasPlaying = IsPlaying;
-            GifAnimation kill = null;
+            var kill = Animation;
 
             if (wasPlaying)
             {
-                kill = Animation;
                 Stop();
             }
 
@@ -191,10 +202,10 @@ public class SkiaGif : AnimatedFramesRenderer
         }
     }
 
-    public override void Start(int delayMs = 0)
+    /// <inheritdoc />
+    protected override bool CheckCanStartAnimator()
     {
-        if (this.Animation?.TotalFrames > 0)
-            base.Start(delayMs);
+        return Animation?.TotalFrames > 0;
     }
 
     private readonly SemaphoreSlim _semaphoreLoadFile = new(1, 1);

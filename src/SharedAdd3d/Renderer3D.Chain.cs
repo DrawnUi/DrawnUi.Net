@@ -1,5 +1,5 @@
 #nullable disable
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
 using System.Numerics;
 using static DrawnUi.Add3d.Programs3D;
 

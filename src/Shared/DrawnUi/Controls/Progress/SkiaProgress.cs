@@ -6,7 +6,7 @@
 /// </summary>
 public class SkiaProgress : SkiaRangeBase
 {
-    /// <summary>Default role for every instance (React parity). Set to null to make the control opt-in again.</summary>
+    /// <summary>Default screen reader role of this control type. Set to null to give a role only where an app asks for it.</summary>
     public static string? DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleProgressBar;
 
     protected override string? GetDefaultAccessibilityRole() => DefaultAccessibilityRole;
@@ -432,7 +432,8 @@ public class SkiaProgress : SkiaRangeBase
             }
             else
             {
-                var progressRatio = Math.Clamp((Value - Min) / (Max - Min), 0.0, 1.0);
+                var range = Max - Min;
+                var progressRatio = range > 0 ? Math.Clamp((Value - Min) / range, 0.0, 1.0) : 0.0;
                 progressWidth = totalWidth * progressRatio;
 
                 trail.XPosEnd = progressWidth;

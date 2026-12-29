@@ -106,19 +106,19 @@ public partial class MauiEditorHandler : EditorHandler
 {
     AppCompatEditText _control;
 
-    #if NET9
-    protected override void ConnectHandler(AppCompatEditText platformView)
+    protected override void ConnectHandler(TView platformView)
     {
         base.ConnectHandler(platformView);
 
         _control = platformView;
-        //platformView.EditorAction += OnEditorAction;
+
+#if NET9
 
         platformView.TextChanged += OnTextChanged;
 
-        ApplySettings();
+#endif
+
     }
-    #endif
 
     private void OnTextChanged(object sender, TextChangedEventArgs e)
     {
@@ -128,7 +128,7 @@ public partial class MauiEditorHandler : EditorHandler
         _control.RequestLayout();
         _control.Invalidate();
 
-        if (_control.Layout != null)
+        if (_control.Layout != null && !_isSingleLine) // a single line scrolls sideways with its caret
         {
             var scrollAmount = _control.Layout.GetLineTop(_control.LineCount) - _control.Height;
             // if there is no need to scroll, scrollAmount will be <=0
@@ -151,7 +151,43 @@ public partial class MauiEditorHandler : EditorHandler
             _control.SetPadding(0, 0, 0, 0);
             _control.VerticalScrollBarEnabled = Control.MaxLines != 1;
             _control.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+            ApplyMaxLines();
         }
+    }
+
+    private bool _isSingleLine;
+
+    private void ApplyMaxLines()
+    {
+        if (_control == null || Control == null)
+            return;
+
+        var single = Control.MaxLines == 1;
+        if (single)
+        {
+            if (!_isSingleLine || (_control.InputType & Android.Text.InputTypes.TextFlagMultiLine) != 0)
+                _control.SetSingleLine(true);
+        }
+        else if (_isSingleLine)
+        {
+            _control.SetSingleLine(false);
+            _control.SetHorizontallyScrolling(false);
+        }
+
+        // only while it is a single line: a listener changes what Enter does
+        if (single && !_isSingleLine)
+            _control.EditorAction += OnEditorAction;
+        else if (!single && _isSingleLine)
+            _control.EditorAction -= OnEditorAction;
+
+        _isSingleLine = single;
+    }
+
+    private void OnEditorAction(object sender, TextView.EditorActionEventArgs e)
+    {
+        e.Handled = true;
+        if (e.Event?.Action != KeyEventActions.Down) // a hardware Enter comes twice, down and up
+            Control?.SubmitLine();
     }
 
     public override void PlatformArrange(Rect frame)
@@ -166,9 +202,10 @@ public partial class MauiEditorHandler : EditorHandler
         _control = null;
 
         platformView.TextChanged -= OnTextChanged;
+        if (_isSingleLine)
+            platformView.EditorAction -= OnEditorAction;
 
         base.DisconnectHandler(platformView);
-        //platformView.EditorAction -= OnEditorAction;
 
         platformView?.Dispose();
     }
@@ -205,6 +242,9 @@ public partial class MauiEditorHandler : EditorHandler
     public override void SetVirtualView(IView view)
     {
         base.SetVirtualView(view);
+
+        // not before the text and the keyboard are mapped: a switch to a single line sets the native text again
+        ApplySettings();
 
         // TODO: NET8 issoto - Remove the casting once we can set the TPlatformView generic type as MauiAppCompatEditText
         if (!once && PlatformView is SubclassedAppCompatEditText editText)
@@ -274,6 +314,21 @@ public partial class MauiEditorHandler : EditorHandler
         protected override void OnMeasure(int widthMeasureSpec, int heightMeasureSpec)
         {
             base.OnMeasure(widthMeasureSpec, heightMeasureSpec);
+        }
+
+        // DrawnUI places this view, so nobody else finishes a layout the view asks for itself (its text changed), and
+        // while one is pending Android does not scroll to the caret
+        public override bool OnPreDraw()
+        {
+            if (IsLayoutRequested && Width > 0)
+            {
+                Measure(
+                    MeasureSpec.MakeMeasureSpec(Width, MeasureSpecMode.Exactly),
+                    MeasureSpec.MakeMeasureSpec(Height, MeasureSpecMode.Exactly));
+                Layout(Left, Top, Right, Bottom);
+            }
+
+            return base.OnPreDraw();
         }
 
         protected override void OnSelectionChanged(int selStart, int selEnd)

@@ -1,6 +1,6 @@
 namespace DrawnUi.Draw
 {
-    public class Brush
+    public partial class Brush
     {
     }
 

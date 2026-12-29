@@ -294,6 +294,15 @@ public partial class SkiaSprite : AnimatedFramesRenderer
         }
     }
 
+    /// <summary>Played to its end: shows <see cref="AnimatedFramesRenderer.DefaultFrame"/>. A Stop() keeps the frame it stopped at.</summary>
+    protected override void OnFinished()
+    {
+        if (!IsStopping && SpriteSheet != null)
+            SetCurrentFrame(DefaultFrame);
+
+        base.OnFinished();
+    }
+
     /// <summary>
     /// Checks if the animator can start
     /// </summary>
@@ -303,15 +312,6 @@ public partial class SkiaSprite : AnimatedFramesRenderer
         return SpriteSheet != null && TotalFrames > 0;
     }
 
-    /// <summary>
-    /// Starts the animation with optional delay
-    /// </summary>
-    /// <param name="delayMs">Delay in milliseconds before starting</param>
-    public override void Start(int delayMs = 0)
-    {
-        if (SpriteSheet != null && TotalFrames > 0)
-            base.Start(delayMs);
-    }
 
     /// <summary>
     /// Lock object for thread-safe operations on source
@@ -483,11 +483,10 @@ public partial class SkiaSprite : AnimatedFramesRenderer
             if (bitmap == null || bitmap == SpriteSheet || IsDisposed) return;
 
             var wasPlaying = IsPlaying;
-            SKBitmap kill = null;
+            var kill = SpriteSheet;
 
             if (wasPlaying)
             {
-                kill = SpriteSheet;
                 Stop();
             }
 

@@ -25,6 +25,10 @@ public class SkiaValueAnimator : AnimatorBase
         cancellationTokenRegistration.Dispose();
     }
 
+    /// <summary>
+    /// Starts and waits for the end. Cancelling the token acts as <see cref="Stop"/>: the animator stops at its current value
+    /// and the task completes, without an exception.
+    /// </summary>
     public virtual async Task RunAsync(Action initialize, CancellationToken cancellationToken = default)
     {
         if (this.IsRunning)
@@ -35,15 +39,20 @@ public class SkiaValueAnimator : AnimatorBase
         this.tcs = new TaskCompletionSource<bool>();
         this.cancellationTokenRegistration = cancellationToken.Register(() =>
         {
-            //if (this.IsRunning)
-            //{
-            //    this.Stop();
-            //}
+            if (this.IsRunning)
+            {
+                this.Stop();
+            }
         });
 
         initialize?.Invoke();
 
         Start();
+
+        if (cancellationToken.IsCancellationRequested)
+        {
+            Stop(); // cancelled before it was running
+        }
 
         await this.tcs.Task;
     }
@@ -57,7 +66,7 @@ public class SkiaValueAnimator : AnimatorBase
     {
         if (!isRunning)
         {
-            tcs?.SetResult(true);
+            tcs?.TrySetResult(true); // Start() after a finished RunAsync stops with that task already completed
         }
 
         base.OnRunningStateChanged(isRunning);

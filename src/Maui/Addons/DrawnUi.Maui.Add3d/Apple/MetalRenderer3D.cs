@@ -11,7 +11,7 @@ using SkiaSharp;
 namespace DrawnUi.Add3d;
 
 /// <summary>
-/// The 3D renderer on a canvas drawing with Metal (DrawnUi.Maui on iOS and Mac Catalyst): the same drawing as the GL
+/// The 3D renderer on a canvas drawing with Metal (iOS, Mac Catalyst and native macOS, with MAUI or without): the same drawing as the GL
 /// renderer from the same shader texts (<see cref="Programs3D"/>), every program (the plain one, each set of SkSL slots,
 /// the shadow floor) translated to MSL while the app runs (<see cref="Glsl3D"/>, the translator of DrawnUI for Rust),
 /// as the Vulkan renderer does with SPIR-V. Programs are built on a thread of their own; translated programs and their
@@ -473,8 +473,7 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Draws the objects into the control's texture on the canvas's Metal device; null when it cannot.</summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
-        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view
-            || view.Device is not { } device || view.Queue is not { } queue)
+        if (!PlatformCanvas.TryMetal(canvas, out var device, out var queue))
         {
             target.NoView = true;
             return null;
@@ -753,7 +752,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         try
         {
-            var dir = Path.Combine(Microsoft.Maui.Storage.FileSystem.Current.CacheDirectory, "drawnui-3d");
+            var dir = Path.Combine(PlatformCanvas.CacheFolder, "drawnui-3d");
             Directory.CreateDirectory(dir);
             // The single archive of earlier versions (one file for all programs), replaced by one per program.
             File.Delete(Path.Combine(dir, "pipelines.metallib"));

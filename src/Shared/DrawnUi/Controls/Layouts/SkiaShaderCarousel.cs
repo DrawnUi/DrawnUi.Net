@@ -64,8 +64,8 @@ public class SkiaShaderCarousel : SkiaCarousel
 
     /// <summary>
     /// Raw SkSL source of the transition, alternative to <see cref="TransitionShader"/> when the code does not
-    /// come from a packaged file (generated, downloaded, user-edited). Used when <see cref="TransitionShader"/>
-    /// is not set; it has the same form, <c>main</c> included, and the same template. Can be changed at any time.
+    /// come from a packaged file (generated, downloaded, user-edited). Set one of the two: when both
+    /// are set, this code is used. It has the same form, <c>main</c> included, and the same template. Can be changed at any time.
     /// </summary>
     public string TransitionShaderCode
     {
@@ -465,7 +465,7 @@ public class SkiaShaderCarousel : SkiaCarousel
 
         // phase 1: finish the interrupted transition fast. Speed derives from LinearSpeedMs
         // (ms per slide), so scale it to cover the remaining distance in InterruptedTransitionMs.
-        var cell = IsVertical ? CellSize.Pixels.Height : CellSize.Pixels.Width;
+        var cell = IsVertical ? CellSize.Units.Height : CellSize.Units.Width;
         var remaining = IsVertical
             ? Math.Abs(_gestureOrigin.Y - CurrentPosition.Y)
             : Math.Abs(_gestureOrigin.X - CurrentPosition.X);
@@ -491,11 +491,8 @@ public class SkiaShaderCarousel : SkiaCarousel
     }
 
     /// <summary>
-    /// Phase 2 of an interrupted swipe starts here, the moment phase 1 arrives, so the carousel never reports a
-    /// stop between the two phases: InTransition stays true and <see cref="SkiaCarousel.Stopped"/> fires once, at
-    /// real rest. A Stopped in between let an app move its slides there (a windowed ItemsSource shifting on
-    /// Stopped), and the queued second half, a raw offset, then replayed in the new slides: the carousel swept
-    /// on by itself through about ten slides (FiltersCamera viewer, 2026-10-17).
+    /// Starts the queued slide change once the interrupted transition finishes. InTransition stays true in between
+    /// and <see cref="SkiaCarousel.Stopped"/> fires once, when the carousel comes to rest.
     /// </summary>
     public override bool CheckTransitionEnded()
     {

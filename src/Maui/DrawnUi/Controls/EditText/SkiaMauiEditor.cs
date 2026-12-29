@@ -44,13 +44,41 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
             // }
         }
 
+#if IOS || MACCATALYST
+
+        if (args.Type == TouchActionResult.Tapped)
+        {
+            ClaimFocusIfFree();
+        }
+
+#else
+
         if (args.Type == TouchActionResult.Down)
         {
             ClaimFocus();
         }
 
+#endif
+
         return this;
     }
+
+#if IOS || MACCATALYST
+
+    /// <summary>
+    /// The native text view takes the focus of a tap itself and puts the caret under the finger, but only when nobody
+    /// focused it before the finger lifted. So the focus is claimed only for a tap that it did not get.
+    /// </summary>
+    private void ClaimFocusIfFree()
+    {
+        Tasks.StartDelayed(TimeSpan.FromMilliseconds(500), () =>
+        {
+            if (!IsFocused && !IsDisposed)
+                ClaimFocus();
+        });
+    }
+
+#endif
 
     /// <summary>
     /// We consume gestures ourselves, so the native control might never see the touch.
@@ -77,9 +105,11 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
     }
 
     public static readonly BindableProperty MaxLinesProperty = BindableProperty.Create(nameof(MaxLines),
-        typeof(int), typeof(SkiaMauiEditor), -1);
+        typeof(int), typeof(SkiaMauiEditor), -1, propertyChanged: NeedUpdateControl);
+
     /// <summary>
-    /// WIth 1 will behave like an ordinary Entry, with -1 (auto) or explicitly set you get an Editor
+    /// 1 makes it a single-line field: the text does not wrap and Enter submits it. Any other value, -1 (the default)
+    /// included, is a multiline field: how many lines show at once depends on the height of the control.
     /// </summary>
     public int MaxLines
     {
@@ -132,6 +162,7 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
         control.TextColor = this.TextColor;
         control.ReturnType = this.ReturnType;
         control.Keyboard = this.KeyboardType;
+        control.MaxLines = this.MaxLines;
         if (Text != control.Text)
             control.Text = Text;
 
@@ -290,6 +321,7 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
                 Control.Focused += OnControlFocused;
                 Control.TextChanged += OnControlTextChanged;
                 Control.Completed += OnControlCompleted;
+                Control.LineSubmitted += OnLineSubmitted;
             }
             else
             {
@@ -297,12 +329,19 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
                 Control.Focused -= OnControlFocused;
                 Control.TextChanged -= OnControlTextChanged;
                 Control.Completed -= OnControlCompleted;
+                Control.LineSubmitted -= OnLineSubmitted;
             }
         }
     }
 
 
     private void OnControlCompleted(object sender, EventArgs e)
+    {
+        if (MaxLines != 1) // a single line submits with Enter only, as an entry does
+            OnLineSubmitted(sender, e);
+    }
+
+    private void OnLineSubmitted(object sender, EventArgs e)
     {
         if (!LockFocus)
         {
@@ -697,6 +736,7 @@ public class SkiaMauiEditor : SkiaMauiElement, ISkiaGestureListener
     protected virtual void WhenFocusChanged(bool state)
     {
         FocusChanged?.Invoke(this, state);
+        CommandOnFocusChanged?.Execute(state);
     }
 
     public new bool IsFocused

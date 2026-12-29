@@ -1,0 +1,78 @@
+<Project>
+
+    <!-- What the heads without MAUI on Apple systems have in common: DrawnUi.iOS and DrawnUi.MacCatalyst. Their folders lie
+         at the same depth, so the relative paths read the same from both. -->
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;NET;DRAWNUI_NET</DefineConstants>
+        <!-- IOS, MACCATALYST and ONPLATFORM mean "the MAUI head" in shared code: removed here, as WINDOWS is on the WinUI head -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <!-- the SDK targets append IOS / MACCATALYST after the project body -->
+    <Target Name="DrawnUiStripMauiIosDefine" BeforeTargets="CoreCompile">
+        <PropertyGroup>
+            <DefineConstants>;$(DefineConstants);</DefineConstants>
+            <DefineConstants>$(DefineConstants.Replace(';IOS;', ';').Replace(';MACCATALYST;', ';'))</DefineConstants>
+        </PropertyGroup>
+    </Target>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.13" />
+        <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
+        <PackageReference Include="CommonMark.NET" Version="0.15.1" />
+        <PackageReference Include="EasyCaching.InMemory" Version="1.9.2" />
+        <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.6" />
+        <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="SkiaSharp.Views" Version="$(DrawnUiSkiaSharpVersion)" />
+        <PackageReference Include="Svg.Skia" Version="4.9.0" />
+    </ItemGroup>
+
+    <!-- Net platform files (the same set DrawnUi.Net.csproj and the desktop heads compile) -->
+    <ItemGroup>
+        <Compile Include="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\**\*.cs" Exclude="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\obj\**\*.cs;$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\bin\**\*.cs" />
+    </ItemGroup>
+
+    <Import Project="..\..\Shared\DrawnUi\Shared.projitems" Label="Shared" />
+    <Import Project="..\..\SharedNet\SharedNet.projitems" Label="SharedNet" />
+
+    <ItemGroup>
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Features\Pdf\Pdf.cs" />
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Shared\Draw\Base\VisualTreeHandler.cs" />
+        <!-- replaced by the Metal view in Views/SkiaViewAccelerated.iOS.cs -->
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\Views\SkiaViewAccelerated.Net.cs" />
+        <!-- replaced by UIApplication.OpenUrl in Features/Super.iOS.cs: iOS starts no processes -->
+        <Compile Remove="$(MSBuildThisFileDirectory)..\..\Net\DrawnUi\Super.OpenLink.Net.cs" />
+    </ItemGroup>
+
+    <!-- files shared with the MAUI iOS head -->
+    <ItemGroup>
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\Handlers\SKMetalViewRetained.Apple.cs" Link="SharedApple\SKMetalViewRetained.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\DrawnView.Accessibility.Apple.cs" Link="SharedApple\DrawnView.Accessibility.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\SkiaEditor.Apple.cs" Link="SharedApple\SkiaEditor.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Super.Keyboard.Maui.cs" Link="SharedApple\Super.Keyboard.Maui.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\Apple\ThermalStateService.Apple.cs" Link="SharedApple\ThermalStateService.Apple.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Features\Keyboard\KeyboardManager.Apple.cs" Link="SharedApple\KeyboardManager.Apple.cs" />
+    </ItemGroup>
+
+    <!-- files shared with the WPF head: app files by relative path, touch with one id per finger -->
+    <ItemGroup>
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Features\AppPackageServices.Wpf.cs" Link="SharedWpf\AppPackageServices.Wpf.cs" />
+        <Compile Include="..\..\Wpf\Drawnui.Wpf\Views\Canvas.Touch.Wpf.cs" Link="SharedWpf\Canvas.Touch.Wpf.cs" />
+    </ItemGroup>
+
+</Project>

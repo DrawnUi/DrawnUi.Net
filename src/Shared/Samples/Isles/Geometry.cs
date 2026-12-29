@@ -26,7 +26,8 @@ public sealed partial class IslesPage
 
     // Separate older drooping leaves from younger upright growth. Each leaflet folds
     // around midrib and trails in wind. Both layers rotate about same trunk tip.
-    static Mesh3D Palm(bool young){
+    // Coarse: one wide leaflet for that many narrow ones, same outline and cover from far.
+    static Mesh3D Palm(bool young,int coarse=1){
         var mesh=new Surface();
         var random=new Random(young?177:86);
         float Rand()=>random.NextSingle();
@@ -36,8 +37,9 @@ public sealed partial class IslesPage
             float length=1.82f+Rand()*.84f,arch=(young?3.4f:1.78f)+Rand()*1.23f;
             float bend=3.26f+Rand()*.52f,twist=Rand()-.5f;
             V Stem(float t)=>f*(t*length)+r*(twist*t*t)+V.UnitY*(arch*t-bend*t*t);
-            for(int j=0;j<16;j++){
-                float t=j/16f,end=t+.0625f;
+            int stem=coarse>1?4:16;
+            for(int j=0;j<stem;j++){
+                float t=j/(float)stem,end=t+1f/stem;
                 V edge=r*(.023f-.016f*t);
                 mesh.Quad(Stem(t)-edge,Stem(t)+edge,Stem(end)+edge,Stem(end)-edge);
             }
@@ -48,6 +50,8 @@ public sealed partial class IslesPage
                     float w=(.029f+.009f*Rand()),span=Pow(Sin(t*PI),.66f)*(.32f+Rand()*.22f);
                     float sweep=.06f+Rand()*.05f;
                     V Tip(float u)=>Stem(u+sweep)+r*(span*d)-V.UnitY*span*(.39f+twist*d*.58f);
+                    if(j%coarse!=0)continue;
+                    w*=coarse;
                     mesh.Quad(Stem(t),Stem(t+w),Tip(t+w*.4f),Tip(t));
                 }
             }

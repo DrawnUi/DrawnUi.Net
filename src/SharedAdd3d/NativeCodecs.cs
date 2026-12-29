@@ -23,8 +23,8 @@ static unsafe class NativeCodecs
     // Returns 1 = done, 0 = broken or unsupported data, 2 = this library has no KTX2.
     const uint NoSuchDecoder = 2;
 
-#if !(IOS || MACCATALYST) || WORLD3D_METAL
-#if IOS || MACCATALYST
+#if !(IOS || MACCATALYST || MACOS) || WORLD3D_METAL
+#if IOS || MACCATALYST || MACOS
     const string Library = "__Internal";
 #else
     const string Library = "drawnui_add3d";
@@ -39,7 +39,7 @@ static unsafe class NativeCodecs
         throw new DllNotFoundException();
 #endif
 
-#if !(IOS || MACCATALYST || BROWSER)
+#if !(IOS || MACCATALYST || MACOS || BROWSER)
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
     [DllImport("drawnui_codecs", EntryPoint = "dui_decode_v1", CallingConvention = CallingConvention.Cdecl)]
     static extern uint DecodeExtra(int kind, byte* source, int length, byte* target, int capacity, int stride, int filter, int khr);
@@ -52,6 +52,23 @@ static unsafe class NativeCodecs
     internal static bool Meshopt => Main != null || Extra != null;
 
     internal static bool Ktx2 => Has(Main) || Has(Extra);
+
+    /// <summary>KTX2 transcoding of the library DrawnUi.Add3d.Ktx2 brings, for World3D to call; 0 where the Add3D library
+    /// has it itself, or without that package.</summary>
+    internal static nint Transcoder
+    {
+        get
+        {
+#if !(IOS || MACCATALYST || MACOS || BROWSER)
+            if (!Has(Main) && NativeLibrary.TryLoad("drawnui_codecs", typeof(NativeCodecs).Assembly,
+                    DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories, out var library)
+                && NativeLibrary.TryGetExport(library, "dui_transcode_v1", out var transcode))
+                return transcode;
+#endif
+
+            return 0;
+        }
+    }
 
     static bool Has(uint? answer) => answer is { } a && a != NoSuchDecoder;
 
@@ -71,7 +88,7 @@ static unsafe class NativeCodecs
 
     static uint Call(bool extra, int kind, byte* source, int length, byte* target, int capacity, int stride, int filter, int khr)
     {
-#if !(IOS || MACCATALYST || BROWSER)
+#if !(IOS || MACCATALYST || MACOS || BROWSER)
         if (extra)
             return DecodeExtra(kind, source, length, target, capacity, stride, filter, khr);
 #else

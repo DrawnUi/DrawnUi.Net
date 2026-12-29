@@ -38,6 +38,7 @@ public static partial class AddGestures
         }
 
         private readonly SkiaControl _parent;
+        private readonly MultiTapCounter _taps = new();
 
         public GestureListener(SkiaControl control)
         {
@@ -89,7 +90,7 @@ public static partial class AddGestures
                     var parameter = GetCommandLongPressingParameter(_parent);
                     if (parameter == null)
                         parameter = _parent.BindingContext;
-                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () => { command?.Execute(parameter); });
+                    RunCommand(command, parameter);
                     return this;
                 }
             }
@@ -120,9 +121,18 @@ public static partial class AddGestures
                     //Trace.WriteLine($"[CommandTapped] ctx - {_parent.BindingContext} - {parameter}");
                     if (parameter == null)
                         parameter = _parent.BindingContext;
-                    Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () => { command?.Execute(parameter); });
-                    return this;
+                    RunCommand(command, parameter);
                 }
+
+                var multiTapped = GetCommandMultiTapped(_parent);
+                if (multiTapped != null
+                    && _taps.Add(_parent, args, GetMultiTapCount(_parent), GetMultiTapGapMs(_parent)))
+                {
+                    RunCommand(multiTapped, GetCommandMultiTappedParameter(_parent) ?? _parent.BindingContext);
+                }
+
+                if (command != null || multiTapped != null)
+                    return this;
             }
             else if (args.Type == TouchActionResult.Panning)
             {
@@ -174,7 +184,24 @@ public static partial class AddGestures
         }
     }
 
+    /// <summary>Lets the ripple start before the command does its work.</summary>
     public static int CommandDelayMs = 6;
+
+    static void RunCommand(ICommand command, object parameter)
+    {
+        Tasks.StartDelayed(TimeSpan.FromMilliseconds(CommandDelayMs), () =>
+        {
+#if DRAWNUI_NET || BROWSER
+
+            MainThread.BeginInvokeOnMainThread(() => command.Execute(parameter));
+
+#else
+
+            command.Execute(parameter);
+
+#endif
+        });
+    }
 
     /// <summary>
     /// The gesture listener of every control that uses these attached properties, held weakly: a page dropped without
@@ -263,7 +290,8 @@ public static partial class AddGestures
             var needAttach = command != null || pressed != null
                                              || effect != SkiaTouchAnimation.None
                                              || effect2 != SkiaTouchAnimation.None
-                                             || GetCommandLongPressing(control) != null || GetLockPanning(control);
+                                             || GetCommandLongPressing(control) != null || GetLockPanning(control)
+                                             || GetCommandMultiTapped(control) != null;
             return needAttach;
         }
 
@@ -307,6 +335,84 @@ public static partial class AddGestures
         //Trace.WriteLine($"[SetCommandTappedParameter] to {value}");
 
         view.SetValue(CommandTappedParameterProperty, value);
+    }
+
+    /// <summary>
+    /// Runs on the last of <see cref="MultiTapCountProperty"/> quick taps (2 by default, a double tap).
+    /// <see cref="CommandTappedProperty"/> on the same control still runs on every tap.
+    /// </summary>
+    public static readonly BindableProperty CommandMultiTappedProperty =
+        BindableProperty.CreateAttached(
+            "CommandMultiTapped",
+            typeof(ICommand),
+            typeof(AddGestures),
+            null,
+            propertyChanged: OnAttachableChanged);
+
+    public static ICommand GetCommandMultiTapped(BindableObject view)
+    {
+        return (ICommand)view.GetValue(CommandMultiTappedProperty);
+    }
+
+    public static void SetCommandMultiTapped(BindableObject view, ICommand value)
+    {
+        view.SetValue(CommandMultiTappedProperty, value);
+    }
+
+    /// <summary>Parameter of the multi-tap command, the control's BindingContext when not set.</summary>
+    public static readonly BindableProperty CommandMultiTappedParameterProperty =
+        BindableProperty.CreateAttached(
+            "CommandMultiTappedParameter",
+            typeof(object),
+            typeof(AddGestures),
+            null);
+
+    public static object GetCommandMultiTappedParameter(BindableObject view)
+    {
+        return view.GetValue(CommandMultiTappedParameterProperty);
+    }
+
+    public static void SetCommandMultiTappedParameter(BindableObject view, object value)
+    {
+        view.SetValue(CommandMultiTappedParameterProperty, value);
+    }
+
+    /// <summary>How many quick taps run the multi-tap command, 2 by default.</summary>
+    public static readonly BindableProperty MultiTapCountProperty =
+        BindableProperty.CreateAttached(
+            "MultiTapCount",
+            typeof(int),
+            typeof(AddGestures),
+            2);
+
+    public static int GetMultiTapCount(BindableObject view)
+    {
+        return (int)view.GetValue(MultiTapCountProperty);
+    }
+
+    public static void SetMultiTapCount(BindableObject view, int value)
+    {
+        view.SetValue(MultiTapCountProperty, value);
+    }
+
+    /// <summary>
+    /// Longest pause between two taps in milliseconds, -1 (default) for <c>TouchEffect.MultiTapGapMsDefault</c>.
+    /// </summary>
+    public static readonly BindableProperty MultiTapGapMsProperty =
+        BindableProperty.CreateAttached(
+            "MultiTapGapMs",
+            typeof(int),
+            typeof(AddGestures),
+            -1);
+
+    public static int GetMultiTapGapMs(BindableObject view)
+    {
+        return (int)view.GetValue(MultiTapGapMsProperty);
+    }
+
+    public static void SetMultiTapGapMs(BindableObject view, int value)
+    {
+        view.SetValue(MultiTapGapMsProperty, value);
     }
 
     public static readonly BindableProperty CommandLongPressingProperty =
@@ -369,7 +475,7 @@ public static partial class AddGestures
             "AnimationTapped",
             typeof(SkiaTouchAnimation),
             typeof(AddGestures),
-            null,
+            SkiaTouchAnimation.None,
             propertyChanged: OnAttachableChanged);
 
     public static SkiaTouchAnimation GetAnimationTapped(BindableObject view)
@@ -415,7 +521,7 @@ public static partial class AddGestures
             "AnimationPressed",
             typeof(SkiaTouchAnimation),
             typeof(AddGestures),
-            null,
+            SkiaTouchAnimation.None,
             propertyChanged: OnAttachableChanged);
 
     public static SkiaTouchAnimation GetAnimationPressed(BindableObject view)
@@ -458,7 +564,7 @@ public static partial class AddGestures
             "LockPanning",
             typeof(bool),
             typeof(AddGestures),
-            null,
+            false,
             propertyChanged: OnAttachableChanged);
 
     public static bool GetLockPanning(BindableObject view)

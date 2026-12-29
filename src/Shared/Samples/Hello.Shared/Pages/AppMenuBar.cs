@@ -25,6 +25,7 @@ public sealed class AppMenuBar : SkiaShape
     private static readonly Color Selected = Color.Parse("#0D6EFD");
     private static readonly Color LineHover = Color.Parse("#343B52");
     private static readonly Color Muted = Color.Parse("#ADB5BD");
+    private static readonly Color Inactive = Color.Parse("#6C757D"); // the titles of a window behind another one
     private static readonly Color Edge = Color.Parse("#3B4256");
     private static readonly Color Accent = Color.Parse("#6EA8FE");
 
@@ -153,6 +154,19 @@ public sealed class AppMenuBar : SkiaShape
         KeyboardManager.KeyUp += OnKeyUp;
     }
 
+    /// <inheritdoc/>
+    protected override void OnLayoutReady()
+    {
+        base.OnLayoutReady();
+        if (Superview == null)
+            return;
+        Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
+        Superview.AccessibilityManager.FocusChanged += OnFocusMoved;
+        Superview.WindowActiveChanged -= OnWindowActiveChanged;
+        Superview.WindowActiveChanged += OnWindowActiveChanged;
+        PaintBar();
+    }
+
     public override void OnDisposing()
     {
         HelloHead.RouteChanged -= OnRouteChanged;
@@ -222,7 +236,11 @@ public sealed class AppMenuBar : SkiaShape
                         using (pixels)
                         using (var png = pixels.Encode(SKEncodedImageFormat.Png, 100))
                         {
-                            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "DrawnUI");
+                            // Mac Catalyst names a folder inside Documents as MyPictures
+                            var pictures = OperatingSystem.IsMacCatalyst()
+                                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Pictures")
+                                : Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+                            var folder = Path.Combine(pictures, "DrawnUI");
                             Directory.CreateDirectory(folder);
                             var path = Path.Combine(folder, $"{HelloHead.Title.Replace(' ', '-')}-{DateTime.Now:yyyyMMdd-HHmmss}.png");
                             using (var file = File.Create(path))
@@ -402,20 +420,29 @@ public sealed class AppMenuBar : SkiaShape
 
     private MenuNode TitleNode(int index) => index == Hamburger ? _hamburger : _titles[index];
 
+    /// <summary>Tab brought the keyboard to this title and no menu is open: it shows the selected look (menu titles draw no focus ring).</summary>
+    private bool HoldsKeyboard(MenuNode node) => _title < 0 && _open < 0 && ReferenceEquals(Superview?.KeyboardFocusNode, node);
+
     /// <summary>The selected look where the keyboard is and on the open menu's title, the lighter hover under the mouse.</summary>
     private void PaintBar()
     {
         var open = IsOpen ? _open : -1;
+        // a desktop window behind another one has gray titles (CanExit: the head runs in a window of its own)
+        var color = HelloHead.CanExit && Superview?.IsWindowActive == false ? Inactive : Colors.White;
         foreach (var index in Enumerable.Range(0, _titles.Length).Append(Hamburger))
         {
             var node = TitleNode(index);
             // one selection at a time: an open menu's title hands the selected look to the line the keyboard lit in it
             // and keeps the open (hover) look until the selection comes back to the bar
             var litInside = index == open && _keys && _lit >= 0;
-            var strong = !litInside && (index == open || index == _title);
+            var strong = !litInside && (index == open || index == _title || HoldsKeyboard(node));
             var hover = !strong && !_keys && index == _hovered;
             node.BackgroundColor = strong ? Selected : index == open || hover ? Hover : Colors.Transparent;
             node.AccessibilityIsExpanded = index == open;
+            if (node.Children[0] is SkiaSvg icon)
+                icon.TintColor = color;
+            else if (node.Children[0] is SkiaLabel label)
+                label.TextColor = color;
         }
     }
 
@@ -470,6 +497,8 @@ public sealed class AppMenuBar : SkiaShape
         if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && _onBar && !IsOpen
             && !DrawingRect.Contains(args.Event.Location.X, args.Event.Location.Y))
             LetGoOnPress();
+        else if (args.Type == AppoMobi.Gestures.TouchActionResult.Down && !_onBar)
+            PaintBar(); // the press took the keyboard off a title Tab had brought it to
         return NotePointer(args);
     });
 
@@ -968,10 +997,6 @@ public sealed class AppMenuBar : SkiaShape
             return;
         _onBar = true;
         _back = Superview.KeyboardFocusNode as SkiaControl;
-        Superview.WindowActiveChanged -= OnWindowActiveChanged;
-        Superview.WindowActiveChanged += OnWindowActiveChanged;
-        Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
-        Superview.AccessibilityManager.FocusChanged += OnFocusMoved;
     }
 
     // Tab (or a screen reader) moved the keyboard focus off the bar and its menus: the bar lets go and leaves the
@@ -979,7 +1004,11 @@ public sealed class AppMenuBar : SkiaShape
     private void OnFocusMoved(ISkiaAccessibilityNode node)
     {
         if (!_onBar || node is not SkiaControl control || IsMenuNode(control))
+        {
+            PaintBar();
             return;
+        }
+
         _onBar = false;
         LeaveBar();
     }
@@ -1007,20 +1036,16 @@ public sealed class AppMenuBar : SkiaShape
         return false;
     }
 
-    // another window took the keyboard: the bar lets go of it, as desktop menu bars do
+    // another window took the keyboard: the bar lets go of it and its titles turn gray, as desktop menu bars do
     private void OnWindowActiveChanged(object sender, bool active)
     {
         if (!active && _onBar)
             LeaveBar();
+        PaintBar();
     }
 
     private void LeaveBar()
     {
-        if (Superview != null)
-        {
-            Superview.WindowActiveChanged -= OnWindowActiveChanged;
-            Superview.AccessibilityManager.FocusChanged -= OnFocusMoved;
-        }
         CloseMenu();
         _title = -1;
         _keys = false;

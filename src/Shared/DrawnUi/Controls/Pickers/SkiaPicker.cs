@@ -61,6 +61,14 @@ public partial class SkiaPicker : SkiaLayout
         base.RebuildDefaultContent();
     }
 
+    /// <summary>
+    /// Enter, Space or a screen reader's activation opens the list, as a tap on the field does.
+    /// </summary>
+    public override void OnAccessibilityActivated()
+    {
+        _ = OpenSelectionAsync();
+    }
+
     private void BuildDefaultContent(PickerStyleMetrics style)
     {
         var contentRow = new SkiaLayout()

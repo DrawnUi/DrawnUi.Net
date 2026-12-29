@@ -36,6 +36,10 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
+        // The keyboard and screen readers reach every button and read every label.
+        SkiaButton.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleButton;
+        SkiaLabel.DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleText;
+
         return builder.Build();
     }
 }

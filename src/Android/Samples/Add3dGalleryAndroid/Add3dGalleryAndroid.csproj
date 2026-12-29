@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0-android</TargetFramework>
+        <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RootNamespace>Add3dGallery</RootNamespace>
+        <AssemblyName>Add3dGalleryAndroid</AssemblyName>
+        <ApplicationId>net.drawnui.add3dgallery</ApplicationId>
+        <ApplicationTitle>3D .NET</ApplicationTitle>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <GalleryFonts>..\..\..\Maui\Samples\Add3dGalleryMaui\Resources\Fonts\</GalleryFonts>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.Android\DrawnUi.Android.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Android.Game\DrawnUi.Android.Game.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.Android.Add3d\DrawnUi.Android.Add3d.csproj" />
+    </ItemGroup>
+
+    <!-- the Android SDK's implicit usings hide DrawnUI's own names -->
+    <ItemGroup>
+        <Using Remove="Android.App" />
+        <Using Remove="Android.Widget" />
+        <Using Remove="Android.OS.Bundle" />
+    </ItemGroup>
+
+    <!-- DrawnUI resolves "fonts/..." in the apk -->
+    <ItemGroup>
+        <AndroidAsset Include="$(GalleryFonts)OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
+        <AndroidAsset Include="$(GalleryFonts)OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
+    </ItemGroup>
+
+    <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
+    <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
+
+</Project>

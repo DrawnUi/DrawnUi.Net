@@ -204,7 +204,7 @@
                      @oncontextmenu:preventDefault="@HasContextMenu(node)"
                      @onfocus="() => OnA11yFocus(node)"
                      @onblur="() => OnA11yBlur(node)">
-                    @node.Label
+                    @(node.Role is "textbox" or "searchbox" ? node.Text : node.Label)
                 </div>
             }
         </div>

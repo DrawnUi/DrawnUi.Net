@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace DrawnUi.Draw;
@@ -80,8 +80,7 @@ public partial class SkiaScroll
             if (_viewportOffsetY != value)
             {
                 _viewportOffsetY = value;
-                if (!NeedUpdate)
-                    Update();
+                Update();
                 //OnPropertyChanged();
             }
         }
@@ -98,8 +97,7 @@ public partial class SkiaScroll
             if (_viewportOffsetX != value)
             {
                 _viewportOffsetX = value;
-                if (!NeedUpdate)
-                    Update();
+                Update();
                 //OnPropertyChanged();
             }
         }
@@ -214,14 +212,10 @@ public partial class SkiaScroll
     bool _clampOffsetToBoundsPending;
 
     /// <summary>
-    /// Called on draw after the bounds changed (see InitializeViewport).
-    /// The draw path's content-size clamp does not cover this: SetMeasured already copies the content
-    /// size into _lastContentSize during the measure pass, so after any re-measure the draw never sees a
-    /// change. Shrinking content (fewer items) then left the viewport parked past its end forever with
-    /// nothing on screen (device 2026-09-10, FiltersCamera looks strip: 38 looks -> 14, offset -1890
-    /// against a max of -1791). Guards: settled measurement (MeasureVisible extents are transient
-    /// mid-flight), and no clamp under a live gesture, fling/bounce or pull-to-refresh, where being past
-    /// the edge is intentional.
+    /// Called on draw after the bounds changed (see InitializeViewport): brings the offset back inside the
+    /// content after it gets smaller. Waits for a settled measurement (MeasureVisible extents are transient
+    /// mid-flight) and while a gesture, fling, bounce or pull to refresh runs, where being past the edge is
+    /// intentional.
     /// </summary>
     protected virtual void ClampOffsetToBoundsIfPending()
     {
@@ -229,11 +223,7 @@ public partial class SkiaScroll
             return;
         _clampOffsetToBoundsPending = false;
 
-        bool measureSettled = !(Content is SkiaLayout mvl && mvl.IsTemplated
-                                && mvl.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible
-                                && mvl.LastMeasuredIndexLocal < (mvl.EffectiveItemsSource?.Count ?? 0) - 1);
-
-        if (measureSettled && !IsUserPanning && !IsScrolling && !IsRefreshing)
+        if (IsContentMeasured && !IsUserPanning && !IsScrolling && !IsRefreshing)
         {
             var overscroll = CalculateOverscrollDistance((float)ViewportOffsetX, (float)ViewportOffsetY);
             if (overscroll.X != 0)
@@ -250,6 +240,14 @@ public partial class SkiaScroll
     }
 
     bool onceAfterInitializeViewport;
+
+    /// <summary>
+    /// False while a MeasureVisible list still measures its rows in the background: the content's extent is a guess
+    /// then, so an offset cut to it is for the frame only and never written back.
+    /// </summary>
+    bool IsContentMeasured => !(Content is SkiaLayout list && list.IsTemplated
+                                && list.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible
+                                && list.LastMeasuredIndexLocal < (list.EffectiveItemsSource?.Count ?? 0) - 1);
 
     public bool IsViewportReady { get; protected set; }
 
@@ -401,7 +399,10 @@ public partial class SkiaScroll
 
         this.UpdateVisibleIndex();
 
-        ExecuteDelayedScrollOrders();
+        // a parent may measure this scroll at several sizes before the final one: an index order waits for Draw, which
+        // runs it every frame on the final layout
+        if (!OrderedScrollToIndex.IsSet)
+            ExecuteDelayedScrollOrders();
 
         if (CheckNeedToSnap())
             Snap(0);
@@ -1416,7 +1417,11 @@ public partial class SkiaScroll
     /// Scrolls every enclosing SkiaScroll so <paramref name="control"/> is inside its viewport
     /// (used when keyboard / screen-reader focus lands on an off-screen node). No-op when already visible.
     /// </summary>
-    public static void EnsureVisible(SkiaControl control, float maxTimeSecs = 0.25f, float paddingPts = 8f)
+    public static void EnsureVisible(SkiaControl control, float maxTimeSecs = 0.25f, float paddingPts = 8f) =>
+        EnsureVisible(control, maxTimeSecs, paddingPts, 0);
+
+    /// <summary>The same, keeping <paramref name="margin"/> (a share of the viewport) free around the control, see <see cref="RevealBy"/>.</summary>
+    internal static void EnsureVisible(SkiaControl control, float maxTimeSecs, float paddingPts, float margin)
     {
         var parent = control?.Parent;
         while (parent is SkiaControl p)
@@ -1429,15 +1434,10 @@ public partial class SkiaScroll
                 if (r.IsEmpty)
                 {
                     // scrolled out of view, so not drawn and without a rect: scrolled in over the next frames
-                    control.Superview?.AccessibilityManager.Reveal(control);
+                    control.Superview?.AccessibilityManager.Reveal(control, margin);
                     return;
                 }
-                var v = SKRect.Create(scroll.GetSelfDrawingPosition(), scroll.LastDrawnAt.Size);
-                float dx = 0, dy = 0;
-                if (r.Top < v.Top) dy = (v.Top - r.Top) / scale + paddingPts;
-                else if (r.Bottom > v.Bottom) dy = -((r.Bottom - v.Bottom) / scale + paddingPts);
-                if (r.Left < v.Left) dx = (v.Left - r.Left) / scale + paddingPts;
-                else if (r.Right > v.Right) dx = -((r.Right - v.Right) / scale + paddingPts);
+                var (dx, dy) = scroll.RevealBy(r, paddingPts, margin);
                 if (dx != 0 || dy != 0)
                 {
                     var offset = scroll.InternalViewportOffset.Units;
@@ -1446,6 +1446,40 @@ public partial class SkiaScroll
             }
             parent = p.Parent;
         }
+    }
+
+    /// <summary>
+    /// How far, in points, the content moves until <paramref name="r"/> (canvas pixels) is inside the viewport. With a
+    /// <paramref name="margin"/> this share of the viewport stays free before and after it along the scroll, as far as there
+    /// is room and content: what comes next is drawn already.
+    /// </summary>
+    internal (float X, float Y) RevealBy(SKRect r, float paddingPts = 8f, float margin = 0)
+    {
+        var scale = (float)RenderingScale;
+        var v = SKRect.Create(GetSelfDrawingPosition(), LastDrawnAt.Size);
+        if (margin > 0)
+        {
+            paddingPts = 0;
+            var along = Orientation == ScrollOrientation.Horizontal ? v.Width : v.Height;
+            var length = Orientation == ScrollOrientation.Horizontal ? r.Width : r.Height;
+            var free = Math.Min(along * margin, (along - length) / 2 - 1);
+            if (free > 0)
+                r.Inflate(Orientation == ScrollOrientation.Horizontal ? free : 0, Orientation == ScrollOrientation.Horizontal ? 0 : free);
+        }
+
+        float dx = 0, dy = 0;
+        if (r.Top < v.Top) dy = (v.Top - r.Top) / scale + paddingPts;
+        else if (r.Bottom > v.Bottom) dy = -((r.Bottom - v.Bottom) / scale + paddingPts);
+        if (r.Left < v.Left) dx = (v.Left - r.Left) / scale + paddingPts;
+        else if (r.Right > v.Right) dx = -((r.Right - v.Right) / scale + paddingPts);
+        if (margin > 0)
+        {
+            var offset = InternalViewportOffset.Units;
+            var target = ClampOffsetHard(offset.X + dx, offset.Y + dy);
+            return (target.X - offset.X, target.Y - offset.Y);
+        }
+
+        return (dx, dy);
     }
 
     public void ScrollToTop(float maxTimeSecs)

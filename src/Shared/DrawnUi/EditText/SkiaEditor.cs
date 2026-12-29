@@ -1,4 +1,4 @@
-﻿using AppoMobi.Specials;
+using AppoMobi.Specials;
 using DrawnUi.Draw;
 using System.Diagnostics;
 using System.Windows.Input;
@@ -26,14 +26,8 @@ namespace DrawnUi.Draw
         public override bool WillClipBounds => true;
 
         /// <summary>
-        /// Clip editor content to the FULL drawing rect, never the stroke-inset path — so a
-        /// bordered editor clips exactly like a borderless one.
-        /// Glyph descenders (g, j, p) can extend BELOW the font's metric line box (how far depends
-        /// on the font). Borderless styles clip content to the full rect, so that overflow still
-        /// shows; the base contracts the content clip for a stroke, so on bordered styles
-        /// (Cupertino/Windows) the same overflow gets cut — a visibly large cut with fonts whose
-        /// glyphs overshoot their metrics. The border still draws via the shape path and the
-        /// editor's Padding keeps text clear of the frame, so ignoring the stroke inset here is safe.
+        /// Clips the content to the full drawing rect, with or without a border, so letters that reach below the
+        /// line (g, j, p) are drawn whole. Padding keeps the text clear of the border.
         /// </summary>
         protected override SKRect CalculateClipSizeForStroke(SKRect destination, float scale) => destination;
 
@@ -41,12 +35,7 @@ namespace DrawnUi.Draw
         protected override bool ClipDependsOnlyOnShape => GetType() == typeof(SkiaEditor);
 
         /// <summary>
-        /// Lay children out in the FULL padded area, never the stroke-inset one. The base insets the
-        /// children rect by the stroke (see <see cref="SkiaShape.CalculateContentSizeForStroke"/>), which
-        /// on a single-line editor leaves the placeholder/text label ~2px shorter than one line, so it
-        /// clips its OWN descenders (g, j, p) — the visible cut on bordered styles (Cupertino/Windows).
-        /// The border still draws via the shape path and Padding keeps text off it, so ignoring the
-        /// stroke inset for content layout is safe.
+        /// Gives the content the full padded area, with or without a border, so a line of text keeps its whole height.
         /// </summary>
         protected override SKRect CalculateContentSizeForStroke(SKRect destination, float scale)
             => ContractPixelsRectForContent(destination, scale, UsePadding);
@@ -197,6 +186,12 @@ namespace DrawnUi.Draw
             _placeholderLabel.Text = PlaceholderText;
             _placeholderLabel.TextColor = PlaceholderColor;
             _placeholderLabel.HorizontalTextAlignment = PlaceholderHorizontalAlignment;
+            _placeholderLabel.VerticalOptions = VerticalTextAlignment switch
+            {
+                TextAlignment.Center => LayoutOptions.Center,
+                TextAlignment.End => LayoutOptions.End,
+                _ => LayoutOptions.Start,
+            };
             _placeholderLabel.FontFamily = FontFamily;
             _placeholderLabel.FontSize = FontSize;
             _placeholderLabel.FontWeight = FontWeight;
@@ -659,6 +654,25 @@ namespace DrawnUi.Draw
 
         public override ScaledSize OnMeasuring(float widthConstraint, float heightConstraint, float scale)
         {
+            InitializeDefaultContent(); // the first measure needs the label too: text set before it is aligned at once
+
+            // Text placed at the center or the end needs a box as tall as the field to be placed in; taller text
+            // grows past it and scrolls from its first line.
+            if (Label != null)
+            {
+                var minHeight = -1.0;
+                if (VerticalTextAlignment != TextAlignment.Start
+                    && (HeightRequest >= 0 || VerticalOptions.Alignment == LayoutAlignment.Fill)
+                    && float.IsFinite(heightConstraint) && heightConstraint > 0)
+                {
+                    var box = GetMeasuringConstraints(CreateMeasureRequest(widthConstraint, heightConstraint, scale)).Content;
+                    minHeight = Math.Max(0, box.Height / scale - Label.Margin.VerticalThickness);
+                }
+
+                if (Label.MinimumHeightRequest != minHeight)
+                    Label.MinimumHeightRequest = minHeight;
+            }
+
             // Single-line: the label is Start-aligned inside a horizontal scroll and measures to its
             // content, so Center/End alignment had nothing to align in. Give it the editor viewport as
             // a MINIMUM: short text centers in the field, longer text still grows past it and scrolls.
@@ -699,7 +713,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// This is Done or Enter key, so maybe just split lines in specific case
+        /// Does what the Enter key does: submits the text, or adds a line break in a multiline editor unless ReturnType is Send.
         /// </summary>
         public void Submit()
         {
@@ -745,15 +759,14 @@ namespace DrawnUi.Draw
         /// positions and ONE ENTRY PER UTF-16 CODE UNIT. The caret math indexes by code unit
         /// (<see cref="CursorPosition"/> is a code-unit offset into <see cref="Text"/>), so a
         /// multi-unit glyph (surrogate-pair emoji, some CJK) must occupy as many slots as it has
-        /// code units — otherwise the line looks shorter than the text and the caret can't reach
-        /// past it (e.g. paste "play😉" left the caret stuck at start).
+        /// code units, so the caret can reach every position of the text.
         /// A single-span line whose glyphs are all one code unit (the common ASCII/plain case)
         /// takes a zero-allocation fast path and returns the span's array unchanged.
         /// </summary>
         protected virtual LineGlyph[] GetLineGlyphs(TextLine line) => SkiaLabel.GetLineGlyphs(line);
 
         /// <summary>
-        /// Input in pixels
+        /// Text index nearest to a point, given in pixels.
         /// </summary>
         /// <param name="x"></param>
         /// <param name="y"></param>
@@ -795,24 +808,25 @@ namespace DrawnUi.Draw
                             return Math.Min(stop, Text?.Length ?? stop);
                         }
 
-                        var posInline = 0;
-                        var prevX = 0f;
-                        foreach (var charX in lineGlyphs)
+                        // the letter edge nearest to the point, the smaller index on a tie
+                        var nearest = 0;
+                        var last = lineGlyphs[^1];
+                        var distance = float.MaxValue;
+                        for (var i = 0; i <= lineGlyphs.Length; i++)
                         {
-                            //we are checking x vs next char in line, not not current
-                            if (prevX <= posX && posX <= charX.Position)
+                            var edge = i < lineGlyphs.Length ? lineGlyphs[i].Position : last.Position + last.Width;
+                            var toEdge = Math.Abs(edge - posX);
+                            if (toEdge < distance)
                             {
-                                return firstPosInLine + posInline;
+                                distance = toEdge;
+                                nearest = i;
                             }
-                            prevX = charX.Position;
-                            posInline++;
                         }
 
-                        //if we fallen here means we clicked outside the line.
-                        var endPos = firstPosInLine + posInline;
+                        var endPos = firstPosInLine + nearest;
                         // If the glyph array included a trailing editor break, step back so cursor lands
                         // at end-of-line rather than at the start of the next line.
-                        if (Text != null && endPos > 0 && endPos - 1 < Text.Length && IsEditorBreak(Text[endPos - 1]))
+                        if (Text != null && endPos > firstPosInLine && endPos - 1 < Text.Length && IsEditorBreak(Text[endPos - 1]))
                             endPos--;
                         // clamp — glyph array can have N+1 slots for N chars (end-of-text sentinel)
                         return Math.Min(endPos, Text?.Length ?? endPos);
@@ -981,6 +995,9 @@ namespace DrawnUi.Draw
             }
 
             PlaceCaretAndFocus(pos);
+            // a mouse drag from here selects, as in any desktop text field; a finger never gets here (see above)
+            _selectionAnchor = pos;
+            _selectionDragMode = SelectionDragMode.ExtendFromAnchor;
             return this;
             break;
 
@@ -1220,7 +1237,15 @@ namespace DrawnUi.Draw
                                 else if (HorizontalTextAlignment == DrawTextAlignment.End)
                                     cursorX = viewportW - Cursor.WidthRequest;
                             }
-                            MoveCursorTo(cursorX, 0);
+
+                            var room = Math.Max(0, Label.MinimumHeightRequest - Cursor.HeightRequest);
+                            var cursorY = VerticalTextAlignment switch
+                            {
+                                TextAlignment.Center => room / 2,
+                                TextAlignment.End => room,
+                                _ => 0,
+                            };
+                            MoveCursorTo(cursorX, cursorY);
                             SetCursorVisible(IsFocused && CanShowCursor);
                         }
 #if !BROWSER
@@ -1362,7 +1387,7 @@ namespace DrawnUi.Draw
                         _selectionControl.SelectionStart = selectionStart;
                         _selectionControl.SelectionLength = ToLayoutIndex(CursorPosition + SelectionLength) - selectionStart;
                         _selectionControl.SelectionColor = SelectionColor;
-                        _selectionControl.Invalidate();
+                        _selectionControl.Update(); // the lines may be new: drawn again, never measured
                     }
                 }
 
@@ -1476,7 +1501,9 @@ namespace DrawnUi.Draw
                 }
             }
 
-            Invalidate();
+            // a caret changes no size: measuring here would give the label new lines, which place the caret again, on and on
+            if (moved)
+                Update();
         }
 
         /// <summary>
@@ -1933,8 +1960,7 @@ namespace DrawnUi.Draw
         /// <summary>
         /// Number of UTF-16 code units to remove for <paramref name="count"/> grapheme clusters
         /// ending at <paramref name="caret"/> (backspace). Grapheme-aware so a surrogate-pair emoji
-        /// (😉), a ZWJ sequence (👨‍👩‍👧) or a skin-toned emoji (👍🏽) is deleted whole — never split
-        /// into an orphaned surrogate that corrupts the string (and the markdown/rich-label parser).
+        /// (😉), a ZWJ sequence (👨‍👩‍👧) or a skin-toned emoji (👍🏽) is deleted whole.
         /// </summary>
         public static int CodeUnitsBeforeCaret(string text, int caret, int count)
         {
@@ -2349,14 +2375,26 @@ namespace DrawnUi.Draw
             get { return (string)GetValue(TextProperty); }
             set { SetValue(TextProperty, value); }
         }
-        /// <summary>Default role for every instance (React parity). Set to null to make the control opt-in again.</summary>
+        /// <summary>Default screen reader role of this control type. Set to null to give a role only where an app asks for it.</summary>
         public static string? DefaultAccessibilityRole = DrawnUi.Models.Aria.RoleTextBox;
 
         protected override string? GetDefaultAccessibilityRole() => DefaultAccessibilityRole;
 
-        /// <summary>The typed text, else the placeholder. A password field never exposes its text: only the placeholder.</summary>
-        protected override string? DefaultAccessibilityLabel()
-            => !IsPassword && !string.IsNullOrEmpty(Text) ? Text : (string.IsNullOrEmpty(PlaceholderText) ? null : PlaceholderText);
+        /// <summary>A field is named by its placeholder unless the app gives it a name; the typed text is its value, see <see cref="GetAccessibilityText"/>.</summary>
+        protected override string? DefaultAccessibilityLabel() => string.IsNullOrEmpty(PlaceholderText) ? null : PlaceholderText;
+
+        /// <summary>The typed text, null for a password: its text is never given out.</summary>
+        public override string? GetAccessibilityText() => IsPassword ? null : Text ?? string.Empty;
+
+        /// <inheritdoc/>
+        public override bool OnAccessibilitySetText(string text)
+        {
+            if (IsPassword || !AccessibilityCanInteract)
+                return false;
+
+            Text = text ?? string.Empty;
+            return true;
+        }
 
         /// <summary>A text field is a Tab stop by default, like a native text box, with no Tapped handler needed.</summary>
         protected override bool DefaultAccessibilityCanInteract() => true;
@@ -2396,6 +2434,13 @@ namespace DrawnUi.Draw
         {
             if (bindable is SkiaEditor control)
             {
+                // a selection never reaches past the text: code can replace the text under one
+                var rest = Math.Max(0, ((string)newvalue ?? string.Empty).Length - Math.Max(0, control.CursorPosition));
+                if (control.SelectionLength > rest)
+                {
+                    control.SelectionLength = rest;
+                }
+
                 control.NotifyAccessibility();
                 MainThread.BeginInvokeOnMainThread(() =>
                 {

@@ -198,9 +198,11 @@
 
             OnAnimatorInitializing();
 
-            if (_delayedPlay || (AutoPlay && CheckCanStartAnimator()))
+            // PlayWhenAvailable: Start() was called before the frames were loaded
+            if (_delayedPlay || PlayWhenAvailable || (AutoPlay && CheckCanStartAnimator()))
             {
                 _delayedPlay = false;
+                PlayWhenAvailable = false;
                 Start();
             }
         }
@@ -254,6 +256,7 @@
             if (CanPlay)
             {
                 OnAnimatorStarting();
+                Animator.Repeat = Repeat; // the animator counts its own down while playing
                 Animator.Start(delayMs);
             }
 
@@ -275,10 +278,21 @@
                 return;
             }
 
-            Animator.Stop();
+            IsStopping = true;
+            try
+            {
+                Animator.Stop();
+            }
+            finally
+            {
+                IsStopping = false;
+            }
 
             Update();
         }
+
+        /// <summary>Inside <see cref="Stop"/>: <see cref="OnFinished"/> was not reached by playing to the end.</summary>
+        protected bool IsStopping { get; private set; }
 
         /// <summary>
         ///     ratio 0-1

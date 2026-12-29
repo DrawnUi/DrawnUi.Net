@@ -193,8 +193,23 @@ namespace DrawnUi.Draw
                 path.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
                 return;
 
+
+#if DRAWNUI_ANDROID
+
+            // a relative path is an Android asset, inside the apk
             if (!Path.IsPathRooted(path))
-                path = Path.Combine(AppContext.BaseDirectory, path);
+            {
+                var bytes = DrawnUi.Droid.AppPackageServices.ReadAsset(path);
+                var face = bytes == null ? null : SKTypeface.FromData(SKData.CreateCopy(bytes));
+                if (face != null)
+                    _fonts[alias] = face;
+                return;
+            }
+
+#endif
+
+            if (!Path.IsPathRooted(path))
+                path = Path.Combine(AppFiles.Directory, path);
 
             if (!File.Exists(path))
                 return;

@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net10.0-maccatalyst;net11.0-maccatalyst</TargetFrameworks>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <!-- the lowest the .NET 11 SDK builds for -->
+        <SupportedOSPlatformVersion Condition="$(TargetFramework.StartsWith('net11.0'))">17.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>DrawnUi.Apple</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Title>DrawnUI.NET for Mac Catalyst</Title>
+        <PackageId>DrawnUi.MacCatalyst</PackageId>
+        <Description>Mac host for DrawnUI: Metal canvas for .NET Mac Catalyst apps with mouse, trackpad, keyboard and VoiceOver. No MAUI needed.</Description>
+        <PackageTags>drawnui mac macos maccatalyst metal skia skiasharp</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>icon128.png</PackageIcon>
+        <CreatePackage>false</CreatePackage>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_MACCATALYST</DefineConstants>
+    </PropertyGroup>
+
+    <Import Project="..\..\iOS\DrawnUi.iOS\DrawnUi.Apple.props" />
+
+    <!-- the hosting view is the one of the iOS head; mouse, trackpad and Mac keys are in Views\DrawnUiView.Mac.cs -->
+    <ItemGroup>
+        <Compile Include="..\..\iOS\DrawnUi.iOS\Features\Super.iOS.cs" Link="SharedApple\Super.iOS.cs" />
+        <Compile Include="..\..\iOS\DrawnUi.iOS\Views\DrawnUiView.cs" Link="SharedApple\DrawnUiView.cs" />
+        <Compile Include="..\..\iOS\DrawnUi.iOS\Views\DrawnView.iOS.cs" Link="SharedApple\DrawnView.iOS.cs" />
+        <Compile Include="..\..\iOS\DrawnUi.iOS\Views\SkiaViewAccelerated.iOS.cs" Link="SharedApple\SkiaViewAccelerated.iOS.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\MacCatalyst\MacWindowFocus.cs" Link="SharedApple\MacWindowFocus.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\MacCatalyst\Super.Fullscreen.Mac.cs" Link="SharedApple\Super.Fullscreen.Mac.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md" Link="README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+</Project>

@@ -256,7 +256,8 @@ namespace DrawnUi.Draw
             typeof(SkiaHotspot),
             null);
         /// <summary>
-        /// Runs when the user taps the hotspot.
+        /// Runs when the user taps the hotspot. It runs on a background thread, so it can process data without
+        /// holding up the UI; wrap what touches native UI in <c>MainThread.BeginInvokeOnMainThread</c>.
         /// </summary>
         public ICommand CommandTapped
         {

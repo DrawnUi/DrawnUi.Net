@@ -486,16 +486,18 @@ namespace DrawnUi.Controls
 
             await AwaitNavigationLock();
 
-            if (notify)
-            {
-                if (!NotifyAndCheckCanNavigate(page as SkiaControl, null, NavigationSource.Push))
-                    return;
-            }
-
             try
             {
+                if (notify && !NotifyAndCheckCanNavigate(page as SkiaControl, null, NavigationSource.Push))
+                    return;
+
                 NavigationLayout.PushView(page as SkiaControl, animated, false);
-                NavigationStackScreens.AddLast(new PageInStack { Page = page });
+                NavigationStackScreens.AddLast(new PageInStack
+                {
+                    Page = page,
+                    OpenedFrom = Canvas?.KeyboardFocusNode ?? Canvas?.AccessibilityManager.FocusedNode,
+                });
+                OnPagesStackChanged(NavigationStackScreens.Count);
 
                 if (notify)
                     OnNavigated(new(page as SkiaControl, null, NavigationSource.Push));
@@ -620,11 +622,14 @@ namespace DrawnUi.Controls
                     if (!NotifyAndCheckCanNavigate(inStack.Page as SkiaControl, inStack.Route, NavigationSource.Pop))
                         return null;
 
+                    ReturnKeyboard(inStack.Page as SkiaControl, inStack);
                     await NavigationLayout.PopPage();
 
                     NavigationStackScreens.RemoveLast();
 
                     RemoveFromCurrentRouteNodes(inStack.Page as SkiaControl);
+
+                    OnPagesStackChanged(NavigationStackScreens.Count);
 
                     OnNavigated(new(inStack.Page as SkiaControl, CurrentRouteAuto, NavigationSource.Pop));
 
@@ -642,6 +647,13 @@ namespace DrawnUi.Controls
         #endregion
 
         #region HELPERS
+
+        /// <summary>The page closes with the keyboard in it: what <paramref name="opened"/> was opened from gets it back.</summary>
+        private void ReturnKeyboard(SkiaControl closing, PageInStack opened)
+        {
+            if (closing != null && opened?.OpenedFrom is { } focus && Canvas?.HasKeyboardIn(closing) == true)
+                Canvas.AccessibilityManager.RequestFocusReturn(focus);
+        }
 
         SKColor GetAverageColor(SKImage image)
         {
@@ -1082,7 +1094,7 @@ namespace DrawnUi.Controls
                     }
                     else
                     {
-                        await modal.TranslateToAsync(0, ShellLayout.MeasuredSize.Units.Height, 250, Easing.BounceOut);
+                        await modal.TranslateToAsync(0, ShellLayout.MeasuredSize.Units.Height, 250, Easing.Linear);
 
                         removed = modal;
                     }
@@ -1220,9 +1232,9 @@ namespace DrawnUi.Controls
                 {
                     await RemoveModal(modal, animated);
 
-                    OnNavigated(new(modal, CurrentRouteAuto, NavigationSource.Pop));
+                    OnNavigated(new(removed, CurrentRouteAuto, NavigationSource.Pop));
 
-                    return modal;
+                    return removed;
                 }
                 // closing the drawer above usually took it out already (LeaveModalStack)
                 if (NavigationStackModals.Remove(inStack))
@@ -1573,7 +1585,7 @@ namespace DrawnUi.Controls
                     await UnfreezeRootLayout(popup, false);
             }
             await Popups.CloseAll();
-            OnToastsStackChanged(Popups.NavigationStack.Count);
+            OnPopupsStackChanged(Popups.NavigationStack.Count);
         }
 
         /// <summary>
@@ -2295,6 +2307,7 @@ namespace DrawnUi.Controls
 
             try
             {
+                ReturnKeyboard(NavigationStackScreens.LastOrDefault()?.Page as SkiaControl, NavigationStackScreens.FirstOrDefault());
                 NavigationLayout.PopAllTabsToRoot();
 
                 // the screens it took off leave the stack and the route too, as PopAsync does for one: CurrentRouteAuto,
@@ -2308,7 +2321,10 @@ namespace DrawnUi.Controls
                 }
 
                 if (removed != null)
+                {
+                    OnPagesStackChanged(0);
                     OnNavigated(new(removed.Page as SkiaControl, CurrentRouteAuto, NavigationSource.Pop));
+                }
             }
             finally
             {
@@ -2339,6 +2355,9 @@ namespace DrawnUi.Controls
             public string Route { get; set; }
             public IDictionary<string, object> Arguments { get; set; }
             public BindableObject Page { get; set; }
+
+            // what had the keyboard when the page opened, gets it back on Back
+            internal ISkiaAccessibilityNode OpenedFrom { get; set; }
         }
 
 
@@ -2459,11 +2478,10 @@ namespace DrawnUi.Controls
                 else if (page.BindingContext != null)
                 {
                     var type = page.BindingContext.GetType();
-                    var t = type.GetAttribute<QueryPropertyAttribute>();
-                    if (t is QueryPropertyAttribute attribute)
+                    foreach (QueryPropertyAttribute attribute in type.GetCustomAttributes(typeof(QueryPropertyAttribute), true))
                     {
-                        Reflection.TrySetPropertyValue(page.BindingContext, attribute.Name,
-                            arguments[attribute.QueryId]);
+                        if (arguments.TryGetValue(attribute.QueryId, out var value))
+                            Reflection.TrySetPropertyValue(page.BindingContext, attribute.Name, value);
                     }
                 }
             }

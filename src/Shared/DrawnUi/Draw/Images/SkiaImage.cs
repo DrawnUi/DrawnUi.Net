@@ -80,7 +80,7 @@ public class SkiaImage : SkiaControl
     public bool HasUnstableSize { get; set; }
 
     /// <summary>
-    /// Do not call this directly, use InstancedBitmap prop
+    /// Do not call this directly, set <see cref="ImageBitmap"/>.
     /// </summary>
     /// <param name="loaded"></param>
     protected virtual LoadedImageSource SetImage(LoadedImageSource loaded)
@@ -508,7 +508,7 @@ public class SkiaImage : SkiaControl
 
     /// <summary>
     /// Use only if you know what to do, this internally just sets the new bitmap without any invalidations and not forcing an update.
-    /// You would want to set InstancedBitmap prop for a usual approach.
+    /// Usually you would set <see cref="ImageBitmap"/> instead.
     /// </summary>
     /// <param name="bitmap"></param>
     public LoadedImageSource SetBitmapInternal(SKBitmap bitmap, bool protectFromDispose = false)
@@ -895,7 +895,7 @@ public class SkiaImage : SkiaControl
     }
 
     /// <summary>
-    /// Last source that we where loading. Td be reused for reload..
+    /// The last source given to load, used by <see cref="ReloadSource"/>.
     /// </summary>
     public ImageSource LastSource { get; protected set; }
 
@@ -975,9 +975,12 @@ public class SkiaImage : SkiaControl
         nameof(Darken),
         typeof(double),
         typeof(SkiaImage),
-        5.0,
+        0.2,
         propertyChanged: NeedChangeColorFIlter);
 
+    /// <summary>
+    /// For <see cref="AddEffect"/> Darken: the share of black added, 0 = as it is, 1 = black. Default 0.2.
+    /// </summary>
     public double Darken
     {
         get { return (double)GetValue(DarkenProperty); }
@@ -988,9 +991,12 @@ public class SkiaImage : SkiaControl
         nameof(Lighten),
         typeof(double),
         typeof(SkiaImage),
-        5.0,
-        propertyChanged: NeedDraw);
+        0.2,
+        propertyChanged: NeedChangeColorFIlter);
 
+    /// <summary>
+    /// For <see cref="AddEffect"/> Lighten: the share of white added, 0 = as it is, 1 = white. Default 0.2.
+    /// </summary>
     public double Lighten
     {
         get { return (double)GetValue(LightenProperty); }
@@ -1517,7 +1523,7 @@ public class SkiaImage : SkiaControl
                         => SkiaImageEffects.Saturation((float)Saturation),
 
                     SkiaImageEffect.Brightness when Brightness >= 1.0
-                        => SkiaImageEffects.Brightness((float)Brightness),
+                        => SkiaImageEffects.Brightness((float)Brightness - 1f), // 1 = as it is
 
                     SkiaImageEffect.TSL when BackgroundColor != Colors.Transparent
                         => SkiaImageEffects.TintSL(BackgroundColor, (float)Saturation, (float)Brightness,
@@ -1745,7 +1751,7 @@ public class SkiaImage : SkiaControl
     }
 
     /// <summary>
-    /// Updated DrawSource with professional-quality resizing
+    /// Draws the loaded picture into its place, resized with RescalingQuality.
     /// </summary>
     protected virtual void DrawSource(
         DrawingContext ctx,
@@ -2139,6 +2145,13 @@ public class SkiaImage : SkiaControl
             if (widthConstraint > 0)
             {
                 heightConstraint = (float)(widthConstraint / aspect);
+
+                // the picture's proportions set the height only when the app did not
+                if (SizeRequest.Height >= 0)
+                {
+                    heightConstraint = Math.Max(heightConstraint,
+                        (float)(SizeRequest.Height * request.Scale + GetMarginsInPixels(request.Scale).VerticalThickness));
+                }
             }
             else if (heightConstraint > 0)
             {

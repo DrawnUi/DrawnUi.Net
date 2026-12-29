@@ -12,7 +12,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Title>DrawnUI for WPF</Title>
+        <Title>DrawnUI.NET for WPF</Title>
         <PackageId>DrawnUi.Wpf</PackageId>
         <Description>WPF host for DrawnUI — SkiaSharp rendering surface with WPF dependency properties, so drawn controls take part in WPF data binding, styles and triggers.</Description>
         <PackageTags>drawnui wpf skia skiasharp desktop windows</PackageTags>
@@ -69,7 +69,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AppoMobi.Gestures" Version="3.11.12" />
+        <PackageReference Include="AppoMobi.Gestures" Version="3.11.13" />
         <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
         <PackageReference Include="CommonMark.NET" Version="0.15.1" />
         <!-- the DrawnUI Designer agent: flows to apps, its buildTransitive targets attach it to Debug builds only -->

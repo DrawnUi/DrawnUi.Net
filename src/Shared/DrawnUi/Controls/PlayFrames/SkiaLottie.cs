@@ -41,7 +41,7 @@ public class SkiaLottie : AnimatedFramesRenderer
     }
 
     /// <summary>
-    ///     To avoid reloading same files multiple times..
+    /// Animation files already loaded, by source, so the same file is read once.
     /// </summary>
     public static ConcurrentDictionary<string, string> CachedAnimations = new();
 
@@ -545,11 +545,10 @@ public class SkiaLottie : AnimatedFramesRenderer
             if (animation == null || animation == Animation || IsDisposed) return;
 
             var wasPlaying = IsPlaying;
-            Animation kill = null;
+            var kill = Animation;
 
             if (wasPlaying)
             {
-                kill = Animation;
                 Stop();
             }
 

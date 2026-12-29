@@ -77,6 +77,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Zoom\ZoomContent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\SKPaintExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ControlTappedEventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\MultiTapCounter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ContextMenuEventArgs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ChildrenCollectionSync.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ObservableAttachedItemsCollection.cs" />
@@ -377,6 +378,7 @@
     <!-- Scroll types moved from Maui -->
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Scroll\ScrollToIndexOrder.cs" />
     <!-- Gesture types moved from Maui -->
+    <Compile Include="$(MSBuildThisFileDirectory)Features\Gestures\AddGestures.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Gestures\SkiaGesturesParameters.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Features\Gestures\ZoomEventArgs.cs" />
     <!-- Effect implementations moved from Maui (no Color dependency) -->

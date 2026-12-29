@@ -212,6 +212,8 @@ namespace DrawnUi.Draw
                         DisposeStack(kvp.Value);
                     }
 
+                    DisposeStack(_standalonePool); // the cell rows are measured with
+
                     Interlocked.Exchange(ref _createdCount, 0);
                     _disposed = true;
                 }

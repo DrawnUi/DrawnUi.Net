@@ -64,7 +64,22 @@ internal static class WorldDisplay
 /// GPU context; the rest of the canvas keeps drawing.</summary>
 public class SkiaWorld3D : SkiaControl
 {
-    public Action<World3DGl>? Build { get; set; }
+    // Each assignment, including the same callback with corrected data, starts a new
+    // attempt. Keep device failure tracking separate: changing data cannot repair a GPU.
+    sealed class Builder(Action<World3DGl> run)
+    {
+        public readonly Action<World3DGl> Run = run;
+        public (GRContext Context, Exception Error)? Rejected;
+    }
+
+    Builder? builder;
+    /// <summary>Register geometry when a world is created. A rejected asset or empty build
+    /// throws once per context. Assign Build again and redraw to retry with corrected data.</summary>
+    public Action<World3DGl>? Build
+    {
+        get => builder?.Run;
+        set => builder = value == null ? null : new Builder(value);
+    }
 #if ANDROID || IOS || MACCATALYST || (WINDOWS && !OPENTK && !WPF)
     public new Action<SkiaWorld3D, float>? Frame { get; set; }
 #else
@@ -81,6 +96,8 @@ public class SkiaWorld3D : SkiaControl
     }
     /// <summary>Override when host knows current monitor or measured browser refresh.</summary>
     public float? DisplayRefreshHz { get; set; }
+    /// <summary>Frames per second AdaptiveResolution aims for. Null (default): half the display refresh rate.</summary>
+    public float? TargetFps { get; set; }
     /// <summary>Opt into density-aware sizing while AdaptiveResolution is enabled.</summary>
     public Density3D? Density { get; set; }
     public float MinimumScale { get; set; } = .55f;
@@ -100,7 +117,9 @@ public class SkiaWorld3D : SkiaControl
     public WorldFeatures3D DisabledFeatures { get; set; }
     /// <summary>Horizontal capture height. Exclude SeaMirror to hide temporarily without losing configured height.</summary>
     public float? MirrorY { get; set; }
-    bool appliedVisibility, appliedOrtho, appliedFeatures, appliedMirror;
+    /// <summary>Size of the horizontal capture: the picture's divided by this, 1 to 255. 1 is the sharpest, 10 a soft blur for choppy water.</summary>
+    public int MirrorDivisor { get; set; } = 3;
+    bool appliedVisibility, appliedOrtho, appliedFeatures, appliedMirror, appliedMirrorDivisor;
     int? refusedShadowSamples;
     bool shadowRefused;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
@@ -131,6 +150,8 @@ public class SkiaWorld3D : SkiaControl
     public bool Msaa { get; set; } = true;
     /// <inheritdoc cref="World3DGl.Smaa"/>
     public bool? Smaa { get; set; }
+    /// <inheritdoc cref="World3DGl.Sharpen"/>
+    public float Sharpen { get; set; }
     /// <inheritdoc cref="World3DGl.SpecializedShaders"/>
     public bool SpecializedShaders { get; set; }
     int msaaSamples = 4;
@@ -141,8 +162,10 @@ public class SkiaWorld3D : SkiaControl
         set => msaaSamples = value is 2 or 4 ? value : throw new ArgumentOutOfRangeException(nameof(value));
     }
     public bool ScreenReflections { get; set; }
+    /// <summary>Quality of <see cref="ScreenReflections"/>. Fewer steps over a shorter distance cost less.</summary>
+    public ScreenReflections3D ScreenReflectionSettings { get; set; } = new();
     public World3DGl? World { get; private set; }
-#if WORLD3D_METAL && !IOS && !MACCATALYST
+#if WORLD3D_METAL && !IOS && !MACCATALYST && !MACOS
     internal GRMtlBackendContext? MetalBackend { get; set; }
 #endif
     GRContext? context;
@@ -271,7 +294,7 @@ public class SkiaWorld3D : SkiaControl
 #if ANDROID
     bool reportedUnavailable;
 #endif
-#if ANDROID || IOS || MACCATALYST
+#if ANDROID || IOS || MACCATALYST || MACOS
     readonly MissingView3D missing = new();
 
     /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: this frame is skipped, another one asked for.</summary>
@@ -284,7 +307,14 @@ public class SkiaWorld3D : SkiaControl
 
     internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
     {
-        if (w <= 0 || h <= 0 || Build == null) return null;
+        var attempt = builder;
+        if (w <= 0 || h <= 0 || attempt == null) return null;
+        if (attempt.Rejected is { } rejected && gr == rejected.Context)
+        {
+            RejectWarmup(rejected.Error);
+            return null;
+        }
+        attempt.Rejected = null;
         if (gr == failedContext)
         {
             FailWarmup(); // asked for after the failure
@@ -293,7 +323,7 @@ public class SkiaWorld3D : SkiaControl
 
         try
         {
-            return DrawWorld(gr, w, h, frameTimeNanos);
+            return DrawWorld(gr, w, h, frameTimeNanos, attempt);
         }
         catch (World3DDeviceException e)
         {
@@ -302,10 +332,17 @@ public class SkiaWorld3D : SkiaControl
         }
     }
 
-    SKImage? DrawWorld(GRContext gr, int w, int h, long frameTimeNanos)
+    void RejectWarmup(Exception error)
+    {
+        if (pending == null) return;
+        pending.TrySetException(error);
+        ClearWarmup();
+    }
+
+    SKImage? DrawWorld(GRContext gr, int w, int h, long frameTimeNanos, Builder attempt)
     {
 #if ANDROID
-        var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+        var platformView = PlatformCanvas.View(Superview);
         if (platformView == null || platformView is DrawnUi.Views.SkiaVulkanTextureView { GRContext: null } or DrawnUi.SkiaGLTexture { GRContext: null })
             return NoView();
         // the canvas draws with OpenGL where Vulkan is missing, switched off, or failed while the app ran
@@ -334,10 +371,9 @@ public class SkiaWorld3D : SkiaControl
         {
             World?.Abandon();
             World = null;
-#if IOS || MACCATALYST
-            if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView
-                is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return NoView();
-            var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
+#if IOS || MACCATALYST || MACOS
+            if (!PlatformCanvas.TryMetal(Superview, out var device, out var queue)) return NoView();
+            var next = new World3DGl(gr, device.Handle, queue.Handle);
 #elif WORLD3D_METAL
             if (MetalBackend == null) return null;
             var next = new World3DGl(gr, MetalBackend.DeviceHandle, MetalBackend.QueueHandle);
@@ -356,13 +392,26 @@ public class SkiaWorld3D : SkiaControl
 #endif
             try
             {
-                Build(next);
+                try { attempt.Run(next); }
+                catch (System.IO.InvalidDataException error)
+                {
+                    attempt.Rejected = (gr, error);
+                    RejectWarmup(error);
+                    throw;
+                }
+                if (next.Count == 0)
+                {
+                    var error = new ArgumentException("SkiaWorld3D.Build added no objects. Import a model or add fallback geometry before returning.", nameof(Build));
+                    attempt.Rejected = (gr, error);
+                    RejectWarmup(error);
+                    throw error;
+                }
                 Transforms = new Matrix4x4[next.Count];
-                Array.Fill(Transforms, Matrix4x4.Identity);
+                next.InitializeTransforms(Transforms);
             }
             catch { next.Dispose(); throw; }
             World = next;
-            appliedVisibility = appliedFeatures = appliedMirror = false;
+            appliedVisibility = appliedFeatures = appliedMirror = appliedMirrorDivisor = false;
             shadowRefused = false;
             context = gr;
             start = frameTimeNanos;
@@ -379,7 +428,8 @@ public class SkiaWorld3D : SkiaControl
                 World.AdaptiveTiming = AdaptiveTiming;
             float ms = lastSample > 0 && frameTimeNanos > lastSample ? (frameTimeNanos-lastSample)*1e-6f : 0;
             lastSample = frameTimeNanos;
-            float hz = DisplayRefreshHz ?? HostRefreshHz();
+            // The controller aims at half of the rate it is given.
+            float hz = TargetFps is { } target ? target * 2 : DisplayRefreshHz ?? HostRefreshHz();
             // Global RenderScale already reduced rw/rh. Use matching point density.
             CurrentScale = Density is { } density
                 ? World.SampleDensityResolution(hz, ms, rw, rh, (float)Math.Max(.01, RenderingScale) * rw / w,
@@ -392,6 +442,12 @@ public class SkiaWorld3D : SkiaControl
         else { CurrentScale = 1; lastSample = 0; }
         var image = World.Render(rw,rh,Camera,Transforms,SimulationTime??seconds,Msaa,ScreenReflections);
         warmupLogged = false;
+        if (World.IsSkyBusy)
+        {
+            Update();
+            Superview?.RequestNextFrame(); // Update() alone is skipped inside a draw on the desktop heads
+        }
+
         return image;
     }
 
@@ -407,6 +463,11 @@ public class SkiaWorld3D : SkiaControl
         {
             world.MirrorY = MirrorY;
             appliedMirror = MirrorY.HasValue;
+        }
+        if (MirrorDivisor != 3 || appliedMirrorDivisor)
+        {
+            world.MirrorDivisor = MirrorDivisor;
+            appliedMirrorDivisor = MirrorDivisor != 3;
         }
         if (VisibilityDistance.HasValue || appliedVisibility)
         {
@@ -433,8 +494,11 @@ public class SkiaWorld3D : SkiaControl
                 Super.Log($"[SkiaWorld3D] shadow samples {shadowSamples?.ToString() ?? "default"} not applied: {e.Message}");
             }
         }
+        if (world.ScreenReflectionSettings != ScreenReflectionSettings)
+            world.ScreenReflectionSettings = ScreenReflectionSettings;
         world.MsaaSamples = MsaaSamples;
         world.Smaa = Smaa;
+        world.Sharpen = Sharpen;
         world.SpecializedShaders = SpecializedShaders;
     }
 
@@ -494,9 +558,10 @@ public class SkiaWorld3D : SkiaControl
     {
         pending?.TrySetCanceled();
         ClearWarmup();
-        if (context?.IsAbandoned == true) World?.Abandon();
+        if (context != null && (context.Handle == IntPtr.Zero || context.IsAbandoned)) World?.Abandon();
         else World?.Dispose();
         context = null;
+        if (builder != null) builder.Rejected = null;
         failedContext = null;
         failure = null;
         World = null;

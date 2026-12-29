@@ -38,6 +38,31 @@
   <Folder Name="/Lib/WASM/">
     <Project Path="Wasm/DrawnUi/DrawnUi.Wasm.csproj" />
   </Folder>
+  <Folder Name="/Lib/WinUI/">
+    <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
+    <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
+    <Project Path="WinUI/Addons/DrawnUi.WinUI.Add3d/DrawnUi.WinUI.Add3d.csproj" />
+  </Folder>
+  <Folder Name="/Lib/Mac/">
+    <Project Path="MacCatalyst/DrawnUi.MacCatalyst/DrawnUi.MacCatalyst.csproj" />
+    <Project Path="MacCatalyst/Addons/DrawnUi.MacCatalyst.Game/DrawnUi.MacCatalyst.Game.csproj" />
+    <Project Path="MacCatalyst/Addons/DrawnUi.MacCatalyst.Add3d/DrawnUi.MacCatalyst.Add3d.csproj" />
+  </Folder>
+  <Folder Name="/Lib/MacOS/">
+    <Project Path="MacOS/DrawnUi.MacOS/DrawnUi.MacOS.csproj" />
+    <Project Path="MacOS/Addons/DrawnUi.MacOS.Game/DrawnUi.MacOS.Game.csproj" />
+    <Project Path="MacOS/Addons/DrawnUi.MacOS.Add3d/DrawnUi.MacOS.Add3d.csproj" />
+  </Folder>
+  <Folder Name="/Lib/iOS/">
+    <Project Path="iOS/DrawnUi.iOS/DrawnUi.iOS.csproj" />
+    <Project Path="iOS/Addons/DrawnUi.iOS.Game/DrawnUi.iOS.Game.csproj" />
+    <Project Path="iOS/Addons/DrawnUi.iOS.Add3d/DrawnUi.iOS.Add3d.csproj" />
+  </Folder>
+  <Folder Name="/Lib/Android/">
+    <Project Path="Android/DrawnUi.Android/DrawnUi.Android.csproj" />
+    <Project Path="Android/Addons/DrawnUi.Android.Game/DrawnUi.Android.Game.csproj" />
+    <Project Path="Android/Addons/DrawnUi.Android.Add3d/DrawnUi.Android.Add3d.csproj" />
+  </Folder>
   <Folder Name="/Lib/WPF/">
     <Project Path="Wpf/Drawnui.Wpf/DrawnUi.Wpf.csproj" />
     <Project Path="Wpf/Addons/DrawnUi.Wpf.Add3d/DrawnUi.Wpf.Add3d.csproj" />
@@ -75,6 +100,10 @@
   <Folder Name="/Samples/NET/">
     <Project Path="Net/Tests/DrawnUi.Net.Tests/DrawnUi.Net.Tests.csproj" />
     <Project Path="Wpf/Tests/DrawnUi.Wpf.Tests/DrawnUi.Wpf.Tests.csproj" />
+    <Project Path="WinUI/Tests/DrawnUi.WinUI.Tests/DrawnUi.WinUI.Tests.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/Samples/OpenTK/">
     <Project Path="OpenTk/Samples/OpenTkGpuHost/OpenTkGpuHost.csproj" />
@@ -90,6 +119,32 @@
   <Folder Name="/Samples/Wasm/">
     <Project Path="Wasm/Samples/Add3dGalleryWeb/Add3dGalleryWeb.csproj" />
     <Project Path="Wasm/Samples/PongWeb/PongWeb.csproj" />
+  </Folder>
+  <Folder Name="/Samples/WinUI/">
+    <Project Path="WinUI/Samples/Add3dGalleryWinUI/Add3dGalleryWinUI.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
+    <Project Path="WinUI/Samples/HelloWinUI/HelloWinUI.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|*" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Samples/Mac/">
+    <Project Path="MacCatalyst/Samples/Add3dGalleryMacCatalyst/Add3dGalleryMacCatalyst.csproj" />
+    <Project Path="MacCatalyst/Samples/HelloMacCatalyst/HelloMacCatalyst.csproj" />
+  </Folder>
+  <Folder Name="/Samples/MacOS/">
+    <Project Path="MacOS/Samples/Add3dGalleryMacOS/Add3dGalleryMacOS.csproj" />
+    <Project Path="MacOS/Samples/HelloMacOS/HelloMacOS.csproj" />
+  </Folder>
+  <Folder Name="/Samples/iOS/">
+    <Project Path="iOS/Samples/Add3dGalleryIos/Add3dGalleryIos.csproj" />
+    <Project Path="iOS/Samples/HelloIos/HelloIos.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Android/">
+    <Project Path="Android/Samples/Add3dGalleryAndroid/Add3dGalleryAndroid.csproj" />
+    <Project Path="Android/Samples/HelloAndroid/HelloAndroid.csproj" />
   </Folder>
   <Folder Name="/Samples/WPF/">
     <Project Path="Wpf/Samples/Add3dGalleryWpf/Add3dGalleryWpf.csproj" />

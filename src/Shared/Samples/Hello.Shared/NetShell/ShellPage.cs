@@ -390,7 +390,7 @@ public class ShellPage : SkiaLayer
         if (_tabs == null)
             return "";
 
-        var args = _tabs.Arguments.Count > 0 ? " · Arguments " + System.Text.Json.JsonSerializer.Serialize(_tabs.Arguments) : "";
+        var args = _tabs.Arguments.Count > 0 ? " · Arguments " + string.Join(", ", _tabs.Arguments.Select(x => $"{x.Key} = {x.Value}")) : "";
         return $"Tab {_tabs.SelectedTab} · stack [{string.Join(", ", _tabs.NavigationStack)}]{args}";
     }
 

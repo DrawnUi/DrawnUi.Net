@@ -1,0 +1,39 @@
+<UserControl x:Class="WinUiTests.LooksPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:WinUiTests"
+        xmlns:dui="using:DrawnUi"
+        xmlns:drawn="using:DrawnUi.WinUI"
+        xmlns:draw="using:DrawnUi.Draw">
+
+    <UserControl.Resources>
+        <dui:Color x:Key="Accent">#FFC107</dui:Color>
+    </UserControl.Resources>
+
+    <drawn:DrawnUiElement x:Name="Drawn">
+        <draw:SkiaStack x:Name="Root" Spacing="16" Padding="24" BackgroundColor="#212529" VerticalOptions="Fill">
+
+            <draw:SkiaLabel Text="Color from StaticResource" FontSize="24" TextColor="{StaticResource Accent}" />
+
+            <draw:SkiaShape CornerRadius="12" HeightRequest="80" HorizontalOptions="Fill" Tapped="{x:Bind OnAny}" x:Name="Gradient">
+                <draw:SkiaShape.FillGradient>
+                    <draw:SkiaGradient Type="Linear" StartXRatio="{drawn:Single Value=0}" EndXRatio="{drawn:Single Value=1}" StartYRatio="{drawn:Single Value=0}" EndYRatio="{drawn:Single Value=0}">
+                        <draw:SkiaGradient.Colors>
+                            <dui:Color>#0D6EFD</dui:Color>
+                            <dui:Color>#D63384</dui:Color>
+                        </draw:SkiaGradient.Colors>
+                    </draw:SkiaGradient>
+                </draw:SkiaShape.FillGradient>
+            </draw:SkiaShape>
+
+            <draw:SkiaLabel FontSize="20" TextColor="White">
+                <draw:SkiaLabel.Spans>
+                    <draw:TextSpan Text="Red span " TextColor="#FF6B6B" />
+                    <draw:TextSpan Text="and bold blue" TextColor="#6EA8FE" IsBold="True" />
+                </draw:SkiaLabel.Spans>
+            </draw:SkiaLabel>
+
+            
+        </draw:SkiaStack>
+    </drawn:DrawnUiElement>
+</UserControl>

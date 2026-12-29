@@ -49,6 +49,25 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
     {
         GetChildrenCore();
         RaiseStructureChangedEvent(AutomationStructureChangeType.ChildrenInvalidated, null);
+
+        if (_liveWaiting.Count == 0)
+            return;
+
+        foreach (var peer in _cachedChildren.Where(p => p.Source != null && _liveWaiting.Contains(p.Source)))
+            peer.RaiseLiveRegionChanged();
+        _liveWaiting.Clear();
+    }
+
+    // live regions that changed before they had a peer (an empty status text has no size, so no node): read once they have
+    private readonly HashSet<ISkiaAccessibilityNode> _liveWaiting = new();
+
+    internal void NotifyLiveRegion(ISkiaAccessibilityNode node)
+    {
+        EnsureChildrenCached();
+        if (_cachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, node)) is { } peer)
+            peer.RaiseLiveRegionChanged();
+        else
+            _liveWaiting.Add(node);
     }
 
     internal void ClearVirtualFocus()
@@ -71,9 +90,9 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
         if (focusable.Count == 0)
             focusable = _cachedChildren;
 
-        int current = FocusedPeer == null
-            ? manager?.TabStart(focusable.Select(p => p.Source), forward) ?? (forward ? -1 : focusable.Count)
-            : focusable.IndexOf(FocusedPeer);
+        int current = FocusedPeer == null ? -1 : focusable.IndexOf(FocusedPeer);
+        if (current < 0) // nothing in focus, or a control that takes no input any more
+            current = manager?.TabStart(focusable.Select(p => p.Source), forward, FocusedPeer?.Source) ?? (forward ? -1 : focusable.Count);
         int next    = forward ? current + 1 : current - 1;
         if (manager?.KeyboardScope != null || manager?.ActiveModal != null)
             next = (next + focusable.Count) % focusable.Count; // inside an open popup Tab goes round, it never leaves
@@ -84,6 +103,7 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
             FocusedPeer?.Source?.OnAccessibilityFocused(false);
             FocusedPeer?.RaisePropertyChangedEvent(AutomationElementIdentifiers.HasKeyboardFocusProperty, true, false);
             FocusedPeer = null;
+            manager?.NotifyFocused(null);
             return false;
         }
 
@@ -94,6 +114,7 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
         // native input sink — gives Tab-in/Tab-out cursor behaviour matching standard fields.
         prev?.Source?.OnAccessibilityFocused(false);
         FocusedPeer.Source?.OnAccessibilityFocused(true);
+        manager?.NotifyFocused(FocusedPeer.Source);
         if (FocusedPeer.Source is SkiaControl focusedControl)
             SkiaScroll.EnsureVisible(focusedControl);
 
@@ -127,9 +148,11 @@ internal sealed class DrawnUiAutomationPeer : FrameworkElementAutomationPeer
             GetChildren();
 
         var prev = FocusedPeer;
-        FocusedPeer = focused == null
-            ? null
-            : _cachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, focused));
+        var peer = focused == null ? null : _cachedChildren.FirstOrDefault(p => ReferenceEquals(p.Source, focused));
+        if (peer != null && ReferenceEquals(peer, prev))
+            return; // Tab moved here and told the reader already
+
+        FocusedPeer = peer;
 
         // Notify previous peer it lost focus — without this, Narrator keeps the old outline.
         if (prev != null && !ReferenceEquals(prev, FocusedPeer))
@@ -231,8 +254,11 @@ internal sealed class DrawnUiVirtualAutomationPeer : AutomationPeer, Microsoft.U
         var wasPressed = _node.IsPressed;
         var wasExpanded = _node.IsExpanded;
         var wasValue = _node.Value;
+        var wasText = _node.Text;
         _node  = node;
         _index = index;
+        if (wasText != null && node.Text != null && wasText != node.Text)
+            RaisePropertyChangedEvent(ValuePatternIdentifiers.ValueProperty, wasText, node.Text);
         if (wasPressed != node.IsPressed)
             RaisePropertyChangedEvent(TogglePatternIdentifiers.ToggleStateProperty, ToState(wasPressed), ToState(node.IsPressed));
         if (wasExpanded != node.IsExpanded && wasExpanded.HasValue && node.IsExpanded.HasValue)
@@ -325,7 +351,7 @@ internal sealed class DrawnUiVirtualAutomationPeer : AutomationPeer, Microsoft.U
         PatternInterface.Toggle when (Source?.AccessibilityIsPressed ?? _node.IsPressed).HasValue => this,
         PatternInterface.ExpandCollapse when IsExpanded.HasValue => this,
         PatternInterface.RangeValue when _node.Value.HasValue => this,
-        PatternInterface.Value when !string.IsNullOrEmpty(_node.Value?.Text) => this,
+        PatternInterface.Value when TypedText != null || !string.IsNullOrEmpty(_node.Value?.Text) => this,
         PatternInterface.ScrollItem => this,
         _ => null,
     };
@@ -348,11 +374,19 @@ internal sealed class DrawnUiVirtualAutomationPeer : AutomationPeer, Microsoft.U
             MainThread.BeginInvokeOnMainThread(() => SkiaAccessibilityManager.SetValue(source, value));
     }
 
-    // IValueProvider: the spoken text where the number alone is not it ("65%", "20 – 80")
+    // IValueProvider: a text field's typed text; the spoken text where a number alone is not it ("65%", "20 – 80")
 
-    string IValueProvider.Value => RangeValue.Text ?? string.Empty;
-    bool IValueProvider.IsReadOnly => true;
-    void IValueProvider.SetValue(string value) { }
+    private string? TypedText => Source?.GetAccessibilityText() ?? _node.Text;
+
+    string IValueProvider.Value => TypedText ?? RangeValue.Text ?? string.Empty;
+    bool IValueProvider.IsReadOnly => TypedText == null || !_node.CanInteract;
+
+    void IValueProvider.SetValue(string value)
+    {
+        var source = Source;
+        if (source != null)
+            MainThread.BeginInvokeOnMainThread(() => source.OnAccessibilitySetText(value));
+    }
 
     // IScrollItemProvider: the scrolls above the node bring it into view, as keyboard focus does
 

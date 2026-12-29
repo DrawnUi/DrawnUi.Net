@@ -10,7 +10,7 @@
     <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
     <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
     <PackageId>DrawnUi.Blazor.Core</PackageId>
-    <Title>DrawnUI for Blazor Core</Title>
+    <Title>DrawnUI.NET for Blazor Core</Title>
     <Description>Core implementation foundation for DrawnUI Blazor runtimes.</Description>
     <PackageTags>drawnui blazor core skia skiasharp</PackageTags>
   </PropertyGroup>
@@ -32,7 +32,9 @@
 
     <ItemGroup>
     
-      <PackageReference Include="AppoMobi.Blazor.Gestures" Version="3.11.12" />
+      <PackageReference Include="AppoMobi.Blazor.Gestures" Version="3.11.13" Condition="'$(UseGesturesSource)' != 'true'" />
+      <!--testing unreleased gestures code: -p:UseGesturesSource=true builds the sibling checkout ..\AppoMobi.Maui.Gestures instead of the package-->
+      <ProjectReference Include="..\..\..\..\AppoMobi.Maui.Gestures\src\AppoMobi.Blazor.Gestures\AppoMobi.Blazor.Gestures.csproj" Condition="'$(UseGesturesSource)' == 'true'" />
     
       <PackageReference Include="AppoMobi.Specials" Version="10.0.2" />
         <PackageReference Include="CommonMark.NET" Version="0.15.1" />
@@ -41,8 +43,8 @@
       <PackageReference Include="SkiaSharp.HarfBuzz" Version="$(DrawnUiSkiaSharpVersion)" />
       <PackageReference Include="Svg.Skia" Version="4.9.0" />
     
-      <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" Condition="$(TargetFramework.StartsWith('net10.0'))" />
-      <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" Condition="$(TargetFramework.StartsWith('net11.0'))" />
+      <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" Condition="$(TargetFramework.StartsWith('net10.0'))" />
+      <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" Condition="$(TargetFramework.StartsWith('net11.0'))" />
 
     <PackageReference Include="SkiaSharp.Views.Blazor" Version="$(DrawnUiSkiaSharpVersion)" />
         <PackageReference Include="SkiaSharp.Skottie" Version="$(DrawnUiSkiaSharpVersion)" />

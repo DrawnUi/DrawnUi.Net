@@ -1,0 +1,57 @@
+<UserControl x:Class="WinUiTests.TrialPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:WinUiTests"
+        xmlns:drawn="using:DrawnUi.WinUI"
+        xmlns:draw="using:DrawnUi.Draw">
+
+    <Grid Background="#212529">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="A native WinUI TextBlock" Foreground="White" Margin="24,12" />
+
+        <drawn:DrawnUiElement x:Name="Drawn" Grid.Row="1">
+            <draw:SkiaScroll HorizontalOptions="Fill" VerticalOptions="Fill">
+                <draw:SkiaStack Spacing="16" Padding="24">
+
+                    <draw:SkiaLabel Text="Drawn in WinUI XAML" FontSize="32" TextColor="#FFFFFF" />
+
+                    <draw:SkiaLabel x:Name="Bound" Text="{x:Bind Model.Title, Mode=OneWay}" FontSize="{x:Bind Model.Size}" TextColor="#6EA8FE" />
+
+                    <draw:SkiaShape x:Name="Card" CornerRadius="12" BackgroundColor="#2B3035" Padding="16,12" HorizontalOptions="Fill" Tapped="OnCardTapped">
+                        <draw:SkiaLabel x:Name="CardText" Text="Tap this card" FontSize="20" TextColor="Orange" HorizontalOptions="Center" />
+                    </draw:SkiaShape>
+
+                    <draw:SkiaShape x:Name="Logo" WidthRequest="60" HeightRequest="60" BackgroundColor="SeaGreen"
+                                    draw:AddGestures.CommandMultiTapped="{x:Bind Model.Tripled}"
+                                    draw:AddGestures.CommandMultiTappedParameter="logo"
+                                    draw:AddGestures.MultiTapCount="3" draw:AddGestures.MultiTapGapMs="5000" />
+
+                    <draw:SkiaRow Spacing="8">
+                        <draw:SkiaButton x:Name="Button" Text="Button" BackgroundColor="#0D6EFD" Tapped="OnButtonTapped" />
+                        <draw:SkiaSwitch x:Name="Switch" IsToggled="True" />
+                    </draw:SkiaRow>
+
+                    <draw:SkiaGrid x:Name="Cells" ColumnDefinitions="*,2*,Auto" ColumnSpacing="8" HorizontalOptions="Fill" HeightRequest="40">
+                        <draw:SkiaShape BackgroundColor="Tomato" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                        <draw:SkiaShape x:Name="Second" draw:Grid.Column="1" BackgroundColor="SeaGreen" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                        <draw:SkiaLabel draw:Grid.Column="2" Text="Auto" TextColor="White" VerticalOptions="Center" />
+                    </draw:SkiaGrid>
+
+                    <draw:SkiaImage x:Name="Photo" Source="images/baboon.jpg" Aspect="AspectCover" WidthRequest="160" HeightRequest="100" />
+
+
+                    <draw:SkiaStack x:Name="Rows" ItemsSource="{x:Bind Model.Items}" Spacing="6" HorizontalOptions="Fill">
+                        <draw:SkiaStack.ItemTemplate>
+                            <drawn:CellTemplate Cell="local:PersonCell" />
+                        </draw:SkiaStack.ItemTemplate>
+                    </draw:SkiaStack>
+
+                </draw:SkiaStack>
+            </draw:SkiaScroll>
+        </drawn:DrawnUiElement>
+    </Grid>
+</UserControl>

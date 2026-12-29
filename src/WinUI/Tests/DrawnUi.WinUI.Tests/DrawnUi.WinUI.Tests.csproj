@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Tests of the WinUI 3 host: a real window, opened off screen. Run it: "dotnet run"; the exit code is the number of failures. -->
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <Platforms>x64;ARM64</Platforms>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <SelfContained>false</SelfContained>
+        <UseWinUI>true</UseWinUI>
+        <WindowsPackageType>None</WindowsPackageType>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <EnableMsixTooling>true</EnableMsixTooling>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <IsPackable>false</IsPackable>
+        <RootNamespace>WinUiTests</RootNamespace>
+        <ApplicationIcon>..\..\Samples\HelloWinUI\icon.ico</ApplicationIcon>
+        <ApplicationManifest>..\..\Samples\HelloWinUI\app.manifest</ApplicationManifest>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.WinUI\DrawnUi.WinUI.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\..\..\Wpf\Samples\HelloWpf\fonts\OpenSans-Regular.ttf" Link="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\..\..\Wpf\Samples\HelloWpf\images\baboon.jpg" Link="images\baboon.jpg" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>

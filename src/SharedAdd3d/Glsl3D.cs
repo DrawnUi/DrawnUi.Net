@@ -13,7 +13,7 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal static unsafe class Glsl3D
 {
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || MACOS
     public const string Library = "__Internal";
 #else
     public const string Library = "drawnui_add3d_glsl";
@@ -85,7 +85,7 @@ internal static unsafe class Glsl3D
     [DllImport(Library)]
     static extern void dui_glsl_free(byte* p, nuint len);
 
-#if IOS || MACCATALYST || ADD3D_TESTS
+#if IOS || MACCATALYST || MACOS || ADD3D_TESTS
     [DllImport(Library)]
     static extern int dui_glsl_translate_msl(byte* vs, nuint vsLen, byte* fs, nuint fsLen, byte* cache, nuint cacheLen, byte** output, nuint* outputLen);
 
@@ -151,7 +151,7 @@ internal static unsafe class Glsl3D
         int code;
         fixed (byte* pv = v, pf = f, pc = c)
         {
-#if IOS || MACCATALYST || ADD3D_TESTS
+#if IOS || MACCATALYST || MACOS || ADD3D_TESTS
             if (msl)
                 code = dui_glsl_translate_msl(pv, (nuint)v.Length, pf, (nuint)f.Length, pc, (nuint)(c?.Length ?? 0), &output, &length);
             else

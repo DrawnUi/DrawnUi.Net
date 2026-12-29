@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>3D add-on to DrawnUI.NET for Mac Catalyst</Title>
+        <PackageId>DrawnUi.MacCatalyst.Add3d</PackageId>
+        <Description>3D models in a DrawnUI screen of a .NET Mac Catalyst app, no MAUI needed: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
+        <PackageTags>mac macos maccatalyst metal drawnui skia skiasharp 3d gltf glb game</PackageTags>
+        <TargetFrameworks>net10.0-maccatalyst;net11.0-maccatalyst</TargetFrameworks>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$(TargetFramework.StartsWith('net11.0'))">17.0</SupportedOSPlatformVersion>
+        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;DRAWNUI_MACCATALYST</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\iOS\Addons\DrawnUi.iOS.Add3d\DrawnUi.Apple.Add3d.props" />
+
+</Project>

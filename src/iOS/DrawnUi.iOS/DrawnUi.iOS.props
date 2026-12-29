@@ -1,0 +1,7 @@
+<Project>
+    <!-- The iOS SDK rewrites every PNG of the bundle into Apple's own CgBI format, which SkiaSharp does not draw.
+         An app that sets OptimizePNGs itself keeps its value. -->
+    <PropertyGroup>
+        <OptimizePNGs Condition="'$(OptimizePNGs)' == ''">false</OptimizePNGs>
+    </PropertyGroup>
+</Project>

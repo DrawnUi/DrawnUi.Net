@@ -8,7 +8,7 @@ public partial class SkiaEditor
     // pinned to the selection's LEFT edge (the overlay renders [CursorPosition, +SelectionLength]).
     private int _selectionMovingEdge = -1;
 
-#if !WINUI // WinUI: SkiaEditor.Windows.cs, a native text box
+#if !WINUI && !DRAWNUI_IOS && !DRAWNUI_ANDROID // SkiaEditor.Windows.cs, .Apple.cs, .Android.cs: a native text input
 
     public void SetCursorPositionNative(int position, int stop = -1)
     {
@@ -60,8 +60,8 @@ public partial class SkiaEditor
             return;
 
         var shift = KeyboardManager.IsShiftPressed;
-        var ctrl = KeyboardManager.IsControlPressed || KeyboardManager.IsMetaPressed;
         var alt = KeyboardManager.IsAltPressed;
+        var ctrl = !alt && (KeyboardManager.IsControlPressed || KeyboardManager.IsMetaPressed); // AltGr comes as Ctrl + Alt and types letters
         switch (key)
         {
             case InputKey.Backspace: StubBackspace(); break;
@@ -98,7 +98,7 @@ public partial class SkiaEditor
             return;
         StubTypeText(text);
     }
-#elif !WINUI
+#elif !WINUI && !DRAWNUI_IOS && !DRAWNUI_ANDROID
     public void DisposePlatform()
     {
     }
@@ -108,7 +108,7 @@ public partial class SkiaEditor
     }
 #endif
 
-#if !WINUI
+#if !WINUI && !DRAWNUI_IOS && !DRAWNUI_ANDROID
 
     // No native text input here: keyboard type, password mode and IsSpellCheckEnabled
     // have no platform counterpart to apply.
@@ -254,8 +254,8 @@ public partial class SkiaEditor
 
         var from = extendSelection && HasSelection && _selectionMovingEdge >= 0 ? _selectionMovingEdge : CursorPosition;
         var target = VisualArrowTarget(from, right);
-        if (target < 0)
-            StubMoveCursor(right ? 1 : -1, extendSelection);
+        if (target < 0) // one character as the reader sees it: an emoji is two or more code units
+            StubMoveCursor(right ? CodeUnitsAfterCaret(Text, from, 1) : -CodeUnitsBeforeCaret(Text, from, 1), extendSelection);
         else if (target != from)
             StubMoveCursor(target - from, extendSelection);
     }

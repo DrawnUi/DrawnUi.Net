@@ -46,6 +46,7 @@ public sealed class World3DGl : IDisposable
     }
 
     public int Count { get; private set; }
+    public void InitializeTransforms(Span<Matrix4x4> transforms) => transforms.Fill(Matrix4x4.Identity);
 
     public WorldFeatures3D DisabledFeatures { get; set; }
 
@@ -60,6 +61,10 @@ public sealed class World3DGl : IDisposable
     public int MsaaSamples { get; set; }
 
     public bool? Smaa { get; set; }
+
+    public float Sharpen { get; set; }
+
+    public bool IsSkyBusy => false;
 
     public bool SpecializedShaders { get; set; }
 

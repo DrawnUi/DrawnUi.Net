@@ -223,7 +223,17 @@ namespace DrawnUi.Draw
         void CreateNativeControl()
         {
             _hiddenEditTextId = GenerateUniqueId();
+
+#if DRAWNUI_ANDROID
+
+            _layout = Superview.NativeHost;
+
+#else
+
             _layout = (ViewGroup)Superview.Handler?.PlatformView;
+
+#endif
+
             if (_layout != null)
             {
                 Control = new HiddenEditText(_layout.Context)

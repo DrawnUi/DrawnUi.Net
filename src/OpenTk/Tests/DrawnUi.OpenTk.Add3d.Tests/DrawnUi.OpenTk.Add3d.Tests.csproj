@@ -24,6 +24,9 @@
     <ItemGroup>
         <None Include="../../../Shared/Samples/Atelier/Assets/strap.*;../../../Shared/Samples/Atelier/Assets/leather.jpg" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
+    <ItemGroup>
+        <Compile Include="../../../Maui/Tests/World3DSmoke/PostScene.cs" Link="PostScene.cs" />
+    </ItemGroup>
     <PropertyGroup Condition="'$(WorldBridge)' != ''">
         <DefineConstants>$(DefineConstants);WORLD_BRIDGE</DefineConstants>
     </PropertyGroup>
@@ -31,12 +34,18 @@
         <Compile Include="../../../Maui/Tests/World3DSmoke/WeatherRun.cs" Link="WeatherRun.cs" />
         <Compile Include="../../../Maui/Tests/World3DSmoke/WeatherScene.cs" Link="WeatherScene.cs" />
         <None Include="$(WorldBridge)" Link="drawnui_add3d.dll" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../../../Shared/Samples/Add3dGallery.Shared/Assets/dragon.glb" Link="fixtures/dragon.glb" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../../../Shared/Samples/Isles/Assets/sky.hdr" Link="fixtures/sky.hdr" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../../../Shared/Samples/Atelier/Assets/studio.hdr" Link="fixtures/studio.hdr" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
     <PropertyGroup Condition="'$(CodecBridge)' != ''">
         <DefineConstants>$(DefineConstants);CODEC_BRIDGE</DefineConstants>
     </PropertyGroup>
     <ItemGroup Condition="'$(CodecBridge)' != ''">
         <None Include="$(CodecBridge)" Link="drawnui_codecs.dll" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Fixtures/small.png" Link="fixtures/small.png" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Fixtures/small_uastc.ktx2" Link="fixtures/small_uastc.ktx2" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Fixtures/small_etc1s.ktx2" Link="fixtures/small_etc1s.ktx2" CopyToOutputDirectory="PreserveNewest" />
         <None Include="../../../Shared/Samples/Atelier/Compressed/*" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>

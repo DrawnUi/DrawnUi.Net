@@ -6,14 +6,8 @@ using System.Drawing;
 namespace DrawnUi.Draw;
 
 /// <summary>
-/// Wrapper to zoom and pan content by changing the rendering scale so not affecting quality, this is not a transform.
-///
-/// DEBUG INSTRUCTIONS:
-/// - Key debug outputs are enabled for pan movements and clamp operations
-/// - Call DumpDebugState() manually to get a full state dump
-/// - Uncomment debug sections in DrawViews, MeasureContent, ComputeContentScale for frame-by-frame debugging
-/// - Watch for [ClampOffsetImage] CLAMPED! messages to see when pan limits are hit
-/// - The DebugSummary provides comprehensive state when hitting pan limits
+/// Zooms and pans content that fills it, such as a picture. The content is drawn into a larger area, not
+/// stretched by a transform. Give it content with Fill options: a child with a fixed size does not grow.
 /// </summary>
 public class ZoomContent : ContentLayout, ISkiaGestureListener
 {
@@ -118,8 +112,8 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
         false);
 
     /// <summary>
-    /// When false (default), panning centers the zoom on the finger position (finger "sticks" to content).
-    /// When true, panning moves the content like a scroll view (content moves in same direction as finger).
+    /// False (default): the content moves against the finger, as when the finger moves the view over it.
+    /// True: the content moves with the finger, as in a scroll.
     /// </summary>
     public bool InvertPan
     {
@@ -342,6 +336,11 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
                     if (args.Event.Wheel.Delta != 0)
                     {
                         delta = args.Event.Wheel.Delta * ZoomSpeed;
+
+                        // WPF, OpenTK and browsers send 100 or 120 a notch: a notch zooms as on MAUI Windows (0.3)
+                        var perNotch = Superview?.WheelDeltaPerNotch ?? 0;
+                        if (perNotch > 1)
+                            delta = delta / perNotch * 0.3;
                     }
                     else
                         delta = (args.Event.Wheel.Scale - _lastPinch) * ZoomSpeed;
@@ -362,7 +361,7 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
                     }
 
                     _lastPinch = args.Event.Wheel.Scale;
-                    _zoom += delta;
+                    _zoom = ViewportZoom + delta; // from where it is now, also when it was set in code
                     _pinchCenter = args.Event.Wheel.Center;
 
                     SetZoom(_zoom, false);
@@ -394,7 +393,7 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
                 if (ZoomLocked)
                     return null;
 
-                _zoom += args.Event.Manipulation.Scale * ZoomSpeed;
+                _zoom = ViewportZoom + args.Event.Manipulation.Scale * ZoomSpeed;
                 _pinchCenter = args.Event.Manipulation.Center;
                 SetZoom(_zoom, false);
                 _zoom = ViewportZoom;
@@ -505,6 +504,7 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
         _wasPinching = false;
         _wasPanning = false;
         OffsetImage = SKPoint.Empty;
+        _animatorValue?.Stop();
         ViewportZoom = 1;
     }
 
@@ -519,13 +519,14 @@ public class ZoomContent : ContentLayout, ISkiaGestureListener
 
         Debug.WriteLine($"[SetZoom] zoom={zoom:F3}, animate={animate}, LastValue={LastValue:F3}");
 
-        if (LastValue != Value)
+        // Reset() and ViewportZoom change the zoom without SetZoom
+        if (LastValue != Value || ViewportZoom != Value && _animatorValue is not { IsRunning: true })
         {
             if (animate)
             {
                 InitializeAnimator();
 
-                var start = LastValue;
+                var start = ViewportZoom;
                 var end = Value;
 
                 if (_animatorValue.IsRunning)

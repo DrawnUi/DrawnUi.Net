@@ -170,20 +170,6 @@ namespace DrawnUi.Draw
             set { SetValue(ClipBackgroundColorProperty, value); }
         }
 
-        /// <summary>
-        /// Gets or sets the width of the stroke (outline) in device-independent units.
-        /// If you set it negative it will be in PIXELS instead of point.
-        /// </summary>
-        /// <remarks>
-        /// - A value of 0 (default) means no stroke will be drawn
-        /// - The stroke is drawn centered on the shape's path
-        /// - For thin lines (e.g., single-pixel), use values around 1-2
-        /// - For thicker borders, use larger values
-        /// - Must be combined with a non-transparent StrokeColor to be visible
-        /// - Affects the layout calculations to preserve the interior area of the shape
-        /// 
-        /// The stroke is always drawn on top of the shape's fill and any child elements.
-        /// </remarks>
         public static readonly BindableProperty StrokeCapProperty = BindableProperty.Create(
             nameof(StrokeCap),
             typeof(SKStrokeCap),
