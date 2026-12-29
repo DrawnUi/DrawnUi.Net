@@ -466,7 +466,7 @@ namespace DrawnUi.Controls
                         });
                     }
 
-#elif DRAWNUI_ANDROID || DRAWNUI_IOS
+#elif DRAWNUI_ANDROID || DRAWNUI_IOS || DRAWNUI_MACOS
 
                     if (HapticEnabled)
                         MainThread.BeginInvokeOnMainThread(() => Superview?.NativeHost?.PerformHapticClick());

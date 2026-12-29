@@ -4422,6 +4422,7 @@ namespace DrawnUi.Draw
         /// Available size in pixels for layout: <see cref="DefineAvailableSize"/> when a subclass overrides it, else the same
         /// computation without allocating (it runs for every control arranged or measured).
         /// </summary>
+        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2070", Justification = "An override trimming kept is found; a missing method takes the overridden path, which is right for both.")]
         SKSize AvailablePixels(SKRect destination, float widthRequest, float heightRequest, float scale, bool useModifiers = true)
         {
             var type = GetType();
@@ -7693,6 +7694,7 @@ namespace DrawnUi.Draw
         /// True when this control's type overrides none of the named drawing methods of <paramref name="owner"/>: a
         /// subclass that draws more of its own keeps the opacity layer (cached per type).
         /// </summary>
+        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2080", Justification = "Only overrides trimming kept can run, and those are found.")]
         protected bool DrawsAsOwner(Type owner, params string[] methods)
         {
             return _drawsAsOwner.GetOrAdd((GetType(), owner), static (key, names) =>

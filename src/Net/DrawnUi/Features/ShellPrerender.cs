@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using DrawnUi.Draw;
 using DrawnUi.Testing;
@@ -131,7 +131,7 @@ public static class ShellPrerender
             errors.Add($"{mapPath} was not made by the pre-render and stays; move it or rename it.");
 
         var links = pages.Select(p => (p.Slug, p.Title)).ToList();
-        var map = JsonSerializer.Serialize(pages.ToDictionary(p => p.Route, p => p.Slug));
+        var map = new JsonObject(pages.ToDictionary(p => p.Route, p => (JsonNode)p.Slug)).ToJsonString();
 
         // The home page keeps the site's own title (and its link preview titles) unless the app set one.
         var homeTitle = shell.PageTitle("", title) ?? (TitleTag.IsMatch(template) ? "" : title);

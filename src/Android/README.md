@@ -38,6 +38,7 @@ Fonts, images, Lottie and `.sksl` files are read from the app's assets:
 ```csharp
 using DrawnUi.Draw;
 using DrawnUi.Droid;
+using DrawnUi.Views;
 
 [Activity(MainLauncher = true)]
 public class MainActivity : Activity

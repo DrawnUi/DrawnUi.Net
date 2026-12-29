@@ -38,6 +38,7 @@ Fonts, images, Lottie and `.sksl` files are read from the app bundle:
 ```csharp
 using DrawnUi.Apple;
 using DrawnUi.Draw;
+using DrawnUi.Views;
 
 public class MainController : UIViewController
 {
