@@ -2,7 +2,6 @@
 using System.Collections.Concurrent;
 using HarfBuzzSharp;
 using SkiaSharp.HarfBuzz;
-using static System.Net.Mime.MediaTypeNames;
 
 
 #if BROWSER || DRAWNUI_NET
