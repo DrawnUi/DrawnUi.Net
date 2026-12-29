@@ -473,7 +473,7 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>Draws the objects into the control's texture on the canvas's Metal device; null when it cannot.</summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
-        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SKMetalViewRetained view
+        if (PlatformCanvas.View(canvas) is not SKMetalViewRetained view
             || view.Device is not { } device || view.Queue is not { } queue)
         {
             target.NoView = true;
@@ -753,7 +753,7 @@ internal sealed unsafe class MetalRenderer3D
     {
         try
         {
-            var dir = Path.Combine(Microsoft.Maui.Storage.FileSystem.Current.CacheDirectory, "drawnui-3d");
+            var dir = Path.Combine(PlatformCanvas.CacheFolder, "drawnui-3d");
             Directory.CreateDirectory(dir);
             // The single archive of earlier versions (one file for all programs), replaced by one per program.
             File.Delete(Path.Combine(dir, "pipelines.metallib"));

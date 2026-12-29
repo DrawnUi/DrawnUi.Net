@@ -509,7 +509,7 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>Draws the objects into the control's image on the canvas's Vulkan device; null when it cannot.</summary>
     public static SKImage Draw(DrawnView canvas, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
     {
-        if ((canvas?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView is not SkiaVulkanTextureView view
+        if (PlatformCanvas.View(canvas) is not SkiaVulkanTextureView view
             || view.VkDevice is var device && device == IntPtr.Zero)
         {
             target.NoView = true;
@@ -1175,7 +1175,7 @@ internal sealed unsafe class VulkanRenderer3D
     {
         try
         {
-            var dir = Path.Combine(Microsoft.Maui.Storage.FileSystem.Current.CacheDirectory, "drawnui-3d");
+            var dir = Path.Combine(PlatformCanvas.CacheFolder, "drawnui-3d");
             Directory.CreateDirectory(dir);
             return dir;
         }

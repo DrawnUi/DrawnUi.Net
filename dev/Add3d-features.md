@@ -121,6 +121,9 @@ Use this register to answer what exists, where it works and what is missing. For
 | Windows x64 | Alpha | OpenGL | WPF, MAUI Windows, OpenTK | WPF visibility and reset passed. ARM64 runtime and distribution open. |
 | Android Vulkan | Alpha | WorldCheck | MAUI 9 and 10 | BV8800. Visibility verified on .NET 10. Real device loss and frame pacing remain open. |
 | Apple Metal | Alpha | M1 Coast reported | AppKit, Catalyst, iOS Simulator, iPhone 16 Pro | Visibility draws 2 → 1 → 2 on all 4. iPhone Debug and Release passed parenting, LOD, 10/10 warm-up and combined effects with 0 Metal validation errors. Fixed-size AppKit window on M1. Intel Mac pending. |
+| Native Android, no MAUI | Local | — | DrawnUi.Android.Add3d, Add3dGalleryAndroid | Branch native-add3d. Same Vulkan and OpenGL ES renderer sources as MAUI. Library and Release APK of the gallery compile. Not run on a phone yet. |
+| Native iOS, no MAUI | Local | — | DrawnUi.iOS.Add3d, Add3dGalleryIos | Branch native-add3d. Same Metal renderer sources as MAUI. Library (also with WORLD3D_METAL) and gallery code compile on Windows. Linking on a Mac and a run on an iPhone are open. |
+| WinUI 3 | Local | — | DrawnUi.WinUI.Add3d, Add3dGalleryWinUI | Branch native-add3d. Gallery started on Windows x64, globe page looked at. |
 | Linux and desktop host coverage | Open | Audit pending | OpenTK native integration pending | Managed assembly availability alone does not establish World3D rendering. |
 | React World3D | Open | — | — | React exports SkiaModel3D and SkiaScene3D. No World3D export found in reviewed index. |
 

@@ -334,7 +334,7 @@ public class SkiaWorld3D : SkiaControl
     SKImage? DrawWorld(GRContext gr, int w, int h, long frameTimeNanos, Builder attempt)
     {
 #if ANDROID
-        var platformView = (Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView;
+        var platformView = PlatformCanvas.View(Superview);
         if (platformView == null || platformView is DrawnUi.Views.SkiaVulkanTextureView { GRContext: null } or DrawnUi.SkiaGLTexture { GRContext: null })
             return NoView();
         // the canvas draws with OpenGL where Vulkan is missing, switched off, or failed while the app ran
@@ -364,7 +364,7 @@ public class SkiaWorld3D : SkiaControl
             World?.Abandon();
             World = null;
 #if IOS || MACCATALYST
-            if ((Superview?.CanvasView as Microsoft.Maui.Controls.View)?.Handler?.PlatformView
+            if (PlatformCanvas.View(Superview)
                 is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return NoView();
             var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
 #elif WORLD3D_METAL

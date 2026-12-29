@@ -1,0 +1,11 @@
+<Window x:Class="Add3dGallery.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:drawn="using:DrawnUi.WinUI"
+        Title="DrawnUI 3D Demo">
+
+    <!-- 3D draws with the GPU context the canvas uses: Accelerated (ANGLE, GL ES 3 over Direct3D 11). -->
+    <Grid Background="#0E1018">
+        <drawn:DrawnUiElement x:Name="Drawn" />
+    </Grid>
+</Window>

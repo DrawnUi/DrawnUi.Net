@@ -13,6 +13,10 @@ dotnet add package DrawnUi.iOS
 
 For games add `DrawnUi.iOS.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
 
+For 3D add `DrawnUi.iOS.Add3d`: models from glTF files, scenes with many objects and shapes made in code, inside the same
+canvas. The API is the one of every DrawnUI head (`SkiaModel3D`, `SkiaScene3D`). Sample:
+[Add3dGalleryIos](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/iOS/Samples/Add3dGalleryIos).
+
 ## Startup
 
 Register fonts once, before the first `DrawnUiView` is created:

@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>3D add-on to DrawnUI for iOS</Title>
+        <PackageId>DrawnUi.iOS.Add3d</PackageId>
+        <Description>3D models in a DrawnUI screen of an iOS app, no MAUI needed: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
+        <PackageTags>ios iphone ipad metal drawnui skia skiasharp 3d gltf glb game</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <TargetFrameworks>net10.0-ios;net11.0-ios</TargetFrameworks>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RootNamespace>DrawnUi.Add3d</RootNamespace>
+        <LangVersion>latest</LangVersion>
+        <PackageIcon>add3d-icon128.png</PackageIcon>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_IOS;NET;DRAWNUI_NET</DefineConstants>
+        <!-- ANDROID / IOS stay defined here: the 3D sources use them for the GPU API, and DRAWNUI_NET for "no MAUI" -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\..\add3d-icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.iOS\DrawnUi.iOS.csproj" />
+    </ItemGroup>
+
+    <!-- World3D draws through __Internal, so it needs its native library linked: the package build supplies it -->
+    <PropertyGroup Condition="'$(WorldBridge)' != '' Or '$(Add3DWorldApple)' != ''">
+        <DefineConstants>$(DefineConstants);WORLD3D_METAL</DefineConstants>
+    </PropertyGroup>
+
+    <!-- the Metal renderer of the MAUI add-on -->
+    <ItemGroup>
+        <Compile Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\MetalIndices.cs" Link="SharedApple\MetalIndices.cs" />
+        <Compile Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\MetalRenderer3D.cs" Link="SharedApple\MetalRenderer3D.cs" />
+        <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+    </ItemGroup>
+
+    <!-- A library's NativeReference does not reach the app through NuGet: the targets of the MAUI add-on link the
+         frameworks into the final app. -->
+    <ItemGroup>
+        <None Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\buildTransitive\DrawnUi.Maui.Add3d.targets" Pack="true" PackagePath="buildTransitive/DrawnUi.iOS.Add3d.targets" Visible="false" />
+        <None Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\Native\drawnui_add3d_glsl.xcframework\**\*" Pack="true"
+              PackagePath="buildTransitive/native/drawnui_add3d_glsl.xcframework/%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
+        <None Include="$(Add3DWorldApple)/Info.plist;$(Add3DWorldApple)/**/libdrawnui_add3d.a" Condition="'$(Add3DWorldApple)' != ''" Pack="true"
+              PackagePath="buildTransitive/native/drawnui_add3d.xcframework/%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
+    </ItemGroup>
+
+    <Target Name="ValidateAppleWorldPackage" BeforeTargets="GenerateNuspec">
+        <Error Condition="'$(WorldBridge)' != ''"
+               Text="WorldBridge is a single-architecture project reference. For NuGet packing use Add3DWorldApple with a complete XCFramework instead." />
+        <Error Condition="'$(Add3DWorldApple)' != '' And !Exists('$(Add3DWorldApple)/Info.plist')"
+               Text="Add3DWorldApple must point to an XCFramework containing Info.plist and libdrawnui_add3d.a." />
+    </Target>
+
+    <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
+
+</Project>

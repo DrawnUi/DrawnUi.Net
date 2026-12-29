@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>3D add-on to DrawnUI for WinUI 3</Title>
+        <PackageId>DrawnUi.WinUI.Add3d</PackageId>
+        <Description>3D models in a DrawnUI screen inside a WinUI 3 window: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
+        <PackageTags>winui winui3 drawnui skia skiasharp 3d gltf glb game desktop windows</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <TargetFrameworks>net10.0-windows10.0.19041.0</TargetFrameworks>
+        <!-- the .NET 11 SDK (packing uses it, see nugets/global.json) adds the .NET 11 target -->
+        <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0-windows10.0.19041.0;net11.0-windows10.0.19041.0</TargetFrameworks>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <UseWinUI>true</UseWinUI>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RootNamespace>DrawnUi.Add3d</RootNamespace>
+        <LangVersion>latest</LangVersion>
+        <PackageIcon>add3d-icon128.png</PackageIcon>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);WINUI;NET;DRAWNUI_NET</DefineConstants>
+        <!-- Same as DrawnUi.WinUI: the net*-windows TFM must not read as the MAUI Windows head in shared code. -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <Target Name="DrawnUiStripMauiWindowsDefine" BeforeTargets="XamlPreCompile;CoreCompile">
+        <PropertyGroup>
+            <DefineConstants>;$(DefineConstants);</DefineConstants>
+            <DefineConstants>$(DefineConstants.Replace(';WINDOWS;', ';'))</DefineConstants>
+        </PropertyGroup>
+    </Target>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702;CsWinRT1028;CsWinRT1030</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\..\add3d-icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.WinUI\DrawnUi.WinUI.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
+
+</Project>

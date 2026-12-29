@@ -14,6 +14,10 @@ dotnet add package DrawnUi.WinUI
 
 For games add `DrawnUi.WinUI.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
 
+For 3D add `DrawnUi.WinUI.Add3d`: models from glTF files, scenes with many objects and shapes made in code, inside the same
+canvas. The API is the one of every DrawnUI head (`SkiaModel3D`, `SkiaScene3D`). Sample:
+[Add3dGalleryWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/Add3dGalleryWinUI).
+
 ## Startup
 
 Register fonts once, in `App.OnLaunched` before the window is created. Fonts, images, Lottie and

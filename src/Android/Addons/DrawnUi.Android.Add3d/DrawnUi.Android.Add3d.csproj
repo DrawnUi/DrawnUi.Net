@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>3D add-on to DrawnUI for Android</Title>
+        <PackageId>DrawnUi.Android.Add3d</PackageId>
+        <Description>3D models in a DrawnUI screen of an Android app, no MAUI needed: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
+        <PackageTags>android vulkan opengl drawnui skia skiasharp 3d gltf glb game</PackageTags>
+        <Packable>true</Packable>
+        <CreatePackage>false</CreatePackage>
+        <TargetFrameworks>net10.0-android;net11.0-android</TargetFrameworks>
+        <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RootNamespace>DrawnUi.Add3d</RootNamespace>
+        <LangVersion>latest</LangVersion>
+        <PackageIcon>add3d-icon128.png</PackageIcon>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <DefineConstants>$(DefineConstants);DRAWNUI_ANDROID;NET;DRAWNUI_NET</DefineConstants>
+        <!-- ANDROID / IOS stay defined here: the 3D sources use them for the GPU API, and DRAWNUI_NET for "no MAUI" -->
+        <DefineConstants>;$(DefineConstants);</DefineConstants>
+        <DefineConstants>$(DefineConstants.Replace(';ONPLATFORM;', ';'))</DefineConstants>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS0108;CS0109;CS0114;1701;1702</NoWarn>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0108;CS0114</WarningsNotAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\..\..\add3d-icon128.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Remove="Android.App" />
+        <Using Remove="Android.Widget" />
+        <Using Remove="Android.OS.Bundle" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.Android\DrawnUi.Android.csproj" />
+    </ItemGroup>
+
+    <!-- the Vulkan renderer of the MAUI add-on -->
+    <ItemGroup>
+        <Compile Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\Vk3d.cs" Link="SharedAndroid\Vk3d.cs" />
+        <Compile Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\VulkanRenderer3D.cs" Link="SharedAndroid\VulkanRenderer3D.cs" />
+        <Compile Include="..\..\..\SharedAdd3d\Glsl3D.cs" Link="SharedAdd3d\Glsl3D.cs" />
+    </ItemGroup>
+
+    <!-- native libraries: the GL ES to SPIR-V translator, and World3D when the package build supplies it -->
+    <ItemGroup>
+        <AndroidNativeLibrary Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\Native\arm64-v8a\libdrawnui_add3d_glsl.so" Abi="arm64-v8a" />
+        <AndroidNativeLibrary Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\Native\armeabi-v7a\libdrawnui_add3d_glsl.so" Abi="armeabi-v7a" />
+        <AndroidNativeLibrary Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\Native\x86_64\libdrawnui_add3d_glsl.so" Abi="x86_64" />
+        <AndroidNativeLibrary Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Platforms\Android\Native\x86\libdrawnui_add3d_glsl.so" Abi="x86" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidArm64)' != ''" Include="$(Add3DWorldAndroidArm64)" Abi="arm64-v8a" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidArm)' != ''" Include="$(Add3DWorldAndroidArm)" Abi="armeabi-v7a" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidX64)' != ''" Include="$(Add3DWorldAndroidX64)" Abi="x86_64" />
+        <AndroidNativeLibrary Condition="'$(Add3DWorldAndroidX86)' != ''" Include="$(Add3DWorldAndroidX86)" Abi="x86" />
+    </ItemGroup>
+
+    <Import Project="..\..\..\SharedAdd3d\SharedAdd3d.projitems" Label="Shared" />
+
+</Project>
