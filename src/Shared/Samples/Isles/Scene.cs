@@ -88,6 +88,7 @@ public sealed partial class IslesPage
                 Place(fronds,new(.049f,.119f,.028f),crown,i);
             }
         }
+        var undergrowth=new HashSet<int>();
         foreach(var (key,batch) in batches){
             var mesh=key.Item1;
             bool foliage=mesh==green||mesh==fern||mesh==leaves||mesh==fronds;
@@ -104,10 +105,12 @@ public sealed partial class IslesPage
                 w.SetMap(id,World3DGl.Map.Base,mesh==green?leafMap:fernMap,false);
                 w.SetSurface(id,alphaCutoff:.37f,doubleSided:true,castsShadow:false);
             }
+            // Phones leave bushes and ferns out of the water mirror: palms, rocks and hills cover them there.
+            if(Phone&&(mesh==green||mesh==fern))undergrowth.UnionWith(Enumerable.Range(id,batch.Count));
             foreach(var (mat,island) in batch){group.Add(island);local.Add(mat);
                 flex.Add(mesh==leaves?.106f:mesh==fronds?.074f:mesh==fern?.039f:mesh==green?.02f:0);}
         }
-        w.SetPlane(Enumerable.Range(boat,foam-boat).Concat(Enumerable.Range(land,w.Count-land)).ToArray());
+        w.SetPlane(Enumerable.Range(boat,foam-boat).Concat(Enumerable.Range(land,w.Count-land)).Where(i=>!undergrowth.Contains(i)).ToArray());
         w.SetReceiver(water,true);
         InstallLights(w);
     }

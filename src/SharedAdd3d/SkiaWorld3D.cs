@@ -96,6 +96,8 @@ public class SkiaWorld3D : SkiaControl
     }
     /// <summary>Override when host knows current monitor or measured browser refresh.</summary>
     public float? DisplayRefreshHz { get; set; }
+    /// <summary>Frames per second AdaptiveResolution aims for. Null (default): half the display refresh rate.</summary>
+    public float? TargetFps { get; set; }
     /// <summary>Opt into density-aware sizing while AdaptiveResolution is enabled.</summary>
     public Density3D? Density { get; set; }
     public float MinimumScale { get; set; } = .55f;
@@ -160,6 +162,8 @@ public class SkiaWorld3D : SkiaControl
         set => msaaSamples = value is 2 or 4 ? value : throw new ArgumentOutOfRangeException(nameof(value));
     }
     public bool ScreenReflections { get; set; }
+    /// <summary>Quality of <see cref="ScreenReflections"/>. Fewer steps over a shorter distance cost less.</summary>
+    public ScreenReflections3D ScreenReflectionSettings { get; set; } = new();
     public World3DGl? World { get; private set; }
 #if WORLD3D_METAL && !IOS && !MACCATALYST && !MACOS
     internal GRMtlBackendContext? MetalBackend { get; set; }
@@ -424,7 +428,8 @@ public class SkiaWorld3D : SkiaControl
                 World.AdaptiveTiming = AdaptiveTiming;
             float ms = lastSample > 0 && frameTimeNanos > lastSample ? (frameTimeNanos-lastSample)*1e-6f : 0;
             lastSample = frameTimeNanos;
-            float hz = DisplayRefreshHz ?? HostRefreshHz();
+            // The controller aims at half of the rate it is given.
+            float hz = TargetFps is { } target ? target * 2 : DisplayRefreshHz ?? HostRefreshHz();
             // Global RenderScale already reduced rw/rh. Use matching point density.
             CurrentScale = Density is { } density
                 ? World.SampleDensityResolution(hz, ms, rw, rh, (float)Math.Max(.01, RenderingScale) * rw / w,
@@ -489,6 +494,8 @@ public class SkiaWorld3D : SkiaControl
                 Super.Log($"[SkiaWorld3D] shadow samples {shadowSamples?.ToString() ?? "default"} not applied: {e.Message}");
             }
         }
+        if (world.ScreenReflectionSettings != ScreenReflectionSettings)
+            world.ScreenReflectionSettings = ScreenReflectionSettings;
         world.MsaaSamples = MsaaSamples;
         world.Smaa = Smaa;
         world.Sharpen = Sharpen;

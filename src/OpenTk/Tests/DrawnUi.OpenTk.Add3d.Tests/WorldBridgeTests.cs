@@ -35,12 +35,14 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
             Assert.NotNull(scene.World);
             scene.MirrorY = -0.25f;
             scene.MirrorDivisor = 10;
+            scene.ScreenReflectionSettings = new(8, 12);
             scene.DisabledFeatures = WorldFeatures3D.Rain | WorldFeatures3D.Glow;
             scene.Update();
             host.Render();
             Assert.Equal(scene.DisabledFeatures, scene.World.DisabledFeatures);
             Assert.Equal(scene.MirrorY, scene.World.MirrorY);
             Assert.Equal(10, scene.World.MirrorDivisor);
+            Assert.Equal(new ScreenReflections3D(8, 12), scene.World.ScreenReflectionSettings);
             // shadow samples reach the native world (dui_world_shadow_samples_v1), each count draws
             foreach (var samples in new int?[] { 1, 9, 16, null })
             {
@@ -51,6 +53,7 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
             }
             scene.MirrorY = null;
             scene.MirrorDivisor = 3;
+            scene.ScreenReflectionSettings = new();
             scene.DisabledFeatures = WorldFeatures3D.None;
             scene.Update();
             host.Render();
@@ -1440,6 +1443,10 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Equal(3, world.MirrorDivisor);
         Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorDivisor = 0);
         Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorDivisor = 256);
+        Assert.Equal(new ScreenReflections3D(24, 25, .35f), world.ScreenReflectionSettings);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.ScreenReflectionSettings = new(3));
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.ScreenReflectionSettings = new(8, float.NaN));
+        world.ScreenReflectionSettings = new(8, 12);
         world.MirrorDivisor = 10;
         world.MirrorY = -.25f;
         world.SetReflected(0);

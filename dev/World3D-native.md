@@ -344,6 +344,26 @@ world.SetMapFile(index, World3DGl.Map.Normal, ktx2Bytes); // PNG, JPEG and WebP 
 
 Make the files with all mipmaps and sides that are multiples of 4: UASTC for normal maps, ETC1S or UASTC for color. `WORLD3D.md` in DrawnUI for Rust has the `toktx` commands. Files without mipmaps and alpha-mask materials are unpacked to RGBA. An app without the package is as large as before, and a KTX2 file then throws an error that names the package.
 
+### Phone settings of a World3D scene
+
+A starting point for mid-range phones, C# `SkiaWorld3D` (Rust names in brackets). Tune per scene and measure on the phone.
+
+```csharp
+Add3dSettings.RenderScale = 1;                              // Android default .8 multiplies the scale below
+view.MinimumScale = .5f;                                    // lowest sharpness you accept
+view.MaximumScale = .8f;
+view.TargetFps = 38;                                        // resolution.auto_target_fps; null = half the display's refresh rate
+view.AdaptiveTiming = new AdaptiveTiming3D(250, 2500);      // resolution.set_adaptive_timing
+view.Msaa = false;
+view.Smaa = true;
+view.ScreenReflectionSettings = new ScreenReflections3D(Steps: 8, Distance: 12);   // world.screen_reflections
+view.SpecializedShaders = true;                             // world.specialized_shaders
+```
+
+- `ScreenReflections3D(Steps = 24, Distance = 25, Thickness = .35)`: 4 to 64 steps. Fewer steps and a shorter distance cost less.
+- Leave bloom, volumetric fog and the finishing pass off, and raise the lighting fog density for foggy weather instead.
+- Keep small plants out of `SetPlane`: a planar mirror draws every listed mesh a second time.
+
 ### Adaptive timing
 
 Local Alpha requires matching bridge with `dui_world_adaptive_timing_v1`. Downshift after 250 ms of sustained overload. Increase by 5 percentage points after 6,000 ms of consecutive recovery windows. Each increase starts fresh. No frame-count thresholds or separate retry timer. Slow, neutral or interrupted timing breaks recovery. Ignore pauses over 250 ms and reset accumulated timing. Auto FPS target and scale limits are unchanged.

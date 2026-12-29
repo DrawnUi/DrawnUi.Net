@@ -1666,6 +1666,10 @@ internal sealed unsafe partial class Renderer3D
         Gl.glDisable(CULL_FACE);
         Gl.glDisable(BLEND);
         Gl.glDepthMask(1);
+        // Nothing reads the depth after the scene, nor the samples once resolved: a tiling GPU then never writes them to memory.
+        var spent = stackalloc uint[] { DEPTH_ATTACHMENT, COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+        Gl.glInvalidateFramebuffer(FRAMEBUFFER, 1, spent);
         if (target.MsaaFrame != 0)
         {
             Gl.glBindFramebuffer(READ_FRAMEBUFFER, target.MsaaFrame);
@@ -1686,6 +1690,7 @@ internal sealed unsafe partial class Renderer3D
             }
             else
                 Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, COLOR_BUFFER_BIT, NEAREST);
+            Gl.glInvalidateFramebuffer(READ_FRAMEBUFFER, second != 0 ? 2 : 1, spent + 1);
         }
         if (post != null)
         {

@@ -102,7 +102,7 @@ public partial class ShadersPage
             Tiles(780,
                     new SkiaStack
                     {
-                        WidthRequest = 460, Spacing = 6,
+                        WidthRequest = 460, Spacing = 6, HorizontalOptions = LayoutOptions.Center,
                         Children =
                         {
                             new SkiaModel3D(Spheres())
@@ -117,7 +117,7 @@ public partial class ShadersPage
                     },
                     new SkiaStack
                     {
-                        WidthRequest = 300, Spacing = 6,
+                        WidthRequest = 300, Spacing = 6, HorizontalOptions = LayoutOptions.Center,
                         Children =
                         {
                             new SkiaModel3D

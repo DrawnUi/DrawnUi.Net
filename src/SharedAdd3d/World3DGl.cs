@@ -52,6 +52,23 @@ public readonly record struct AdaptiveTiming3D(float DownshiftMs, float UpshiftM
     }
 }
 
+/// <summary>How screen reflections search the picture: ray steps (4 to 64), ray distance and surface thickness in world units.
+/// Fewer steps over a shorter distance cost less.</summary>
+public readonly record struct ScreenReflections3D(int Steps, float Distance = 25f, float Thickness = .35f)
+{
+    public ScreenReflections3D() : this(24) { }
+
+    internal void Validate()
+    {
+        if (Steps is < 4 or > 64)
+            throw new ArgumentOutOfRangeException(nameof(Steps));
+        if (!float.IsFinite(Distance) || Distance <= 0)
+            throw new ArgumentOutOfRangeException(nameof(Distance));
+        if (!float.IsFinite(Thickness) || Thickness <= 0)
+            throw new ArgumentOutOfRangeException(nameof(Thickness));
+    }
+}
+
 /// <summary>Initial 3D pixels per logical point and adaptive recovery budget in scene pixels.</summary>
 public readonly record struct Density3D(float PixelsPerPoint, int PixelBudget);
 
@@ -380,6 +397,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_divisor_v1(ulong id, uint divisor);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_screen_reflections_v1(ulong id, uint steps, float distance, float thickness);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_reflected_v1(ulong id, nuint index, uint reflected);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_batches_v1(ulong id);
@@ -423,6 +442,22 @@ public sealed unsafe partial class World3DGl : IDisposable
             if (dui_world_mirror_divisor_v1(_id, (uint)value) == 0)
                 throw new World3DDeviceException("World3D mirror update failed.");
             _mirrorDivisor = value;
+        }
+    }
+
+    ScreenReflections3D _reflections = new();
+    /// <summary>What frames with screen reflections draw them with.</summary>
+    public ScreenReflections3D ScreenReflectionSettings
+    {
+        get => _reflections;
+        set
+        {
+            Check();
+            value.Validate();
+            if (_reflections == value) return;
+            if (dui_world_screen_reflections_v1(_id, (uint)value.Steps, value.Distance, value.Thickness) == 0)
+                throw new World3DDeviceException("World3D screen reflections update failed.");
+            _reflections = value;
         }
     }
 
@@ -552,7 +587,7 @@ public sealed unsafe partial class World3DGl : IDisposable
         FreeStates();
 
         // the native setters change the copy, so what this side knows of the live world comes back afterwards
-        var live = (_mirrorY, _mirrorDivisor, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+        var live = (_mirrorY, _mirrorDivisor, _reflections, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
             shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples);
 
         if (dui_world_prepare_begin_v1(_id) == 0)
@@ -571,7 +606,7 @@ public sealed unsafe partial class World3DGl : IDisposable
         {
             state = dui_world_prepare_end_v1(_id, (uint)FrameSamples(msaa), screenReflections ? 1u : 0u);
             _preparing = false;
-            (_mirrorY, _mirrorDivisor, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+            (_mirrorY, _mirrorDivisor, _reflections, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
                 shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples) = live;
 
             if (!changed && state != 0)
