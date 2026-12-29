@@ -62,6 +62,10 @@ public sealed class World3DGl : IDisposable
 
     public bool? Smaa { get; set; }
 
+    public float Sharpen { get; set; }
+
+    public bool IsSkyBusy => false;
+
     public bool SpecializedShaders { get; set; }
 
     public AdaptiveTiming3D AdaptiveTiming { get; set; }

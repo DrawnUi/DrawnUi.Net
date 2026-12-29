@@ -33,7 +33,10 @@ public enum WorldFeatures3D : uint
     Wetness = 1u << 16,
     Smaa = 1u << 17,
     SeaMirror = 1u << 18,
-    All = (1u << 19) - 1
+    AmbientOcclusion = 1u << 19,
+    Hdr = 1u << 20,
+    NearShadows = 1u << 21,
+    All = (1u << 22) - 1
 }
 
 /// <summary>Continuous pressure and recovery delays in milliseconds. Both must be finite and positive.</summary>
@@ -123,9 +126,30 @@ public readonly record struct ParticleSystem3D(int Count,Vector3 Extent,Vector3 
     /// <summary>
     /// Soft edges where particles cut into walls and ground: they fade out over this many world units in front of the
     /// opaque surface. 0 (the default) = off; steam reads well at 0.3 to 0.5. Change it later with
-    /// <see cref="World3DGl.SetParticleDepthFade"/>.
+    /// <see cref="World3DGl.SetParticleDepthFade"/>. Leave it off on phones, where reading the depth costs most.
     /// </summary>
     public float DepthFade { get; init; }
+
+    /// <summary>Pictures in place of soft round dots.</summary>
+    public ParticleSheet3D? Sheet { get; init; }
+
+    /// <summary>
+    /// Particles stay where they were born while the emitter moves on: tire smoke, dust, exhaust. Between two frames
+    /// births are spread along the way of the emitter; a sudden jump (a respawn) leaves no line. The acceleration is
+    /// along the world's axes, and the opacity of <see cref="World3DGl.SetParticleState"/> is the strength of what is
+    /// born from now on: at 0 the emitter stops and what is in the air lives on. The air is empty at the start.
+    /// </summary>
+    public bool WorldSpace { get; init; }
+
+    /// <summary>
+    /// How much of the scene's light the particles take, 0 to 1: the fill of the sky, the sun and the point and spot
+    /// lights in reach, as on a soft ball, brighter on the side of the light. Shadows are not read.
+    /// 0 (the default) = the plain color, for flames and sparks.
+    /// </summary>
+    public float Lit { get; init; }
+
+    /// <summary>Tone mapping of lit particles, as the exposure of <see cref="World3DGl.SetSurface"/>: take the value of the ground.</summary>
+    public float Exposure { get; init; }
 }
 
 /// <summary>Two-sided luminous rectangle seen only in reflections. HalfU and HalfV run from center to edge midpoints,
@@ -344,6 +368,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_smaa_v1(ulong id, uint on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_sharpen_v1(ulong id, float amount);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_specialized_shaders_v1(ulong id, uint on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern void dui_add3d_log_enabled_v1(int on);
@@ -415,6 +441,7 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     // what the native world has: it starts with SMAA off, the usual shaders and a silent log
     uint _smaaSent;
+    float _sharpenSent;
     bool _specializedSent;
     static bool _logSent;
 
@@ -422,9 +449,17 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// null and false both leave it out.</summary>
     public bool? Smaa { get; set; }
 
+    /// <summary>Sharpens the finished picture, 0 (default, no such pass) to 1. For a world drawn below the screen's
+    /// resolution, which looks soft once scaled up. Contrast adaptive: soft detail gains most, an edge that is strong
+    /// already gains little and gets no halo. One pass over the picture after post-processing and SMAA; what the lens
+    /// blur softens stays soft. OpenGL, WebGL2, Vulkan and Metal. Set it before the shaders warm up; changing the amount
+    /// is free. Not a number, infinite and negative count as 0, above 1 as 1.</summary>
+    public float Sharpen { get; set; }
+
     /// <summary>While the world draws, smaller shaders are made in the background for each material, with only what the
     /// material uses; each one takes over when it is ready. The picture stays the same. Off by default. Vulkan, Metal and
-    /// OpenGL; OpenGL without parallel shader compile makes one program per frame, on the render thread.</summary>
+    /// OpenGL; OpenGL without parallel shader compile, such as some phone browsers, makes them in the warm-up instead
+    /// (longer loading) and never while drawing. Set it before the shaders warm up.</summary>
     public bool SpecializedShaders { get; set; }
 
     /// <summary>Hands the settings changed since the last call to the native world, before it draws or warms up.</summary>
@@ -440,6 +475,18 @@ public sealed unsafe partial class World3DGl : IDisposable
             if (dui_world_smaa_v1(_id, smaa) == 0)
                 throw new World3DDeviceException("World3D SMAA update failed.");
             _smaaSent = smaa;
+        }
+
+        var sharpen = float.IsFinite(Sharpen) ? Math.Clamp(Sharpen, 0, 1) : 0;
+        if (sharpen != _sharpenSent && !IsMissing(nameof(Sharpen)))
+        {
+            try
+            {
+                if (dui_world_sharpen_v1(_id, sharpen) == 0)
+                    throw new World3DDeviceException("World3D sharpening update failed.");
+                _sharpenSent = sharpen;
+            }
+            catch (EntryPointNotFoundException) { Missing(nameof(Sharpen)); }
         }
 
         if (SpecializedShaders != _specializedSent)
@@ -466,7 +513,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// Makes a coming state of the scene ready while the current one keeps drawing, so the change itself does not pause
     /// (weather, time of day, a quality level). The change runs at once on a copy of the world: this world keeps what it
     /// has. When <see cref="IsStateReady"/> says so, make the same change on this world. Render thread.
-    /// <para>The change can set visibility, lighting, fog, effects, material values and uniforms, <see cref="Smaa"/>,
+    /// <para>The change can set visibility, lighting, fog, effects, material values and uniforms, <see cref="Smaa"/>, <see cref="Sharpen"/>,
     /// <see cref="MsaaSamples"/> and the other settings of this world. It cannot add objects or upload pictures: do that
     /// before. For a fade prepare both its middle and its end, one state per frame.</para>
     /// <para>Vulkan, Metal and OpenGL with parallel shader compile (most drivers and browsers) prepare in the background.
@@ -486,8 +533,8 @@ public sealed unsafe partial class World3DGl : IDisposable
         FreeStates();
 
         // the native setters change the copy, so what this side knows of the live world comes back afterwards
-        var live = (_mirrorY, _disabledFeatures, _smaaSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
-            shutter, Smaa, SpecializedShaders, MsaaSamples);
+        var live = (_mirrorY, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+            shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples);
 
         if (dui_world_prepare_begin_v1(_id) == 0)
             throw new World3DDeviceException("World3D could not begin a prepared state.");
@@ -505,8 +552,8 @@ public sealed unsafe partial class World3DGl : IDisposable
         {
             state = dui_world_prepare_end_v1(_id, (uint)FrameSamples(msaa), screenReflections ? 1u : 0u);
             _preparing = false;
-            (_mirrorY, _disabledFeatures, _smaaSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
-                shutter, Smaa, SpecializedShaders, MsaaSamples) = live;
+            (_mirrorY, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+                shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples) = live;
 
             if (!changed && state != 0)
                 dui_world_state_free_v1(_id, state);
@@ -751,17 +798,32 @@ public sealed unsafe partial class World3DGl : IDisposable
     {
         CheckLive();
         CheckUnits(p.DepthFade,nameof(p));
+        CheckUnits(p.Exposure,nameof(p));
+        if(!(p.Lit is >=0 and <=1))throw new ArgumentOutOfRangeException(nameof(p),"Lit goes from 0 to 1.");
+        if(p.Sheet is {} given)CheckSheet(given);
         var e=p.Extent;var v=p.Velocity;var s=p.Spread;var a=p.Acceleration;var c=p.Color;
         float* data=stackalloc float[]{origin.X,origin.Y,origin.Z,e.X,e.Y,e.Z,v.X,v.Y,v.Z,s.X,s.Y,s.Z,
             a.X,a.Y,a.Z,p.Lifetime,p.StartSize,p.EndSize,p.Aspect,c.X,c.Y,c.Z,c.W,p.Additive?1:0};
         if(parent.HasValue && (uint)parent.Value>=(uint)Count)throw new ArgumentOutOfRangeException(nameof(parent));
         uint handle=dui_world_particles_v1(_id,parent??-1,p.Count,p.Seed,data);
         if(handle==0)throw new ArgumentException("Invalid particle settings.");
+        if(p.Sheet is {} sheet)SetParticleSheet((int)handle-1,sheet);
         if(p.DepthFade>0)SetParticleDepthFade((int)handle-1,p.DepthFade);
+        if(p.WorldSpace || p.Lit>0)SetParticleSpace((int)handle-1,p);
         return (int)handle-1;
     }
 
-    /// <summary>Use simulation time to freeze during pause. Negative time follows renderer clock.</summary>
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_particle_space_v1(ulong id,uint index,float* values);
+
+    void SetParticleSpace(int index,in ParticleSystem3D p)
+    {
+        float* values=stackalloc float[]{p.WorldSpace?1:0,p.Lit,p.Exposure};
+        if(dui_world_particle_space_v1(_id,(uint)index,values)==0)throw new ArgumentException("Invalid particle settings.");
+    }
+
+    /// <summary>Use simulation time to freeze during pause. Negative time follows renderer clock.
+    /// With <see cref="ParticleSystem3D.WorldSpace"/> the opacity counts for particles born from now on.</summary>
     public void SetParticleState(int index,Vector3 origin,float seconds,float opacity=1)
     {
         Check();
@@ -938,6 +1000,37 @@ public sealed unsafe partial class World3DGl : IDisposable
             f.Scale,f.Variation,f.Distance,f.Steps,f.Divisor,f.LightScatter};
         if(dui_world_volume_v1(_id,settings.HasValue?data:null)==0)
             throw new ArgumentException("Nonfinite volumetric fog settings.");
+    }
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_hdr_v1(ulong id, uint on);
+
+    /// <summary>Keeps light above white until the end of the frame: bloom, lens blur and exposure then tell a lamp from a
+    /// white wall. Without them the picture stays the same. Off by default. Set it in Build, before the shaders warm up,
+    /// and switch it at run time with DisabledFeatures. Drawn with OpenGL and WebGL2; elsewhere the world draws without it.</summary>
+    public void SetHdr(bool on)
+    {
+        Check();
+        if (dui_world_hdr_v1(_id, on ? 1u : 0u) == 0)
+            throw new World3DDeviceException("World3D HDR update failed.");
+    }
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_near_shadows_v1(ulong id, float near, float middle);
+
+    /// <summary>One or two sharper shadow maps near the camera: the width of each in world units, 0 = none (default).
+    /// They follow the camera inside the shadow map of SetLighting, share its resolution and blend into it without a
+    /// line. About a quarter of the next one each: 12 and 50 in a map of 200. Set them in Build, before the shaders warm
+    /// up. Drawn with OpenGL and WebGL2; elsewhere the one map of SetLighting stays.</summary>
+    public void SetNearShadows(float near, float middle = 0)
+    {
+        Check();
+        if (!float.IsFinite(near) || !float.IsFinite(middle) || near < 0 || middle < 0)
+            throw new ArgumentException("Near shadow widths must be finite and 0 or more.");
+        if (dui_world_near_shadows_v1(_id, near, middle) == 0)
+            throw new World3DDeviceException("World3D near shadow update failed.");
     }
 
     public void SetPostProcessing(PostProcessing3D? settings)

@@ -53,6 +53,23 @@ static unsafe class NativeCodecs
 
     internal static bool Ktx2 => Has(Main) || Has(Extra);
 
+    /// <summary>KTX2 transcoding of the library DrawnUi.Add3d.Ktx2 brings, for World3D to call; 0 where the Add3D library
+    /// has it itself, or without that package.</summary>
+    internal static nint Transcoder
+    {
+        get
+        {
+#if !(IOS || MACCATALYST || MACOS || BROWSER)
+            if (!Has(Main) && NativeLibrary.TryLoad("drawnui_codecs", typeof(NativeCodecs).Assembly,
+                    DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories, out var library)
+                && NativeLibrary.TryGetExport(library, "dui_transcode_v1", out var transcode))
+                return transcode;
+#endif
+
+            return 0;
+        }
+    }
+
     static bool Has(uint? answer) => answer is { } a && a != NoSuchDecoder;
 
     /// <summary>What a library answers to an empty KTX2 picture; null when it is not there or has no decoders.</summary>

@@ -178,6 +178,168 @@ world.material_mut(material_id).set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
 
 C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` with `SetMap` and use `Vector3.One` for untinted texture. Default emission is zero. Negative or nonfinite inputs and overflowing products are rejected without changing material.
 
+### Color look without a pass of its own
+
+```csharp
+world.SetColorLook(new ColorLook3D(Exposure: .35f, Contrast: 1.15f, Saturation: 1.2f, Balance: new(1.06f, 1, .92f)));
+```
+
+Grades colors while materials draw, for phones and worlds without `PostProcessing3D`. The same numbers look the same in both, and colors are graded once: the look takes the place of the grading of `SetPostProcessing`, and a finishing pass that runs anyway (bloom, lens blur, volumetric fog) applies it. `Table` is a handle of `AddPicture`: a PNG strip of N tiles, N x N pixels each (256 x 16), red across a tile, green down, blue from tile to tile. Set `new ColorLook3D()` before the shaders warm up when a look comes later; its numbers then change freely.
+
+### Picture particles
+
+`ParticleSystem3D.Sheet` draws pictures in place of soft round dots: smoke, flames, dust, debris. `AddPicture` reads the sheet once; emitters can share it.
+
+```csharp
+int smoke = world.AddPicture(smokePng);
+world.AddParticles(wheel, new ParticleSystem3D(100, Vector3.Zero, new(0, .45f, .5f), new(.25f, .2f, .4f), Vector3.Zero, 1.2f, .3f, 1.2f, new(.86f, .86f, .9f, .3f))
+{
+    Sheet = new ParticleSheet3D(smoke, Columns: 4, Rows: 4) { Rotation = 180, Spin = 40, FadeOut = .6f },
+});
+```
+
+First frame top left, row by row, each blending into the next. The color of the emitter multiplies the picture. `Frames`, `Loops`, `RandomStart`, `Rotation` and `Spin` (degrees, random either way), `FadeIn` and `FadeOut` (shares of the life). Use images with straight alpha. Leave `DepthFade` at 0 on phones.
+
+`WorldSpace = true`: particles stay where they were born while the emitter drives on (tire smoke, dust, exhaust). The opacity of `SetParticleState` is then the strength of what is born now: at 0 the emitter stops and what is in the air lives on. Call it every frame, also at 0, so a respawn is told from fast driving; a respawn leaves no line of smoke. The acceleration runs along the world's axes.
+
+`Lit`, 0 to 1: how much of the light of the scene the particles take (sky, sun, point and spot lights in reach), brighter on the side of the light. Set `Exposure` to the exposure of the ground. Flames stay at 0. Shadows are not read.
+
+### Projected marks
+
+Dirt, cracks, paint and grime on surfaces that are already there. A mark follows curved ground exactly and lies only on the objects you name: a mark on the road leaves the cars on it clean.
+
+```csharp
+// In Build: room for the marks of one material, 4000 triangles in all, one draw and one transform (identity).
+int marks = world.AddMarks(4000);
+world.SetMapFile(marks, World3DGl.Map.Base, marksPng, repeat: false);
+world.SetSurface(marks, exposure: 1f);
+
+// Any time later, on the render thread:
+int crack = world.PlaceMark(marks, new Mark3D(point, -Vector3.UnitY, -Vector3.UnitZ, Width: 2, Height: 2)
+{
+    Cell = new(.5f, 0, .5f, .5f),
+}, road);
+world.SetMarkOpacity(marks, crack, .5f);
+world.RemoveMark(marks, crack);
+```
+
+Position is the middle of the box, `Direction` points into the surface, `Up` where the top of the picture points, `Depth` how far the box reaches along `Direction`. `Cell` takes a part of the picture (left, top, width, height as shares), so one picture holds many kinds of marks. Use straight alpha with transparent edges; `Color` multiplies it and its alpha is the strength.
+
+Dirt on a car: a second `AddMarks`, `SetParent(dirt, body)`, and `PlaceMark(dirt, ..., body)`. The mark is cut where the objects stand at the next frame, then travels with its parent. Receivers are opaque meshes without a skeleton. A mark that reaches no surface shows nothing. When the room is used up the oldest marks go, an eighth of the room at a time; finer ground needs more room. No depth is read and no pass is added.
+
+On a wet road, give the marks the roughness and reflection of the road (`SetSurface(marks, reflection: ...)`). Screen reflections then lie over paint and asphalt alike, and dirt on a car shows in its mirror image too.
+
+Marks are an ordinary object, so what changes the ground under them changes them too: `SetSurface`, `SetMap(marks, Map.Wear, ...)` and `SetWetness(marks, ...)` when the road gets wet.
+
+### Big surfaces in stretches
+
+Terrain, a road or long walls in one mesh are drawn whole even when a corner of them is in view. `AddStretches` cuts such a surface into stretches of ground: those out of sight are skipped, and far ones show a simple version that meets the full ones without a gap.
+
+```csharp
+// In Build: an object that carries the far material (fewer pictures), itself hidden. Optional.
+int plain = world.Add(Mesh3D.Cuboid(1, 1, 1), new(.3f, .5f, .2f));
+world.SetVisible(plain, false);
+
+int hills = world.AddStretches(terrain, new(.3f, .5f, .2f), new Stretches3D(Size: 128, Far: 180, Error: 1.1f, FarMaterial: plain), roughness: .9f);
+
+// A quality setting moves the distance later. Infinity for both keeps every stretch full.
+world.SetDistantRange(hills, far * .95f, far);
+```
+
+- It is one object with one transform. `SetMap`, `SetSurface`, `SetWetness`, `SetTint`, `SetVisible`, `PlaceMark` and `Pick` take its index and mean all of it. It has far versions of its own, so `SetDistantLod` refuses it.
+- `Far` counts from the camera to the nearest point of a stretch. Choose `Error` near one pixel at `Far`: `Far * 2 * tan(field of view / 2) / picture height`. More is fine for rough rock, less for straight edges next to the road.
+- `Size: float.PositiveInfinity` keeps a small thing, an island or a stand, in one stretch.
+- The simple versions are made in the call: call it while loading. The surface never bends later; it can move.
+- `SetDistantRange` also moves the distances of `SetDistantLod`.
+- An older native library draws the surface whole.
+
+### Ambient occlusion
+
+Soft shade in corners, under and between objects.
+
+```csharp
+// In Build, before the shaders warm up. Radius in world units; intensity up to about 3. Null turns it off.
+world.SetAmbientOcclusion(new AmbientOcclusion3D(Radius: .6f, Intensity: 1));
+```
+
+- It dims the light from all around only: the sky and ground colors, or the picture of `SetSky`. Sun, lamps, glow and reflections keep their full strength, so sunny ground stays as bright as it was.
+- The opaque scene is drawn once more at half size, depth only, before the frame; three small passes work out and smooth the shade, and each material reads it while it draws. Glass, particles and marks give no shade.
+- It sees what the camera sees: a wall hidden behind an edge gives none.
+- It fades out where the radius is only a few pixels on screen, so open ground stays clean to the horizon.
+- Measured in Full HD on an Intel Arc in a small street scene: about 0.65 ms without MSAA, about 1.6 ms with MSAA 4x. Meant for High and Ultra on desktop.
+- Off, no shader and no pass is made for it, and the picture is the same to the pixel. Set it before the shaders warm up; `WorldFeatures3D` switches it at run time.
+- OpenGL and WebGL2 draw it. Metal and Vulkan draw the scene without it.
+
+### HDR frame
+
+Lamps that shine, walls that stay white.
+
+```csharp
+world.SetHdr(true);
+world.SetPostProcessing(new(Bloom: .35f));
+```
+
+- Light above white is kept, up to about nine times white, until the end of the frame. Bloom then comes from what is truly bright, in its own color, as a round glow; lens blur keeps a bright lamp bright; screen reflections show a lamp in its color.
+- Exposure works on light: two stops darker turns a white wall gray and leaves the lamp shining. The curve to screen colors runs once, at the end; contrast, saturation and the color table come after it.
+- With no effect on, the picture is the one without HDR, to one step in 255 (with MSAA, edges between bright and dark differ a little).
+- Exposure and balance other than their defaults give another picture than without HDR, because they now work on light. Tune them with HDR on.
+- How bright a lamp is comes from `SetEmissive(index, color, strength)`: 10 to 30 for lamps and headlights.
+- A shader of your own keeps drawing as before: what it writes up to 1 stays as it is.
+- Cost in Full HD on an Intel Arc with bloom on: about 0.2 to 0.3 ms without MSAA, 1.1 to 1.5 ms with MSAA 4x. It takes twice the memory for the frame. Meant for High and Ultra on desktop.
+- Set it before the shaders warm up; `WorldFeatures3D` switches it at run time. OpenGL and WebGL2 draw it; Metal, Vulkan and graphics chips without float targets draw the scene without it.
+
+### Sharpening the finished picture
+
+A world drawn below the screen's resolution (a phone at a third or half of its pixels) looks soft once it is scaled up. `Sharpen` makes it crisper.
+
+```csharp
+scene.Sharpen = 0.5f; // SkiaWorld3D
+world.Sharpen = 0.5f; // World3DGl, render thread
+```
+
+- 0 is off (default): the same pixels and the same passes as without it. 1 is the most. Values that are not a number, infinite or negative count as 0.
+- Contrast adaptive: soft detail gains most, an edge that is strong already gains little. Each pixel stays between its neighbours' values, so there are no halos.
+- One full-screen pass, the last one: scene, post-processing, SMAA, sharpening. So the steps SMAA smoothed stay smooth. What depth of field blurs stays blurred.
+- Works with and without HDR and a color look, on OpenGL, WebGL2, Vulkan and Metal.
+- Set it before the shaders warm up. Changing the amount later costs nothing; the first change from 0 makes one small shader.
+
+### Near shadows
+
+One shadow map over 200 m has texels of 10 cm. Two small ones in front of the camera make them a few millimeters.
+
+```csharp
+world.SetLighting(sun, radiance, sky, ground, clear, shadowSize: 2048, span: 200, center);
+world.SetNearShadows(near: 13, middle: 50);
+```
+
+- The numbers are widths in world units, 0 = no map. Give the nearest one what stands right in front of the camera, a car or a person (10 to 15), and each next one about four times as much. A width that is not smaller than the sun's own map is left out.
+- The near maps follow the camera by themselves and move by whole texels, so edges stay still while you drive. The map of `SetLighting` stays the far map, placed by the app; keep the camera inside it.
+- Each map fades into the next over its outer fifth, so there is no line where they meet. Shadows also start closer to what casts them, as the bias shrinks with the texels.
+- Tall things far up toward the sun keep their shadow in every map.
+- All maps have the resolution and the filter of the far one. A map whose casters, sun and place did not change is kept; while the camera moves the near ones are drawn every frame, with only the objects they reach.
+- Cost in Full HD with MSAA 4x and maps of 2048 on an Intel Arc: about 1 to 1.5 ms with a still camera, 2.1 to 2.8 ms while it moves (105 shadow draws more). Meant for High and Ultra on desktop.
+- Fog, light shafts and shaders of your own read the far map, as before. Set the widths before the shaders warm up; `WorldFeatures3D` switches them at run time. OpenGL and WebGL2 draw them; Metal and Vulkan keep the one map.
+
+### Models read ahead and KTX2 maps
+
+`GlbFile3D.ReadAsync(bytes)` unpacks a GLB (meshes, pictures, clips) on a pool thread while the world draws on. The import on the render thread then only adds it. In the browser, which has no threads, it reads a picture at a time between frames, so a loading screen goes on moving (20 to 70 ms for a 1K KTX2 picture on a desktop).
+
+```csharp
+var file = await GlbFile3D.ReadAsync(bytes);
+// Render thread:
+var cars = world.ImportGlbCopies(file, 12);
+```
+
+Each file is for one import; dispose it when it is not imported. An unreadable model throws `InvalidDataException` with the reason.
+
+With the package `DrawnUi.Add3d.Ktx2` every map can be KTX2 / Basis: pictures inside a GLB (`KHR_texture_basisu`) and single maps, normal maps included. They stay compressed on the GPU (ASTC, BC7, BC1 / BC3 or ETC2, what the device reads) with the mipmaps of the file, at a quarter to an eighth of the memory.
+
+```csharp
+world.SetMapFile(index, World3DGl.Map.Normal, ktx2Bytes); // PNG, JPEG and WebP too
+```
+
+Make the files with all mipmaps and sides that are multiples of 4: UASTC for normal maps, ETC1S or UASTC for color. `WORLD3D.md` in DrawnUI for Rust has the `toktx` commands. Files without mipmaps and alpha-mask materials are unpacked to RGBA. An app without the package is as large as before, and a KTX2 file then throws an error that names the package.
+
 ### Adaptive timing
 
 Local Alpha requires matching bridge with `dui_world_adaptive_timing_v1`. Downshift after 250 ms of sustained overload. Increase by 5 percentage points after 6,000 ms of consecutive recovery windows. Each increase starts fresh. No frame-count thresholds or separate retry timer. Slow, neutral or interrupted timing breaks recovery. Ignore pauses over 250 ms and reset accumulated timing. Auto FPS target and scale limits are unchanged.
@@ -290,6 +452,9 @@ world.set_disabled_features(F::NONE);
 | `WETNESS` | `Wetness` | Built-in wear alpha response in standard and reflection passes. Does not remove surface textures. |
 | `SMAA` | `Smaa` | Reserved on Alpha. Only active in renderers with preview SMAA. MSAA unchanged. |
 | `SEA_MIRROR` | `SeaMirror` | Horizontal mirror only. Selective planar, probes and screen reflections remain independent. |
+| `AMBIENT_OCCLUSION` | `AmbientOcclusion` | Shade in corners and under objects. |
+| `HDR` | `Hdr` | Light above white kept for bloom, lens blur and exposure. |
+| `NEAR_SHADOWS` | `NearShadows` | Sharper shadow maps near the camera. The far map stays. |
 
 Mask filters renderer work. App simulation, custom shader logic, handmade precipitation, LOD, visibility, shadows, camera settings and resolution remain app-controlled. Turning off wetness alone can still leave reflective receivers. For comparable measurements lock camera, traffic, time, internal dimensions and AA. Record frame times and pass counts. Enabling previously excluded effects may require shader compilation on first use.
 
@@ -309,4 +474,4 @@ view.DisabledFeatures = hidden
 world.set_disabled_features(if hidden { baseline | F::SEA_MIRROR } else { baseline });
 ```
 
-While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. All 19 bits total 524287. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
+While excluded, renderer skips reflected collection and capture, sets `hasPlanar=0` and retains existing target while configured. Restoring at same size reuses storage. Resize or context loss can require allocation. Clear height with `None` or `null` to release on subsequent render. Check Rust `world.stats.get().reflection_batches` or C# `world.MirrorBatches` on render thread. Bit 18 is 262144. Historical mask 262143 leaves mirror enabled. Mask 524287 leaves ambient occlusion enabled. Mask 1048575 leaves the HDR frame enabled. Mask 2097151 leaves near shadow maps enabled. All 22 bits total 4194303. Requires matching bridge including `dui_world_mirror_v1`, `dui_world_reflected_v1` and `dui_world_mirror_batches_v1`.
