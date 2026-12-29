@@ -46,6 +46,7 @@ public sealed class World3DGl : IDisposable
     }
 
     public int Count { get; private set; }
+    public void InitializeTransforms(Span<Matrix4x4> transforms) => transforms.Fill(Matrix4x4.Identity);
 
     public WorldFeatures3D DisabledFeatures { get; set; }
 
