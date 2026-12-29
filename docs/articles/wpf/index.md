@@ -126,6 +126,20 @@ What makes this ordinary WPF XAML:
 
 The same tree can be built in C# with the [fluent extensions](../fluent-extensions.md) and assigned to `Content`.
 
+Styled parts of a label go directly inside it, as `<draw:TextSpan Text="34.50 EUR" TextColor="Crimson" />`. Shadows, visual effects and gradient colors are lists, and WPF fills them from its own array element:
+
+```xml
+<draw:SkiaShape WidthRequest="160" HeightRequest="50" CornerRadius="12" BackgroundColor="Teal">
+    <draw:SkiaShape.Shadows>
+        <x:Array Type="{x:Type draw:SkiaShadow}">
+            <draw:SkiaShadow X="6" Y="6" Blur="4" Opacity="1" Color="Black" />
+        </x:Array>
+    </draw:SkiaShape.Shadows>
+</draw:SkiaShape>
+```
+
+For `VisualEffects` the array type is `draw:SkiaEffect`, for the `Colors` of a `SkiaGradient` it is `draw:Color`.
+
 ### Properties
 
 | Property | Values | Notes |
