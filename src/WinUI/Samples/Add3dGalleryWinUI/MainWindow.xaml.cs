@@ -17,7 +17,7 @@ public partial class MainWindow : Window
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "icon.ico"));
         DarkTitleBar();
 
-        var root = new GalleryRoot("Add3D addon to DrawnUI for WinUI 3", "src/WinUI/Samples/Add3dGalleryWinUI");
+        var root = new GalleryRoot("Add3D addon to DrawnUI.NET for WinUI 3", "src/WinUI/Samples/Add3dGalleryWinUI");
         Drawn.Canvas.BackgroundColor = Theme.Page;
         Drawn.Canvas.Content = root;
 

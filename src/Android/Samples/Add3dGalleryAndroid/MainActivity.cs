@@ -21,7 +21,7 @@ public class MainActivity : Android.App.Activity
         _view = new DrawnUiView(this); // first: it initializes DrawnUI
         _view.Canvas.BackgroundColor = Add3dGallery.Theme.Header;
 
-        var root = new GalleryRoot("Add3D addon to DrawnUI for Android", "src/Android/Samples/Add3dGalleryAndroid");
+        var root = new GalleryRoot("Add3D addon to DrawnUI.NET for Android", "src/Android/Samples/Add3dGalleryAndroid");
         _view.Content = root;
         _view.SafeAreaChanged += (_, _) =>
             root.Padding = new Thickness(Super.Screen.LeftInset, Super.Screen.TopInset, Super.Screen.RightInset, Super.Screen.BottomInset);

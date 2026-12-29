@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Title>3D add-on to DrawnUI for Android</Title>
+        <Title>3D add-on to DrawnUI.NET for Android</Title>
         <PackageId>DrawnUi.Android.Add3d</PackageId>
         <Description>3D models in a DrawnUI screen of an Android app, no MAUI needed: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
         <PackageTags>android vulkan opengl drawnui skia skiasharp 3d gltf glb game</PackageTags>
