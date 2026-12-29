@@ -17,8 +17,7 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
 {
     private UIHoverGestureRecognizer? _hover;
     private UIContextMenuInteraction? _contextMenu;
-    private NSObject? _windowActive;
-    private NSObject? _windowInactive;
+    private MacWindowFocus? _windowFocus;
     private Action<double, double, bool>? _onScroll;
     private CGPoint? _mouse; // where the pointer is over this view, null when it is elsewhere
     private bool _mouseDown;
@@ -50,32 +49,15 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
         MacScrollEvents.Scrolled += handler;
         MacScrollEvents.Ensure();
 
-        _windowActive = NSNotificationCenter.DefaultCenter.AddObserver(new NSString("NSWindowDidBecomeKeyNotification"),
-            _ => OnWindowActive(weak, true));
-        _windowInactive = NSNotificationCenter.DefaultCenter.AddObserver(new NSString("NSWindowDidResignKeyNotification"),
-            _ => OnWindowActive(weak, false));
+        _windowFocus = new MacWindowFocus(Canvas);
     }
 
     partial void DetachPlatformInput()
     {
         MacScrollEvents.Scrolled -= _onScroll;
         _onScroll = null;
-        if (_windowActive != null)
-            NSNotificationCenter.DefaultCenter.RemoveObserver(_windowActive);
-        if (_windowInactive != null)
-            NSNotificationCenter.DefaultCenter.RemoveObserver(_windowInactive);
-        _windowActive = _windowInactive = null;
-    }
-
-    private static void OnWindowActive(WeakReference<DrawnUiView> weak, bool active)
-    {
-        if (!weak.TryGetTarget(out var view) || view._disposed)
-            return;
-
-        if (active)
-            view.Canvas.OnWindowActivated();
-        else
-            view.Canvas.OnWindowDeactivated(); // open menus close
+        _windowFocus?.Dispose();
+        _windowFocus = null;
     }
 
     #region Mouse

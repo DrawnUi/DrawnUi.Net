@@ -35,6 +35,7 @@
         <Compile Include="..\..\iOS\DrawnUi.iOS\Views\DrawnUiView.cs" Link="SharedApple\DrawnUiView.cs" />
         <Compile Include="..\..\iOS\DrawnUi.iOS\Views\DrawnView.iOS.cs" Link="SharedApple\DrawnView.iOS.cs" />
         <Compile Include="..\..\iOS\DrawnUi.iOS\Views\SkiaViewAccelerated.iOS.cs" Link="SharedApple\SkiaViewAccelerated.iOS.cs" />
+        <Compile Include="..\..\Maui\DrawnUi\Platforms\MacCatalyst\MacWindowFocus.cs" Link="SharedApple\MacWindowFocus.cs" />
         <Compile Include="..\..\Maui\DrawnUi\Platforms\MacCatalyst\Super.Fullscreen.Mac.cs" Link="SharedApple\Super.Fullscreen.Mac.cs" />
     </ItemGroup>
 
