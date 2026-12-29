@@ -219,6 +219,24 @@ public class XamlTests
             Assert.Equal([$"shape {Thread.CurrentThread.ManagedThreadId}"], model.Taps);
         });
 
+    [Fact]
+    public void A_multi_tap_command_runs_once_per_series() => Show("",
+        """
+        <draw:SkiaShape x:Name="Shape" WidthRequest="100" HeightRequest="60"
+                        draw:AddGestures.CommandMultiTapped="{Binding Tap}" draw:AddGestures.CommandMultiTappedParameter="three"
+                        draw:AddGestures.MultiTapCount="3" draw:AddGestures.MultiTapGapMs="5000" />
+        """,
+        (window, model) =>
+        {
+            Click(window, 20, 20);
+            Click(window, 20, 20);
+            Assert.Empty(model.Taps);
+
+            Click(window, 20, 20);
+            Click(window, 20, 20);
+            Assert.Equal([$"three {Thread.CurrentThread.ManagedThreadId}"], model.Taps);
+        });
+
     static void Click(Window window, float x, float y)
     {
         var canvas = Find<DrawnUiElement>(window, "Host").Canvas;

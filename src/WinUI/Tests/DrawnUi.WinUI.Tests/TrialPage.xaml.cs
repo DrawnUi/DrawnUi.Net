@@ -37,6 +37,12 @@ public sealed partial class TrialPage : UserControl
         await Tests.Until(() => Bound.Text == "Changed in the model", "one-way x:Bind follows the model");
         Tests.Tap(Drawn, Card);
         await Tests.Until(() => CardText.Text == "Card tapped", "Tapped handler");
+        Tests.Tap(Drawn, Logo);
+        Tests.Tap(Drawn, Logo);
+        await Task.Delay(100);
+        Tests.Equal("Changed in the model", Bound.Text, "two taps of three run nothing");
+        Tests.Tap(Drawn, Logo);
+        await Tests.Until(() => Bound.Text == "Three taps on logo", "multi-tap command");
         Tests.Tap(Drawn, Button);
         await Tests.Until(() => Bound.Text == "Changed by the button", "button changes the model");
     }

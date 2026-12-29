@@ -25,6 +25,11 @@
                         <draw:SkiaLabel x:Name="CardText" Text="Tap this card" FontSize="20" TextColor="Orange" HorizontalOptions="Center" />
                     </draw:SkiaShape>
 
+                    <draw:SkiaShape x:Name="Logo" WidthRequest="60" HeightRequest="60" BackgroundColor="SeaGreen"
+                                    draw:AddGestures.CommandMultiTapped="{x:Bind Model.Tripled}"
+                                    draw:AddGestures.CommandMultiTappedParameter="logo"
+                                    draw:AddGestures.MultiTapCount="3" draw:AddGestures.MultiTapGapMs="5000" />
+
                     <draw:SkiaRow Spacing="8">
                         <draw:SkiaButton x:Name="Button" Text="Button" BackgroundColor="#0D6EFD" Tapped="OnButtonTapped" />
                         <draw:SkiaSwitch x:Name="Switch" IsToggled="True" />

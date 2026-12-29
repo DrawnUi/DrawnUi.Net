@@ -1694,6 +1694,38 @@ namespace DrawnUi.Draw
             return view;
         }
 
+        /// <summary>
+        /// Runs <paramref name="action"/> on the last of <paramref name="numberOfTaps"/> quick taps (2 = double tap),
+        /// then counting starts over. The taps must land close together, in a recycled cell on the same item. A usual
+        /// <c>OnTapped</c> on the same control still runs on every tap.
+        /// </summary>
+        /// <param name="view">The control</param>
+        /// <param name="numberOfTaps">How many taps, 1 or more</param>
+        /// <param name="action">What to run</param>
+        /// <param name="maxGapMs">Longest pause between two taps in milliseconds, by default
+        /// <c>TouchEffect.MultiTapGapMsDefault</c> (350)</param>
+        /// <example><code>photo.OnTapped(2, me => ToggleZoom())</code></example>
+        public static T OnTapped<T>(this T view, int numberOfTaps, Action<T> action, int maxGapMs = -1)
+            where T : SkiaControl
+        {
+            return view.OnTapped(numberOfTaps, (me, args) => action?.Invoke(me), maxGapMs);
+        }
+
+        /// <inheritdoc cref="OnTapped{T}(T, int, Action{T}, int)"/>
+        public static T OnTapped<T>(this T view, int numberOfTaps, Action<T, ControlTappedEventArgs> action,
+            int maxGapMs = -1) where T : SkiaControl
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(numberOfTaps, 1);
+
+            var taps = new MultiTapCounter();
+
+            return view.OnTapped((me, args) =>
+            {
+                if (taps.Add(me, args.Parameters, numberOfTaps, maxGapMs))
+                    action?.Invoke(me, args);
+            });
+        }
+
         public static T OnTapped<T>(this T view, Action<T, ControlTappedEventArgs> action) where T : SkiaControl
         {
             try
