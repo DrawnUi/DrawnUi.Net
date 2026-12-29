@@ -161,7 +161,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// DrawingRect size changed
+        /// Called when the drawn size has changed.
         /// </summary>
         protected virtual void OnLayoutChanged()
         {
@@ -968,9 +968,8 @@ namespace DrawnUi.Draw
         partial void SetValueFromStyleDefault(BindableProperty property, object value, ref bool handled);
 
         /// <summary>
-        /// Called by InitializeDefaultContent, can be used by controls to create default content for different ControlStyles. This is needed for example for MAUI controls to work with XAML without extra code.
-        /// After the call InitializeDefaultContent with set DefaultContentCreated = true;
-        /// You don't need to call SkiaControl base.CreateDefaultContent it's empty.
+        /// Override it to build the default content of a control, for example one look for each ControlStyle.
+        /// The base implementation is empty.
         /// Cache child references without a null-guard (or reset them in <see cref="RebuildDefaultContent"/>):
         /// a rebuild disposes the previous children and calls this again.
         /// </summary>
@@ -3291,7 +3290,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// Base performs some cleanup actions with Superview
+        /// Called when the control is disposed. An override must call the base.
         /// </summary>
         public virtual void OnDisposing()
         {
@@ -7301,7 +7300,9 @@ namespace DrawnUi.Draw
 
                     GestureListeners?.Clear();
 
-                    VisualEffects?.Clear();
+                    // an array given by the app cannot be cleared, the cleanup goes on
+                    if (VisualEffects is { IsReadOnly: false } effects)
+                        effects.Clear();
 
                     OnDisposing();
 

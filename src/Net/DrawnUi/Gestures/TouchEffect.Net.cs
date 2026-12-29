@@ -5,6 +5,10 @@ public partial class TouchEffect
     public static bool LogEnabled { get; set; }
     public static float TappedCancelMoveThresholdPoints = 16f;
     public static int LongPressTimeMsDefault = 750;
+
+    /// <summary>Longest pause in milliseconds between two taps that still count as one series (double tap, five taps...).</summary>
+    public static int MultiTapGapMsDefault = 350;
+
     private static float _density = 1f;
 
     public static float Density

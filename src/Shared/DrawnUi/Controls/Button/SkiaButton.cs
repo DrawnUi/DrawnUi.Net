@@ -815,7 +815,7 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
     bool hadDown;
     public static float PanThreshold = 5;
 
-    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+    /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
     protected override bool ReceivesHoverByDefault => true;
 
     public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args, GestureEventProcessingInfo apply)

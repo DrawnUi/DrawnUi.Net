@@ -760,7 +760,7 @@ namespace DrawnUi.Draw
             150f);
 
         /// <summary>
-        /// Applyed to RefreshView
+        /// How far to pull, in points, to start a refresh. Default is 150.
         /// </summary>
         public float RefreshDistanceLimit
         {
@@ -775,7 +775,7 @@ namespace DrawnUi.Draw
             50f);
 
         /// <summary>
-        /// Applyed to RefreshView, distance in points where the refresh view will stop moving and stay here animating
+        /// Distance in points where the refresh indicator stops and stays while refreshing. Default is 50.
         /// </summary>
         public float RefreshShowDistance
         {
@@ -1035,7 +1035,7 @@ namespace DrawnUi.Draw
             true);
 
         /// <summary>
-        /// If disabled will not scroll using gestures. Scrolling will still be possible by code.
+        /// False ignores drags that start on the header. Default is true.
         /// </summary>
         public bool CanScrollUsingHeader
         {
@@ -3135,7 +3135,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
-        /// This triggers smapping checks and actions
+        /// Called when scrolling has ended. Checks whether to snap.
         /// </summary>
         protected virtual void OnScrollCompleted()
         {
@@ -3262,7 +3262,7 @@ namespace DrawnUi.Draw
                 {
                     if (OverscrollDistance.Y <= RefreshShowDistance)
                     {
-                        SetScrollOffset(DrawingRect, _updatedViewportForPixY, overscroll, _zoomedScale, RenderingScale,
+                        SetScrollOffset(DrawingRect, _updatedViewportForPixX, overscroll, _zoomedScale, RenderingScale,
                             true);
                     }
                     RefreshIndicator.SetDragRatio(ratio, InternalViewportOffset.Units.Y, RefreshShowDistance, RefreshDistanceLimit);
@@ -3271,7 +3271,7 @@ namespace DrawnUi.Draw
                 {
                     if (OverscrollDistance.X <= RefreshShowDistance)
                     {
-                        SetScrollOffset(DrawingRect, overscroll, _updatedViewportForPixX, _zoomedScale, RenderingScale,
+                        SetScrollOffset(DrawingRect, overscroll, _updatedViewportForPixY, _zoomedScale, RenderingScale,
                             true);
                     }
                     RefreshIndicator.SetDragRatio(ratio, InternalViewportOffset.Units.X, RefreshShowDistance, RefreshDistanceLimit);
@@ -4503,7 +4503,9 @@ namespace DrawnUi.Draw
                 var keyboardTop = (float)((Superview.Height - AdaptToKeyboardSize) * scale);
                 var visibleBottom = Math.Min(viewport.Bottom, keyboardTop);
 
-                var needScrollMore = (field.Bottom - visibleBottom) / scale + AdaptToKeyboardGap;
+                // the gap gives way when there is little room, so the field's top is not lifted out of the viewport
+                var room = Math.Max(0, (visibleBottom - viewport.Top - field.Height) / scale);
+                var needScrollMore = (field.Bottom - visibleBottom) / scale + Math.Min(AdaptToKeyboardGap, room);
                 if (needScrollMore > 0)
                     _scrollTo = this.ViewportOffsetY - needScrollMore;
             }

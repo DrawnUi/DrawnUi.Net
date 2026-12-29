@@ -491,11 +491,8 @@ public class SkiaShaderCarousel : SkiaCarousel
     }
 
     /// <summary>
-    /// Phase 2 of an interrupted swipe starts here, the moment phase 1 arrives, so the carousel never reports a
-    /// stop between the two phases: InTransition stays true and <see cref="SkiaCarousel.Stopped"/> fires once, at
-    /// real rest. A Stopped in between let an app move its slides there (a windowed ItemsSource shifting on
-    /// Stopped), and the queued second half, a raw offset, then replayed in the new slides: the carousel swept
-    /// on by itself through about ten slides (FiltersCamera viewer, 2026-10-17).
+    /// Starts the queued slide change once the interrupted transition finishes. InTransition stays true in between
+    /// and <see cref="SkiaCarousel.Stopped"/> fires once, when the carousel comes to rest.
     /// </summary>
     public override bool CheckTransitionEnded()
     {

@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Windows.Input;
+using DrawnUi.Draw;
 
 namespace WinUiTests;
 
@@ -26,6 +28,9 @@ public class TrialModel : INotifyPropertyChanged
 
     /// <summary>A switch's state.</summary>
     public bool On { get; set; } = true;
+
+    /// <summary>Runs on the third quick tap, its parameter goes to the title.</summary>
+    public ICommand Tripled => new Command(text => Title = $"Three taps on {text}");
 
     /// <summary>List items.</summary>
     public string[] Items { get; } = ["One", "Two", "Three"];

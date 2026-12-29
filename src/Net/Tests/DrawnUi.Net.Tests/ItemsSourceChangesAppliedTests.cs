@@ -12,7 +12,7 @@ namespace DrawnUi.Net.Tests;
 /// after the frame that applied it. It used to fire only for a new ItemsSource and the full-rebuild path:
 /// structure-preserving changes (MeasureVisible, MeasureFirst Add / Remove / Replace / Move, aligned split
 /// grid pages) and the built-in window engaging on grow never raised it, so a LoadMore gate waiting for it
-/// stalled (FiltersCamera My Shots at 300 items, Racebox scroll-to-bottom per result).
+/// stalled.
 /// </summary>
 public class ItemsSourceChangesAppliedTests
 {

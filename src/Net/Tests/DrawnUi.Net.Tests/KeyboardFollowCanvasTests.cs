@@ -103,6 +103,54 @@ public class KeyboardFollowCanvasTests
         }
     }
 
+    [Theory]
+    [InlineData(44, 344)] // no room for the whole gap: the field's top is level with the scroll's top
+    [InlineData(80, 350)] // taller than the room: its end, where the caret of a long text is, sits on the keyboard
+    public void LittleRoomUnderAHeader_TheGapGivesWay(double height, float bottom)
+    {
+        using var host = new HeadlessCanvasHost(new PageCanvas(), 400, 800, 1f, Colors.Black);
+        SkiaEditor field;
+        host.Canvas.Content = new SkiaGrid
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            RowSpacing = 0,
+            Children =
+            {
+                new SkiaScroll
+                {
+                    AdaptToKeyboardAuto = true,
+                    AdaptToKeyboardGap = 16,
+                    HorizontalOptions = LayoutOptions.Fill,
+                    VerticalOptions = LayoutOptions.Fill,
+                    Content = new SkiaStack
+                    {
+                        Spacing = 0,
+                        Children =
+                        {
+                            new SkiaShape { HeightRequest = 200, HorizontalOptions = LayoutOptions.Fill },
+                            new SkiaEditor { MaxLines = 1, HeightRequest = height, FontSize = 16, HorizontalOptions = LayoutOptions.Fill }.Assign(out field),
+                            new SkiaShape { HeightRequest = 800, HorizontalOptions = LayoutOptions.Fill },
+                        }
+                    }
+                }.WithRow(1),
+            },
+        }.WithColumnDefinitions("*").WithRowDefinitions("300,*");
+        Settle(host);
+        try
+        {
+            field.IsFocused = true;
+            Settle(host);
+            Keyboard(350); // 50 left under the header of 300
+            Settle(host);
+            _out.WriteLine($"field {field.GetAccessibilityPixelRect()}");
+            Assert.Equal(bottom, Bottom(field), 1.0);
+        }
+        finally
+        {
+            Keyboard(double.NaN);
+        }
+    }
     [Fact]
     public void KeyboardBlink_FullHeightForAMoment_DoesNotDropTheField()
     {

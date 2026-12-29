@@ -16,7 +16,7 @@
         Fit,
 
         /// <summary>
-        /// Fit inside viewport respecting aspect without enlarging if smaller, could result in the image having some blank space around
+        /// Scales up or down to fit inside the viewport respecting aspect, could result in some blank space around
         /// </summary>
         AspectFit,
 

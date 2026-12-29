@@ -2,7 +2,6 @@
 using System.Collections.Concurrent;
 using HarfBuzzSharp;
 using SkiaSharp.HarfBuzz;
-using static System.Net.Mime.MediaTypeNames;
 
 
 #if BROWSER || DRAWNUI_NET
@@ -1798,9 +1797,8 @@ namespace DrawnUi.Draw
         /// <summary>
         /// Synthetic italic slants the glyphs to the right past their advance. That room is added once, at the end of a
         /// line whose last run is italic and ends with ink, so its last letter is not cut at the label's edge. Inside a
-        /// line the slant leans over the next run's leading space like any text engine draws it: adding it to every run
-        /// put a gap of a quarter of the font size after every italic span. Never makes a line wider than the width the
-        /// label was given.
+        /// line the slant leans over the next run's leading space. Never makes a line wider than the width the label was
+        /// given.
         /// </summary>
         protected virtual void AddItalicOverhangAtLineEnds(TextLine[] lines, float maxWidth)
         {
@@ -3212,7 +3210,7 @@ namespace DrawnUi.Draw
         /// <summary>
         /// True when any character of <paramref name="text"/> needs shaping (<see cref="UnicodeNeedsShaping"/>): complex
         /// scripts that join or reorder, right-to-left scripts, emoji sequences. Decides shaping from the text itself, not
-        /// from font fallback: an Arabic or Hebrew text in a font that has its glyphs was drawn unshaped and reversed.
+        /// from font fallback, so Arabic and Hebrew are shaped in every font that has their glyphs.
         /// </summary>
         public static bool TextNeedsShaping(ReadOnlySpan<char> text)
         {
@@ -4232,7 +4230,7 @@ namespace DrawnUi.Draw
         /// This property limits the number of text lines rendered:
         /// 
         /// - -1 (default): No limit, all lines are displayed
-        /// - 0: No lines are displayed (text is hidden)
+        /// - 0: No limit, same as -1. To hide the label use IsVisible
         /// - 1: Single line only (similar to a single-line text field)
         /// - 2+: Specific number of lines maximum
         /// 
@@ -4342,7 +4340,7 @@ namespace DrawnUi.Draw
             propertyChanged: NeedInvalidateMeasure);
 
         /// <summary>
-        /// This applies ONLY when CharByChar is enabled
+        /// Space between characters. 1 (default) is the normal spacing; each 1 above it adds one point between characters.
         /// </summary>
         public double CharacterSpacing
         {
@@ -4414,7 +4412,7 @@ namespace DrawnUi.Draw
         /// - Truncation via LineBreakMode property
         /// - Auto-sizing via AutoSize property
         /// 
-        /// When Text is set, any existing FormattedText or Spans will be replaced.
+        /// While Spans has items the label draws them and Text is not shown. Clear Spans to go back to Text.
         /// </remarks>
         public string Text
         {
@@ -4465,7 +4463,7 @@ namespace DrawnUi.Draw
         const char SpaceChar = ' ';
 
         /// <summary>
-        /// Aplies transforms etc
+        /// Builds the text to draw from Text: applies Format, TextTransform and similar settings.
         /// </summary>
         protected virtual void SetTextInternal()
         {
@@ -4780,7 +4778,7 @@ namespace DrawnUi.Draw
         /// In XAML, you can use named font sizes by setting this property to "Small", "Medium", 
         /// "Large", etc. The FontSizeConverter will convert these to appropriate numeric values.
         /// 
-        /// When AutoSize is enabled, this value becomes the minimum or initial font size.
+        /// AutoSize starts from this value, see <see cref="AutoSize"/>.
         /// 
         /// For best rendering quality, especially with small text, consider using integer values.
         /// </remarks>

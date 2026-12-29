@@ -15,6 +15,12 @@
         <AppIcon>AppIcon</AppIcon>
     </PropertyGroup>
 
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <!-- a small app: unused code is removed and the app is not precompiled, it starts about 0.2 s slower -->
+        <TrimMode>full</TrimMode>
+        <PublishReadyToRun>false</PublishReadyToRun>
+    </PropertyGroup>
+
     <ItemGroup>
         <PackageReference Include="DrawnUi.MacCatalyst" Version="1.11.0.15" />
     </ItemGroup>

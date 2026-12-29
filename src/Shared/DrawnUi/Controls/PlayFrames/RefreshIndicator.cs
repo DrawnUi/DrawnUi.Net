@@ -157,6 +157,8 @@ public class RefreshIndicator : SkiaLayout, IRefreshIndicator
     /// <param name="ratio"></param>
     public virtual void SetDragRatio(float ratio, float ptsScrollOffset, double ptsLimit, double ptsTrigger)
     {
+        _lastDrag = (ratio, ptsScrollOffset, ptsLimit, ptsTrigger);
+
         //ratio = (float)Math.Pow(Math.Clamp(ratio, 0, 1), 4.0);
 
         ratio = (float)Math.Clamp(ratio, 0, 1);
@@ -225,6 +227,17 @@ public class RefreshIndicator : SkiaLayout, IRefreshIndicator
         var visibility = Opacity != 0;
 
         SetAnimationState(visibility);
+    }
+
+    private (float Ratio, float Offset, double Limit, double Trigger)? _lastDrag;
+
+    /// <summary>The place depends on the size, first known when the indicator is shown for the first time.</summary>
+    protected override void OnLayoutChanged()
+    {
+        base.OnLayoutChanged();
+
+        if (_lastDrag is { Ratio: > 0 } drag)
+            SetDragRatio(drag.Ratio, drag.Offset, drag.Limit, drag.Trigger);
     }
 
     public virtual void SetAnimationState(bool running)

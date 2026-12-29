@@ -77,6 +77,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Zoom\ZoomContent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\SKPaintExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ControlTappedEventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\MultiTapCounter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ContextMenuEventArgs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ChildrenCollectionSync.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Draw\Base\ObservableAttachedItemsCollection.cs" />

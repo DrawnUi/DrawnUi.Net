@@ -10,7 +10,7 @@ namespace DrawnUi.Controls
             return false;
         }
 
-        /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>), as it always did.</summary>
+        /// <summary>Takes mouse hover by default (<see cref="SkiaControl.ReceivesHover"/>).</summary>
         protected override bool ReceivesHoverByDefault => true;
 
         public override ISkiaGestureListener ProcessGestures(SkiaGesturesParameters args,
@@ -214,7 +214,6 @@ namespace DrawnUi.Controls
 
         // Prevent circular updates
         private bool _updatingSelectedIndexFromScroll = false;
-        private float _zeroOffset;
 
         /// <summary>
         /// Gets or sets the index of the currently selected item
@@ -841,18 +840,27 @@ namespace DrawnUi.Controls
 
         void SetupClampBounds()
         {
-            if (!IsLooped)
-            {
-                var index = 0;
-                if (!IsIndexValid(index))
-                    return;
-                index = Math.Max(0, Math.Min(index, ItemsSourceCount - 1));
-                int useIndex = index;
-                float targetY = GetScrollOffsetForIndex(useIndex);
-                _zeroOffset = -targetY / RenderingScale;
-            }
+            ContentOffsetBounds = GetContentOffsetBounds();
+            _scrollMinY = ContentOffsetBounds.Top;
         }
 
+        /// <summary>
+        /// From the offset of the last row to the offset of the first: rows are placed by the wheel's own row height, the
+        /// height of the content says nothing about them. A looped wheel has no ends.
+        /// </summary>
+        public override SKRect GetContentOffsetBounds()
+        {
+            var bounds = base.GetContentOffsetBounds();
+            if (IsLooped || ItemsSourceCount < 1 || ItemHeight <= 0 || RenderingScale <= 0)
+                return bounds;
+
+            var scale = (float)RenderingScale;
+            var last = -GetScrollOffsetForIndex(ItemsSourceCount - 1) / scale;
+            var first = -GetScrollOffsetForIndex(0) / scale;
+            // low rows would fit as a plain list and could not be dragged
+            ptsContentHeight = Math.Max(ptsContentHeight, Viewport.Units.Height + first - last);
+            return new SKRect(bounds.Left, last, bounds.Right, first);
+        }
         /// <summary>
         /// Apply selected index by scrolling to cell
         /// </summary>
@@ -880,27 +888,7 @@ namespace DrawnUi.Controls
 
             ViewportOffsetY = -targetY / RenderingScale;
 
-            // Align clamping baseline only for non-loop mode
-            if (!IsLooped && index == 0)
-            {
-                _zeroOffset = -targetY / RenderingScale;
-            }
-
             return true;
-        }
-
-        public override Vector2 ClampOffset(float x, float y, SKRect contentOffsetBounds, bool strict = false)
-        {
-            // In loop mode we do not translate clamping with _zeroOffset.
-            // That translation is only meaningful for non-loop wheels, where index 0
-            // is anchored to one physical end. Loop has no ends; avoid skewing bounds.
-            if (IsLooped)
-            {
-                return base.ClampOffset(x, y, contentOffsetBounds, strict);
-            }
-
-            var ret = base.ClampOffset(x, y - _zeroOffset, contentOffsetBounds, strict);
-            return new(ret.X, ret.Y + _zeroOffset);
         }
 
         private void InitializeWheelPosition()
@@ -973,8 +961,6 @@ namespace DrawnUi.Controls
                 // Animate
                 var needOffsetY = -toY / RenderingScale;
                 Snapped = true;
-                _animatorFlingX.Stop();
-                _animatorFlingY.Stop();
                 ScrollTo(ViewportOffsetX, needOffsetY, AutoScrollingSpeedMs, true);
             }
             else

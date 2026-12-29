@@ -68,7 +68,7 @@ public class AppDelegate : NSApplicationDelegate
         var shell = HelloRoot.CreateShell();
         HelloHead.Attach(shell);
         view.Content = HelloRoot.Build(shell, HelloHead.Title,
-            () => $"DrawnUi.MacOS (prototype) · SkiaSharp {typeof(SKCanvas).Assembly.GetName().Version}");
+            () => $"DrawnUi.MacOS · SkiaSharp {typeof(SKCanvas).Assembly.GetName().Version}");
 
         _window = new NSWindow(new CGRect(200, 100, 980, 792),
             NSWindowStyle.Titled | NSWindowStyle.Closable | NSWindowStyle.Miniaturizable | NSWindowStyle.Resizable, NSBackingStore.Buffered, false)
