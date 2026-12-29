@@ -16,8 +16,9 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-        <!-- a much smaller app; add PublishReadyToRun = false for the smallest one, it starts a little slower -->
+        <!-- a small app: unused code is removed and the app is not precompiled, it starts about 0.2 s slower -->
         <TrimMode>full</TrimMode>
+        <PublishReadyToRun>false</PublishReadyToRun>
     </PropertyGroup>
 
     <ItemGroup>
