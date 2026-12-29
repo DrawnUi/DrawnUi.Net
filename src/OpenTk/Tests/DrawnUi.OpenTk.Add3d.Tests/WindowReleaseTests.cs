@@ -5,7 +5,6 @@ using DrawnUi.OpenTk;
 using DrawnUi.Views;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
-using OpenTK.Windowing.GraphicsLibraryFramework;
 using Xunit;
 
 namespace DrawnUi.Add3d;
@@ -46,8 +45,6 @@ public class WindowReleaseTests
         {
             writer.SetValue(null, usualWriter);
             Super.SetClipboardText = usualClipboard;
-            // DrawnUiWindow may ask GLFW for EGL (ANGLE), and that hint stays for the plain windows of the next tests
-            GLFW.DefaultWindowHints();
         }
     }
 
