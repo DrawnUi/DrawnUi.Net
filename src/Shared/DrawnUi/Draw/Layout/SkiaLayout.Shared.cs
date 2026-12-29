@@ -2371,7 +2371,7 @@ ExistingLogic:
                 // A staged change is applied by ApplyStructureChanges, which runs ONLY inside Paint.
                 // A CACHED layout re-blits its cached image without repainting, so the change would sit
                 // pending forever: items added to ItemsSource never appear and the layout never re-measures
-                // (autosized templated stack froze at its first item - Racebox measure results 2026-08).
+                // (an autosized templated stack would stay at its first item).
                 // Invalidating the cache makes the next redraw re-record, which drains the queue.
                 if (UsingCacheType != SkiaCacheType.None)
                 {

@@ -80,7 +80,7 @@ public class SkiaImage : SkiaControl
     public bool HasUnstableSize { get; set; }
 
     /// <summary>
-    /// Do not call this directly, use InstancedBitmap prop
+    /// Do not call this directly, set <see cref="ImageBitmap"/>.
     /// </summary>
     /// <param name="loaded"></param>
     protected virtual LoadedImageSource SetImage(LoadedImageSource loaded)
@@ -508,7 +508,7 @@ public class SkiaImage : SkiaControl
 
     /// <summary>
     /// Use only if you know what to do, this internally just sets the new bitmap without any invalidations and not forcing an update.
-    /// You would want to set InstancedBitmap prop for a usual approach.
+    /// Usually you would set <see cref="ImageBitmap"/> instead.
     /// </summary>
     /// <param name="bitmap"></param>
     public LoadedImageSource SetBitmapInternal(SKBitmap bitmap, bool protectFromDispose = false)
@@ -895,7 +895,7 @@ public class SkiaImage : SkiaControl
     }
 
     /// <summary>
-    /// Last source that we where loading. Td be reused for reload..
+    /// The last source given to load, used by <see cref="ReloadSource"/>.
     /// </summary>
     public ImageSource LastSource { get; protected set; }
 
@@ -1751,7 +1751,7 @@ public class SkiaImage : SkiaControl
     }
 
     /// <summary>
-    /// Updated DrawSource with professional-quality resizing
+    /// Draws the loaded picture into its place, resized with RescalingQuality.
     /// </summary>
     protected virtual void DrawSource(
         DrawingContext ctx,
