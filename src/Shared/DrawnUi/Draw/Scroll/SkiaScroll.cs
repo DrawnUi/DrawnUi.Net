@@ -3259,7 +3259,7 @@ namespace DrawnUi.Draw
                 {
                     if (OverscrollDistance.Y <= RefreshShowDistance)
                     {
-                        SetScrollOffset(DrawingRect, _updatedViewportForPixY, overscroll, _zoomedScale, RenderingScale,
+                        SetScrollOffset(DrawingRect, _updatedViewportForPixX, overscroll, _zoomedScale, RenderingScale,
                             true);
                     }
                     RefreshIndicator.SetDragRatio(ratio, InternalViewportOffset.Units.Y, RefreshShowDistance, RefreshDistanceLimit);
@@ -3268,7 +3268,7 @@ namespace DrawnUi.Draw
                 {
                     if (OverscrollDistance.X <= RefreshShowDistance)
                     {
-                        SetScrollOffset(DrawingRect, overscroll, _updatedViewportForPixX, _zoomedScale, RenderingScale,
+                        SetScrollOffset(DrawingRect, overscroll, _updatedViewportForPixY, _zoomedScale, RenderingScale,
                             true);
                     }
                     RefreshIndicator.SetDragRatio(ratio, InternalViewportOffset.Units.X, RefreshShowDistance, RefreshDistanceLimit);
