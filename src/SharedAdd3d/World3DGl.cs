@@ -378,6 +378,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_v1(ulong id, uint enabled, float height);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern uint dui_world_mirror_divisor_v1(ulong id, uint divisor);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_reflected_v1(ulong id, nuint index, uint reflected);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_batches_v1(ulong id);
@@ -404,6 +406,23 @@ public sealed unsafe partial class World3DGl : IDisposable
             if (dui_world_mirror_v1(_id, value.HasValue ? 1u : 0u, value ?? 0) == 0)
                 throw new World3DDeviceException("World3D mirror update failed.");
             _mirrorY = value;
+        }
+    }
+
+    int _mirrorDivisor = 3;
+    /// <summary>Size of the horizontal capture: the picture's divided by this, 1 to 255. 1 is the sharpest, 10 a soft blur for choppy water. 3 by default.</summary>
+    public int MirrorDivisor
+    {
+        get => _mirrorDivisor;
+        set
+        {
+            Check();
+            if (value is < 1 or > 255)
+                throw new ArgumentOutOfRangeException(nameof(value));
+            if (_mirrorDivisor == value) return;
+            if (dui_world_mirror_divisor_v1(_id, (uint)value) == 0)
+                throw new World3DDeviceException("World3D mirror update failed.");
+            _mirrorDivisor = value;
         }
     }
 
@@ -533,7 +552,7 @@ public sealed unsafe partial class World3DGl : IDisposable
         FreeStates();
 
         // the native setters change the copy, so what this side knows of the live world comes back afterwards
-        var live = (_mirrorY, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+        var live = (_mirrorY, _mirrorDivisor, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
             shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples);
 
         if (dui_world_prepare_begin_v1(_id) == 0)
@@ -552,7 +571,7 @@ public sealed unsafe partial class World3DGl : IDisposable
         {
             state = dui_world_prepare_end_v1(_id, (uint)FrameSamples(msaa), screenReflections ? 1u : 0u);
             _preparing = false;
-            (_mirrorY, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
+            (_mirrorY, _mirrorDivisor, _disabledFeatures, _smaaSent, _sharpenSent, _specializedSent, _visibilityDistance, _orthoHeight, _shadowSamples,
                 shutter, Smaa, Sharpen, SpecializedShaders, MsaaSamples) = live;
 
             if (!changed && state != 0)

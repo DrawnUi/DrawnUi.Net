@@ -115,7 +115,9 @@ public class SkiaWorld3D : SkiaControl
     public WorldFeatures3D DisabledFeatures { get; set; }
     /// <summary>Horizontal capture height. Exclude SeaMirror to hide temporarily without losing configured height.</summary>
     public float? MirrorY { get; set; }
-    bool appliedVisibility, appliedOrtho, appliedFeatures, appliedMirror;
+    /// <summary>Size of the horizontal capture: the picture's divided by this, 1 to 255. 1 is the sharpest, 10 a soft blur for choppy water.</summary>
+    public int MirrorDivisor { get; set; } = 3;
+    bool appliedVisibility, appliedOrtho, appliedFeatures, appliedMirror, appliedMirrorDivisor;
     int? refusedShadowSamples;
     bool shadowRefused;
     /// <summary>Optional view depth cap in world units. Applied before warm-up and rendering.</summary>
@@ -405,7 +407,7 @@ public class SkiaWorld3D : SkiaControl
             }
             catch { next.Dispose(); throw; }
             World = next;
-            appliedVisibility = appliedFeatures = appliedMirror = false;
+            appliedVisibility = appliedFeatures = appliedMirror = appliedMirrorDivisor = false;
             shadowRefused = false;
             context = gr;
             start = frameTimeNanos;
@@ -456,6 +458,11 @@ public class SkiaWorld3D : SkiaControl
         {
             world.MirrorY = MirrorY;
             appliedMirror = MirrorY.HasValue;
+        }
+        if (MirrorDivisor != 3 || appliedMirrorDivisor)
+        {
+            world.MirrorDivisor = MirrorDivisor;
+            appliedMirrorDivisor = MirrorDivisor != 3;
         }
         if (VisibilityDistance.HasValue || appliedVisibility)
         {

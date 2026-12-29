@@ -34,11 +34,13 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
             Assert.True(host.Render());
             Assert.NotNull(scene.World);
             scene.MirrorY = -0.25f;
+            scene.MirrorDivisor = 10;
             scene.DisabledFeatures = WorldFeatures3D.Rain | WorldFeatures3D.Glow;
             scene.Update();
             host.Render();
             Assert.Equal(scene.DisabledFeatures, scene.World.DisabledFeatures);
             Assert.Equal(scene.MirrorY, scene.World.MirrorY);
+            Assert.Equal(10, scene.World.MirrorDivisor);
             // shadow samples reach the native world (dui_world_shadow_samples_v1), each count draws
             foreach (var samples in new int?[] { 1, 9, 16, null })
             {
@@ -48,11 +50,13 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
                 Assert.Equal(samples, scene.World.ShadowSamples);
             }
             scene.MirrorY = null;
+            scene.MirrorDivisor = 3;
             scene.DisabledFeatures = WorldFeatures3D.None;
             scene.Update();
             host.Render();
             Assert.Equal(WorldFeatures3D.None, scene.World.DisabledFeatures);
             Assert.Null(scene.World.MirrorY);
+            Assert.Equal(3, scene.World.MirrorDivisor);
         }
         Assert.Null(scene.World);
     }
@@ -1433,6 +1437,10 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Throws<ArgumentOutOfRangeException>(() => world.DisabledFeatures = (WorldFeatures3D)(1u << 31));
         Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorY = float.NaN);
         Assert.Throws<ArgumentOutOfRangeException>(() => world.SetReflected(1000));
+        Assert.Equal(3, world.MirrorDivisor);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorDivisor = 0);
+        Assert.Throws<ArgumentOutOfRangeException>(() => world.MirrorDivisor = 256);
+        world.MirrorDivisor = 10;
         world.MirrorY = -.25f;
         world.SetReflected(0);
         foreach (var mask in new[] { WorldFeatures3D.None, WorldFeatures3D.SeaMirror, (WorldFeatures3D)262143, WorldFeatures3D.Planar, WorldFeatures3D.Probes, WorldFeatures3D.Ssr,

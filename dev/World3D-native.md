@@ -464,7 +464,7 @@ Mask filters renderer work. App simulation, custom shader logic, handmade precip
 
 ### Hide horizontal mirror during occlusion
 
-Apps decide when water is hidden. Configure height with Rust `world.mirror_y = Some(-4.5)` or C# `view.MirrorY = -4.5f`. Mark opaque materials using Rust `material.reflected = true` or C# `world.SetReflected(index)` during build. Instances sharing material share this choice. Capture supplies `planarMap` to custom water shaders. Standard materials do not automatically become water.
+Apps decide when water is hidden. Configure height with Rust `world.mirror_y = Some(-4.5)` or C# `view.MirrorY = -4.5f`. Size of capture is picture size divided by Rust `world.mirror_divisor` or C# `view.MirrorDivisor`: 3 by default, 1 is sharpest, 10 gives soft blur for choppy water and costs less. Mark opaque materials using Rust `material.reflected = true` or C# `world.SetReflected(index)` during build. Instances sharing material share this choice. Capture supplies `planarMap` to custom water shaders. Standard materials do not automatically become water.
 
 ```csharp
 // Keep other exclusions intact. Use SkiaWorld3D or direct World3DGl on render thread.
