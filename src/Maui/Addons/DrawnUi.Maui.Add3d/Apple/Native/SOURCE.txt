@@ -3,4 +3,4 @@ DrawnUi.Rust, the same vk_glsl text pass and naga that DrawnUI for Rust uses), b
 repository: https://github.com/DrawnUi/DrawnUi.Rust
 commit: dd76f09
 profile: release, fat LTO, one codegen unit, static library, debug symbols stripped
-slices: ios-arm64, ios-arm64-simulator, ios-arm64_x86_64-maccatalyst
+slices: ios-arm64, ios-arm64-simulator, ios-arm64_x86_64-maccatalyst, macos-arm64_x86_64
