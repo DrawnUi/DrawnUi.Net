@@ -126,7 +126,8 @@ public partial class TextSpan : IDisposable
         get => _typeFace;
         set
         {
-            if (_typeFace != value)
+            // set to the font a span starts with: from now on that font is its own, not the label's
+            if (_typeFace != value || !HasSetFont)
             {
                 _typeFace = value;
                 OnPropertyChanged();

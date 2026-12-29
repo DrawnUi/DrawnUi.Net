@@ -681,6 +681,7 @@ namespace DrawnUi.Views
             FocusFromKeyboard(next, scale);
         }
         private long _accessibilityFocusDeadline;
+        private bool _appFocusRing; // the ring showed when the app asked: the control holding it may be gone by the frame end
         private bool _appFocusRequested; // until the frame end: the app said where the focus goes, a popup's return gives way
 
         /// <summary>
@@ -693,6 +694,7 @@ namespace DrawnUi.Views
         public void RequestAccessibilityFocus(SkiaControl control)
         {
             _appFocusRequested = true;
+            _appFocusRing = control?.Superview?.KeyboardFocusNode != null;
             Volatile.Write(ref _focusReturn, null);
             _accessibilityFocusDeadline = DrawnUi.Draw.MonotonicTime.Ms + 3000;
             Volatile.Write(ref _accessibilityFocusTarget, control);
@@ -716,7 +718,9 @@ namespace DrawnUi.Views
                     {
                         _accessibilityFocusTarget = null;
                         var canvas = wanted.Superview;
-                        var ring = canvas?.KeyboardFocusNode != null;
+                        var ring = _appFocusRing || canvas?.KeyboardFocusNode != null;
+                        // no neighbour takes over from a control that went away: the app said where the focus goes
+                        Volatile.Write(ref _keyboardHandOff, null);
                         FocusFromKeyboard(wanted, scale);
                         if (!ring && canvas != null)
                             canvas.KeyboardFocusNode = null; // the reader moved, the ring stays hidden
@@ -1557,18 +1561,22 @@ namespace DrawnUi.Views
             }
         }
 
-        public void UnregisterSubtree(ISkiaAccessibilityNode root)
+        public void UnregisterSubtree(ISkiaAccessibilityNode root) => TakeSubtree(root);
+
+        /// <summary>Unregisters the nodes of a subtree and returns them, null when it had none.</summary>
+        internal List<ISkiaAccessibilityNode>? TakeSubtree(ISkiaAccessibilityNode root)
         {
-            bool any = false;
+            List<ISkiaAccessibilityNode>? taken = null;
             foreach (var key in _nodes.Keys)
             {
                 if (IsDescendantOrSelf(key, root) && _nodes.TryRemove(key, out _))
                 {
                     key.OnAccessibilityUnregistered();
-                    any = true;
+                    (taken ??= new()).Add(key);
                 }
             }
-            if (any) _dirty = true;
+            if (taken != null) _dirty = true;
+            return taken;
         }
 
         // the thread drawing a frame now, 0 between frames; how many frames started

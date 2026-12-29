@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Text;
 #if !BROWSER && !DRAWNUI_NET
@@ -295,6 +295,9 @@ namespace DrawnUi.Draw
             false,
             BindingMode.OneWayToSource);
 
+        /// <summary>
+        /// True while there is a picture to draw: false without a source, while it loads, and when its text is not an SVG.
+        /// </summary>
         public bool HasContent
         {
             get { return (bool)GetValue(HasContentProperty); }
@@ -331,7 +334,8 @@ namespace DrawnUi.Draw
                 if (_loadedString != value)
                 {
                     _loadedString = value;
-                    HasContent = !string.IsNullOrEmpty(value);
+                    if (string.IsNullOrEmpty(value))
+                        HasContent = false; // true once the text made a picture, see UpdateIcon
                 }
             }
         }
@@ -461,7 +465,7 @@ namespace DrawnUi.Draw
 
             if (!string.IsNullOrEmpty(LoadedString))
             {
-                CreateSvg(LoadedString);
+                HasContent = CreateSvg(LoadedString);
             }
 
             Update();
@@ -744,6 +748,8 @@ namespace DrawnUi.Draw
                 {
                     UpdateImageFromString(json);
                     UpdateIcon();
+                    if (!HasContent)
+                        throw new FormatException($"{fileName} is not an SVG picture");
                     Success?.Invoke(this, fileName);
                 }
             }

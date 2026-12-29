@@ -2930,7 +2930,8 @@ namespace DrawnUi.Draw
                     ScrollTo(0, 0, 0, false);
                 }
 
-                forceSyncOffsets = true;
+                // rows still being measured: a scrolled list keeps its place and comes back to it
+                forceSyncOffsets |= IsContentMeasured;
             }
 
             if (forceSyncOffsets)
@@ -3674,9 +3675,7 @@ namespace DrawnUi.Draw
                         // rebase) the progressive ContentSize is transiently tiny — a sticky write-back
                         // then DESTROYS a just-compensated offset (engage anchor teleported to newest).
                         // Unsettled frames keep the per-frame visual clamp (posX/posY) only.
-                        bool measureSettled = !(Content is SkiaLayout mvl && mvl.IsTemplated
-                            && mvl.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible
-                            && mvl.LastMeasuredIndexLocal < (mvl.EffectiveItemsSource?.Count ?? 0) - 1);
+                        bool measureSettled = IsContentMeasured;
 
                         if (overscrollPoints.Y != 0 && measureSettled)
                         {

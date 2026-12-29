@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Resources;
 using static DrawnUi.Draw.SkiaShape;
 using SKBlendMode = SkiaSharp.SKBlendMode;
@@ -3292,6 +3292,7 @@ namespace DrawnUi.Draw
             Superview?.UnregisterGestureListener(this as ISkiaGestureListener);
             Superview?.UnregisterAllAnimatorsByParent(this);
             _parkedAnimators = null;
+            _parkedNodes = null;
             Superview?.AccessibilityManager.UnregisterSubtree(this);
             if (_accessibilityModal)
                 SkiaAccessibilityManager.Modals.Remove(this);
@@ -9710,6 +9711,7 @@ namespace DrawnUi.Draw
                 bool needKick = false;
                 _lastAnimatorManager = Superview;
                 ResumeParkedAnimators();
+                ResumeParkedNodes();
                 while (PendingUnattachedAnimators.TryTake(out var animator))
                 {
                     Superview.AddAnimator(animator);
@@ -9754,6 +9756,31 @@ namespace DrawnUi.Draw
                     return true;
             }
             return false;
+        }
+
+        // what screen readers and the keyboard reached in this subtree when it was removed
+        private List<ISkiaAccessibilityNode>? _parkedNodes;
+
+        /// <summary>
+        /// Attached again: the nodes of this subtree are on the page again. They would register at their next layout, which
+        /// a pooled list row that comes back with the same item does not get.
+        /// </summary>
+        private void ResumeParkedNodes()
+        {
+            if (_parkedNodes == null || IsDisposed || Parent == null || Superview is not { } canvas)
+                return;
+
+            var parked = _parkedNodes;
+            _parkedNodes = null;
+            foreach (var node in parked)
+            {
+                if (node is not SkiaControl { IsDisposed: false, IsVisible: true } control || !IsSelfOrAncestorOf(control))
+                    continue;
+
+                control.Superview = canvas;
+                if (!control._registeredWithAccessibility)
+                    control.NotifyAccessibility();
+            }
         }
 
         /// <summary>Attached again: the animators parked when this subtree was removed go back to the canvas.</summary>
@@ -10271,6 +10298,8 @@ namespace DrawnUi.Draw
 
             if (newvalue != null)
             {
+                ResumeParkedNodes(); // also a pooled list row, which gets its parent without SetParent
+
                 // First attach: the object initializer / fluent chain that built this control has completed.
                 RunExecuteAfterCreated();
 
@@ -10334,7 +10363,8 @@ namespace DrawnUi.Draw
                     //kill accessibility
                     if (iAmAccessibilityNode != null)
                     {
-                        Superview?.AccessibilityManager.UnregisterSubtree(iAmAccessibilityNode);
+                        if (Superview?.AccessibilityManager.TakeSubtree(iAmAccessibilityNode) is { } nodes)
+                            (_parkedNodes ??= new()).AddRange(nodes);
                     }
 
                     // the animations of this subtree pause while it is off the canvas, and resume when it comes back:

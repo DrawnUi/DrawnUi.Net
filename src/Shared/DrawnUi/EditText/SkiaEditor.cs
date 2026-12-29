@@ -1,4 +1,4 @@
-﻿using AppoMobi.Specials;
+using AppoMobi.Specials;
 using DrawnUi.Draw;
 using System.Diagnostics;
 using System.Windows.Input;
@@ -197,6 +197,12 @@ namespace DrawnUi.Draw
             _placeholderLabel.Text = PlaceholderText;
             _placeholderLabel.TextColor = PlaceholderColor;
             _placeholderLabel.HorizontalTextAlignment = PlaceholderHorizontalAlignment;
+            _placeholderLabel.VerticalOptions = VerticalTextAlignment switch
+            {
+                TextAlignment.Center => LayoutOptions.Center,
+                TextAlignment.End => LayoutOptions.End,
+                _ => LayoutOptions.Start,
+            };
             _placeholderLabel.FontFamily = FontFamily;
             _placeholderLabel.FontSize = FontSize;
             _placeholderLabel.FontWeight = FontWeight;
@@ -659,6 +665,25 @@ namespace DrawnUi.Draw
 
         public override ScaledSize OnMeasuring(float widthConstraint, float heightConstraint, float scale)
         {
+            InitializeDefaultContent(); // the first measure needs the label too: text set before it is aligned at once
+
+            // Text placed at the center or the end needs a box as tall as the field to be placed in; taller text
+            // grows past it and scrolls from its first line.
+            if (Label != null)
+            {
+                var minHeight = -1.0;
+                if (VerticalTextAlignment != TextAlignment.Start
+                    && (HeightRequest >= 0 || VerticalOptions.Alignment == LayoutAlignment.Fill)
+                    && float.IsFinite(heightConstraint) && heightConstraint > 0)
+                {
+                    var box = GetMeasuringConstraints(CreateMeasureRequest(widthConstraint, heightConstraint, scale)).Content;
+                    minHeight = Math.Max(0, box.Height / scale - Label.Margin.VerticalThickness);
+                }
+
+                if (Label.MinimumHeightRequest != minHeight)
+                    Label.MinimumHeightRequest = minHeight;
+            }
+
             // Single-line: the label is Start-aligned inside a horizontal scroll and measures to its
             // content, so Center/End alignment had nothing to align in. Give it the editor viewport as
             // a MINIMUM: short text centers in the field, longer text still grows past it and scrolls.
@@ -1220,7 +1245,15 @@ namespace DrawnUi.Draw
                                 else if (HorizontalTextAlignment == DrawTextAlignment.End)
                                     cursorX = viewportW - Cursor.WidthRequest;
                             }
-                            MoveCursorTo(cursorX, 0);
+
+                            var room = Math.Max(0, Label.MinimumHeightRequest - Cursor.HeightRequest);
+                            var cursorY = VerticalTextAlignment switch
+                            {
+                                TextAlignment.Center => room / 2,
+                                TextAlignment.End => room,
+                                _ => 0,
+                            };
+                            MoveCursorTo(cursorX, cursorY);
                             SetCursorVisible(IsFocused && CanShowCursor);
                         }
 #if !BROWSER
