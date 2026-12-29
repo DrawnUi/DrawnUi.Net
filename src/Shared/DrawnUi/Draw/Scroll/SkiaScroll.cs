@@ -2054,6 +2054,10 @@ namespace DrawnUi.Draw
 
                         if (isValid && childInfo.Measured != null)
                         {
+                            // rows are placed from 0 and drawn after the layout's padding and margins: added where the
+                            // row's end or middle is aligned, a row aligned to the start keeps that space before it
+                            var insets = layout.GetAllMarginsInPixels((float)layout.RenderingScale);
+
                             if (Orientation == ScrollOrientation.Horizontal)
                             {
                                 //todo rework
@@ -2061,11 +2065,11 @@ namespace DrawnUi.Draw
 
                                 if (option == RelativePositionType.End)
                                 {
-                                    offset = childOffset - (this.Viewport.Units.Width - childInfo.Measured.Units.Width);
+                                    offset = childOffset + (float)(insets.Left / layout.RenderingScale) - (this.Viewport.Units.Width - childInfo.Measured.Units.Width);
                                 }
                                 else if (option == RelativePositionType.Center)
                                 {
-                                    offset = childOffset -
+                                    offset = childOffset + (float)(insets.Left / layout.RenderingScale) -
                                              (this.Viewport.Units.Width - childInfo.Measured.Units.Width) / 2f;
                                 }
                                 else
@@ -2086,12 +2090,12 @@ namespace DrawnUi.Draw
 
                                     if (option == RelativePositionType.End)
                                     {
-                                        offset = childOffset -
+                                        offset = childOffset + (float)(insets.Top / layout.RenderingScale) -
                                                  (this.Viewport.Units.Height - childInfo.Measured.Units.Height);
                                     }
                                     else if (option == RelativePositionType.Center)
                                     {
-                                        offset = childOffset -
+                                        offset = childOffset + (float)(insets.Top / layout.RenderingScale) -
                                                  (this.Viewport.Units.Height - childInfo.Measured.Units.Height) / 2f;
                                     }
                                     else
