@@ -13,6 +13,10 @@ dotnet add package DrawnUi.MacOS
 
 For games add `DrawnUi.MacOS.Game`: the `DrawnGame` base class shared with the other DrawnUI heads.
 
+For 3D add `DrawnUi.MacOS.Add3d`: models from glTF files, scenes with many objects and shapes made in code, inside the same
+canvas. The API is the one of every DrawnUI head (`SkiaModel3D`, `SkiaScene3D`). Sample:
+[Add3dGalleryMacOS](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/MacOS/Samples/Add3dGalleryMacOS).
+
 ## Startup
 
 Register fonts once, before the first `DrawnUiView` is created:

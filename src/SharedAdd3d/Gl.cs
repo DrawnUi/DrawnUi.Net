@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-#if !(IOS || MACCATALYST) // Apple heads draw with Metal only: no GL entry points, no OpenGLES framework linked
+#if !(IOS || MACCATALYST || MACOS) // Apple heads draw with Metal only: no GL entry points, no OpenGLES framework linked
 
 namespace DrawnUi.Add3d;
 

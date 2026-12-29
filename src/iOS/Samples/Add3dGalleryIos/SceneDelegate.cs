@@ -1,10 +1,11 @@
+using CoreGraphics;
 using DrawnUi.Apple;
 using Foundation;
 using UIKit;
 
 namespace Add3dGallery;
 
-/// <summary>The native iOS host of the shared app (src/Shared/Samples/Add3dGallery.Shared): one canvas filling the window.</summary>
+/// <summary>The iOS and Mac Catalyst host of the shared app (src/Shared/Samples/Add3dGallery.Shared): one canvas filling the window.</summary>
 [Register("SceneDelegate")]
 public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
 {
@@ -22,7 +23,16 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         var view = new DrawnUiView(); // first: it initializes DrawnUI
         view.Canvas.BackgroundColor = Theme.Header;
 
+#if MACCATALYST
+
+        var root = new GalleryRoot("DrawnUI.NET for Mac Catalyst", "src/MacCatalyst/Samples/Add3dGalleryMacCatalyst");
+
+#else
+
         var root = new GalleryRoot("DrawnUI.NET for iOS", "src/iOS/Samples/Add3dGalleryIos");
+
+#endif
+
         view.Content = root;
         view.SafeAreaChanged += (_, _) =>
             root.Padding = new Thickness(Super.Screen.LeftInset, Super.Screen.TopInset, Super.Screen.RightInset, Super.Screen.BottomInset);
@@ -33,6 +43,15 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
             RootViewController = new CanvasController(view),
         };
         Window.MakeKeyAndVisible();
+
+#if MACCATALYST
+
+        windowScene.Title = "DrawnUI 3D Demo (Mac Catalyst)";
+        if (windowScene.SizeRestrictions is { } limits)
+            limits.MinimumSize = new CGSize(360, 480);
+        windowScene.RequestGeometryUpdate(new UIWindowSceneGeometryPreferencesMac(new CGRect(200, 100, 980, 820)), null);
+
+#endif
 
         var perf = Environment.GetEnvironmentVariable("ADD3D_PERF");
         if (!string.IsNullOrEmpty(perf))

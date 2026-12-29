@@ -9,12 +9,12 @@
   <!-- With World3D the Apple static library also carries the GLSL translator and the DrawnUi.Audio decoders on one
        Rust std: the translator's own library is not added, and DrawnUi.Audio skips its own (two Rust static
        libraries collide in one app). -->
-  <PropertyGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst') And '$(OutputType)' == 'Exe' And Exists('$(_DrawnUiAdd3dAppleFramework)/Info.plist')">
+  <PropertyGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst' Or '$(TargetPlatformIdentifier)' == 'macos') And '$(OutputType)' == 'Exe' And Exists('$(_DrawnUiAdd3dAppleFramework)/Info.plist')">
     <_DrawnUiAdd3dAppleWorld>true</_DrawnUiAdd3dAppleWorld>
     <DrawnUiRustNativeLinked>true</DrawnUiRustNativeLinked>
   </PropertyGroup>
   <!-- Only the final Apple app links native code. Respect existing manual references. -->
-  <ItemGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst') And '$(OutputType)' == 'Exe'">
+  <ItemGroup Condition="('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'maccatalyst' Or '$(TargetPlatformIdentifier)' == 'macos') And '$(OutputType)' == 'Exe'">
     <NativeReference Include="$(MSBuildThisFileDirectory)native/drawnui_add3d_glsl.xcframework"
                      Condition="'$(_DrawnUiAdd3dAppleWorld)' != 'true' And !@(NativeReference->AnyHaveMetadataValue('Filename', 'drawnui_add3d_glsl')) And !@(NativeReference->AnyHaveMetadataValue('Filename', 'libdrawnui_add3d_glsl'))">
       <Kind>Static</Kind>

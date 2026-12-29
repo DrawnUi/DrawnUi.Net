@@ -32,7 +32,7 @@ internal sealed unsafe partial class Renderer3D
     /// <summary>What the last Draw on this thread did with its pick (RenderStyle.Pick) and the picks answered since.</summary>
     internal static PickReport Picks => _picks ??= new PickReport();
 
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
     // Apple heads draw with Metal only (MetalRenderer3D): no GL code is compiled there, so the app links no OpenGLES
     // (Mac Catalyst has none).
     const uint ARRAY_BUFFER = 0x8892, ELEMENT_ARRAY_BUFFER = 0x8893, STATIC_DRAW = 0x88E4, DYNAMIC_DRAW = 0x88E8, STREAM_DRAW = 0x88E0;
@@ -410,7 +410,7 @@ internal sealed unsafe partial class Renderer3D
             VulkanRenderer3D.Release(target);
             return;
         }
-#elif IOS || MACCATALYST
+#elif IOS || MACCATALYST || MACOS
         if (target.Native != null)
         {
             MetalRenderer3D.Release(target);
@@ -419,7 +419,7 @@ internal sealed unsafe partial class Renderer3D
 #endif
         target.Image?.Dispose();
         target.Image = null;
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
         // Its GL objects are deleted by the renderer of the context that made them, at its next draw.
         if (target.Context is GRContext gr && Renderers.TryGetValue(gr, out var owner))
             lock (owner._released)
@@ -427,7 +427,7 @@ internal sealed unsafe partial class Renderer3D
 #endif
     }
 
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || MACOS
     /// <summary>Metal builds the plain program with its device, at the first draw: nothing to start ahead before it.</summary>
     internal static bool StartProgram(GRContext gr) => false;
 
@@ -1281,13 +1281,13 @@ internal sealed unsafe partial class Renderer3D
 #if ANDROID
             if (gr.Backend == GRBackend.Vulkan)
                 return VulkanRenderer3D.Draw(canvas, gr, target, items, count, style, viewProj, w, h);
-#elif IOS || MACCATALYST
+#elif IOS || MACCATALYST || MACOS
             if (gr.Backend == GRBackend.Metal)
                 return MetalRenderer3D.Draw(canvas, gr, target, items, count, style, viewProj, w, h);
 #endif
             return null;
         }
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || MACOS
         return null;
     }
 #else

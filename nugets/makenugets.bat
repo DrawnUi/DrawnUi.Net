@@ -33,6 +33,8 @@ dotnet pack ..\src\Maui\Addons\DrawnUi.Maui.Add3d\DrawnUi.Maui.Add3d.csproj -c R
 dotnet pack ..\src\Wasm\Addons\DrawnUi.Wasm.Add3d\DrawnUi.Wasm.Add3d.csproj -c Release
 dotnet pack ..\src\Wpf\Addons\DrawnUi.Wpf.Add3d\DrawnUi.Wpf.Add3d.csproj -c Release
 dotnet pack ..\src\WinUI\Addons\DrawnUi.WinUI.Add3d\DrawnUi.WinUI.Add3d.csproj -c Release
+dotnet pack ..\src\MacCatalyst\Addons\DrawnUi.MacCatalyst.Add3d\DrawnUi.MacCatalyst.Add3d.csproj -c Release
+dotnet pack ..\src\MacOS\Addons\DrawnUi.MacOS.Add3d\DrawnUi.MacOS.Add3d.csproj -c Release
 dotnet pack ..\src\iOS\Addons\DrawnUi.iOS.Add3d\DrawnUi.iOS.Add3d.csproj -c Release
 dotnet pack ..\src\Android\Addons\DrawnUi.Android.Add3d\DrawnUi.Android.Add3d.csproj -c Release
 dotnet pack ..\src\Shared\Addons\DrawnUi.Add3d.Ktx2\DrawnUi.Add3d.Ktx2.csproj -c Release

@@ -1,4 +1,4 @@
-#if MACOS || WORLD3D_METAL
+#if WORLD3D_METAL
 #define WORLD_METAL
 #endif
 #if OPENTK || BROWSER || WPF || WINUI || WINDOWS || WORLD_METAL || ANDROID
@@ -142,7 +142,7 @@ public readonly record struct LocalEnvironment3D(Vector3 Center, Vector3 HalfSiz
 /// with same context current. Dispose before tearing down context. Requires native World3D v1.</summary>
 public sealed unsafe partial class World3DGl : IDisposable
 {
-#if IOS || MACCATALYST
+#if IOS || MACCATALYST || MACOS
     const string Dll = "__Internal";
 #else
     const string Dll = "drawnui_add3d";

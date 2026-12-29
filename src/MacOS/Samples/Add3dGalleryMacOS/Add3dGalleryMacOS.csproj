@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0-macos</TargetFramework>
+        <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RootNamespace>Add3dGallery</RootNamespace>
+        <AssemblyName>Add3dGalleryMacOS</AssemblyName>
+        <ApplicationId>net.drawnui.add3dgallerymacos</ApplicationId>
+        <ApplicationTitle>3D macOS</ApplicationTitle>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <AppIcon>AppIcon</AppIcon>
+        <GalleryFonts>..\..\..\Maui\Samples\Add3dGalleryMaui\Resources\Fonts\</GalleryFonts>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\DrawnUi.MacOS\DrawnUi.MacOS.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.MacOS.Game\DrawnUi.MacOS.Game.csproj" />
+        <ProjectReference Include="..\..\Addons\DrawnUi.MacOS.Add3d\DrawnUi.MacOS.Add3d.csproj" />
+    </ItemGroup>
+
+    <!-- the shared pages name their types without AppKit in view -->
+    <ItemGroup>
+        <Using Remove="AppKit" />
+        <Using Remove="CoreGraphics" />
+        <Using Remove="Foundation" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\..\..\iOS\Samples\Add3dGalleryIos\GlobalUsings.cs" Link="GlobalUsings.cs" />
+    </ItemGroup>
+
+    <!-- DrawnUI resolves "fonts/..." in the app bundle -->
+    <ItemGroup>
+        <BundleResource Include="$(GalleryFonts)OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
+        <BundleResource Include="$(GalleryFonts)OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
+    </ItemGroup>
+
+    <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
+    <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
+
+    <!-- The add-on's Metal translator: a NativeReference does not flow through a ProjectReference. The NuGet package links it by itself. -->
+    <ItemGroup>
+        <NativeReference Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\Native\drawnui_add3d_glsl.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <SmartLink>true</SmartLink>
+        </NativeReference>
+    </ItemGroup>
+
+    <Import Project="..\..\DrawnUi.MacOS\DrawnUi.MacOS.targets" />
+
+</Project>

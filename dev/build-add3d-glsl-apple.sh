@@ -1,8 +1,8 @@
 #!/bin/bash
 # Builds drawnui_add3d_glsl.xcframework (the 3D add-on's GL ES to Metal MSL translator, crate drawnui-add3d-glsl of
-# DrawnUi.Rust, as a static library) for iOS arm64, the iOS simulator on arm64 and Mac Catalyst arm64 + x86_64, from
-# the DrawnUi.Rust commit given, into src/Maui/Addons/DrawnUi.Maui.Add3d/Apple/Native, and records that
-# commit in SOURCE.txt there. Runs on a Mac.
+# DrawnUi.Rust, as a static library) for iOS arm64, the iOS simulator on arm64, Mac Catalyst arm64 + x86_64 and
+# macOS arm64 + x86_64, from the DrawnUi.Rust commit given, into src/Maui/Addons/DrawnUi.Maui.Add3d/Apple/Native,
+# and records that commit in SOURCE.txt there. Runs on a Mac.
 #
 #   dev/build-add3d-glsl-apple.sh /path/to/DrawnUi.Rust <sha>
 #
@@ -12,7 +12,7 @@ rust="$1"
 commit="$2"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 native="$repo/src/Maui/Addons/DrawnUi.Maui.Add3d/Apple/Native"
-targets="aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-ios-macabi x86_64-apple-ios-macabi"
+targets="aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-ios-macabi x86_64-apple-ios-macabi aarch64-apple-darwin x86_64-apple-darwin"
 rustup target add $targets
 
 # A worktree at the pinned commit: the build never depends on what the checkout has open. It sits beside the
@@ -30,12 +30,15 @@ lib() { echo "$work/target/$1/release/libdrawnui_add3d_glsl.a"; }
 
 # Debug info out: the app's linker keeps only what it calls.
 out="$work/target/glsl-apple"
-rm -rf "$out" && mkdir -p "$out/ios" "$out/sim" "$out/catalyst"
+rm -rf "$out" && mkdir -p "$out/ios" "$out/sim" "$out/catalyst" "$out/macos"
 strip -S -x -o "$out/ios/libdrawnui_add3d_glsl.a" "$(lib aarch64-apple-ios)"
 strip -S -x -o "$out/sim/libdrawnui_add3d_glsl.a" "$(lib aarch64-apple-ios-sim)"
 lipo -create "$(lib aarch64-apple-ios-macabi)" "$(lib x86_64-apple-ios-macabi)" -output "$out/catalyst/fat.a"
 strip -S -x -o "$out/catalyst/libdrawnui_add3d_glsl.a" "$out/catalyst/fat.a"
 rm "$out/catalyst/fat.a"
+lipo -create "$(lib aarch64-apple-darwin)" "$(lib x86_64-apple-darwin)" -output "$out/macos/fat.a"
+strip -S -x -o "$out/macos/libdrawnui_add3d_glsl.a" "$out/macos/fat.a"
+rm "$out/macos/fat.a"
 
 rm -rf "$native/drawnui_add3d_glsl.xcframework"
 mkdir -p "$native"
@@ -43,8 +46,9 @@ xcodebuild -create-xcframework \
     -library "$out/ios/libdrawnui_add3d_glsl.a" \
     -library "$out/sim/libdrawnui_add3d_glsl.a" \
     -library "$out/catalyst/libdrawnui_add3d_glsl.a" \
+    -library "$out/macos/libdrawnui_add3d_glsl.a" \
     -output "$native/drawnui_add3d_glsl.xcframework"
-for d in ios sim catalyst; do
+for d in ios sim catalyst macos; do
     printf '%s: %s bytes\n' "$d" "$(stat -f %z "$out/$d/libdrawnui_add3d_glsl.a")"
 done
 
@@ -54,5 +58,5 @@ DrawnUi.Rust, the same vk_glsl text pass and naga that DrawnUI for Rust uses), b
 repository: https://github.com/DrawnUi/DrawnUi.Rust
 commit: $commit
 profile: release, fat LTO, one codegen unit, static library, debug symbols stripped
-slices: ios-arm64, ios-arm64-simulator, ios-arm64_x86_64-maccatalyst
+slices: ios-arm64, ios-arm64-simulator, ios-arm64_x86_64-maccatalyst, macos-arm64_x86_64
 EOF

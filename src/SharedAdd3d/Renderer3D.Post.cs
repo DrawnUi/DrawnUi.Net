@@ -16,7 +16,7 @@ internal sealed partial class Renderer3D
     internal static readonly float[] BloomFactors = { 1.0f, 0.8f, 0.6f, 0.4f };
 }
 
-#if !(IOS || MACCATALYST)
+#if !(IOS || MACCATALYST || MACOS)
 /// <summary>
 /// GL: the passes after the scene, as DrawnUI for Rust's render.rs. With bloom the scene is drawn into a half-float
 /// frame (light brighter than white kept), its bright parts blurred over a chain of smaller frames and added back, then

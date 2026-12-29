@@ -157,7 +157,7 @@ public class SkiaWorld3D : SkiaControl
     }
     public bool ScreenReflections { get; set; }
     public World3DGl? World { get; private set; }
-#if WORLD3D_METAL && !IOS && !MACCATALYST
+#if WORLD3D_METAL && !IOS && !MACCATALYST && !MACOS
     internal GRMtlBackendContext? MetalBackend { get; set; }
 #endif
     GRContext? context;
@@ -286,7 +286,7 @@ public class SkiaWorld3D : SkiaControl
 #if ANDROID
     bool reportedUnavailable;
 #endif
-#if ANDROID || IOS || MACCATALYST
+#if ANDROID || IOS || MACCATALYST || MACOS
     readonly MissingView3D missing = new();
 
     /// <summary>The canvas had no platform view (or no GPU device yet) while it painted: this frame is skipped, another one asked for.</summary>
@@ -363,10 +363,9 @@ public class SkiaWorld3D : SkiaControl
         {
             World?.Abandon();
             World = null;
-#if IOS || MACCATALYST
-            if (PlatformCanvas.View(Superview)
-                is not DrawnUi.Views.SKMetalViewRetained metal || metal.Device == null || metal.Queue == null) return NoView();
-            var next = new World3DGl(gr, metal.Device.Handle, metal.Queue.Handle);
+#if IOS || MACCATALYST || MACOS
+            if (!PlatformCanvas.TryMetal(Superview, out var device, out var queue)) return NoView();
+            var next = new World3DGl(gr, device.Handle, queue.Handle);
 #elif WORLD3D_METAL
             if (MetalBackend == null) return null;
             var next = new World3DGl(gr, MetalBackend.DeviceHandle, MetalBackend.QueueHandle);
