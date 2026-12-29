@@ -42,6 +42,10 @@
     <Project Path="WinUI/DrawnUi.WinUI/DrawnUi.WinUI.csproj" />
     <Project Path="WinUI/Addons/DrawnUi.WinUI.Game/DrawnUi.WinUI.Game.csproj" />
   </Folder>
+  <Folder Name="/Lib/Mac/">
+    <Project Path="Mac/DrawnUi.Mac/DrawnUi.Mac.csproj" />
+    <Project Path="Mac/Addons/DrawnUi.Mac.Game/DrawnUi.Mac.Game.csproj" />
+  </Folder>
   <Folder Name="/Lib/iOS/">
     <Project Path="iOS/DrawnUi.iOS/DrawnUi.iOS.csproj" />
     <Project Path="iOS/Addons/DrawnUi.iOS.Game/DrawnUi.iOS.Game.csproj" />
@@ -112,6 +116,9 @@
       <Platform Solution="*|ARM64" Project="ARM64" />
       <Platform Solution="*|*" Project="x64" />
     </Project>
+  </Folder>
+  <Folder Name="/Samples/Mac/">
+    <Project Path="Mac/Samples/HelloMac/HelloMac.csproj" />
   </Folder>
   <Folder Name="/Samples/iOS/">
     <Project Path="iOS/Samples/HelloIos/HelloIos.csproj" />

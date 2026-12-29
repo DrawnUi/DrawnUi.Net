@@ -82,7 +82,11 @@ namespace DrawnUi.Views
 
         public IMTLCommandQueue Queue { get; protected set; }
 
-#if DRAWNUI_IOS
+#if DRAWNUI_MAC
+
+        private static bool IsVirtualDevice => false;
+
+#elif DRAWNUI_IOS
 
         private static bool IsVirtualDevice => ObjCRuntime.Runtime.Arch == ObjCRuntime.Arch.SIMULATOR;
 

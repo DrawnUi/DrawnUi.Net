@@ -1,4 +1,5 @@
 using System.Reflection;
+using CoreGraphics;
 using DrawnUi.Apple;
 using DrawnUi.Draw;
 using DrawnUi.Views;
@@ -30,7 +31,7 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         var shell = HelloRoot.CreateShell();
         HelloHead.Attach(shell);
         var root = HelloRoot.Build(shell, HelloHead.Title,
-            () => $"DrawnUi.iOS {VersionOf(typeof(DrawnUiView))} · SkiaSharp {VersionOf(typeof(SKCanvas))}");
+            () => $"{typeof(DrawnUiView).Assembly.GetName().Name} {VersionOf(typeof(DrawnUiView))} · SkiaSharp {VersionOf(typeof(SKCanvas))}");
         view.Content = root;
 
         // the menu bar starts under the status bar; the bottom belongs to the pages
@@ -43,6 +44,16 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
             RootViewController = new CanvasController(view),
         };
         Window.MakeKeyAndVisible();
+
+#if HELLO_MAC
+
+        windowScene.Title = HelloHead.Title;
+        if (windowScene.SizeRestrictions is { } limits)
+            limits.MinimumSize = new CGSize(360, 480);
+        if (OperatingSystem.IsMacCatalystVersionAtLeast(16))
+            windowScene.RequestGeometryUpdate(new UIWindowSceneGeometryPreferencesMac(new CGRect(200, 100, 980, 820)), null);
+
+#endif
 
         _ = WarmUpAsync(shell);
     }

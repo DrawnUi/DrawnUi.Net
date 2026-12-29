@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0-maccatalyst</TargetFramework>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <RootNamespace>EmptyCode</RootNamespace>
+        <AssemblyName>EmptyCode</AssemblyName>
+        <ApplicationId>com.companyname.drawnapp</ApplicationId>
+        <ApplicationTitle>DrawnApp</ApplicationTitle>
+        <ApplicationVersion>1</ApplicationVersion>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <AppIcon>AppIcon</AppIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="DrawnUi.Mac" Version="1.11.0.15" />
+    </ItemGroup>
+
+    <!-- .NET for Mac Catalyst already includes everything under Resources: Update puts these files at the top of the app bundle,
+         addressed by bare file name ("drawnui.svg") -->
+    <ItemGroup>
+        <BundleResource Update="Resources\Fonts\OpenSans-Regular.ttf" LogicalName="OpenSans-Regular.ttf" />
+        <BundleResource Update="Resources\Fonts\OpenSans-Semibold.ttf" LogicalName="OpenSans-Semibold.ttf" />
+        <BundleResource Update="Resources\Raw\dotnetbotcar.png" LogicalName="dotnetbotcar.png" />
+        <BundleResource Update="Resources\Raw\drawnui.svg" LogicalName="drawnui.svg" />
+    </ItemGroup>
+
+</Project>
