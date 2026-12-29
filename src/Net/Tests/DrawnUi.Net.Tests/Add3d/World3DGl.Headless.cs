@@ -18,6 +18,13 @@ public readonly record struct AdaptiveTiming3D(float DownshiftMs, float UpshiftM
     }
 }
 
+public readonly record struct ScreenReflections3D(int Steps, float Distance = 25f, float Thickness = .35f)
+{
+    public ScreenReflections3D() : this(24)
+    {
+    }
+}
+
 public readonly record struct Density3D(float PixelsPerPoint, int PixelBudget);
 
 public readonly record struct WorldShaderWarmup(int Ready, int Total, bool Parallel, bool Complete);
@@ -52,6 +59,8 @@ public sealed class World3DGl : IDisposable
 
     public float? MirrorY { get; set; }
 
+    public int MirrorDivisor { get; set; } = 3;
+
     public float? VisibilityDistance { get; set; }
 
     public float? OrthoHeight { get; set; }
@@ -63,6 +72,8 @@ public sealed class World3DGl : IDisposable
     public bool? Smaa { get; set; }
 
     public float Sharpen { get; set; }
+
+    public ScreenReflections3D ScreenReflectionSettings { get; set; } = new();
 
     public bool IsSkyBusy => false;
 
