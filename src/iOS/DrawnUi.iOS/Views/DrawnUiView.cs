@@ -94,6 +94,9 @@ public partial class DrawnUiView : UIView
 
     partial void DetachPlatformInput();
 
+    /// <summary>Whether the first frame waits for something its head is told late.</summary>
+    partial void HoldFirstFrame(ref bool hold);
+
     private static void EnsureSuperInitialized()
     {
         if (_superInitialized)
@@ -195,6 +198,14 @@ public partial class DrawnUiView : UIView
             if (!Canvas.IsDirty)
                 link.Paused = true; // an idle canvas costs nothing until it asks for a frame
             return;
+        }
+
+        if (_lastTick == 0)
+        {
+            var hold = false;
+            HoldFirstFrame(ref hold);
+            if (hold)
+                return;
         }
 
         _lastTick = link.TargetTimestamp;

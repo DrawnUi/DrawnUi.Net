@@ -52,6 +52,23 @@ public partial class DrawnUiView : IUIContextMenuInteractionDelegate
         _windowFocus = new MacWindowFocus(Canvas);
     }
 
+    private const long TitleBarWaitMs = 250;
+    private static bool _noTitleBar; // the wait ended without one: later canvases of the app do not wait
+    private long _titleBarWaitSince;
+
+    // macOS tells the height of the title bar 50 to 90 ms after the first frame could be drawn: that frame would have the content under it
+    partial void HoldFirstFrame(ref bool hold)
+    {
+        if (_noTitleBar || SafeAreaInsets.Top > 0 || Window is not { } window || window.SafeAreaInsets.Top > 0)
+            return;
+
+        if (_titleBarWaitSince == 0)
+            _titleBarWaitSince = MonotonicTime.Ms;
+
+        hold = MonotonicTime.Ms - _titleBarWaitSince < TitleBarWaitMs;
+        _noTitleBar = !hold;
+    }
+
     partial void DetachPlatformInput()
     {
         MacScrollEvents.Scrolled -= _onScroll;
