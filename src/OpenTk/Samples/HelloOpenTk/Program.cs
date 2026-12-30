@@ -21,11 +21,9 @@ Super.UseDrawnUi()
         .AddFont("fonts/OpenSans-Semibold.ttf", "FontText", FontWeight.SemiBold) // FontAttributes=Bold / FontWeight=600 pick this face
         .AddFont("fonts/OpenSans-Semibold.ttf", "FontTextBold")
         .AddFont("fonts/Orbitron-Regular.ttf", "FontGame") // Pong score and messages
-        .AddFont("fonts/NotoSansMathSymbols-Subset.ttf", "FontSymbols")
-        .AddFont("fonts/NotoSansSymbols2-Subset.ttf", "FontSymbols2")
+        .AddSymbols()
         .AddFont("fonts/NotoSansArabic-Subset.ttf", "FontArabic") // Text page right-to-left card
-        // the web heads' Noto emoji subset flattened to COLRv0, which SkiaSharp draws on Windows (DirectWrite) and Linux
-        .AddFont("fonts/NotoColorEmoji-Subset-COLRv0.ttf", "FontEmoji"))
+        .AddEmojis())
     // Without this every control that leaves FontFamily empty draws in Skia's built-in face. A SkiaLabel style does
     // not reach button captions (SkiaButton pushes its own FontFamily onto its label), so style buttons too.
     .ConfigureStyles(styles => styles

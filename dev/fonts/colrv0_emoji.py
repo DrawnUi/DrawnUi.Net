@@ -1,5 +1,5 @@
 """
-Builds NotoColorEmoji-Subset-COLRv0.ttf for the Windows .NET heads.
+Builds NotoColorEmoji-Subset-COLRv0.ttf for the .NET heads outside the browser.
 
 SkiaSharp on Windows draws text through DirectWrite, whose Skia backend renders
 COLRv0 and bitmap emoji but not COLRv1: the lib's NotoColorEmoji-Subset.ttf
@@ -32,8 +32,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SOURCE = os.path.join(REPO, "src", "Blazor", "DrawnUi", "wwwroot", "fonts", "NotoColorEmoji-Subset.ttf")
 OUT_NAME = "NotoColorEmoji-Subset-COLRv0.ttf"
 OUT_DIRS = [
-    os.path.join(REPO, "src", "Wpf", "Samples", "HelloWpf", "fonts"),
-    os.path.join(REPO, "src", "Maui", "Samples", "HelloMaui", "Resources", "Fonts"),
+    # embedded into every .NET head but the web ones, see src/Shared/Fonts/BundledFonts.projitems
+    os.path.join(REPO, "src", "Shared", "Fonts"),
 ]
 
 

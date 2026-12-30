@@ -1,0 +1,21 @@
+<Project>
+
+    <!-- The fonts behind fonts.AddSymbols() and fonts.AddEmojis() on every head but the browser ones, which ship them
+         as static web assets. They sit inside the library's DLL, so an app adds no font file of its own.
+         Built by dev/fonts/subset_fonts.py and dev/fonts/colrv0_emoji.py. -->
+
+    <ItemGroup>
+        <!-- alias FontSymbols -->
+        <EmbeddedResource Include="$(MSBuildThisFileDirectory)NotoSansMathSymbols-Subset.ttf" Link="Fonts\NotoSansMathSymbols-Subset.ttf" LogicalName="DrawnUi.Fonts.NotoSansMathSymbols-Subset.ttf" />
+        <!-- alias FontSymbols2 -->
+        <EmbeddedResource Include="$(MSBuildThisFileDirectory)NotoSansSymbols2-Subset.ttf" Link="Fonts\NotoSansSymbols2-Subset.ttf" LogicalName="DrawnUi.Fonts.NotoSansSymbols2-Subset.ttf" />
+        <!-- alias FontEmoji -->
+        <EmbeddedResource Include="$(MSBuildThisFileDirectory)NotoColorEmoji-Subset-COLRv0.ttf" Link="Fonts\NotoColorEmoji-Subset-COLRv0.ttf" LogicalName="DrawnUi.Fonts.NotoColorEmoji-Subset-COLRv0.ttf" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- the fonts' licence, goes into the package -->
+        <None Include="$(MSBuildThisFileDirectory)OFL.txt" Link="Fonts\OFL.txt" Pack="true" PackagePath="licenses\fonts\OFL.txt" />
+    </ItemGroup>
+
+</Project>

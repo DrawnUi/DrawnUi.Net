@@ -30,14 +30,11 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "FontText", FontWeight.SemiBold); // FontAttributes=Bold / FontWeight=600 pick this face
                 fonts.AddFont("OpenSans-Semibold.ttf", "FontTextBold");
                 fonts.AddFont("Orbitron-Regular.ttf", "FontGame"); // Pong score and messages, as in the .NET Pong samples
-                fonts.AddFont("NotoSansMathSymbols-Subset.ttf", "FontSymbols");
-                fonts.AddFont("NotoSansSymbols2-Subset.ttf", "FontSymbols2");
+                fonts.AddSymbols();
                 fonts.AddFont("NotoSansArabic-Subset.ttf", "FontArabic"); // Text page right-to-left card
 #if WINDOWS
-                // As HelloWpf: the web heads' Noto emoji subset flattened to COLRv0 (dev/fonts/colrv0_emoji.py),
-                // since SkiaSharp on Windows draws the COLRv1 original as nothing (measured 2026-10-02).
                 // Other platforms have no FontEmoji yet (not measured): emoji come from the system font.
-                fonts.AddFont("NotoColorEmoji-Subset-COLRv0.ttf", "FontEmoji");
+                fonts.AddEmojis();
 #endif
             });
 

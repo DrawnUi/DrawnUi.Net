@@ -227,5 +227,6 @@
     </ItemGroup>-->
 
     <Import Project="..\..\Shared\DrawnUi\Shared.projitems" Label="Shared" />
+    <Import Project="..\..\Shared\Fonts\BundledFonts.projitems" Label="Fonts" />
 
 </Project>

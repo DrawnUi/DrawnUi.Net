@@ -94,6 +94,7 @@
 
     <Import Project="..\..\Shared\DrawnUi\Shared.projitems" Label="Shared" />
     <Import Project="..\..\SharedNet\SharedNet.projitems" Label="SharedNet" />
+    <Import Project="..\..\Shared\Fonts\BundledFonts.projitems" Label="Fonts" />
 
     <ItemGroup>
         <!-- same exclusions every non-MAUI head makes -->

@@ -70,4 +70,9 @@
  
 
 
+    <!-- licence of the fonts in wwwroot/fonts -->
+    <ItemGroup>
+        <None Include="..\..\Shared\Fonts\OFL.txt" Link="Fonts\OFL.txt" Pack="true" PackagePath="licenses\fonts\OFL.txt" />
+    </ItemGroup>
+
 </Project>

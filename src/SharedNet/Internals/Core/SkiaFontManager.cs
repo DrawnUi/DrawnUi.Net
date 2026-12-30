@@ -16,6 +16,11 @@ namespace DrawnUi.Draw
         private readonly SemaphoreSlim _loadSemaphore = new(1, 1);
         private static SKFontManager _manager;
 
+        /// <summary>
+        /// Source of a font inside this assembly, see AddSymbols() and AddEmojis().
+        /// </summary>
+        internal const string BundledPrefix = "bundled://";
+
         public bool Initialized { get; private set; }
 
         public static SKFontManager Manager => _manager ??= SKFontManager.CreateDefault();
@@ -193,6 +198,14 @@ namespace DrawnUi.Draw
                 path.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
                 return;
 
+            if (path.StartsWith(BundledPrefix, StringComparison.Ordinal))
+            {
+                using var stream = typeof(SkiaFontManager).Assembly.GetManifestResourceStream("DrawnUi.Fonts." + path[BundledPrefix.Length..]);
+                var bundled = stream == null ? null : SKTypeface.FromStream(stream);
+                if (bundled != null)
+                    _fonts[alias] = bundled;
+                return;
+            }
 
 #if DRAWNUI_ANDROID
 

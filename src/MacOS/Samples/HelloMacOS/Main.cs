@@ -42,8 +42,7 @@ public class AppDelegate : NSApplicationDelegate
             .AddFont("fonts/OpenSans-Semibold.ttf", "FontText", FontWeight.SemiBold)
             .AddFont("fonts/OpenSans-Semibold.ttf", "FontTextBold")
             .AddFont("fonts/Orbitron-Regular.ttf", "FontGame")
-            .AddFont("fonts/NotoSansMathSymbols-Subset.ttf", "FontSymbols")
-            .AddFont("fonts/NotoSansSymbols2-Subset.ttf", "FontSymbols2"))
+            .AddSymbols())
             .ConfigureStyles(styles => styles
                 .AddStyle(new Style
                 {

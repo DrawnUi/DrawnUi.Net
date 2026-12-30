@@ -464,6 +464,29 @@ public static partial class DrawnExtensions
         return fontCollection;
     }
 
+    /// <summary>
+    /// Registers text symbols most text fonts lack: arrows, math operators, geometric shapes, technical symbols
+    /// (Noto Sans Math subset, alias <c>FontSymbols</c>), misc symbols and dingbats (Noto Sans Symbols 2 subset,
+    /// alias <c>FontSymbols2</c>). Use them with <c>FontFamilyFallback = "FontSymbols, FontSymbols2"</c>.
+    /// For drawn controls: native MAUI controls do not see these aliases.
+    /// </summary>
+    public static IFontCollection AddSymbols(this IFontCollection fontCollection)
+    {
+        SkiaFontManager.RegisterBundled("FontSymbols", "NotoSansMathSymbols-Subset.ttf");
+        SkiaFontManager.RegisterBundled("FontSymbols2", "NotoSansSymbols2-Subset.ttf");
+        return fontCollection;
+    }
+
+    /// <summary>
+    /// Registers a color emoji subset: faces, hands and common symbols (Noto Color Emoji, alias <c>FontEmoji</c>),
+    /// the same emoji as in the browser heads. For drawn controls: native MAUI controls do not see this alias.
+    /// </summary>
+    public static IFontCollection AddEmojis(this IFontCollection fontCollection)
+    {
+        SkiaFontManager.RegisterBundled("FontEmoji", "NotoColorEmoji-Subset-COLRv0.ttf");
+        return fontCollection;
+    }
+
     public static Task AnimateRangeAsync(this SkiaControl owner, Action<double> callback, double start, double end,
         uint length = 250, Easing easing = null, CancellationTokenSource _cancelTranslate = default)
     {
