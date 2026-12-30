@@ -15,7 +15,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DrawnUi.Android" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.Android" Version="1.11.0.15-rc.4" />
     </ItemGroup>
 
     <!-- Android names DrawnUI and .NET have too -->
