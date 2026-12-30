@@ -142,7 +142,7 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         {
             // The library's shadow hook (1 in 2D) reads this surface's shadow maps.
             var library = Lights.Sksl.Replace(Lights.ShadowHook,
-                "float lightShadow(int i, float3 position) { return dui_light_shadow(i, position, normalize(mat3(u_field) * v_nrm)); }");
+                "float lightShadow(int i, float3 position) { return dui_light_shadow(i, (u_field * vec4(DUI_SHADOW_AT, 1.0)).xyz, normalize(mat3(u_field) * v_nrm)); }");
             code.Append(Shaders3D.LibraryCode(library, own));
         }
         var insert = new StringBuilder();
@@ -297,7 +297,10 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.OwnStreams ? OwnFs(slots.Finish, mirrorClip) : slots.Finish == 2 ? (mirrorClip ? GlassFs : GlassFsNoMirror) : slots.Finish == 1 ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
+        {
             fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");
+            vs = vs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n");
+        }
         if (slots.Morph)
             vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
 

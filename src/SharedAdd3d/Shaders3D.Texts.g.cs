@@ -39,6 +39,11 @@ uniform highp mat4 u_field;
 uniform highp mat4 u_before;
 out vec3 v_nrm;
 out vec3 v_pos;
+#ifdef DUI_SHADOWS
+// The point a shadow map is asked for: taken inside the triangle where it covers a pixel in part (MSAA), so never
+// beside the surface. v_pos stays as it is: its screen derivatives build the bumps.
+centroid out vec3 v_shadow_pos;
+#endif
 out vec2 v_uv;
 out vec4 v_tan;
 out highp vec4 v_clip;
@@ -107,6 +112,9 @@ void main() {
     v_uv = a_uv;
     vec4 world = m * vec4(dui_p, 1.0);
     v_pos = world.xyz;
+#ifdef DUI_SHADOWS
+    v_shadow_pos = world.xyz;
+#endif
     gl_Position = u_view_proj * world;
     v_clip = gl_Position;
     // ponytail: a skinned mesh's limbs are placed where they are now; its blur is the camera's only.
@@ -134,6 +142,12 @@ void main() {
 precision mediump float;
 in vec3 v_nrm;
 in vec3 v_pos;
+#ifdef DUI_SHADOWS
+centroid in vec3 v_shadow_pos;
+#define DUI_SHADOW_AT v_shadow_pos
+#else
+#define DUI_SHADOW_AT v_pos
+#endif
 in vec2 v_uv;
 in vec4 v_tan;
 uniform vec4 u_color;
@@ -222,15 +236,28 @@ uniform highp sampler2DShadow u_shadow1;
 float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
     highp vec4 c = u_shadow_vp[s] * vec4(fp + fn * u_shadow_bias[s], 1.0);
     if (c.w <= 0.0) return 1.0;
-    highp vec3 p = c.xyz / c.w * 0.5 + 0.5;
+    highp vec3 ndc = c.xyz / c.w;
+    highp vec3 p = ndc * 0.5 + 0.5;
     if (p.z >= 1.0 || p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return 1.0;
     highp vec2 step = u_shadow_soft / vec2(textureSize(u_shadow0, 0));
     float sum = 0.0;
+    // The taps lie on the lit surface, not at one depth: how the map's depth changes across it,
+    // from its normal. Without it the outer taps of a soft shadow go under a surface that slopes
+    // away from the light and shade it. Kept to a slope of 6 where the light only grazes it.
+    highp mat4 m = u_shadow_vp[s];
+    highp vec3 mw = vec3(m[0].w, m[1].w, m[2].w);
+    highp vec3 mx = vec3(m[0].x, m[1].x, m[2].x) - ndc.x * mw;
+    highp vec3 my = vec3(m[0].y, m[1].y, m[2].y) - ndc.y * mw;
+    highp vec3 mz = vec3(m[0].z, m[1].z, m[2].z) - ndc.z * mw;
+    highp float over = dot(cross(mx, my), fn);
+    highp float most = 6.0 * sqrt(dot(mz, mz) / dot(mx, mx));
+    highp vec2 slope = clamp(-vec2(dot(cross(my, mz), fn), dot(cross(mz, mx), fn)) / (abs(over) < 1e-12 ? 1e-12 : over), -most, most);
 #ifdef DUI_SHADOW_GRID_2
     // 2 x 2 compared taps (each a hardware 2 x 2 filter) over the same footprint as the 16.
     for (int y = 0; y < 2; y++) {
         for (int x = 0; x < 2; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) * 2.0 - 1.0) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) * 2.0 - 1.0) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -239,7 +266,8 @@ float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
 #ifdef DUI_SHADOW_GRID_4
     for (int y = 0; y < 4; y++) {
         for (int x = 0; x < 4; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) - 1.5) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) - 1.5) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -248,7 +276,8 @@ float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
     // 1 tap at the centre, or 3 x 3 at 0 and +-1 step, over the same footprint.
     for (int y = 0; y < DUI_SHADOW_GRID; y++) {
         for (int x = 0; x < DUI_SHADOW_GRID; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) - 0.5 * float(DUI_SHADOW_GRID - 1)) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) - 0.5 * float(DUI_SHADOW_GRID - 1)) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -408,6 +437,8 @@ void dui_surface() {
     }
     vec3 n = normalize(v_nrm);
     if (!gl_FrontFacing) n = -n;
+    // The surface as built, under its normal map.
+    vec3 dui_coat_n = n;
     float rough = u_rough;
     float metal = u_metal;
     float ao = 1.0;
@@ -422,7 +453,7 @@ void dui_surface() {
     n = dui_perturb(n, dui_normal(v_uv * u_shader_size).rgb);
 #endif
     float sun = max(dot(n, u_light), 0.0);
-    if (u_shadow_count > 0 && !dui_unlit) sun *= dui_light_shadow(-1, (u_field * vec4(v_pos, 1.0)).xyz, normalize(mat3(u_field) * n));
+    if (u_shadow_count > 0 && !dui_unlit) sun *= dui_light_shadow(-1, (u_field * vec4(DUI_SHADOW_AT, 1.0)).xyz, normalize(mat3(u_field) * dui_coat_n));
     float sky = 0.5 + 0.5 * n.y;
     vec3 lit;
 #ifdef DUI_LIGHTS
@@ -757,6 +788,8 @@ void main() {
     vec3 dy = abs(zt - z) < abs(z - zb) ? t.xyz / t.w - c : c - b.xyz / b.w;
     vec3 n = normalize(cross(dx, dy));
     if (dot(n, ray) > 0.0) n = -n;
+    // The surface as built, under its normal map.
+    vec3 dui_coat_n = n;
     // The radius on screen, in pixels: the world size of a pixel at this depth.
     vec4 sx = h + hx, sy = h + hy;
     vec2 world_px = vec2(length(sx.xyz / sx.w - c), length(sy.xyz / sy.w - c));
@@ -1027,15 +1060,28 @@ uniform highp sampler2DShadow u_shadow1;
 float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
     highp vec4 c = u_shadow_vp[s] * vec4(fp + fn * u_shadow_bias[s], 1.0);
     if (c.w <= 0.0) return 1.0;
-    highp vec3 p = c.xyz / c.w * 0.5 + 0.5;
+    highp vec3 ndc = c.xyz / c.w;
+    highp vec3 p = ndc * 0.5 + 0.5;
     if (p.z >= 1.0 || p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return 1.0;
     highp vec2 step = u_shadow_soft / vec2(textureSize(u_shadow0, 0));
     float sum = 0.0;
+    // The taps lie on the lit surface, not at one depth: how the map's depth changes across it,
+    // from its normal. Without it the outer taps of a soft shadow go under a surface that slopes
+    // away from the light and shade it. Kept to a slope of 6 where the light only grazes it.
+    highp mat4 m = u_shadow_vp[s];
+    highp vec3 mw = vec3(m[0].w, m[1].w, m[2].w);
+    highp vec3 mx = vec3(m[0].x, m[1].x, m[2].x) - ndc.x * mw;
+    highp vec3 my = vec3(m[0].y, m[1].y, m[2].y) - ndc.y * mw;
+    highp vec3 mz = vec3(m[0].z, m[1].z, m[2].z) - ndc.z * mw;
+    highp float over = dot(cross(mx, my), fn);
+    highp float most = 6.0 * sqrt(dot(mz, mz) / dot(mx, mx));
+    highp vec2 slope = clamp(-vec2(dot(cross(my, mz), fn), dot(cross(mz, mx), fn)) / (abs(over) < 1e-12 ? 1e-12 : over), -most, most);
 #ifdef DUI_SHADOW_GRID_2
     // 2 x 2 compared taps (each a hardware 2 x 2 filter) over the same footprint as the 16.
     for (int y = 0; y < 2; y++) {
         for (int x = 0; x < 2; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) * 2.0 - 1.0) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) * 2.0 - 1.0) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -1044,7 +1090,8 @@ float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
 #ifdef DUI_SHADOW_GRID_4
     for (int y = 0; y < 4; y++) {
         for (int x = 0; x < 4; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) - 1.5) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) - 1.5) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -1053,7 +1100,8 @@ float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
     // 1 tap at the centre, or 3 x 3 at 0 and +-1 step, over the same footprint.
     for (int y = 0; y < DUI_SHADOW_GRID; y++) {
         for (int x = 0; x < DUI_SHADOW_GRID; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) - 0.5 * float(DUI_SHADOW_GRID - 1)) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) - 0.5 * float(DUI_SHADOW_GRID - 1)) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -1103,6 +1151,11 @@ uniform highp mat4 u_field_one;
 uniform highp mat4 u_before;
 out vec3 v_nrm;
 out vec3 v_pos;
+#ifdef DUI_SHADOWS
+// The point a shadow map is asked for: taken inside the triangle where it covers a pixel in part (MSAA), so never
+// beside the surface. v_pos stays as it is: its screen derivatives build the bumps.
+centroid out vec3 v_shadow_pos;
+#endif
 out vec2 v_uv;
 #ifdef DUI_MAP_UV
 layout(location=8) in vec4 a_uv_nm;
@@ -1223,6 +1276,9 @@ void main() {
 #endif
     vec4 world = m * vec4(dui_p, 1.0);
     v_pos = world.xyz;
+#ifdef DUI_SHADOWS
+    v_shadow_pos = world.xyz;
+#endif
     gl_Position = u_view_proj * world;
     v_clip = gl_Position;
     // ponytail: a skinned mesh's limbs are placed where they are now; its blur is the camera's only.
@@ -1250,6 +1306,12 @@ void main() {
 precision mediump float;
 in vec3 v_nrm;
 in vec3 v_pos;
+#ifdef DUI_SHADOWS
+centroid in vec3 v_shadow_pos;
+#define DUI_SHADOW_AT v_shadow_pos
+#else
+#define DUI_SHADOW_AT v_pos
+#endif
 in vec2 v_uv;
 in vec4 v_tan;
 in vec4 v_color;
@@ -1358,15 +1420,28 @@ uniform highp sampler2DShadow u_shadow1;
 float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
     highp vec4 c = u_shadow_vp[s] * vec4(fp + fn * u_shadow_bias[s], 1.0);
     if (c.w <= 0.0) return 1.0;
-    highp vec3 p = c.xyz / c.w * 0.5 + 0.5;
+    highp vec3 ndc = c.xyz / c.w;
+    highp vec3 p = ndc * 0.5 + 0.5;
     if (p.z >= 1.0 || p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return 1.0;
     highp vec2 step = u_shadow_soft / vec2(textureSize(u_shadow0, 0));
     float sum = 0.0;
+    // The taps lie on the lit surface, not at one depth: how the map's depth changes across it,
+    // from its normal. Without it the outer taps of a soft shadow go under a surface that slopes
+    // away from the light and shade it. Kept to a slope of 6 where the light only grazes it.
+    highp mat4 m = u_shadow_vp[s];
+    highp vec3 mw = vec3(m[0].w, m[1].w, m[2].w);
+    highp vec3 mx = vec3(m[0].x, m[1].x, m[2].x) - ndc.x * mw;
+    highp vec3 my = vec3(m[0].y, m[1].y, m[2].y) - ndc.y * mw;
+    highp vec3 mz = vec3(m[0].z, m[1].z, m[2].z) - ndc.z * mw;
+    highp float over = dot(cross(mx, my), fn);
+    highp float most = 6.0 * sqrt(dot(mz, mz) / dot(mx, mx));
+    highp vec2 slope = clamp(-vec2(dot(cross(my, mz), fn), dot(cross(mz, mx), fn)) / (abs(over) < 1e-12 ? 1e-12 : over), -most, most);
 #ifdef DUI_SHADOW_GRID_2
     // 2 x 2 compared taps (each a hardware 2 x 2 filter) over the same footprint as the 16.
     for (int y = 0; y < 2; y++) {
         for (int x = 0; x < 2; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) * 2.0 - 1.0) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) * 2.0 - 1.0) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -1375,7 +1450,8 @@ float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
 #ifdef DUI_SHADOW_GRID_4
     for (int y = 0; y < 4; y++) {
         for (int x = 0; x < 4; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) - 1.5) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) - 1.5) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -1384,7 +1460,8 @@ float dui_shadow_map(int s, highp vec3 fp, vec3 fn) {
     // 1 tap at the centre, or 3 x 3 at 0 and +-1 step, over the same footprint.
     for (int y = 0; y < DUI_SHADOW_GRID; y++) {
         for (int x = 0; x < DUI_SHADOW_GRID; x++) {
-            highp vec3 q = vec3(p.xy + (vec2(float(x), float(y)) - 0.5 * float(DUI_SHADOW_GRID - 1)) * step, p.z);
+            highp vec2 o = (vec2(float(x), float(y)) - 0.5 * float(DUI_SHADOW_GRID - 1)) * step;
+            highp vec3 q = vec3(p.xy + o, p.z + dot(o, slope));
             sum += s == 0 ? texture(u_shadow0, q) : texture(u_shadow1, q);
         }
     }
@@ -1599,7 +1676,7 @@ void dui_surface() {
     vec3 ns = n;
     if (u_anisotropy.x > 0.0) { dui_aniso = dui_aniso_dir(n); ns = dui_aniso_bent(n, dui_view, dui_aniso, clamp(rough, 0.0, 1.0)); }
     float sun = max(dot(n, u_light), 0.0);
-    if (u_shadow_count > 0 && !dui_unlit) sun *= dui_light_shadow(-1, (u_field * vec4(v_pos, 1.0)).xyz, normalize(mat3(u_field) * n));
+    if (u_shadow_count > 0 && !dui_unlit) sun *= dui_light_shadow(-1, (u_field * vec4(DUI_SHADOW_AT, 1.0)).xyz, normalize(mat3(u_field) * dui_coat_n));
     float sky = 0.5 + 0.5 * n.y;
     vec3 lit;
 #ifdef DUI_LIGHTS
