@@ -1,4 +1,4 @@
-﻿# DrawnUI for .NET
+# DrawnUI for .NET
 
 ![DrawnUI for .NET: the Hello app in WPF windows and in .NET MAUI on Android phones](.github/images/banner.png)
 
@@ -127,6 +127,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * New platforms, no MAUI needed: DrawnUI.NET for WinUI 3, Android, iOS, Mac Catalyst and macOS, each with its own package and [starter app](https://github.com/DrawnUi/DrawnUi.Net/tree/main/tpls)
   * One MAUI XAML file for several apps: `DrawnUi.Wpf.Xaml`, `DrawnUi.WinUI.Xaml` and `DrawnUi.Blazor.Xaml` compile it to C# while your app builds. See [how to use it](https://github.com/DrawnUi/DrawnUi.Net/blob/main/src/SharedXaml/README.md)
   * WPF XAML: data templates, styles, triggers and dynamic resources work on drawn controls, and bindings use the mode each property declares
+  * Symbols and color emoji on every platform: add `fonts.AddSymbols()` and `fonts.AddEmojis()` in ConfigureFonts, then set `FontFamilyFallback = "FontSymbols, FontEmoji"` on a label
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
