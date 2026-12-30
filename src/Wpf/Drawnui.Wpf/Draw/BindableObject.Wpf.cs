@@ -147,6 +147,14 @@ namespace DrawnUi.Draw
 
             if (isContext)
             {
+                // In the WPF tree this element inherits the same context from its parent. A value of its own, set
+                // while WPF is still on its way down with the new context, would keep bindings that wait for one
+                // from hearing about it.
+                if (((FrameworkContentElement)this).Parent is { } parent
+                    && ReferenceEquals(parent.GetValue(DataContextProperty), BindingContext)
+                    && ReadLocalValue(DataContextProperty) == DependencyProperty.UnsetValue)
+                    return;
+
                 _syncingContext = true;
                 try
                 {

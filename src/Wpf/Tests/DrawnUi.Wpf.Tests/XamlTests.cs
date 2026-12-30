@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Markup;
 using DrawnUi.Draw;
@@ -52,7 +53,7 @@ public class XamlTests
     }
 
     /// <summary>Shows a drawn stack with this content in a window with these resources.</summary>
-    static void Show(string resources, string content, Action<Window, Model> check) => OnUiThread(() =>
+    static void Show(string resources, string content, Action<Window, Model> check, bool contextFirst = true) => OnUiThread(() =>
     {
         _ = new SkiaLabel(); // the XAML reader finds only loaded assemblies
         var window = (Window)XamlReader.Parse($$"""
@@ -76,7 +77,8 @@ public class XamlTests
             </Window>
             """);
         var model = new Model();
-        window.DataContext = model;
+        if (contextFirst)
+            window.DataContext = model;
         window.Show();
         Pump();
         check(window, model);
@@ -85,6 +87,61 @@ public class XamlTests
     });
 
     static T Find<T>(Window window, string name) where T : class => (T)window.FindName(name);
+
+    [Fact]
+    public void Bindings_fill_when_the_context_comes_after_the_window_is_shown() => Show(
+        "",
+        """
+        <draw:SkiaEditor x:Name="Editor" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <draw:SkiaShape>
+            <draw:SkiaLabel x:Name="A" Text="{Binding Name}" />
+        </draw:SkiaShape>
+        <draw:SkiaButton x:Name="B" Text="{Binding Name}" CommandTapped="{Binding Tap}" />
+        """,
+        (window, model) =>
+        {
+            var label = Find<SkiaLabel>(window, "A");
+            var text = WpfTextProperty(label);
+
+            // WPF gives up looking for a source a moment after the window is shown
+            for (var i = 0; i < 12 && BindingOperations.GetBindingExpression(label, text).Status != BindingStatus.PathError; i++)
+                Pump();
+            Assert.Equal(BindingStatus.PathError, BindingOperations.GetBindingExpression(label, text).Status);
+
+            window.DataContext = model;
+            Assert.Equal("ann", label.Text);
+            Assert.Equal("ann", Find<SkiaEditor>(window, "Editor").Text);
+            Assert.Equal("ann", Find<SkiaButton>(window, "B").Text);
+            Assert.NotNull(Find<SkiaButton>(window, "B").CommandTapped);
+
+            model.Name = "bob";
+            Assert.Equal("bob", label.Text);
+            window.DataContext = new Model { Name = "eve", };
+            Assert.Equal("eve", label.Text);
+            window.DataContext = null;
+            Assert.Null(label.BindingContext);
+            window.DataContext = model;
+            Assert.Equal("bob", label.Text);
+
+            // a control with a context of its own keeps it for itself and what it holds
+            var shape = (SkiaControl)label.Parent;
+            shape.BindingContext = new Model { Name = "own", };
+            Assert.Equal("own", label.Text);
+            Assert.Equal("bob", Find<SkiaButton>(window, "B").Text);
+        },
+        contextFirst: false);
+
+    static DependencyProperty WpfTextProperty(DependencyObject control)
+    {
+        var values = control.GetLocalValueEnumerator();
+        while (values.MoveNext())
+        {
+            if (values.Current.Property.Name == "Text")
+                return values.Current.Property;
+        }
+
+        return null;
+    }
 
     [Fact]
     public void Window_styles_reach_drawn_controls() => Show(
