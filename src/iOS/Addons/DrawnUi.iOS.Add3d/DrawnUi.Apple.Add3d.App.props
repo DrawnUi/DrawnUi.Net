@@ -18,6 +18,8 @@
             <SmartLink>true</SmartLink>
             <IsCxx>true</IsCxx>
             <Frameworks>Metal QuartzCore CoreFoundation CoreGraphics CoreText ImageIO</Frameworks>
+            <!-- the keyboard code in the macOS library: needed when an app turns dead code removal off -->
+            <Frameworks Condition="'$(TargetPlatformIdentifier)' == 'macos'">Metal QuartzCore CoreFoundation CoreGraphics CoreText ImageIO Carbon</Frameworks>
         </NativeReference>
     </ItemGroup>
 
