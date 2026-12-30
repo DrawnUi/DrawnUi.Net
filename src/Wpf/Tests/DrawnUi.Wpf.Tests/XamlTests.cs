@@ -144,6 +144,27 @@ public class XamlTests
     }
 
     [Fact]
+    public void Screen_reader_texts_bind() => Show(
+        "",
+        """
+        <draw:SkiaShape x:Name="Icon" AccessibilityRole="button" AccessibilityLabel="{Binding Name}" AccessibilityHint="{Binding Name, StringFormat='Opens {0}'}" />
+        <draw:SkiaLabel x:Name="Own" Text="{Binding Name}" />
+        """,
+        (window, model) =>
+        {
+            var icon = Find<SkiaShape>(window, "Icon");
+            Assert.Equal("ann", icon.AccessibilityLabel);
+            Assert.Equal("Opens ann", icon.AccessibilityHint);
+            model.Name = "bob";
+            Assert.Equal("bob", icon.AccessibilityLabel);
+            Assert.Equal("Opens bob", icon.AccessibilityHint);
+
+            // unset, the control's own text stays its name
+            Pump();
+            Assert.Equal("bob", Find<SkiaLabel>(window, "Own").AccessibilityLabel);
+        });
+
+    [Fact]
     public void Window_styles_reach_drawn_controls() => Show(
         """
         <Style TargetType="{x:Type draw:SkiaLabel}">

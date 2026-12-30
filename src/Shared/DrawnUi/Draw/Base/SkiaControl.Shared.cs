@@ -5399,32 +5399,54 @@ namespace DrawnUi.Draw
         /// <summary>Toggle state default when <see cref="AccessibilityIsPressed"/> is not set (toggles report IsToggled).</summary>
         protected virtual bool? DefaultAccessibilityIsPressed() => null;
 
-        private string? _accessibilityLabel;
+        /// <summary>Bindable <see cref="AccessibilityLabel"/>.</summary>
+        public static readonly BindableProperty AccessibilityLabelProperty = BindableProperty.Create(nameof(AccessibilityLabel),
+            typeof(string),
+            typeof(SkiaControl),
+            null,
+            propertyChanged: (bindable, _, value) =>
+            {
+                if (bindable is SkiaControl control)
+                {
+                    control._accessibilityLabel = (string)value;
+                    control.AccessibilityChanged();
+                }
+            });
+
+        private string? _accessibilityLabel; // the property's value, read while drawing and by the reader's tree
+
+        /// <summary>
+        /// The name a screen reader says. Unset, it is the control's own text, if it has one.
+        /// </summary>
         public string? AccessibilityLabel
         {
             get => _accessibilityLabel ?? DefaultAccessibilityLabel();
-            set
-            {
-                if (_accessibilityLabel != value)
-                {
-                    _accessibilityLabel = value;
-                    AccessibilityChanged();
-                }
-            }
+            set => SetValue(AccessibilityLabelProperty, value);
         }
 
+        /// <summary>Bindable <see cref="AccessibilityHint"/>.</summary>
+        public static readonly BindableProperty AccessibilityHintProperty = BindableProperty.Create(nameof(AccessibilityHint),
+            typeof(string),
+            typeof(SkiaControl),
+            null,
+            propertyChanged: (bindable, _, value) =>
+            {
+                if (bindable is SkiaControl control)
+                {
+                    control._accessibilityHint = (string)value;
+                    control.AccessibilityChanged();
+                }
+            });
+
         private string? _accessibilityHint;
+
+        /// <summary>
+        /// What a screen reader says after the name: what the control does.
+        /// </summary>
         public string? AccessibilityHint
         {
             get => _accessibilityHint;
-            set
-            {
-                if (_accessibilityHint != value)
-                {
-                    _accessibilityHint = value;
-                    AccessibilityChanged();
-                }
-            }
+            set => SetValue(AccessibilityHintProperty, value);
         }
 
         public bool IsAccessibilityElement => AccessibilityRole is { } role && role != DrawnUi.Models.Aria.RolePresentation;
