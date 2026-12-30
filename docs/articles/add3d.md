@@ -453,7 +453,7 @@ scene.SetNodePose("case", "lid", translation: null, degrees: new(70, 0, 0)); // 
 | `Look.Toon` | two tones, lit and shade, like a cartoon |
 | `Look.Flat` | each color as it is: an illustration |
 
-`OutlineWidth` and `OutlineColor` draw an ink line around every shape; Toon or Flat with an outline gives a drawn look. Looks switch live: models, positions and animations stay. `Antialias = true` smooths edges per control; it costs GPU time, so keep it for large controls.
+`OutlineWidth` and `OutlineColor` draw an ink line around every shape; Toon or Flat with an outline gives a drawn look. Looks switch live: models, positions and animations stay. Edges are smooth from the start, with 4 samples a pixel. Set `Antialias = false` to turn that off for one control, or choose the level for every model and scene with `Add3dSettings.Antialias = Antialias3D.X2` (`Off`, `X2` or `X4`).
 
 ## SkSL shaders on 3D surfaces
 
