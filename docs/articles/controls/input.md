@@ -61,7 +61,6 @@ The current value of a single-value slider is `End`. In range mode (`EnableRange
 | `Start` | double | Range start value, used when `EnableRange` is true |
 | `EnableRange` | bool | Two thumbs selecting a `Start`..`End` range |
 | `Step` | double | Step increment values snap to (default 1) |
-| `RangeMin` | double | Minimum allowed distance between `Start` and `End` |
 | `ControlStyle` | PrebuiltControlStyle | `Unset`, `Platform`, `Cupertino`, `Material`, `Material3`, `Windows`; changing it at runtime rebuilds the look |
 | `ThumbColor` | Color | Color of the thumb(s) |
 | `TrackColor` | Color | Color of the unselected track |

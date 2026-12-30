@@ -618,4 +618,3 @@ await SkiaSvg.InitializeAsync();
 - Test icon legibility at small sizes (16x16, 24x24)
 - Use consistent visual weight across icon sets
 
-This comprehensive guide covers all aspects of using SkiaSvg in DrawnUI, from basic usage to advanced optimization techniques. The control provides powerful SVG rendering capabilities while maintaining excellent performance through intelligent caching.
