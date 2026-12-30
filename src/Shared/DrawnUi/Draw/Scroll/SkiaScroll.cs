@@ -1053,6 +1053,10 @@ namespace DrawnUi.Draw
                 return false; //do not pass gestures to header
             }
 
+            // scrolled away they are not drawn and keep their last place on screen, now taken by the content
+            if (listener is SkiaControl edge && (edge == Header || edge == Footer) && edge.WasSkippedByParent)
+                return false;
+
             return base.IsGestureForChild(listener, x, y);
         }
 
