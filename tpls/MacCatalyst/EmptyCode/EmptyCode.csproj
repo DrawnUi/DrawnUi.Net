@@ -22,7 +22,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DrawnUi.MacCatalyst" Version="1.11.0.15-rc.4" />
+        <PackageReference Include="DrawnUi.MacCatalyst" Version="1.11.0.15-rc.5" />
     </ItemGroup>
 
     <!-- .NET for Mac Catalyst already includes everything under Resources: Update puts these files at the top of the app bundle,
