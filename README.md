@@ -59,7 +59,7 @@ DrawnUI.NET, no MAUI needed:
 * `DrawnUi.Android` - native Android apps.
 * `DrawnUi.iOS` - native iPhone and iPad apps.
 * `DrawnUi.MacCatalyst` - Mac Catalyst apps.
-* `DrawnUi.MacOS` - native Mac apps (AppKit), macOS 14 or newer.
+* `DrawnUi.MacOS` - native Mac apps (AppKit), macOS 15 or newer.
 * `DrawnUi.OpenTk` - Windows, Linux and macOS desktops.
 * `DrawnUi.Blazor.Wasm` - Blazor WebAssembly in the browser.
 * `DrawnUi.Blazor.Server` - drawn surfaces served by Blazor Server.
