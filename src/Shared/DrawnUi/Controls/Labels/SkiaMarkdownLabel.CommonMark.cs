@@ -240,8 +240,8 @@ public partial class SkiaRichLabel : SkiaLabel
         }
         else if (block.Tag == BlockTag.List)
         {
-            var itemNumber = 1;
             var listData = block.ListData;
+            var itemNumber = listData.Start;
             var listItem = block.FirstChild;
             while (listItem != null)
             {
@@ -258,12 +258,13 @@ public partial class SkiaRichLabel : SkiaLabel
                 listItem = listItem.NextSibling;
             }
         }
-        else if (block.Tag == BlockTag.ListItem)
+        else if (block.Tag == BlockTag.ListItem || block.Tag == BlockTag.BlockQuote)
         {
             var childBlock = block.FirstChild;
             while (childBlock != null)
             {
-                RenderBlock(childBlock);
+                RenderBlock(childBlock, prefix);
+                prefix = null;
                 childBlock = childBlock.NextSibling;
             }
         }
@@ -510,10 +511,12 @@ public partial class SkiaRichLabel : SkiaLabel
         string labelText = "";
         while (child != null)
         {
-            if (child.Tag == InlineTag.String)
-            {
-                labelText += child.LiteralContent;
-            }
+            // the words of a label with markup in it (`[**bold** text](url)`) are its children's
+            labelText += child.Tag is InlineTag.String or InlineTag.Code
+                ? child.LiteralContent
+                : child.Tag is InlineTag.SoftBreak or InlineTag.LineBreak
+                    ? "\n"
+                    : GetLinkLabelText(child);
 
             child = child.NextSibling;
         }
