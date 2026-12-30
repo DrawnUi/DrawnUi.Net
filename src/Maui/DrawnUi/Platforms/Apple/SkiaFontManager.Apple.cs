@@ -161,6 +161,12 @@ namespace DrawnUi.Draw
                 return existing;
             }
 
+            var bundled = LoadBundled(alias);
+            if (bundled != null)
+            {
+                return bundled;
+            }
+
             var font = SKTypeface.FromFamilyName(alias);
             if (font == null || font.FamilyName != alias)
             {

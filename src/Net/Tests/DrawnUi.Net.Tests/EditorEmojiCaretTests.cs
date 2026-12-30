@@ -20,7 +20,7 @@ public class EditorEmojiCaretTests
     static EditorEmojiCaretTests()
     {
         SkiaFontManager.Instance.RegisterFont("EmojiCaretText", RepoFile(@"src\Net\Tests\DrawnUi.Net.Tests\Resources\Fonts\OpenSans-Regular.ttf"));
-        SkiaFontManager.Instance.RegisterFont("EmojiCaretEmoji", RepoFile(@"src\Wpf\Samples\HelloWpf\fonts\NotoColorEmoji-Subset-COLRv0.ttf"));
+        SkiaFontManager.Instance.RegisterFont("EmojiCaretEmoji", RepoFile(@"src\Shared\Fonts\NotoColorEmoji-Subset-COLRv0.ttf"));
         SkiaFontManager.Instance.Initialize();
     }
 

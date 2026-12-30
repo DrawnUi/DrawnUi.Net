@@ -39,9 +39,6 @@
 
     <!-- the HelloWpf assets, copied next to the exe: DrawnUI resolves "fonts/..." and "images/..." there -->
     <ItemGroup Label="fonts">
-        <Content Include="$(HelloAssets)fonts\NotoColorEmoji-Subset-COLRv0.ttf" Link="fonts\NotoColorEmoji-Subset-COLRv0.ttf" CopyToOutputDirectory="PreserveNewest" />
-        <Content Include="$(HelloAssets)fonts\NotoSansMathSymbols-Subset.ttf" Link="fonts\NotoSansMathSymbols-Subset.ttf" CopyToOutputDirectory="PreserveNewest" />
-        <Content Include="$(HelloAssets)fonts\NotoSansSymbols2-Subset.ttf" Link="fonts\NotoSansSymbols2-Subset.ttf" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="$(HelloAssets)fonts\OpenSans-Regular.ttf" Link="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="$(HelloAssets)fonts\OpenSans-Semibold.ttf" Link="fonts\OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="$(HelloAssets)fonts\Orbitron-Regular.ttf" Link="fonts\Orbitron-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />

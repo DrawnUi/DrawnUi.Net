@@ -452,6 +452,29 @@ public partial class SkiaFontManager
     }
 
     public Dictionary<string, SKTypeface> Fonts { get; set; } = new(128);
+
+    /// <summary>
+    /// Fonts inside this assembly by alias, see AddSymbols() and AddEmojis(). Filled while the app is being built.
+    /// </summary>
+    private static readonly Dictionary<string, string> Bundled = new();
+
+    internal static void RegisterBundled(string alias, string file)
+    {
+        Bundled[alias] = "DrawnUi.Fonts." + file;
+    }
+
+    private SKTypeface LoadBundled(string alias)
+    {
+        if (string.IsNullOrEmpty(alias) || !Bundled.TryGetValue(alias, out var resource))
+            return null;
+
+        using var stream = GetEmbeddedResourceStream(resource);
+        var font = stream == null ? null : SKTypeface.FromStream(stream);
+        if (font != null)
+            Fonts[alias] = font;
+        return font;
+    }
+
     private static IFontRegistrar _registrar;
 
     public static IFontRegistrar FontRegistrar

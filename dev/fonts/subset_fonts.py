@@ -32,6 +32,8 @@ OUT_DIRS = [
     os.path.join(REPO, "src", "Blazor", "DrawnUi", "wwwroot", "fonts"),
     # DrawnUi.Web (pure WASM) static web assets -> _content/DrawnUi.Web/fonts/, same API
     os.path.join(REPO, "src", "Wasm", "DrawnUi", "wwwroot", "fonts"),
+    # embedded into every other .NET head, same API, see BundledFonts.projitems there
+    os.path.join(REPO, "src", "Shared", "Fonts"),
 ]
 
 SOURCES = {

@@ -32,8 +32,6 @@
 
     <!-- the HelloWpf assets in the apk: DrawnUI resolves "fonts/..." and "images/..." there -->
     <ItemGroup Label="fonts">
-        <AndroidAsset Include="$(HelloAssets)fonts\NotoSansMathSymbols-Subset.ttf" LogicalName="fonts/NotoSansMathSymbols-Subset.ttf" />
-        <AndroidAsset Include="$(HelloAssets)fonts\NotoSansSymbols2-Subset.ttf" LogicalName="fonts/NotoSansSymbols2-Subset.ttf" />
         <AndroidAsset Include="$(HelloAssets)fonts\OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
         <AndroidAsset Include="$(HelloAssets)fonts\OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
         <AndroidAsset Include="$(HelloAssets)fonts\Orbitron-Regular.ttf" LogicalName="fonts/Orbitron-Regular.ttf" />

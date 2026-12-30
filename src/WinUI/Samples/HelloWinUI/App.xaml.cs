@@ -28,19 +28,14 @@ public partial class App : Application
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
         Super.UseDrawnUi()
-            // Same set as the React demo's main.tsx. This head has no AddSymbols()/AddEmojis(), so the
-            // Noto subsets it ships are registered by hand under the aliases FontFamilyFallback expects.
+            // Same set as the React demo's main.tsx.
             .ConfigureFonts(fonts => fonts
                 .AddFont("fonts/OpenSans-Regular.ttf", "FontText")
                 .AddFont("fonts/OpenSans-Semibold.ttf", "FontText", DrawnUi.Draw.FontWeight.SemiBold) // FontAttributes=Bold / FontWeight=600 pick this face
                 .AddFont("fonts/OpenSans-Semibold.ttf", "FontTextBold")
                 .AddFont("fonts/Orbitron-Regular.ttf", "FontGame") // Pong score and messages, as in the .NET Pong samples
-                .AddFont("fonts/NotoSansMathSymbols-Subset.ttf", "FontSymbols")
-                .AddFont("fonts/NotoSansSymbols2-Subset.ttf", "FontSymbols2")
-                // The web heads' Noto emoji subset flattened to COLRv0 (dev/fonts/colrv0_emoji.py): SkiaSharp
-                // on Windows draws text through DirectWrite, which renders COLRv0 but draws the COLRv1
-                // original as nothing (measured 2026-10-02, SkiaSharp 4.148).
-                .AddFont("fonts/NotoColorEmoji-Subset-COLRv0.ttf", "FontEmoji"))
+                .AddSymbols()
+                .AddEmojis())
             // Without this every control that leaves FontFamily empty draws in Skia's built-in face,
             // on this head as on the others. A SkiaLabel style does not reach button captions,
             // because SkiaButton pushes its own FontFamily onto its label — so style buttons too.

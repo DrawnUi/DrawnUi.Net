@@ -30,8 +30,6 @@
 
     <!-- the HelloWpf assets in the app bundle: DrawnUI resolves "fonts/..." and "images/..." there -->
     <ItemGroup Label="fonts">
-        <BundleResource Include="$(HelloAssets)fonts\NotoSansMathSymbols-Subset.ttf" LogicalName="fonts/NotoSansMathSymbols-Subset.ttf" />
-        <BundleResource Include="$(HelloAssets)fonts\NotoSansSymbols2-Subset.ttf" LogicalName="fonts/NotoSansSymbols2-Subset.ttf" />
         <BundleResource Include="$(HelloAssets)fonts\OpenSans-Regular.ttf" LogicalName="fonts/OpenSans-Regular.ttf" />
         <BundleResource Include="$(HelloAssets)fonts\OpenSans-Semibold.ttf" LogicalName="fonts/OpenSans-Semibold.ttf" />
         <BundleResource Include="$(HelloAssets)fonts\Orbitron-Regular.ttf" LogicalName="fonts/Orbitron-Regular.ttf" />

@@ -230,23 +230,10 @@ public class TextPage : SkiaLayer
                             {
                                 FontSize = 16, TextColor = BodyText, FontFamilyFallback = "FontSymbols,FontSymbols2", HorizontalOptions = LayoutOptions.Fill,
                             },
-                            HelloHead.HasEmojiFont
-                                ? (SkiaControl)new SkiaLabel("Emoji 😀 😎 🤖 😂 👍 🙌 via FontFamilyFallback=\"FontEmoji\" (Noto Color Emoji faces + hands subset)")
-                                {
-                                    FontSize = 16, TextColor = BodyText, FontFamilyFallback = "FontEmoji", HorizontalOptions = LayoutOptions.Fill,
-                                }
-                                // no FontEmoji face on this head: AutoFont switches the emoji label to the system emoji face of
-                                // its first glyph (Apple Color Emoji, Noto Color Emoji), so the emoji get a label of their own
-                                : new SkiaRow
-                                {
-                                    Spacing = 8,
-                                    Children = new List<SkiaControl>
-                                    {
-                                        new SkiaLabel("Emoji") { FontSize = 16, TextColor = BodyText, VerticalOptions = LayoutOptions.Center },
-                                        new SkiaLabel("😀 😎 🤖 😂 👍 🙌") { FontSize = 16, TextColor = BodyText, AutoFont = true, VerticalOptions = LayoutOptions.Center },
-                                        new SkiaLabel("via the system font (AutoFont=true picks the system emoji font)") { FontSize = 16, TextColor = BodyText, VerticalOptions = LayoutOptions.Center },
-                                    },
-                                },
+                            new SkiaLabel("Emoji 😀 😎 🤖 😂 👍 🙌 via FontFamilyFallback=\"FontEmoji\" (Noto Color Emoji faces + hands subset)")
+                            {
+                                FontSize = 16, TextColor = BodyText, FontFamilyFallback = "FontEmoji", HorizontalOptions = LayoutOptions.Fill,
+                            },
                             // A glyph no font has becomes FallbackCharacter, a space by default.
                             new SkiaLabel("Without a fallback the same arrow → and emoji 😀 are drawn as blank spaces")
                             {
