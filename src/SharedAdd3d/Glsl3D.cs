@@ -143,9 +143,12 @@ internal static unsafe class Glsl3D
 
     static Program Call(string vs, string fs, string cacheDir, bool msl)
     {
-        // The translator gives locations to plain "in" and "out" lines: this one brings its own, past all of them.
-        vs = vs.Replace("centroid out vec3 v_shadow_pos;", "layout(location=12) centroid out vec3 v_shadow_pos;");
-        fs = fs.Replace("centroid in vec3 v_shadow_pos;", "layout(location=12) centroid in vec3 v_shadow_pos;");
+        // The translator gives locations to plain "in" and "out" lines: these two bring their own, past all of them.
+        for (var i = 0; i < 2; i++)
+        {
+            vs = vs.Replace($"centroid out highp vec4 v_shadow{i};", $"layout(location={12 + i}) centroid out highp vec4 v_shadow{i};");
+            fs = fs.Replace($"centroid in highp vec4 v_shadow{i};", $"layout(location={12 + i}) centroid in highp vec4 v_shadow{i};");
+        }
         var v = Encoding.UTF8.GetBytes(vs);
         var f = Encoding.UTF8.GetBytes(fs);
         var c = cacheDir == null ? null : Encoding.UTF8.GetBytes(cacheDir);
