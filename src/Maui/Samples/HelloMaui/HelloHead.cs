@@ -80,13 +80,6 @@ public static class HelloHead
 
     public static int PopupsCount => Shell.Popups.NavigationStack.Count;
 
-    /// <summary>The FontEmoji fallback face is registered (Text page): Windows only, see MauiProgram.</summary>
-#if WINDOWS
-    public const bool HasEmojiFont = true;
-#else
-    public const bool HasEmojiFont = false;
-#endif
-
     public static void OpenUrl(string url) => _ = Launcher.OpenAsync(url);
 
     public const string KeyboardNote = "KeyboardManager is fed by the MAUI window's key events on Windows and MacCatalyst (DrawnUiStartupSettings.UseDesktopKeyboard): shortcuts, game input. Press letters, arrows, modifiers or function keys.";

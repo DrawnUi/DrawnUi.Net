@@ -32,10 +32,7 @@ public static class MauiProgram
                 fonts.AddFont("Orbitron-Regular.ttf", "FontGame"); // Pong score and messages, as in the .NET Pong samples
                 fonts.AddSymbols();
                 fonts.AddFont("NotoSansArabic-Subset.ttf", "FontArabic"); // Text page right-to-left card
-#if WINDOWS
-                // Other platforms have no FontEmoji yet (not measured): emoji come from the system font.
                 fonts.AddEmojis();
-#endif
             });
 
         // Every label is read as text, every button is a button, as in the React demo.

@@ -28,8 +28,7 @@ public partial class App : Application
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
         Super.UseDrawnUi()
-            // Same set as the React demo's main.tsx. This head has no AddSymbols()/AddEmojis(), so the
-            // Noto subsets it ships are registered by hand under the aliases FontFamilyFallback expects.
+            // Same set as the React demo's main.tsx.
             .ConfigureFonts(fonts => fonts
                 .AddFont("fonts/OpenSans-Regular.ttf", "FontText")
                 .AddFont("fonts/OpenSans-Semibold.ttf", "FontText", DrawnUi.Draw.FontWeight.SemiBold) // FontAttributes=Bold / FontWeight=600 pick this face

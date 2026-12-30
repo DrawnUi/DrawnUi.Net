@@ -22,7 +22,8 @@ public class AppDelegate : UIApplicationDelegate
                 .AddFont("fonts/OpenSans-Semibold.ttf", "FontText", DrawnUi.Draw.FontWeight.SemiBold)
                 .AddFont("fonts/OpenSans-Semibold.ttf", "FontTextBold")
                 .AddFont("fonts/Orbitron-Regular.ttf", "FontGame")
-                .AddSymbols())
+                .AddSymbols()
+                .AddEmojis())
             // Without this every control that leaves FontFamily empty draws in Skia's built-in face,
             // on this head as on the others. A SkiaLabel style does not reach button captions,
             // because SkiaButton pushes its own FontFamily onto its label — so style buttons too.

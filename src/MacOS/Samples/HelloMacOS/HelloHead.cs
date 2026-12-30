@@ -56,9 +56,6 @@ public static class HelloHead
 
     public static int PopupsCount => Shell.PopupsCount;
 
-    /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
-    public const bool HasEmojiFont = false;
-
     public static void OpenUrl(string url) => Super.OpenLink(url);
 
     public const string KeyboardNote = "Window-level keys, while no text field has the caret. Cmd+C and Cmd+A come through the Edit menu.";

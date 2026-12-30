@@ -57,9 +57,6 @@ public static class HelloHead
 
     public static int PopupsCount => Shell.PopupsCount;
 
-    /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
-    public const bool HasEmojiFont = true;
-
     /// <summary>In a new browser tab.</summary>
     public static void OpenUrl(string url) => Super.OpenLink(url);
 

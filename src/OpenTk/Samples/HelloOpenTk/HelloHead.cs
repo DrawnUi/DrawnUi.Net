@@ -58,9 +58,6 @@ public static class HelloHead
 
     public static int PopupsCount => Shell.PopupsCount;
 
-    /// <summary>The FontEmoji fallback face is registered (Text page).</summary>
-    public const bool HasEmojiFont = true;
-
     public static void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
     public const string KeyboardNote = "KeyboardManager is fed by the app window (its OpenTK key and text events, as UseDesktopKeyboard does on MAUI desktop and WPF): shortcuts, game input, drawn editors. Press letters, arrows, modifiers or function keys.";
