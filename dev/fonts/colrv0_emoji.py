@@ -10,6 +10,8 @@ show:
   outline glyph;
 - every gradient becomes the average of its color stops (COLRv0 has only solid
   layers), so faces lose their soft shading;
+- every color glyph gets an invisible outline as large as its layers, which gives
+  it bounds on Apple systems;
 - the SVG table is dropped (921 KB in -> ~190 KB out).
 
 Measured 2026-10-02 (SkiaSharp 4.148, DrawnUi.Net headless, Windows 11):
@@ -128,6 +130,25 @@ def build():
             original = glyf[source]
             top = tsb + original.yMax if original.numberOfContours else 0
             font["vmtx"][name] = (advance, 0 if empty else top - outline.yMax)
+    # The color glyphs themselves are empty, and CoreText (macOS, iOS) takes a glyph's bounds from its own
+    # outline: Skia then has an empty box and draws nothing. So each gets a line there and back between the
+    # corners of its layers' box: real bounds, no area, nothing to see even where color layers are ignored.
+    for name, layer_glyphs in color_layers.items():
+        boxes = [glyf[g] for g, _ in layer_glyphs if glyf[g].numberOfContours]
+        if not boxes:
+            continue
+        x0, y0 = min(b.xMin for b in boxes), min(b.yMin for b in boxes)
+        x1, y1 = max(b.xMax for b in boxes), max(b.yMax for b in boxes)
+        pen = TTGlyphPen(None)
+        pen.moveTo((x0, y0))
+        pen.lineTo((x1, y1))
+        pen.closePath()
+        outline = pen.glyph()
+        outline.recalcBounds(glyf)
+        assert (outline.xMin, outline.yMin, outline.xMax, outline.yMax) == (x0, y0, x1, y1)
+        assert not glyf[name].numberOfContours, f"{name} has an outline of its own"
+        glyf.glyphs[name] = outline
+        hmtx[name] = (hmtx[name][0], x0)
     font["maxp"].numGlyphs = len(order)
     font["COLR"] = buildCOLR(color_layers, version=0)
     font["CPAL"] = buildCPAL([colors])
