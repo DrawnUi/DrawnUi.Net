@@ -5453,6 +5453,9 @@ namespace DrawnUi.Draw
         // frame in which one of the children last rendered: for a control drawing from its cache, the cache recording
         private long _childrenRenderedFrame;
 
+        // the parent left this control out of its latest pass over its children, live or into its cache
+        internal bool WasSkippedByParent => Parent is SkiaControl parent && RenderedFrame < parent._childrenRenderedFrame;
+
         /// <summary>
         /// True when the last canvas frame showed this control: every ancestor drew it in its latest pass over its
         /// children, live or into the cache it is blitted from. False for a control a layout stopped drawing
