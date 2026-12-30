@@ -804,8 +804,6 @@ void main() {
     vec3 dy = abs(zt - z) < abs(z - zb) ? t.xyz / t.w - c : c - b.xyz / b.w;
     vec3 n = normalize(cross(dx, dy));
     if (dot(n, ray) > 0.0) n = -n;
-    // The surface as built, under its normal map.
-    vec3 dui_coat_n = n;
     // The radius on screen, in pixels: the world size of a pixel at this depth.
     vec4 sx = h + hx, sy = h + hy;
     vec2 world_px = vec2(length(sx.xyz / sx.w - c), length(sy.xyz / sy.w - c));

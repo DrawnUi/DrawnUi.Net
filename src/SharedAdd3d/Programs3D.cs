@@ -140,7 +140,8 @@ vec4 dui_eval(sampler2D s, vec2 p) {
             code.Append(Shaders3D.SlotCode(slot, slots[slot], own));
         if (lights)
         {
-            // The library's shadow hook (1 in 2D) reads this surface's shadow maps.
+            // The library's shadow hook (1 in 2D) reads this surface's shadow maps, at the surface: only the program's own
+            // lighting calls it, a slot has its own copy of the library.
             var library = Lights.Sksl.Replace(Lights.ShadowHook,
                 "float lightShadow(int i, float3 position) { return dui_light_shadow(i, normalize(mat3(u_field) * v_nrm)); }");
             code.Append(Shaders3D.LibraryCode(library, own));
