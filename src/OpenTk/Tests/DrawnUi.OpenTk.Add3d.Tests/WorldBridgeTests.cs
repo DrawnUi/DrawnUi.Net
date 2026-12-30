@@ -533,6 +533,59 @@ public class WorldBridgeTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
+    public void Lens_blur_leaves_no_ring_around_a_lamp()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings
+        {
+            StartVisible = false,
+            StartFocused = false,
+            ClientSize = new(64, 64),
+            API = ContextAPI.OpenGL,
+            APIVersion = new Version(3, 3),
+            Profile = ContextProfile.Core,
+        });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+
+        // A lamp in focus before a night far out of focus.
+        int lamp = world.Add(Mesh3D.Sphere(.5f), new(.1f), roughness: .9f);
+        world.SetEmissive(lamp, new(1, .8f, .5f), 40);
+        world.SetLighting(Vector3.UnitZ, new(1), new(.1f), new(.1f), Vector3.Zero, 512, 12);
+        Matrix4x4[] at = [Matrix4x4.Identity];
+        var camera = new Camera3D(new(0, 0, 9), Vector3.Zero, 30, .1f, 100);
+        SKBitmap Draw(bool msaa)
+        {
+            var seen = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(world.Render(128, 128, camera, at, 1, msaa).ReadPixels(seen.Info, seen.GetPixels(), seen.RowBytes, 0, 0));
+            return seen;
+        }
+
+        var rings = new List<string>();
+        foreach (bool hdr in new[] { false, true })
+            foreach (bool msaa in new[] { false, true })
+            {
+                world.SetHdr(hdr);
+                world.SetPostProcessing(null);
+                using var sharp = Draw(msaa);
+                world.SetPostProcessing(new(FocusDistance: 9, FocusRange: .5f, BlurPixels: 6));
+                using var blurred = Draw(msaa);
+
+                // The night next to the lamp stays as dark as without the blur.
+                int most = 0;
+                for (int y = 0; y < 128; y++)
+                    for (int x = 0; x < 128; x++)
+                        if (Enumerable.Range(-1, 3).All(i => Enumerable.Range(-1, 3).All(j => sharp.GetPixel(Math.Clamp(x + i, 0, 127), Math.Clamp(y + j, 0, 127)).Red < 40)))
+                            most = Math.Max(most, blurred.GetPixel(x, y).Red - sharp.GetPixel(x, y).Red);
+                if (most > 8)
+                    rings.Add($"hdr {hdr}, msaa {msaa}: {most} brighter");
+            }
+
+        Assert.Empty(rings);
+    }
+
+    [Fact]
     public void Near_shadow_maps_are_sharper_and_join_the_far_one_without_a_line()
     {
         GLFWProvider.CheckForMainThread = false;
