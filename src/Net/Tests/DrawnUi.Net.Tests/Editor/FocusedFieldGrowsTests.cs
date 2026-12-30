@@ -15,11 +15,11 @@ public class FocusedFieldGrowsTests
 {
     private class CountingGrid : SkiaGrid
     {
-        public int Measured;
+        public int MeasureCount;
 
         public override ScaledSize MeasureLayout(MeasureRequest request, bool force)
         {
-            Measured++;
+            MeasureCount++;
             return base.MeasureLayout(request, force);
         }
     }
@@ -104,10 +104,10 @@ public class FocusedFieldGrowsTests
         Frames(40);
         Assert.True(editor.DrawingRect.Height > height + 10, "the field did not grow");
 
-        var measured = grid.Measured;
+        var measured = grid.MeasureCount;
         Frames(20);
 
-        Assert.Equal(measured, grid.Measured);
+        Assert.Equal(measured, grid.MeasureCount);
         Assert.Equal(59, list.LastVisibleIndex);
     }
 }
