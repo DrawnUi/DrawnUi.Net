@@ -112,6 +112,22 @@ internal static class Lod3D
         return l;
     }
 
+    /// <summary>
+    /// Which level a shadow map draws: the simplest whose error stays within twice <paramref name="bias"/>, the way a
+    /// lit point moves off its surface before the shadow test (<see cref="Caster.Bias"/>). A mesh further off stands out
+    /// of the surface drawn on screen and shadows it. Twice: an error also counts normals and texture coordinates, the
+    /// surface itself moves less (five models at four sizes match a map in full detail; at three times, dark patches show).
+    /// <paramref name="scale"/> turns mesh units into the bias's.
+    /// It does not depend on the camera, so a map kept while only the camera moves stays right.
+    /// </summary>
+    public static int ChooseShadow(Level[] levels, float scale, float bias)
+    {
+        var l = 0;
+        while (l < levels.Length && levels[l].Error * scale <= bias * 2)
+            l++;
+        return l;
+    }
+
     // ponytail: levels held by (scene, object key, node, primitive), never pruned: a few bytes per surface ever drawn.
     [ThreadStatic] static Dictionary<(Scene3D, int, int, int), int> _held;
 
@@ -130,14 +146,17 @@ internal static class Lod3D
 
     /// <summary>
     /// The level a surface draws in a pass (0 = in full), measured with the frame's camera (<paramref name="vp"/>, its
-    /// size in pixels) in every pass; a shadow map takes one level simpler.
+    /// size in pixels). <paramref name="bias"/> &gt; 0: a shadow map's pass, see <see cref="ChooseShadow"/>.
     /// </summary>
-    public static int Of(in RenderItem item, int node, Primitive3D p, int prim, in Matrix4x4 vp, int w, int h, bool shadow)
+    public static int Of(in RenderItem item, int node, Primitive3D p, int prim, in Matrix4x4 vp, int w, int h, float bias)
     {
         var levels = p.Levels;
         if (Off || levels == null || levels.Length == 0 || item.Scene.Nodes[node].Skin >= 0)
             return 0;
         ref readonly var pose = ref item.Pose[node];
+        var scale = Math3D.MaxScale(pose);
+        if (bias > 0)
+            return ChooseShadow(levels, scale, bias);
         // Orthographic cameras have constant clip W, independent of the object's position.
         var clipW = vp.M44;
         if (vp.M14 != 0 || vp.M24 != 0 || vp.M34 != 0)
@@ -145,13 +164,11 @@ internal static class Lod3D
             var c = Math3D.CenterOf(p.Sphere.Center, pose);
             clipW += c.X * vp.M14 + c.Y * vp.M24 + c.Z * vp.M34;
         }
-        var scale = Math3D.MaxScale(pose);
         var perUnit = 0.5f * MathF.Max(w * Math3D.Length3(vp.M11, vp.M21, vp.M31), h * Math3D.Length3(vp.M12, vp.M22, vp.M32)) / MathF.Max(MathF.Abs(clipW), 1e-6f);
         _held ??= new(new SurfaceComparer());
         var key = (item.Scene, item.Key, node, prim);
         var level = Choose(levels, perUnit * scale, _held.TryGetValue(key, out var h0) ? h0 : 0);
-        if (!shadow)
-            _held[key] = level;
-        return shadow ? Math.Min(level + 1, levels.Length) : level;
+        _held[key] = level;
+        return level;
     }
 }

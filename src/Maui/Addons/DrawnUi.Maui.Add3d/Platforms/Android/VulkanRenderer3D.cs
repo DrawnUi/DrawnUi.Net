@@ -3204,7 +3204,7 @@ internal sealed unsafe class VulkanRenderer3D
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
                     continue;
                 var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
-                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
+                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0 ? style.Shadows.Casters[view.Map].Bias : 0);
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
                 // As GL: unskinned opaque surfaces sharing all but place and color, in the frame or a shadow map.

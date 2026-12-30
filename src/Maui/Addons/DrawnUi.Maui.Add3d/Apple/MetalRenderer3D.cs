@@ -1885,7 +1885,7 @@ internal sealed unsafe class MetalRenderer3D
         _postDraws.Clear();
         if (t.Hdr)
             PostPasses(t, _post, style, viewProj, w, h);
-        Record(queue, t, casting, drawMaps, w, h, picking);
+        Record(queue, t, casters, casting, drawMaps, w, h, picking);
         if (picking != null)
             t.Pending = picking;
     }
@@ -2358,7 +2358,7 @@ internal sealed unsafe class MetalRenderer3D
                 if (!kept && !frustum.MayShow(item, i, p, view.Map >= 0))
                     continue;
                 var color = changed.HasColor ? changed.Color : material?.Color ?? new Vector4(0.8f, 0.8f, 0.8f, 1);
-                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0);
+                var level = view.Pick is 1 or 2 || skinned ? 0 : Lod3D.Of(item, i, p, k, _frameVp, _frameW, _frameH, view.Map >= 0 ? style.Shadows.Casters[view.Map].Bias : 0);
                 if (level > 0 && LodOf(gpu, node.Mesh, k, p) == null)
                     level = 0;
                 // Both Auto and Individual can read transforms and colors from the instance stream.
@@ -2584,7 +2584,7 @@ internal sealed unsafe class MetalRenderer3D
     /// Encodes the frame into one command buffer and commits it: the shadow maps to draw, the control's frame, then with
     /// <paramref name="picking"/> a pick's two passes, each copied to the target's buffer.
     /// </summary>
-    void Record(IMTLCommandQueue queue, MtlTarget t, int casting, bool drawMaps, int w, int h, Picking picking)
+    void Record(IMTLCommandQueue queue, MtlTarget t, Caster[] casters, int casting, bool drawMaps, int w, int h, Picking picking)
     {
         // Room past the last bytes for a joints block's whole declared array (it may end shorter).
         var frame = NextFrame(_used + MaxJoints * 64);
@@ -2607,8 +2607,9 @@ internal sealed unsafe class MetalRenderer3D
             {
                 using var maps = cb.CreateRenderCommandEncoder(t.ShadowMaps[k].Pass);
                 maps.SetViewport(new MTLViewport(0, 0, t.ShadowSize, t.ShadowSize, 0, 1));
-                // A shadow map keeps the surfaces' depth a little behind (GL's glPolygonOffset(1.5, 4)).
-                maps.SetDepthBias(4, 1.5f, 0);
+                // A shadow map keeps the surfaces' depth a little behind, the sun's by as much as Vulkan's and GL's maps:
+                // a step of a 32-bit float is 2^-26 where the sun sees the model, of Vulkan's 16 bits 2^-16.
+                maps.SetDepthBias(casters[k].ViewProj.M34 == 0 ? 4096 : 4, 1.5f, 0);
                 DrawAll(maps, frame, k, 0, 1);
                 maps.EndEncoding();
             }
