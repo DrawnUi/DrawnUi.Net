@@ -153,7 +153,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         }
     }
 
-    /// <summary>Where loading <see cref="Source"/> stands; Ready for a model given as bytes or made in code.</summary>
+    /// <summary>Where loading <see cref="Source"/> stands; Ready for a model given as bytes or made in code,
+    /// also when the bytes could not be read: check <see cref="Error"/> for those.</summary>
     public LoadState3D LoadState { get; private set; } = LoadState3D.Ready;
 
     /// <summary>Loading <see cref="Source"/> started (Loading), ended (Ready), or failed (Failed, the reason in <see cref="Error"/>).</summary>

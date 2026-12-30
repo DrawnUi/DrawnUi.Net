@@ -97,7 +97,7 @@ public partial class SkiaModel3D
     /// <summary>
     /// SkSL added to every surface unshaded, as light it gives off (a 2D <see cref="SkiaShaderEffect"/>'s text:
     /// <c>half4 main(float2 fragCoord)</c>, fragCoord = uv * <see cref="ShaderWidth"/>, <see cref="ShaderHeight"/>);
-    /// null = none. OpenGL and WebGL2.
+    /// null = none. OpenGL, WebGL2, Vulkan and Metal.
     /// </summary>
     public string GlowShader { get => Surface.Shaders.Slots[Slot.Glow]; set => Surface.SetSlot(Slot.Glow, value); }
 
