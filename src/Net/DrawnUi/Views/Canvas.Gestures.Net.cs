@@ -30,11 +30,21 @@ public partial class Canvas
     /// </summary>
     private ISkiaGestureListener? _gestureOwner;
 
+    /// <summary>
+    /// The owner already takes the moves of this gesture. A long press or context menu reported on the way goes to its
+    /// own consumer and leaves the drag with the owner.
+    /// </summary>
+    private bool _gestureOwnerPans;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private void AddHadInput(ISkiaGestureListener consumed)
+    private void AddHadInput(ISkiaGestureListener consumed, SkiaGesturesParameters args)
     {
         HadInput.TryAdd(consumed.Uid, consumed);
+        if (_gestureOwner != null && _gestureOwnerPans
+                                  && args.Type is (TouchActionResult.LongPressing or TouchActionResult.ContextMenu))
+            return;
+
         _gestureOwner = consumed;
+        _gestureOwnerPans = args.Type == TouchActionResult.Panning;
     }
 
     /// <inheritdoc/>
@@ -112,7 +122,7 @@ public partial class Canvas
                         if (args.Type != TouchActionResult.Up)
                         {
                             secondPass = false;
-                            AddHadInput(consumed);
+                            AddHadInput(consumed, args);
                             return true;
                         }
                     }
@@ -187,7 +197,7 @@ public partial class Canvas
                         // a mouse move (hover) never takes the gesture: a focused field under the pointer kept every later wheel
                         if (args.Type != TouchActionResult.Up && args.Type != TouchActionResult.Pointer)
                         {
-                            AddHadInput(consumed);
+                            AddHadInput(consumed, args);
                         }
 
                         break;
