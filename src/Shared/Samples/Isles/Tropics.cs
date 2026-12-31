@@ -156,7 +156,6 @@ public sealed partial class IslesPage
     float sampleAt;
     void RecordWake()
     {
-        if(distance<sampleAt){head=0;sampleAt=0;Array.Clear(trailX);}
         while(distance>=sampleAt){
             head=(head+1)%trailX.Length;
             trailX[head]=x;
