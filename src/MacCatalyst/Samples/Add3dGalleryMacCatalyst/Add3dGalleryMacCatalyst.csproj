@@ -23,6 +23,9 @@
         <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Add3d\DrawnUi.MacCatalyst.Add3d.csproj" />
     </ItemGroup>
 
+    <!-- apps on the NuGet package get this file from it -->
+    <Import Project="..\..\..\iOS\DrawnUi.iOS\DrawnUi.iOS.props" />
+
     <!-- startup and window: the files of Add3dGalleryIos -->
     <ItemGroup>
         <Compile Include="..\..\..\iOS\Samples\Add3dGalleryIos\AppDelegate.cs" Link="AppDelegate.cs" />

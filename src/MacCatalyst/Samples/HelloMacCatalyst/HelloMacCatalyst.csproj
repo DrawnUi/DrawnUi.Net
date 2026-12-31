@@ -22,6 +22,9 @@
         <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Game\DrawnUi.MacCatalyst.Game.csproj" />
     </ItemGroup>
 
+    <!-- apps on the NuGet package get this file from it -->
+    <Import Project="..\..\..\iOS\DrawnUi.iOS\DrawnUi.iOS.props" />
+
     <!-- startup and window: the files of HelloIos -->
     <ItemGroup>
         <Compile Include="..\..\..\iOS\Samples\HelloIos\AppDelegate.cs" Link="AppDelegate.cs" />

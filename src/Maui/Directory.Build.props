@@ -2,6 +2,9 @@
 
     <!--For MAUI-->
 
+    <!-- apps on the NuGet package get this file from it -->
+    <Import Project="$(MSBuildThisFileDirectory)..\iOS\DrawnUi.iOS\DrawnUi.iOS.props" />
+
     <PropertyGroup>
         <!-- .NET 9 apps stay on the 1.10.9.x packages, the last ones with net9 targets -->
         <TargetFrameworks>net10.0;net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>

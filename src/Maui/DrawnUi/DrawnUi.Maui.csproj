@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <Target Name="IssueCustomWarning" BeforeTargets="BeforeBuild">
         <Warning Text="------ Building $(TargetFramework) using MAUI $(MauiVersion) ------" />
@@ -160,6 +160,12 @@
         <None Include="../../../nugets/DrawnUi.Maui.targets">
             <Pack>true</Pack>
             <PackagePath>build/DrawnUi.Maui.targets</PackagePath>
+        </None>
+        <!-- iPhone and Mac Catalyst apps keep their PNG files as they are; in both folders, so apps that get DrawnUi.Maui
+             through another package have it too -->
+        <None Include="../../iOS/DrawnUi.iOS/DrawnUi.iOS.props" Link="DrawnUi.Maui.props">
+            <Pack>true</Pack>
+            <PackagePath>build/DrawnUi.Maui.props;buildTransitive/DrawnUi.Maui.props</PackagePath>
         </None>
     </ItemGroup>
 

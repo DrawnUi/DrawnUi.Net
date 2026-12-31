@@ -1,6 +1,6 @@
 <Project>
-    <!-- The iOS SDK rewrites every PNG of the bundle into Apple's own CgBI format, which SkiaSharp does not draw.
-         An app that sets OptimizePNGs itself keeps its value. -->
+    <!-- The iOS and Mac Catalyst SDKs rewrite every PNG of the bundle into Apple's own CgBI format, which SkiaSharp does not draw.
+         An app that sets OptimizePNGs itself keeps its value. Packed by DrawnUi.iOS, DrawnUi.MacCatalyst and DrawnUi.Maui. -->
     <PropertyGroup>
         <OptimizePNGs Condition="'$(OptimizePNGs)' == ''">false</OptimizePNGs>
     </PropertyGroup>
