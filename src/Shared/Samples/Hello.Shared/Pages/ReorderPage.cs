@@ -44,7 +44,6 @@ public class ReorderPage : SkiaLayer, IDragHost
     };
 
     private const float RowGap = 6;
-    private const float StatusHeight = 58;
     /// <summary>How long the released ghost takes to glide into its slot.</summary>
     private const float DropSeconds = 0.14f;
 
@@ -77,37 +76,47 @@ public class ReorderPage : SkiaLayer, IDragHost
 
         Children = new List<SkiaControl>
         {
-            new SkiaStack
+            // the list starts below the texts, however many lines they take
+            new SkiaGrid
             {
-                Spacing = 2,
-                Margin = new Thickness(0, 8, 0, 0),
-                HorizontalOptions = LayoutOptions.Fill,
+                RowSpacing = 0,
+                VerticalOptions = LayoutOptions.Fill,
                 Children = new List<SkiaControl>
                 {
-                    new SkiaLabel($"{Languages.Length} languages in order of preference · drag by the grip, hold at an edge to keep going") { FontSize = 13, TextColor = Colors.LightGray, HorizontalOptions = LayoutOptions.Fill, HorizontalTextAlignment = DrawTextAlignment.Center },
-                    new SkiaLabel("drag a language by its grip, or use the buttons") { FontSize = 12, TextColor = Color.Parse("#6EA8FE"), HorizontalOptions = LayoutOptions.Fill, HorizontalTextAlignment = DrawTextAlignment.Center }.Assign(out _status),
-                },
-            },
+                    new SkiaStack
+                    {
+                        Spacing = 2,
+                        Margin = new Thickness(0, 8, 0, 0),
+                        HorizontalOptions = LayoutOptions.Fill,
+                        Children = new List<SkiaControl>
+                        {
+                            new SkiaLabel($"{Languages.Length} languages in order of preference · drag by the grip, hold at an edge to keep going") { FontSize = 13, TextColor = Colors.LightGray, HorizontalOptions = LayoutOptions.Fill, HorizontalTextAlignment = DrawTextAlignment.Center },
+                            new SkiaLabel("drag a language by its grip, or use the buttons") { FontSize = 12, TextColor = Color.Parse("#6EA8FE"), HorizontalOptions = LayoutOptions.Fill, HorizontalTextAlignment = DrawTextAlignment.Center, MaxLines = 1 }.Assign(out _status),
+                        },
+                    },
 
-            new SkiaScroll
-            {
-                Orientation = ScrollOrientation.Vertical,
-                Margin = new Thickness(0, StatusHeight, 0, 44),
-                HorizontalOptions = LayoutOptions.Fill,
-                VerticalOptions = LayoutOptions.Fill,
-                Content = new SkiaStack
-                {
-                    ItemsSource = _items,
-                    ItemTemplate = new DataTemplate(() => new ReorderCell(this)),
-                    RecyclingTemplate = RecyclingTemplate.Enabled,
-                    MeasureItemsStrategy = MeasuringStrategy.MeasureFirst,
-                    Spacing = RowGap,
-                    Padding = new Thickness(12, 8),
-                    HorizontalOptions = LayoutOptions.Fill,
-                }.Assign(out _rows),
-            }
-            .Assign(out _scroll)
-            .Adapt(me => me.Scrolled += (_, _) => Report("scrolled")),
+                    new SkiaScroll
+                    {
+                        Orientation = ScrollOrientation.Vertical,
+                        Margin = new Thickness(0, 6, 0, 44),
+                        HorizontalOptions = LayoutOptions.Fill,
+                        VerticalOptions = LayoutOptions.Fill,
+                        Content = new SkiaStack
+                        {
+                            ItemsSource = _items,
+                            ItemTemplate = new DataTemplate(() => new ReorderCell(this)),
+                            RecyclingTemplate = RecyclingTemplate.Enabled,
+                            MeasureItemsStrategy = MeasuringStrategy.MeasureFirst,
+                            Spacing = RowGap,
+                            Padding = new Thickness(12, 8),
+                            HorizontalOptions = LayoutOptions.Fill,
+                        }.Assign(out _rows),
+                    }
+                    .Assign(out _scroll)
+                    .Adapt(me => me.Scrolled += (_, _) => Report("scrolled"))
+                    .WithRow(1),
+                },
+            }.WithRowDefinitions("Auto,*"),
 
             // The lifted row lives here, above the scroll that clips the list, and never eats the drag it is showing.
             new SkiaLayer

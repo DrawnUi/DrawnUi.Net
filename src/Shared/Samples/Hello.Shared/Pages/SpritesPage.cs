@@ -98,30 +98,17 @@ public class SpritesPage : SkiaLayer
                             }),
 
                         Card(Title(BoardTitle()).Assign(out _boardTitle),
-                            new SkiaLayer
+                            // the whole board shows on a narrow screen too, drawn at a smaller scale
+                            new RescalingLayout
                             {
-                                WidthRequest = Cols * Tile,
-                                HeightRequest = Rows * Tile,
-                                BackgroundColor = Color.Parse("#1B4332"),
+                                LogicalWidth = Cols * Tile,
+                                MaximumWidthRequest = Cols * Tile,
                                 HorizontalOptions = LayoutOptions.Center,
-                                IsClippedToBounds = true,
-                                Children = Enumerable.Range(0, Cols * Rows).Select(i => (SkiaControl)new SkiaShape
+                                VerticalOptions = LayoutOptions.Start,
+                                Children = new List<SkiaControl>
                                 {
-                                    Type = ShapeType.Rectangle,
-                                    WidthRequest = Tile,
-                                    HeightRequest = Tile,
-                                    BackgroundColor = Color.Parse(((i % Cols) + i / Cols) % 2 == 0 ? "#2D6A4F" : "#40916C"),
-                                    Margin = new Thickness((i % Cols) * Tile, (i / Cols) * Tile, 0, 0),
-                                })
-                                .Concat(new SkiaControl[]
-                                {
-                                    new SkiaSprite { Source = "anims/Trees/Tree1.png", Columns = 8, Rows = 1, FramesPerSecond = 6, Repeat = -1, WidthRequest = Tile, HeightRequest = Tile, Margin = new Thickness(5 * Tile, 0, 0, 0), UseCache = SkiaCacheType.Image },
-                                    new SkiaSprite { Source = "anims/Trees/Tree2.png", Columns = 8, Rows = 1, FramesPerSecond = 5, Repeat = -1, WidthRequest = Tile, HeightRequest = Tile, Margin = new Thickness(7 * Tile, 2 * Tile, 0, 0), UseCache = SkiaCacheType.Image },
-                                    new SkiaSprite { Source = "anims/RedWarrior/Warrior_Idle.png", Columns = 8, Rows = 1, FramesPerSecond = 15, Repeat = -1, WidthRequest = Tile, HeightRequest = Tile, Margin = new Thickness(6 * Tile, 3 * Tile, 0, 0), ScaleX = -1, UseCache = SkiaCacheType.Image, ZIndex = 9 },
-                                    // the player: a code-behind SkiaSpriteSet subclass
-                                    new WarriorSprite("Blue") { WidthRequest = Tile, HeightRequest = Tile, ZIndex = 10, TranslationX = 1 * Tile, TranslationY = 1 * Tile }.Assign(out _player),
-                                })
-                                .ToList(),
+                                    Board(),
+                                },
                             },
                             new SkiaWrap
                             {
@@ -148,6 +135,32 @@ public class SpritesPage : SkiaLayer
         SetFps(15);
         KeyboardManager.KeyDown += OnKeyDown;
     }
+
+    /// <summary>The tile board with its trees, the red warrior and the player.</summary>
+    private SkiaControl Board() => new SkiaLayer
+    {
+        WidthRequest = Cols * Tile,
+        HeightRequest = Rows * Tile,
+        BackgroundColor = Color.Parse("#2D6A4F"),
+        IsClippedToBounds = true,
+        Children = Enumerable.Range(0, Cols * Rows).Select(i => (SkiaControl)new SkiaShape
+        {
+            Type = ShapeType.Rectangle,
+            WidthRequest = Tile,
+            HeightRequest = Tile,
+            BackgroundColor = Color.Parse(((i % Cols) + i / Cols) % 2 == 0 ? "#2D6A4F" : "#40916C"),
+            Margin = new Thickness((i % Cols) * Tile, (i / Cols) * Tile, 0, 0),
+        })
+        .Concat(new SkiaControl[]
+        {
+            new SkiaSprite { Source = "anims/Trees/Tree1.png", Columns = 8, Rows = 1, FramesPerSecond = 6, Repeat = -1, WidthRequest = Tile, HeightRequest = Tile, Margin = new Thickness(5 * Tile, 0, 0, 0), UseCache = SkiaCacheType.Image },
+            new SkiaSprite { Source = "anims/Trees/Tree2.png", Columns = 8, Rows = 1, FramesPerSecond = 5, Repeat = -1, WidthRequest = Tile, HeightRequest = Tile, Margin = new Thickness(7 * Tile, 2 * Tile, 0, 0), UseCache = SkiaCacheType.Image },
+            new SkiaSprite { Source = "anims/RedWarrior/Warrior_Idle.png", Columns = 8, Rows = 1, FramesPerSecond = 15, Repeat = -1, WidthRequest = Tile, HeightRequest = Tile, Margin = new Thickness(6 * Tile, 3 * Tile, 0, 0), ScaleX = -1, UseCache = SkiaCacheType.Image, ZIndex = 9 },
+            // the player: a code-behind SkiaSpriteSet subclass
+            new WarriorSprite("Blue") { WidthRequest = Tile, HeightRequest = Tile, ZIndex = 10, TranslationX = 1 * Tile, TranslationY = 1 * Tile }.Assign(out _player),
+        })
+        .ToList(),
+    };
 
     /// <inheritdoc/>
     public override void OnDisposing()
