@@ -85,4 +85,11 @@
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'DrawnUi.OpenTk.Add3d'">
     <None Condition="'$(Add3DWorldLinuxX64)' != ''" Include="$(Add3DWorldLinuxX64)" Pack="true" PackagePath="runtimes/linux-x64/native/libdrawnui_add3d.so" Visible="false" />
   </ItemGroup>
+  <!-- the text nuget.org shows for every 3D add-on package -->
+  <PropertyGroup>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>

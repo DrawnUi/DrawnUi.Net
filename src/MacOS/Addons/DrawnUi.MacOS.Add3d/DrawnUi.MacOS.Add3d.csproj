@@ -3,7 +3,7 @@
     <PropertyGroup>
         <Title>3D add-on to DrawnUI.NET for macOS</Title>
         <PackageId>DrawnUi.MacOS.Add3d</PackageId>
-        <Description>3D models in a DrawnUI screen of a native macOS (AppKit) app, no MAUI needed: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks.</Description>
+        <Description>3D models in a DrawnUI screen of a native macOS (AppKit) app, no MAUI needed: glTF scenes with skeleton animations, many objects on one game field, shapes made in code, shaded, cartoon or flat looks. Alpha: ready to build with today, names in the API can still change.</Description>
         <PackageTags>mac macos appkit metal drawnui skia skiasharp 3d gltf glb game</PackageTags>
         <TargetFrameworks>net10.0-macos;net11.0-macos</TargetFrameworks>
         <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>

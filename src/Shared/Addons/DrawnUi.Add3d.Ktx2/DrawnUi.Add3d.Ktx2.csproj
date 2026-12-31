@@ -5,7 +5,7 @@
     <PropertyGroup>
         <Title>KTX2 pictures for the DrawnUI 3D add-on</Title>
         <PackageId>DrawnUi.Add3d.Ktx2</PackageId>
-        <Description>Add this package to open glTF models with KTX2 / Basis Universal pictures (KHR_texture_basisu) in the DrawnUI 3D add-on, on every platform: MAUI, WPF, OpenTK, Blazor and WebAssembly. No code to write. Use the same version as your DrawnUi Add3d package.</Description>
+        <Description>Add this package to open glTF models with KTX2 / Basis Universal pictures (KHR_texture_basisu) in the DrawnUI 3D add-on, on every platform: MAUI, WPF, OpenTK, Blazor and WebAssembly. No code to write. Use the same version as your DrawnUi Add3d package. Alpha: ready to build with today, names in the API can still change.</Description>
         <PackageTags>drawnui skia skiasharp 3d gltf glb ktx2 basis texture</PackageTags>
         <TargetFramework>netstandard2.0</TargetFramework>
         <Packable>true</Packable>
@@ -16,10 +16,12 @@
         <NoWarn>$(NoWarn);NU5127;NU5128</NoWarn>
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackKtx2Natives</TargetsForTfmSpecificContentInPackage>
         <PackageIcon>add3d-icon128.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>
 
     <ItemGroup>
         <None Include="..\..\..\..\add3d-icon128.png" Pack="true" PackagePath="\" Visible="false" />
+        <None Include="..\..\..\SharedAdd3d\README.md" Pack="true" PackagePath="\" Visible="false" />
         <None Include="_._" Pack="true" PackagePath="lib/netstandard2.0/" />
         <None Include="buildTransitive\DrawnUi.Add3d.Ktx2.props" Pack="true" PackagePath="buildTransitive/" />
         <None Include="buildTransitive\DrawnUi.Add3d.Ktx2.targets" Pack="true" PackagePath="buildTransitive/" />
