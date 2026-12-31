@@ -129,6 +129,8 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * WPF XAML: data templates, styles, triggers and dynamic resources work on drawn controls, and bindings use the mode each property declares
   * Symbols and color emoji on every platform: add `fonts.AddSymbols()` and `fonts.AddEmojis()` in ConfigureFonts, then set `FontFamilyFallback = "FontSymbols, FontEmoji"` on a label
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
+  * A long press belongs to a finger that rests: once a finger has moved 16 points, it only scrolls or drags. Works the same on phones and in browser
+  * Hold a row for a moment, then drag it: the drag stays with that row
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
   * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
   * Lists with rows of different heights reach their last row, also when a row changes its size on screen, and a list pulled past its edge springs back
@@ -149,6 +151,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
   * Windows: MAUI and WinUI 3 apps build and start with the .NET 10 SDK as well as with the .NET 11 SDK
+  * Mac Catalyst: MAUI apps open centered, at the size you set with `DesktopWindow`, fixed size included
   * iPhone and Mac Catalyst: PNG files of your app go into .NET 11 Release builds unchanged, ready for SkiaSharp. Set `OptimizePNGs` in your project to choose yourself
   * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). If a pure WebAssembly project lists `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` itself, remove both lines
   * Upgrading MAUI apps on .NET 10: use MAUI 10.0.110 or later
