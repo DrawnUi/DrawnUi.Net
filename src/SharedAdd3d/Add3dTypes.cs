@@ -1091,7 +1091,10 @@ internal sealed class Shadows3D
             var d = Unit(direction, -Vector3.UnitZ);
             var distance = (center - position).Length();
             var far = range > 0 ? range : distance + radius * 8;
-            var near = MathF.Max(far * 0.002f, radius * 0.01f);
+            // Most of a map's depth steps lie close to its near end: as far out as is safe, they fall on the model. Not up
+            // to the model itself: these are its bounds at rest, animated and moved parts reach out of them.
+            var gap = Vector3.Dot(center - position, d) - radius;
+            var near = Math.Clamp(MathF.Max(radius * 0.01f, gap * 0.25f), far * 0.002f, far * 0.1f);
             var fov = Math3D.Radians(Math.Clamp(outer * 2 + 4, 10, 160));
             var view = Matrix4x4.CreateLookAt(position, position + d, Up(d));
             return new Caster { Light = light, ViewProj = view * Math3D.PerspectiveGl(fov, 1, near, far), Bias = Bias(2 * MathF.Max(distance, radius) * MathF.Tan(fov * 0.5f)) };
