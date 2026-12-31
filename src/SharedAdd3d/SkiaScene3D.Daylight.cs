@@ -205,7 +205,7 @@ public partial class SkiaScene3D
     /// <summary>Lit by the canvas's lights (<see cref="DrawnUi.Views.DrawnView.SetLights"/>) instead of <see cref="Lights"/>.</summary>
     public bool UseAppLights { get => _surface?.UseAppLights ?? false; set => Surface.SetUseAppLights(value); }
 
-    /// <summary>The objects shadow each other and the ground, from the look's light or the first sun and spot. OpenGL and WebGL2.</summary>
+    /// <summary>The objects shadow each other and the ground, from the look's light or the first sun and spot. OpenGL, WebGL2, Vulkan and Metal.</summary>
     public bool Shadows { get => _surface?.Shadows.On ?? false; set { Surface.Shadows.On = value; Update(); } }
 
     /// <summary>The ground under the objects showing only their shadows, this dark (0.35 by default, 0 = none).</summary>
@@ -251,10 +251,10 @@ public partial class SkiaScene3D
     /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
 
-    /// <summary>Ordered SkSL passes on desktop GL, WebGL2 and Metal. Set null to disable.</summary>
+    /// <summary>Ordered SkSL passes on OpenGL, WebGL2, Vulkan and Metal. Set null to disable.</summary>
     public PostChain3D PostChain { get => _surface?.PostChain; set { Surface.PostChain = value; Update(); } }
 
-    /// <summary>Depth-based focus on desktop GL, WebGL2 and Metal.</summary>
+    /// <summary>Depth-based focus on OpenGL, WebGL2, Vulkan and Metal.</summary>
     public DepthOfField? DepthOfField { get => _surface?.DepthOfField; set { Surface.DepthOfField = value; Update(); } }
 
     /// <summary>

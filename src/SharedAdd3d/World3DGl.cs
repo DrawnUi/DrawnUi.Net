@@ -1095,7 +1095,7 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     /// <summary>Keeps light above white until the end of the frame: bloom, lens blur and exposure then tell a lamp from a
     /// white wall. Without them the picture stays the same. Off by default. Set it in Build, before the shaders warm up,
-    /// and switch it at run time with DisabledFeatures. Drawn with OpenGL and WebGL2; elsewhere the world draws without it.</summary>
+    /// and switch it at run time with DisabledFeatures. Drawn on computers and in the browser; phones and tablets draw the world without it.</summary>
     public void SetHdr(bool on)
     {
         Check();
@@ -1110,7 +1110,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// <summary>One or two sharper shadow maps near the camera: the width of each in world units, 0 = none (default).
     /// They follow the camera inside the shadow map of SetLighting, share its resolution and blend into it without a
     /// line. About a quarter of the next one each: 12 and 50 in a map of 200. Set them in Build, before the shaders warm
-    /// up. Drawn with OpenGL and WebGL2; elsewhere the one map of SetLighting stays.</summary>
+    /// up. Drawn on computers and in the browser; on phones and tablets the one map of SetLighting stays.</summary>
     public void SetNearShadows(float near, float middle = 0)
     {
         Check();
