@@ -248,13 +248,14 @@ public class ShapesPage : SkiaLayer
                                 Type = ShapeType.Rectangle,
                                 CornerRadius = 12,
                                 ClipBackgroundColor = true,
+                                BackgroundColor = Colors.White, // the shape that casts the shadow, clipped away itself
                                 StrokeColor = Colors.White,
                                 StrokeWidth = 2,
                                 WidthRequest = 100,
                                 HeightRequest = 60,
                                 Shadows = new List<SkiaShadow>
                                 {
-                                    new() { X = 0, Y = 5, Blur = 5, Opacity = 0.7, Color = Colors.Black },
+                                    new() { X = 0, Y = 5, Blur = 5, Opacity = 0.7, Color = Colors.Black, ShadowOnly = true },
                                 },
                             }.Center()),
                         }),
