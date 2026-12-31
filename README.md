@@ -141,6 +141,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
   * Shader effects give GPU memory of their pictures back as soon as their control goes away
   * Path shapes fill their box with any SVG path data, and Bevel and Emboss follow path outline
+  * Path shapes with a stroke fill their box exactly, with the stroke inside, as rectangles do
   * .NET 10 desktop, mobile and Blazor Server apps draw with SkiaSharp 4.159, same as on .NET 11
   * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
@@ -148,6 +149,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). If a pure WebAssembly project lists `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` itself, remove both lines
   * Upgrading MAUI apps on .NET 10: use MAUI 10.0.110 or later
   * Upgrading code that draws its own meshes: SkiaSharp 4.159 has `SKMesh` types too, so name DrawnUI's with [aliases](https://drawnui.net/articles/maui/net11.html#skiasharps-own-mesh-types)
+  * Upgrading stroked path icons: a `SkiaShape` with `Type="Path"` and a `StrokeWidth` now fills its box, so icons can look slightly larger or smaller. Adjust `WidthRequest` / `HeightRequest` where you tuned them by eye
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
 ### 1.11.0.14
