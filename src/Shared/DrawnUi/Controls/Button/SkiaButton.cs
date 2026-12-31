@@ -108,7 +108,8 @@ public partial class SkiaButton : SkiaLayout, ISkiaGestureListener
         SetDefaultMinimumContentSize(100, 41);
 
         // Flat DrawnUI look: accent fill unless the app set its own background.
-        if (!backgroundColorChanged && this.InitialBackground == null)
+        // MAUI's own default brush is an empty one, never null.
+        if (!backgroundColorChanged && (this.InitialBackground is null or SolidColorBrush { Color: null }))
             this.UseBackGroundColor = DefaultAccentColor;
 
         var frame = new SkiaShape
