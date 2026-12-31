@@ -22,14 +22,18 @@
         <TargetFrameworks>$([MSBuild]::Unescape($([System.Text.RegularExpressions.Regex]::Replace('$(TargetFrameworks)', 'net9\.0[^;]*;?', ''))))</TargetFrameworks>
     </PropertyGroup>
 
-    <!-- SkiaSharp line per .NET version: .NET 11 needs SkiaSharp 4.159 (its browser build links only with it), which also brings Skia's own SKMesh -->
+    <!-- One SkiaSharp for every .NET version. MAUI apps need MAUI 10.0.110 with it (src/Maui/Directory.Build.props) -->
     <PropertyGroup>
+        <DrawnUiSkiaSharpVersion>4.159.0</DrawnUiSkiaSharpVersion>
+        <DrawnUiHarfBuzzSharpVersion>15.0.0.100</DrawnUiHarfBuzzSharpVersion>
+    </PropertyGroup>
+    <!-- .NET 10 in the browser stays on 4.148: with 4.159 ahead-of-time compilation works only with SkiaSharp interpreted
+         (see buildTransitive in DrawnUi.Web and DrawnUi.Blazor.Wasm), which is slower -->
+    <PropertyGroup Condition="!$(TargetFramework.StartsWith('net11.0')) And '$(MSBuildProjectName)' != 'DrawnUi.Blazor.Server' And ($(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/Blazor/')) Or $(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/Wasm/')))">
         <DrawnUiSkiaSharpVersion>4.148.0</DrawnUiSkiaSharpVersion>
         <DrawnUiHarfBuzzSharpVersion>14.2.0</DrawnUiHarfBuzzSharpVersion>
     </PropertyGroup>
     <PropertyGroup Condition="$(TargetFramework.StartsWith('net11.0'))">
-        <DrawnUiSkiaSharpVersion>4.159.0</DrawnUiSkiaSharpVersion>
-        <DrawnUiHarfBuzzSharpVersion>15.0.0.100</DrawnUiHarfBuzzSharpVersion>
         <!-- DrawnUi.Draw.Meshes draws through Skia's own SkMesh on GPU canvases -->
         <DefineConstants>$(DefineConstants);SKIASHARP_MESH</DefineConstants>
     </PropertyGroup>

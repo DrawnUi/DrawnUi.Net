@@ -8,7 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../DrawnUi/DrawnUi.Net.csproj" />
-    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.148.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.159.0" />
     <Compile Include="../../../SharedAdd3d/World3DChecks.cs" />
     <Compile Include="../../../SharedAdd3d/World3DGl.cs" />
     <Compile Include="../../../SharedAdd3d/Add3dTypes.cs" />
