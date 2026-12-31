@@ -24,7 +24,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DrawnUi.WinUI" Version="1.11.0.15-rc.5" />
+        <PackageReference Include="DrawnUi.WinUI" Version="1.11.0.15" />
     </ItemGroup>
 
     <!-- files the drawn UI reads, copied next to the exe and addressed by bare file name ("drawnui.svg") -->

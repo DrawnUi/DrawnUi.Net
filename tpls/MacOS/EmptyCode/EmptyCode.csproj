@@ -28,7 +28,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="DrawnUi.MacOS" Version="1.11.0.15-rc.5" />
+        <PackageReference Include="DrawnUi.MacOS" Version="1.11.0.15" />
     </ItemGroup>
 
     <!-- .NET for macOS already includes everything under Resources: Update puts these files at the top of the app bundle,

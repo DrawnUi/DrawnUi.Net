@@ -16,7 +16,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DrawnUi.iOS" Version="1.11.0.15-rc.5" />
+        <PackageReference Include="DrawnUi.iOS" Version="1.11.0.15" />
     </ItemGroup>
 
     <!-- .NET for iOS already includes everything under Resources: Update puts these files at the top of the app bundle,
