@@ -925,6 +925,24 @@ public class SkiaShaderEffect : SkiaEffect, IPostRendererEffect, IComparable, IC
 
     // ─── Disposal ───────────────────────────────────────────────────────────
 
+    /// <summary>
+    /// The engine keeps the last picture it read, a GPU texture on a GPU canvas. It goes with the control: released on
+    /// the drawing thread, never by the garbage collector, whose thread must not touch the GPU context.
+    /// </summary>
+    public override void Dettach()
+    {
+        var texture = Engine?.TakeTextureShader();
+        if (texture != null)
+        {
+            if (Parent?.Superview is DrawnView view)
+                view.DisposeObject(texture);
+            else
+                texture.Dispose(); // drawn by hand, without a canvas: the caller is on the drawing thread
+        }
+
+        base.Dettach();
+    }
+
     protected override void OnDisposing()
     {
         Engine?.Dispose();
