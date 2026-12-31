@@ -1517,9 +1517,7 @@ public partial class SkiaScroll
         // a big list keeps a slice of its source resident: the content ends with the slice's last item
         if (Content is SkiaLayout { ItemsWindow.CanSlideForward: true } big)
         {
-            ScrollToIndex(big.ItemsWindow.Source.Count - 1, maxTimeSecs > 0, RelativePositionType.End);
-            if (OrderedScrollToIndex.IsSet)
-                OrderedScrollToIndex.ToContentEnd = true;
+            ScrollToContentEnd(big.ItemsWindow.Source.Count - 1, maxTimeSecs);
             return;
         }
 
@@ -1528,6 +1526,14 @@ public partial class SkiaScroll
             layout.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible)
         {
             ScrollToEstimatedBottom(maxTimeSecs);
+            return;
+        }
+
+        // rows still being measured: the content ends lower than its size says now
+        if (Content is SkiaLayout { IsTemplated: true, EffectiveItemsSource: { } items } rows
+            && rows.LastMeasuredIndexLocal < items.Count - 1)
+        {
+            ScrollToContentEnd(rows.ItemsSource.Count - 1, maxTimeSecs);
             return;
         }
 
@@ -1544,6 +1550,14 @@ public partial class SkiaScroll
         {
             ScrollTo(_scrollMinX, _scrollMinY, maxTimeSecs, true);
         }
+    }
+
+    void ScrollToContentEnd(int lastIndex, float maxTimeSecs)
+    {
+        ScrollToIndex(lastIndex, maxTimeSecs > 0, RelativePositionType.End);
+
+        if (OrderedScrollToIndex.IsSet)
+            OrderedScrollToIndex.ToContentEnd = true;
     }
 
     /// <summary>
