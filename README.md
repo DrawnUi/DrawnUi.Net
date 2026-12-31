@@ -100,6 +100,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in MAUI XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
@@ -108,6 +109,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaCarousel follows slow drags, shows slides added while it is on screen, and turns with the arrow keys
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * Web (Blazor and pure WebAssembly): touch input stays exact when iPhone Safari takes a finger for its own page swipe
   * WPF: bindings use the mode each property declares, and Tab moves between native and drawn controls
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
