@@ -140,7 +140,10 @@ public sealed partial class WatchPage : SkiaLayer
         scene.Lights=[Light.Spot(new Vector3(-slide+(wide?.4f:0),0,0)+lamp,-lamp,Color.FromRgb(255,247,234),1.7f,0,8,17)];
         // Contact shade reaches 0.09 of a case radius; the setting counts in parts of the control's diagonal.
         scene.AmbientOcclusion=new AmbientOcclusion(.09f/Sqrt((float)(scene.Width*scene.Width+scene.Height*scene.Height)+1),1.3f);
-        scene.Environment=new Environment3D(studio,.85f,25+Sin(t*.38f)*32);
+        // The studio light swings slowly; with the parts apart it turns to where they catch it best.
+        float light=25+Sin(t*.38f)*32;
+        float opened=Atan2(Sin(yaw)*distance-(wide?.4f:0),Cos(yaw)*distance+.72f)*180/PI-49+5.6f*Sin(t*.71f);
+        scene.Environment=new Environment3D(studio,.85f,light+e*(opened-light));
         if(scan)scene.SetShaderUniform("uSweep",1.36f*Sin(t*.83f));
         if(inspection>=0){
             var (obj,node,_,_)=Parts[inspection];
