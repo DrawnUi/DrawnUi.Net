@@ -19,8 +19,8 @@ items:
   type: Class
   source:
     id: PopupWindowOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
-    startLine: 261
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 270
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -57,8 +57,8 @@ items:
   type: Property
   source:
     id: Size
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
-    startLine: 264
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 273
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -84,8 +84,8 @@ items:
   type: Property
   source:
     id: CloseOnPointerLeave
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
-    startLine: 267
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 276
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -111,8 +111,8 @@ items:
   type: Property
   source:
     id: OnCanvas
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
-    startLine: 270
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 279
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -138,8 +138,8 @@ items:
   type: Property
   source:
     id: Cpu
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
-    startLine: 273
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 282
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -165,8 +165,8 @@ items:
   type: Property
   source:
     id: Passive
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
-    startLine: 279
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 288
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views

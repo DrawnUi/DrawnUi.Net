@@ -23,6 +23,7 @@ items:
   - DrawnUi.Controls.AnimatedFramesRenderer.InitializeAnimator
   - DrawnUi.Controls.AnimatedFramesRenderer.IsPlaying
   - DrawnUi.Controls.AnimatedFramesRenderer.IsStandalone
+  - DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
   - DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorInitializing
   - DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorSeeking(System.Double)
   - DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorStarting
@@ -57,7 +58,7 @@ items:
   type: Class
   source:
     id: AnimatedFramesRenderer
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -141,6 +142,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -574,6 +576,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1053,6 +1057,8 @@ items:
   - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Controls.AnimatedFramesRenderer})
   - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.AnimatedFramesRenderer,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.AnimatedFramesRenderer})
+  - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer},System.Int32)
   - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1124,7 +1130,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1149,7 +1155,7 @@ items:
   type: Field
   source:
     id: WasPlayingBeforeVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1172,7 +1178,7 @@ items:
   type: Field
   source:
     id: WasStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1195,7 +1201,7 @@ items:
   type: Property
   source:
     id: Animator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1220,7 +1226,7 @@ items:
   type: Property
   source:
     id: PlayWhenAvailable
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1245,7 +1251,7 @@ items:
   type: Property
   source:
     id: CanPlay
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1270,7 +1276,7 @@ items:
   type: Property
   source:
     id: IsPlaying
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1297,7 +1303,7 @@ items:
   type: Property
   source:
     id: IsStandalone
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -1322,7 +1328,7 @@ items:
   type: Method
   source:
     id: PlayWhenAvailableIfNeeded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -1344,7 +1350,7 @@ items:
   type: Method
   source:
     id: OnVisibilityChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1376,7 +1382,7 @@ items:
   type: Method
   source:
     id: GetSourceType
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1406,7 +1412,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -1440,7 +1446,7 @@ items:
   type: Method
   source:
     id: RenderFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -1465,12 +1471,12 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: DrawingRect size changed
+  summary: Called when the drawn size has changed.
   example: []
   syntax:
     content: protected override void OnLayoutChanged()
@@ -1490,7 +1496,7 @@ items:
   type: Method
   source:
     id: PlayIfNeeded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 135
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1518,7 @@ items:
   type: Method
   source:
     id: GetAnimatorParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 164
   assemblies:
   - DrawnUi.Maui
@@ -1536,7 +1542,7 @@ items:
   type: Method
   source:
     id: InitializeAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -1558,8 +1564,8 @@ items:
   type: Method
   source:
     id: OnAnimatorInitializing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 207
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 209
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1580,8 +1586,8 @@ items:
   type: Method
   source:
     id: OnAnimatorUpdated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 215
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 217
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1611,8 +1617,8 @@ items:
   type: Method
   source:
     id: CheckCanStartAnimator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 219
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 221
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1635,8 +1641,8 @@ items:
   type: Method
   source:
     id: OnAnimatorStarting
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 224
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 226
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1657,8 +1663,8 @@ items:
   type: Method
   source:
     id: OnAnimatorSeeking
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 228
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 230
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1685,8 +1691,8 @@ items:
   type: Method
   source:
     id: Seek
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 235
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 237
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1715,8 +1721,8 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 240
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 242
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1743,8 +1749,8 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 267
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 270
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1752,6 +1758,33 @@ items:
     content: public virtual void Stop()
     content.vb: Public Overridable Sub [Stop]()
   overload: DrawnUi.Controls.AnimatedFramesRenderer.Stop*
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+  commentId: P:DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+  id: IsStopping
+  parent: DrawnUi.Controls.AnimatedFramesRenderer
+  langs:
+  - csharp
+  - vb
+  name: IsStopping
+  nameWithType: AnimatedFramesRenderer.IsStopping
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+  type: Property
+  source:
+    id: IsStopping
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 294
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: 'Inside <xref href="DrawnUi.Controls.AnimatedFramesRenderer.Stop" data-throw-if-not-resolved="false"></xref>: <xref href="DrawnUi.Controls.AnimatedFramesRenderer.OnFinished" data-throw-if-not-resolved="false"></xref> was not reached by playing to the end.'
+  example: []
+  syntax:
+    content: protected bool IsStopping { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Protected Property IsStopping As Boolean
+  overload: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping*
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt(System.Single)
   commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt(System.Single)
   id: GetFrameAt(System.Single)
@@ -1765,8 +1798,8 @@ items:
   type: Method
   source:
     id: GetFrameAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 287
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 301
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1798,8 +1831,8 @@ items:
   type: Method
   source:
     id: OnFinished
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 292
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 306
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1820,8 +1853,8 @@ items:
   type: Method
   source:
     id: OnStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 297
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 311
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1842,12 +1875,12 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 302
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 316
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Base performs some cleanup actions with Superview
+  summary: Called when the control is disposed. An override must call the base.
   example: []
   syntax:
     content: public override void OnDisposing()
@@ -1867,8 +1900,8 @@ items:
   type: Method
   source:
     id: ApplySpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 314
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 328
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1889,8 +1922,8 @@ items:
   type: Method
   source:
     id: GetPlaybackDurationMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 323
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 337
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1926,8 +1959,8 @@ items:
   type: Method
   source:
     id: ApplyDefaultFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 328
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1948,8 +1981,8 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 339
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 353
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1976,8 +2009,8 @@ items:
   type: Event
   source:
     id: Finished
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 352
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 366
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2001,8 +2034,8 @@ items:
   type: Event
   source:
     id: Started
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 354
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 368
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2024,8 +2057,8 @@ items:
   type: Field
   source:
     id: DefaultFrameProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 360
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 374
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2047,8 +2080,8 @@ items:
   type: Property
   source:
     id: DefaultFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 374
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 388
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2074,8 +2107,8 @@ items:
   type: Field
   source:
     id: SpeedRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 380
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 394
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2097,8 +2130,8 @@ items:
   type: Property
   source:
     id: SpeedRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 394
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 408
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2124,8 +2157,8 @@ items:
   type: Field
   source:
     id: RepeatProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 400
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 414
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2147,8 +2180,8 @@ items:
   type: Property
   source:
     id: Repeat
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 420
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 434
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2174,8 +2207,8 @@ items:
   type: Field
   source:
     id: AutoPlayProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 426
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 440
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2197,8 +2230,8 @@ items:
   type: Property
   source:
     id: AutoPlay
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
-    startLine: 434
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\AnimatedFramesRenderer.cs
+    startLine: 448
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3232,6 +3265,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -11811,6 +11863,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -26574,6 +26676,194 @@ references:
     href: DrawnUi.Controls.AnimatedFramesRenderer.html
   - name: )
   - name: )
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<AnimatedFramesRenderer>(AnimatedFramesRenderer, int, Action<AnimatedFramesRenderer, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<AnimatedFramesRenderer>(AnimatedFramesRenderer, int, Action<AnimatedFramesRenderer, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.AnimatedFramesRenderer>(DrawnUi.Controls.AnimatedFramesRenderer, int, System.Action<DrawnUi.Controls.AnimatedFramesRenderer, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of AnimatedFramesRenderer)(AnimatedFramesRenderer, Integer, Action(Of AnimatedFramesRenderer, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.AnimatedFramesRenderer)(DrawnUi.Controls.AnimatedFramesRenderer, Integer, System.Action(Of DrawnUi.Controls.AnimatedFramesRenderer, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of AnimatedFramesRenderer)(AnimatedFramesRenderer, Integer, Action(Of AnimatedFramesRenderer, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.AnimatedFramesRenderer,System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.AnimatedFramesRenderer,System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<AnimatedFramesRenderer>(AnimatedFramesRenderer, int, Action<AnimatedFramesRenderer>, int)
+  nameWithType: FluentExtensions.OnTapped<AnimatedFramesRenderer>(AnimatedFramesRenderer, int, Action<AnimatedFramesRenderer>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.AnimatedFramesRenderer>(DrawnUi.Controls.AnimatedFramesRenderer, int, System.Action<DrawnUi.Controls.AnimatedFramesRenderer>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of AnimatedFramesRenderer)(AnimatedFramesRenderer, Integer, Action(Of AnimatedFramesRenderer), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.AnimatedFramesRenderer)(DrawnUi.Controls.AnimatedFramesRenderer, Integer, System.Action(Of DrawnUi.Controls.AnimatedFramesRenderer), Integer)
+  name.vb: OnTapped(Of AnimatedFramesRenderer)(AnimatedFramesRenderer, Integer, Action(Of AnimatedFramesRenderer), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.AnimatedFramesRenderer,System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.AnimatedFramesRenderer,System.Int32,System.Action{DrawnUi.Controls.AnimatedFramesRenderer},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer
+    name: AnimatedFramesRenderer
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -34372,6 +34662,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -37617,6 +38069,57 @@ references:
   name: Stop
   nameWithType: AnimatedFramesRenderer.Stop
   fullName: DrawnUi.Controls.AnimatedFramesRenderer.Stop
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.Stop
+  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.Stop
+  parent: DrawnUi.Controls.AnimatedFramesRenderer
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Stop
+  name: Stop()
+  nameWithType: AnimatedFramesRenderer.Stop()
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.Stop()
+  spec.csharp:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.Stop
+    name: Stop
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Stop
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.Stop
+    name: Stop
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Stop
+  - name: (
+  - name: )
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+  parent: DrawnUi.Controls.AnimatedFramesRenderer
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
+  name: OnFinished()
+  nameWithType: AnimatedFramesRenderer.OnFinished()
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished()
+  spec.csharp:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+    name: OnFinished
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+    name: OnFinished
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
+  - name: (
+  - name: )
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping*
+  commentId: Overload:DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_IsStopping
+  name: IsStopping
+  nameWithType: AnimatedFramesRenderer.IsStopping
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+- uid: DrawnUi.Controls.AnimatedFramesRenderer
+  commentId: T:DrawnUi.Controls.AnimatedFramesRenderer
+  parent: DrawnUi.Controls
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html
+  name: AnimatedFramesRenderer
+  nameWithType: AnimatedFramesRenderer
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt*
   commentId: Overload:DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt
   href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_GetFrameAt_System_Single_
@@ -37690,13 +38193,6 @@ references:
   name: GetPlaybackDurationMs
   nameWithType: AnimatedFramesRenderer.GetPlaybackDurationMs
   fullName: DrawnUi.Controls.AnimatedFramesRenderer.GetPlaybackDurationMs
-- uid: DrawnUi.Controls.AnimatedFramesRenderer
-  commentId: T:DrawnUi.Controls.AnimatedFramesRenderer
-  parent: DrawnUi.Controls
-  href: DrawnUi.Controls.AnimatedFramesRenderer.html
-  name: AnimatedFramesRenderer
-  nameWithType: AnimatedFramesRenderer
-  fullName: DrawnUi.Controls.AnimatedFramesRenderer
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.ApplyDefaultFrame*
   commentId: Overload:DrawnUi.Controls.AnimatedFramesRenderer.ApplyDefaultFrame
   href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_ApplyDefaultFrame

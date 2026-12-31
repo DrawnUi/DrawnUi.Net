@@ -173,6 +173,8 @@ col += half3((g - 0.5) * 0.035);
 - **Keep an image cache on the shaded control.** With an `Image` / `GPU` cache the effect reads that cache as its input; without one (or with `Operations`, which stores no image) it snapshots the canvas every frame (`Canvas.Flush()` + snapshot). Removing the cache makes the control much more expensive.
 - **An effect drawn while an `Image` cache is made runs on the CPU** (raster surface, drawing thread): a heavy shader costs tens of ms per tile, a stutter in a scrolling list. Give such controls a GPU cache, or bake the result off the UI thread.
 - **Content that changes far slower than the frame rate gets no live effect**: render the shaded result once per change into an `SKImage` and show it in a plain cached `SkiaImage`.
+- **Timing on a phone: finish every draw.** Phone GPUs drop a draw that the next one covers completely, so a loop of full-size draws measures only the last one. Call `context.Flush(true, true)` after each draw, and alternate the versions you compare within one run.
+- **A wide or many-tap blur goes into a small copy**: draw the picture at a quarter of its size with linear sampling, blur there, then mix the result in at full size in one cheap pass that keeps the original where the two differ a lot (edges). On a mid-range Android phone (1080x1920) this took a skin-smoothing effect from about 9 ms to 3.5 ms. Masks that vary slowly belong in the small copy too, in its alpha.
 - **Count texture reads**: `iImage1.eval` is the main cost of most picture effects. When comparing two versions on a desktop, render both alternately several times; a single run is noisy, and desktop CPU timings never stand in for the cost on a phone GPU: measure on the device.
 - **Leave early where the effect draws nothing.** Lights, spots and overlays often cover a small part of the frame: test the distance (or the row) first and return the color unchanged beyond the reach of the falloff. Measured on a mid-range Android phone at 1080x1440: a string of lights along the top went from 18.3 to 4.9 ms, ten scattered spots from 14.4 to 6.3 ms, with the same picture. Put the limit where the falloff is below 1/1000, so no edge shows.
 - **Write fixed kernels out.** A loop that computes its sample offsets costs time in every pixel: precompute the offsets as constants and list the reads (13 reads: 11.8 to 10.3 ms, same picture).
@@ -237,7 +239,7 @@ warmup.Dispose();
 A single-file console compiles and renders a shader with SkiaSharp in seconds:
 
 ```csharp
-#:package SkiaSharp@4.148.0
+#:package SkiaSharp@4.159.0
 using SkiaSharp;
 var effect = SKRuntimeEffect.CreateShader(File.ReadAllText(args[0]), out var error)
              ?? throw new Exception(error);   // the error names the line

@@ -21,8 +21,8 @@ items:
   type: Class
   source:
     id: Add3dSettings
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 284
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 283
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -54,8 +54,8 @@ items:
   type: Field
   source:
     id: LogEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 290
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 289
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -82,8 +82,8 @@ items:
   type: Property
   source:
     id: Shadows
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 302
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 301
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -112,8 +112,8 @@ items:
   type: Property
   source:
     id: RenderScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 331
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 330
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -144,8 +144,8 @@ items:
   type: Property
   source:
     id: Antialias
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 362
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 361
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -176,8 +176,8 @@ items:
   type: Property
   source:
     id: HdrAntialias
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 391
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 390
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -208,8 +208,8 @@ items:
   type: Method
   source:
     id: SnapShadowSamples
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 410
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 409
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -240,8 +240,8 @@ items:
   type: Property
   source:
     id: ShadowSamples
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 424
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 423
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d

@@ -11,6 +11,8 @@ items:
   - DrawnUi.Draw.AddGestures.CommandDelayMs
   - DrawnUi.Draw.AddGestures.CommandLongPressingParameterProperty
   - DrawnUi.Draw.AddGestures.CommandLongPressingProperty
+  - DrawnUi.Draw.AddGestures.CommandMultiTappedParameterProperty
+  - DrawnUi.Draw.AddGestures.CommandMultiTappedProperty
   - DrawnUi.Draw.AddGestures.CommandPressedProperty
   - DrawnUi.Draw.AddGestures.CommandTappedParameterProperty
   - DrawnUi.Draw.AddGestures.CommandTappedProperty
@@ -18,23 +20,33 @@ items:
   - DrawnUi.Draw.AddGestures.GetAnimationTapped(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetCommandLongPressing(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetCommandLongPressingParameter(Microsoft.Maui.Controls.BindableObject)
+  - DrawnUi.Draw.AddGestures.GetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject)
+  - DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetCommandPressed(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetCommandTapped(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetCommandTappedParameter(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetLockPanning(Microsoft.Maui.Controls.BindableObject)
+  - DrawnUi.Draw.AddGestures.GetMultiTapCount(Microsoft.Maui.Controls.BindableObject)
+  - DrawnUi.Draw.AddGestures.GetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetTouchEffectColor(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.GetTransformView(Microsoft.Maui.Controls.BindableObject)
   - DrawnUi.Draw.AddGestures.IsActive(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Draw.AddGestures.LockPanningProperty
   - DrawnUi.Draw.AddGestures.ManageRegistration(DrawnUi.Draw.SkiaControl)
+  - DrawnUi.Draw.AddGestures.MultiTapCountProperty
+  - DrawnUi.Draw.AddGestures.MultiTapGapMsProperty
   - DrawnUi.Draw.AddGestures.SetAnimationPressed(Microsoft.Maui.Controls.BindableObject,DrawnUi.Draw.SkiaTouchAnimation)
   - DrawnUi.Draw.AddGestures.SetAnimationTapped(Microsoft.Maui.Controls.BindableObject,DrawnUi.Draw.SkiaTouchAnimation)
   - DrawnUi.Draw.AddGestures.SetCommandLongPressing(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
   - DrawnUi.Draw.AddGestures.SetCommandLongPressingParameter(Microsoft.Maui.Controls.BindableObject,System.Object)
+  - DrawnUi.Draw.AddGestures.SetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
+  - DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject,System.Object)
   - DrawnUi.Draw.AddGestures.SetCommandPressed(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
   - DrawnUi.Draw.AddGestures.SetCommandTapped(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
   - DrawnUi.Draw.AddGestures.SetCommandTappedParameter(Microsoft.Maui.Controls.BindableObject,System.Object)
   - DrawnUi.Draw.AddGestures.SetLockPanning(Microsoft.Maui.Controls.BindableObject,System.Boolean)
+  - DrawnUi.Draw.AddGestures.SetMultiTapCount(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  - DrawnUi.Draw.AddGestures.SetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject,System.Int32)
   - DrawnUi.Draw.AddGestures.SetTouchEffectColor(Microsoft.Maui.Controls.BindableObject,Microsoft.Maui.Graphics.Color)
   - DrawnUi.Draw.AddGestures.SetTransformView(Microsoft.Maui.Controls.BindableObject,System.Object)
   - DrawnUi.Draw.AddGestures.TouchEffectColorProperty
@@ -48,7 +60,7 @@ items:
   type: Class
   source:
     id: AddGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -81,11 +93,13 @@ items:
   type: Field
   source:
     id: CommandDelayMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 176
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 187
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: Lets the ripple start before the command does its work.
+  example: []
   syntax:
     content: public static int CommandDelayMs
     return:
@@ -104,8 +118,8 @@ items:
   type: Field
   source:
     id: AttachedListeners
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 182
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 209
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -132,8 +146,8 @@ items:
   type: Method
   source:
     id: ManageRegistration
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 227
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 254
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -157,8 +171,8 @@ items:
   type: Method
   source:
     id: IsActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 254
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 281
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -184,8 +198,8 @@ items:
   type: Field
   source:
     id: CommandTappedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 272
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 300
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -207,8 +221,8 @@ items:
   type: Method
   source:
     id: GetCommandTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 280
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 308
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -234,8 +248,8 @@ items:
   type: Method
   source:
     id: SetCommandTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 285
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 313
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -261,8 +275,8 @@ items:
   type: Field
   source:
     id: CommandTappedParameterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 292
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 320
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -284,8 +298,8 @@ items:
   type: Method
   source:
     id: GetCommandTappedParameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 299
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -311,8 +325,8 @@ items:
   type: Method
   source:
     id: SetCommandTappedParameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 304
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 332
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -328,6 +342,334 @@ items:
   nameWithType.vb: AddGestures.SetCommandTappedParameter(BindableObject, Object)
   fullName.vb: DrawnUi.Draw.AddGestures.SetCommandTappedParameter(Microsoft.Maui.Controls.BindableObject, Object)
   name.vb: SetCommandTappedParameter(BindableObject, Object)
+- uid: DrawnUi.Draw.AddGestures.CommandMultiTappedProperty
+  commentId: F:DrawnUi.Draw.AddGestures.CommandMultiTappedProperty
+  id: CommandMultiTappedProperty
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: CommandMultiTappedProperty
+  nameWithType: AddGestures.CommandMultiTappedProperty
+  fullName: DrawnUi.Draw.AddGestures.CommandMultiTappedProperty
+  type: Field
+  source:
+    id: CommandMultiTappedProperty
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 343
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Runs on the last of <xref href="DrawnUi.Draw.AddGestures.MultiTapCountProperty" data-throw-if-not-resolved="false"></xref> quick taps (2 by default, a double tap).
+
+    <xref href="DrawnUi.Draw.AddGestures.CommandTappedProperty" data-throw-if-not-resolved="false"></xref> on the same control still runs on every tap.
+  example: []
+  syntax:
+    content: public static readonly BindableProperty CommandMultiTappedProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly CommandMultiTappedProperty As BindableProperty
+- uid: DrawnUi.Draw.AddGestures.GetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject)
+  commentId: M:DrawnUi.Draw.AddGestures.GetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject)
+  id: GetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: GetCommandMultiTapped(BindableObject)
+  nameWithType: AddGestures.GetCommandMultiTapped(BindableObject)
+  fullName: DrawnUi.Draw.AddGestures.GetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject)
+  type: Method
+  source:
+    id: GetCommandMultiTapped
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 351
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static ICommand GetCommandMultiTapped(BindableObject view)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    return:
+      type: System.Windows.Input.ICommand
+    content.vb: Public Shared Function GetCommandMultiTapped(view As BindableObject) As ICommand
+  overload: DrawnUi.Draw.AddGestures.GetCommandMultiTapped*
+- uid: DrawnUi.Draw.AddGestures.SetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
+  commentId: M:DrawnUi.Draw.AddGestures.SetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
+  id: SetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject,System.Windows.Input.ICommand)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: SetCommandMultiTapped(BindableObject, ICommand)
+  nameWithType: AddGestures.SetCommandMultiTapped(BindableObject, ICommand)
+  fullName: DrawnUi.Draw.AddGestures.SetCommandMultiTapped(Microsoft.Maui.Controls.BindableObject, System.Windows.Input.ICommand)
+  type: Method
+  source:
+    id: SetCommandMultiTapped
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 356
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static void SetCommandMultiTapped(BindableObject view, ICommand value)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    - id: value
+      type: System.Windows.Input.ICommand
+    content.vb: Public Shared Sub SetCommandMultiTapped(view As BindableObject, value As ICommand)
+  overload: DrawnUi.Draw.AddGestures.SetCommandMultiTapped*
+- uid: DrawnUi.Draw.AddGestures.CommandMultiTappedParameterProperty
+  commentId: F:DrawnUi.Draw.AddGestures.CommandMultiTappedParameterProperty
+  id: CommandMultiTappedParameterProperty
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: CommandMultiTappedParameterProperty
+  nameWithType: AddGestures.CommandMultiTappedParameterProperty
+  fullName: DrawnUi.Draw.AddGestures.CommandMultiTappedParameterProperty
+  type: Field
+  source:
+    id: CommandMultiTappedParameterProperty
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 362
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: Parameter of the multi-tap command, the control's BindingContext when not set.
+  example: []
+  syntax:
+    content: public static readonly BindableProperty CommandMultiTappedParameterProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly CommandMultiTappedParameterProperty As BindableProperty
+- uid: DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject)
+  commentId: M:DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject)
+  id: GetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: GetCommandMultiTappedParameter(BindableObject)
+  nameWithType: AddGestures.GetCommandMultiTappedParameter(BindableObject)
+  fullName: DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject)
+  type: Method
+  source:
+    id: GetCommandMultiTappedParameter
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 369
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static object GetCommandMultiTappedParameter(BindableObject view)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    return:
+      type: System.Object
+    content.vb: Public Shared Function GetCommandMultiTappedParameter(view As BindableObject) As Object
+  overload: DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter*
+- uid: DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject,System.Object)
+  commentId: M:DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject,System.Object)
+  id: SetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject,System.Object)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: SetCommandMultiTappedParameter(BindableObject, object)
+  nameWithType: AddGestures.SetCommandMultiTappedParameter(BindableObject, object)
+  fullName: DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject, object)
+  type: Method
+  source:
+    id: SetCommandMultiTappedParameter
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 374
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static void SetCommandMultiTappedParameter(BindableObject view, object value)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    - id: value
+      type: System.Object
+    content.vb: Public Shared Sub SetCommandMultiTappedParameter(view As BindableObject, value As Object)
+  overload: DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter*
+  nameWithType.vb: AddGestures.SetCommandMultiTappedParameter(BindableObject, Object)
+  fullName.vb: DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter(Microsoft.Maui.Controls.BindableObject, Object)
+  name.vb: SetCommandMultiTappedParameter(BindableObject, Object)
+- uid: DrawnUi.Draw.AddGestures.MultiTapCountProperty
+  commentId: F:DrawnUi.Draw.AddGestures.MultiTapCountProperty
+  id: MultiTapCountProperty
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: MultiTapCountProperty
+  nameWithType: AddGestures.MultiTapCountProperty
+  fullName: DrawnUi.Draw.AddGestures.MultiTapCountProperty
+  type: Field
+  source:
+    id: MultiTapCountProperty
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 380
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: How many quick taps run the multi-tap command, 2 by default.
+  example: []
+  syntax:
+    content: public static readonly BindableProperty MultiTapCountProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly MultiTapCountProperty As BindableProperty
+- uid: DrawnUi.Draw.AddGestures.GetMultiTapCount(Microsoft.Maui.Controls.BindableObject)
+  commentId: M:DrawnUi.Draw.AddGestures.GetMultiTapCount(Microsoft.Maui.Controls.BindableObject)
+  id: GetMultiTapCount(Microsoft.Maui.Controls.BindableObject)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: GetMultiTapCount(BindableObject)
+  nameWithType: AddGestures.GetMultiTapCount(BindableObject)
+  fullName: DrawnUi.Draw.AddGestures.GetMultiTapCount(Microsoft.Maui.Controls.BindableObject)
+  type: Method
+  source:
+    id: GetMultiTapCount
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 387
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static int GetMultiTapCount(BindableObject view)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function GetMultiTapCount(view As BindableObject) As Integer
+  overload: DrawnUi.Draw.AddGestures.GetMultiTapCount*
+- uid: DrawnUi.Draw.AddGestures.SetMultiTapCount(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  commentId: M:DrawnUi.Draw.AddGestures.SetMultiTapCount(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  id: SetMultiTapCount(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: SetMultiTapCount(BindableObject, int)
+  nameWithType: AddGestures.SetMultiTapCount(BindableObject, int)
+  fullName: DrawnUi.Draw.AddGestures.SetMultiTapCount(Microsoft.Maui.Controls.BindableObject, int)
+  type: Method
+  source:
+    id: SetMultiTapCount
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 392
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static void SetMultiTapCount(BindableObject view, int value)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    - id: value
+      type: System.Int32
+    content.vb: Public Shared Sub SetMultiTapCount(view As BindableObject, value As Integer)
+  overload: DrawnUi.Draw.AddGestures.SetMultiTapCount*
+  nameWithType.vb: AddGestures.SetMultiTapCount(BindableObject, Integer)
+  fullName.vb: DrawnUi.Draw.AddGestures.SetMultiTapCount(Microsoft.Maui.Controls.BindableObject, Integer)
+  name.vb: SetMultiTapCount(BindableObject, Integer)
+- uid: DrawnUi.Draw.AddGestures.MultiTapGapMsProperty
+  commentId: F:DrawnUi.Draw.AddGestures.MultiTapGapMsProperty
+  id: MultiTapGapMsProperty
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: MultiTapGapMsProperty
+  nameWithType: AddGestures.MultiTapGapMsProperty
+  fullName: DrawnUi.Draw.AddGestures.MultiTapGapMsProperty
+  type: Field
+  source:
+    id: MultiTapGapMsProperty
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 400
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: Longest pause between two taps in milliseconds, -1 (default) for <code>TouchEffect.MultiTapGapMsDefault</code>.
+  example: []
+  syntax:
+    content: public static readonly BindableProperty MultiTapGapMsProperty
+    return:
+      type: Microsoft.Maui.Controls.BindableProperty
+    content.vb: Public Shared ReadOnly MultiTapGapMsProperty As BindableProperty
+- uid: DrawnUi.Draw.AddGestures.GetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject)
+  commentId: M:DrawnUi.Draw.AddGestures.GetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject)
+  id: GetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: GetMultiTapGapMs(BindableObject)
+  nameWithType: AddGestures.GetMultiTapGapMs(BindableObject)
+  fullName: DrawnUi.Draw.AddGestures.GetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject)
+  type: Method
+  source:
+    id: GetMultiTapGapMs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 407
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static int GetMultiTapGapMs(BindableObject view)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function GetMultiTapGapMs(view As BindableObject) As Integer
+  overload: DrawnUi.Draw.AddGestures.GetMultiTapGapMs*
+- uid: DrawnUi.Draw.AddGestures.SetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  commentId: M:DrawnUi.Draw.AddGestures.SetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  id: SetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject,System.Int32)
+  parent: DrawnUi.Draw.AddGestures
+  langs:
+  - csharp
+  - vb
+  name: SetMultiTapGapMs(BindableObject, int)
+  nameWithType: AddGestures.SetMultiTapGapMs(BindableObject, int)
+  fullName: DrawnUi.Draw.AddGestures.SetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject, int)
+  type: Method
+  source:
+    id: SetMultiTapGapMs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 412
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  syntax:
+    content: public static void SetMultiTapGapMs(BindableObject view, int value)
+    parameters:
+    - id: view
+      type: Microsoft.Maui.Controls.BindableObject
+    - id: value
+      type: System.Int32
+    content.vb: Public Shared Sub SetMultiTapGapMs(view As BindableObject, value As Integer)
+  overload: DrawnUi.Draw.AddGestures.SetMultiTapGapMs*
+  nameWithType.vb: AddGestures.SetMultiTapGapMs(BindableObject, Integer)
+  fullName.vb: DrawnUi.Draw.AddGestures.SetMultiTapGapMs(Microsoft.Maui.Controls.BindableObject, Integer)
+  name.vb: SetMultiTapGapMs(BindableObject, Integer)
 - uid: DrawnUi.Draw.AddGestures.CommandLongPressingProperty
   commentId: F:DrawnUi.Draw.AddGestures.CommandLongPressingProperty
   id: CommandLongPressingProperty
@@ -341,8 +683,8 @@ items:
   type: Field
   source:
     id: CommandLongPressingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 311
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -364,8 +706,8 @@ items:
   type: Method
   source:
     id: GetCommandLongPressing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 319
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 425
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -391,8 +733,8 @@ items:
   type: Method
   source:
     id: SetCommandLongPressing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 324
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 430
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -418,8 +760,8 @@ items:
   type: Field
   source:
     id: CommandLongPressingParameterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 330
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 436
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -441,8 +783,8 @@ items:
   type: Method
   source:
     id: GetCommandLongPressingParameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 337
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 443
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -468,8 +810,8 @@ items:
   type: Method
   source:
     id: SetCommandLongPressingParameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 342
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 448
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -498,8 +840,8 @@ items:
   type: Field
   source:
     id: TransformViewProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 347
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -521,8 +863,8 @@ items:
   type: Method
   source:
     id: GetTransformView
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 354
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 460
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -548,8 +890,8 @@ items:
   type: Method
   source:
     id: SetTransformView
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 359
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 465
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -578,8 +920,8 @@ items:
   type: Field
   source:
     id: AnimationTappedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 366
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 472
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -601,8 +943,8 @@ items:
   type: Method
   source:
     id: GetAnimationTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 374
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 480
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -628,8 +970,8 @@ items:
   type: Method
   source:
     id: SetAnimationTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 385
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 491
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -655,8 +997,8 @@ items:
   type: Field
   source:
     id: CommandPressedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 392
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 498
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -678,8 +1020,8 @@ items:
   type: Method
   source:
     id: GetCommandPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 400
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 506
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -705,8 +1047,8 @@ items:
   type: Method
   source:
     id: SetCommandPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 405
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -732,8 +1074,8 @@ items:
   type: Field
   source:
     id: AnimationPressedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 412
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 518
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -755,8 +1097,8 @@ items:
   type: Method
   source:
     id: GetAnimationPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 420
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 526
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -782,8 +1124,8 @@ items:
   type: Method
   source:
     id: SetAnimationPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 425
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -809,8 +1151,8 @@ items:
   type: Field
   source:
     id: TouchEffectColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 430
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 536
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -832,8 +1174,8 @@ items:
   type: Method
   source:
     id: GetTouchEffectColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 437
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 543
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -859,8 +1201,8 @@ items:
   type: Method
   source:
     id: SetTouchEffectColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 449
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 555
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -886,8 +1228,8 @@ items:
   type: Field
   source:
     id: LockPanningProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 455
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 561
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -909,8 +1251,8 @@ items:
   type: Method
   source:
     id: GetLockPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 463
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 569
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -936,8 +1278,8 @@ items:
   type: Method
   source:
     id: SetLockPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Features\Gestures\AddGestures.cs
-    startLine: 468
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    startLine: 574
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1498,6 +1840,66 @@ references:
   name: SetCommandTappedParameter
   nameWithType: AddGestures.SetCommandTappedParameter
   fullName: DrawnUi.Draw.AddGestures.SetCommandTappedParameter
+- uid: DrawnUi.Draw.AddGestures.MultiTapCountProperty
+  commentId: F:DrawnUi.Draw.AddGestures.MultiTapCountProperty
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_MultiTapCountProperty
+  name: MultiTapCountProperty
+  nameWithType: AddGestures.MultiTapCountProperty
+  fullName: DrawnUi.Draw.AddGestures.MultiTapCountProperty
+- uid: DrawnUi.Draw.AddGestures.CommandTappedProperty
+  commentId: F:DrawnUi.Draw.AddGestures.CommandTappedProperty
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_CommandTappedProperty
+  name: CommandTappedProperty
+  nameWithType: AddGestures.CommandTappedProperty
+  fullName: DrawnUi.Draw.AddGestures.CommandTappedProperty
+- uid: DrawnUi.Draw.AddGestures.GetCommandMultiTapped*
+  commentId: Overload:DrawnUi.Draw.AddGestures.GetCommandMultiTapped
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_GetCommandMultiTapped_Microsoft_Maui_Controls_BindableObject_
+  name: GetCommandMultiTapped
+  nameWithType: AddGestures.GetCommandMultiTapped
+  fullName: DrawnUi.Draw.AddGestures.GetCommandMultiTapped
+- uid: DrawnUi.Draw.AddGestures.SetCommandMultiTapped*
+  commentId: Overload:DrawnUi.Draw.AddGestures.SetCommandMultiTapped
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_SetCommandMultiTapped_Microsoft_Maui_Controls_BindableObject_System_Windows_Input_ICommand_
+  name: SetCommandMultiTapped
+  nameWithType: AddGestures.SetCommandMultiTapped
+  fullName: DrawnUi.Draw.AddGestures.SetCommandMultiTapped
+- uid: DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter*
+  commentId: Overload:DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_GetCommandMultiTappedParameter_Microsoft_Maui_Controls_BindableObject_
+  name: GetCommandMultiTappedParameter
+  nameWithType: AddGestures.GetCommandMultiTappedParameter
+  fullName: DrawnUi.Draw.AddGestures.GetCommandMultiTappedParameter
+- uid: DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter*
+  commentId: Overload:DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_SetCommandMultiTappedParameter_Microsoft_Maui_Controls_BindableObject_System_Object_
+  name: SetCommandMultiTappedParameter
+  nameWithType: AddGestures.SetCommandMultiTappedParameter
+  fullName: DrawnUi.Draw.AddGestures.SetCommandMultiTappedParameter
+- uid: DrawnUi.Draw.AddGestures.GetMultiTapCount*
+  commentId: Overload:DrawnUi.Draw.AddGestures.GetMultiTapCount
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_GetMultiTapCount_Microsoft_Maui_Controls_BindableObject_
+  name: GetMultiTapCount
+  nameWithType: AddGestures.GetMultiTapCount
+  fullName: DrawnUi.Draw.AddGestures.GetMultiTapCount
+- uid: DrawnUi.Draw.AddGestures.SetMultiTapCount*
+  commentId: Overload:DrawnUi.Draw.AddGestures.SetMultiTapCount
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_SetMultiTapCount_Microsoft_Maui_Controls_BindableObject_System_Int32_
+  name: SetMultiTapCount
+  nameWithType: AddGestures.SetMultiTapCount
+  fullName: DrawnUi.Draw.AddGestures.SetMultiTapCount
+- uid: DrawnUi.Draw.AddGestures.GetMultiTapGapMs*
+  commentId: Overload:DrawnUi.Draw.AddGestures.GetMultiTapGapMs
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_GetMultiTapGapMs_Microsoft_Maui_Controls_BindableObject_
+  name: GetMultiTapGapMs
+  nameWithType: AddGestures.GetMultiTapGapMs
+  fullName: DrawnUi.Draw.AddGestures.GetMultiTapGapMs
+- uid: DrawnUi.Draw.AddGestures.SetMultiTapGapMs*
+  commentId: Overload:DrawnUi.Draw.AddGestures.SetMultiTapGapMs
+  href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_SetMultiTapGapMs_Microsoft_Maui_Controls_BindableObject_System_Int32_
+  name: SetMultiTapGapMs
+  nameWithType: AddGestures.SetMultiTapGapMs
+  fullName: DrawnUi.Draw.AddGestures.SetMultiTapGapMs
 - uid: DrawnUi.Draw.AddGestures.GetCommandLongPressing*
   commentId: Overload:DrawnUi.Draw.AddGestures.GetCommandLongPressing
   href: DrawnUi.Draw.AddGestures.html#DrawnUi_Draw_AddGestures_GetCommandLongPressing_Microsoft_Maui_Controls_BindableObject_

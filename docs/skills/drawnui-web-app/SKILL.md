@@ -61,11 +61,9 @@ Put in shared: scenes, controls, game logic, view models, the `Canvas`/scene fac
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DrawnUi.Web" Version="1.11.0.13" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
-    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.148.0" />
-    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="14.2.0" />
+    <PackageReference Include="DrawnUi.Web" Version="1.11.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.*" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- Only with a ProjectReference to the DrawnUi source instead of the package: NuGet imports
@@ -84,7 +82,7 @@ Put in shared: scenes, controls, game logic, view models, the `Canvas`/scene fac
 </Project>
 ```
 
-Match the SkiaSharp/HarfBuzz native-asset versions to what `DrawnUi.Web` itself references (check `src/Wasm/DrawnUi/DrawnUi.Wasm.csproj`: SkiaSharp `4.148.0`, HarfBuzzSharp `14.2.0` at 1.10.6.22) to avoid native mismatch; a lower direct HarfBuzz pin than the package's is a NuGet downgrade.
+SkiaSharp and HarfBuzz for the browser come with `DrawnUi.Web`: leave `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` out of the app project, so their versions always match.
 
 ### A2. wwwroot/index.html
 

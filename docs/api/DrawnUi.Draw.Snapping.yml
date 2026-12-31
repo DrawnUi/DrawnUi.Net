@@ -16,8 +16,8 @@ items:
   type: Class
   source:
     id: Snapping
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 10911
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 11032
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -47,8 +47,8 @@ items:
   type: Method
   source:
     id: SnapPointsToPixel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 10920
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 11041
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -87,8 +87,8 @@ items:
   type: Method
   source:
     id: SnapPixelsToPixel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
-    startLine: 10942
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Base\SkiaControl.Shared.cs
+    startLine: 11063
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

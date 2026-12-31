@@ -19,7 +19,7 @@ items:
   type: Struct
   source:
     id: Bloom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -60,7 +60,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -106,7 +106,7 @@ items:
   type: Property
   source:
     id: Strength
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -133,7 +133,7 @@ items:
   type: Property
   source:
     id: Radius
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -160,7 +160,7 @@ items:
   type: Property
   source:
     id: Threshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -189,7 +189,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui.Add3d

@@ -119,6 +119,9 @@ items:
   - uid: DrawnUi.Add3d.SkiaScene3D
     name: SkiaScene3D
     type: Class
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    type: Struct
   - uid: DrawnUi.Add3d.Texture3D
     name: Texture3D
     type: Class

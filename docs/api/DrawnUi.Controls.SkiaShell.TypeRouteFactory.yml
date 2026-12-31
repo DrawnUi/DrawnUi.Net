@@ -20,8 +20,8 @@ items:
   type: Class
   source:
     id: TypeRouteFactory
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2163
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2175
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -52,8 +52,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2168
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2180
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -82,8 +82,8 @@ items:
   type: Method
   source:
     id: GetOrCreate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2174
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2186
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -110,8 +110,8 @@ items:
   type: Method
   source:
     id: GetOrCreateObject
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2179
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2191
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -137,8 +137,8 @@ items:
   type: Method
   source:
     id: GetOrCreate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2205
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2217
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -169,8 +169,8 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2221
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -204,8 +204,8 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 2229
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 2241
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

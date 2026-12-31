@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: Lights
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -57,7 +57,7 @@ items:
   type: Field
   source:
     id: Max
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -82,7 +82,7 @@ items:
   type: Field
   source:
     id: Sksl
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +114,7 @@ items:
   type: Field
   source:
     id: ShadowHook
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Method
   source:
     id: Uniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -178,7 +178,7 @@ items:
   type: Method
   source:
     id: SetLights
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 253
   assemblies:
   - DrawnUi.Maui

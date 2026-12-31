@@ -32,7 +32,7 @@ items:
   type: Class
   source:
     id: TemplatedViewsPool
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -67,7 +67,7 @@ items:
   type: Property
   source:
     id: CreateTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -92,7 +92,7 @@ items:
   type: Property
   source:
     id: MaxSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -117,7 +117,7 @@ items:
   type: Field
   source:
     id: IsDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -140,7 +140,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -172,7 +172,7 @@ items:
   type: Property
   source:
     id: Size
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -197,7 +197,7 @@ items:
   type: Property
   source:
     id: CreatedCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -233,7 +233,7 @@ items:
   type: Property
   source:
     id: MaxDistinctHeights
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -258,7 +258,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -286,8 +286,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 248
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 250
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -312,8 +312,8 @@ items:
   type: Method
   source:
     id: Reserve
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 346
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 348
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -334,8 +334,8 @@ items:
   type: Method
   source:
     id: GetStandalone
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 382
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 384
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -358,8 +358,8 @@ items:
   type: Method
   source:
     id: ReturnStandalone
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 402
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 404
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -383,8 +383,8 @@ items:
   type: Method
   source:
     id: ClearStandalonePool
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 416
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 418
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -405,8 +405,8 @@ items:
   type: Method
   source:
     id: Get
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 433
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 435
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -437,8 +437,8 @@ items:
   type: Method
   source:
     id: PeekContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 539
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 541
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -474,8 +474,8 @@ items:
   type: Method
   source:
     id: GetForPreparation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 567
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 569
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -532,8 +532,8 @@ items:
   type: Method
   source:
     id: Return
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 621
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 623
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -562,8 +562,8 @@ items:
   type: Method
   source:
     id: InvalidateAll
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
-    startLine: 674
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\TemplatedViewsPool.cs
+    startLine: 676
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

@@ -67,7 +67,7 @@ items:
   type: Class
   source:
     id: TextSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -171,7 +171,7 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -196,7 +196,7 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -219,7 +219,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -244,7 +244,7 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -267,7 +267,7 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -292,7 +292,7 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -315,7 +315,7 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -340,7 +340,7 @@ items:
   type: Property
   source:
     id: HasSetColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 69
   assemblies:
   - DrawnUi.Maui
@@ -365,7 +365,7 @@ items:
   type: Property
   source:
     id: StrikeoutColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -390,7 +390,7 @@ items:
   type: Property
   source:
     id: BackgroundColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -415,7 +415,7 @@ items:
   type: Property
   source:
     id: ParagraphColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -440,7 +440,7 @@ items:
   type: Method
   source:
     id: SetupPaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -476,7 +476,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -508,7 +508,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Maui.cs
     startLine: 228
   assemblies:
   - DrawnUi.Maui
@@ -533,7 +533,7 @@ items:
   type: Property
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -558,7 +558,7 @@ items:
   type: Property
   source:
     id: DebugString
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -583,7 +583,7 @@ items:
   type: Property
   source:
     id: RenderingScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -608,7 +608,7 @@ items:
   type: Property
   source:
     id: Glyphs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -635,7 +635,7 @@ items:
   type: Property
   source:
     id: Shape
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -662,7 +662,7 @@ items:
   type: Property
   source:
     id: TextFiltered
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -687,7 +687,7 @@ items:
   type: Method
   source:
     id: CheckGlyphsCanBeRendered
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -711,8 +711,8 @@ items:
   type: Property
   source:
     id: HasSetFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 111
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 116
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -736,8 +736,8 @@ items:
   type: Property
   source:
     id: HasSetSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 112
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 117
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -761,8 +761,8 @@ items:
   type: Property
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 114
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -786,8 +786,8 @@ items:
   type: Property
   source:
     id: Font
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 116
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 121
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -811,8 +811,8 @@ items:
   type: Property
   source:
     id: TypeFace
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 118
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 123
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -836,8 +836,8 @@ items:
   type: Property
   source:
     id: NeedShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 131
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 137
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -861,8 +861,8 @@ items:
   type: Property
   source:
     id: HasDecorations
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 142
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 148
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -886,8 +886,8 @@ items:
   type: Property
   source:
     id: Underline
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 151
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 157
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -911,8 +911,8 @@ items:
   type: Property
   source:
     id: UnderlineWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 171
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 177
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -938,8 +938,8 @@ items:
   type: Property
   source:
     id: Strikeout
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 188
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 194
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -963,8 +963,8 @@ items:
   type: Property
   source:
     id: StrikeoutWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 208
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 214
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -990,8 +990,8 @@ items:
   type: Property
   source:
     id: HasTapHandler
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 227
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1017,8 +1017,8 @@ items:
   type: Property
   source:
     id: ForceCaptureInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 238
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 244
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1044,8 +1044,8 @@ items:
   type: Method
   source:
     id: HitIsInside
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 240
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 246
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1076,8 +1076,8 @@ items:
   type: Method
   source:
     id: FireTap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 250
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 256
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1098,8 +1098,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 256
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 262
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1124,8 +1124,8 @@ items:
   type: Property
   source:
     id: DrawingOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 270
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 276
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1151,8 +1151,8 @@ items:
   type: Field
   source:
     id: Rects
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 275
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 281
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1176,8 +1176,8 @@ items:
   type: Property
   source:
     id: CommandTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 278
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 284
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1201,8 +1201,8 @@ items:
   type: Event
   source:
     id: Tapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 294
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 300
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1224,8 +1224,8 @@ items:
   type: Property
   source:
     id: ParentControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 296
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 302
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1249,8 +1249,8 @@ items:
   type: Field
   source:
     id: _fontAutoSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 304
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 310
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1272,8 +1272,8 @@ items:
   type: Method
   source:
     id: UpdateFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 306
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 330
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1294,8 +1294,8 @@ items:
   type: Field
   source:
     id: _typeFace
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 334
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 358
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1317,8 +1317,8 @@ items:
   type: Property
   source:
     id: FontFamily
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 337
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 361
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1342,8 +1342,8 @@ items:
   type: Property
   source:
     id: LineSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 353
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 377
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1367,8 +1367,8 @@ items:
   type: Property
   source:
     id: LineHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 364
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 388
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1392,8 +1392,8 @@ items:
   type: Property
   source:
     id: FontWeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 375
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 399
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1417,8 +1417,8 @@ items:
   type: Property
   source:
     id: IsItalic
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 386
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 410
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1442,8 +1442,8 @@ items:
   type: Property
   source:
     id: IsBold
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 397
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 421
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1467,8 +1467,8 @@ items:
   type: Property
   source:
     id: AutoFindFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 411
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 435
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1494,8 +1494,8 @@ items:
   type: Property
   source:
     id: FontDetectedWith
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
-    startLine: 422
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\TextSpan.Shared.cs
+    startLine: 446
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

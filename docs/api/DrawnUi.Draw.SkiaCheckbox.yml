@@ -38,7 +38,7 @@ items:
   type: Class
   source:
     id: SkiaCheckbox
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -409,6 +409,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -826,6 +827,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
   - DrawnUi.Draw.SkiaControl.BlockedGestureResult(DrawnUi.Draw.SkiaGesturesParameters)
@@ -1290,6 +1293,8 @@ items:
   - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.SkiaCheckbox})
   - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaCheckbox,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaCheckbox})
+  - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox},System.Int32)
   - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnToggled``1(System.Action{DrawnUi.Draw.SkiaCheckbox,System.Boolean})
   - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
@@ -1373,12 +1378,12 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Default role for every instance (React parity). Set to null to make the control opt-in again.
+  summary: Default screen reader role of this control type. Set to null to give a role only where an app asks for it.
   example: []
   syntax:
     content: public static string? DefaultAccessibilityRole
@@ -1398,7 +1403,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1425,7 +1430,7 @@ items:
   type: Field
   source:
     id: SvgCupertinoCheck
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1448,7 +1453,7 @@ items:
   type: Field
   source:
     id: SvgMaterialCheck
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1471,7 +1476,7 @@ items:
   type: Field
   source:
     id: SvgWindowsCheck
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1494,17 +1499,15 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   summary: >-
-    Called by InitializeDefaultContent, can be used by controls to create default content for different ControlStyles. This is needed for example for MAUI controls to work with XAML without extra code.
+    Override it to build the default content of a control, for example one look for each ControlStyle.
 
-    After the call InitializeDefaultContent with set DefaultContentCreated = true;
-
-    You don't need to call SkiaControl base.CreateDefaultContent it's empty.
+    The base implementation is empty.
 
     Cache child references without a null-guard (or reset them in <xref href="DrawnUi.Draw.SkiaControl.RebuildDefaultContent" data-throw-if-not-resolved="false"></xref>):
 
@@ -1528,7 +1531,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1550,7 +1553,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -1572,7 +1575,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -1594,7 +1597,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1621,7 +1624,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 258
   assemblies:
   - DrawnUi.Maui
@@ -1643,7 +1646,7 @@ items:
   type: Method
   source:
     id: ApplyOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 310
   assemblies:
   - DrawnUi.Maui
@@ -1665,7 +1668,7 @@ items:
   type: Method
   source:
     id: ApplyOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -1687,7 +1690,7 @@ items:
   type: Field
   source:
     id: FrameOff
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 385
   assemblies:
   - DrawnUi.Maui
@@ -1710,7 +1713,7 @@ items:
   type: Field
   source:
     id: FrameOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 386
   assemblies:
   - DrawnUi.Maui
@@ -1733,7 +1736,7 @@ items:
   type: Field
   source:
     id: ViewCheckOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -1756,7 +1759,7 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 389
   assemblies:
   - DrawnUi.Maui
@@ -1781,7 +1784,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 396
   assemblies:
   - DrawnUi.Maui
@@ -1803,7 +1806,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 414
   assemblies:
   - DrawnUi.Maui
@@ -1828,7 +1831,7 @@ items:
   type: Field
   source:
     id: ColorCheckOnProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 427
   assemblies:
   - DrawnUi.Maui
@@ -1851,7 +1854,7 @@ items:
   type: Property
   source:
     id: ColorCheckOn
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 436
   assemblies:
   - DrawnUi.Maui
@@ -1878,7 +1881,7 @@ items:
   type: Method
   source:
     id: CanAnimate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 442
   assemblies:
   - DrawnUi.Maui
@@ -1902,7 +1905,7 @@ items:
   type: Field
   source:
     id: AnimationSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 447
   assemblies:
   - DrawnUi.Maui
@@ -1925,12 +1928,12 @@ items:
   type: Method
   source:
     id: OnToggledChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 451
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Base calls ApplyProperties()
+  summary: Called after IsToggled changed. The base updates the look and raises Toggled.
   example: []
   syntax:
     content: protected override void OnToggledChanged()
@@ -8728,6 +8731,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -16992,6 +17014,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -31236,6 +31308,194 @@ references:
     href: DrawnUi.Draw.SkiaCheckbox.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaCheckbox>(SkiaCheckbox, int, Action<SkiaCheckbox, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaCheckbox>(SkiaCheckbox, int, Action<SkiaCheckbox, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaCheckbox>(DrawnUi.Draw.SkiaCheckbox, int, System.Action<DrawnUi.Draw.SkiaCheckbox, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaCheckbox)(SkiaCheckbox, Integer, Action(Of SkiaCheckbox, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaCheckbox)(DrawnUi.Draw.SkiaCheckbox, Integer, System.Action(Of DrawnUi.Draw.SkiaCheckbox, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaCheckbox)(SkiaCheckbox, Integer, Action(Of SkiaCheckbox, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaCheckbox,System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaCheckbox,System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaCheckbox>(SkiaCheckbox, int, Action<SkiaCheckbox>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaCheckbox>(SkiaCheckbox, int, Action<SkiaCheckbox>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaCheckbox>(DrawnUi.Draw.SkiaCheckbox, int, System.Action<DrawnUi.Draw.SkiaCheckbox>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaCheckbox)(SkiaCheckbox, Integer, Action(Of SkiaCheckbox), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaCheckbox)(DrawnUi.Draw.SkiaCheckbox, Integer, System.Action(Of DrawnUi.Draw.SkiaCheckbox), Integer)
+  name.vb: OnTapped(Of SkiaCheckbox)(SkiaCheckbox, Integer, Action(Of SkiaCheckbox), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaCheckbox,System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaCheckbox,System.Int32,System.Action{DrawnUi.Draw.SkiaCheckbox},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaCheckbox
+    name: SkiaCheckbox
+    href: DrawnUi.Draw.SkiaCheckbox.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaCheckbox.DrawnUi.Draw.FluentExtensions.OnToggled``1(System.Action{DrawnUi.Draw.SkiaCheckbox,System.Boolean})
   commentId: M:DrawnUi.Draw.FluentExtensions.OnToggled``1(``0,System.Action{``0,System.Boolean})
   parent: DrawnUi.Draw.FluentExtensions
@@ -39839,6 +40099,168 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
 - uid: DrawnUi.Draw.FluentExtensions.OnToggled``1(``0,System.Action{``0,System.Boolean})
   commentId: M:DrawnUi.Draw.FluentExtensions.OnToggled``1(``0,System.Action{``0,System.Boolean})

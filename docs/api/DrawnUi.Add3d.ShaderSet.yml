@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: ShaderSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -62,7 +62,7 @@ items:
   type: Method
   source:
     id: Glow
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -92,7 +92,7 @@ items:
   type: Method
   source:
     id: Color
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -122,7 +122,7 @@ items:
   type: Method
   source:
     id: Normal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -152,7 +152,7 @@ items:
   type: Method
   source:
     id: Movement
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -182,7 +182,7 @@ items:
   type: Method
   source:
     id: Alpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -212,7 +212,7 @@ items:
   type: Method
   source:
     id: Bloom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -244,7 +244,7 @@ items:
   type: Method
   source:
     id: Lit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui.Add3d

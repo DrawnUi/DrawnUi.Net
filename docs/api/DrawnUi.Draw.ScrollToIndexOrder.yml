@@ -12,6 +12,7 @@ items:
   - DrawnUi.Draw.ScrollToIndexOrder.IsSet
   - DrawnUi.Draw.ScrollToIndexOrder.MaxTimeSecs
   - DrawnUi.Draw.ScrollToIndexOrder.RelativePosition
+  - DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd
   langs:
   - csharp
   - vb
@@ -21,7 +22,7 @@ items:
   type: Struct
   source:
     id: ScrollToIndexOrder
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -51,7 +52,7 @@ items:
   type: Property
   source:
     id: Default
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -76,7 +77,7 @@ items:
   type: Property
   source:
     id: IsSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -101,7 +102,7 @@ items:
   type: Property
   source:
     id: Animated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -126,7 +127,7 @@ items:
   type: Property
   source:
     id: MaxTimeSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -151,7 +152,7 @@ items:
   type: Property
   source:
     id: RelativePosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -176,7 +177,7 @@ items:
   type: Property
   source:
     id: Index
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -201,7 +202,7 @@ items:
   type: Property
   source:
     id: Clamp
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -213,6 +214,33 @@ items:
       type: System.Boolean
     content.vb: Public Property Clamp As Boolean
   overload: DrawnUi.Draw.ScrollToIndexOrder.Clamp*
+- uid: DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd
+  commentId: P:DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd
+  id: ToContentEnd
+  parent: DrawnUi.Draw.ScrollToIndexOrder
+  langs:
+  - csharp
+  - vb
+  name: ToContentEnd
+  nameWithType: ScrollToIndexOrder.ToContentEnd
+  fullName: DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd
+  type: Property
+  source:
+    id: ToContentEnd
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    startLine: 24
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: The order goes to the end of the content (padding and footer included), not only to its last item.
+  example: []
+  syntax:
+    content: public bool ToContentEnd { readonly get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property ToContentEnd As Boolean
+  overload: DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd*
 references:
 - uid: DrawnUi.Draw
   commentId: N:DrawnUi.Draw
@@ -632,3 +660,9 @@ references:
   name: Clamp
   nameWithType: ScrollToIndexOrder.Clamp
   fullName: DrawnUi.Draw.ScrollToIndexOrder.Clamp
+- uid: DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd*
+  commentId: Overload:DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd
+  href: DrawnUi.Draw.ScrollToIndexOrder.html#DrawnUi_Draw_ScrollToIndexOrder_ToContentEnd
+  name: ToContentEnd
+  nameWithType: ScrollToIndexOrder.ToContentEnd
+  fullName: DrawnUi.Draw.ScrollToIndexOrder.ToContentEnd

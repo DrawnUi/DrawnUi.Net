@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: ISkiaDisposable
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaDisposable.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaDisposable.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Property
   source:
     id: IsAlive
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaDisposable.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaDisposable.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
