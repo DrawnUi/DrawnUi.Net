@@ -226,6 +226,8 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>Its pipelines kept between launches, a file of its own (<see cref="OpenArchive"/>); null = none.</summary>
         public IMTLBinaryArchive Archive;
         public NSUrl ArchiveUrl;
+        /// <summary>The archive holds pipelines its file does not: an empty one (instanced programs on iOS) is never written.</summary>
+        public bool Unsaved;
         /// <summary>Why it did not build; null = it did (or is not finished).</summary>
         public string Error;
         public Glsl3D.Program T;
@@ -807,8 +809,13 @@ internal sealed unsafe class MetalRenderer3D
         if (p.Archive == null || p.ArchiveUrl == null)
             return;
         lock (p.Archive)
+        {
+            if (!p.Unsaved)
+                return;
+            p.Unsaved = false;
             if (!p.Archive.Serialize(p.ArchiveUrl, out var error) && Add3dSettings.LogEnabled)
                 Super.Log($"[SkiaModel3D] Metal pipeline cache not saved: {error?.LocalizedDescription}");
+        }
     }
 
     /// <summary>Starts building the program of these slots on a thread of its own.</summary>
@@ -1030,7 +1037,7 @@ internal sealed unsafe class MetalRenderer3D
         }
         else if (archive != null)
             lock (archive)
-                archive.AddRenderPipelineFunctions(info, out _);
+                program.Unsaved |= archive.AddRenderPipelineFunctions(info, out _);
         lock (program.Pipelines)
             program.Pipelines[key] = state;
         return state;
