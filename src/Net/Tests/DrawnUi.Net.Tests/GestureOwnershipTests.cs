@@ -270,6 +270,70 @@ public class GestureOwnershipTests
         Assert.True(maxPage < 1, $"the page scrolled {maxPage} pt during the strip's gesture");
     }
 
+    /// <summary>
+    /// A row dragged slowly by its grip: the long press reported in the middle of the drag goes to the page root, which
+    /// keeps presses from the pages below, and the drag stays with the row it started on, also over other rows.
+    /// </summary>
+    [Theory]
+    [InlineData(TouchActionResult.LongPressing)]
+    [InlineData(TouchActionResult.ContextMenu)]
+    public void SlowDrag_ALongPressOnTheWay_KeepsItsRow(TouchActionResult notice)
+    {
+        var pans = new int[5];
+        var dragged = -1;
+        using var host = new HeadlessCanvasHost(W, H, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = new SkiaLayer
+        {
+            VerticalOptions = LayoutOptions.Fill,
+            BlockGesturesBelow = true,
+            Children =
+            {
+                new SkiaStack
+                {
+                    Spacing = 0,
+                    Children = Enumerable.Range(0, 5)
+                        .Select(i => (SkiaControl)new SkiaLayer { HeightRequest = 80 }
+                            .WithGestures((me, args, apply) =>
+                            {
+                                if (args.Type == TouchActionResult.Down)
+                                    dragged = i;
+                                if (args.Type != TouchActionResult.Panning)
+                                    return args.Type == TouchActionResult.Down ? me : null;
+                                pans[i]++;
+                                return me;
+                            }))
+                        .ToList(),
+                },
+            }
+        };
+        host.AdvanceFrames(4);
+        var robot = new GestureRobot(host);
+
+        robot.PointerDown(200, 40);
+        for (int i = 1; i <= 12; i++)
+            robot.PointerMoveTo(200, 40 + i * 5); // over the next row by now
+        Notice(host, notice, 200, 40);
+        for (int i = 13; i <= 50; i++)
+            robot.PointerMoveTo(200, 40 + i * 5);
+        robot.PointerUp();
+
+        Assert.Equal(0, dragged);
+        Assert.Equal(new[] { 0, 0, 0, 0 }, pans[1..]);
+        Assert.True(pans[0] > 40, $"the row got {pans[0]} moves of its own drag");
+    }
+
+    /// <summary>What the gestures layer reports while the finger is down: at the place the press started.</summary>
+    static void Notice(HeadlessCanvasHost host, TouchActionResult result, float x, float y)
+    {
+        host.Canvas.OnGestureEvent(TouchActionType.Pressed,
+            new TouchActionEventArgs(1, TouchActionType.Pressed, new System.Drawing.PointF(x, y), null, 1f)
+            {
+                StartingLocation = new System.Drawing.PointF(x, y),
+                IsInsideView = true,
+            }, result);
+        host.AdvanceFrames(1);
+    }
+
     /// <summary>The drawer decides its own direction once: a gesture that starts vertical where nothing scrolls
     /// (a header) and then turns right does not move it either.</summary>
     [Fact]

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Internals;
 using Size = Microsoft.Maui.Graphics.Size;
@@ -562,11 +562,21 @@ public class Canvas : DrawnView, IGestureListener
     /// </summary>
     private ISkiaGestureListener _gestureOwner;
 
+    /// <summary>
+    /// The owner already takes the moves of this gesture. A long press or context menu reported on the way goes to its
+    /// own consumer and leaves the drag with the owner.
+    /// </summary>
+    private bool _gestureOwnerPans;
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void AddHadInput(ISkiaGestureListener consumed, SkiaGesturesParameters args)
     {
         HadInput.TryAdd(consumed.Uid, consumed);
+        if (_gestureOwner != null && _gestureOwnerPans
+                                  && args.Type is (TouchActionResult.LongPressing or TouchActionResult.ContextMenu))
+            return;
+
         _gestureOwner = consumed;
+        _gestureOwnerPans = args.Type == TouchActionResult.Panning;
     }
 
     /// <inheritdoc/>
