@@ -139,9 +139,14 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
   * Easing shapes TranslateToAsync, ScaleToAsync, RotateToAsync, FadeToAsync and color animations
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * Path shapes fill their box with any SVG path data, and Bevel and Emboss follow path outline
+  * .NET 10 desktop, mobile and Blazor Server apps draw with SkiaSharp 4.159, same as on .NET 11
+  * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
   * Windows: MAUI and WinUI 3 apps build and start with the .NET 10 SDK as well as with the .NET 11 SDK
-  * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). Pure WebAssembly on .NET 11 also takes `SkiaSharp.NativeAssets.WebAssembly` 4.159.0 and `HarfBuzzSharp.NativeAssets.WebAssembly` 15.0.0.100
+  * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). If a pure WebAssembly project lists `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` itself, remove both lines
+  * Upgrading MAUI apps on .NET 10: use MAUI 10.0.110 or later
+  * Upgrading code that draws its own meshes: SkiaSharp 4.159 has `SKMesh` types too, so name DrawnUI's with [aliases](https://drawnui.net/articles/maui/net11.html#skiasharps-own-mesh-types)
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
 ### 1.11.0.14

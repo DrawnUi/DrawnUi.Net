@@ -27,8 +27,6 @@ This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
     <PackageReference Include="DrawnUi.Web" Version="*" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.*" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.*" PrivateAssets="all" />
-    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="*" />
-    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="*" />
   </ItemGroup>
 
 </Project>
