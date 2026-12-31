@@ -1,4 +1,4 @@
-﻿/*
+/*
 All the MAUI-related base SkiaControl implementation.
 Normally other partial code definitions should be framework independent.
 */
@@ -244,12 +244,7 @@ namespace DrawnUi.Draw
             }
             else if (propertyName == nameof(Padding))
             {
-                SyncUniqueAction(() =>
-                {
-                    UsePadding = OnPaddingSet(this.Padding);
-                    InvalidateMeasure();
-                }, 3);
-
+                QueuePadding();
             }
             else if (propertyName.IsEither(
                          nameof(HorizontalOptions), nameof(VerticalOptions)))
@@ -267,14 +262,7 @@ namespace DrawnUi.Draw
                          nameof(MaximumHeightRequest), nameof(MinimumHeightRequest)
                      ))
             {
-                SyncUniqueAction(() =>
-                {
-                    InvalidateMeasure();
-                    //if (UsingCacheType != SkiaCacheType.ImageDoubleBuffered)
-                    {
-                        UpdateSizeRequest();
-                    }
-                }, 1);
+                QueueSizeRequest();
             }
             else if (propertyName.IsEither(nameof(IsVisible)))
             {
