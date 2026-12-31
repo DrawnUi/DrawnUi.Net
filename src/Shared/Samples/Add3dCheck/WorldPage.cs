@@ -7,7 +7,7 @@ using DrawnUi.Add3d;
 /// <summary>
 /// The newer parts of World3D in one view, to compare a phone or a Mac with Windows. From left to right: two animated
 /// characters from a GLB file, a glass ball in front of a red cube, a chrome ball that shows the sky picture.
-/// On the ground lies a mark (red left, green right); yellow stars rise on the left, gray smoke on the right, lit from the sun side.
+/// On the ground lies a mark (red left, green right); yellow stars rise in front on the left, gray smoke in front on the right, lit from the sun side.
 /// </summary>
 public static class WorldPage
 {
@@ -76,11 +76,11 @@ public static class WorldPage
                 w.SetMapFile(marks, World3DGl.Map.Base, Png(64, (x, y) => x is < 3 or > 60 || y is < 3 or > 60 ? SKColors.Transparent : x < 32 ? SKColors.Red : SKColors.Lime));
                 w.SetSurface(marks);
                 w.PlaceMark(marks, new(new(0, 0, 2.2f), -Vector3.UnitY, -Vector3.UnitZ, 3, 1), floor);
-                stars = w.AddParticles(new(-3.4f, .2f, 1), new(14, new(.5f, 0, .2f), new(0, 1.1f, 0), new(.15f, .2f, .1f), default, 2.4f, .35f, .2f, new(1, .85f, .1f, 1))
+                stars = w.AddParticles(new(-1.5f, .1f, 1.8f), new(14, new(.5f, 0, .2f), new(0, 1.1f, 0), new(.15f, .2f, .1f), default, 2.4f, .35f, .2f, new(1, .85f, .1f, 1))
                 {
                     Sheet = new ParticleSheet3D(w.AddPicture(Spot(SKColors.White, true)), 1, 1) { Rotation = 40, Spin = 60 },
                 });
-                smoke = w.AddParticles(new(3.6f, .2f, 0), new(40, new(.2f, 0, .2f), new(0, .8f, 0), new(.2f, .15f, .2f), default, 3, .5f, 1.3f, new(.8f, .8f, .8f, .5f))
+                smoke = w.AddParticles(new(1.5f, .1f, 1.8f), new(40, new(.2f, 0, .2f), new(0, .8f, 0), new(.2f, .15f, .2f), default, 3, .5f, 1.3f, new(.8f, .8f, .8f, .5f))
                 {
                     Sheet = new ParticleSheet3D(w.AddPicture(Spot(SKColors.White, false)), 1, 1) { Rotation = 180, Spin = 20 },
                     WorldSpace = true,
@@ -126,8 +126,8 @@ public static class WorldPage
 
             s.World?.AdvanceAnimations(Math.Clamp(t - last, 0, .1f));
             last = t;
-            s.World?.SetParticleState(stars, new(-3.4f, .2f, 1), t);
-            s.World?.SetParticleState(smoke, new(3.6f, .2f, 0), t);
+            s.World?.SetParticleState(stars, new(-1.5f, .1f, 1.8f), t);
+            s.World?.SetParticleState(smoke, new(1.5f, .1f, 1.8f), t);
             Interlocked.Increment(ref frames);
             stats = s.World?.Stats;
         };
