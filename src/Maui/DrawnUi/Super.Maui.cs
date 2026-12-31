@@ -228,6 +228,14 @@ namespace DrawnUi.Draw
             var screenWidth = disp.Width / disp.Density;
             var screenHeight = disp.Height / disp.Density;
 
+#if MACCATALYST
+
+            // MAUI reports the screen in the desktop's points, the window's size is in the app's own.
+            screenWidth /= MacDesktopPoints;
+            screenHeight /= MacDesktopPoints;
+
+#endif
+
             // The asked size, but never larger than the screen: a window wider or taller than the screen opened with
             // its edges off it. The margins keep it clear of the menu bar and the dock / taskbar.
             // ponytail: margins instead of the screen's work area, which MAUI does not report; read the platform's
@@ -270,6 +278,10 @@ namespace DrawnUi.Draw
 
 #if MACCATALYST
 
+        /// <summary>One point of the app in points of the Mac's desktop: an app with the iPad look is drawn at 77 %.</summary>
+        static double MacDesktopPoints =>
+            UIKit.UIDevice.CurrentDevice.UserInterfaceIdiom == UIKit.UIUserInterfaceIdiom.Mac ? 1.0 : 0.77;
+
         static void ResizeMacWindow(Window window, double width, double height, double screenWidth, double screenHeight, bool isFixed)
         {
             var scene = (window.Handler?.PlatformView as UIKit.UIWindow)?.WindowScene;
@@ -289,8 +301,7 @@ namespace DrawnUi.Draw
             if (!OperatingSystem.IsMacCatalystVersionAtLeast(16))
                 return;
 
-            // The frame is in the desktop's points; an app with the iPad look is drawn at 77 % of them.
-            var points = UIKit.UIDevice.CurrentDevice.UserInterfaceIdiom == UIKit.UIUserInterfaceIdiom.Mac ? 1.0 : 0.77;
+            var points = MacDesktopPoints; // the frame is in the desktop's points
             var frame = new CoreGraphics.CGRect(
                 Math.Max(0, (screenWidth - width) / 2.0) * points,
                 Math.Max(0, (screenHeight - height) / 2.0) * points,
