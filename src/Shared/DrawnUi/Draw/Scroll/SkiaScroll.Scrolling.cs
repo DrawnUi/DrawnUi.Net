@@ -227,6 +227,8 @@ public partial class SkiaScroll
             return;
         _clampOffsetToBoundsPending = false;
 
+        AimBounceAtBounds();
+
         if (IsContentMeasured && !IsUserPanning && !IsScrolling && !IsRefreshing)
         {
             var overscroll = CalculateOverscrollDistance((float)ViewportOffsetX, (float)ViewportOffsetY);
@@ -240,6 +242,32 @@ public partial class SkiaScroll
             {
                 OffsetVisibleAnchorY(-overscroll.Y);
             }
+        }
+    }
+
+    // the edges the running bounces return to
+    float _bounceToX, _bounceToY;
+
+    /// <summary>
+    /// A bounce goes on when the scroll is measured again on the way. When its edge moved, it returns to the new one,
+    /// or ends when the content now reaches past the offset.
+    /// </summary>
+    void AimBounceAtBounds()
+    {
+        static bool Moved(float to, float min, float max) => Math.Abs(to - max) > 0.5f && Math.Abs(to - min) > 0.5f;
+
+        if (_vectorAnimatorBounceY is { IsRunning: true } && Moved(_bounceToY, _scrollMinY, _scrollMaxY))
+        {
+            _vectorAnimatorBounceY.Stop();
+            var y = (float)ViewportOffsetY;
+            BounceY(y, y - CalculateOverscrollDistance(0, y).Y, 0);
+        }
+
+        if (_vectorAnimatorBounceX is { IsRunning: true } && Moved(_bounceToX, _scrollMinX, _scrollMaxX))
+        {
+            _vectorAnimatorBounceX.Stop();
+            var x = (float)ViewportOffsetX;
+            BounceX(x, x - CalculateOverscrollDistance(x, 0).X, 0);
         }
     }
 
@@ -387,16 +415,6 @@ public partial class SkiaScroll
                     }
                 }
             };
-        }
-
-        if (_vectorAnimatorBounceY.IsRunning)
-        {
-            _vectorAnimatorBounceY.Stop();
-        }
-
-        if (_vectorAnimatorBounceX.IsRunning)
-        {
-            _vectorAnimatorBounceX.Stop();
         }
 
         SetDetectIndexChildPoint(TrackIndexPosition);
@@ -567,6 +585,7 @@ public partial class SkiaScroll
         {
             var spring = new Spring((float)(1 * (1 + RubberDamping)), 200, (float)(0.5f * (1 + RubberDamping)));
             _animatorFlingX.Stop();
+            _bounceToX = offsetTo;
             _vectorAnimatorBounceX.Initialize(offsetTo, displacement, velocity, spring);
             _vectorAnimatorBounceX.Start();
         }
@@ -588,6 +607,7 @@ public partial class SkiaScroll
         {
             _animatorFlingY.Stop();
             var spring = new Spring((float)(1 * (1 + RubberDamping)), 200, (float)(0.5f * (1 + RubberDamping)));
+            _bounceToY = offsetTo;
             _vectorAnimatorBounceY.Initialize(offsetTo, displacement, velocity, spring);
             _vectorAnimatorBounceY.Start();
         }
