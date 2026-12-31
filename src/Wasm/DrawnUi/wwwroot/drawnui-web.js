@@ -363,9 +363,19 @@ function setupInputHandlers() {
     // aspect-locked / centered / letterboxed canvas); harmless when it is at 0,0.
     const relX = e => e.clientX - canvas.getBoundingClientRect().left;
     const relY = e => e.clientY - canvas.getBoundingClientRect().top;
-    canvas.addEventListener('pointerdown', e => onPointerDown?.(e.pointerId, relX(e), relY(e), e.button, e.buttons, e.pointerType ?? 'mouse'));
+    const fingers = new Set(); // touch pointers counted as down
+    let lastTouchDown = null;
+    const press = e => {
+        if (e.pointerType === 'touch') {
+            fingers.add(e.pointerId);
+            lastTouchDown = e;
+        }
+        onPointerDown?.(e.pointerId, relX(e), relY(e), e.button, e.buttons, e.pointerType ?? 'mouse');
+    };
+    canvas.addEventListener('pointerdown', press);
     canvas.addEventListener('pointermove', e => onPointerMove?.(e.pointerId, relX(e), relY(e), e.buttons, e.pointerType ?? 'mouse'));
     canvas.addEventListener('pointerup', e => {
+        fingers.delete(e.pointerId);
         onPointerUp?.(e.pointerId, relX(e), relY(e), e.button, e.buttons, e.pointerType ?? 'mouse');
         if (e.pointerType !== 'mouse') {
             _updateTouchAction?.();
@@ -386,7 +396,28 @@ function setupInputHandlers() {
         onPointerDown?.(id, relX(e), relY(e), 0, 1, 'touch');
         onPointerUp?.(id, relX(e), relY(e), 0, 0, 'touch');
     });
-    canvas.addEventListener('pointercancel', e => { onPointerCancel?.(e.pointerId); if (e.pointerType !== 'mouse') _updateTouchAction?.(); });
+    canvas.addEventListener('pointercancel', e => { fingers.delete(e.pointerId); onPointerCancel?.(e.pointerId); if (e.pointerType !== 'mouse') _updateTouchAction?.(); });
+    // The browser's own count of fingers decides who is down: iPhone Safari can take a running touch for its page swipe
+    // and never report its end, and the next finger would count as the second one of a pinch. Whoever is still counted
+    // when the first finger lands, or when no finger is left, is cancelled (a cancel is no tap).
+    const dropFingers = () => {
+        if (!fingers.size) return;
+        const lost = [...fingers];
+        fingers.clear();
+        for (const id of lost) onPointerCancel?.(id);
+        _updateTouchAction?.();
+    };
+    window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && e.isPrimary) dropFingers(); }, true);
+    window.addEventListener('touchstart', e => {
+        // one finger on the glass, but the browser called it the second: it starts anew as the first
+        if (e.touches.length !== 1 || fingers.size < 2) return;
+        dropFingers();
+        press(lastTouchDown);
+    }, { capture: true, passive: true });
+    for (const name of ['touchend', 'touchcancel'])
+        window.addEventListener(name, e => { if (!e.touches.length) dropFingers(); }, { capture: true, passive: true });
+    window.addEventListener('pagehide', dropFingers);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) dropFingers(); });
     // Gestures="Enabled" shares the wheel with the page: the default is prevented only when a control used it
     canvas.addEventListener('wheel', e => { const used = moduleOnWheel?.(e.deltaX, e.deltaY, e.deltaMode, relX(e), relY(e), e.ctrlKey || e.metaKey); if (!_shareInput || used) e.preventDefault(); }, { passive: false });
     // right click / long press / Menu key: a control that handles ContextMenu suppresses the browser menu
