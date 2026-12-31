@@ -51,7 +51,9 @@ var nativeSettings = new NativeWindowSettings
 
 };
 
-root.Start(canvas);
+int shot = 0;
+var capture = Environment.GetEnvironmentVariable("ATELIER_CAPTURE") is { Length: > 0 };
+root.Start(canvas, capture ? () => shot / 60f : null);
 // Optional hidden GPU capture for comparisons. Normal sessions never read pixels.
 if (Environment.GetEnvironmentVariable("ATELIER_CAPTURE") is { Length: > 0 } output)
 {
@@ -67,7 +69,10 @@ if (Environment.GetEnvironmentVariable("ATELIER_CAPTURE") is { Length: > 0 } out
     var (w,h) = (hidden.FramebufferSize.X, hidden.FramebufferSize.Y);
     host.Resize(w,h);
     var timer = System.Diagnostics.Stopwatch.StartNew();
-    do { host.Render(); Thread.Sleep(10); } while(timer.Elapsed.TotalSeconds < 3);
+    // Two seconds for the studio light and shaders, then the same 180 frames every time.
+    do { host.Render(); Thread.Sleep(10); } while(timer.Elapsed.TotalSeconds < 2);
+    for(shot = 1; shot <= 180; shot++) host.Render();
+    Console.Error.WriteLine($"{timer.Elapsed.TotalSeconds:0.0} s");
     using var bitmap = new SKBitmap(w,h,SKColorType.Rgba8888,SKAlphaType.Opaque);
     OpenTK.Graphics.OpenGL4.GL.ReadPixels(0,0,w,h,OpenTK.Graphics.OpenGL4.PixelFormat.Rgba,
         OpenTK.Graphics.OpenGL4.PixelType.UnsignedByte,bitmap.GetPixels());
