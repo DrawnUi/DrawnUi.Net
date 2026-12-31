@@ -50,7 +50,7 @@ result back onto the canvas. No code-behind required.
 uniform shader iImage1;          // input texture (the control's output)
 uniform float2 iResolution;      // size of the drawn area, in pixels
 uniform float2 iImageResolution; // input texture size, in pixels (see below)
-uniform float  iTime;            // frame timestamp in seconds (see Animation)
+uniform float  iTime;            // seconds since the app drew its first shader (see Animation)
 uniform float2 iOffset;          // canvas position of the texture's top-left pixel
 uniform float4 iMouse;           // xy = current position, zw = start position, pixels
 ```
@@ -256,9 +256,8 @@ sourced:
 
 ## Animation and `iTime`
 
-`iTime` is the canvas frame timestamp converted to seconds. It is **not** time
-since the effect started: it is a platform timestamp that keeps growing, so do
-not expect it to begin at 0.
+`iTime` counts seconds since the app drew its first shader effect. All effects
+share this clock, so an effect that appears later does not begin at 0.
 
 **Nothing redraws the control for you.** A time-driven shader only advances
 when something invalidates the control. Keep it redrawing with an animator, for
@@ -272,10 +271,8 @@ new SkiaLayer
 .UpdateNonStop()
 ```
 
-Because `iTime` is a large number stored in a 32-bit float, its precision drops
-as the timestamp grows. For animations that must stay smooth over long
-sessions, keep your own time value wrapped to the animation period and pass it
-with `SetUniform`.
+For an animation with its own start, such as a flash after a tap, pass your own
+progress with `SetUniform`, or use `AnimatedShaderEffect` and call `Play()`.
 
 `SetUniform` and `SkiaEffect.Update()` both request a redraw.
 
