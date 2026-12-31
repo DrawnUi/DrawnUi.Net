@@ -108,6 +108,44 @@ public class DaylightTests
         Assert.InRange(c.Z / c.W, -1, 1);
     }
 
+    [Theory]
+    [InlineData(5, 0)]
+    [InlineData(5, 10)]
+    // ranges that end before the model starts, down to next to nothing
+    [InlineData(5, 3)]
+    [InlineData(5, 1)]
+    [InlineData(5, 0.001f)]
+    [InlineData(200, 10)]
+    // inside the model
+    [InlineData(0.2f, 0)]
+    [InlineData(0.2f, 1)]
+    public void A_spots_map_has_its_near_end_well_before_its_far_end(float height, float range)
+    {
+        var spot = Light.Spot(new Vector3(0, 0, height), new Vector3(0, 0, -1), Colors.White, 1, range, 10, 20);
+        var s = Shadows3D.Of(new[] { spot }, Shadows3D.OwnLight, new Vector3(-1), new Vector3(1), 0, 0, Matrix4x4.Identity, 400, 300);
+        var m = s.Casters[0].ViewProj;
+        float Depth(float along)
+        {
+            var p = Vector4.Transform(new Vector4(0, 0, height - along, 1), m);
+            return p.Z / p.W;
+        }
+
+        var far = range > 0 ? range : height + MathF.Sqrt(3) * 8;
+        Assert.Equal(1, Depth(far), 2);
+        Assert.InRange(Depth(far * 0.101f), -1, 0.999f);
+        Assert.True(Depth(far * 0.2f) < Depth(far * 0.4f) && Depth(far * 0.4f) < Depth(far));
+    }
+
+    [Fact]
+    public void A_part_that_leaves_the_model_toward_the_spot_still_casts()
+    {
+        var spot = Light.Spot(new Vector3(0, 0, 9), new Vector3(0, 0, -1), Colors.White, 1, 0, 10, 20);
+        var s = Shadows3D.Of(new[] { spot }, Shadows3D.OwnLight, new Vector3(-1), new Vector3(1), 0, 0, Matrix4x4.Identity, 400, 300);
+        // two thirds of the way from the model to the light
+        var p = Vector4.Transform(new Vector4(0, 0, 6.5f, 1), s.Casters[0].ViewProj);
+        Assert.InRange(p.Z / p.W, -1, 1);
+    }
+
     [Fact]
     public void Only_surfaces_that_can_come_out_transparent_cut()
     {
