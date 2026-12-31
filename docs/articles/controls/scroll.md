@@ -149,7 +149,7 @@ myScroll.ScrollToIndex(5, true);
 // Bring any control inside the scroll into view
 SkiaScroll.EnsureVisible(targetElement);
 
-// Edges
+// First and last item, also in big lists that keep only part of their items loaded
 myScroll.ScrollToTop(0.25f);
 myScroll.ScrollToBottom(0.25f);
 ```

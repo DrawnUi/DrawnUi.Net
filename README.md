@@ -130,6 +130,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Symbols and color emoji on every platform: add `fonts.AddSymbols()` and `fonts.AddEmojis()` in ConfigureFonts, then set `FontFamilyFallback = "FontSymbols, FontEmoji"` on a label
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
@@ -143,6 +144,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Path shapes fill their box with any SVG path data, and Bevel and Emboss follow path outline
   * Path shapes with a stroke fill their box exactly, with the stroke inside, as rectangles do
   * .NET 10 desktop, mobile and Blazor Server apps draw with SkiaSharp 4.159, same as on .NET 11
+  * Web (Blazor and pure WebAssembly): touch input stays exact when iPhone Safari takes a finger for its own page swipe
   * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
   * Windows: MAUI and WinUI 3 apps build and start with the .NET 10 SDK as well as with the .NET 11 SDK
