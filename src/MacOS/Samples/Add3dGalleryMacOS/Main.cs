@@ -58,7 +58,7 @@ public class AppDelegate : NSApplicationDelegate
 
         var view = new DrawnUiView();
         view.Canvas.BackgroundColor = Theme.Page;
-        var root = new GalleryRoot("DrawnUI.NET for macOS", "src/MacOS/Samples/Add3dGalleryMacOS");
+        var root = PkgTest.MirrorPage.Create(true);
         view.Content = root;
 
         _window = new NSWindow(new CGRect(200, 100, 980, 820),
@@ -72,10 +72,6 @@ public class AppDelegate : NSApplicationDelegate
         _window.MakeKeyAndOrderFront(this);
         if (Environment.GetEnvironmentVariable("DRAWNUI_NO_ACTIVATE") != "1")
             NSApplication.SharedApplication.Activate();
-
-        var perf = Environment.GetEnvironmentVariable("ADD3D_PERF");
-        if (!string.IsNullOrEmpty(perf))
-            PerfProbe.Start(root.Gallery, "perf=" + perf);
     }
 
     private static void BuildMenu()

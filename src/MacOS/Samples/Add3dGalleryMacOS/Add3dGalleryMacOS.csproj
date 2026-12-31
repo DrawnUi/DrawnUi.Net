@@ -18,9 +18,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\DrawnUi.MacOS\DrawnUi.MacOS.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.MacOS.Game\DrawnUi.MacOS.Game.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.MacOS.Add3d\DrawnUi.MacOS.Add3d.csproj" />
+        <PackageReference Include="DrawnUi.MacOS" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.MacOS.Game" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.MacOS.Add3d" Version="11.0.1" />
     </ItemGroup>
 
     <!-- the shared pages name their types without AppKit in view -->
@@ -43,9 +43,8 @@
     <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
     <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
 
-    <!-- the add-on's native library -->
-    <Import Project="..\..\..\iOS\Addons\DrawnUi.iOS.Add3d\DrawnUi.Apple.Add3d.App.props" />
-
-    <Import Project="..\..\DrawnUi.MacOS\DrawnUi.MacOS.targets" />
+    <ItemGroup>
+        <Compile Include="..\..\..\Shared\Samples\Add3dCheck\CheckPage.cs" Link="CheckPage.cs" />
+    </ItemGroup>
 
 </Project>

@@ -23,15 +23,7 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         var view = new DrawnUiView(); // first: it initializes DrawnUI
         view.Canvas.BackgroundColor = Theme.Header;
 
-#if MACCATALYST
-
-        var root = new GalleryRoot("DrawnUI.NET for Mac Catalyst", "src/MacCatalyst/Samples/Add3dGalleryMacCatalyst");
-
-#else
-
-        var root = new GalleryRoot("DrawnUI.NET for iOS", "src/iOS/Samples/Add3dGalleryIos");
-
-#endif
+        var root = new SkiaLayer { VerticalOptions = LayoutOptions.Fill, Children = { PkgTest.MirrorPage.Create(true) } };
 
         view.Content = root;
         view.SafeAreaChanged += (_, _) =>
@@ -52,10 +44,6 @@ public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
         windowScene.RequestGeometryUpdate(new UIWindowSceneGeometryPreferencesMac(new CGRect(200, 100, 980, 820)), null);
 
 #endif
-
-        var perf = Environment.GetEnvironmentVariable("ADD3D_PERF");
-        if (!string.IsNullOrEmpty(perf))
-            PerfProbe.Start(root.Gallery, "perf=" + perf);
     }
 
     private sealed class CanvasController : UIViewController

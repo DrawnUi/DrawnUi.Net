@@ -18,13 +18,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\DrawnUi.iOS\DrawnUi.iOS.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.iOS.Game\DrawnUi.iOS.Game.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.iOS.Add3d\DrawnUi.iOS.Add3d.csproj" />
+        <PackageReference Include="DrawnUi.iOS" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.iOS.Game" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.iOS.Add3d" Version="11.0.1" />
     </ItemGroup>
-
-    <!-- PNG files stay readable for SkiaSharp; the NuGet package brings this along -->
-    <Import Project="..\..\DrawnUi.iOS\DrawnUi.iOS.props" />
 
     <!-- DrawnUI resolves "fonts/..." in the app bundle -->
     <ItemGroup>
@@ -35,7 +32,8 @@
     <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
     <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
 
-    <!-- the add-on's native library -->
-    <Import Project="..\..\Addons\DrawnUi.iOS.Add3d\DrawnUi.Apple.Add3d.App.props" />
+    <ItemGroup>
+        <Compile Include="..\..\..\Shared\Samples\Add3dCheck\CheckPage.cs" Link="CheckPage.cs" />
+    </ItemGroup>
 
 </Project>

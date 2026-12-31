@@ -18,13 +18,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\DrawnUi.MacCatalyst\DrawnUi.MacCatalyst.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Game\DrawnUi.MacCatalyst.Game.csproj" />
-        <ProjectReference Include="..\..\Addons\DrawnUi.MacCatalyst.Add3d\DrawnUi.MacCatalyst.Add3d.csproj" />
+        <PackageReference Include="DrawnUi.MacCatalyst" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.MacCatalyst.Game" Version="1.11.0.15" />
+        <PackageReference Include="DrawnUi.MacCatalyst.Add3d" Version="11.0.1" />
     </ItemGroup>
-
-    <!-- apps on the NuGet package get this file from it -->
-    <Import Project="..\..\..\iOS\DrawnUi.iOS\DrawnUi.iOS.props" />
 
     <!-- startup and window: the files of Add3dGalleryIos -->
     <ItemGroup>
@@ -43,7 +40,8 @@
     <!-- The app itself (pages and models), shared with the web, MAUI and desktop heads. -->
     <Import Project="..\..\..\Shared\Samples\Add3dGallery.Shared\Add3dGallery.Shared.projitems" Label="Shared" />
 
-    <!-- the add-on's native library -->
-    <Import Project="..\..\..\iOS\Addons\DrawnUi.iOS.Add3d\DrawnUi.Apple.Add3d.App.props" />
+    <ItemGroup>
+        <Compile Include="..\..\..\Shared\Samples\Add3dCheck\CheckPage.cs" Link="CheckPage.cs" />
+    </ItemGroup>
 
 </Project>
