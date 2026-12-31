@@ -6492,6 +6492,9 @@ namespace DrawnUi.Draw
             if (IsDisposed || IsDisposing)
                 return ScaledSize.Default;
 
+            if (_sizeRequestQueued || _paddingQueued)
+                ApplyQueuedSizes();
+
             if (!WasMeasured)
             {
                 UpdateSizeRequest();
@@ -6509,11 +6512,61 @@ namespace DrawnUi.Draw
             return OnMeasuring(widthConstraint, heightConstraint, scale);
         }
 
+        // A size, margin or padding set off the drawing thread is applied with the next frame. A measure that comes
+        // first (a list row bound and measured in the background) takes it at once, or it measures with the old one.
+        private volatile bool _sizeRequestQueued;
+        private volatile bool _paddingQueued;
+
+        /// <summary>
+        /// The platform partial calls it when a size request or a margin changed.
+        /// </summary>
+        void QueueSizeRequest()
+        {
+            _sizeRequestQueued = true;
+            SyncUniqueAction(() =>
+            {
+                InvalidateMeasure();
+                UpdateSizeRequest();
+            }, 1);
+        }
+
+        /// <summary>
+        /// The platform partial calls it when the padding changed.
+        /// </summary>
+        void QueuePadding()
+        {
+            _paddingQueued = true;
+            SyncUniqueAction(() =>
+            {
+                ApplyPadding();
+                InvalidateMeasure();
+            }, 3);
+        }
+
+        void ApplyPadding()
+        {
+            _paddingQueued = false;
+            UsePadding = OnPaddingSet(this.Padding);
+        }
+
+        void ApplyQueuedSizes()
+        {
+            if (_paddingQueued)
+                ApplyPadding();
+
+            if (_sizeRequestQueued)
+                UpdateSizeRequest();
+
+            NeedMeasure = true;
+        }
+
         /// <summary>
         /// Calculates SizeRequest, Margins etc
         /// </summary>
         public virtual void UpdateSizeRequest()
         {
+            _sizeRequestQueued = false;
+
             var oldMargins = Margins;
             var oldSizeRequest = SizeRequest;
 
