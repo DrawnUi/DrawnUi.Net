@@ -1266,6 +1266,13 @@ public partial class SkiaScroll
                     Math.Clamp(offset.X, hard.Left, hard.Right),
                     Math.Clamp(offset.Y, hard.Top, hard.Bottom));
 
+                if (OrderedScrollToIndex.ToContentEnd)
+                {
+                    offset = Orientation == ScrollOrientation.Horizontal
+                        ? new SKPoint(hard.Left, offset.Y)
+                        : new SKPoint(offset.X, hard.Top);
+                }
+
                 if (AreEqual((float)InternalViewportOffset.Units.X, offset.X, 0.5)
                     && AreEqual((float)InternalViewportOffset.Units.Y, offset.Y, 0.5))
                 {
@@ -1488,6 +1495,13 @@ public partial class SkiaScroll
 
     public void ScrollToTop(float maxTimeSecs)
     {
+        // a big list keeps a slice of its source resident: offset 0 is the slice's first item
+        if (Content is SkiaLayout { ItemsWindow.CanSlideBackward: true })
+        {
+            ScrollToIndex(0, maxTimeSecs > 0);
+            return;
+        }
+
         if (Orientation == ScrollOrientation.Vertical)
         {
             ScrollTo(InternalViewportOffset.Units.X, 0, maxTimeSecs, false);
@@ -1504,6 +1518,15 @@ public partial class SkiaScroll
 
     public void ScrollToBottom(float maxTimeSecs)
     {
+        // a big list keeps a slice of its source resident: the content ends with the slice's last item
+        if (Content is SkiaLayout { ItemsWindow.CanSlideForward: true } big)
+        {
+            ScrollToIndex(big.ItemsWindow.Source.Count - 1, maxTimeSecs > 0, RelativePositionType.End);
+            if (OrderedScrollToIndex.IsSet)
+                OrderedScrollToIndex.ToContentEnd = true;
+            return;
+        }
+
         // For virtualized lists with unmeasured items, use estimated bottom position
         if (UseVirtual && Content is SkiaLayout layout && layout.IsTemplated &&
             layout.MeasureItemsStrategy == MeasuringStrategy.MeasureVisible)
