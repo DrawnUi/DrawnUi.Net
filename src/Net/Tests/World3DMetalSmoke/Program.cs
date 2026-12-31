@@ -128,8 +128,8 @@ public sealed partial class IslesPage
         Matrix4x4[] poses = [Matrix4x4.Identity, Matrix4x4.CreateTranslation(0,.2f,.34f)];
         foreach (bool msaa in new[] { true, false })
         {
-            var warm = w.PollShaderWarmup(480, 320, camera, poses, 0, msaa, true);
-            if (!warm.Complete || warm.Ready != warm.Total || warm.Total == 0)
+            var warm = Prepare(() => w.PollShaderWarmup(480, 320, camera, poses, 0, msaa, true));
+            if (warm.Ready != warm.Total || warm.Total == 0)
                 throw new InvalidOperationException($"Incomplete combined warmup {warm}");
             ulong faces = 0, probes = 0;
             for (int frame = 0; frame < 6; frame++)
@@ -167,6 +167,21 @@ public sealed partial class IslesPage
             throw new InvalidOperationException($"Unexpected passes after reset {w.Stats}");
     }
 
+    /// <summary>Metal compiles the shaders side by side, in the background: asks until all of them are there.</summary>
+    static WorldShaderWarmup Prepare(Func<WorldShaderWarmup> poll)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        while (true)
+        {
+            var state = poll();
+            if (state.Complete)
+                return state;
+            if (clock.Elapsed.TotalSeconds > 60)
+                throw new TimeoutException($"Metal shaders are not ready after 60 s: {state}");
+            Thread.Sleep(5);
+        }
+    }
+
     static void CheckLod(GRContext gr, nint device, nint queue)
     {
         using var world = new World3DGl(gr, device, queue);
@@ -178,8 +193,8 @@ public sealed partial class IslesPage
         ulong Draw(float distance, bool msaa)
         {
             var camera = new Camera3D(new(0, .6f * distance, .8f * distance), Vector3.Zero, 45, .05f, 100);
-            var warm = world.PollShaderWarmup(256, 256, camera, poses, 0, msaa, false);
-            if (!warm.Complete || warm.Ready != warm.Total || warm.Total == 0)
+            var warm = Prepare(() => world.PollShaderWarmup(256, 256, camera, poses, 0, msaa, false));
+            if (warm.Ready != warm.Total || warm.Total == 0)
                 throw new InvalidOperationException($"Incomplete Metal warmup {warm}");
             var image = world.Render(256, 256, camera, poses, msaa: msaa);
             var stats = world.Stats;
@@ -204,6 +219,13 @@ public sealed partial class IslesPage
         Directory.CreateDirectory(folder);
         var preparation = view.WarmUpAsync();
         long nanos = 0;
+        view.Msaa = true;
+        Prepare(() =>
+        {
+            view.RenderWorld(gr, 960, 540, nanos);
+            return preparation.IsCompleted ? preparation.GetAwaiter().GetResult() : default;
+        });
+
         foreach (int width in new[] { 960, 960, 800 })
         {
             Advance(1f / 60);
