@@ -32,6 +32,20 @@ public class ShadowGridTests
     }
 
     [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Shadow_maps_are_asked_for_a_point_inside_the_triangle_and_bumps_keep_their_own(bool gl)
+    {
+        var (vs, fs, _) = Programs3D.SlotTexts(Slots.Empty.Variant(false, 1, 2), glSurface: gl);
+        Assert.Contains("#define DUI_SHADOWS 1\n", vs);
+        Assert.Contains("#define DUI_SHADOWS 1\n", fs);
+        Assert.Contains("\ncentroid out highp vec4 v_shadow0;", vs);
+        Assert.Contains("\ncentroid in highp vec4 v_shadow0;", fs);
+        Assert.Contains("\nin vec3 v_pos;", fs);
+        Assert.DoesNotContain("#define DUI_SHADOWS", Programs3D.SlotTexts(Slots.Empty, glSurface: gl).Vs);
+    }
+
+    [Theory]
     [InlineData(null, 0)]
     [InlineData(1, 1)]
     [InlineData(4, 2)]

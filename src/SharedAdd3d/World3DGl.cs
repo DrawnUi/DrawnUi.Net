@@ -1095,7 +1095,7 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     /// <summary>Keeps light above white until the end of the frame: bloom, lens blur and exposure then tell a lamp from a
     /// white wall. Without them the picture stays the same. Off by default. Set it in Build, before the shaders warm up,
-    /// and switch it at run time with DisabledFeatures. Drawn with OpenGL and WebGL2; elsewhere the world draws without it.</summary>
+    /// and switch it at run time with DisabledFeatures. Drawn on computers and in the browser; phones and tablets draw the world without it.</summary>
     public void SetHdr(bool on)
     {
         Check();
@@ -1110,7 +1110,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// <summary>One or two sharper shadow maps near the camera: the width of each in world units, 0 = none (default).
     /// They follow the camera inside the shadow map of SetLighting, share its resolution and blend into it without a
     /// line. About a quarter of the next one each: 12 and 50 in a map of 200. Set them in Build, before the shaders warm
-    /// up. Drawn with OpenGL and WebGL2; elsewhere the one map of SetLighting stays.</summary>
+    /// up. Drawn on computers and in the browser; on phones and tablets the one map of SetLighting stays.</summary>
     public void SetNearShadows(float near, float middle = 0)
     {
         Check();
@@ -1259,10 +1259,19 @@ public sealed unsafe partial class World3DGl : IDisposable
         if (dui_world_wet_v1(_id,index,p) == 0) throw new ArgumentException("Expected wear map and finite parameters.");
     }
 
+    /// <summary>What the last drawn frame took.</summary>
+    /// <param name="Visible">Objects drawn: inside the camera's view and their distance limit.</param>
+    /// <param name="Batches">Draw batches of the main picture.</param>
+    /// <param name="ShadowBatches">Draw batches of the shadow maps.</param>
+    /// <param name="ScreenBatches">Additional opaque batches drawn for screen reflections.</param>
+    /// <param name="PlanarBatches">Draw batches of the mirror (<see cref="MirrorY"/>).</param>
+    /// <param name="ProbeFaces">Cubemap faces refreshed for reflection probes.</param>
+    /// <param name="ProbeBatches">Draw batches of those faces.</param>
+    /// <param name="Triangles">Triangles of the main picture, every copy counted. Shadow maps and mirrors are not included.</param>
     public readonly record struct FrameStats(ulong Visible, ulong Batches, ulong ShadowBatches, ulong ScreenBatches,
         ulong PlanarBatches, ulong ProbeFaces, ulong ProbeBatches, ulong Triangles);
 
-    /// <summary>Optional diagnostic call. Does not read GPU pixels.</summary>
+    /// <summary>Counts of the last drawn frame, for diagnostics. Call on the render thread. Does not read GPU pixels.</summary>
     public FrameStats Stats
     {
         get

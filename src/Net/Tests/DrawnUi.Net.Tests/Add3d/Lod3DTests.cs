@@ -31,4 +31,16 @@ public class Lod3DTests
             count = level.Indices.Length;
         }
     }
+
+    [Fact]
+    public void A_shadow_map_draws_no_mesh_further_off_than_twice_its_bias()
+    {
+        var levels = new[] { 0.01f, 0.02f, 0.08f }.Select(e => new Lod3D.Level { Error = e }).ToArray();
+
+        Assert.Equal(0, Lod3D.ChooseShadow(levels, 1, 0.004f));
+        Assert.Equal(2, Lod3D.ChooseShadow(levels, 1, 0.0125f));
+        Assert.Equal(3, Lod3D.ChooseShadow(levels, 1, 0.05f));
+        // the same mesh three times larger stands three times further off
+        Assert.Equal(1, Lod3D.ChooseShadow(levels, 3, 0.025f));
+    }
 }

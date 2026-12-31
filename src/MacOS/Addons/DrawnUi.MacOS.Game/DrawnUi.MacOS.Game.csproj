@@ -7,7 +7,7 @@
         <PackageIcon>icon128.png</PackageIcon>
         <CreatePackage>false</CreatePackage>
         <TargetFrameworks>net10.0-macos;net11.0-macos</TargetFrameworks>
-        <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>

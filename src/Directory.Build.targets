@@ -34,6 +34,12 @@
         <DefineConstants>$(DefineConstants);SKIASHARP_MESH</DefineConstants>
     </PropertyGroup>
 
+    <!-- .NET 10 Windows parts are built against the Windows pack of the .NET 10 SDK: the .NET 11 SDK brings a newer
+         WinRT.Runtime (2.3.1), which an app made with the .NET 10 SDK (2.2.0) does not have at start -->
+    <PropertyGroup Condition="$(TargetFramework.StartsWith('net10.0-windows10.0.19041'))">
+        <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
+    </PropertyGroup>
+
     <!-- packages are packed on the .NET 11 SDK (nugets/global.json selects it), which makes the .NET 11 targets too -->
     <Target Name="DrawnUiPackNeedsNet11Sdk" BeforeTargets="GenerateNuspec" Condition="!$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">
         <Error Text="Pack $(MSBuildProjectName) with the .NET 11 SDK (run nugets/makenugets.bat, or dotnet pack from the nugets folder, where global.json selects it): SDK $(NETCoreSdkVersion) makes no net11 targets." />

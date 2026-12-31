@@ -1,6 +1,7 @@
 using Xunit;
 using System.Runtime.InteropServices;
 using DrawnUi.Add3d;
+using DrawnUi.Draw;
 
 namespace DrawnUi.Net.Tests.Add3d;
 
@@ -353,6 +354,32 @@ public class VulkanTranslateTests
                         Assert.Contains(input, p.VsMsl);
             }
         }
+    }
+
+    /// <summary>
+    /// A slot brings the light functions in its own text (Lights.Sksl before it) and lights any point with them, without
+    /// shadows. Those of the program, which read the surface's shadow maps, stand after the slots: out of their reach.
+    /// </summary>
+    [TranslatorFact]
+    public void A_slot_lights_any_point_with_its_own_copy_of_the_light_functions()
+    {
+        const string call = "half4 main(float2 p) { return half4(lightSurface(iPosition + 0.5, iNormal, iViewDirection, float3(1.0), 0.5), 1.0); }";
+        const string inputs = "uniform float3 iPosition; uniform float3 iNormal; uniform float3 iViewDirection;\n";
+        static Slots With(string color)
+        {
+            var slots = Slots.Empty.Set(Slot.Color, color);
+            slots.Lit = true;
+            slots.Shadows = 2;
+            return slots;
+        }
+
+        var fs = Programs3D.SlotTexts(With(Lights.Sksl + inputs + call)).Fs;
+        var own = fs.IndexOf("#undef lightShadow", StringComparison.Ordinal);
+        Assert.Contains(Lights.ShadowHook, fs[..own]);
+        Assert.DoesNotContain("return dui_light_shadow(i", fs[..own]);
+        Assert.Contains("return dui_light_shadow(i", fs[own..]);
+        Vulkan(With(Lights.Sksl + inputs + call));
+        Assert.Throws<InvalidOperationException>(() => Vulkan(With(inputs + call)));
     }
 
     [TranslatorFact]

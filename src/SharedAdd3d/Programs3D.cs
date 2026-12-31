@@ -47,7 +47,7 @@ void main() {
     float k = 1.0;
     for (int s = 0; s < 2; s++) {
         if (s >= u_shadow_count) break;
-        k = min(k, dui_shadow_map(s, v_field, vec3(0.0, 0.0, 1.0)));
+        k = min(k, dui_shadow_map(s, u_shadow_vp[s] * vec4(v_field, 1.0), vec3(0.0, 0.0, 1.0)));
     }
     o_color = vec4(0.0, 0.0, 0.0, (1.0 - k) * u_ground);
 }
@@ -140,9 +140,10 @@ vec4 dui_eval(sampler2D s, vec2 p) {
             code.Append(Shaders3D.SlotCode(slot, slots[slot], own));
         if (lights)
         {
-            // The library's shadow hook (1 in 2D) reads this surface's shadow maps.
+            // The library's shadow hook (1 in 2D) reads this surface's shadow maps, at the surface: only the program's own
+            // lighting calls it, a slot has its own copy of the library.
             var library = Lights.Sksl.Replace(Lights.ShadowHook,
-                "float lightShadow(int i, float3 position) { return dui_light_shadow(i, position, normalize(mat3(u_field) * v_nrm)); }");
+                "float lightShadow(int i, float3 position) { return dui_light_shadow(i, normalize(mat3(u_field) * v_nrm)); }");
             code.Append(Shaders3D.LibraryCode(library, own));
         }
         var insert = new StringBuilder();
@@ -297,7 +298,11 @@ vec4 dui_eval(sampler2D s, vec2 p) {
         var fs = WithSlots(glSurface ? (mirrorClip ? GlFs : GlFsNoMirror) : slots.OwnStreams ? OwnFs(slots.Finish, mirrorClip) : slots.Finish == 2 ? (mirrorClip ? GlassFs : GlassFsNoMirror) : slots.Finish == 1 ? (mirrorClip ? FinishFs : FinishFsNoMirror) : (mirrorClip ? MainFsLf : MainFsNoMirror), slots, FragmentSlots, slots.Lit, slots.Cut, false, decls);
         // The shadow maps it reads, before the shadow code (shaders/shadow.glsl).
         if (slots.Shadows > 0)
-            fs = fs.Replace("#version 300 es\n", $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n{ShadowGridDefines(slots.ShadowGrid)}");
+        {
+            var header = $"#version 300 es\n#define DUI_SHADOWS {slots.Shadows}\n" + (slots.Shadows > 1 ? "#define DUI_SHADOWS_2\n" : "");
+            fs = fs.Replace("#version 300 es\n", header + ShadowGridDefines(slots.ShadowGrid));
+            vs = vs.Replace("#version 300 es\n", header);
+        }
         if (slots.Morph)
             vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
 

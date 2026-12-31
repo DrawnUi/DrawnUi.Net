@@ -97,7 +97,7 @@ public partial class SkiaModel3D
     /// <summary>
     /// SkSL added to every surface unshaded, as light it gives off (a 2D <see cref="SkiaShaderEffect"/>'s text:
     /// <c>half4 main(float2 fragCoord)</c>, fragCoord = uv * <see cref="ShaderWidth"/>, <see cref="ShaderHeight"/>);
-    /// null = none. OpenGL and WebGL2.
+    /// null = none. OpenGL, WebGL2, Vulkan and Metal.
     /// </summary>
     public string GlowShader { get => Surface.Shaders.Slots[Slot.Glow]; set => Surface.SetSlot(Slot.Glow, value); }
 
@@ -185,7 +185,7 @@ public partial class SkiaModel3D
     /// <summary>Lit by the canvas's lights (<see cref="DrawnUi.Views.DrawnView.SetLights"/>) instead of <see cref="Lights"/>.</summary>
     public bool UseAppLights { get => _surface?.UseAppLights ?? false; set => Surface.SetUseAppLights(value); }
 
-    /// <summary>The model shadows itself, from the look's light or the first sun and the first spot of its lights. OpenGL and WebGL2.</summary>
+    /// <summary>The model shadows itself, from the look's light or the first sun and the first spot of its lights. OpenGL, WebGL2, Vulkan and Metal.</summary>
     public bool Shadows { get => _surface?.Shadows.On ?? false; set { Surface.Shadows.On = value; Update(); } }
 
     /// <summary>A floor under the model showing only its shadows, this dark (0.35 by default, 0 = none).</summary>
@@ -232,10 +232,10 @@ public partial class SkiaModel3D
     /// <summary>The sun's light streaming between objects (the first directional light is the sun); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public LightShafts? LightShafts { get => _surface?.LightShafts; set { Surface.LightShafts = value; Update(); } }
 
-    /// <summary>Ordered SkSL passes on desktop GL, WebGL2 and Metal. Set null to disable.</summary>
+    /// <summary>Ordered SkSL passes on OpenGL, WebGL2, Vulkan and Metal. Set null to disable.</summary>
     public PostChain3D PostChain { get => _surface?.PostChain; set { Surface.PostChain = value; Update(); } }
 
-    /// <summary>Depth-based focus on desktop GL, WebGL2 and Metal.</summary>
+    /// <summary>Depth-based focus on OpenGL, WebGL2, Vulkan and Metal.</summary>
     public DepthOfField? DepthOfField { get => _surface?.DepthOfField; set { Surface.DepthOfField = value; Update(); } }
 
     /// <summary>A polished floor under the model that mirrors it; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>

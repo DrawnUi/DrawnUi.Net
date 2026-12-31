@@ -81,8 +81,14 @@ public class SkiaWorld3D : SkiaControl
         set => builder = value == null ? null : new Builder(value);
     }
 #if ANDROID || IOS || MACCATALYST || (WINDOWS && !OPENTK && !WPF)
+    /// <summary>Runs before each drawn frame, on the render thread: move the camera, change <see cref="Transforms"/>. The number is
+    /// seconds since the world was created for the current graphics context, not the time since the last frame; it starts
+    /// again from 0 when the context changes.</summary>
     public new Action<SkiaWorld3D, float>? Frame { get; set; }
 #else
+    /// <summary>Runs before each drawn frame, on the render thread: move the camera, change <see cref="Transforms"/>. The number is
+    /// seconds since the world was created for the current graphics context, not the time since the last frame; it starts
+    /// again from 0 when the context changes.</summary>
     public Action<SkiaWorld3D, float>? Frame { get; set; }
 #endif
     /// <summary>Scale 3D only. Auto targets half display refresh, without limiting presentation.</summary>
@@ -100,8 +106,11 @@ public class SkiaWorld3D : SkiaControl
     public float? TargetFps { get; set; }
     /// <summary>Opt into density-aware sizing while AdaptiveResolution is enabled.</summary>
     public Density3D? Density { get; set; }
+    /// <summary>Lowest scale <see cref="AdaptiveResolution"/> may use. Default 0.55.</summary>
     public float MinimumScale { get; set; } = .55f;
+    /// <summary>Highest scale <see cref="AdaptiveResolution"/> may use. Default 1.</summary>
     public float MaximumScale { get; set; } = 1f;
+    /// <summary>Scale <see cref="AdaptiveResolution"/> uses now, on top of <see cref="Add3dSettings.RenderScale"/>. 1 while it is off.</summary>
     public float CurrentScale { get; private set; } = 1f;
     long lastSample;
     static float HostRefreshHz()
@@ -161,9 +170,12 @@ public class SkiaWorld3D : SkiaControl
         get => msaaSamples;
         set => msaaSamples = value is 2 or 4 ? value : throw new ArgumentOutOfRangeException(nameof(value));
     }
+    /// <summary>Reflections of what is on the screen. Off by default. Costs extra passes.</summary>
     public bool ScreenReflections { get; set; }
     /// <summary>Quality of <see cref="ScreenReflections"/>. Fewer steps over a shorter distance cost less.</summary>
     public ScreenReflections3D ScreenReflectionSettings { get; set; } = new();
+    /// <summary>The world being drawn. Null until the first draw creates it and while it is recreated for a new graphics
+    /// context. Use it on the render thread, such as inside <see cref="Frame"/>, and do not keep it.</summary>
     public World3DGl? World { get; private set; }
 #if WORLD3D_METAL && !IOS && !MACCATALYST && !MACOS
     internal GRMtlBackendContext? MetalBackend { get; set; }

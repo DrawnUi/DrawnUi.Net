@@ -1503,13 +1503,15 @@ internal sealed unsafe partial class Renderer3D
                 target.ShadowKey = key;
                 Gl.glColorMask(0, 0, 0, 0);
                 Gl.glEnable(POLYGON_OFFSET_FILL);
-                Gl.glPolygonOffset(1.5f, 4);
                 for (var k = 0; k < casters.Length; k++)
                 {
+                    // The sun's maps keep 24 bits here and 16 on Vulkan: its 4 steps are 4 x 256 of these. A spot's
+                    // depth is not even along its way, there the smallest offset stays.
+                    Gl.glPolygonOffset(1.5f, casters[k].ViewProj.M34 == 0 ? 1024 : 4);
                     Gl.glBindFramebuffer(FRAMEBUFFER, target.ShadowFrames[k]);
                     Gl.glViewport(0, 0, map, map);
                     Gl.glClear(DEPTH_BUFFER_BIT);
-                    new Pass(this, style, casters[k].ViewProj, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = 3 }.Run(items, count);
+                    new Pass(this, style, casters[k].ViewProj, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = 3, Bias = casters[k].Bias }.Run(items, count);
                 }
                 Gl.glDisable(POLYGON_OFFSET_FILL);
                 Gl.glColorMask(1, 1, 1, 1);
@@ -1889,6 +1891,8 @@ internal sealed unsafe partial class Renderer3D
         readonly Slots _slots;
         readonly int _run;
         public int Kind;
+        /// <summary>A shadow map's pass (Kind 3): its <see cref="Caster.Bias"/>.</summary>
+        public float Bias;
         /// <summary>This pass draws the velocity image too: the camera's pass with motion blur on.</summary>
         bool _velocity => Kind == 0 && _style.Velocity;
         /// <summary>What opaque surfaces of this pass write into the second target (<see cref="RenderStyle.SecondOut"/>).</summary>
@@ -1926,12 +1930,12 @@ internal sealed unsafe partial class Renderer3D
         /// Puts a program in use: what it reads for the whole pass the first time (a program keeps its uniforms), the
         /// pass's own values each time.
         /// </summary>
-        /// <summary>The level of detail a surface draws in this pass (0 = in full): none in a pick, one simpler in a shadow map.</summary>
+        /// <summary>The level of detail a surface draws in this pass (0 = in full): none in a pick, by the map's bias in a shadow map.</summary>
         int LevelOf(in RenderItem item, int node, Primitive3D p, int prim, bool skinned, GpuModel gpu, int mesh)
         {
             if (Kind is 1 or 2 || skinned)
                 return 0;
-            var level = Lod3D.Of(item, node, p, prim, _r._frameVp, _r._frameW, _r._frameH, Kind == 3);
+            var level = Lod3D.Of(item, node, p, prim, _r._frameVp, _r._frameW, _r._frameH, Kind == 3 ? Bias : 0);
             if (level <= 0)
                 return 0;
             if (gpu.Lods[mesh][prim] == null)

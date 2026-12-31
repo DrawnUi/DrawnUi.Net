@@ -59,7 +59,7 @@ DrawnUI.NET, no MAUI needed:
 * `DrawnUi.Android` - native Android apps.
 * `DrawnUi.iOS` - native iPhone and iPad apps.
 * `DrawnUi.MacCatalyst` - Mac Catalyst apps.
-* `DrawnUi.MacOS` - native Mac apps (AppKit), macOS 14 or newer.
+* `DrawnUi.MacOS` - native Mac apps (AppKit), macOS 15 or newer.
 * `DrawnUi.OpenTk` - Windows, Linux and macOS desktops.
 * `DrawnUi.Blazor.Wasm` - Blazor WebAssembly in the browser.
 * `DrawnUi.Blazor.Server` - drawn surfaces served by Blazor Server.
@@ -130,6 +130,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Symbols and color emoji on every platform: add `fonts.AddSymbols()` and `fonts.AddEmojis()` in ConfigureFonts, then set `FontFamilyFallback = "FontSymbols, FontEmoji"` on a label
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
   * Screen readers read every text of a list row, walk whole lists, and read a text field with its name, text and hint
@@ -139,6 +140,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Easing shapes TranslateToAsync, ScaleToAsync, RotateToAsync, FadeToAsync and color animations
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
+  * Windows: MAUI and WinUI 3 apps build and start with the .NET 10 SDK as well as with the .NET 11 SDK
   * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). Pure WebAssembly on .NET 11 also takes `SkiaSharp.NativeAssets.WebAssembly` 4.159.0 and `HarfBuzzSharp.NativeAssets.WebAssembly` 15.0.0.100
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
