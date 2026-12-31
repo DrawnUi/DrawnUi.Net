@@ -1,4 +1,4 @@
-"""Keep Rust objects only. Normalize LLVM 20 feature metadata for .NET 10 wasm-opt."""
+"""Keep Rust objects and C objects with EM_JS. Normalize LLVM 20 feature metadata for .NET 10 wasm-opt."""
 import pathlib, subprocess, sys, tempfile
 source, dest, ar = sys.argv[1:]
 def uleb(data,i):
@@ -34,7 +34,8 @@ def compatible(data):
 with tempfile.TemporaryDirectory() as root:
     root=pathlib.Path(root)
     subprocess.run([ar,'x',str(pathlib.Path(source).resolve())],cwd=root,check=True)
-    files=list(root.glob('*.rcgu.o'))
+    # C files with EM_JS stay too: they carry the JavaScript the library calls.
+    files=[f for f in root.iterdir() if f.name.endswith('.rcgu.o') or b'__em_js__dui_' in f.read_bytes()]
     assert files
     for f in files:f.write_bytes(compatible(f.read_bytes()))
     (root/'files.rsp').write_text('\n'.join(sorted(f.name for f in files)))
