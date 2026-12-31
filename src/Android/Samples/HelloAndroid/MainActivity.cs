@@ -56,7 +56,9 @@ public class MainActivity : Android.App.Activity
 
     public override void OnBackPressed()
     {
-        if (_shell.CanGoBack)
+        if (_view.Canvas.HasPopupWindows)
+            _view.Canvas.ClosePopupWindows(); // an open menu closes first, the page stays
+        else if (_shell.CanGoBack)
             _ = _shell.GoBackAsync();
         else
             base.OnBackPressed();

@@ -31,6 +31,12 @@ public class MainActivity : MauiAppCompatActivity
 
         public override void HandleOnBackPressed()
         {
+            if (HelloShell.Instance?.Canvas is { HasPopupWindows: true } canvas)
+            {
+                canvas.ClosePopupWindows(); // an open menu closes first, the page stays
+                return;
+            }
+
             if (HelloShell.Instance?.GoBack(true) == true)
                 return;
 
