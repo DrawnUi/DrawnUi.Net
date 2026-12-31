@@ -154,7 +154,7 @@ Published open-source apps:
 
 ### Bricks Breaker
 _Arkanoid/Breakout-style arcade game_
-- **Browse Code**: [Github repository](https://github.com/DrawnUi/DrawnUi.Net.Breakout)
+- **Browse Code**: [Github repository](https://github.com/taublast/DrawnUi.Breakout)
 - **Play on Web**: [Bricks Breaker Web](https://taublast.github.io/DrawnUi.Breakout)
 - **Install**: [AppStore](https://apps.apple.com/us/app/bricks-breaker/id6749823869?platform=iphone), [Google Play](https://play.google.com/store/apps/details?id=com.appomobi.drawnui.breakout)
 - **Architecture**: Single Canvas root with drawn dialogs

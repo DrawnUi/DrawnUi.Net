@@ -6,7 +6,7 @@ description: "Build game UIs and 2D games in .NET with DrawnUI: game loop, sprit
 
 DrawnUi is not just for business apps — with direct SkiaSharp rendering, real-time animation, and flexible input handling, you can create everything from simple arcade games to rich, animated dashboards.
 
-Check out [Breakout (Bricks Breaker) source code](https://github.com/DrawnUi/DrawnUi.Net.Breakout)
+Check out [Breakout (Bricks Breaker) source code](https://github.com/taublast/DrawnUi.Breakout)
 
 Play [Parallax](https://drawnui.net/sandbox/parallax-gameloop) in your browser: a side-scroller where the pillars in front turn see-through around the heroine and a sparkle trail follows her as she runs and jumps, two shader effects at 60 fps.
 
@@ -47,7 +47,7 @@ The `DrawnGame` base class (game loop with a frame-time interpolator, keyboard s
 | Pure WebAssembly | `DrawnUi.Web.Game` | [PongWeb](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wasm/Samples/PongWeb) |
 | WPF | `DrawnUi.Wpf.Game` | [WpfPong](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/WpfPong) |
 
-The Pong samples share one game project, `src/Shared/Samples/Pong.Shared`; each host adds a window, fonts and a `RescalingCanvas` that keeps the game's aspect ratio. A bigger MAUI game with sound and levels: [Breakout](https://github.com/DrawnUi/DrawnUi.Net.Breakout).
+The Pong samples share one game project, `src/Shared/Samples/Pong.Shared`; each host adds a window, fonts and a `RescalingCanvas` that keeps the game's aspect ratio. A bigger MAUI game with sound and levels: [Breakout](https://github.com/taublast/DrawnUi.Breakout).
 
 ## Game Loop and Real-Time Updates
 
