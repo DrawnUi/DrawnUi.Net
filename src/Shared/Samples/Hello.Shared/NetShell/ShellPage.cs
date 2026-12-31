@@ -289,6 +289,8 @@ public class ShellPage : SkiaLayer
         CornerRadius = 16,
         BackgroundColor = Color.Parse("#F5F5F5"),
         WidthRequest = 300,
+        HorizontalOptions = LayoutOptions.Center,
+        VerticalOptions = LayoutOptions.Center,
         Shadows = { new SkiaShadow { X = 0, Y = 6, Blur = 12, Opacity = 0.5, Color = Colors.Black } },
         Children = new List<SkiaControl>
         {
@@ -299,7 +301,7 @@ public class ShellPage : SkiaLayer
                 Children = new List<SkiaControl>
                 {
                     new SkiaLabel(title) { FontSize = 20, FontFamily = "FontTextBold", TextColor = Color.Parse("#111827") },
-                    new SkiaLabel("OpenPopupAsync centers the content over a dimmed backdrop, scales it in from 0.5 and fades the layer (PopupsAnimationSpeed 250 ms). A tap outside closes it when closeWhenBackgroundTapped.")
+                    new SkiaLabel("OpenPopupAsync shows the content over a dimmed backdrop, scales it in from 0.5 and fades the layer (PopupsAnimationSpeed 250 ms). A tap outside closes it when closeWhenBackgroundTapped.")
                     {
                         FontSize = 13, TextColor = Color.Parse("#374151"), HorizontalOptions = LayoutOptions.Fill,
                     },
