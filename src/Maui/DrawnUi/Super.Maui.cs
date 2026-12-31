@@ -239,11 +239,20 @@ namespace DrawnUi.Draw
                 h = Math.Min(h, screenHeight * 0.86);
             }
 
+#if MACCATALYST
+
+            // MAUI ignores Width, Height, X and Y of a window on Mac Catalyst: the scene moves and sizes it.
+            ResizeMacWindow(window, w, h, screenWidth, screenHeight, isFixed);
+
+#else
+
             window.Width = w;
             window.Height = h;
             // centered on the screen with the size it gets now (the old size was used before)
             window.X = Math.Max(0, (screenWidth - w) / 2.0);
             window.Y = Math.Max(0, (screenHeight - h) / 2.0);
+
+#endif
 
 #if WINDOWS
 
@@ -258,6 +267,40 @@ namespace DrawnUi.Draw
 
         }
 
+
+#if MACCATALYST
+
+        static void ResizeMacWindow(Window window, double width, double height, double screenWidth, double screenHeight, bool isFixed)
+        {
+            var scene = (window.Handler?.PlatformView as UIKit.UIWindow)?.WindowScene;
+            if (scene == null)
+                return;
+
+            if (scene.SizeRestrictions is { } limits)
+            {
+                var min = limits.MinimumSize;
+                limits.MinimumSize = isFixed
+                    ? new CoreGraphics.CGSize(width, height)
+                    : new CoreGraphics.CGSize(Math.Min(min.Width, width), Math.Min(min.Height, height));
+                if (isFixed)
+                    limits.MaximumSize = new CoreGraphics.CGSize(width, height);
+            }
+
+            if (!OperatingSystem.IsMacCatalystVersionAtLeast(16))
+                return;
+
+            // The frame is in the desktop's points; an app with the iPad look is drawn at 77 % of them.
+            var points = UIKit.UIDevice.CurrentDevice.UserInterfaceIdiom == UIKit.UIUserInterfaceIdiom.Mac ? 1.0 : 0.77;
+            var frame = new CoreGraphics.CGRect(
+                Math.Max(0, (screenWidth - width) / 2.0) * points,
+                Math.Max(0, (screenHeight - height) / 2.0) * points,
+                width * points,
+                height * points);
+            scene.RequestGeometryUpdate(new UIKit.UIWindowSceneGeometryPreferencesMac(frame),
+                error => Super.Log($"The window keeps its size: {error.LocalizedDescription}"));
+        }
+
+#endif
 
         #region SCREENSHOT
 
