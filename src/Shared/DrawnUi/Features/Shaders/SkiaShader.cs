@@ -433,6 +433,18 @@ public class SkiaShader : IDisposable
         return _cachedTextureShader;
     }
 
+    /// <summary>
+    /// Hands over the cached texture shader, which holds the picture it was made from, and forgets it: the next
+    /// <see cref="CreateTextureShader"/> makes a new one. The caller disposes it.
+    /// </summary>
+    internal SKShader TakeTextureShader()
+    {
+        var shader = _cachedTextureShader;
+        _cachedTextureShader = null;
+        _cachedTextureSourceHandle = IntPtr.Zero;
+        return shader;
+    }
+
     // ─── Internals ──────────────────────────────────────────────────────────
 
     public SKPaint GetPaint()

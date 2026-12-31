@@ -7288,6 +7288,16 @@ namespace DrawnUi.Draw
 
                     GestureListeners?.Clear();
 
+                    // a list or an array given by the app tells nothing when cleared: the effects are detached here
+                    if (VisualEffects != null)
+                    {
+                        foreach (var effect in VisualEffects.ToList())
+                        {
+                            if (effect.Parent == this)
+                                effect.Dettach();
+                        }
+                    }
+
                     // an array given by the app cannot be cleared, the cleanup goes on
                     if (VisualEffects is { IsReadOnly: false } effects)
                         effects.Clear();
