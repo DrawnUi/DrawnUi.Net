@@ -1,4 +1,4 @@
-"""Keep Rust objects only. Normalize LLVM 20 feature metadata for .NET 10 wasm-opt."""
+"""Keep Rust objects and C objects with EM_JS. Normalize LLVM 20 feature metadata for .NET 10 wasm-opt."""
 import pathlib, subprocess, sys, tempfile
 source, dest, ar = sys.argv[1:]
 def uleb(data,i):
@@ -31,12 +31,29 @@ def compatible(data):
         i=end
     return out
 
+def members(data):
+    """Name and bytes of each object. Read here, not with "ar x": every crate's src/web.c gives an object of the same
+    name, and unpacked into one folder they overwrite each other."""
+    assert data[:8]==b'!<arch>\n'
+    i,names=8,b''
+    while i<len(data):
+        name,size=data[i:i+16].decode().rstrip(),int(data[i+48:i+58])
+        body=data[i+60:i+60+size]
+        i+=60+size+size%2
+        if name=='//':names=body
+        elif name not in('/','/SYM64/'):
+            if name[0]=='/':name=names[int(name[1:]):].split(b'\n',1)[0].decode()
+            yield name.rstrip('/'),body
+
 with tempfile.TemporaryDirectory() as root:
     root=pathlib.Path(root)
-    subprocess.run([ar,'x',str(pathlib.Path(source).resolve())],cwd=root,check=True)
-    files=list(root.glob('*.rcgu.o'))
+    files=[]
+    for name,body in members(pathlib.Path(source).read_bytes()):
+        # C files with EM_JS stay too: they carry the JavaScript the library calls.
+        if name.endswith('.rcgu.o') or b'__em_js__dui_' in body:
+            files.append(f'{len(files)}.{name}')
+            (root/files[-1]).write_bytes(compatible(body))
     assert files
-    for f in files:f.write_bytes(compatible(f.read_bytes()))
-    (root/'files.rsp').write_text('\n'.join(sorted(f.name for f in files)))
+    (root/'files.rsp').write_text('\n'.join(files))
     subprocess.run([ar,'rcs','bridge.a','@files.rsp'],cwd=root,check=True)
     pathlib.Path(dest).write_bytes((root/'bridge.a').read_bytes())
