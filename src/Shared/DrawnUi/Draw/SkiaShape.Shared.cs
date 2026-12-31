@@ -250,11 +250,10 @@ namespace DrawnUi.Draw
             var halfStroke = GetHalfStroke(scale);
             var scaleX = MeasuredStrokeAwareSize.Width / (bounds.Width + halfStroke);
             var scaleY = MeasuredStrokeAwareSize.Height / (bounds.Height + halfStroke);
-            var translateX = (MeasuredStrokeAwareSize.Width - (bounds.Width + halfStroke) * scaleX) / 2 - bounds.Left * scaleX;
-            var translateY = (MeasuredStrokeAwareSize.Height - (bounds.Height + halfStroke) * scaleY) / 2 - bounds.Top * scaleY;
 
+            // the path starts at the corner of the box, wherever the numbers of its data start
             var matrix = SKMatrix.CreateScale(scaleX, scaleY);
-            matrix = SKMatrix.Concat(matrix, SKMatrix.CreateTranslation(translateX / 2, translateY / 2));
+            matrix = SKMatrix.Concat(matrix, SKMatrix.CreateTranslation(-bounds.Left, -bounds.Top));
 
             stretched.Transform(matrix);
             stretched.Offset(halfStroke, halfStroke);
