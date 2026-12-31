@@ -14,6 +14,8 @@ public class ScrollToEdgesTests
     [InlineData(MeasuringStrategy.MeasureFirst, 100_000, 0f)]
     [InlineData(MeasuringStrategy.MeasureFirst, 1_000, 1f)]
     [InlineData(MeasuringStrategy.MeasureFirst, 100, 1f)]
+    [InlineData(MeasuringStrategy.MeasureVisible, 200, 1f)]
+    [InlineData(MeasuringStrategy.MeasureVisible, 200, 0f)]
     [InlineData(MeasuringStrategy.MeasureVisible, 1_000, 1f)]
     [InlineData(MeasuringStrategy.MeasureVisible, 1_000, 0f)]
     public void Scrolls_to_the_last_item_and_back_to_the_first(MeasuringStrategy strategy, int count, float seconds)
