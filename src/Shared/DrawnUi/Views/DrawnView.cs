@@ -186,6 +186,30 @@ namespace DrawnUi.Views
             ExecuteBeforeDraw.Enqueue(key, action);
         }
 
+        /// <summary>
+        /// A long press or context menu leaves the gesture with its owner when the owner already takes the moves, or when
+        /// the one that took the notice is a parent of the owner: a page root that blocks gestures below it, a row around
+        /// its grip. The parent gets that event only, the moves that follow still go to the control that took the press.
+        /// </summary>
+        protected static bool KeepsGestureOwner(ISkiaGestureListener owner, bool ownerPans, ISkiaGestureListener consumed,
+            AppoMobi.Gestures.TouchActionResult type)
+        {
+            if (owner == null || type is not (AppoMobi.Gestures.TouchActionResult.LongPressing
+                    or AppoMobi.Gestures.TouchActionResult.ContextMenu))
+                return false;
+
+            if (ownerPans)
+                return true;
+
+            for (var parent = (owner as SkiaControl)?.Parent; parent != null; parent = (parent as SkiaControl)?.Parent)
+            {
+                if (ReferenceEquals(parent, consumed))
+                    return true;
+            }
+
+            return false;
+        }
+
         bool _pressMenuRaised, _pressMenuHandled, _pressLongPressed, _menuIncoming;
 
         static bool IsTouch(AppoMobi.Gestures.TouchActionEventArgs args) =>

@@ -35,12 +35,12 @@ public partial class Canvas
     /// own consumer and leaves the drag with the owner.
     /// </summary>
     private bool _gestureOwnerPans;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void AddHadInput(ISkiaGestureListener consumed, SkiaGesturesParameters args)
     {
         HadInput.TryAdd(consumed.Uid, consumed);
-        if (_gestureOwner != null && _gestureOwnerPans
-                                  && args.Type is (TouchActionResult.LongPressing or TouchActionResult.ContextMenu))
+        if (KeepsGestureOwner(_gestureOwner, _gestureOwnerPans, consumed, args.Type))
             return;
 
         _gestureOwner = consumed;
