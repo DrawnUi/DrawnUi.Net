@@ -139,6 +139,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
   * Easing shapes TranslateToAsync, ScaleToAsync, RotateToAsync, FadeToAsync and color animations
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * Shader effects give GPU memory of their pictures back as soon as their control goes away
   * Path shapes fill their box with any SVG path data, and Bevel and Emboss follow path outline
   * .NET 10 desktop, mobile and Blazor Server apps draw with SkiaSharp 4.159, same as on .NET 11
   * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
