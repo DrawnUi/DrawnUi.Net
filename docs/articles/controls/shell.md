@@ -386,6 +386,54 @@ public class EditViewModel : SkiaShell.IHandleGoBack
 }
 ```
 
+### Android Back
+
+People expect Android's Back to close what they opened last: an open menu first, then a popup, a modal or a page of your shell, and only then your app. Add one callback to your activity, after `base.OnCreate`. This is how our HelloMaui sample does it:
+
+```csharp
+public class MainActivity : MauiAppCompatActivity
+{
+    protected override void OnCreate(Bundle savedInstanceState)
+    {
+        base.OnCreate(savedInstanceState);
+
+        OnBackPressedDispatcher.AddCallback(this, new ShellBack(this));
+    }
+
+    private sealed class ShellBack : OnBackPressedCallback
+    {
+        private readonly MainActivity _activity;
+
+        public ShellBack(MainActivity activity) : base(true)
+        {
+            _activity = activity;
+        }
+
+        public override void HandleOnBackPressed()
+        {
+            // an open context menu or dropdown closes first, your page stays
+            if (HelloShell.Instance?.Canvas is { HasPopupWindows: true } canvas)
+            {
+                canvas.ClosePopupWindows();
+                return;
+            }
+
+            if (HelloShell.Instance?.GoBack(true) == true)
+                return;
+
+            // nothing left to close: pass Back on to MAUI and Android
+            Enabled = false;
+            _activity.OnBackPressedDispatcher.OnBackPressed();
+            Enabled = true;
+        }
+    }
+}
+```
+
+`HelloShell.Instance` is a static property where that app keeps its shell. `OnBackPressedCallback` comes from `AndroidX.Activity`.
+
+`HasPopupWindows` tells you about menus and dropdowns opened with `OpenPopupWindow`. Popups and modals of your shell close with `GoBack`.
+
 ## Advanced Features
 
 ### Background Freezing

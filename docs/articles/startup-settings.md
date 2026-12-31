@@ -106,7 +106,7 @@ On WPF, pass the settings with `.WithSettings(new DrawnUiStartupSettings { ... }
 ## Properties
 
 - DesktopWindow (WindowParameters?)
-  - On desktop platforms, sets the window size and optionally locks resizing.
+  - On desktop platforms, Mac Catalyst included, sets the window size and optionally locks resizing.
   - Typical phone-like layout:
     - Width: 375, Height: 800, IsFixedSize: false
 
