@@ -109,6 +109,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
   * Screen readers read every text of a list row, walk whole lists, and read a text field with its name, text and hint
   * Keyboard: going back returns focus to the control that opened the page, and Enter or Space opens a SkiaPicker on its chosen item
+  * SkiaButton in MAUI apps is blue until you set a color, same as on every other platform
   * SkiaCarousel follows slow drags, shows slides added while it is on screen, and turns with the arrow keys
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
