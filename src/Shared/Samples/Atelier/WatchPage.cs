@@ -9,16 +9,25 @@ public sealed partial class WatchPage : SkiaLayer
 {
     readonly SkiaScene3D scene=new() {
         HorizontalOptions=LayoutOptions.Fill, VerticalOptions=LayoutOptions.Fill,
-        ToneMapping=ToneMapping.AcesFilmic, GroundShadow=0, Shadows=true,
+        ToneMapping=ToneMapping.AcesFilmic, GroundShadow=0,
+        Shadows=true, ShadowQuality=ShadowQuality3D.Maps, ShadowSoftness=.45f,
+        Bloom=new Bloom(.07f,.3f,2.2f),
         AccessibilityLabel="Atelier chronograph. Tap to separate parts."
     };
     readonly Stopwatch clock=new();
-    readonly EnvironmentImage studio=EnvironmentImage.FromHdr(Asset("studio.hdr"),1024);
+    readonly EnvironmentImage studio=EnvironmentImage.FromHdr(Asset("studio.hdr"),1024,
+    [
+        // Light strips as in a watch photo: one long and cool, a thin twin beside it, a warm one across.
+        new(139,-17,3.5f,43,new(2.4f,2.7f,3.1f),24,1.7f),
+        new(145,-17,1.7f,49,new(1.2f,1.5f,1.9f),24,.65f),
+        new(158,-23,4.6f,46,new(2.1f,2,1.8f),34,2.2f)
+    ]);
     readonly PostChain3D scanPasses=new(
         new("edges", Shader("edges")), new("horizontal", Shader("horizontal"),2),
         new("vertical", Shader("vertical"),2),new("finish",Shader("scan"),Input:"edges"));
+    readonly string scratches=Shader("brushed");
     static string Shader(string name)=>Encoding.UTF8.GetString(Asset(name+".sksl"));
-    bool steel, lacquer, brushed, leather, crystal=true, macro, exploded, scan, pressed;
+    bool steel, lacquer, brushed=true, leather, crystal=true, macro, exploded, scan, pressed;
     float previous,separation,zoom,reveal,strapView,pressure;
     int inspection=-1;
     public WatchPage()
@@ -54,7 +63,10 @@ public sealed partial class WatchPage : SkiaLayer
         Mount("minute",Hand("minute",.645f,.045f),"case");
         Mount("second",Hand("second",.74f,.012f,true),"case");
         Mount("sub",Hand("sub",.11f,.011f,true),"case");
-        scene.SetMaterialImage("case","face",Dial());
+        // Brushed from the center out, the dial shows a sunburst; its registers are turned in rings.
+        scene.SetMaterialAnisotropy("case","face",(.86f,PI/2));
+        foreach(var register in Registers) scene.SetMaterialAnisotropy("case","register-"+register.Name,(.7f,0));
+        scene.SetMaterialNormalShader("case","face",Shader("sunburst"));
         foreach(string part in new[]{"sapphire","underside","edge"})
             scene.SetMaterialTransmission("glass",part,part=="edge" ? (.98f,1.77f,.0414f) : (1f,1.77f,.036f));
         scene.SetMaterialNormalShader("grain","leather",Shader("leather"));
@@ -74,12 +86,13 @@ public sealed partial class WatchPage : SkiaLayer
         Frame(0,1.35f);
     }
 
-    public void Start(Canvas canvas)
+    /// <summary>Runs the watch; <paramref name="still"/> sets the time of each frame instead of the clock (a picture that repeats).</summary>
+    public void Start(Canvas canvas,Func<float> still=null)
     {
         clock.Start();
         canvas.WasDrawn+=(_,_)=>{
             float aspect=(float)(scene.Width/Max(1,(float)scene.Height));
-            if(aspect>0) Frame((float)clock.Elapsed.TotalSeconds,aspect);
+            if(aspect>0) Frame(still?.Invoke()??(float)clock.Elapsed.TotalSeconds,aspect);
         };
     }
 
@@ -121,7 +134,16 @@ public sealed partial class WatchPage : SkiaLayer
             eye=Vector3.Lerp(eye,center+new Vector3(.54f,.44f,1.98f)*Max(1,.63f/aspect),strapView);
         }
         scene.Camera=new Camera3D(eye,aim,36,.05f,60);
-        scene.Environment=new Environment3D(studio,1,25+Sin(t*.38f)*32);
+        // A lamp from the upper left, its cone kept on the case: hands and markers throw fine shadows on the dial.
+        // Lights count x right, y toward the viewer, z up.
+        Vector3 lamp=new(-2.3f,3.2f,2.6f);
+        scene.Lights=[Light.Spot(new Vector3(-slide+(wide?.4f:0),0,0)+lamp,-lamp,Color.FromRgb(255,247,234),1.7f,0,8,17)];
+        // Contact shade reaches 0.09 of a case radius; the setting counts in parts of the control's diagonal.
+        scene.AmbientOcclusion=new AmbientOcclusion(.09f/Sqrt((float)(scene.Width*scene.Width+scene.Height*scene.Height)+1),1.3f);
+        // The studio light swings slowly; with the parts apart it turns to where they catch it best.
+        float light=25+Sin(t*.38f)*32;
+        float opened=Atan2(Sin(yaw)*distance-(wide?.4f:0),Cos(yaw)*distance+.72f)*180/PI-49+5.6f*Sin(t*.71f);
+        scene.Environment=new Environment3D(studio,.85f,light+e*(opened-light));
         if(scan)scene.SetShaderUniform("uSweep",1.36f*Sin(t*.83f));
         if(inspection>=0){
             var (obj,node,_,_)=Parts[inspection];

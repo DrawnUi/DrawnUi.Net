@@ -12,7 +12,7 @@ internal static partial class Watch
         for(int i=0;i<3;i++){
             float r=i==1?.106f:.072f;
             m.Part($"crown{i}",Mesh3D.Lathe([(0,-.11f),(r*.72f,-.11f),(r*.72f,-.02f),
-                (r,-.01f),(r,.076f),(r*.85f,.09f),(0,.09f)],48),Gold)
+                (r,-.01f),(r,.07f),(r*.965f,.082f),(r*.85f,.09f),(0,.092f)],64),Gold)
                 .At(i==1?1.047f:.988f,(i-1)*.365f,0).Turned(0,0,-90).Surface(1,.22f);
         }
         for(int j=0;j<30;j++){
