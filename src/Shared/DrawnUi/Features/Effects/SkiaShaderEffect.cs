@@ -356,6 +356,9 @@ public class SkiaShaderEffect : SkiaEffect, IPostRendererEffect, IComparable, IC
             case PostRendererEffectUseBackgroud.Once:
                 if (!AquiredBackground || !_frozenSnapshot.IsValid) //check handle as cache might be disposed
                 {
+                    if (_frozenSnapshotOwned)
+                        ReleaseOnDrawingThread(_frozenSnapshot.Image); // captured again: the old one is ours
+
                     _frozenSnapshotOwned = false;
 
                     var snapshot = ParentCache(destination);
@@ -363,6 +366,7 @@ public class SkiaShaderEffect : SkiaEffect, IPostRendererEffect, IComparable, IC
                     {
                         // a snapshot we take ourselves spans exactly the destination
                         snapshot = new CachedTexture(CreateSnapshot(ctx, destination), destination);
+                        _frozenSnapshotOwned = snapshot.Image != null;
                     }
 
                     AquiredBackground = true;
@@ -931,16 +935,29 @@ public class SkiaShaderEffect : SkiaEffect, IPostRendererEffect, IComparable, IC
     /// </summary>
     public override void Dettach()
     {
-        var texture = Engine?.TakeTextureShader();
-        if (texture != null)
+        ReleaseOnDrawingThread(Engine?.TakeTextureShader());
+
+        // an effect taken off a living control keeps its frozen picture for the next one, as always
+        if (_frozenSnapshotOwned && Parent is { IsDisposed: true })
         {
-            if (Parent?.Superview is DrawnView view)
-                view.DisposeObject(texture);
-            else
-                texture.Dispose(); // drawn by hand, without a canvas: the caller is on the drawing thread
+            var frozen = _frozenSnapshot.Image;
+            _frozenSnapshotOwned = false;
+            _frozenSnapshot = CachedTexture.None;
+            ReleaseOnDrawingThread(frozen);
         }
 
         base.Dettach();
+    }
+
+    private void ReleaseOnDrawingThread(IDisposable resource)
+    {
+        if (resource == null)
+            return;
+
+        if (Parent?.Superview is DrawnView view)
+            view.DisposeObject(resource);
+        else
+            resource.Dispose(); // drawn by hand, without a canvas: the caller is on the drawing thread
     }
 
     protected override void OnDisposing()

@@ -29,6 +29,13 @@ half4 main(float2 fragCoord)
     {
         public SKShader? Texture;
 
+        public SKImage? Taken;
+
+        protected override SKImage CreateSnapshot(SkiaDrawingContext ctx, SKRect destination)
+        {
+            return Taken = base.CreateSnapshot(ctx, destination);
+        }
+
         protected override SKRuntimeEffectChildren CreateTexturesUniforms(SkiaDrawingContext ctx, SKRect destination, SKShader primaryTexture)
         {
             Texture = primaryTexture;
@@ -99,6 +106,38 @@ half4 main(float2 fragCoord)
         host.Canvas.Content = second;
         first.Dispose();
         WaitReleased(host, texture);
+
+        second.VisualEffects.Add(effect);
+        host.AdvanceFrames(10);
+        AssertInverted(host);
+    }
+
+    [Fact]
+    public void DisposedControl_ReleasesTheFrozenPictureItsEffectTook()
+    {
+        using var host = new HeadlessCanvasHost(100, 100, 1f, Colors.Black);
+        var effect = new ProbeEffect { ShaderCode = Invert, UseBackground = PostRendererEffectUseBackgroud.Once };
+        var first = RedLayer();
+        first.UseCache = SkiaCacheType.None;
+        first.VisualEffects.Add(effect);
+        host.Canvas.Content = first;
+        host.AdvanceFrames(10);
+        AssertInverted(host);
+        var taken = effect.Taken!;
+        Assert.NotEqual(IntPtr.Zero, taken.Handle);
+
+        var second = RedLayer();
+        second.UseCache = SkiaCacheType.None;
+        host.Canvas.Content = second;
+        first.Dispose();
+
+        for (var i = 0; i < 100 && taken.Handle != IntPtr.Zero; i++)
+        {
+            host.AdvanceFrames(3);
+            Thread.Sleep(10);
+        }
+
+        Assert.Equal(IntPtr.Zero, taken.Handle);
 
         second.VisualEffects.Add(effect);
         host.AdvanceFrames(10);
