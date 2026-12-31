@@ -145,6 +145,31 @@ half4 main(float2 fragCoord)
     }
 
     [Fact]
+    public void EffectMovedToAnotherControl_StaysThereWhenTheFirstIsDisposed()
+    {
+        using var host = new HeadlessCanvasHost(100, 100, 1f, Colors.Black);
+        var effect = new ProbeEffect { ShaderCode = Invert };
+        var first = RedLayer();
+        first.VisualEffects.Add(effect);
+        host.Canvas.Content = first;
+        host.AdvanceFrames(10);
+
+        var second = RedLayer();
+        second.VisualEffects.Add(effect);
+        host.Canvas.Content = second;
+        first.Dispose();
+
+        for (var i = 0; i < 50; i++)
+        {
+            host.AdvanceFrames(3);
+            Thread.Sleep(10);
+        }
+
+        Assert.Same(second, effect.Parent);
+        AssertInverted(host);
+    }
+
+    [Fact]
     public void RemovedEffect_ReleasesItsPicture()
     {
         using var host = new HeadlessCanvasHost(100, 100, 1f, Colors.Black);
