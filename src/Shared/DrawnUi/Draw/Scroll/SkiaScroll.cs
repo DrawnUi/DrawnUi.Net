@@ -2935,7 +2935,9 @@ namespace DrawnUi.Draw
                 var clamped = ClampOffset(InternalViewportOffset.Units.X, InternalViewportOffset.Units.Y,
                     ContentOffsetBounds, true);
 
-                if (clamped.X == 0 && clamped.Y == 0 && OverScrolled)
+                // a finger holding the list past its edge, or a bounce on its way back, goes on
+                if (clamped.X == 0 && clamped.Y == 0 && OverScrolled && !IsUserPanning
+                    && _vectorAnimatorBounceY is not { IsRunning: true } && _vectorAnimatorBounceX is not { IsRunning: true })
                 {
                     HideRefreshIndicator();
                     ScrollTo(0, 0, 0, false);
