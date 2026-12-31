@@ -363,11 +363,11 @@ function setupInputHandlers() {
     // aspect-locked / centered / letterboxed canvas); harmless when it is at 0,0.
     const relX = e => e.clientX - canvas.getBoundingClientRect().left;
     const relY = e => e.clientY - canvas.getBoundingClientRect().top;
-    const fingers = new Set(); // touch pointers counted as down
+    const fingers = new Map(); // touch pointers counted as down: id -> its down event and its Touch.identifier
     let lastTouchDown = null;
     const press = e => {
         if (e.pointerType === 'touch') {
-            fingers.add(e.pointerId);
+            fingers.set(e.pointerId, { at: e, touch: undefined });
             lastTouchDown = e;
         }
         onPointerDown?.(e.pointerId, relX(e), relY(e), e.button, e.buttons, e.pointerType ?? 'mouse');
@@ -400,23 +400,39 @@ function setupInputHandlers() {
     // The browser's own count of fingers decides who is down: iPhone Safari can take a running touch for its page swipe
     // and never report its end, and the next finger would count as the second one of a pinch. Whoever is still counted
     // when the first finger lands, or when no finger is left, is cancelled (a cancel is no tap).
-    const dropFingers = () => {
-        if (!fingers.size) return;
-        const lost = [...fingers];
-        fingers.clear();
+    // One of two fingers can lose its end too while the other stays down: a counted finger whose touch is gone from the
+    // list every touch event carries is cancelled; the finger a touchend is about ends with its own pointerup.
+    const dropFingers = isLost => {
+        const lost = [...fingers].filter(([, f]) => !isLost || isLost(f)).map(([id]) => id);
+        if (!lost.length) return;
+        for (const id of lost) fingers.delete(id);
         for (const id of lost) onPointerCancel?.(id);
         _updateTouchAction?.();
     };
+    const matchTouches = e => {
+        for (const t of e.changedTouches) {
+            const far = f => Math.hypot(f.at.clientX - t.clientX, f.at.clientY - t.clientY);
+            const near = [...fingers.values()].filter(f => f.touch === undefined).sort((a, b) => far(a) - far(b))[0];
+            if (near) near.touch = t.identifier;
+        }
+    };
+    const dropLostFingers = e => {
+        const known = new Set([...e.touches, ...(e.type === 'touchend' ? e.changedTouches : [])].map(t => t.identifier));
+        dropFingers(f => f.touch !== undefined && !known.has(f.touch));
+    };
     window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && e.isPrimary) dropFingers(); }, true);
     window.addEventListener('touchstart', e => {
+        matchTouches(e);
+        dropLostFingers(e);
         // one finger on the glass, but the browser called it the second: it starts anew as the first
         if (e.touches.length !== 1 || fingers.size < 2) return;
         dropFingers();
         press(lastTouchDown);
     }, { capture: true, passive: true });
+    window.addEventListener('touchmove', dropLostFingers, { capture: true, passive: true });
     for (const name of ['touchend', 'touchcancel'])
-        window.addEventListener(name, e => { if (!e.touches.length) dropFingers(); }, { capture: true, passive: true });
-    window.addEventListener('pagehide', dropFingers);
+        window.addEventListener(name, e => { if (e.touches.length) dropLostFingers(e); else dropFingers(); }, { capture: true, passive: true });
+    window.addEventListener('pagehide', () => dropFingers());
     document.addEventListener('visibilitychange', () => { if (document.hidden) dropFingers(); });
     // Gestures="Enabled" shares the wheel with the page: the default is prevented only when a control used it
     canvas.addEventListener('wheel', e => { const used = moduleOnWheel?.(e.deltaX, e.deltaY, e.deltaMode, relX(e), relY(e), e.ctrlKey || e.metaKey); if (!_shareInput || used) e.preventDefault(); }, { passive: false });
