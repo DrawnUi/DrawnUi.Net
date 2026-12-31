@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace DrawnUi.Draw
 {
@@ -2506,8 +2506,14 @@ else
             var diff = newSize - reservedSlot;
             cell.OffsetOthers = GetFollowersOffsetDelta(diff);
             if (durable)
+            {
                 OffsetSubsequentCells(structure, cell, diff.Width, diff.Height);
+                _rowsResizedInDraw |= IsTemplated && MeasureItemsStrategy == MeasuringStrategy.MeasureVisible;
+            }
         }
+
+        // a row of a MeasureVisible list took a new size while it was drawn: the size of the list follows after the draw
+        private bool _rowsResizedInDraw;
 
         protected virtual SKRect GetStackChildDrawRect(int index, float x, float y, ControlInStack cell)
         {
@@ -3343,6 +3349,13 @@ else
                     // visible "wrong Top" flicker. OffsetOthers is set only on the remeasure frame and cleared by
                     // PASS 1 next frame, and the restack fixes positions from then on, so this never double-shifts.
                     offsetOthers += cell.OffsetOthers;
+                }
+
+                if (_rowsResizedInDraw && !bakePass)
+                {
+                    _rowsResizedInDraw = false;
+                    UpdateProgressiveContentSize();
+                    Superview?.RequestNextFrame(); // the scroll reads the new size with its next frame
                 }
 
                 if (zOrdered && _zOrderedDraws.Count > 0)
