@@ -322,6 +322,51 @@ public class GestureOwnershipTests
         Assert.True(pans[0] > 40, $"the row got {pans[0]} moves of its own drag");
     }
 
+    /// <summary>
+    /// A row held by its grip until the long press is reported, then dragged: the page root took the long press, the
+    /// moves still go to the row that took the press, also when the first one already lies over another row.
+    /// </summary>
+    [Theory]
+    [InlineData(TouchActionResult.LongPressing)]
+    [InlineData(TouchActionResult.ContextMenu)]
+    public void HeldFirst_ThenDragged_TheRowGetsTheMoves(TouchActionResult notice)
+    {
+        var pans = new int[5];
+        using var host = new HeadlessCanvasHost(W, H, scale: 1f, background: Colors.Black);
+        host.Canvas.Content = new SkiaLayer
+        {
+            VerticalOptions = LayoutOptions.Fill,
+            BlockGesturesBelow = true,
+            Children =
+            {
+                new SkiaStack
+                {
+                    Spacing = 0,
+                    Children = Enumerable.Range(0, 5)
+                        .Select(i => (SkiaControl)new SkiaLayer { HeightRequest = 80 }
+                            .WithGestures((me, args, apply) =>
+                            {
+                                if (args.Type == TouchActionResult.Panning)
+                                    pans[i]++;
+                                return args.Type is TouchActionResult.Down or TouchActionResult.Panning ? me : null;
+                            }))
+                        .ToList(),
+                },
+            }
+        };
+        host.AdvanceFrames(4);
+        var robot = new GestureRobot(host);
+
+        robot.PointerDown(200, 40);
+        Notice(host, notice, 200, 40);
+        for (int i = 1; i <= 5; i++)
+            robot.PointerMoveTo(200, 40 + i * 60);
+        robot.PointerUp();
+
+        Assert.Equal(new[] { 0, 0, 0, 0 }, pans[1..]);
+        Assert.True(pans[0] >= 4, $"the row got {pans[0]} moves of its own drag");
+    }
+
     /// <summary>What the gestures layer reports while the finger is down: at the place the press started.</summary>
     static void Notice(HeadlessCanvasHost host, TouchActionResult result, float x, float y)
     {
