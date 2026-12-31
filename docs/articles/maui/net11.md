@@ -145,7 +145,7 @@ MAUI 11 compiles XAML with its source generator, which checks more than XamlC di
 
 ## SkiaSharp's own mesh types
 
-On .NET 11, SkiaSharp has its own `SKMesh` types with the same names as DrawnUI's in `DrawnUi.Draw.Meshes`. Code that imports both namespaces names DrawnUI's types with aliases:
+SkiaSharp 4.159 has its own `SKMesh` types with the same names as DrawnUI's in `DrawnUi.Draw.Meshes`. DrawnUI uses it on .NET 11, and on .NET 10 in desktop, mobile and Blazor Server apps. Code that imports both namespaces names DrawnUI's types with aliases:
 
 ```csharp
 using SKMesh = DrawnUi.Draw.Meshes.SKMesh;
@@ -155,12 +155,13 @@ using SKMeshVertexBuffer = DrawnUi.Draw.Meshes.SKMeshVertexBuffer;
 using SKMeshIndexBuffer = DrawnUi.Draw.Meshes.SKMeshIndexBuffer;
 ```
 
-Add the aliases for the other `SKMeshSpecification...` types the code uses the same way. In Razor, the same lines go into `_Imports.razor` as `@using`. On GPU canvases DrawnUI's meshes draw through Skia's own SkMesh, elsewhere through DrawnUI's C# path, with the same API.
+Add the aliases for the other `SKMeshSpecification...` types the code uses the same way. In Razor, the same lines go into `_Imports.razor` as `@using`. On .NET 11, DrawnUI's meshes draw through Skia's own SkMesh on GPU canvases, elsewhere through DrawnUI's C# path, with the same API.
 
 ## Blazor, pure WebAssembly and OpenTK apps
 
 - Blazor and pure WebAssembly apps reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (and its `DevServer` / `Server` packages at 11.0.1).
-- Pure WebAssembly and OpenTK apps that pin SkiaSharp's native packages themselves use the versions DrawnUI 1.11 builds with on .NET 11: `SkiaSharp.NativeAssets.WebAssembly` / `SkiaSharp.NativeAssets.Linux` 4.159.0 and `HarfBuzzSharp.NativeAssets.WebAssembly` 15.0.0.100.
+- Pure WebAssembly apps get SkiaSharp for the browser with `DrawnUi.Web`. If your project lists `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` itself, remove both lines.
+- OpenTK apps for Linux reference `SkiaSharp.NativeAssets.Linux` 4.159.0, on .NET 10 as well.
 
 ## Android Debug builds by hand
 

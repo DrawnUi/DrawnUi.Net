@@ -31,8 +31,8 @@ To make everything compile from first attempt You might also need at least the f
 
     <ItemGroup>
         <!-- .NET 10; on .NET 11 see Moving to .NET 11 (maui/net11.md) -->
-        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
-        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.80" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.110" />
     </ItemGroup>
 
 ```

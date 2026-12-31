@@ -130,6 +130,8 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Symbols and color emoji on every platform: add `fonts.AddSymbols()` and `fonts.AddEmojis()` in ConfigureFonts, then set `FontFamilyFallback = "FontSymbols, FontEmoji"` on a label
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
+  * Lists with rows of different heights reach their last row, also when a row changes its size on screen, and a list pulled past its edge springs back
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
@@ -139,9 +141,19 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
   * Easing shapes TranslateToAsync, ScaleToAsync, RotateToAsync, FadeToAsync and color animations
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * Shader effects give GPU memory of their pictures back as soon as their control goes away
+  * Path shapes fill their box with any SVG path data, and Bevel and Emboss follow path outline
+  * Path shapes with a stroke fill their box exactly, with the stroke inside, as rectangles do
+  * .NET 10 desktop, mobile and Blazor Server apps draw with SkiaSharp 4.159, same as on .NET 11
+  * Web (Blazor and pure WebAssembly): touch input stays exact when iPhone Safari takes a finger for its own page swipe
+  * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
   * Windows: MAUI and WinUI 3 apps build and start with the .NET 10 SDK as well as with the .NET 11 SDK
-  * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). Pure WebAssembly on .NET 11 also takes `SkiaSharp.NativeAssets.WebAssembly` 4.159.0 and `HarfBuzzSharp.NativeAssets.WebAssembly` 15.0.0.100
+  * iPhone and Mac Catalyst: PNG files of your app go into .NET 11 Release builds unchanged, ready for SkiaSharp. Set `OptimizePNGs` in your project to choose yourself
+  * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). If a pure WebAssembly project lists `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` itself, remove both lines
+  * Upgrading MAUI apps on .NET 10: use MAUI 10.0.110 or later
+  * Upgrading code that draws its own meshes: SkiaSharp 4.159 has `SKMesh` types too, so name DrawnUI's with [aliases](https://drawnui.net/articles/maui/net11.html#skiasharps-own-mesh-types)
+  * Upgrading stroked path icons: a `SkiaShape` with `Type="Path"` and a `StrokeWidth` now fills its box, so icons can look slightly larger or smaller. Adjust `WidthRequest` / `HeightRequest` where you tuned them by eye
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
 ### 1.11.0.14
