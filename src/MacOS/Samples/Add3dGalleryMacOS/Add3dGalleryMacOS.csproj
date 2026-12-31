@@ -45,6 +45,7 @@
 
     <ItemGroup>
         <Compile Include="..\..\..\Shared\Samples\Add3dCheck\CheckPage.cs" Link="CheckPage.cs" />
+        <Compile Include="..\..\..\Shared\Samples\Add3dCheck\WorldPage.cs" Link="WorldPage.cs" />
     </ItemGroup>
 
 </Project>

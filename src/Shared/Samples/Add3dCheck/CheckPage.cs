@@ -39,8 +39,12 @@ public static class MirrorPage
         w.SetLighting(new(-.5f, 1, .6f), new(2.6f), new(.3f, .36f, .45f), new(.12f), new(.1f, .17f, .26f), 1024, 5);
     }
 
+    /// <summary>This page, or <see cref="WorldPage"/> with false or CHECK_PAGE=world in the environment.</summary>
     public static SkiaControl Create(bool on)
     {
+        if (!on || Environment.GetEnvironmentVariable("CHECK_PAGE") == "world")
+            return WorldPage.Create();
+
         var status = new SkiaLabel("starting") { TextColor = Colors.White, FontSize = 13, Margin = new Thickness(12, 0) };
         var model = new SkiaModel3D(Add3dGallery.Theme.Sofa) { Yaw = 25, Pitch = 12, Shadows = true, HorizontalOptions = LayoutOptions.Fill, HeightRequest = 220 };
         var scene = new SkiaScene3D { Tilt = 30, HorizontalOptions = LayoutOptions.Fill, HeightRequest = 130 }.Model("slime", Add3dGallery.Theme.Mob);
