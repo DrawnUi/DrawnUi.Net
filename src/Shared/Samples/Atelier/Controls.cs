@@ -126,13 +126,12 @@ public sealed partial class WatchPage
         scene.SetMaterialAnisotropy("body","body",brush);
         scene.SetMaterialAnisotropy("rim","skirt",brush);
         foreach (int side in new[]{-1,1}) {
-            foreach(float x in new[]{-.535f,.535f}) Brush("hardware",$"lug{x}/{side}");
-            for(int j=0;j<7;j++) foreach(int k in new[]{-2,2}) Brush("bracelet",$"link{side}/{j}/{k}");
-        }
-        void Brush(string part,string material)
-        {
-            scene.SetMaterialAnisotropy(part,material,brushed ? (.7f,PI/2) : null);
-            scene.SetMaterialNormalShader(part,material,brushed ? scratches : null);
+            foreach(float x in new[]{-.535f,.535f})
+                scene.SetMaterialAnisotropy("hardware",$"lug{x}/{side}",brushed ? (.7f,PI/2) : null);
+            for(int j=0;j<7;j++) foreach(int k in new[]{-2,2}) {
+                scene.SetMaterialAnisotropy("bracelet",$"link{side}/{j}/{k}",brushed ? (.7f,PI/2) : null);
+                scene.SetMaterialNormalShader("bracelet",$"link{side}/{j}/{k}",brushed ? scratches : null);
+            }
         }
     }
 }

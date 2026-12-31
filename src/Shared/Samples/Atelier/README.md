@@ -13,7 +13,19 @@ Choose Champagne or Steel. Toggle lacquer, brushing, leather or crystal. Use Mac
 
 WatchPage.cs coordinates scene and animation. Watch.cs builds dial and case, Movement.cs builds gear assembly, Straps.cs builds bracelet and leather. Controls.cs connects DrawnUI controls to materials, camera and post effects. Assets contains shared shader sources and studio lighting.
 
-GL and WebGL2 use shared Rust surface shaders. Lacquer applies independent clear coat (1, 0.12). Brushed selects anisotropy (0.8, 0 radians) on case, crowns and links. Crystal uses LatheSmooth for both domes and Lathe for bevels. Refraction samples one resolved opaque frame with mipmaps at IOR 1.77. This cannot reveal off-screen geometry or simulate multiple glass layers. Preserve translucent fallback colors for other backends. Strap press samples Flex clip with sparse vertex deltas and cubic morph weights through PoseAt. Desktop Chrome build uses WebAssembly without AOT. No measured performance parity with Rust.
+## What makes it look like a photo
+
+- **Light strips.** `EnvironmentImage.FromHdr(bytes, 1024, panels)` paints long soft boxes into the studio panorama while it is read. Polished edges mirror them; they cost nothing while drawing.
+- **One lamp.** With an environment and no lights, the environment alone lights the scene and nothing casts a shadow. A spot light whose cone just covers the case adds the shadows of hands and markers. A narrow cone spends the whole shadow map on the part that matters: a sun light covers the bracelet too, and thin hands get lost in it.
+- **Two finishes side by side.** Brushed case, lugs and outer links next to a polished bezel and center links. On the links `brushed.sksl` adds fine scratches as a normal shader on top of anisotropy.
+- **Sunburst dial.** The plate is a metal lathe disc with anisotropy turned 90 degrees, so its highlight runs from the center out and moves with the view. `sunburst.sksl` adds hair lines. Registers are cut with fine turned rings.
+- **Raised print.** Text and scales are extruded paths a thousandth of a radius high: sharp at any zoom.
+- **Facets.** Hands and markers are small meshes with sloped sides and one flat normal per face (`Facet` in Watch.cs), so each side catches the light at its own moment.
+- **Contact shade and a touch of bloom** settle parts on each other and let only the brightest reflections glow.
+
+## Materials
+
+GL and WebGL2 use shared Rust surface shaders. Lacquer applies independent clear coat (1, 0.12). Brushed is on at start: anisotropy and fine scratches on case, lugs and outer links. Crystal uses LatheSmooth for both domes and Lathe for bevels. Refraction samples one resolved opaque frame with mipmaps at IOR 1.77. This cannot reveal off-screen geometry or simulate multiple glass layers. Preserve translucent fallback colors for other backends. Strap press samples Flex clip with sparse vertex deltas and cubic morph weights through PoseAt. Desktop Chrome build uses WebAssembly without AOT. No measured performance parity with Rust.
 
 ## glTF product finishes and independent UVs
 

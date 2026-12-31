@@ -111,13 +111,14 @@ internal static partial class Watch
     internal static Model3D Rim()
     {
         // A polished dome that rolls light over its whole width, and a crisp inner chamfer down to the crystal.
+        // Skirt and chamfer run on a little under the dome: no light shows through the seams.
         var dome=Enumerable.Range(0,19).Select(i=>{
             var (sn,cs)=SinCos(i/18f*PI/2);return (.886f+.106f*cs,.034f+.07f*sn);
         });
         return new Model3D()
             .Part("rim",Mesh3D.LatheSmooth(dome.ToArray(),192),Gold).Turned(90,0,0).Surface(1,.09f)
-            .Part("skirt",Mesh3D.Lathe([(.86f,0),(.978f,0),(.992f,.012f),(.992f,.034f)],192),Gold).Turned(90,0,0).Surface(1,.24f)
-            .Part("chamfer",Mesh3D.Lathe([(.886f,.104f),(.868f,.092f),(.868f,0)],192),Gold).Turned(90,0,0).Surface(1,.12f);
+            .Part("skirt",Mesh3D.Lathe([(.86f,0),(.978f,0),(.992f,.012f),(.992f,.034f),(.985f,.045f)],192),Gold).Turned(90,0,0).Surface(1,.24f)
+            .Part("chamfer",Mesh3D.Lathe([(.9f,.1025f),(.886f,.104f),(.868f,.092f),(.868f,0)],192),Gold).Turned(90,0,0).Surface(1,.12f);
     }
 
     internal static Model3D Face()
