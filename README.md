@@ -109,6 +109,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaCarousel follows slow drags, shows slides added while it is on screen, and turns with the arrow keys
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
+  * Shader effects give GPU memory of their pictures back as soon as their control goes away
   * Web (Blazor and pure WebAssembly): touch input stays exact when iPhone Safari takes a finger for its own page swipe
   * WPF: bindings use the mode each property declares, and Tab moves between native and drawn controls
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
