@@ -25,7 +25,7 @@ namespace DrawnUi.Draw
                     {
                         foreach (var skiaEffect in oldList)
                         {
-                            skiaEffect.Dettach();
+                            control.DetachEffect(skiaEffect);
                         }
                     }
                 }
@@ -43,6 +43,15 @@ namespace DrawnUi.Draw
 
                 control.OnVisualEffectsChanged();
             }
+        }
+
+        /// <summary>
+        /// An effect that another control took over meanwhile stays with that one.
+        /// </summary>
+        private void DetachEffect(SkiaEffect effect)
+        {
+            if (effect.Parent == null || effect.Parent == this)
+                effect.Dettach();
         }
 
         protected void AttachEffects()
@@ -70,7 +79,7 @@ namespace DrawnUi.Draw
                 case NotifyCollectionChangedAction.Remove:
                     foreach (SkiaEffect oldItem in e.OldItems ?? new SkiaEffect[0])
                     {
-                        oldItem.Dettach();
+                        DetachEffect(oldItem);
                     }
 
                     break;
