@@ -131,6 +131,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
   * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
+  * Lists with rows of different heights always reach their last row, also when a row grows on screen, and a list pulled past its edge always springs back
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
@@ -148,6 +149,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Pure WebAssembly apps need only `DrawnUi.Web`: SkiaSharp for the browser comes with it
   * MAUI on Android with .NET 11: Release builds precompile DrawnUI and SkiaSharp for a quicker start; `DrawnUiPrecompile=false` turns it off
   * Windows: MAUI and WinUI 3 apps build and start with the .NET 10 SDK as well as with the .NET 11 SDK
+  * iPhone and Mac Catalyst: PNG files of your app go into .NET 11 Release builds unchanged, ready for SkiaSharp. Set `OptimizePNGs` in your project to choose yourself
   * Upgrading web apps: reference `Microsoft.AspNetCore.Components.WebAssembly` 11.0.1 (10.0.16 on .NET 10). If a pure WebAssembly project lists `SkiaSharp.NativeAssets.WebAssembly` and `HarfBuzzSharp.NativeAssets.WebAssembly` itself, remove both lines
   * Upgrading MAUI apps on .NET 10: use MAUI 10.0.110 or later
   * Upgrading code that draws its own meshes: SkiaSharp 4.159 has `SKMesh` types too, so name DrawnUI's with [aliases](https://drawnui.net/articles/maui/net11.html#skiasharps-own-mesh-types)
