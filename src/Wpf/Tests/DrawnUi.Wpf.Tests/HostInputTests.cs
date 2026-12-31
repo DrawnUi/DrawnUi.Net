@@ -94,6 +94,27 @@ public class HostInputTests
         Assert.Equal(Environment.CurrentManagedThreadId, canvas.LongPressThread);
     });
 
+    [Fact]
+    public void A_finger_that_rests_opens_the_context_menu()
+    {
+        ContextMenuSource? source = null;
+        var content = new SkiaLayer().Fill().OnContextMenu((_, e) =>
+        {
+            source = e.Source;
+            return true;
+        });
+
+        Show((_, canvas, _) =>
+        {
+            canvas.HandleTouchDown(7, 20, 20, 300, 300); // no pointer given, as DrawnUI.NET for iOS and Android call it
+            for (var i = 0; i < 10 && source == null; i++)
+                Pump();
+            canvas.HandleTouchUp(7, 20, 20, 300, 300);
+        }, content);
+
+        Assert.Equal(ContextMenuSource.Touch, source);
+    }
+
     class Finger(PresentationSource source) : TouchDevice(77)
     {
         public Point At = new(20, 20);
