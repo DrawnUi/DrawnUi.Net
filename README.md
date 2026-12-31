@@ -99,6 +99,8 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 ## What's New 1.10.9.20
 
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in MAUI XAML. A short tap stays a tap while your app is busy
+  * A long press belongs to a finger that rests: once a finger has moved 16 points, it only scrolls or drags. Works the same on phones and in browser
+  * Hold a row for a moment, then drag it: the drag stays with that row
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
   * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
   * Lists with rows of different heights reach their last row, also when a row changes its size on screen, and a list pulled past its edge springs back
@@ -113,6 +115,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Shader effects give GPU memory of their pictures back as soon as their control goes away
   * Web (Blazor and pure WebAssembly): touch input stays exact when iPhone Safari takes a finger for its own page swipe
   * WPF: bindings use the mode each property declares, and Tab moves between native and drawn controls
+  * Mac Catalyst: MAUI apps open centered, at the size you set with `DesktopWindow`, fixed size included
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
 ### 1.10.9.19
