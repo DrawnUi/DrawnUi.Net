@@ -1,4 +1,5 @@
 using static Atelier.Watch;
+using static System.MathF;
 namespace Atelier;
 
 public sealed partial class WatchPage
@@ -99,7 +100,17 @@ public sealed partial class WatchPage
         scene.PostChain=scan?scanPasses:null;
         var metal=steel?Color.FromRgb(179,194,209):Gold;
         scene.SetMaterialColor("body","body",metal);
-        scene.SetMaterialColor("rim","rim",metal);
+        foreach(string part in new[]{"rim","skirt","chamfer"})scene.SetMaterialColor("rim",part,metal);
+        for(int i=0;i<60;i+=5)scene.SetMaterialColor("case","index"+i,metal);
+        foreach(var register in Registers){
+            scene.SetMaterialColor("case","ring-"+register.Name,metal);
+            if(register.Name!="low")scene.SetMaterialColor("case","pivot-"+register.Name,metal);
+        }
+        scene.SetMaterialColor("sub","pivot-sub",metal);
+        foreach(string hand in new[]{"hour","minute","second"}){
+            scene.SetMaterialColor(hand,hand,metal);
+            if(hand!="second")scene.SetMaterialColor(hand,hand+"-blade",metal);
+        }
         foreach(int side in new[]{-1,1}){
             foreach(float x in new[]{-.535f,.535f})scene.SetMaterialColor("hardware",$"lug{x}/{side}",metal);
             for(int i=0;i<7;i++)foreach(int k in new[]{-1,1})scene.SetMaterialColor("bracelet",$"link{side}/{i}/{k}",metal);
@@ -110,14 +121,17 @@ public sealed partial class WatchPage
         (float,float)? brush = brushed ? (.8f,0f) : null;
         foreach (string part in new[]{"face","chapter"})
             scene.SetMaterialClearcoat("case",part,coat);
-        foreach (string part in new[]{"body","rim"}) {
-            scene.SetMaterialClearcoat(part,part,coat);
-            scene.SetMaterialAnisotropy(part,part,brush);
+        foreach (string part in new[]{"body","rim"}) scene.SetMaterialClearcoat(part,part,coat);
+        // Brushed case and outer links, polished bezel and center: the contrast real watches live from.
+        scene.SetMaterialAnisotropy("body","body",brush);
+        scene.SetMaterialAnisotropy("rim","skirt",brush);
+        foreach (int side in new[]{-1,1}) {
+            foreach(float x in new[]{-.535f,.535f})
+                scene.SetMaterialAnisotropy("hardware",$"lug{x}/{side}",brushed ? (.7f,PI/2) : null);
+            for(int j=0;j<7;j++) foreach(int k in new[]{-2,2}) {
+                scene.SetMaterialAnisotropy("bracelet",$"link{side}/{j}/{k}",brushed ? (.7f,PI/2) : null);
+                scene.SetMaterialNormalShader("bracelet",$"link{side}/{j}/{k}",brushed ? scratches : null);
+            }
         }
-        scene.SetMaterialAnisotropy("case","face",brush);
-        for (int i=0;i<3;i++) scene.SetMaterialAnisotropy("hardware","crown"+i,brush);
-        foreach (int side in new[]{-1,1})
-            for(int j=0;j<7;j++) for(int k=-2;k<=2;k++)
-                scene.SetMaterialAnisotropy("bracelet",$"link{side}/{j}/{k}",brush);
     }
 }

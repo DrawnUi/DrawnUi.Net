@@ -28,6 +28,9 @@ public sealed partial class IslesPage
         Array.Clear(moorings);
         drift=bank=0;
         struck=false;
+        // The wake starts over with the run.
+        Array.Clear(trailX);
+        sampleAt=head=0;
     }
 
     void Advance(float seconds)

@@ -48,6 +48,26 @@ public unsafe class EnvPrefilterTests(ITestOutputHelper output)
         output.WriteLine($"worst mean relative error {worst:P2}");
     }
 
+    [Fact]
+    public void A_studio_panel_adds_its_light_where_it_stands()
+    {
+        var plain = EnvReader.Read(Panorama(256, 128), 256, 1, filter: false);
+        var lit = EnvReader.Read(Panorama(256, 128), 256, 2, filter: false,
+            [new StudioPanel(90, -10, 20, 10, new(5, 4, 3))]);
+        float[] a = EnvReader.Float(plain.Levels[0].Px), b = EnvReader.Float(lit.Levels[0].Px);
+        for (var y = 0; y < 128; y++)
+            for (var x = 0; x < 256; x++)
+            {
+                float longitude = (x + 0.5f) * 360 / 256 - 180, elevation = 90 - (y + 0.5f) * 180 / 128;
+                float dx = MathF.Abs(longitude - 90), dy = MathF.Abs(elevation + 10);
+                var added = b[(y * 256 + x) * 3] - a[(y * 256 + x) * 3];
+                if (dx < 8.9f && dy < 3.9f)
+                    Assert.InRange(added, 4.9f, 5.1f);
+                else if (dx > 10 || dy > 5)
+                    Assert.Equal(0, added);
+            }
+    }
+
     /// <summary>The mean difference relative to the level's mean light, within 0.5 %; each pixel's relative to its own light (at least the mean),
     /// within 2 % (half floats, and a sample whose source level rounds the other way at the edge of a step).</summary>
     float Compare(string what, float[] gpu, ushort[] cpuHalf)

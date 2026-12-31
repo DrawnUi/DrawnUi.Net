@@ -13,6 +13,44 @@ namespace DrawnUi.Add3d;
 public readonly record struct Environment3D(EnvironmentImage Image, float Intensity = 1, float Rotation = 0, bool Background = false);
 
 /// <summary>
+/// A rectangular studio light (a soft box, a light strip) painted into an HDR panorama while it is read
+/// (<see cref="EnvironmentImage.FromHdr(byte[], int, IReadOnlyList{StudioPanel})"/>): polished parts mirror it and it lights the rest.
+/// </summary>
+/// <param name="Longitude">Its center around the up axis, degrees: 0 on +X, 90 on +Z.</param>
+/// <param name="Elevation">Its center above the horizon, degrees: 90 straight up.</param>
+/// <param name="Width">Its width as seen from the middle, degrees, before <paramref name="Roll"/>.</param>
+/// <param name="Height">Its height as seen from the middle, degrees, before <paramref name="Roll"/>.</param>
+/// <param name="Radiance">Its light, linear RGB, added to the panorama's; 1 = white, more = brighter than white.</param>
+/// <param name="Roll">Its turn in its own plane, degrees.</param>
+/// <param name="Feather">How wide its edge fades, degrees.</param>
+public readonly record struct StudioPanel(float Longitude, float Elevation, float Width, float Height, Vector3 Radiance, float Roll = 0, float Feather = 1)
+{
+    /// <summary>Adds the panel to one row of the panorama, <paramref name="elevation"/> degrees above the horizon.</summary>
+    internal void Paint(Span<float> row, float elevation)
+    {
+        var dy = elevation - Elevation;
+        float w = Width * 0.5f, h = Height * 0.5f;
+        if (!(w > 0 && h > 0) || MathF.Abs(dy) > MathF.Sqrt(w * w + h * h))
+            return;
+        var (sn, cs) = MathF.SinCos(Math3D.Radians(Roll));
+        var softness = Math.Clamp(Feather, 0.001f, MathF.Max(MathF.Min(w, h), 0.001f));
+        var step = 1080f / row.Length;
+        for (var i = 0; i < row.Length; i += 3)
+        {
+            var around = ((i / 3 + 0.5f) * step - Longitude) % 360;
+            var dx = (around < 0 ? around + 360 : around) - 180;
+            var edge = MathF.Min(w - MathF.Abs(cs * dx + sn * dy), h - MathF.Abs(cs * dy - sn * dx));
+            if (edge <= 0)
+                continue;
+            var a = MathF.Min(edge / softness, 1);
+            a *= a * (3 - 2 * a);
+            for (var c = 0; c < 3; c++)
+                row[i + c] = MathF.Min(row[i + c] + MathF.Max(Radiance[c], 0) * a, 65504);
+        }
+    }
+}
+
+/// <summary>
 /// An equirectangular HDR panorama (a Radiance <c>.hdr</c>, as Poly Haven publishes them), read once off the frame and shared by
 /// every control that shows it. Until it is ready the controls draw with their lights' sky.
 /// </summary>
@@ -25,7 +63,13 @@ public sealed class EnvironmentImage
     bool _failed;
 
     /// <summary>A Radiance <c>.hdr</c> panorama (2:1), shrunk to at most <paramref name="maxWidth"/> pixels wide (1024 is plenty on a phone, 2048 on a desktop). Reading starts at once, off the frame.</summary>
-    public static EnvironmentImage FromHdr(byte[] bytes, int maxWidth = 1024)
+    public static EnvironmentImage FromHdr(byte[] bytes, int maxWidth = 1024) => FromHdr(bytes, maxWidth, null);
+
+    /// <summary>
+    /// The same with studio lights of your own added while it is read: long white strips give metal and glass the look of a
+    /// product photo. They cost nothing while drawing. Turn them with <see cref="Environment3D.Rotation"/>.
+    /// </summary>
+    public static EnvironmentImage FromHdr(byte[] bytes, int maxWidth, IReadOnlyList<StudioPanel> panels)
     {
         var image = new EnvironmentImage();
         var id = Interlocked.Increment(ref _next);
@@ -36,7 +80,7 @@ public sealed class EnvironmentImage
             EnvData data = null;
             try
             {
-                data = EnvReader.Read(bytes, Math.Max(16, maxWidth), id, !EnvReader.OnGpu);
+                data = EnvReader.Read(bytes, Math.Max(16, maxWidth), id, !EnvReader.OnGpu, panels);
                 if (Add3dSettings.LogEnabled)
                     Super.Log($"[SkiaModel3D] environment {data.Levels[0].W}x{data.Levels[0].H} ready in {clock.ElapsedMilliseconds} ms");
             }
@@ -128,12 +172,16 @@ internal static class EnvReader
     internal static float BandRough(int b) => Rough64 + (1 - Rough64) * b / (RoughBands - 1);
 
     /// <summary>The panorama read, halved down to 1 x 1, its light; blurred here too with <paramref name="filter"/>, else left to the GPU.</summary>
-    public static EnvData Read(byte[] bytes, int maxWidth, long id, bool filter = true)
+    public static EnvData Read(byte[] bytes, int maxWidth, long id, bool filter = true, IReadOnlyList<StudioPanel> panels = null)
     {
         var (at, w, h) = Header(bytes);
         var rgb = new float[w * h * 3];
         for (var y = 0; y < h; y++)
+        {
             at = Scanline(bytes, at, w, rgb, y * w * 3);
+            for (var i = 0; i < (panels?.Count ?? 0); i++)
+                panels[i].Paint(rgb.AsSpan(y * w * 3, w * 3), 90 - (y + 0.5f) * 180 / h);
+        }
         while (w > maxWidth)
             (rgb, w, h) = Halve(rgb, w, h);
         var src = new List<(float[] Rgb, int W, int H)> { (rgb, w, h) };

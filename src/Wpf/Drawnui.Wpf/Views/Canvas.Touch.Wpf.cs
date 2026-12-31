@@ -12,6 +12,13 @@ namespace DrawnUi.Views;
 /// </summary>
 public partial class Canvas
 {
+    // what these entry points take when the head says nothing more: a finger (long press menus and text selection ask)
+    private static readonly PointerData FingerPointer = new()
+    {
+        DeviceType = PointerDeviceType.Touch,
+        Button = AppoMobi.Gestures.MouseButton.Left,
+    };
+
     private readonly MultitouchTracker _touchTracker = new();
     private readonly Dictionary<long, TouchActionEventArgs> _touchLast = new();
     private readonly Dictionary<long, PointF> _touchStart = new();
@@ -122,7 +129,7 @@ public partial class Canvas
     {
         var args = new TouchActionEventArgs(id, type, location, null, (float)Math.Max(0.1, RenderingScale))
         {
-            Pointer = pointer,
+            Pointer = pointer ?? FingerPointer,
             IsInsideView = location.X >= 0 && location.Y >= 0 && location.X <= clientW && location.Y <= clientH,
             NumberOfTouches = Math.Max(1, _touchStart.Count),
             StartingLocation = _touchStart.TryGetValue(id, out var start) ? start : location,

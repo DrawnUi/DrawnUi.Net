@@ -1,0 +1,18 @@
+// A dial brushed from its center out: hair lines along each radius, finer than the eye counts.
+uniform float2 iResolution;
+uniform float3 iPosition;
+
+float hair(float x, float count) {
+    float i = floor(x * count);
+    float a = fract(sin(i * 12.9898) * 43758.5453);
+    float b = fract(sin(mod(i + 1.0, count) * 12.9898) * 43758.5453);
+    return mix(a, b, smoothstep(0.0, 1.0, fract(x * count))) - 0.5;
+}
+
+half4 main(float2 fragCoord) {
+    float around = fragCoord.x / max(iResolution.x, 1.0);
+    // Near the center the lines run closer than a pixel: they fade out there.
+    float wide = smoothstep(0.05, 0.4, length(iPosition.xy));
+    float slope = wide * (0.09 * hair(around, 420.0) + 0.05 * hair(around, 1100.0));
+    return half4(normalize(float3(slope, 0.0, 1.0)) * 0.5 + 0.5, 1.0);
+}
