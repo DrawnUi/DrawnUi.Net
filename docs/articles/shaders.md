@@ -566,7 +566,8 @@ Provide it via:
 - `TransitionShaderCode` — raw SkSL string (dynamic shaders)
 - `TransitionTemplate` — replace built-in adapter template
   (`ShaderTransitionEffect.DefaultTemplate`) when you need custom uniforms or sampling.
-  A custom template must declare every standard uniform, including `iTime` and `iMouse`.
+  A custom template always declares `progress`, `ratio`, `iImage1` and `iImage2`, and
+  contains `//script-goes-here`. Of the standard uniforms it declares only those it uses.
 
 The built-in template flips Y inside `getFromColor` / `getToColor`; a ported
 transition's own `main` computes `uv` from `(fragCoord - iOffset) / iResolution`
