@@ -131,7 +131,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in XAML. A short tap stays a tap while your app is busy
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
   * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
-  * Lists with rows of different heights always reach their last row, also when a row grows on screen, and a list pulled past its edge always springs back
+  * Lists with rows of different heights reach their last row, also when a row changes its size on screen, and a list pulled past its edge springs back
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
