@@ -12,8 +12,10 @@
     <Compile Include="../../../SharedAdd3d/World3DChecks.cs" />
     <Compile Include="../../../SharedAdd3d/World3DGl.cs" />
     <Compile Include="../../../SharedAdd3d/Add3dTypes.cs" />
+    <Compile Include="../../../SharedAdd3d/Animator3D.cs" />
     <Compile Include="../../../SharedAdd3d/Shapes3D.cs" />
     <Compile Include="../../../SharedAdd3d/Scene3D.cs" />
+    <Compile Include="../../../SharedAdd3d/GlbFile3D.cs" />
     <Compile Include="../../../SharedAdd3d/GltfReader.cs" />
     <Compile Include="../../../SharedAdd3d/NativeCodecs.cs" />
     <Compile Include="../../../SharedAdd3d/Finishes3D.cs" />
@@ -25,6 +27,9 @@
     <Compile Include="../../../SharedAdd3d/Shaders3D.cs" />
     <Compile Include="../../../SharedAdd3d/PostChain3D.cs" />
     <Compile Include="../../../SharedAdd3d/Pick3D.cs" />
+    <Compile Include="../../../SharedAdd3d/WorldInteraction3D.cs" />
+    <Compile Include="../../../SharedAdd3d/ParticleSheet3D.cs" />
+    <Compile Include="../../../SharedAdd3d/PreparedState3D.cs" />
     <None Include="$(Add3DWorldOsxArm64)" Condition="'$(Add3DWorldOsxArm64)' != ''"
           Pack="true" PackagePath="runtimes/osx-arm64/native/libdrawnui_add3d.dylib" />
   </ItemGroup>
