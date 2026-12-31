@@ -124,10 +124,7 @@ namespace DrawnUi.Draw
                     break;
 
                 case ShapeType.Path:
-                    if (DrawPathResized != null)
-                    {
-                        CreateBevelPathsForCustomPath(DrawPathResized, topLeftPath, bottomRightPath, depth);
-                    }
+                    CreateBevelPathsForCustomPath(DrawPathAligned, topLeftPath, bottomRightPath, depth);
                     break;
 
                 case ShapeType.Polygon:
