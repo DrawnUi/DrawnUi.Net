@@ -76,6 +76,8 @@ internal static class Warmup3D
         /// <summary>Built: "" = compiled, else why not.</summary>
         public readonly Dictionary<Slots, string> Done = new();
         public bool Started;
+        /// <summary>The program without own shaders was started here too: every first draw also asks for it.</summary>
+        public bool Plain;
         /// <summary>Bloom's passes asked for and not built yet.</summary>
         public bool Bloom;
     }
@@ -126,6 +128,7 @@ internal static class Warmup3D
         }
         if (!p.Started)
         {
+            p.Plain = Renderer3D.StartProgram(gr);
             foreach (var s in p.Slots)
                 Renderer3D.PrepareSlots(gr, s);
             if (p.Bloom)
@@ -134,6 +137,9 @@ internal static class Warmup3D
             canvas.Update();
             return;
         }
+        if (p.Plain)
+            Renderer3D.BuildSlots(gr, Slots.Empty);
+        p.Plain = false;
         foreach (var s in p.Slots)
             p.Done[s] = Renderer3D.BuildSlots(gr, s) ?? "";
         if (p.Bloom)

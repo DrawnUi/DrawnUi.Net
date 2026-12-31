@@ -43,6 +43,7 @@ public static class Add3dFluent
     /// Builds these 3D programs after the next frames, as games compile their shaders while loading: a model or object
     /// that shows up later draws in its first frame. Opt-in: call it while the loading screen shows, then wait for
     /// <see cref="ShaderWarmup.IsDone"/> (or go on). Same as DrawnUI for Rust's <c>prepare_shaders</c>.
+    /// Covers models without shadows and without a skeleton; with either of them the first frame still builds its programs.
     /// </summary>
     public static ShaderWarmup PrepareShaders(this DrawnUi.Views.DrawnView canvas, params ShaderSet[] sets) => Warmup3D.Prepare(canvas, sets ?? Array.Empty<ShaderSet>());
 }
