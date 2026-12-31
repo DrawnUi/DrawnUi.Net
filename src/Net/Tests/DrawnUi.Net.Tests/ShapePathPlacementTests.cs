@@ -13,7 +13,7 @@ public class ShapePathPlacementTests
 {
     const float Scale = 1.5f;
 
-    static SKRectI Drawn(string data, BevelType bevel, bool bevelOnly)
+    static SKRectI Drawn(string data, BevelType bevel, bool bevelOnly, double stroke = 0)
     {
         using var host = new HeadlessCanvasHost(300, 300, Scale, Colors.White);
         host.Canvas.Content = new SkiaShape
@@ -25,6 +25,8 @@ public class ShapePathPlacementTests
             HeightRequest = 90,
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center,
+            StrokeWidth = stroke,
+            StrokeColor = Colors.Black,
             BevelType = bevel,
             Bevel = new SkiaBevel { Depth = 3, Opacity = 1, LightColor = Colors.Blue, ShadowColor = Colors.Green },
         };
@@ -45,6 +47,24 @@ public class ShapePathPlacementTests
         }
 
         return new SKRectI(left, top, right, bottom);
+    }
+
+    /// <summary>The stroke stays inside the box and reaches its sides, as a rectangle's does, for any size of numbers.</summary>
+    [Theory]
+    [InlineData("M 0 0 L 24 0 L 24 24 L 0 24 Z", 8)]
+    [InlineData("M 0 0 L 240 0 L 240 240 L 0 240 Z", 8)]
+    [InlineData("M 0 0 L 1 0 L 1 1 L 0 1 Z", 2)]
+    [InlineData("M 100 200 L 140 200 L 140 240 L 100 240 Z", 1)]
+    [InlineData("M 100 200 L 140 200 L 140 240 L 100 240 Z", -3)]
+    public void A_stroked_path_fills_its_box(string data, double stroke)
+    {
+        var rect = Drawn(data, BevelType.None, false, stroke);
+        var side = 90 * Scale;
+        var start = (300 - side) / 2;
+        var text = $"{rect}, box {start}..{start + side}";
+        const float slack = 1.6f;
+        Assert.True(Math.Abs(rect.Left - start) <= slack && Math.Abs(rect.Top - start) <= slack
+            && Math.Abs(rect.Right - start - side) <= slack && Math.Abs(rect.Bottom - start - side) <= slack, text);
     }
 
     [Theory]

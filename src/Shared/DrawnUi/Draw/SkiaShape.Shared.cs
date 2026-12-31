@@ -232,16 +232,15 @@ namespace DrawnUi.Draw
             using var stretched = new SKPath();
             stretched.AddPath(DrawPath);
 
-            var halfStroke = GetHalfStroke(scale);
-            var scaleX = MeasuredStrokeAwareSize.Width / (bounds.Width + halfStroke);
-            var scaleY = MeasuredStrokeAwareSize.Height / (bounds.Height + halfStroke);
+            // the box is already smaller by the stroke, as for the other shapes
+            var scaleX = MeasuredStrokeAwareSize.Width / bounds.Width;
+            var scaleY = MeasuredStrokeAwareSize.Height / bounds.Height;
 
             // the path starts at the corner of the box, wherever the numbers of its data start
             var matrix = SKMatrix.CreateScale(scaleX, scaleY);
             matrix = SKMatrix.Concat(matrix, SKMatrix.CreateTranslation(-bounds.Left, -bounds.Top));
 
             stretched.Transform(matrix);
-            stretched.Offset(halfStroke, halfStroke);
 
             DrawPathResized.Reset();
             DrawPathResized.AddPath(stretched);
