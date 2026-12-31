@@ -69,9 +69,9 @@ if (Environment.GetEnvironmentVariable("ATELIER_CAPTURE") is { Length: > 0 } out
     var (w,h) = (hidden.FramebufferSize.X, hidden.FramebufferSize.Y);
     host.Resize(w,h);
     var timer = System.Diagnostics.Stopwatch.StartNew();
-    // Two seconds for the studio light and shaders, then the same 180 frames every time.
+    // Two seconds for the studio light and shaders, then four seconds of the show at 60 frames each: the same moment as the Rust capture.
     do { host.Render(); Thread.Sleep(10); } while(timer.Elapsed.TotalSeconds < 2);
-    for(shot = 1; shot <= 180; shot++) host.Render();
+    for(shot = 1; shot <= 240; shot++) host.Render();
     Console.Error.WriteLine($"{timer.Elapsed.TotalSeconds:0.0} s");
     using var bitmap = new SKBitmap(w,h,SKColorType.Rgba8888,SKAlphaType.Opaque);
     OpenTK.Graphics.OpenGL4.GL.ReadPixels(0,0,w,h,OpenTK.Graphics.OpenGL4.PixelFormat.Rgba,
