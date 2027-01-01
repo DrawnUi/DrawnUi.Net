@@ -924,6 +924,9 @@ internal struct RenderItem
 #if !WORLD3D_STANDALONE
     /// <summary>The object's own mark, the same one frame after frame (<see cref="Ready3D"/>).</summary>
     public Ready3D.Seen Seen;
+
+    /// <summary>Not in this frame: its programs or its model are on their way, a pass must not ask for either.</summary>
+    public readonly bool LeftOut => Seen is { Picture: 0 };
 #endif
 }
 

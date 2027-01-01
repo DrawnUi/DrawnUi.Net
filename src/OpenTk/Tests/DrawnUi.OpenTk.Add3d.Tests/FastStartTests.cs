@@ -295,20 +295,40 @@ public class FastStartTests
         return picture;
     }
 
-    [Fact]
-    public void A_large_picture_goes_to_the_gpu_over_several_frames_and_is_shown_whole()
+    /// <summary>A wall whose own file brings the picture, or one that gets it from the app.</summary>
+    static SkiaModel3D Wall(bool ofTheFile)
+    {
+        var parts = new Model3D().Part("wall", Mesh3D.Cuboid(2, 2, .1f), Colors.White);
+        var picture = Halves(8192, 0xFF0000FF, 0xFFFF0000);
+        SkiaModel3D wall;
+        if (ofTheFile)
+        {
+            var scene = parts.ToScene();
+            scene.Images = [picture];
+            scene.Materials[0].Texture = 0;
+            wall = (SkiaModel3D)Activator.CreateInstance(typeof(SkiaModel3D), BindingFlags.NonPublic | BindingFlags.Instance, null, [scene, null], null)!;
+        }
+        else
+        {
+            wall = new SkiaModel3D(parts);
+            wall.SetMaterialImage("wall", new Texture3D(picture));
+        }
+
+        wall.HorizontalOptions = wall.VerticalOptions = LayoutOptions.Fill;
+        wall.Look = Look.Flat;
+        return wall;
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_large_picture_goes_to_the_gpu_over_several_frames_and_is_shown_whole(bool ofTheFile)
     {
         UploadTime.Whole = false;
         try
         {
             // 256 MB in 128 pieces: no GPU takes them in one frame's share.
-            var model = new SkiaModel3D(new Model3D().Part("wall", Mesh3D.Cuboid(2, 2, .1f), Colors.White))
-            {
-                HorizontalOptions = LayoutOptions.Fill,
-                VerticalOptions = LayoutOptions.Fill,
-                Look = Look.Flat,
-            };
-            model.SetMaterialImage("wall", new Texture3D(Halves(8192, 0xFF0000FF, 0xFFFF0000)));
+            var model = Wall(ofTheFile);
             using var screen = new Screen(model);
             screen.Frame();
             screen.Frame();

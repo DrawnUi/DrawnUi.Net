@@ -3321,6 +3321,8 @@ internal sealed unsafe class VulkanRenderer3D
     /// <summary>The surfaces of one object in one view: their uniforms, textures and draws.</summary>
     void Surfaces(VkTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots, Vector2 imageSize, int casting, int w, int h)
     {
+        if (item.LeftOut)
+            return;
         var scene = item.Scene;
         var gpu = Model(scene);
         var nodes = scene.Nodes;

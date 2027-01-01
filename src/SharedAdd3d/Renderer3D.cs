@@ -2404,7 +2404,7 @@ internal sealed unsafe partial class Renderer3D
             for (var o = 0; o < count; o++)
             {
                 ref readonly var item = ref items[o];
-                if (item.Batch != null || Kind != 0 && item.Key == Particles3D.Key || Kind == 3 && item.Blob)
+                if (item.LeftOut || item.Batch != null || Kind != 0 && item.Key == Particles3D.Key || Kind == 3 && item.Blob)
                     continue;
                 var scene = item.Scene;
                 var gpu = r.Model(scene);
@@ -2600,6 +2600,8 @@ internal sealed unsafe partial class Renderer3D
 
         void DrawItem(int o, in RenderItem item, bool blendPass)
         {
+            if (item.LeftOut)
+                return;
             var r = _r;
             var scene = item.Scene;
             var gpu = r.Model(scene);
