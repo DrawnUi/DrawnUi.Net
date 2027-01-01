@@ -125,7 +125,39 @@ public static class PostScene
     {
         var render = control.GetType().GetMethod("Render", BindingFlags.NonPublic | BindingFlags.Instance, [typeof(GRContext), typeof(int), typeof(int), typeof(float)])
             ?? throw new MissingMethodException(control.GetType().Name, "Render");
-        if (render.Invoke(control, [context, Size, Size, 1f]) is not SKImage image)
+        // A new look shows once the driver has built its programs: the finished picture is the one to compare.
+        bool Waiting()
+        {
+            const BindingFlags any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+            var target = control.GetType().GetField("_target", any)?.GetValue(control) ?? throw new MissingFieldException(control.GetType().Name, "_target");
+            var ready = target.GetType().GetField("Ready", any)?.GetValue(target) ?? target.GetType().GetProperty("Ready", any)?.GetValue(target)
+                ?? throw new MissingMemberException(target.GetType().Name, "Ready");
+            return (bool)ready.GetType().GetProperty("Waiting", any)!.GetValue(ready)!;
+        }
+
+        // The simpler meshes for far away are made on other threads: every picture is drawn with the same meshes.
+        if (control is SkiaModel3D model)
+        {
+            var scene = typeof(SkiaModel3D).GetField("_scene", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(model);
+            var levels = typeof(SkiaModel3D).Assembly.GetType("DrawnUi.Add3d.Lod3D", true)!.GetMethod("PrepareAsync", BindingFlags.Public | BindingFlags.Static)!;
+            ((Task)levels.Invoke(null, [scene])!).Wait();
+        }
+        else if (control is SkiaScene3D layer)
+            Task.WaitAll(layer.PrepareLevelsAsync("shapes"), layer.PrepareLevelsAsync("ball"));
+
+        SKImage image;
+        var frames = 0;
+        var started = Environment.TickCount64;
+        do
+        {
+            if (frames++ > 0)
+                Thread.Sleep(5);
+            image = render.Invoke(control, [context, Size, Size, 1f]) as SKImage;
+        }
+        while (Waiting() && Environment.TickCount64 - started < 20_000);
+        if (Waiting())
+            throw new TimeoutException($"{control.GetType().Name} still waits for its programs after {frames} frames.");
+        if (image == null)
             return null;
         context.ResetContext();
         using var bitmap = new SKBitmap(Size, Size, SKColorType.Rgba8888, SKAlphaType.Premul);

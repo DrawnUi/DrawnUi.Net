@@ -463,8 +463,7 @@ internal sealed unsafe partial class Renderer3D
     int _depthSrc;
 
     /// <summary>The depth buffer written as the surfaces write it (<see cref="RenderStyle.DepthOut"/>, shaders/mesh.frag).</summary>
-    const string PostDepthFs = """
-        #version 300 es
+    const string PostDepthFs = "#version 300 es\n" + """
         precision highp float;
         uniform highp sampler2D u_depth;
         out vec4 o_color;
