@@ -146,9 +146,10 @@ Use this register to answer what exists, where it works and what is missing. For
 | Windows x64, Intel Arc: WPF, OpenTK, WinUI 3 (.NET 10 and 11), MAUI | passed | passed |
 | Linux x64 (WSL, Mesa 23.2): OpenTK | passed | passed |
 | macOS, OpenTK, arm64, OpenGL 4.1 | passed | passed |
+| Android 11 phone, Mali, arm64: Vulkan and OpenGL ES | passed | passed, about 91 FPS |
 | Chromium 151, Firefox 162, WebKit 26.5 on Windows | passed with Blazor | passed with pure Wasm |
 
-Never run: Windows ARM64, 32-bit Android, real Linux PC. iPhone and Android with this build: open.
+Never run: Windows ARM64, 32-bit Android, real Linux PC. iPhone with this build: open.
 
 | Feature | Stage | Rust | C# | Evidence and limits |
 |---|---|---|---|---|
