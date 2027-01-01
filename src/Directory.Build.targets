@@ -3,7 +3,7 @@
     <!--For All Post-Build Stuff -->
 
     <PropertyGroup>
-        <Version>1.11.0.15</Version>
+        <Version>1.11.0.16</Version>
         <Authors>Nick Kovalsky aka AppoMobi and contributors</Authors>
         <Copyright>(c) AppoMobi and contributors 2023 - present day</Copyright>
         <PackageProjectUrl>https://github.com/DrawnUi/DrawnUi.Net</PackageProjectUrl>
@@ -48,5 +48,15 @@
     <Target Name="DrawnUiPackNeedsNet11Sdk" BeforeTargets="GenerateNuspec" Condition="!$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">
         <Error Text="Pack $(MSBuildProjectName) with the .NET 11 SDK (run nugets/makenugets.bat, or dotnet pack from the nugets folder, where global.json selects it): SDK $(NETCoreSdkVersion) makes no net11 targets." />
     </Target>
+
+    <!-- every package shows the repo's README with What's New on nuget.org, unless it names one of its own -->
+    <PropertyGroup Condition="'$(PackageReadmeFile)' == '' And '$(IsPackable)' != 'false'">
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <!-- these list the file in their project already -->
+        <DrawnUiAddReadme Condition="'$(MSBuildProjectName)' != 'DrawnUi.Maui' And '$(MSBuildProjectName)' != 'AppoMobi.Maui.DrawnUi'">true</DrawnUiAddReadme>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(DrawnUiAddReadme)' == 'true'">
+        <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    </ItemGroup>
 
 </Project>

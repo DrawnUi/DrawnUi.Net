@@ -14,7 +14,7 @@ items:
   type: Class
   source:
     id: SkiaDoubleAttachedTexturesEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaDoubleAttachedTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaDoubleAttachedTexturesEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -104,11 +104,11 @@ items:
   - DrawnUi.Draw.SkiaShaderEffect.MipmapMode
   - DrawnUi.Draw.SkiaShaderEffect.TileModeProperty
   - DrawnUi.Draw.SkiaShaderEffect.TileMode
+  - DrawnUi.Draw.SkiaShaderEffect.Dettach
   - DrawnUi.Draw.SkiaShaderEffect.OnDisposing
   - DrawnUi.Draw.SkiaEffect.Parent
   - DrawnUi.Draw.SkiaEffect.Tag
   - DrawnUi.Draw.SkiaEffect.Attach(DrawnUi.Draw.SkiaControl)
-  - DrawnUi.Draw.SkiaEffect.Dettach
   - DrawnUi.Draw.SkiaEffect.Dispose
   - DrawnUi.Draw.SkiaEffect.Update
   - DrawnUi.Draw.SkiaEffect.GetEffectMargin(System.Single)
@@ -1677,6 +1677,25 @@ references:
   name: TileMode
   nameWithType: SkiaShaderEffect.TileMode
   fullName: DrawnUi.Draw.SkiaShaderEffect.TileMode
+- uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+  commentId: M:DrawnUi.Draw.SkiaShaderEffect.Dettach
+  parent: DrawnUi.Draw.SkiaShaderEffect
+  href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  name: Dettach()
+  nameWithType: SkiaShaderEffect.Dettach()
+  fullName: DrawnUi.Draw.SkiaShaderEffect.Dettach()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaShaderEffect.OnDisposing
   commentId: M:DrawnUi.Draw.SkiaShaderEffect.OnDisposing
   parent: DrawnUi.Draw.SkiaShaderEffect
@@ -1734,25 +1753,6 @@ references:
   - uid: DrawnUi.Draw.SkiaControl
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
-  - name: )
-- uid: DrawnUi.Draw.SkiaEffect.Dettach
-  commentId: M:DrawnUi.Draw.SkiaEffect.Dettach
-  parent: DrawnUi.Draw.SkiaEffect
-  href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  name: Dettach()
-  nameWithType: SkiaEffect.Dettach()
-  fullName: DrawnUi.Draw.SkiaEffect.Dettach()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
   - name: )
 - uid: DrawnUi.Draw.SkiaEffect.Dispose
   commentId: M:DrawnUi.Draw.SkiaEffect.Dispose

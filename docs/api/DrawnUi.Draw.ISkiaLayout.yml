@@ -17,7 +17,7 @@ items:
   type: Interface
   source:
     id: ISkiaLayout
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -117,7 +117,7 @@ items:
   type: Property
   source:
     id: NeedAutoSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -142,7 +142,7 @@ items:
   type: Property
   source:
     id: NeedAutoHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -167,7 +167,7 @@ items:
   type: Property
   source:
     id: NeedAutoWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaLayout.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui

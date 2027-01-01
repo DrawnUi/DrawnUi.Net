@@ -40,6 +40,7 @@ items:
   - DrawnUi.Draw.SkiaRichLabel.OnDisposing
   - DrawnUi.Draw.SkiaRichLabel.OnLinkTapped(System.String,System.String)
   - DrawnUi.Draw.SkiaRichLabel.OnSpanTapped(DrawnUi.Draw.TextSpan)
+  - DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
   - DrawnUi.Draw.SkiaRichLabel.PrefixBullet
   - DrawnUi.Draw.SkiaRichLabel.PrefixBulletProperty
   - DrawnUi.Draw.SkiaRichLabel.PrefixNumbered
@@ -78,7 +79,7 @@ items:
   type: Class
   source:
     id: SkiaRichLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -264,7 +265,6 @@ items:
   - DrawnUi.Draw.SkiaLabel.InvalidateText
   - DrawnUi.Draw.SkiaLabel.NeedSetText
   - DrawnUi.Draw.SkiaLabel.TextInternal
-  - DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
   - DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   - DrawnUi.Draw.SkiaLabel.GetDefaultAccessibilityRole
   - DrawnUi.Draw.SkiaLabel.DefaultAccessibilityLabel
@@ -296,6 +296,7 @@ items:
   - DrawnUi.Draw.SkiaLabel.GradientByLines
   - DrawnUi.Draw.SkiaLabel.StrokeGradientProperty
   - DrawnUi.Draw.SkiaLabel.StrokeGradient
+  - DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
   - DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(System.Boolean)
   - DrawnUi.Draw.SkiaLabel.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaLabel.AccessibilityTextSelectableProperty
@@ -347,6 +348,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -768,11 +770,12 @@ items:
   - DrawnUi.Draw.SkiaControl.AccessibilityModal
   - DrawnUi.Draw.SkiaControl.AccessibilityLive
   - DrawnUi.Draw.SkiaControl.OnAccessibilityUnregistered
-  - DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
   - DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1261,6 +1264,8 @@ items:
   - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.SkiaRichLabel})
   - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaRichLabel,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaRichLabel})
+  - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel},System.Int32)
   - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1327,12 +1332,12 @@ items:
   type: Method
   source:
     id: SetTextInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Aplies transforms etc
+  summary: 'Builds the text to draw from Text: applies Format, TextTransform and similar settings.'
   example: []
   syntax:
     content: protected override void SetTextInternal()
@@ -1352,8 +1357,8 @@ items:
   type: Property
   source:
     id: SourceIndexes
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 100
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 101
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1386,8 +1391,8 @@ items:
   type: Method
   source:
     id: RenderBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 154
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 155
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1415,8 +1420,8 @@ items:
   type: Method
   source:
     id: RenderOrderedListItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 276
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 278
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1445,8 +1450,8 @@ items:
   type: Method
   source:
     id: RenderBulletListItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 300
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 302
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1470,8 +1475,8 @@ items:
   type: Method
   source:
     id: RenderInline
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 324
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 326
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1495,8 +1500,8 @@ items:
   type: Method
   source:
     id: RenderBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 399
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 401
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1520,8 +1525,8 @@ items:
   type: Method
   source:
     id: AddCodeSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 474
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 476
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1545,8 +1550,8 @@ items:
   type: Method
   source:
     id: AddLinkSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 487
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 489
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1570,8 +1575,8 @@ items:
   type: Method
   source:
     id: GetLinkLabelText
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 505
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1597,8 +1602,8 @@ items:
   type: Method
   source:
     id: CreateLineBreak
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 526
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 530
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1623,8 +1628,8 @@ items:
   type: Method
   source:
     id: CreateLiteral
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
-    startLine: 534
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaMarkdownLabel.CommonMark.cs
+    startLine: 538
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1655,7 +1660,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1680,7 +1685,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1708,7 +1713,7 @@ items:
   type: Field
   source:
     id: MarkdownEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1731,7 +1736,7 @@ items:
   type: Property
   source:
     id: MarkdownEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1752,6 +1757,30 @@ items:
       type: System.Boolean
     content.vb: Public Property MarkdownEnabled As Boolean
   overload: DrawnUi.Draw.SkiaRichLabel.MarkdownEnabled*
+- uid: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+  commentId: M:DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+  id: OnTextInternalChanged
+  parent: DrawnUi.Draw.SkiaRichLabel
+  langs:
+  - csharp
+  - vb
+  name: OnTextInternalChanged()
+  nameWithType: SkiaRichLabel.OnTextInternalChanged()
+  fullName: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged()
+  type: Method
+  source:
+    id: OnTextInternalChanged
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 58
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  example: []
+  syntax:
+    content: protected override void OnTextInternalChanged()
+    content.vb: Protected Overrides Sub OnTextInternalChanged()
+  overridden: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
+  overload: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged*
 - uid: DrawnUi.Draw.SkiaRichLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   commentId: M:DrawnUi.Draw.SkiaRichLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   id: MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
@@ -1765,8 +1794,8 @@ items:
   type: Method
   source:
     id: MeasureLineGlyphsProbe
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 61
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 76
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1805,8 +1834,8 @@ items:
   type: Field
   source:
     id: ColorLink
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 126
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 141
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1828,8 +1857,8 @@ items:
   type: Field
   source:
     id: ColorCodeBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 127
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 142
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1851,8 +1880,8 @@ items:
   type: Field
   source:
     id: ColorCodeBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 128
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 143
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1874,8 +1903,8 @@ items:
   type: Field
   source:
     id: ColorCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 129
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 144
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1897,8 +1926,8 @@ items:
   type: Field
   source:
     id: ColorStrikeout
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 130
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 145
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1920,8 +1949,8 @@ items:
   type: Field
   source:
     id: MaskPrefixBullet
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 131
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 146
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1943,8 +1972,8 @@ items:
   type: Field
   source:
     id: MaskPrefixNumbered
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 132
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 147
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1966,8 +1995,8 @@ items:
   type: Method
   source:
     id: SpanWithAttributes
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 146
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 161
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2000,8 +2029,8 @@ items:
   type: Method
   source:
     id: AddTextSpan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 182
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2030,8 +2059,8 @@ items:
   type: Method
   source:
     id: BuildSpanData
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 211
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 226
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2071,8 +2100,8 @@ items:
   type: Field
   source:
     id: standardSymbols
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 312
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 327
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2094,12 +2123,12 @@ items:
   type: Method
   source:
     id: ProcessSpanData
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 319
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 334
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Do not let spans with non-default typeface end with standart symbols like ' ', move them to span with original typecase
+  summary: Moves spaces and line breaks at the end of a fallback font span to a span with the original font.
   example: []
   syntax:
     content: protected virtual void ProcessSpanData(ref List<(string Text, SKTypeface Typeface, int Symbol, bool Shape)> spanData, SKTypeface originalTypeFace)
@@ -2128,8 +2157,8 @@ items:
   type: Method
   source:
     id: ProcessSpanDataStatic
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 326
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 341
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2160,8 +2189,8 @@ items:
   type: Field
   source:
     id: hadParagraph
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 373
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 388
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2183,8 +2212,8 @@ items:
   type: Field
   source:
     id: isBold
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 374
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 389
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2206,8 +2235,8 @@ items:
   type: Field
   source:
     id: isItalic
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 375
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 390
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2229,8 +2258,8 @@ items:
   type: Field
   source:
     id: isCodeBlock
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 376
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 391
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2252,8 +2281,8 @@ items:
   type: Field
   source:
     id: isHeading1
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 377
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 392
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2275,8 +2304,8 @@ items:
   type: Field
   source:
     id: isHeading2
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 378
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 393
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2298,8 +2327,8 @@ items:
   type: Field
   source:
     id: isHeading3
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 379
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 394
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2321,8 +2350,8 @@ items:
   type: Field
   source:
     id: isStrikethrough
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 380
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 395
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2344,12 +2373,12 @@ items:
   type: Method
   source:
     id: OnSpanTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 389
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 404
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Url will be inside Tag
+  summary: Handles a tap on a link. The Tag of the span holds its address.
   example: []
   syntax:
     content: public override ISkiaGestureListener OnSpanTapped(TextSpan span)
@@ -2376,8 +2405,8 @@ items:
   type: Field
   source:
     id: CommandLinkTappedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 397
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 412
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2399,8 +2428,8 @@ items:
   type: Property
   source:
     id: CommandLinkTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 405
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 420
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2426,8 +2455,8 @@ items:
   type: Event
   source:
     id: LinkTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 411
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 426
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2449,12 +2478,12 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 413
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 428
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Base performs some cleanup actions with Superview
+  summary: Called when the control is disposed. An override must call the base.
   example: []
   syntax:
     content: public override void OnDisposing()
@@ -2474,8 +2503,8 @@ items:
   type: Method
   source:
     id: OnLinkTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 420
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 435
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2504,8 +2533,8 @@ items:
   type: Field
   source:
     id: StrikeoutColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 430
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 445
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2527,8 +2556,8 @@ items:
   type: Property
   source:
     id: StrikeoutColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 437
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 452
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2552,8 +2581,8 @@ items:
   type: Field
   source:
     id: LinkColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 443
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 458
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2575,8 +2604,8 @@ items:
   type: Property
   source:
     id: LinkColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 453
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 468
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2602,8 +2631,8 @@ items:
   type: Field
   source:
     id: CodeTextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 459
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 474
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2625,8 +2654,8 @@ items:
   type: Property
   source:
     id: CodeTextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 466
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 481
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2650,8 +2679,8 @@ items:
   type: Field
   source:
     id: HeadingTextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 472
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 487
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2673,8 +2702,8 @@ items:
   type: Property
   source:
     id: HeadingTextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 479
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 494
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2698,8 +2727,8 @@ items:
   type: Field
   source:
     id: CodeBlockBackgroundColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 485
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 500
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2721,8 +2750,8 @@ items:
   type: Property
   source:
     id: CodeBlockBackgroundColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 492
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2746,8 +2775,8 @@ items:
   type: Field
   source:
     id: CodeBackgroundColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 498
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 513
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2769,8 +2798,8 @@ items:
   type: Property
   source:
     id: CodeBackgroundColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 505
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 520
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2794,8 +2823,8 @@ items:
   type: Field
   source:
     id: PrefixBulletProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 511
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 526
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2817,8 +2846,8 @@ items:
   type: Property
   source:
     id: PrefixBullet
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 518
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 533
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2842,8 +2871,8 @@ items:
   type: Field
   source:
     id: PrefixNumberedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 524
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 539
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2865,8 +2894,8 @@ items:
   type: Property
   source:
     id: PrefixNumbered
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 531
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 546
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2890,8 +2919,8 @@ items:
   type: Field
   source:
     id: UnderlineLinkProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 537
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 552
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2913,8 +2942,8 @@ items:
   type: Property
   source:
     id: UnderlineLink
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 547
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 562
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2940,8 +2969,8 @@ items:
   type: Field
   source:
     id: UnderlineWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 553
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 568
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2963,8 +2992,8 @@ items:
   type: Property
   source:
     id: UnderlineWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
-    startLine: 563
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    startLine: 578
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6729,25 +6758,6 @@ references:
   name: TextInternal
   nameWithType: SkiaLabel.TextInternal
   fullName: DrawnUi.Draw.SkiaLabel.TextInternal
-- uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-  commentId: M:DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-  parent: DrawnUi.Draw.SkiaLabel
-  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
-  name: OnTextInternalChanged()
-  nameWithType: SkiaLabel.OnTextInternalChanged()
-  fullName: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-    name: OnTextInternalChanged
-    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-    name: OnTextInternalChanged
-    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
-  - name: (
-  - name: )
 - uid: DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   commentId: F:DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   parent: DrawnUi.Draw.SkiaLabel
@@ -7013,6 +7023,25 @@ references:
   name: StrokeGradient
   nameWithType: SkiaLabel.StrokeGradient
   fullName: DrawnUi.Draw.SkiaLabel.StrokeGradient
+- uid: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+  commentId: M:DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+  parent: DrawnUi.Draw.SkiaLabel
+  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnAccessibilityActivated
+  name: OnAccessibilityActivated()
+  nameWithType: SkiaLabel.OnAccessibilityActivated()
+  fullName: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+    name: OnAccessibilityActivated
+    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnAccessibilityActivated
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+    name: OnAccessibilityActivated
+    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnAccessibilityActivated
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(System.Boolean)
   parent: DrawnUi.Draw.SkiaLabel
@@ -7956,6 +7985,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -16262,25 +16310,6 @@ references:
     href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityUnregistered
   - name: (
   - name: )
-- uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  name: OnAccessibilityActivated()
-  nameWithType: SkiaControl.OnAccessibilityActivated()
-  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-    name: OnAccessibilityActivated
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-    name: OnAccessibilityActivated
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  - name: (
-  - name: )
 - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -16386,6 +16415,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -31861,6 +31940,194 @@ references:
     href: DrawnUi.Draw.SkiaRichLabel.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaRichLabel>(SkiaRichLabel, int, Action<SkiaRichLabel, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaRichLabel>(SkiaRichLabel, int, Action<SkiaRichLabel, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaRichLabel>(DrawnUi.Draw.SkiaRichLabel, int, System.Action<DrawnUi.Draw.SkiaRichLabel, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaRichLabel)(SkiaRichLabel, Integer, Action(Of SkiaRichLabel, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaRichLabel)(DrawnUi.Draw.SkiaRichLabel, Integer, System.Action(Of DrawnUi.Draw.SkiaRichLabel, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaRichLabel)(SkiaRichLabel, Integer, Action(Of SkiaRichLabel, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaRichLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaRichLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaRichLabel>(SkiaRichLabel, int, Action<SkiaRichLabel>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaRichLabel>(SkiaRichLabel, int, Action<SkiaRichLabel>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaRichLabel>(DrawnUi.Draw.SkiaRichLabel, int, System.Action<DrawnUi.Draw.SkiaRichLabel>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaRichLabel)(SkiaRichLabel, Integer, Action(Of SkiaRichLabel), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaRichLabel)(DrawnUi.Draw.SkiaRichLabel, Integer, System.Action(Of DrawnUi.Draw.SkiaRichLabel), Integer)
+  name.vb: OnTapped(Of SkiaRichLabel)(SkiaRichLabel, Integer, Action(Of SkiaRichLabel), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaRichLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaRichLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaRichLabel},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaRichLabel
+    name: SkiaRichLabel
+    href: DrawnUi.Draw.SkiaRichLabel.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaRichLabel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -40136,6 +40403,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -42918,6 +43347,31 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
+  commentId: M:DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
+  parent: DrawnUi.Draw.SkiaLabel
+  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
+  name: OnTextInternalChanged()
+  nameWithType: SkiaLabel.OnTextInternalChanged()
+  fullName: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
+    name: OnTextInternalChanged
+    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
+    name: OnTextInternalChanged
+    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged*
+  commentId: Overload:DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+  href: DrawnUi.Draw.SkiaRichLabel.html#DrawnUi_Draw_SkiaRichLabel_OnTextInternalChanged
+  name: OnTextInternalChanged
+  nameWithType: SkiaRichLabel.OnTextInternalChanged
+  fullName: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
 - uid: DrawnUi.Draw.SkiaLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   commentId: M:DrawnUi.Draw.SkiaLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   parent: DrawnUi.Draw.SkiaLabel

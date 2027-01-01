@@ -83,7 +83,7 @@ items:
   type: Class
   source:
     id: SkiaMauiEditor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -199,6 +199,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -630,6 +631,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1099,6 +1102,8 @@ items:
   - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Controls.SkiaMauiEditor})
   - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaMauiEditor,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaMauiEditor})
+  - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor},System.Int32)
   - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTextChanged(System.Action{DrawnUi.Controls.SkiaMauiEditor,System.String})
   - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
@@ -1171,7 +1176,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1196,7 +1201,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1230,7 +1235,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1261,8 +1266,8 @@ items:
   type: Method
   source:
     id: ClaimFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 58
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 86
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1288,8 +1293,8 @@ items:
   type: Field
   source:
     id: MaxLinesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 78
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 106
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1311,12 +1316,15 @@ items:
   type: Property
   source:
     id: MaxLines
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 83
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 113
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: WIth 1 will behave like an ordinary Entry, with -1 (auto) or explicitly set you get an Editor
+  summary: >-
+    1 makes it a single-line field: the text does not wrap and Enter submits it. Any other value, -1 (the default)
+
+    included, is a multiline field: how many lines show at once depends on the height of the control.
   example: []
   syntax:
     content: public int MaxLines { get; set; }
@@ -1338,8 +1346,8 @@ items:
   type: Field
   source:
     id: ActionGo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 104
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 134
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1361,8 +1369,8 @@ items:
   type: Field
   source:
     id: ActionNext
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 105
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 135
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1384,8 +1392,8 @@ items:
   type: Field
   source:
     id: ActionSend
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 106
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 136
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1407,8 +1415,8 @@ items:
   type: Field
   source:
     id: ActionSearch
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 107
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 137
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1430,8 +1438,8 @@ items:
   type: Field
   source:
     id: ActionDone
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 138
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1453,8 +1461,8 @@ items:
   type: Event
   source:
     id: TextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 115
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 145
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1476,8 +1484,8 @@ items:
   type: Event
   source:
     id: FocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 117
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 147
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1499,8 +1507,8 @@ items:
   type: Event
   source:
     id: TextSubmitted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 119
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 149
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1522,8 +1530,8 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 123
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 153
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1550,8 +1558,8 @@ items:
   type: Method
   source:
     id: MapProps
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 126
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 156
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1575,8 +1583,8 @@ items:
   type: Method
   source:
     id: GetOrCreateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 142
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 173
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1599,8 +1607,8 @@ items:
   type: Property
   source:
     id: Control
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 166
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1624,8 +1632,8 @@ items:
   type: Field
   source:
     id: PlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 167
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 198
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1647,8 +1655,8 @@ items:
   type: Method
   source:
     id: FocusNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 169
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 200
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1669,8 +1677,8 @@ items:
   type: Method
   source:
     id: UnfocusNative
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 174
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 205
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1691,8 +1699,8 @@ items:
   type: Method
   source:
     id: SetFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 183
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 214
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1719,8 +1727,8 @@ items:
   type: Method
   source:
     id: AdaptControlSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 201
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 232
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1741,8 +1749,8 @@ items:
   type: Method
   source:
     id: CreatePlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 216
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 247
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1765,8 +1773,8 @@ items:
   type: Method
   source:
     id: UpdateControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 235
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 266
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1787,8 +1795,8 @@ items:
   type: Method
   source:
     id: UpdatePlaceholderLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 249
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 280
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1809,8 +1817,8 @@ items:
   type: Method
   source:
     id: UpdatePlaceholderVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 267
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 298
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1831,12 +1839,12 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 275
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 306
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: DrawingRect size changed
+  summary: Called when the drawn size has changed.
   example: []
   syntax:
     content: protected override void OnLayoutChanged()
@@ -1856,8 +1864,8 @@ items:
   type: Method
   source:
     id: SubscribeToControl
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 282
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 313
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1884,8 +1892,8 @@ items:
   type: Method
   source:
     id: SetFrameworkFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 366
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 405
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1923,12 +1931,12 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 384
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Base performs some cleanup actions with Superview
+  summary: Called when the control is disposed. An override must call the base.
   example: []
   syntax:
     content: public override void OnDisposing()
@@ -1948,8 +1956,8 @@ items:
   type: Method
   source:
     id: CheckChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 406
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 445
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1972,8 +1980,8 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 411
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 450
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2013,8 +2021,8 @@ items:
   type: Method
   source:
     id: SetFocusInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 426
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 465
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2041,8 +2049,8 @@ items:
   type: Field
   source:
     id: KeyboardTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 486
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 525
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2064,8 +2072,8 @@ items:
   type: Property
   source:
     id: KeyboardType
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 493
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 532
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2101,8 +2109,8 @@ items:
   type: Field
   source:
     id: FontFamilyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 500
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 539
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2124,8 +2132,8 @@ items:
   type: Property
   source:
     id: FontFamily
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 502
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 541
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2149,8 +2157,8 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 508
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 547
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2172,8 +2180,8 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 512
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 551
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2197,8 +2205,8 @@ items:
   type: Field
   source:
     id: PlaceholderTextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 518
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 557
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2220,8 +2228,8 @@ items:
   type: Property
   source:
     id: PlaceholderTextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 522
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 561
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2245,8 +2253,8 @@ items:
   type: Field
   source:
     id: FontWeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 528
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 567
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2268,8 +2276,8 @@ items:
   type: Property
   source:
     id: FontWeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 535
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 574
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2293,8 +2301,8 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 541
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 580
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2316,8 +2324,8 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 545
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 584
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2341,8 +2349,8 @@ items:
   type: Field
   source:
     id: TextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 551
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 590
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2364,8 +2372,8 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 560
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 599
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2389,8 +2397,8 @@ items:
   type: Field
   source:
     id: PlaceholderTextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 566
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 605
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2412,8 +2420,8 @@ items:
   type: Property
   source:
     id: PlaceholderText
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 573
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2437,8 +2445,8 @@ items:
   type: Field
   source:
     id: PlaceholderFontFamilyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 579
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 618
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2460,8 +2468,8 @@ items:
   type: Property
   source:
     id: PlaceholderFontFamily
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 582
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 621
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2485,8 +2493,8 @@ items:
   type: Field
   source:
     id: PlaceholderFontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 588
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 627
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2508,8 +2516,8 @@ items:
   type: Property
   source:
     id: PlaceholderFontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 595
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 634
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2533,8 +2541,8 @@ items:
   type: Field
   source:
     id: PlaceholderHorizontalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 601
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 640
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2556,8 +2564,8 @@ items:
   type: Property
   source:
     id: PlaceholderHorizontalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 608
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 647
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2581,8 +2589,8 @@ items:
   type: Field
   source:
     id: PlaceholderVerticalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 614
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 653
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2604,8 +2612,8 @@ items:
   type: Property
   source:
     id: PlaceholderVerticalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 621
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 660
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2629,8 +2637,8 @@ items:
   type: Field
   source:
     id: ReturnTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 627
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 666
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2652,8 +2660,8 @@ items:
   type: Property
   source:
     id: ReturnType
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 633
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 672
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2677,8 +2685,8 @@ items:
   type: Field
   source:
     id: CommandOnSubmitProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 639
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 678
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2700,8 +2708,8 @@ items:
   type: Property
   source:
     id: CommandOnSubmit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 645
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 684
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2725,8 +2733,8 @@ items:
   type: Field
   source:
     id: CommandOnFocusChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 651
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 690
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2748,8 +2756,8 @@ items:
   type: Property
   source:
     id: CommandOnFocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 657
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 696
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2773,8 +2781,8 @@ items:
   type: Field
   source:
     id: CommandOnTextChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 663
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 702
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2796,8 +2804,8 @@ items:
   type: Property
   source:
     id: CommandOnTextChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 669
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 708
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2821,8 +2829,8 @@ items:
   type: Field
   source:
     id: IsFocusedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 675
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 714
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2844,8 +2852,8 @@ items:
   type: Method
   source:
     id: WhenFocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 696
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 735
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2874,8 +2882,8 @@ items:
   type: Property
   source:
     id: IsFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
-    startLine: 701
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\SkiaMauiEditor.cs
+    startLine: 741
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -4584,6 +4592,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -13103,6 +13130,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -27602,6 +27679,194 @@ references:
     href: DrawnUi.Controls.SkiaMauiEditor.html
   - name: )
   - name: )
+- uid: DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaMauiEditor>(SkiaMauiEditor, int, Action<SkiaMauiEditor, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaMauiEditor>(SkiaMauiEditor, int, Action<SkiaMauiEditor, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaMauiEditor>(DrawnUi.Controls.SkiaMauiEditor, int, System.Action<DrawnUi.Controls.SkiaMauiEditor, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaMauiEditor)(SkiaMauiEditor, Integer, Action(Of SkiaMauiEditor, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaMauiEditor)(DrawnUi.Controls.SkiaMauiEditor, Integer, System.Action(Of DrawnUi.Controls.SkiaMauiEditor, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaMauiEditor)(SkiaMauiEditor, Integer, Action(Of SkiaMauiEditor, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaMauiEditor,System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaMauiEditor,System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaMauiEditor>(SkiaMauiEditor, int, Action<SkiaMauiEditor>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaMauiEditor>(SkiaMauiEditor, int, Action<SkiaMauiEditor>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaMauiEditor>(DrawnUi.Controls.SkiaMauiEditor, int, System.Action<DrawnUi.Controls.SkiaMauiEditor>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaMauiEditor)(SkiaMauiEditor, Integer, Action(Of SkiaMauiEditor), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaMauiEditor)(DrawnUi.Controls.SkiaMauiEditor, Integer, System.Action(Of DrawnUi.Controls.SkiaMauiEditor), Integer)
+  name.vb: OnTapped(Of SkiaMauiEditor)(SkiaMauiEditor, Integer, Action(Of SkiaMauiEditor), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaMauiEditor,System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaMauiEditor,System.Int32,System.Action{DrawnUi.Controls.SkiaMauiEditor},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaMauiEditor
+    name: SkiaMauiEditor
+    href: DrawnUi.Controls.SkiaMauiEditor.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.SkiaMauiEditor.DrawnUi.Draw.FluentExtensions.OnTextChanged(System.Action{DrawnUi.Controls.SkiaMauiEditor,System.String})
   commentId: M:DrawnUi.Draw.FluentExtensions.OnTextChanged(DrawnUi.Controls.SkiaMauiEditor,System.Action{DrawnUi.Controls.SkiaMauiEditor,System.String})
   parent: DrawnUi.Draw.FluentExtensions
@@ -35464,6 +35729,168 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
 - uid: DrawnUi.Draw.FluentExtensions.OnTextChanged(DrawnUi.Controls.SkiaMauiEditor,System.Action{DrawnUi.Controls.SkiaMauiEditor,System.String})
   commentId: M:DrawnUi.Draw.FluentExtensions.OnTextChanged(DrawnUi.Controls.SkiaMauiEditor,System.Action{DrawnUi.Controls.SkiaMauiEditor,System.String})

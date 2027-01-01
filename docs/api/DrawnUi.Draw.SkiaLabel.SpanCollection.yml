@@ -17,8 +17,8 @@ items:
   type: Class
   source:
     id: SpanCollection
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 313
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -92,8 +92,8 @@ items:
   type: Method
   source:
     id: InsertItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 315
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 314
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -127,8 +127,8 @@ items:
   type: Method
   source:
     id: SetItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 318
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 317
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -162,8 +162,8 @@ items:
   type: Method
   source:
     id: ClearItems
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
-    startLine: 321
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Text\SkiaLabel.cs
+    startLine: 320
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

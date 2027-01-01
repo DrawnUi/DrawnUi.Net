@@ -4,7 +4,8 @@ items:
   commentId: T:DrawnUi.Controls.MauiEditorHandler
   id: MauiEditorHandler
   parent: DrawnUi.Controls
-  children: []
+  children:
+  - DrawnUi.Controls.MauiEditorHandler.UpdateValue(System.String)
   langs:
   - csharp
   - vb
@@ -14,7 +15,7 @@ items:
   type: Class
   source:
     id: MauiEditorHandler
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\EditText\MauiEditorHandler.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\MauiEditorHandler.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -114,7 +115,6 @@ items:
   - Microsoft.Maui.Handlers.ElementHandler.ElementCommandMapper
   - Microsoft.Maui.Handlers.ElementHandler.SetMauiContext(Microsoft.Maui.IMauiContext)
   - Microsoft.Maui.Handlers.ElementHandler.SetVirtualView(Microsoft.Maui.IElement)
-  - Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
   - Microsoft.Maui.Handlers.ElementHandler.Invoke(System.String,System.Object)
   - Microsoft.Maui.Handlers.ElementHandler.MauiContext
   - Microsoft.Maui.Handlers.ElementHandler.Services
@@ -127,6 +127,38 @@ items:
   - System.Object.ToString
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Controls.MauiEditorHandler.UpdateValue(System.String)
+  commentId: M:DrawnUi.Controls.MauiEditorHandler.UpdateValue(System.String)
+  id: UpdateValue(System.String)
+  parent: DrawnUi.Controls.MauiEditorHandler
+  langs:
+  - csharp
+  - vb
+  name: UpdateValue(string)
+  nameWithType: MauiEditorHandler.UpdateValue(string)
+  fullName: DrawnUi.Controls.MauiEditorHandler.UpdateValue(string)
+  type: Method
+  source:
+    id: UpdateValue
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\EditText\MauiEditorHandler.cs
+    startLine: 7
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: Updates the value of the specified property on the handler.
+  example: []
+  syntax:
+    content: public override void UpdateValue(string property)
+    parameters:
+    - id: property
+      type: System.String
+      description: The name of the property to update.
+    content.vb: Public Overrides Sub UpdateValue([property] As String)
+  overridden: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
+  overload: DrawnUi.Controls.MauiEditorHandler.UpdateValue*
+  nameWithType.vb: MauiEditorHandler.UpdateValue(String)
+  fullName.vb: DrawnUi.Controls.MauiEditorHandler.UpdateValue(String)
+  name.vb: UpdateValue(String)
 references:
 - uid: DrawnUi.Controls
   commentId: N:DrawnUi.Controls
@@ -3071,39 +3103,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.ielement
   - name: )
-- uid: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
-  commentId: M:Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
-  parent: Microsoft.Maui.Handlers.ElementHandler
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.handlers.elementhandler.updatevalue
-  name: UpdateValue(string)
-  nameWithType: ElementHandler.UpdateValue(string)
-  fullName: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(string)
-  nameWithType.vb: ElementHandler.UpdateValue(String)
-  fullName.vb: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(String)
-  name.vb: UpdateValue(String)
-  spec.csharp:
-  - uid: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
-    name: UpdateValue
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.handlers.elementhandler.updatevalue
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
-    name: UpdateValue
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.handlers.elementhandler.updatevalue
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
 - uid: Microsoft.Maui.Handlers.ElementHandler.Invoke(System.String,System.Object)
   commentId: M:Microsoft.Maui.Handlers.ElementHandler.Invoke(System.String,System.Object)
   parent: Microsoft.Maui.Handlers.ElementHandler
@@ -3862,3 +3861,53 @@ references:
   - uid: DrawnUi.Extensions
     name: Extensions
     href: DrawnUi.Extensions.html
+- uid: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
+  commentId: M:Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
+  parent: Microsoft.Maui.Handlers.ElementHandler
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.handlers.elementhandler.updatevalue
+  name: UpdateValue(string)
+  nameWithType: ElementHandler.UpdateValue(string)
+  fullName: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(string)
+  nameWithType.vb: ElementHandler.UpdateValue(String)
+  fullName.vb: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(String)
+  name.vb: UpdateValue(String)
+  spec.csharp:
+  - uid: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
+    name: UpdateValue
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.handlers.elementhandler.updatevalue
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Handlers.ElementHandler.UpdateValue(System.String)
+    name: UpdateValue
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.handlers.elementhandler.updatevalue
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: DrawnUi.Controls.MauiEditorHandler.UpdateValue*
+  commentId: Overload:DrawnUi.Controls.MauiEditorHandler.UpdateValue
+  href: DrawnUi.Controls.MauiEditorHandler.html#DrawnUi_Controls_MauiEditorHandler_UpdateValue_System_String_
+  name: UpdateValue
+  nameWithType: MauiEditorHandler.UpdateValue
+  fullName: DrawnUi.Controls.MauiEditorHandler.UpdateValue
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

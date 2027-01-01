@@ -19,7 +19,7 @@ items:
   type: Enum
   source:
     id: ParticleKind
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -44,7 +44,7 @@ items:
   type: Field
   source:
     id: Snow
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -68,7 +68,7 @@ items:
   type: Field
   source:
     id: Rain
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -92,7 +92,7 @@ items:
   type: Field
   source:
     id: Confetti
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -116,7 +116,7 @@ items:
   type: Field
   source:
     id: Fire
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -140,7 +140,7 @@ items:
   type: Field
   source:
     id: Smoke
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui.Add3d

@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: ShaderWarmup
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -52,7 +52,7 @@ items:
   type: Property
   source:
     id: Total
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -79,7 +79,7 @@ items:
   type: Property
   source:
     id: Built
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -106,7 +106,7 @@ items:
   type: Property
   source:
     id: IsDone
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -131,7 +131,7 @@ items:
   type: Property
   source:
     id: Errors
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Warmup3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui.Add3d

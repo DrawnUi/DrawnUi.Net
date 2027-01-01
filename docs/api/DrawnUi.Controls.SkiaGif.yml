@@ -13,6 +13,7 @@ items:
   - DrawnUi.Controls.SkiaGif.ApplySpeed
   - DrawnUi.Controls.SkiaGif.Aspect
   - DrawnUi.Controls.SkiaGif.AspectProperty
+  - DrawnUi.Controls.SkiaGif.CheckCanStartAnimator
   - DrawnUi.Controls.SkiaGif.Display
   - DrawnUi.Controls.SkiaGif.Error
   - DrawnUi.Controls.SkiaGif.GetAnimatorParent
@@ -22,13 +23,13 @@ items:
   - DrawnUi.Controls.SkiaGif.OnAnimatorInitializing
   - DrawnUi.Controls.SkiaGif.OnAnimatorSeeking(System.Double)
   - DrawnUi.Controls.SkiaGif.OnAnimatorUpdated(System.Double)
+  - DrawnUi.Controls.SkiaGif.OnFinished
   - DrawnUi.Controls.SkiaGif.ReloadSource
   - DrawnUi.Controls.SkiaGif.RenderFrame(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Controls.SkiaGif.SetAnimation(DrawnUi.Controls.GifAnimation,System.Boolean)
   - DrawnUi.Controls.SkiaGif.ShowFrame(System.Int32)
   - DrawnUi.Controls.SkiaGif.Source
   - DrawnUi.Controls.SkiaGif.SourceProperty
-  - DrawnUi.Controls.SkiaGif.Start(System.Int32)
   - DrawnUi.Controls.SkiaGif.Success
   - DrawnUi.Controls.SkiaGif._animation
   langs:
@@ -40,7 +41,7 @@ items:
   type: Class
   source:
     id: SkiaGif
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -98,12 +99,12 @@ items:
   - DrawnUi.Controls.AnimatedFramesRenderer.OnLayoutChanged
   - DrawnUi.Controls.AnimatedFramesRenderer.PlayIfNeeded
   - DrawnUi.Controls.AnimatedFramesRenderer.InitializeAnimator
-  - DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
   - DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorStarting
   - DrawnUi.Controls.AnimatedFramesRenderer.Seek(System.Double)
+  - DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
   - DrawnUi.Controls.AnimatedFramesRenderer.Stop
+  - DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
   - DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt(System.Single)
-  - DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
   - DrawnUi.Controls.AnimatedFramesRenderer.OnStarted
   - DrawnUi.Controls.AnimatedFramesRenderer.OnDisposing
   - DrawnUi.Controls.AnimatedFramesRenderer.GetPlaybackDurationMs(System.Double)
@@ -153,6 +154,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -586,6 +588,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1064,6 +1068,8 @@ items:
   - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Controls.SkiaGif})
   - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaGif,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaGif})
+  - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaGif,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaGif},System.Int32)
   - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1135,7 +1141,7 @@ items:
   type: Property
   source:
     id: Display
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1160,7 +1166,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1187,7 +1193,7 @@ items:
   type: Method
   source:
     id: ApplyAspect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1209,7 +1215,7 @@ items:
   type: Method
   source:
     id: LayoutDisplay
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1231,7 +1237,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1256,7 +1262,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1286,7 +1292,7 @@ items:
   type: Method
   source:
     id: GetAnimatorParent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -1312,7 +1318,7 @@ items:
   type: Method
   source:
     id: RenderFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1339,7 +1345,7 @@ items:
   type: Method
   source:
     id: OnAnimatorUpdated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -1371,7 +1377,7 @@ items:
   type: Method
   source:
     id: OnAnimatorSeeking
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -1401,7 +1407,7 @@ items:
   type: Method
   source:
     id: ShowFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -1431,7 +1437,7 @@ items:
   type: Method
   source:
     id: ApplyDefaultFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1443,6 +1449,31 @@ items:
     content.vb: Protected Overrides Sub ApplyDefaultFrame()
   overridden: DrawnUi.Controls.AnimatedFramesRenderer.ApplyDefaultFrame
   overload: DrawnUi.Controls.SkiaGif.ApplyDefaultFrame*
+- uid: DrawnUi.Controls.SkiaGif.OnFinished
+  commentId: M:DrawnUi.Controls.SkiaGif.OnFinished
+  id: OnFinished
+  parent: DrawnUi.Controls.SkiaGif
+  langs:
+  - csharp
+  - vb
+  name: OnFinished()
+  nameWithType: SkiaGif.OnFinished()
+  fullName: DrawnUi.Controls.SkiaGif.OnFinished()
+  type: Method
+  source:
+    id: OnFinished
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 119
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: 'Played to its end: shows <xref href="DrawnUi.Controls.AnimatedFramesRenderer.DefaultFrame" data-throw-if-not-resolved="false"></xref>. A Stop() keeps the frame it stopped at.'
+  example: []
+  syntax:
+    content: protected override void OnFinished()
+    content.vb: Protected Overrides Sub OnFinished()
+  overridden: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+  overload: DrawnUi.Controls.SkiaGif.OnFinished*
 - uid: DrawnUi.Controls.SkiaGif.OnAnimatorInitializing
   commentId: M:DrawnUi.Controls.SkiaGif.OnAnimatorInitializing
   id: OnAnimatorInitializing
@@ -1456,8 +1487,8 @@ items:
   type: Method
   source:
     id: OnAnimatorInitializing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 118
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 130
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1480,8 +1511,8 @@ items:
   type: Method
   source:
     id: ApplySpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 131
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 143
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1504,8 +1535,8 @@ items:
   type: Field
   source:
     id: _animation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 139
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 151
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1527,8 +1558,8 @@ items:
   type: Property
   source:
     id: Animation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 140
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 152
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1552,8 +1583,8 @@ items:
   type: Method
   source:
     id: SetAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 156
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1569,36 +1600,32 @@ items:
   nameWithType.vb: SkiaGif.SetAnimation(GifAnimation, Boolean)
   fullName.vb: DrawnUi.Controls.SkiaGif.SetAnimation(DrawnUi.Controls.GifAnimation, Boolean)
   name.vb: SetAnimation(GifAnimation, Boolean)
-- uid: DrawnUi.Controls.SkiaGif.Start(System.Int32)
-  commentId: M:DrawnUi.Controls.SkiaGif.Start(System.Int32)
-  id: Start(System.Int32)
+- uid: DrawnUi.Controls.SkiaGif.CheckCanStartAnimator
+  commentId: M:DrawnUi.Controls.SkiaGif.CheckCanStartAnimator
+  id: CheckCanStartAnimator
   parent: DrawnUi.Controls.SkiaGif
   langs:
   - csharp
   - vb
-  name: Start(int)
-  nameWithType: SkiaGif.Start(int)
-  fullName: DrawnUi.Controls.SkiaGif.Start(int)
+  name: CheckCanStartAnimator()
+  nameWithType: SkiaGif.CheckCanStartAnimator()
+  fullName: DrawnUi.Controls.SkiaGif.CheckCanStartAnimator()
   type: Method
   source:
-    id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 193
+    id: CheckCanStartAnimator
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 205
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   example: []
   syntax:
-    content: public override void Start(int delayMs = 0)
-    parameters:
-    - id: delayMs
-      type: System.Int32
-    content.vb: Public Overrides Sub Start(delayMs As Integer = 0)
-  overridden: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
-  overload: DrawnUi.Controls.SkiaGif.Start*
-  nameWithType.vb: SkiaGif.Start(Integer)
-  fullName.vb: DrawnUi.Controls.SkiaGif.Start(Integer)
-  name.vb: Start(Integer)
+    content: protected override bool CheckCanStartAnimator()
+    return:
+      type: System.Boolean
+    content.vb: Protected Overrides Function CheckCanStartAnimator() As Boolean
+  overridden: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
+  overload: DrawnUi.Controls.SkiaGif.CheckCanStartAnimator*
 - uid: DrawnUi.Controls.SkiaGif.Success
   commentId: E:DrawnUi.Controls.SkiaGif.Success
   id: Success
@@ -1612,8 +1639,8 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 209
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 220
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1635,8 +1662,8 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 211
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 222
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1658,8 +1685,8 @@ items:
   type: Method
   source:
     id: ReloadSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 213
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 224
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1680,8 +1707,8 @@ items:
   type: Method
   source:
     id: LoadSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 249
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 260
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1712,8 +1739,8 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 275
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 286
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1735,8 +1762,8 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 281
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 292
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1760,8 +1787,8 @@ items:
   type: Field
   source:
     id: AspectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 287
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 298
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1783,8 +1810,8 @@ items:
   type: Property
   source:
     id: Aspect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
-    startLine: 301
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaGif.cs
+    startLine: 312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2368,25 +2395,6 @@ references:
     href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_InitializeAnimator
   - name: (
   - name: )
-- uid: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
-  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
-  parent: DrawnUi.Controls.AnimatedFramesRenderer
-  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_CheckCanStartAnimator
-  name: CheckCanStartAnimator()
-  nameWithType: AnimatedFramesRenderer.CheckCanStartAnimator()
-  fullName: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator()
-  spec.csharp:
-  - uid: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
-    name: CheckCanStartAnimator
-    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_CheckCanStartAnimator
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
-    name: CheckCanStartAnimator
-    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_CheckCanStartAnimator
-  - name: (
-  - name: )
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorStarting
   commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorStarting
   parent: DrawnUi.Controls.AnimatedFramesRenderer
@@ -2437,6 +2445,37 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
+  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
+  parent: DrawnUi.Controls.AnimatedFramesRenderer
+  isExternal: true
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Start_System_Int32_
+  name: Start(int)
+  nameWithType: AnimatedFramesRenderer.Start(int)
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.Start(int)
+  nameWithType.vb: AnimatedFramesRenderer.Start(Integer)
+  fullName.vb: DrawnUi.Controls.AnimatedFramesRenderer.Start(Integer)
+  name.vb: Start(Integer)
+  spec.csharp:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
+    name: Start
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Start_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
+    name: Start
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Start_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.Stop
   commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.Stop
   parent: DrawnUi.Controls.AnimatedFramesRenderer
@@ -2456,6 +2495,13 @@ references:
     href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Stop
   - name: (
   - name: )
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+  commentId: P:DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
+  parent: DrawnUi.Controls.AnimatedFramesRenderer
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_IsStopping
+  name: IsStopping
+  nameWithType: AnimatedFramesRenderer.IsStopping
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.IsStopping
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt(System.Single)
   commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.GetFrameAt(System.Single)
   parent: DrawnUi.Controls.AnimatedFramesRenderer
@@ -2486,25 +2532,6 @@ references:
     name: Single
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: )
-- uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
-  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
-  parent: DrawnUi.Controls.AnimatedFramesRenderer
-  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
-  name: OnFinished()
-  nameWithType: AnimatedFramesRenderer.OnFinished()
-  fullName: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished()
-  spec.csharp:
-  - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
-    name: OnFinished
-    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
-    name: OnFinished
-    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
-  - name: (
   - name: )
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnStarted
   commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.OnStarted
@@ -3331,6 +3358,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -11910,6 +11956,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -26654,6 +26750,194 @@ references:
     href: DrawnUi.Controls.SkiaGif.html
   - name: )
   - name: )
+- uid: DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaGif,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaGif>(SkiaGif, int, Action<SkiaGif, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaGif>(SkiaGif, int, Action<SkiaGif, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaGif>(DrawnUi.Controls.SkiaGif, int, System.Action<DrawnUi.Controls.SkiaGif, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaGif)(SkiaGif, Integer, Action(Of SkiaGif, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaGif)(DrawnUi.Controls.SkiaGif, Integer, System.Action(Of DrawnUi.Controls.SkiaGif, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaGif)(SkiaGif, Integer, Action(Of SkiaGif, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaGif,System.Int32,System.Action{DrawnUi.Controls.SkiaGif,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaGif,System.Int32,System.Action{DrawnUi.Controls.SkiaGif,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaGif},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaGif>(SkiaGif, int, Action<SkiaGif>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaGif>(SkiaGif, int, Action<SkiaGif>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaGif>(DrawnUi.Controls.SkiaGif, int, System.Action<DrawnUi.Controls.SkiaGif>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaGif)(SkiaGif, Integer, Action(Of SkiaGif), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaGif)(DrawnUi.Controls.SkiaGif, Integer, System.Action(Of DrawnUi.Controls.SkiaGif), Integer)
+  name.vb: OnTapped(Of SkiaGif)(SkiaGif, Integer, Action(Of SkiaGif), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaGif,System.Int32,System.Action{DrawnUi.Controls.SkiaGif},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaGif,System.Int32,System.Action{DrawnUi.Controls.SkiaGif},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaGif
+    name: SkiaGif
+    href: DrawnUi.Controls.SkiaGif.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.SkiaGif.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -34452,6 +34736,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -37665,6 +38111,31 @@ references:
   name: ApplyDefaultFrame
   nameWithType: SkiaGif.ApplyDefaultFrame
   fullName: DrawnUi.Controls.SkiaGif.ApplyDefaultFrame
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+  parent: DrawnUi.Controls.AnimatedFramesRenderer
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
+  name: OnFinished()
+  nameWithType: AnimatedFramesRenderer.OnFinished()
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished()
+  spec.csharp:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+    name: OnFinished
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnFinished
+    name: OnFinished
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_OnFinished
+  - name: (
+  - name: )
+- uid: DrawnUi.Controls.SkiaGif.OnFinished*
+  commentId: Overload:DrawnUi.Controls.SkiaGif.OnFinished
+  href: DrawnUi.Controls.SkiaGif.html#DrawnUi_Controls_SkiaGif_OnFinished
+  name: OnFinished
+  nameWithType: SkiaGif.OnFinished
+  fullName: DrawnUi.Controls.SkiaGif.OnFinished
 - uid: DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorInitializing
   commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.OnAnimatorInitializing
   parent: DrawnUi.Controls.AnimatedFramesRenderer
@@ -37745,43 +38216,31 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
-- uid: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
-  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
+- uid: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
+  commentId: M:DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
   parent: DrawnUi.Controls.AnimatedFramesRenderer
-  isExternal: true
-  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Start_System_Int32_
-  name: Start(int)
-  nameWithType: AnimatedFramesRenderer.Start(int)
-  fullName: DrawnUi.Controls.AnimatedFramesRenderer.Start(int)
-  nameWithType.vb: AnimatedFramesRenderer.Start(Integer)
-  fullName.vb: DrawnUi.Controls.AnimatedFramesRenderer.Start(Integer)
-  name.vb: Start(Integer)
+  href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_CheckCanStartAnimator
+  name: CheckCanStartAnimator()
+  nameWithType: AnimatedFramesRenderer.CheckCanStartAnimator()
+  fullName: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator()
   spec.csharp:
-  - uid: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
-    name: Start
-    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Start_System_Int32_
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
+    name: CheckCanStartAnimator
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_CheckCanStartAnimator
   - name: (
-  - uid: System.Int32
-    name: int
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
   spec.vb:
-  - uid: DrawnUi.Controls.AnimatedFramesRenderer.Start(System.Int32)
-    name: Start
-    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_Start_System_Int32_
+  - uid: DrawnUi.Controls.AnimatedFramesRenderer.CheckCanStartAnimator
+    name: CheckCanStartAnimator
+    href: DrawnUi.Controls.AnimatedFramesRenderer.html#DrawnUi_Controls_AnimatedFramesRenderer_CheckCanStartAnimator
   - name: (
-  - uid: System.Int32
-    name: Integer
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
-- uid: DrawnUi.Controls.SkiaGif.Start*
-  commentId: Overload:DrawnUi.Controls.SkiaGif.Start
-  href: DrawnUi.Controls.SkiaGif.html#DrawnUi_Controls_SkiaGif_Start_System_Int32_
-  name: Start
-  nameWithType: SkiaGif.Start
-  fullName: DrawnUi.Controls.SkiaGif.Start
+- uid: DrawnUi.Controls.SkiaGif.CheckCanStartAnimator*
+  commentId: Overload:DrawnUi.Controls.SkiaGif.CheckCanStartAnimator
+  href: DrawnUi.Controls.SkiaGif.html#DrawnUi_Controls_SkiaGif_CheckCanStartAnimator
+  name: CheckCanStartAnimator
+  nameWithType: SkiaGif.CheckCanStartAnimator
+  fullName: DrawnUi.Controls.SkiaGif.CheckCanStartAnimator
 - uid: System.EventHandler{System.String}
   commentId: T:System.EventHandler{System.String}
   parent: System

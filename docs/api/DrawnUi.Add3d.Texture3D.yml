@@ -19,7 +19,7 @@ items:
   type: Class
   source:
     id: Texture3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 538
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -62,7 +62,7 @@ items:
   type: Method
   source:
     id: DecodeWithAlpha
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 545
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -96,7 +96,7 @@ items:
   type: Method
   source:
     id: Decode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 559
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -128,7 +128,7 @@ items:
   type: Method
   source:
     id: FromImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 566
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -157,7 +157,7 @@ items:
   type: Property
   source:
     id: Width
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 573
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -184,7 +184,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 576
   assemblies:
   - DrawnUi.Maui.Add3d

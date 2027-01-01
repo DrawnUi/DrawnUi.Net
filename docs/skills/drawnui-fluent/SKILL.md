@@ -369,6 +369,8 @@ Replace MAUI `{Binding}` expressions with fluent observation. No `BindingContext
 | two props | `.ObserveProperties(source, [nameof(P1), nameof(P2)], me => { ... })` |
 | `AddGestures.CommandTapped="{Binding Cmd}"` | `.OnTapped(me => { source.Cmd?.Execute(null); })` |
 
+`SkiaButton.CommandTapped` runs its command on a background thread, so the command can work on data while the screen stays responsive; UI work inside it goes through `MainThread` (WPF's own controls: the `Dispatcher`). `.OnTapped(_ => cmd.Execute(null))` runs the whole command on the thread of the tap, in WPF the UI thread. `ObserveProperty(vm, ...)` stays with that `vm` object.
+
 When `BindingContext = this` (control observes itself):
 ```csharp
 new SkiaLabel()
@@ -550,6 +552,12 @@ new SkiaLottie()
 }
 ```
 
+**Play once as feedback** (a checkmark after saving; measured headless on DrawnUi 1.11.0.14):
+- `AutoPlay = false`, `StopAtCurrentFrame = true`, `Repeat = 0` (default, one pass), load the file with the page, then `Start()` when it is needed. The last frame stays on screen; without `StopAtCurrentFrame` the control goes back to `DefaultFrame` (0, often an empty picture). `Start()` again replays from the beginning.
+- `Finished` is also raised by `Stop()` and by a `Start()` that interrupts a run: save first, let the animation only confirm it.
+- Reduced motion is the app's decision: set `DefaultFrame = -1`, show the control and do not call `Start()`: the finished picture is there without playing.
+- `Error` is raised for a missing file, broken JSON and a dead address; nothing is drawn. Subscribe before `Source` is set, hide the control on `Error`, and put the message in a text label, live for screen readers, never only in the animation.
+
 ---
 
 ## SkiaImageTiles
@@ -588,6 +596,15 @@ new SkiaBackdrop()
 
 Place inside a `SkiaShape` child to clip the blur to rounded corners.
 `SkiaBackdrop` is in the shared engine (`src/Shared/DrawnUi/Draw/SkiaBackdrop.cs`), so it exists on every head.
+
+Caches around it are yours to set: `UseCache = SkiaCacheType.None` on the shape that holds it, `AutoCache = false` on a `SkiaScroll` that has it in its content (or put backdrop and background into one parent with `UseCache = SkiaCacheType.Image`). Rules: `drawnui` skill, Shader Effects.
+
+**Frosted caption over a photo** (measured headless on DrawnUi 1.11.0.14):
+- Order: photo, then the panel (a rounded, clipped `SkiaShape`) holding the backdrop first and the labels after it.
+- Caches: `UseCache = None` on the panel. On the card around the photo set `None` when the content behind moves, or `Image` when it stands still: then the glass is not painted again while the card scrolls, and it still follows a new photo or caption. The default cache of `SkiaShape` (Operations) freezes the glass, and an `Image` cache on the panel removes the blur.
+- Readability comes from the tint, blur only removes the detail behind the letters: white text over five photos needed a dark tint of about 60% (`#9910182C`) for a contrast of 4.5:1 or more; blur 12 alone gave 1.4 to 4.3.
+- `InputTransparent = true` on the panel lets taps on the caption reach the card's `.OnTapped`.
+- A `BackgroundColor` on the card shows through the tint while the photo loads or when it is missing.
 
 ---
 
@@ -649,6 +666,43 @@ public override void OnWillDisposeWithChildren()
     App.Instance.Messager.Unsubscribe(this, AppMessages.NavigatedToView);
 }
 ```
+
+When it runs: at once on `Dispose()` and before `await shell.GoBackAsync()` returns; after `Canvas.Content = other` or `ClearChildren()` with one of the next drawn frames, so a still canvas runs it later. It can run more than once: write code that is safe to repeat. Work that must stop at that moment (camera, stream) is stopped by the code that replaces the page.
+
+### Loading, rows, empty, failed
+
+- One button that stays on the page: caption and `AccessibilityLabel` change between "Refresh" and "Try again". The keyboard keeps its place through every state; a Retry button inside a panel that hides loses it.
+- One status label with `AccessibilityRole = Aria.RoleText` and `.WithAccessibilityLive()`, no explicit label. Panels switch by `IsVisible`, all from one method; rows stay visible while they refresh.
+- Latest load wins: `load?.Cancel(); var mine = load = new CancellationTokenSource();`, then inside `MainThread.BeginInvokeOnMainThread(() => { if (mine != load) return; ... })`. Teardown cancels and sets `load = null`.
+
+### Confirm dialog on a page (no shell)
+
+Last child of the page's root `SkiaLayer`: a full-size `SkiaLayer` (`IsVisible = false`, dim `BackgroundColor`, `AccessibilityLabel` = the question, `BlockGesturesBelow = true`, `.WithAccessibilityModal()`, `.OnTapped(me => Keep())`) around a centered `SkiaShape` card, also `BlockGesturesBelow = true` (else a click on its empty part counts as outside; without it on the layer, drag and wheel move the page behind).
+
+- Open: return when already visible; remember `editor.IsFocused` and set it to `false` (a focused field keeps taking typed text behind the dialog); `IsVisible = true`; `Superview?.SetAccessibilityFocus(keepButton)`. The safe button comes first.
+- Close: exactly one return, `editor.IsFocused = true` when it came from the field, else `Superview?.SetAccessibilityFocus(trigger)`.
+- Escape: `.OnKeyDown` on the root. WPF window with unsaved text: in `Closing` set `e.Cancel = true` and open the dialog; "Discard" sets a confirmed flag and calls `Close()`.
+
+### Form with several errors in a scroll
+
+`editor.IsFocused = true` gives a field the text input and leaves the scroll where it is. Bring the field into view yourself, once the new error line has its height:
+
+```csharp
+Fields[first].IsFocused = true;
+PostDrawAction(() => SkiaScroll.EnsureVisible(Groups[first]));
+```
+
+- `Groups[i]` = a `SkiaStack` with the field's name label, editor and error label, so all three come into view.
+- `PostDrawAction` (on every `SkiaControl`) asks for a frame itself and runs after it, also on a page at rest.
+- Errors show after the first Send; from then on `.OnTextChanged` checks a field again while its error is visible.
+- Screen reader: `AccessibilityHint` of the editor = its error text, `null` when right. One live status label that names the first problem ("Enter passport"): the same text twice raises one event only.
+
+### One drawn control in an existing WPF form
+
+- `DrawnUiElement` needs a size from WPF: a `*` row, a fixed row or `Height`. An `Auto` row gives it height 0.
+- Drawn part in its own file as a control with properties (native to drawn) and events (drawn to native). The window's file imports only `DrawnUi.Wpf`: `Grid`, `GridLength`, `Thickness`, `Point` exist in both worlds.
+- `.OnTapped` arrives on the UI thread, so its handler may set native controls. `CommandTapped` runs on a worker thread.
+- Closing the window disposes the element. Removed for good while the window stays open: call `Dispose()`.
 
 ### `IsParentIndependent`
 

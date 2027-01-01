@@ -28,8 +28,8 @@ items:
   type: Class
   source:
     id: SkSl
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 6
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 5
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -59,8 +59,8 @@ items:
   type: Method
   source:
     id: OpenPackageFileAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 36
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 49
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -94,8 +94,8 @@ items:
   type: Method
   source:
     id: LoadFromResourcesAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 47
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 60
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -124,8 +124,8 @@ items:
   type: Method
   source:
     id: TryLoadFromResources
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 64
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 77
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -163,8 +163,8 @@ items:
   type: Method
   source:
     id: LoadFromResources
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 82
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 95
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -193,8 +193,8 @@ items:
   type: Method
   source:
     id: Precompile
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 91
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 104
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -223,8 +223,8 @@ items:
   type: Method
   source:
     id: Precompile
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 103
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 116
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -251,8 +251,8 @@ items:
   type: Method
   source:
     id: PrecompileAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 115
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 128
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -283,8 +283,8 @@ items:
   type: Method
   source:
     id: PrecompileAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 133
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 146
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -313,8 +313,8 @@ items:
   type: Field
   source:
     id: LoadedCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 148
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 161
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -338,8 +338,8 @@ items:
   type: Field
   source:
     id: CompiledCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 156
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 169
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -367,8 +367,8 @@ items:
   type: Method
   source:
     id: Compile
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 163
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 176
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -401,8 +401,8 @@ items:
   type: Method
   source:
     id: Compile
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 175
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 188
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -445,8 +445,8 @@ items:
   type: Method
   source:
     id: ThrowCompilationError
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 224
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 237
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure
@@ -477,8 +477,8 @@ items:
   type: Method
   source:
     id: CreateShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
-    startLine: 263
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    startLine: 276
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Infrastructure

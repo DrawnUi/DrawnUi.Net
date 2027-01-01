@@ -23,7 +23,7 @@ items:
   type: Struct
   source:
     id: Fog
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -62,7 +62,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -105,7 +105,7 @@ items:
   type: Property
   source:
     id: Kind
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -130,7 +130,7 @@ items:
   type: Property
   source:
     id: Color
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -155,7 +155,7 @@ items:
   type: Property
   source:
     id: Near
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -180,7 +180,7 @@ items:
   type: Property
   source:
     id: Far
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -205,7 +205,7 @@ items:
   type: Property
   source:
     id: Density
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -230,7 +230,7 @@ items:
   type: Property
   source:
     id: None
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -257,7 +257,7 @@ items:
   type: Method
   source:
     id: Linear
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -293,7 +293,7 @@ items:
   type: Method
   source:
     id: Exp2
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui.Add3d

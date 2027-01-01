@@ -17,6 +17,7 @@ items:
   - DrawnUi.Views.SkiaAccessibilityManager.HandOffKeyboardFocus(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.IsOutsideModal(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.IsScreenReaderRunning
+  - DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup(DrawnUi.Views.AccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.IsTabStop(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.Key(DrawnUi.Draw.ISkiaAccessibilityNode,DrawnUi.Draw.InputKey)
   - DrawnUi.Views.SkiaAccessibilityManager.KeyboardFocusRequested
@@ -30,6 +31,7 @@ items:
   - DrawnUi.Views.SkiaAccessibilityManager.NotifyReaderFocused(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.NotifyUpdated(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.Page(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean,System.Boolean)
+  - DrawnUi.Views.SkiaAccessibilityManager.PageNearest(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean)
   - DrawnUi.Views.SkiaAccessibilityManager.ReaderNode
   - DrawnUi.Views.SkiaAccessibilityManager.ReaderRefocusRequested
   - DrawnUi.Views.SkiaAccessibilityManager.RebuildSkipped
@@ -37,11 +39,12 @@ items:
   - DrawnUi.Views.SkiaAccessibilityManager.Register(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.RequestAccessibilityFocus(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Views.SkiaAccessibilityManager.Reveal(DrawnUi.Draw.SkiaControl)
+  - DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoView(DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.SetValue(DrawnUi.Draw.ISkiaAccessibilityNode,System.Double)
   - DrawnUi.Views.SkiaAccessibilityManager.Snapshot
   - DrawnUi.Views.SkiaAccessibilityManager.StopAfterGone(DrawnUi.Draw.ISkiaAccessibilityNode)
-  - DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean)
+  - DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean,DrawnUi.Draw.ISkiaAccessibilityNode)
   - DrawnUi.Views.SkiaAccessibilityManager.TabThroughList(DrawnUi.Draw.ISkiaAccessibilityNode,DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean)
   - DrawnUi.Views.SkiaAccessibilityManager.TryFindGroup(DrawnUi.Draw.SkiaControl,DrawnUi.Draw.SkiaControl@,DrawnUi.Draw.SkiaControl@)
   - DrawnUi.Views.SkiaAccessibilityManager.Unregister(DrawnUi.Draw.ISkiaAccessibilityNode)
@@ -55,8 +58,8 @@ items:
   type: Class
   source:
     id: SkiaAccessibilityManager
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 43
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 47
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -88,8 +91,8 @@ items:
   type: Property
   source:
     id: MinUpdateIntervalMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 54
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 58
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -115,8 +118,8 @@ items:
   type: Property
   source:
     id: Snapshot
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 56
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 60
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -140,8 +143,8 @@ items:
   type: Event
   source:
     id: Changed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 58
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 62
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -163,8 +166,8 @@ items:
   type: Event
   source:
     id: RebuildSkipped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 67
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 71
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -197,8 +200,8 @@ items:
   type: Event
   source:
     id: FocusChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 68
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 72
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -220,8 +223,8 @@ items:
   type: Event
   source:
     id: LiveRegionUpdated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 74
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 78
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -248,8 +251,8 @@ items:
   type: Property
   source:
     id: FocusedNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 76
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 80
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -273,8 +276,8 @@ items:
   type: Property
   source:
     id: ReaderNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 82
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 86
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -303,8 +306,8 @@ items:
   type: Event
   source:
     id: ReaderRefocusRequested
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 89
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 93
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -333,8 +336,8 @@ items:
   type: Method
   source:
     id: NotifyReaderFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 92
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 96
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -363,8 +366,8 @@ items:
   type: Method
   source:
     id: Activate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 98
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 102
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -398,8 +401,8 @@ items:
   type: Method
   source:
     id: Adjust
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 113
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 123
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -437,8 +440,8 @@ items:
   type: Method
   source:
     id: SetValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 124
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 134
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -471,8 +474,8 @@ items:
   type: Method
   source:
     id: ScrollIntoView
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 137
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 147
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -491,6 +494,71 @@ items:
   nameWithType.vb: SkiaAccessibilityManager.ScrollIntoView(ISkiaAccessibilityNode)
   fullName.vb: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoView(DrawnUi.Draw.ISkiaAccessibilityNode)
   name.vb: ScrollIntoView(ISkiaAccessibilityNode)
+- uid: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach(DrawnUi.Draw.ISkiaAccessibilityNode)
+  commentId: M:DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach(DrawnUi.Draw.ISkiaAccessibilityNode)
+  id: ScrollIntoReach(DrawnUi.Draw.ISkiaAccessibilityNode)
+  parent: DrawnUi.Views.SkiaAccessibilityManager
+  langs:
+  - csharp
+  - vb
+  name: ScrollIntoReach(ISkiaAccessibilityNode?)
+  nameWithType: SkiaAccessibilityManager.ScrollIntoReach(ISkiaAccessibilityNode?)
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach(DrawnUi.Draw.ISkiaAccessibilityNode?)
+  type: Method
+  source:
+    id: ScrollIntoReach
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 160
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Views
+  summary: >-
+    For a reader that steps from element to element and has only what is drawn (VoiceOver): the node is scrolled in with
+
+    room around it, so the rows of a list before and after it are drawn, and are elements, before the reader steps on.
+  example: []
+  syntax:
+    content: public static void ScrollIntoReach(ISkiaAccessibilityNode? node)
+    parameters:
+    - id: node
+      type: DrawnUi.Draw.ISkiaAccessibilityNode
+    content.vb: Public Shared Sub ScrollIntoReach(node As ISkiaAccessibilityNode)
+  overload: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach*
+  nameWithType.vb: SkiaAccessibilityManager.ScrollIntoReach(ISkiaAccessibilityNode)
+  fullName.vb: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach(DrawnUi.Draw.ISkiaAccessibilityNode)
+  name.vb: ScrollIntoReach(ISkiaAccessibilityNode)
+- uid: DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup(DrawnUi.Views.AccessibilityNode)
+  commentId: M:DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup(DrawnUi.Views.AccessibilityNode)
+  id: IsSilentGroup(DrawnUi.Views.AccessibilityNode)
+  parent: DrawnUi.Views.SkiaAccessibilityManager
+  langs:
+  - csharp
+  - vb
+  name: IsSilentGroup(AccessibilityNode)
+  nameWithType: SkiaAccessibilityManager.IsSilentGroup(AccessibilityNode)
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup(DrawnUi.Views.AccessibilityNode)
+  type: Method
+  source:
+    id: IsSilentGroup
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 170
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Views
+  summary: >-
+    A group (list, toolbar...) without a name of its own has nothing to say: a reader that stops on elements only
+
+    goes straight to what it holds.
+  example: []
+  syntax:
+    content: public static bool IsSilentGroup(AccessibilityNode node)
+    parameters:
+    - id: node
+      type: DrawnUi.Views.AccessibilityNode
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function IsSilentGroup(node As AccessibilityNode) As Boolean
+  overload: DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup*
 - uid: DrawnUi.Views.SkiaAccessibilityManager.Page(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean,System.Boolean)
   commentId: M:DrawnUi.Views.SkiaAccessibilityManager.Page(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean,System.Boolean)
   id: Page(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean,System.Boolean)
@@ -504,8 +572,8 @@ items:
   type: Method
   source:
     id: Page
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 147
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 178
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -532,6 +600,45 @@ items:
   nameWithType.vb: SkiaAccessibilityManager.Page(ISkiaAccessibilityNode, Boolean, Boolean, Boolean)
   fullName.vb: DrawnUi.Views.SkiaAccessibilityManager.Page(DrawnUi.Draw.ISkiaAccessibilityNode, Boolean, Boolean, Boolean)
   name.vb: Page(ISkiaAccessibilityNode, Boolean, Boolean, Boolean)
+- uid: DrawnUi.Views.SkiaAccessibilityManager.PageNearest(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean)
+  commentId: M:DrawnUi.Views.SkiaAccessibilityManager.PageNearest(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean)
+  id: PageNearest(DrawnUi.Draw.ISkiaAccessibilityNode,System.Boolean,System.Boolean)
+  parent: DrawnUi.Views.SkiaAccessibilityManager
+  langs:
+  - csharp
+  - vb
+  name: PageNearest(ISkiaAccessibilityNode?, bool, bool)
+  nameWithType: SkiaAccessibilityManager.PageNearest(ISkiaAccessibilityNode?, bool, bool)
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.PageNearest(DrawnUi.Draw.ISkiaAccessibilityNode?, bool, bool)
+  type: Method
+  source:
+    id: PageNearest
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 194
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Views
+  summary: >-
+    The same for a reader that pages forward or back without a direction (TalkBack): the nearest scroll or carousel
+
+    above the node that can move, whichever way it goes.
+  example: []
+  syntax:
+    content: public static bool PageNearest(ISkiaAccessibilityNode? node, bool forward, bool probe = false)
+    parameters:
+    - id: node
+      type: DrawnUi.Draw.ISkiaAccessibilityNode
+    - id: forward
+      type: System.Boolean
+    - id: probe
+      type: System.Boolean
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function PageNearest(node As ISkiaAccessibilityNode, forward As Boolean, probe As Boolean = False) As Boolean
+  overload: DrawnUi.Views.SkiaAccessibilityManager.PageNearest*
+  nameWithType.vb: SkiaAccessibilityManager.PageNearest(ISkiaAccessibilityNode, Boolean, Boolean)
+  fullName.vb: DrawnUi.Views.SkiaAccessibilityManager.PageNearest(DrawnUi.Draw.ISkiaAccessibilityNode, Boolean, Boolean)
+  name.vb: PageNearest(ISkiaAccessibilityNode, Boolean, Boolean)
 - uid: DrawnUi.Views.SkiaAccessibilityManager.Key(DrawnUi.Draw.ISkiaAccessibilityNode,DrawnUi.Draw.InputKey)
   commentId: M:DrawnUi.Views.SkiaAccessibilityManager.Key(DrawnUi.Draw.ISkiaAccessibilityNode,DrawnUi.Draw.InputKey)
   id: Key(DrawnUi.Draw.ISkiaAccessibilityNode,DrawnUi.Draw.InputKey)
@@ -545,8 +652,8 @@ items:
   type: Method
   source:
     id: Key
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 179
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 228
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -584,8 +691,8 @@ items:
   type: Event
   source:
     id: KeyboardFocusRequested
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 201
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 265
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -612,8 +719,8 @@ items:
   type: Method
   source:
     id: Reveal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 233
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -646,8 +753,8 @@ items:
   type: Property
   source:
     id: KeyboardScope
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 335
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 431
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -676,8 +783,8 @@ items:
   type: Property
   source:
     id: ActiveModal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 348
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 444
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -706,8 +813,8 @@ items:
   type: Property
   source:
     id: ActiveModalNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 355
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 451
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -738,8 +845,8 @@ items:
   type: Property
   source:
     id: IsScreenReaderRunning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 480
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 577
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -772,8 +879,8 @@ items:
   type: Method
   source:
     id: IsOutsideModal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 504
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 601
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -807,8 +914,8 @@ items:
   type: Method
   source:
     id: HandOffKeyboardFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 564
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 661
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -839,8 +946,8 @@ items:
   type: Method
   source:
     id: StopAfterGone
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 578
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 675
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -873,8 +980,8 @@ items:
   type: Method
   source:
     id: RequestAccessibilityFocus
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 615
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 715
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -909,8 +1016,8 @@ items:
   type: Method
   source:
     id: TryFindGroup
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 717
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 824
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -950,15 +1057,17 @@ items:
   type: Method
   source:
     id: MoveFromLostRow
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 867
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1071
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
   summary: >-
     Arrow keys, Home / End, PageUp / PageDown while nothing has the focus because its list item was scrolled away: they
 
-    go on from that item, which its list scrolls in. False when there is no such item: the key is not ours.
+    go on from that item, which its list scrolls in. Enter and Space while the focus is on its way to an item activate
+
+    that one. False when there is no such item: the key is not ours.
   example: []
   syntax:
     content: public bool MoveFromLostRow(InputKey key)
@@ -969,43 +1078,49 @@ items:
       type: System.Boolean
     content.vb: Public Function MoveFromLostRow(key As InputKey) As Boolean
   overload: DrawnUi.Views.SkiaAccessibilityManager.MoveFromLostRow*
-- uid: DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean)
-  commentId: M:DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean)
-  id: TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean)
+- uid: DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean,DrawnUi.Draw.ISkiaAccessibilityNode)
+  commentId: M:DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean,DrawnUi.Draw.ISkiaAccessibilityNode)
+  id: TabStart(System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode},System.Boolean,DrawnUi.Draw.ISkiaAccessibilityNode)
   parent: DrawnUi.Views.SkiaAccessibilityManager
   langs:
   - csharp
   - vb
-  name: TabStart(IEnumerable<ISkiaAccessibilityNode?>, bool)
-  nameWithType: SkiaAccessibilityManager.TabStart(IEnumerable<ISkiaAccessibilityNode?>, bool)
-  fullName: DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable<DrawnUi.Draw.ISkiaAccessibilityNode?>, bool)
+  name: TabStart(IEnumerable<ISkiaAccessibilityNode?>, bool, ISkiaAccessibilityNode?)
+  nameWithType: SkiaAccessibilityManager.TabStart(IEnumerable<ISkiaAccessibilityNode?>, bool, ISkiaAccessibilityNode?)
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable<DrawnUi.Draw.ISkiaAccessibilityNode?>, bool, DrawnUi.Draw.ISkiaAccessibilityNode?)
   type: Method
   source:
     id: TabStart
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 882
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1091
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
   summary: >-
     For the heads: where Tab starts among <code class="paramref">stops</code> while nothing has the focus. Before the first stop
 
-    (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away.
+    (Shift+Tab: after the last), or at the rows on screen of the list whose focused item was scrolled away. With
+
+    <code class="paramref">from</code>, a node in focus that is no stop any more (a button that disabled itself), from its place
+
+    in the page.
   example: []
   syntax:
-    content: public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward)
+    content: public int TabStart(IEnumerable<ISkiaAccessibilityNode?> stops, bool forward, ISkiaAccessibilityNode? from = null)
     parameters:
     - id: stops
       type: System.Collections.Generic.IEnumerable{DrawnUi.Draw.ISkiaAccessibilityNode}
     - id: forward
       type: System.Boolean
+    - id: from
+      type: DrawnUi.Draw.ISkiaAccessibilityNode
     return:
       type: System.Int32
-    content.vb: Public Function TabStart(stops As IEnumerable(Of ISkiaAccessibilityNode), forward As Boolean) As Integer
+    content.vb: Public Function TabStart(stops As IEnumerable(Of ISkiaAccessibilityNode), forward As Boolean, from As ISkiaAccessibilityNode = Nothing) As Integer
   overload: DrawnUi.Views.SkiaAccessibilityManager.TabStart*
-  nameWithType.vb: SkiaAccessibilityManager.TabStart(IEnumerable(Of ISkiaAccessibilityNode), Boolean)
-  fullName.vb: DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable(Of DrawnUi.Draw.ISkiaAccessibilityNode), Boolean)
-  name.vb: TabStart(IEnumerable(Of ISkiaAccessibilityNode), Boolean)
+  nameWithType.vb: SkiaAccessibilityManager.TabStart(IEnumerable(Of ISkiaAccessibilityNode), Boolean, ISkiaAccessibilityNode)
+  fullName.vb: DrawnUi.Views.SkiaAccessibilityManager.TabStart(System.Collections.Generic.IEnumerable(Of DrawnUi.Draw.ISkiaAccessibilityNode), Boolean, DrawnUi.Draw.ISkiaAccessibilityNode)
+  name.vb: TabStart(IEnumerable(Of ISkiaAccessibilityNode), Boolean, ISkiaAccessibilityNode)
 - uid: DrawnUi.Views.SkiaAccessibilityManager.IsTabStop(DrawnUi.Draw.ISkiaAccessibilityNode)
   commentId: M:DrawnUi.Views.SkiaAccessibilityManager.IsTabStop(DrawnUi.Draw.ISkiaAccessibilityNode)
   id: IsTabStop(DrawnUi.Draw.ISkiaAccessibilityNode)
@@ -1019,8 +1134,8 @@ items:
   type: Method
   source:
     id: IsTabStop
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 905
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1058,8 +1173,8 @@ items:
   type: Method
   source:
     id: NextTabStop
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 943
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1165
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1068,7 +1183,7 @@ items:
 
     or the one before it for Shift+Tab. Null past either end: keyboard focus leaves the drawn nodes and the next
 
-    Tab starts over. From a node that is not a stop it starts at the first / last stop. The order the MAUI Windows
+    Tab starts over. From a node that is no stop it goes on from its place in the page. The order the MAUI Windows
 
     and WPF accessibility peers walk, for heads that have no such layer (MAUI Mac Catalyst).
   example: []
@@ -1099,8 +1214,8 @@ items:
   type: Method
   source:
     id: TabThroughList
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 968
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1190
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1144,8 +1259,8 @@ items:
   type: Method
   source:
     id: MoveInGroup
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1052
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1274
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1188,8 +1303,8 @@ items:
   type: Method
   source:
     id: FocusFirstTabStop
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1386
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1610
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1229,8 +1344,8 @@ items:
   type: Method
   source:
     id: NotifyFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1423
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1647
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1257,8 +1372,8 @@ items:
   type: Method
   source:
     id: Register
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1433
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1657
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1282,8 +1397,8 @@ items:
   type: Method
   source:
     id: NotifyUpdated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1439
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1663
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1307,8 +1422,8 @@ items:
   type: Method
   source:
     id: ForceRebuildOnNextFrame
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1452
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1676
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1329,8 +1444,8 @@ items:
   type: Method
   source:
     id: Unregister
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1458
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1682
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1354,8 +1469,8 @@ items:
   type: Method
   source:
     id: UnregisterSubtree
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1467
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1691
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -1379,8 +1494,8 @@ items:
   type: Method
   source:
     id: RefreshIfStale
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
-    startLine: 1518
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    startLine: 1761
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Views
@@ -2123,6 +2238,25 @@ references:
   name: ScrollIntoView
   nameWithType: SkiaAccessibilityManager.ScrollIntoView
   fullName: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoView
+- uid: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach*
+  commentId: Overload:DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach
+  href: DrawnUi.Views.SkiaAccessibilityManager.html#DrawnUi_Views_SkiaAccessibilityManager_ScrollIntoReach_DrawnUi_Draw_ISkiaAccessibilityNode_
+  name: ScrollIntoReach
+  nameWithType: SkiaAccessibilityManager.ScrollIntoReach
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.ScrollIntoReach
+- uid: DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup*
+  commentId: Overload:DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup
+  href: DrawnUi.Views.SkiaAccessibilityManager.html#DrawnUi_Views_SkiaAccessibilityManager_IsSilentGroup_DrawnUi_Views_AccessibilityNode_
+  name: IsSilentGroup
+  nameWithType: SkiaAccessibilityManager.IsSilentGroup
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.IsSilentGroup
+- uid: DrawnUi.Views.AccessibilityNode
+  commentId: T:DrawnUi.Views.AccessibilityNode
+  parent: DrawnUi.Views
+  href: DrawnUi.Views.AccessibilityNode.html
+  name: AccessibilityNode
+  nameWithType: AccessibilityNode
+  fullName: DrawnUi.Views.AccessibilityNode
 - uid: DrawnUi.Draw.SkiaScroll.AccessibilityPage(System.Boolean,System.Boolean,System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaScroll.AccessibilityPage(System.Boolean,System.Boolean,System.Boolean)
   parent: DrawnUi.Draw.SkiaScroll
@@ -2191,6 +2325,12 @@ references:
   name: SkiaScroll
   nameWithType: SkiaScroll
   fullName: DrawnUi.Draw.SkiaScroll
+- uid: DrawnUi.Views.SkiaAccessibilityManager.PageNearest*
+  commentId: Overload:DrawnUi.Views.SkiaAccessibilityManager.PageNearest
+  href: DrawnUi.Views.SkiaAccessibilityManager.html#DrawnUi_Views_SkiaAccessibilityManager_PageNearest_DrawnUi_Draw_ISkiaAccessibilityNode_System_Boolean_System_Boolean_
+  name: PageNearest
+  nameWithType: SkiaAccessibilityManager.PageNearest
+  fullName: DrawnUi.Views.SkiaAccessibilityManager.PageNearest
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   parent: DrawnUi.Draw.SkiaControl
@@ -2504,7 +2644,7 @@ references:
   fullName: DrawnUi.Views.SkiaAccessibilityManager.MoveFromLostRow
 - uid: DrawnUi.Views.SkiaAccessibilityManager.TabStart*
   commentId: Overload:DrawnUi.Views.SkiaAccessibilityManager.TabStart
-  href: DrawnUi.Views.SkiaAccessibilityManager.html#DrawnUi_Views_SkiaAccessibilityManager_TabStart_System_Collections_Generic_IEnumerable_DrawnUi_Draw_ISkiaAccessibilityNode__System_Boolean_
+  href: DrawnUi.Views.SkiaAccessibilityManager.html#DrawnUi_Views_SkiaAccessibilityManager_TabStart_System_Collections_Generic_IEnumerable_DrawnUi_Draw_ISkiaAccessibilityNode__System_Boolean_DrawnUi_Draw_ISkiaAccessibilityNode_
   name: TabStart
   nameWithType: SkiaAccessibilityManager.TabStart
   fullName: DrawnUi.Views.SkiaAccessibilityManager.TabStart

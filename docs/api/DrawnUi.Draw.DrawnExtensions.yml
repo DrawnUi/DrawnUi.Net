@@ -5,8 +5,10 @@ items:
   id: DrawnExtensions
   parent: DrawnUi.Draw
   children:
+  - DrawnUi.Draw.DrawnExtensions.AddEmojis(Microsoft.Maui.Hosting.IFontCollection)
   - DrawnUi.Draw.DrawnExtensions.AddFont(Microsoft.Maui.Hosting.IFontCollection,System.String,System.String,DrawnUi.Draw.FontWeight)
   - DrawnUi.Draw.DrawnExtensions.AddFont(Microsoft.Maui.Hosting.IFontCollection,System.String,System.String,System.Int32)
+  - DrawnUi.Draw.DrawnExtensions.AddSymbols(Microsoft.Maui.Hosting.IFontCollection)
   - DrawnUi.Draw.DrawnExtensions.AnimateRangeAsync(DrawnUi.Draw.SkiaControl,System.Action{System.Double},System.Double,System.Double,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.DrawnExtensions.BackgroundColorToAsync(DrawnUi.Draw.SkiaControl,Microsoft.Maui.Graphics.Color,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   - DrawnUi.Draw.DrawnExtensions.GetVelocityRatioForChild(DrawnUi.Draw.IDrawnBase,DrawnUi.Draw.ISkiaControl)
@@ -24,7 +26,7 @@ items:
   type: Class
   source:
     id: DrawnExtensions
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -55,7 +57,7 @@ items:
   type: Property
   source:
     id: StartupSettings
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -81,7 +83,7 @@ items:
   type: Method
   source:
     id: UseDrawnUi
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +113,7 @@ items:
   type: Method
   source:
     id: AddFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 442
   assemblies:
   - DrawnUi.Maui
@@ -148,7 +150,7 @@ items:
   type: Method
   source:
     id: AddFont
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
     startLine: 452
   assemblies:
   - DrawnUi.Maui
@@ -171,6 +173,76 @@ items:
   nameWithType.vb: DrawnExtensions.AddFont(IFontCollection, String, String, FontWeight)
   fullName.vb: DrawnUi.Draw.DrawnExtensions.AddFont(Microsoft.Maui.Hosting.IFontCollection, String, String, DrawnUi.Draw.FontWeight)
   name.vb: AddFont(IFontCollection, String, String, FontWeight)
+- uid: DrawnUi.Draw.DrawnExtensions.AddSymbols(Microsoft.Maui.Hosting.IFontCollection)
+  commentId: M:DrawnUi.Draw.DrawnExtensions.AddSymbols(Microsoft.Maui.Hosting.IFontCollection)
+  id: AddSymbols(Microsoft.Maui.Hosting.IFontCollection)
+  isExtensionMethod: true
+  parent: DrawnUi.Draw.DrawnExtensions
+  langs:
+  - csharp
+  - vb
+  name: AddSymbols(IFontCollection)
+  nameWithType: DrawnExtensions.AddSymbols(IFontCollection)
+  fullName: DrawnUi.Draw.DrawnExtensions.AddSymbols(Microsoft.Maui.Hosting.IFontCollection)
+  type: Method
+  source:
+    id: AddSymbols
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 472
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Registers text symbols most text fonts lack: arrows, math operators, geometric shapes, technical symbols
+
+    (Noto Sans Math subset, alias <code>FontSymbols</code>), misc symbols and dingbats (Noto Sans Symbols 2 subset,
+
+    alias <code>FontSymbols2</code>). Use them with <code>FontFamilyFallback = "FontSymbols, FontSymbols2"</code>.
+
+    For drawn controls: native MAUI controls do not see these aliases.
+  example: []
+  syntax:
+    content: public static IFontCollection AddSymbols(this IFontCollection fontCollection)
+    parameters:
+    - id: fontCollection
+      type: Microsoft.Maui.Hosting.IFontCollection
+    return:
+      type: Microsoft.Maui.Hosting.IFontCollection
+    content.vb: Public Shared Function AddSymbols(fontCollection As IFontCollection) As IFontCollection
+  overload: DrawnUi.Draw.DrawnExtensions.AddSymbols*
+- uid: DrawnUi.Draw.DrawnExtensions.AddEmojis(Microsoft.Maui.Hosting.IFontCollection)
+  commentId: M:DrawnUi.Draw.DrawnExtensions.AddEmojis(Microsoft.Maui.Hosting.IFontCollection)
+  id: AddEmojis(Microsoft.Maui.Hosting.IFontCollection)
+  isExtensionMethod: true
+  parent: DrawnUi.Draw.DrawnExtensions
+  langs:
+  - csharp
+  - vb
+  name: AddEmojis(IFontCollection)
+  nameWithType: DrawnExtensions.AddEmojis(IFontCollection)
+  fullName: DrawnUi.Draw.DrawnExtensions.AddEmojis(Microsoft.Maui.Hosting.IFontCollection)
+  type: Method
+  source:
+    id: AddEmojis
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 483
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    Registers a color emoji subset: faces, hands and common symbols (Noto Color Emoji, alias <code>FontEmoji</code>),
+
+    the same emoji as in the browser heads. For drawn controls: native MAUI controls do not see this alias.
+  example: []
+  syntax:
+    content: public static IFontCollection AddEmojis(this IFontCollection fontCollection)
+    parameters:
+    - id: fontCollection
+      type: Microsoft.Maui.Hosting.IFontCollection
+    return:
+      type: Microsoft.Maui.Hosting.IFontCollection
+    content.vb: Public Shared Function AddEmojis(fontCollection As IFontCollection) As IFontCollection
+  overload: DrawnUi.Draw.DrawnExtensions.AddEmojis*
 - uid: DrawnUi.Draw.DrawnExtensions.AnimateRangeAsync(DrawnUi.Draw.SkiaControl,System.Action{System.Double},System.Double,System.Double,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   commentId: M:DrawnUi.Draw.DrawnExtensions.AnimateRangeAsync(DrawnUi.Draw.SkiaControl,System.Action{System.Double},System.Double,System.Double,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
   id: AnimateRangeAsync(DrawnUi.Draw.SkiaControl,System.Action{System.Double},System.Double,System.Double,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationTokenSource)
@@ -185,8 +257,8 @@ items:
   type: Method
   source:
     id: AnimateRangeAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 466
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 489
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -228,8 +300,8 @@ items:
   type: Method
   source:
     id: BackgroundColorToAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 500
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 523
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -267,8 +339,8 @@ items:
   type: Method
   source:
     id: TextColorToAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 544
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 567
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -306,8 +378,8 @@ items:
   type: Method
   source:
     id: GetVelocityRatioForChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 589
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -336,8 +408,8 @@ items:
   type: Method
   source:
     id: IsSameAs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 618
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 641
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -369,8 +441,8 @@ items:
   type: Method
   source:
     id: IsSameAs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
-    startLine: 623
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\DrawnExtensions.cs
+    startLine: 646
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -752,6 +824,18 @@ references:
   name: FontWeight
   nameWithType: FontWeight
   fullName: DrawnUi.Draw.FontWeight
+- uid: DrawnUi.Draw.DrawnExtensions.AddSymbols*
+  commentId: Overload:DrawnUi.Draw.DrawnExtensions.AddSymbols
+  href: DrawnUi.Draw.DrawnExtensions.html#DrawnUi_Draw_DrawnExtensions_AddSymbols_Microsoft_Maui_Hosting_IFontCollection_
+  name: AddSymbols
+  nameWithType: DrawnExtensions.AddSymbols
+  fullName: DrawnUi.Draw.DrawnExtensions.AddSymbols
+- uid: DrawnUi.Draw.DrawnExtensions.AddEmojis*
+  commentId: Overload:DrawnUi.Draw.DrawnExtensions.AddEmojis
+  href: DrawnUi.Draw.DrawnExtensions.html#DrawnUi_Draw_DrawnExtensions_AddEmojis_Microsoft_Maui_Hosting_IFontCollection_
+  name: AddEmojis
+  nameWithType: DrawnExtensions.AddEmojis
+  fullName: DrawnUi.Draw.DrawnExtensions.AddEmojis
 - uid: DrawnUi.Draw.DrawnExtensions.AnimateRangeAsync*
   commentId: Overload:DrawnUi.Draw.DrawnExtensions.AnimateRangeAsync
   href: DrawnUi.Draw.DrawnExtensions.html#DrawnUi_Draw_DrawnExtensions_AnimateRangeAsync_DrawnUi_Draw_SkiaControl_System_Action_System_Double__System_Double_System_Double_System_UInt32_Microsoft_Maui_Easing_System_Threading_CancellationTokenSource_

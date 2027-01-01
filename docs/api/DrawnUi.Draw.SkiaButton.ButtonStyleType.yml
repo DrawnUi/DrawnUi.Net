@@ -17,8 +17,8 @@ items:
   type: Enum
   source:
     id: ButtonStyleType
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
-    startLine: 966
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    startLine: 971
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -42,8 +42,8 @@ items:
   type: Field
   source:
     id: Contained
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
-    startLine: 971
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    startLine: 976
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -66,8 +66,8 @@ items:
   type: Field
   source:
     id: Outlined
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
-    startLine: 976
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    startLine: 981
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -90,8 +90,8 @@ items:
   type: Field
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
-    startLine: 981
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    startLine: 986
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

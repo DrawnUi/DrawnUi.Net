@@ -88,14 +88,18 @@ public class ShaderCarouselStaticSlidesTests
     }
     """;
 
-    [Fact]
-    public void A_slide_whose_cache_holds_a_shadow_fills_the_carousel_to_its_edges()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(0.4)] // off the pixel grid
+    [InlineData(0.6)]
+    public void A_slide_whose_cache_holds_a_shadow_fills_the_carousel_to_its_edges(double shift)
     {
         using var host = new HeadlessCanvasHost(400, 300, 1f, Colors.Black);
         var carousel = new SkiaShaderCarousel
         {
             WidthRequest = 200,
             HeightRequest = 100,
+            Margin = new Thickness(shift * 2, shift * 2, 0, 0),
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center,
             TransitionShaderCode = Bounded,
@@ -130,6 +134,9 @@ public class ShaderCarouselStaticSlidesTests
             Near(new SKColor(255, 0, 0), bitmap.GetPixel(113, 113));
             Near(new SKColor(255, 0, 0), bitmap.GetPixel(298, 150));
             Near(new SKColor(255, 0, 0), bitmap.GetPixel(120, 198));
+            Near(new SKColor(255, 0, 0), bitmap.GetPixel(299, 150));
+            Near(new SKColor(255, 0, 0), bitmap.GetPixel(299, 199));
+            Near(new SKColor(255, 0, 0), bitmap.GetPixel(150, 199));
         }
     }
 

@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: AnimatedShaderEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -125,10 +125,10 @@ items:
   - DrawnUi.Draw.SkiaShaderEffect.MipmapMode
   - DrawnUi.Draw.SkiaShaderEffect.TileModeProperty
   - DrawnUi.Draw.SkiaShaderEffect.TileMode
+  - DrawnUi.Draw.SkiaShaderEffect.Dettach
   - DrawnUi.Draw.SkiaEffect.Parent
   - DrawnUi.Draw.SkiaEffect.Tag
   - DrawnUi.Draw.SkiaEffect.Attach(DrawnUi.Draw.SkiaControl)
-  - DrawnUi.Draw.SkiaEffect.Dettach
   - DrawnUi.Draw.SkiaEffect.Dispose
   - DrawnUi.Draw.SkiaEffect.Update
   - DrawnUi.Draw.SkiaEffect.GetEffectMargin(System.Single)
@@ -178,7 +178,7 @@ items:
   type: Property
   source:
     id: Center
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -205,7 +205,7 @@ items:
   type: Method
   source:
     id: OnCompleted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -227,11 +227,13 @@ items:
   type: Event
   source:
     id: Completed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 24
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 27
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: 'Raised once for each run: when it reaches the end, or when Stop(), Dispose() or a new Play() cuts it short.'
+  example: []
   syntax:
     content: public event EventHandler Completed
     return:
@@ -250,8 +252,8 @@ items:
   type: Property
   source:
     id: DurationMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 29
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 32
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -277,8 +279,8 @@ items:
   type: Property
   source:
     id: Progress
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 35
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 38
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -307,8 +309,8 @@ items:
   type: Field
   source:
     id: Animator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 38
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 41
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -330,8 +332,8 @@ items:
   type: Method
   source:
     id: Play
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 47
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 50
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -357,12 +359,12 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 88
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 91
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Stops the animation without firing Completed.
+  summary: Stops the animation. Raises Completed if it was running, so unsubscribe first to stop without the handler.
   example: []
   syntax:
     content: public virtual void Stop()
@@ -381,8 +383,8 @@ items:
   type: Method
   source:
     id: CreateUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 93
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 96
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -414,8 +416,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
-    startLine: 105
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\AnimatedShaderEffect.cs
+    startLine: 108
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1929,6 +1931,25 @@ references:
   name: TileMode
   nameWithType: SkiaShaderEffect.TileMode
   fullName: DrawnUi.Draw.SkiaShaderEffect.TileMode
+- uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+  commentId: M:DrawnUi.Draw.SkiaShaderEffect.Dettach
+  parent: DrawnUi.Draw.SkiaShaderEffect
+  href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  name: Dettach()
+  nameWithType: SkiaShaderEffect.Dettach()
+  fullName: DrawnUi.Draw.SkiaShaderEffect.Dettach()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaEffect.Parent
   commentId: P:DrawnUi.Draw.SkiaEffect.Parent
   parent: DrawnUi.Draw.SkiaEffect
@@ -1967,25 +1988,6 @@ references:
   - uid: DrawnUi.Draw.SkiaControl
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
-  - name: )
-- uid: DrawnUi.Draw.SkiaEffect.Dettach
-  commentId: M:DrawnUi.Draw.SkiaEffect.Dettach
-  parent: DrawnUi.Draw.SkiaEffect
-  href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  name: Dettach()
-  nameWithType: SkiaEffect.Dettach()
-  fullName: DrawnUi.Draw.SkiaEffect.Dettach()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
   - name: )
 - uid: DrawnUi.Draw.SkiaEffect.Dispose
   commentId: M:DrawnUi.Draw.SkiaEffect.Dispose
