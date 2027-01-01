@@ -223,7 +223,8 @@ public partial class SkiaModel3D
     /// <summary>A glow around the bright parts (emissive materials, lamps, fire); null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
     public Bloom? Bloom { get => _surface?.Bloom; set { Surface.Bloom = value; Update(); } }
 
-    /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
+    /// <summary>Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal. On Windows
+    /// through ANGLE (MAUI, WPF, browsers) the first frame with it takes longer: switch it on while the scene loads.</summary>
     public MotionBlur? MotionBlur { get => _surface?.MotionBlur; set { Surface.MotionBlur = value; Update(); } }
 
     /// <summary>Shade in creases, corners and under objects; null = none (the default). Drawn on GL, Vulkan and Metal.</summary>
