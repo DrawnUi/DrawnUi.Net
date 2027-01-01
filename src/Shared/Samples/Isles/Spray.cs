@@ -14,7 +14,7 @@ public sealed partial class IslesPage
         int Emit(int side, ParticleSystem3D system) => w.AddParticles(SprayOrigin(side), system with { Seed = (uint)(32 + side) }, boat);
 
         // White water the hull throws up: large soft pictures that grow and thin out.
-        ParticleSystem3D Mist(int side) => new(Phone ? 40 : 130, new(.08f, .05f, 1.1f), new(side * 1.5f, 1.25f, 6.6f),
+        ParticleSystem3D Mist(int side) => new(Phone ? 56 : 130, new(.08f, .05f, 1.1f), new(side * 1.5f, 1.25f, 6.6f),
             new(.55f, .5f, 1.5f), new(0, -3.3f, 0), .72f, .16f, .9f, new(.8f, .95f, 1, .8f))
         {
             Sheet = new ParticleSheet3D(puffs, 2, 2)
@@ -31,7 +31,7 @@ public sealed partial class IslesPage
         };
 
         // Beads and strings of water that fly further out and fall back.
-        ParticleSystem3D Drops(int side) => new(Phone ? 60 : 150, new(.1f, .04f, .65f), new(side * 2.9f, 2.1f, 7.6f),
+        ParticleSystem3D Drops(int side) => new(Phone ? 90 : 150, new(.1f, .04f, .65f), new(side * 2.9f, 2.1f, 7.6f),
             new(1.25f, 1.05f, 2.1f), new(0, -9.8f, 0), .62f, .13f, .34f, new(.84f, .96f, 1, .95f))
         {
             Sheet = new ParticleSheet3D(drops, 2, 2)
@@ -57,8 +57,8 @@ public sealed partial class IslesPage
     /// <summary>More water at speed, and more on the side the hull leans into while it turns.</summary>
     void UpdateSpray(World3DGl w)
     {
-        float force = Math.Clamp((speed - 3) / 15, .02f, 1) * (.3f + .7f * mood.Ambient);
-        float Side(int side) => force * Math.Clamp(.75f - .45f * side * steer, .2f, 1);
+        float force = Math.Clamp((speed - 2) / 11, .02f, 1) * (.3f + .7f * mood.Ambient);
+        float Side(int side) => force * Math.Clamp(.9f - .5f * side * steer, .3f, 1);
 
         w.SetParticleState(mistLeft, SprayOrigin(-1), time, Side(-1));
         w.SetParticleState(mistRight, SprayOrigin(1), time, Side(1));
