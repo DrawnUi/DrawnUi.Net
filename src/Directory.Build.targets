@@ -22,4 +22,17 @@
         <TargetFrameworks>$([MSBuild]::Unescape($([System.Text.RegularExpressions.Regex]::Replace('$(TargetFrameworks)', 'net9\.0[^;]*;?', ''))))</TargetFrameworks>
     </PropertyGroup>
 
+    <!-- SkiaSharp per .NET version: .NET 10 uses 4.159 (MAUI apps need MAUI 10.0.110 with it, src/Maui/Directory.Build.props),
+         .NET 9 stays on 4.148 -->
+    <PropertyGroup>
+        <DrawnUiSkiaSharpVersion>4.148.0</DrawnUiSkiaSharpVersion>
+        <DrawnUiHarfBuzzSharpVersion>14.2.0</DrawnUiHarfBuzzSharpVersion>
+    </PropertyGroup>
+    <!-- .NET 10 in the browser stays on 4.148 too: with 4.159 ahead-of-time compilation works only with SkiaSharp
+         interpreted, which is slower -->
+    <PropertyGroup Condition="$(TargetFramework.StartsWith('net10.0')) And ('$(MSBuildProjectName)' == 'DrawnUi.Blazor.Server' Or !($(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/Blazor/')) Or $(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/Wasm/'))))">
+        <DrawnUiSkiaSharpVersion>4.159.0</DrawnUiSkiaSharpVersion>
+        <DrawnUiHarfBuzzSharpVersion>15.0.0.100</DrawnUiHarfBuzzSharpVersion>
+    </PropertyGroup>
+
 </Project>

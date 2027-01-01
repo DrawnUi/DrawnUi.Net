@@ -43,7 +43,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
     </ItemGroup>
 
     <!-- DrawnGame (game loop, keyboard state) for the MAUI head; brings DrawnUi.Maui with it. -->
