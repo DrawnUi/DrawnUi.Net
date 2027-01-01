@@ -90,7 +90,7 @@ public partial class KeyboardManager
         case 2057: return InputKey.CapsLock;
 
         case 2117: return InputKey.Insert;
-        //case VirtualKey.Delete: return InputKey.Delete;
+        case 2076: return InputKey.Delete;
         case 2104: return InputKey.PrintScreen;
         case 2074: return InputKey.Home;
         case 2077: return InputKey.End;

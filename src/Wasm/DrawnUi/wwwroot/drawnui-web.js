@@ -508,6 +508,7 @@ export function applyNoSelect(elementId) {
     el.style.userSelect = 'none';
     el.style.webkitUserSelect = 'none';
     el.style.webkitTouchCallout = 'none';
+    el.style.webkitTapHighlightColor = 'transparent';
 }
 
 /**
