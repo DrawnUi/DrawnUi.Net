@@ -60,7 +60,7 @@ public readonly record struct AccessibilityValue(
 
 `Rect` is in device-independent pixels, where the control is on screen now. This includes controls inside cached containers and scrolled content, and the translation, rotation and scale of the control and its parents (a panel slid in with `TranslationX` reports where it is shown).
 
-The array is in reading order: rows top to bottom, each row left to right. Controls whose tops are within half the smaller height share a row, so a row of vertically centered controls of different heights still reads left to right.
+The array is in reading order: rows top to bottom, each row left to right. A row is made of controls of similar height whose top edges are close: their tops differ by less than half the smaller height.
 
 Only controls the last frame drew are in the snapshot, live or inside a cached parent that is blitted. A control a virtualized layout stopped drawing (scrolled out, a recycled cell back in the pool) leaves the snapshot until it is drawn again.
 
@@ -322,8 +322,6 @@ Blazor and the pure WebAssembly head (`DrawnUi.Web`) render the canvas as usual 
 - The focused element is the canvas keyboard focus and the screen reader's node. Enter / Space activate it, the arrow keys go to the node and then to its group, and DrawnUI moves DOM focus to the next item.
 
 On WebAssembly the overlay is created by `drawnui-web.js` right after your `<canvas>` element, with no app code. Overlay elements never take the pointer (`pointer-events: none`): every gesture and hover stays with the canvas. The canvas draws the focus ring.
-
-**IMPORTANT (Blazor)**: the accessibility overlay and canvas hover on the same control are mutually exclusive. If you add accessibility metadata to a drawn control, it stops receiving `Pointer` gestures and cannot react to hover. The matching accessibility DOM element catches them instead. Other gestures work as usual.
 
 ### Windows (UI Automation)
 

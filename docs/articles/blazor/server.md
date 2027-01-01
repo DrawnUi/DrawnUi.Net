@@ -35,7 +35,7 @@ dotnet add package DrawnUi.Blazor.Server
 
 ```csharp
 using DrawnUi.Blazor.Server;
-using BlazorSandboxServer.Components;
+using MyApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -61,41 +61,51 @@ app.Run();
 ```razor
 @page "/drawn"
 @rendermode InteractiveServer
+@using DrawnUi.Draw
+@using DrawnUi.Views
+@using DrawnUi.Blazor.Server.Views
 
 <Canvas Content="@BuildCanvasContent()"
     WidthRequest="400"
     HeightRequest="240"
-    Alt="DrawnUI server-rendered sample" />
-```
+    Alt="Click counter" />
 
-`DrawnUi.Blazor.Server` exposes its `Canvas` component from `DrawnUi.Blazor.Server.Views`. In a pure server app you import that runtime package and use `Canvas` directly. No extra host-selection property is required.
+@code {
+    int clickCount;
 
-## Scene Builder Example
-
-```csharp
-using DrawnUi.Draw;
-using DrawnUi.Views;
-
-private SkiaControl BuildCanvasContent()
-{
-    return new SkiaLayout()
+    SkiaControl BuildCanvasContent()
     {
-        WidthRequest = 368,
-        HeightRequest = 208,
-        Type = LayoutType.Column,
-        Spacing = 12,
-        Children =
+        return new SkiaStack
         {
-            new SkiaLabel { Text = "DrawnUI server canvas", FontSize = 24 },
-            new SkiaButton("Increment"),
-            new SkiaLabel { Text = $"Clicks: {clickCount}", FontSize = 15 },
-            new SkiaLabel { Text = $"Status: {statusLabel}", FontSize = 15 }
-        }
-    };
+            Spacing = 12,
+            Padding = 16,
+            Children =
+            {
+                new SkiaLabel("DrawnUI server canvas")
+                {
+                    FontSize = 24,
+                    TextColor = Colors.Black
+                },
+                new SkiaButton("Increment")
+                    .OnTapped(me =>
+                    {
+                        clickCount++;
+                        InvokeAsync(StateHasChanged);
+                    }),
+                new SkiaLabel($"Clicks: {clickCount}")
+                {
+                    FontSize = 15,
+                    TextColor = Colors.Black
+                }
+            }
+        };
+    }
 }
 ```
 
-Build a fresh `SkiaControl` tree for each page render or server redraw. Reusing disposed headless-host control instances is not reliable.
+`Canvas` comes from `DrawnUi.Blazor.Server.Views`. The button changes `clickCount`, then `StateHasChanged` asks Blazor to render the page again, and the server draws the canvas with the new number.
+
+`BuildCanvasContent` returns a new `SkiaControl` tree for each render. Keep state in the page or in your own classes, not in the drawn controls.
 
 ## Supported Slice Today
 

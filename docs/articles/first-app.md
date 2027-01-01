@@ -51,6 +51,7 @@ cd MyFirstDrawnApp
 ## Step 2: Add DrawnUi Package
 
 ```bash
+dotnet add package Microsoft.Maui.Controls
 dotnet add package DrawnUi.Maui
 ```
 

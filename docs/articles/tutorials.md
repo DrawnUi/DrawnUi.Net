@@ -46,7 +46,7 @@ For example:
 - [Installation and Setup](maui/getting-started.md)
 - [Blazor Overview](blazor/index.md)
 - [Blazor Samples](blazor/samples.md)
-- [DrawnUI for OpenTK](opentk/index.md)
+- [DrawnUI.NET for OpenTK](opentk/index.md)
 - [OpenTK Samples](opentk/samples.md)
 - [WPF Samples](wpf/samples.md)
 - [DrawnUi.Net Overview](net/index.md)

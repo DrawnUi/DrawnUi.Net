@@ -572,10 +572,10 @@ await SkiaSvg.InitializeAsync();
 - Verify the file path is correct
 - Check that the SVG file is valid
 - On MAUI, ensure the file is in the `Resources/Raw` folder (see [Local Files](#local-files) for other heads)
-- Handle the `Error` event: it receives the load exception
+- Give the control a size, for example `WidthRequest` and `HeightRequest`: without one it takes no space
 
 **Colors not working:**
-- Some SVGs have `fill="currentColor"` which requires explicit styling
+- An SVG with `fill="currentColor"` is drawn black: set `TintColor` to give it your color
 - Use `TintColor` for simple color changes
 - Use `FontAwesomePrimaryColor`/`FontAwesomeSecondaryColor` for duotone icons
 
@@ -618,4 +618,3 @@ await SkiaSvg.InitializeAsync();
 - Test icon legibility at small sizes (16x16, 24x24)
 - Use consistent visual weight across icon sets
 
-This comprehensive guide covers all aspects of using SkiaSvg in DrawnUI, from basic usage to advanced optimization techniques. The control provides powerful SVG rendering capabilities while maintaining excellent performance through intelligent caching.

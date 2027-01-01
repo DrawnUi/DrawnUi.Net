@@ -2,9 +2,11 @@
 description: "Create a standalone pure WebAssembly DrawnUI app in C#, no Blazor: project setup, canvas, first controls and running it in the browser."
 ---
 
-# Getting Started — DrawnUi.Web
+# Getting Started — DrawnUI.NET for WebAssembly
 
 This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
+
+The quickest start is the ready template: `npx degit DrawnUi/DrawnUi.Net/tpls/Wasm/EmptyCode MyApp`, then `dotnet run` in `MyApp` (see [Start from a template](../templates.md)). Below is what it is made of.
 
 ## Project file
 
@@ -14,7 +16,7 @@ This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WasmBuildNative>true</WasmBuildNative>
     <!-- index.html's import map gets each script's fingerprinted name -->
@@ -36,7 +38,7 @@ This walks through a standalone pure-WebAssembly DrawnUI app (no Blazor).
 
 ## Prerequisites
 
-- .NET 10 SDK with the `wasm-tools` workload: `dotnet workload install wasm-tools`.
+- .NET 11 SDK with the `wasm-tools` workload: `dotnet workload install wasm-tools`.
 - Browser with WebGL for the GPU path (the app auto-falls back to raster otherwise).
 
 ## index.html

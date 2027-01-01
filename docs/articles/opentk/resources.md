@@ -1,5 +1,5 @@
 ---
-description: "Load images, Lottie files and fonts in DrawnUI on OpenTK: copy raw assets to the output directory and reference them by path."
+description: "Load images, Lottie files and fonts in DrawnUI.NET for OpenTK: copy raw assets to the output directory and reference them by path."
 ---
 
 # OpenTK Resources (Images, Lottie, Fonts)
@@ -14,15 +14,9 @@ Add the asset to your `.csproj` as `Content` **with `CopyToOutputDirectory`**:
 
 ```xml
 <ItemGroup>
-  <Content Include="Images\**">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </Content>
-  <Content Include="Lottie\**">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </Content>
-  <Content Include="fonts\**">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </Content>
+  <Content Include="Images\banana.gif" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="Lottie\iosloader.json" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
 </ItemGroup>
 ```
 
@@ -87,6 +81,6 @@ needed `ShaderCode` / `TransitionShaderCode` with the file's text.
 
 ## See also
 
-- [DrawnUI for OpenTK](index.md) — initialization, fonts
+- [DrawnUI.NET for OpenTK](index.md) — initialization, fonts
 - [OpenTK Samples](samples.md) — `OpenTkPong` uses exactly this `Content Include` pattern for `Images/**` and `fonts/**`
 - [Platforms and Packages](../platforms.md)

@@ -18,6 +18,11 @@ Use this page first when you need to decide which package to install and which r
 | Pure WebAssembly | `DrawnUi.Web` | You want a standalone fully drawn web app with no Blazor | Games, tools, full-canvas web surfaces; smallest WASM payload |
 | OpenTK (Windows/Linux) | `DrawnUi.OpenTk` (+ `DrawnUi.OpenTk.Game` for games) | You need fast and small-sized desktop app/game | create from scratch or overlay drawn layouts on top of your OpenGL window |
 | WPF (Windows) | `DrawnUi.Wpf` (+ `DrawnUi.Wpf.Game` for games) | You have or want a WPF app and need drawn, GPU-rendered UI inside it | Drawn controls declared in WPF XAML with `{Binding}` and styles, a full drawn window with `SkiaShell`, or a game |
+| WinUI 3 (Windows) | `DrawnUi.WinUI` (+ `DrawnUi.WinUI.Game` for games) | You have or want a WinUI 3 app and need drawn, GPU-rendered UI inside it | Drawn controls beside native ones, a full drawn window with `SkiaShell`, or a game |
+| Android | `DrawnUi.Android` | You write an Android app in .NET without MAUI | A whole drawn app, or drawn views beside native ones |
+| iOS | `DrawnUi.iOS` | You write an iPhone or iPad app in .NET without MAUI | A whole drawn app, or drawn views beside native ones |
+| Mac Catalyst | `DrawnUi.MacCatalyst` | You bring your iOS app to Mac without MAUI | One drawn app for iPhone, iPad and Mac |
+| macOS | `DrawnUi.MacOS` | You write a native Mac app (AppKit) in .NET | A drawn desktop app on macOS 15 and newer |
 | Platform-agnostic .NET | `DrawnUi.Net` | You need DrawnUI without a framework-specific UI host | Headless rendering, console app, server-side, image/PDF generation, harnesses, shared-logic debugging |
 | React (browser) | `drawnui-react` (npm) | You have or want a React web app and need drawn UI on a canvas in it | Same controls in TypeScript on CanvasKit, composed with React components |
 | Rust (desktop, mobile, browser) | `drawnui` (crate) | You write your app in Rust | One Rust source for Windows, macOS, Linux, iOS, Android and the browser |
@@ -29,6 +34,7 @@ Every host with a screen gives drawn controls to screen readers: UI Automation o
 Install:
 
 ```bash
+dotnet add package Microsoft.Maui.Controls
 dotnet add package DrawnUi.Maui
 ```
 
@@ -112,7 +118,7 @@ Two integration paths:
 
 Start here:
 
-- [DrawnUI for OpenTK](opentk/index.md)
+- [DrawnUI.NET for OpenTK](opentk/index.md)
 
 ## WPF (Windows)
 
@@ -136,8 +142,28 @@ Use it for:
 
 Start here:
 
-- [DrawnUI for WPF](wpf/index.md)
+- [DrawnUI.NET for WPF](wpf/index.md)
 - [WPF Samples](wpf/samples.md)
+
+## WinUI 3 (Windows)
+
+Install:
+
+```bash
+dotnet add package DrawnUi.WinUI
+```
+
+`DrawnUiElement` is a normal WinUI element. Put it beside native controls in a Windows App SDK app and compose drawn controls in C#.
+
+Start here:
+
+- [DrawnUI.NET for WinUI 3](winui/index.md)
+
+## Android, iOS and Mac without MAUI
+
+`DrawnUi.Android`, `DrawnUi.iOS`, `DrawnUi.MacCatalyst` and `DrawnUi.MacOS` put a DrawnUI canvas into a native .NET app. Your drawn pages are the same C# as on every other host.
+
+The quickest way in is a ready app for your platform: see [Start from a Template](templates.md).
 
 ## Pure .NET
 

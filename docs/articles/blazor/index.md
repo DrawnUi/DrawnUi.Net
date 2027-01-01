@@ -3,11 +3,11 @@ description: "Draw rich, fluid UI on a canvas in Blazor with DrawnUI: Skia-drawn
 title: "Blazor Canvas UI Drawn with Skia"
 ---
 
-# Blazor
+# DrawnUI.NET for Blazor
 
 Use this section when DrawnUI is running inside a Blazor app.
 
-DrawnUI for Blazor currently supports two runtime models:
+DrawnUI.NET for Blazor currently supports two runtime models:
 
 - `DrawnUi.Blazor.Wasm` for browser-side rendering with `Canvas`
 - `DrawnUi.Blazor.Server` for server-rendered DrawnUI surfaces that also use `Canvas`

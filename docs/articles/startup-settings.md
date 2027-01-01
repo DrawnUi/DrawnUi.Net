@@ -131,7 +131,7 @@ On WPF, pass the settings with `.WithSettings(new DrawnUiStartupSettings { ... }
 
 ### Logger
 
-The `Super` helper provide following logging methods:
+The `Super` helper provides these logging methods:
 * `public static void Log(Exception e, [CallerMemberName] string caller = null)`
 * `public static void Log(string message, LogLevel logLevel = LogLevel.Warning, [CallerMemberName] string caller = null)`
 * `public static void Log(LogLevel level, string message, [CallerMemberName] string caller = null)`

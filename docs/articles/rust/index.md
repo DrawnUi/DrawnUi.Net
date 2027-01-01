@@ -70,20 +70,32 @@ A counter: a label that shows your state and a button that changes it.
 use drawnui::prelude::*;
 
 #[derive(Default)]
-struct App { count: i32 }
+struct App {
+    count: i32,
+}
 
 fn build(_app: &mut App) -> Build<SkiaLayout> {
-    SkiaLayout::column().spacing(16).padding(24).children((
-        SkiaLabel::new("").font_size(24).text_color(Color::WHITE)
-            .observe(|me, app: &App| me.set_text(format!("Count {}", app.count))),
-        SkiaButton::new("Tap me").on_tapped(|_me, app: &mut App, _cx| app.count += 1),
-    ))
+    SkiaLayout::column()
+        .spacing(16)
+        .horizontal_options(LayoutOptions::Center)
+        .vertical_options(LayoutOptions::Center)
+        .children((
+            SkiaLabel::new("Hello World").font_size(32).text_color(Color::WHITE),
+            SkiaLabel::new("")
+                .text_color(Color::WHITE)
+                .observe(|me, app: &App| me.set_text(format!("Tapped {} times", app.count))),
+            SkiaButton::new("Tap me").on_tapped(|_me, app: &mut App, _cx| app.count += 1),
+        ))
 }
 
 fn main() {
-    drawnui::run("Counter", || Box::new(Ui::new(App::default(), build).font("Default", "assets/OpenSans-Regular.ttf")));
+    drawnui::run("MyApp", || {
+        Box::new(Ui::new(App::default(), build).background(Color::from_rgb(18, 18, 24)))
+    });
 }
 ```
+
+Text uses the system font here. To ship your own, add `.font("Default", "assets/OpenSans-Regular.ttf")` to `Ui::new(...)` and put the file in `assets`; a browser build always needs one.
 
 The tree is built with builders in the style of DrawnUI's [fluent C# API](../fluent-extensions.md): compose the controls, `observe` your app state to update a control, handle a tap in one line.
 
@@ -143,6 +155,18 @@ These are the same rules as in DrawnUI for .NET, see [Accessibility](../advanced
 ### Desktop GUI: Windows, macOS and Linux
 
 A desktop build is a plain Rust program with its own window. The mouse hovers, right-clicks and scrolls with the wheel or the touchpad, context menus and dropdowns open as popup windows that can reach past the app's edge, and Tab, the arrows, Enter and Escape move through every control, list, menu and dialog. [DrawnCPC](https://cpc.drawnui.net) shows a full desktop app: menu bar, settings, tool screens.
+
+#### Shipping a Windows app
+
+`cargo build --release` puts your exe into `target/release`. Ship it with your `assets` folder and three files of Microsoft's C++ runtime next to it, because many PCs don't have them yet:
+
+- `msvcp140.dll`
+- `vcruntime140.dll`
+- `vcruntime140_1.dll`
+
+You have them in your Visual Studio folder, under `VC\Redist\MSVC\<version>\x64\Microsoft.VC<number>.CRT` (`arm64` for Windows on ARM). Microsoft allows apps to carry these copies. If your app has an installer, it can install Visual C++ Redistributable instead. The rest is part of Windows 10 and 11.
+
+Keep the runtime dynamic, as Rust sets it by default: prebuilt Skia does not link with `+crt-static`.
 
 ### Mobile UI: Android and iOS
 

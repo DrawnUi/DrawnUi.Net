@@ -3,7 +3,7 @@ description: "Run DrawnUI canvases inside an OpenTK GameWindow on Windows and Li
 title: "OpenTK UI Drawn with Skia"
 ---
 
-# DrawnUI for OpenTK
+# DrawnUI.NET for OpenTK
 
 Run DrawnUI canvases inside an OpenTK `GameWindow` on Windows and Linux.
 
@@ -43,7 +43,7 @@ Font files must be present next to the executable at runtime. Mark them as conte
 
 ```xml
 <ItemGroup>
-  <Content Include="fonts\**">
+  <Content Include="fonts\Orbitron-Regular.ttf">
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
   </Content>
 </ItemGroup>

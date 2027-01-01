@@ -3,7 +3,7 @@ description: "DrawnUi.Web runs DrawnUI in the browser as pure WebAssembly, witho
 title: "C# WebAssembly UI without Blazor"
 ---
 
-# DrawnUi.Web (Pure WebAssembly)
+# DrawnUI.NET for WebAssembly
 
 `DrawnUi.Web` runs DrawnUI directly in the browser as a **pure .NET WebAssembly app — no Blazor**.
 

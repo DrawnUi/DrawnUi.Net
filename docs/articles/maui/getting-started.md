@@ -40,8 +40,11 @@ To make everything compile from first attempt You might also need at least the f
 Install the **DrawnUi.Maui** NuGet package in your .NET MAUI project:
 
 ```bash
+dotnet add package Microsoft.Maui.Controls
 dotnet add package DrawnUi.Maui
 ```
+
+The first line brings `Microsoft.Maui.Controls` up to date: a project made with `dotnet new maui` starts with the version of your installed workload, and DrawnUI may need a newer one.
 
 > **Important**: Please install stable versions only.
 

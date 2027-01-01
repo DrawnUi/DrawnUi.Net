@@ -4,7 +4,7 @@ description: "DrawnUI scroll controls: fast scrolling with virtualization, infin
 
 # Scroll Controls
 
-DrawnUI provides powerful scrolling containers that offer high-performance scrolling with advanced features like virtualization, infinite scrolling, and pull-to-refresh. This article covers the scroll controls available in the framework.
+SkiaScroll moves content that is larger than the screen, from a short form to an endless feed that loads more items and refreshes when pulled. SkiaScrollLooped repeats its content without an end.
 
 ## SkiaScroll
 
@@ -84,6 +84,7 @@ The zoom properties control the behavior:
 | `ViewportOffsetX` | float | Horizontal scroll position |
 | `ViewportOffsetY` | float | Vertical scroll position |
 | `UseVirtual` | bool | Read-only. True for scrolls that draw their content themselves instead of a measured `Content` tree (`VirtualScroll`, wheel pickers); templated lists virtualize through their layout instead |
+| `AutoCache` | bool | Default true. Draws the resting scroll from one recorded picture, see [Automatic cache](#automatic-cache) |
 | `RespondsToGestures` | bool | Default true. Set false and the scroll ignores pan, fling and mouse wheel; scrolling by code (`ScrollTo...`, offsets) keeps working. Prefer it over `Orientation="Neither"` when the scroll must stay scrollable from code |
 
 ### Scrolling Behavior Properties
@@ -146,6 +147,9 @@ myScroll.ScrollTo(0, -500, 0.25f, true); // Animated scroll
 // Scroll to a child of the content layout by index
 myScroll.ScrollToIndex(5, true);
 
+// The same child in the middle of the view
+myScroll.ScrollToIndex(5, true, RelativePositionType.Center);
+
 // Bring any control inside the scroll into view
 SkiaScroll.EnsureVisible(targetElement);
 
@@ -184,6 +188,65 @@ Virtualization is on by default: a templated layout inside a `SkiaScroll` draws 
 ```
 
 How rows get measured is `MeasureItemsStrategy` on the layout: `MeasureAll` (default) measures every item, so rows of any height come out exact; `MeasureFirst` measures one row and gives every row its size, for lists whose rows all share one height; `MeasureVisible` measures what is on screen and the rest in background, for thousands of uneven rows. See [Scrolling Lists](lists.md) to pick a setup.
+
+### Automatic cache
+
+`AutoCache` is on by default. While the scroll rests, it draws what is visible from one recorded picture. While it moves, it draws with the `UseCache` you set on it. A changed row, an image that arrives and an added item show at once.
+
+Set `AutoCache = false` on a scroll when:
+
+- its content holds a [SkiaBackdrop](layouts.md#skiabackdrop), because the glass copies what is behind it each time it is drawn
+- its content holds [native fields](native-integration.md), whose parents need no cache either
+- your code moves it on every frame through `ViewportOffsetX` or `ViewportOffsetY`, like the [news ticker](#news-ticker). With [ScrollBy](#scrolling-by-a-distance) instead, `AutoCache` can stay on, because the scroll then counts as moving
+
+Here a glass caption lies over a photo inside the scroll:
+
+```csharp
+new SkiaScroll
+{
+    AutoCache = false, // the glass follows what is behind it
+    HorizontalOptions = LayoutOptions.Fill,
+    VerticalOptions = LayoutOptions.Fill,
+    Content = new SkiaLayer
+    {
+        HeightRequest = 240,
+        Children =
+        {
+            new SkiaImage
+            {
+                Source = "harbor.jpg",
+                Aspect = TransformAspect.AspectCover,
+            }.Fill(),
+
+            new SkiaShape
+            {
+                UseCache = SkiaCacheType.None,
+                HeightRequest = 72,
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.End,
+                Children =
+                {
+                    new SkiaBackdrop
+                    {
+                        Blur = 12,
+                        BackgroundColor = Color.Parse("#66101828"),
+                    }.Fill(),
+
+                    new SkiaLabel("Old harbor")
+                    {
+                        FontSize = 20,
+                        TextColor = Colors.White,
+                    }.Center(),
+                }
+            },
+        }
+    }
+}
+```
+
+A photo and its glass can also share one parent with `UseCache = SkiaCacheType.Image`. Then the scroll keeps `AutoCache` on.
+
+`SkiaDrawer` has the same property and works the other way round: it draws from a recorded picture while it slides, and with your `UseCache` at rest.
 
 ### Forms and the on-screen keyboard
 
@@ -228,7 +291,7 @@ private async Task RefreshAsync()
 
 ## SkiaScrollLooped
 
-SkiaScrollLooped extends SkiaScroll to provide infinite, looped scrolling capabilities. This is perfect for carousels, banners, and other UI elements that should loop continuously.
+SkiaScrollLooped is a SkiaScroll that continues with its first item after the last one. Use it for a gallery people can swipe through without reaching an end.
 
 ### Basic Usage
 
@@ -247,33 +310,86 @@ SkiaScrollLooped extends SkiaScroll to provide infinite, looped scrolling capabi
 </DrawUi:SkiaScrollLooped>
 ```
 
-### Key Properties
+### News ticker
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `IsBanner` | bool | When true, behaves like a scrolling banner |
-| `CycleSpace` | double | Space between content cycles in pixels |
+One line of text comes in from the right, leaves on the left and starts again. Set `IsBanner` to true, so the end and the start are not joined, and let an animator move the content:
 
-### Banner Mode
+```csharp
+using DrawnUi.Draw;
 
-In banner mode, there's space between the end of one cycle and the beginning of the next:
+public class NewsTicker : SkiaScrollLooped
+{
+    private SkiaValueAnimator _animator;
+    private double _distance;
 
-```xml
-<DrawUi:SkiaScrollLooped 
-    Orientation="Horizontal"
-    IsBanner="True"
-    CycleSpace="100"
-    WidthRequest="400"
-    HeightRequest="200">
-    
-    <!-- Content that will repeat infinitely -->
-    <DrawUi:SkiaLabel 
-        Text="Breaking News: DrawnUi.Maui Revolutionizes Cross-Platform UI Development" 
-        FontSize="20"
-        TextColor="Red" />
-    
-</DrawUi:SkiaScrollLooped>
+    /// <summary>
+    /// Points per second.
+    /// </summary>
+    public double PointsPerSecond { get; set; } = 70;
+
+    public NewsTicker()
+    {
+        Orientation = ScrollOrientation.Horizontal;
+        IsBanner = true;
+        AutoCache = false;
+        InputTransparent = true;
+    }
+
+    protected override void OnMeasured()
+    {
+        base.OnMeasured();
+
+        // from just outside the right edge until the last letter has left on the left
+        var distance = ContentSize.Units.Width + Viewport.Units.Width;
+        if (distance <= 0 || distance == _distance)
+            return;
+
+        _distance = distance;
+
+        _animator?.Stop();
+        _animator?.Dispose();
+
+        _animator = new SkiaValueAnimator(this)
+        {
+            mMinValue = 0,
+            mMaxValue = distance,
+            Speed = distance / PointsPerSecond * 1000,
+            Easing = Easing.Linear,
+            Repeat = -1,
+            OnUpdated = value => ViewportOffsetX = (float)(Viewport.Units.Width - value)
+        };
+
+        _animator.Start();
+    }
+
+    public override void OnDisposing()
+    {
+        _animator?.Stop();
+        _animator?.Dispose();
+
+        base.OnDisposing();
+    }
+}
 ```
+
+Put it on a page like any other control. Its content can be a label, or a row with pictures and text:
+
+```csharp
+new NewsTicker
+{
+    HeightRequest = 40,
+    HorizontalOptions = LayoutOptions.Fill,
+    BackgroundColor = Colors.Black,
+    Content = new SkiaLabel("Ferry 14 leaves at 18:20 from pier 3.")
+    {
+        FontSize = 20,
+        TextColor = Colors.White,
+        UseCache = SkiaCacheType.Operations
+    }
+}
+```
+
+The label keeps its own cache, so each frame only moves a recorded picture. `AutoCache = false` stops the scroll from recording itself again on every frame. `InputTransparent = true` lets taps and swipes reach the page behind.
 
 ### Current Index Tracking
 
@@ -285,25 +401,41 @@ var scrollLooped = new SkiaScrollLooped
     Orientation = ScrollOrientation.Horizontal,
     TrackIndexPosition = RelativePositionType.Center,
     WidthRequest = 400,
-    HeightRequest = 200
-};
-
-scrollLooped.IndexChanged += (s, index) => {
-    Console.WriteLine($"Current visible index: {index}");
-};
+    HeightRequest = 200,
+    Content = new SkiaRow
+    {
+        Children =
+        {
+            new SkiaLabel("Lucerne")
+            {
+                WidthRequest = 240
+            },
+            new SkiaLabel("Positano")
+            {
+                WidthRequest = 240
+            },
+            new SkiaLabel("Kawaguchi")
+            {
+                WidthRequest = 240
+            }
+        }
+    }
+}
+.Adapt(me => me.IndexChanged += (_, index) => Debug.WriteLine($"Center item {index}"));
 ```
 
 ## Advanced Usage
 
-### Creating a Card Carousel
+### Row of cards
+
+Cards follow each other without an end. When each card should stop in the middle, use [SkiaCarousel](carousels.md).
 
 ```xml
 <DrawUi:SkiaScrollLooped 
     x:Name="Carousel"
     Orientation="Horizontal"
     WidthRequest="400"
-    HeightRequest="300"
-    SnapToChildren="Center">
+    HeightRequest="300">
     
     <DrawUi:SkiaLayout Type="Row" Spacing="20" Padding="20,0">
         <!-- Card 1 -->
@@ -349,14 +481,13 @@ scrollLooped.IndexChanged += (s, index) => {
 </DrawUi:SkiaScrollLooped>
 ```
 
-### Infinite Image Gallery
+### Looped image gallery
 
 ```xml
 <DrawUi:SkiaScrollLooped 
     Orientation="Horizontal"
     WidthRequest="400"
-    HeightRequest="400"
-    SnapToChildren="Center">
+    HeightRequest="400">
     
     <DrawUi:SkiaLayout Type="Row">
         <DrawUi:SkiaImage Source="image1.jpg" WidthRequest="400" HeightRequest="400" />

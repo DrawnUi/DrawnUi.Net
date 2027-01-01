@@ -12,6 +12,7 @@ On phones the on-screen keyboard covers the bottom of the screen. A DrawnUI form
 - A field that is already visible above the keyboard does not move the page.
 - Moving to the next field while the keyboard stays open brings that field into view too, and the keyboard stays up.
 - The last field of the form can rise above the keyboard: the scroll makes room at its end while the keyboard is up.
+- With an Android phone held sideways, Android can show its own full-screen typing box over the app.
 - When the keyboard closes, the page settles back to its content.
 
 On iOS, MAUI's own keyboard scrolling (`KeyboardAutoManagerScroll`) is switched off under DrawnUI, so the `SkiaScroll` is the only thing that moves the form.

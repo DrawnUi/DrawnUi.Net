@@ -109,7 +109,8 @@ canvas.IsPopupWindowOpen(menu);
   past the edge of the app window and stays inside the screen. On the other heads it is drawn inside the canvas and
   stays inside it.
 - **Options** (`PopupWindowOptions`): `Size` (else the size its content measures to), `CloseOnPointerLeave`,
-  `OnCanvas` (drawn inside the canvas on every head), `Cpu`, `Passive` (shows only, as a tooltip: takes no input).
+  `Beside` (opens next to the anchor, as a submenu), `OnCanvas` (drawn inside the canvas on every host), `Cpu`,
+  `Passive` (shows only, as a tooltip: takes no input).
 - **It closes** with a press outside it (that press goes nowhere, as with native menus), Escape, the wheel outside it,
   the app window losing the focus, and from code. On WPF, OpenTK and MAUI Windows, popup windows and the tooltip also
   close when the app window moves or resizes, or its title bar is pressed. `PopupWindowClosed` tells which one closed,
@@ -173,6 +174,20 @@ Anchor the popup to the button: it opens below it, or above it where there is no
 new SkiaButton("Choose a fruit")
     .OnTapped(me => _menu = me.Superview.OpenPopupWindow(Menu("Apple", "Banana", "Cherry"), me));
 ```
+
+### Submenu
+
+`Beside` opens a menu to the right of the line it belongs to, tops level, or on its left where the screen ends:
+
+```csharp
+new SkiaLabel("Share")
+    .OnTapped(me => me.Superview.OpenPopupWindow(
+        Menu("Mail", "Copy link"),
+        me,
+        new PopupWindowOptions { Beside = true }));
+```
+
+The first menu stays open and keeps its lines in place. For a gap between the two, give the submenu's content a left and right `Margin`.
 
 ### Menu bar
 

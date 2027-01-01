@@ -45,6 +45,27 @@ SkiaImage::new("https://example.com/banner.jpg").retry_loading(-1)
 - A new source stops its retry at once.
 - `Error` (`on_error` in Rust) comes once per failed try, `HasError` stays true until a try succeeds.
 
+## Short repeats inside a load (.NET)
+
+`RetryLoading` starts a new load after one has failed. Within each load DrawnUI for .NET also repeats a failed download by itself, up to 3 more times, 100, 200 and 400 ms apart. This covers short network drops, so the picture often arrives before the load counts as failed. Two settings control it for the whole app:
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `SkiaImageManager.EnableHttpRetry` | `true` | repeat a failed download within the same load |
+| `SkiaImageManager.HttpRetryMaxAttempts` | `3` | how many more times |
+
+With the defaults a load sends up to 4 requests. For exactly one request per picture, turn both layers off:
+
+```csharp
+SkiaImageManager.EnableHttpRetry = false; // at startup
+
+new SkiaImage
+{
+    Source = "https://example.com/banner.jpg",
+    RetryLoading = 0
+}
+```
+
 ## Network back
 
 Failed images load again when the device is back online, whatever `RetryLoading` says:

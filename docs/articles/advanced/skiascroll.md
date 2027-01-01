@@ -123,10 +123,10 @@ An auto-hiding bar also shows while the mouse is over the scroll (`ShowScrollBar
 
 ## Infinite and Looped Scrolling
 
-Use SkiaScrollLooped for banners, carousels, or infinite galleries:
+Use SkiaScrollLooped for a gallery that starts over after its last picture:
 
 ```xml
-<draw:SkiaScrollLooped Orientation="Horizontal" IsBanner="True" CycleSpace="100">
+<draw:SkiaScrollLooped Orientation="Horizontal">
     <draw:SkiaLayout Type="Row">
         <draw:SkiaImage Source="image1.jpg" />
         <draw:SkiaImage Source="image2.jpg" />
@@ -134,6 +134,8 @@ Use SkiaScrollLooped for banners, carousels, or infinite galleries:
     </draw:SkiaLayout>
 </draw:SkiaScrollLooped>
 ```
+
+For a line of text that runs across the screen, see [News ticker](../controls/scroll.md#news-ticker).
 
 ## Programmatic Scrolling and Position Tracking
 

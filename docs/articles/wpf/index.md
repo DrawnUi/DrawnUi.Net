@@ -3,7 +3,7 @@ description: "Host DrawnUI canvases in WPF: DrawnUiElement is a normal Framework
 title: "WPF Controls Drawn with Skia"
 ---
 
-# DrawnUI for WPF
+# DrawnUI.NET for WPF
 
 Host DrawnUI canvases inside a WPF window. `DrawnUiElement` is a normal `FrameworkElement`: place it anywhere in your XAML, put drawn controls inside, bind them to your view model, style them with WPF styles. Rendering is SkiaSharp, on the GPU through ANGLE (Direct3D shared texture) or in software.
 
@@ -45,9 +45,8 @@ Fonts, images, Lottie and `.sksl` shader files are read from next to the executa
 
 ```xml
 <ItemGroup>
-  <Content Include="fonts\**;images\**;shaders\**">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </Content>
+  <Content Include="fonts\OpenSans-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="fonts\OpenSans-Semibold.ttf" CopyToOutputDirectory="PreserveNewest" />
 </ItemGroup>
 ```
 
@@ -125,6 +124,20 @@ What makes this ordinary WPF XAML:
 - WPF string forms are accepted for colors, `Thickness` and `CornerRadius`.
 
 The same tree can be built in C# with the [fluent extensions](../fluent-extensions.md) and assigned to `Content`.
+
+Styled parts of a label go directly inside it, as `<draw:TextSpan Text="34.50 EUR" TextColor="Crimson" />`. Shadows, visual effects and gradient colors are lists, and WPF fills them from its own array element:
+
+```xml
+<draw:SkiaShape WidthRequest="160" HeightRequest="50" CornerRadius="12" BackgroundColor="Teal">
+    <draw:SkiaShape.Shadows>
+        <x:Array Type="{x:Type draw:SkiaShadow}">
+            <draw:SkiaShadow X="6" Y="6" Blur="4" Opacity="1" Color="Black" />
+        </x:Array>
+    </draw:SkiaShape.Shadows>
+</draw:SkiaShape>
+```
+
+For `VisualEffects` the array type is `draw:SkiaEffect`, for the `Colors` of a `SkiaGradient` it is `draw:Color`.
 
 ### Properties
 

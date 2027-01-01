@@ -202,8 +202,8 @@ var editor = new SkiaEditor
     Padding = new Thickness(12, 8),
     ReturnType = ReturnType.Done,
     KeyboardType = SkiaEditor.SkiaEditorKeyboard.Default,
+    CommandOnSubmit = new Command<string>(text => Console.WriteLine(text)),
 };
-editor.TextSubmitted += (s, text) => Console.WriteLine(text);
 ```
 
 ## Chat input pattern
