@@ -73,7 +73,7 @@ public static class WorldPage
                 w.SetSurface(chrome, reflection: 1);
                 w.SetSky(w.AddSky(Sky()));
                 int marks = w.AddMarks(200);
-                w.SetMapFile(marks, World3DGl.Map.Base, Png(64, (x, y) => x is < 3 or > 60 || y is < 3 or > 60 ? SKColors.Transparent : x < 32 ? SKColors.Red : SKColors.Lime));
+                w.SetMapFile(marks, World3DGl.Map.Base, Png(64, (x, y) => (x < 32 ? SKColors.Red : SKColors.Lime).WithAlpha((byte)(x is < 3 or > 60 || y is < 3 or > 60 ? 0 : 255))));
                 w.SetSurface(marks);
                 w.PlaceMark(marks, new(new(0, 0, 2.2f), -Vector3.UnitY, -Vector3.UnitZ, 3, 1), floor);
                 stars = w.AddParticles(new(-1.5f, .1f, 1.8f), new(14, new(.5f, 0, .2f), new(0, 1.1f, 0), new(.15f, .2f, .1f), default, 2.4f, .35f, .2f, new(1, .85f, .1f, 1))
