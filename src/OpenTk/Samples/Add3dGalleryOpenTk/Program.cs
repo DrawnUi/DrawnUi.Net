@@ -53,7 +53,7 @@ var nativeSettings = new NativeWindowSettings
     APIVersion = OperatingSystem.IsWindows() ? new Version(4, 6) : new Version(3, 3),
     Flags = OperatingSystem.IsMacOS() ? ContextFlags.ForwardCompatible : ContextFlags.Default,
     WindowState = WindowState.Normal,
-    Icon = GalleryWindow.LoadIcon(),
+    Icon = OperatingSystem.IsMacOS() ? null : GalleryWindow.LoadIcon(), // a Mac window takes no icon
 };
 
 using var window = new GalleryWindow(new GameWindowSettings { UpdateFrequency = 0 }, nativeSettings, canvas);
