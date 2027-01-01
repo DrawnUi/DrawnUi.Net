@@ -35,4 +35,14 @@
         <DrawnUiHarfBuzzSharpVersion>15.0.0.100</DrawnUiHarfBuzzSharpVersion>
     </PropertyGroup>
 
+    <!-- every package shows the repo's README with What's New on nuget.org, unless it names one of its own -->
+    <PropertyGroup Condition="'$(PackageReadmeFile)' == '' And '$(IsPackable)' != 'false'">
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <!-- these list the file in their project already -->
+        <DrawnUiAddReadme Condition="'$(MSBuildProjectName)' != 'DrawnUi.Maui' And '$(MSBuildProjectName)' != 'AppoMobi.Maui.DrawnUi'">true</DrawnUiAddReadme>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(DrawnUiAddReadme)' == 'true'">
+        <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    </ItemGroup>
+
 </Project>
