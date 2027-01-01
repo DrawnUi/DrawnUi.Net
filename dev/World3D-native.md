@@ -127,6 +127,8 @@ The separate `--window` check uses a 640×400 point AppKit window on macOS arm64
 
 `dev/net-world-android.ps1 -Abis arm64-v8a,armeabi-v7a,x86_64,x86` in DrawnUi.Rust builds `libdrawnui_add3d.so` for each ABI without symbols into `target/net-world-android/lib/<abi>` and keeps the same build with symbols in `symbols/<abi>`. Keep both with every release: `ndk-stack -sym symbols/<abi> -dump crash.txt` reads a crash report.
 
+Before building any library for a package, load `dev/remap-paths.ps1` (Windows) or `dev/remap-paths.sh` (Mac, Linux) of DrawnUi.Rust in the same shell: folders in the finished file then read `/cargo/...` and `/src/...`. `net-world-android.ps1` loads it itself.
+
 The library also translates the shaders of SkiaModel3D and SkiaScene3D (`dui_glsl_translate`). When all four `Add3DWorldAndroid*` properties are set, as for every package, the add-on uses it and leaves `libdrawnui_add3d_glsl.so` out. A build for one ABI says so with `-p:Add3DOneLibrary=true`. A build from source without the World3D library keeps the small one. Needs a library of DrawnUi.Rust with `dui_glsl_translate` in it: `llvm-nm -D libdrawnui_add3d.so | grep dui_glsl`.
 
 ## Android OpenGL ES
