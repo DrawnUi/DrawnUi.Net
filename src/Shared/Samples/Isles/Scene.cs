@@ -42,6 +42,7 @@ public sealed partial class IslesPage
         for(int i=marker;i<foam;i++)w.SetObjectMotion(i);
         resetMotion=true;
         InstallSpray(w);
+        InstallRain(w);
         BuildWake(w);
         BuildBirds(w);
         land=w.Count;

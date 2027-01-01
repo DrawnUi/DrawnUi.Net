@@ -93,61 +93,122 @@ public sealed partial class IslesPage
         scene.Camera=new(eye,aim,fov,.15f,500);
     }
 
-    static readonly V RainCenter=new(0,0,-9);
-    int rain,sprayLeft,sprayRight,lastLight=-1;
-    void InstallSpray(World3DGl w){
-        lastLight=-1;
-        int Spray(int side)=>w.AddParticles(new(side*1.08f,.04f,1.4f),
-            new ParticleSystem3D(320,new(.12f,.04f,.57f),new(side*3.25f,1.75f,8.4f),
-                new(1.33f,1.21f,2.23f),new(0,-9.8f,0),.61f,.023f,.073f,
-                new(.81f,.96f,1,.71f),Seed:(uint)(32+side)),boat);
-        sprayLeft=Spray(-1);sprayRight=Spray(1);
-        rain=w.AddRain(RainCenter,new Rain3D(Count:Phone?2700:8200,HalfWidth:21,HalfDepth:24,
-            Wind:new(2.2f,.48f),FallSpeed:12.8f,Shutter:.017f,Width:.014f,RippleRadius:.17f,
-            Color:new(.81f,.9f,1,.48f)));
+    /// <summary>Seconds a change of weather or hour takes.</summary>
+    const float FadeSeconds = 4;
+
+    static readonly V RainCenter = new(0, 0, -9);
+    int rain;
+    Mood from, to, mood;
+    int shown = -1;
+    float fade = 1;
+    PreparedState3D middleState, endState;
+
+    void InstallRain(World3DGl w)
+    {
+        shown = -1;
+        rain = w.AddRain(RainCenter, new Rain3D(Count: Phone ? 2700 : 8200, HalfWidth: 21, HalfDepth: 24,
+            Wind: new(2.2f, .48f), FallSpeed: 12.8f, Shutter: .017f, Width: .014f, RippleRadius: .17f,
+            Color: new(.81f, .9f, 1, .48f)));
     }
 
-    static int LocalTime(int h)=>h switch{>=5 and <=7=>5,>=8 and <=16=>0,>=17 and <=19=>1,20 or 21 or 22 or 4=>2,_=>3};
-    void Conditions(World3DGl w){
-        int mode=hourMode==4?LocalTime(DateTime.Now.Hour):hourMode;
-        bool storm=weather==1,fog=weather==2;
-        (V sun,V color,V skyTint,float light,float exposure)=mode switch{
-            1=>(new V(-.78f,.28f,-.56f),new V(1,.49f,.21f),new V(1.7f,.58f,.26f),.74f,-.25f),
-            2=>(new V(-.57f,.57f,.58f),new V(.35f,.55f,1),new V(.065f,.085f,.18f),.265f,-.43f),
-            3=>(new V(.28f,.78f,-.56f),new V(.23f,.45f,.95f),new V(.022f,.034f,.074f),.147f,-.74f),
-            5=>(new V(.72f,.29f,-.63f),new V(1,.69f,.43f),new V(1.56f,.78f,.67f),.78f,-.14f),
-            _=>(new V(-.45f,.82f,.37f),new V(1,.924f,.81f),V.One,1f,0f)};
-        float direct=storm?.29f:fog?.19f:1;
-        float ambient=light*(storm?.65f:1);
-        if(lastLight!=mode*Weather.Length+weather){
-            lastLight=mode*Weather.Length+weather;
-            w.SetLighting(sun,color*(2.1f*direct*light),new V(.33f,.425f,.55f)*ambient,
-                new V(.11f,.16f,.2f)*ambient,new V(.17f,.64f,.93f)*ambient,1024,42,new(0,0,-10),
-                fog?(Phone?.016f:.0036f):storm?.013f:.0028f,.104f);
-            V haze=fog?new(.41f,.5f,.57f):storm?new(.25f,.33f,.4f):new(.34f,.46f,.62f);
-            w.SetEnvironmentLight(ambient,haze*(.35f*ambient+.65f*Sqrt(ambient)),color*(.59f*direct*light));
-            for(int i=0;i<TrailCount;i++)w.SetTint(wake+i,new Vector4(1,1,1,.23f+.77f*ambient));
-            w.SetTint(sky,new Vector4(skyTint*(storm?.4f:1),1));
-            w.SetSurface(water,storm?.97f:.84f,.72f*Sqrt(light),castsShadow:false);
+    static int LocalTime(int h) => h switch { >= 5 and <= 7 => 5, >= 8 and <= 16 => 0, >= 17 and <= 19 => 1, 20 or 21 or 22 or 4 => 2, _ => 3 };
+
+    /// <summary>
+    /// Fades to the chosen weather and hour. What the new state draws with (rain, fog) is made ready in the background
+    /// first, so the boat keeps going at full speed through the change.
+    /// </summary>
+    void Conditions(World3DGl w, float seconds)
+    {
+        int hour = hourMode == 4 ? LocalTime(DateTime.Now.Hour) : hourMode;
+        int wanted = hour * Weather.Length + weather;
+        if (shown != wanted)
+        {
+            var next = Mood.Of(hour, weather, Phone);
+            DropStates();
+
+            // The first picture and a paused game show the new state at once.
+            if (shown < 0 || IsPaused)
+            {
+                mood = to = next;
+                fade = 1;
+            }
+            else
+            {
+                from = mood;
+                to = next;
+                fade = 0;
+                var middle = Mood.Lerp(from, to, .5f);
+                middleState = view.PrepareState(world => Apply(world, middle));
+            }
+
+            shown = wanted;
+            Apply(w, mood);
         }
+        else if (fade < 1 && !IsPaused)
+        {
+            if (middleState != null && endState == null)
+            {
+                endState = view.PrepareState(world => Apply(world, to));
+            }
+            else if (view.IsStateReady(middleState) && view.IsStateReady(endState))
+            {
+                fade = Math.Min(1, fade + Math.Clamp(seconds - lastSeconds, 0, .1f) / FadeSeconds);
+            }
+
+            mood = Mood.Lerp(from, to, fade * fade * (3 - 2 * fade));
+            Apply(w, mood);
+            if (fade >= 1)
+                DropStates();
+        }
+
+        lastSeconds = seconds;
+        ApplyMoving(w, mood);
+        UpdateSpray(w);
+    }
+
+    float lastSeconds;
+
+    void DropStates()
+    {
+        middleState?.Dispose();
+        endState?.Dispose();
+        middleState = endState = null;
+    }
+
+    /// <summary>Light, air, sky and water: set when the mood changes.</summary>
+    void Apply(World3DGl w, Mood m)
+    {
+        w.SetLighting(m.Sun, m.SunColor * (2.1f * m.Direct * m.Light), new V(.33f, .425f, .55f) * m.Ambient,
+            new V(.11f, .16f, .2f) * m.Ambient, new V(.17f, .64f, .93f) * m.Ambient, 1024, 42, new(0, 0, -10), m.AirDensity, .104f);
+        w.SetEnvironmentLight(m.Ambient, m.Haze * (.35f * m.Ambient + .65f * Sqrt(m.Ambient)), m.SunColor * (.59f * m.Direct * m.Light));
+
+        for (int i = 0; i < TrailCount; i++)
+            w.SetTint(wake + i, new Vector4(1, 1, 1, .23f + .77f * m.Ambient));
+
+        w.SetTint(sky, new Vector4(m.SkyTint, 1));
+        w.SetSurface(water, m.WaterReflection, .72f * Sqrt(m.Light), castsShadow: false);
+        ApplyMoving(w, m);
+    }
+
+    /// <summary>Rain, fog and picture finish: they follow the boat, the camera and the switches, so every frame.</summary>
+    void ApplyMoving(World3DGl w, Mood m)
+    {
         // Course scrolls toward camera. Undo that offset so wind drifts over islands.
-        V mist=mode switch{
-            1=>new(.54f,.39f,.29f),5=>new(.54f,.42f,.4f),
-            2=>new(.039f,.072f,.13f),3=>new(.013f,.029f,.058f),_=>new(.38f,.51f,.59f)};
-        w.SetVolumetricFog(fog&&!Phone?new VolumetricFog3D(
-            Density:.036f,BaseHeight:.42f,HeightFalloff:.39f,Start:6,Color:mist,
-            SunColor:color*(light*.36f),Offset:new(0,0,-distance),Wind:new(1.65f,0,.32f),
-            Scale:19,Variation:.94f,Distance:135,Steps:16,Divisor:2,LightScatter:.83f):null);
-        w.SetRainState(rain,RainCenter,time,storm?.46f+.54f*ambient:0,distance,speed);
-        float foamAlpha=Math.Clamp((speed-2)/12,.03f,1)*(.22f+.78f*ambient);
-        w.SetParticleState(sprayLeft,new(-1.08f,.04f,1.4f),time,foamAlpha);
-        w.SetParticleState(sprayRight,new(1.08f,.04f,1.4f),time,foamAlpha);
-        float contrast=grade?(light<.3f?.963f:1.05f):1,saturation=grade?(storm?.52f:fog?.68f:1.1f):1;
+        w.SetVolumetricFog(m.Fog > 0 && !Phone ? new VolumetricFog3D(
+            Density: .036f, BaseHeight: .42f, HeightFalloff: .39f, Start: 6, Strength: m.Fog, Color: m.Mist,
+            SunColor: m.SunColor * (m.Light * .36f), Offset: new(0, 0, -distance), Wind: new(1.65f, 0, .32f),
+            Scale: 19, Variation: .94f, Distance: 135, Steps: 16, Divisor: 2, LightScatter: .83f) : null);
+        w.SetRainState(rain, RainCenter, time, m.Rain * (.46f + .54f * m.Ambient), distance, speed);
+
+        float contrast = grade ? m.Contrast : 1, saturation = grade ? m.Saturation : 1;
+
         // Phones color the materials while they draw. The finishing pass runs only for bloom and focus.
-        if(Phone)w.SetColorLook(new(exposure,contrast,saturation));
-        w.SetPostProcessing(Phone&&!bloom&&!focus?null:new PostProcessing3D(Bloom:bloom?(light<.3f?.67f:.23f):0,
-            Threshold:light<.3f?.62f:.86f,FocusDistance:camera switch{2=>14,3=>26,_=>9},
-            FocusRange:camera==3?12:4,BlurPixels:focus?5:0,Exposure:exposure,
-            Contrast:contrast,Saturation:saturation));
+        if (Phone)
+            w.SetColorLook(new(m.Exposure, contrast, saturation));
+
+        w.SetPostProcessing(Phone && !bloom && !focus ? null : new PostProcessing3D(
+            Bloom: bloom ? m.Bloom : 0, Threshold: m.Threshold,
+            FocusDistance: camera switch { 2 => 14, 3 => 26, _ => 9 }, FocusRange: camera == 3 ? 12 : 4, BlurPixels: focus ? 5 : 0,
+            Exposure: m.Exposure, Contrast: contrast, Saturation: saturation));
     }
 }

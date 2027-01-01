@@ -56,7 +56,7 @@ public sealed partial class IslesPage
         for(int i=0;i<12;i++){
             var position=Vector3.Transform(BuoyLamp,pose[marker+i]);
             float flash=.27f+.73f*MathF.Pow(.5f+.5f*MathF.Cos(time*4.2f),8);
-            if(lastLight/Weather.Length is 2 or 3)flash=.47f+1.18f*flash;
+            flash=float.Lerp(flash,.47f+1.18f*flash,mood.Night);
             tints[3+i]=new(Beacon,flash*1.62f);
             float reach=Math.Clamp((56-MathF.Abs(position.Z))*.075f,0,1);
             if(reach>0 && count<points.Length)

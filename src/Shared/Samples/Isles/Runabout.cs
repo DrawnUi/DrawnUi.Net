@@ -61,7 +61,7 @@ public sealed partial class IslesPage
     {
         var wood=Mahogany();
         V enamel=new(.008f,.05f,.085f),trim=new(.6f,.71f,.75f),skin=new(.77f,.65f,.46f),
-          leather=new(.009f,.24f,.26f),glass=new(.012f,.083f,.134f);
+          leather=new(.009f,.24f,.26f),glass=new(.1f,.36f,.4f);
         void Part(Mesh3D mesh,V color,M placement,float coat=.65f,float metal=0,Texture3D map=null){
             int id=world.Add(mesh,color,roughness:metal>0?.21f:.32f,metallic:metal,coat:coat,coatRoughness:.15f);
             world.SetSurface(id,metal>0?.96f:coat*.54f,.48f);
@@ -115,8 +115,12 @@ public sealed partial class IslesPage
             return new(1.035f*Sin(a)*(1-h*.055f),.706f+.48f*h*(1-.39f*a*a),
                 -.21f-1.09f*Cos(a)+.29f*h);
         }
-        Part(Patch(64,8,Screen),glass,M.Identity,1,.16f);
-        Part(Patch(64,8,Screen,true),glass,M.Identity,1,.16f);
+        // Thin tinted glass: bow and water show through, sky and sun shine on it.
+        int pane=world.Add(Patch(64,8,Screen),glass,roughness:.04f);
+        world.SetMaterial(pane,new Vector4(glass,.24f));
+        world.SetSurface(pane,reflection:1,exposure:.48f,doubleSided:true,castsShadow:false,alphaBlend:true);
+        world.SetGlass(pane);
+        local.Add(M.Identity);
         Pipe(u=>Screen(u,0),.033f,trim);
         Pipe(u=>Screen(u,1),.018f,trim);
         Pipe(u=>Screen(.5f,u),.016f,trim,3);

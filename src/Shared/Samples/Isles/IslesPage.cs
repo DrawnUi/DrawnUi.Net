@@ -298,7 +298,7 @@ public sealed partial class IslesPage : DrawnGame
 
         SetCamera(scene);
 
-        Conditions(scene.World);
+        Conditions(scene.World,seconds);
 
         UpdateLights(scene.World,scene.Transforms);
 
