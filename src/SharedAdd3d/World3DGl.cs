@@ -184,9 +184,9 @@ public readonly record struct LocalEnvironment3D(Vector3 Center, Vector3 HalfSiz
 public sealed unsafe partial class World3DGl : IDisposable
 {
 #if IOS || MACCATALYST || MACOS
-    const string Dll = "__Internal";
+    internal const string Dll = "__Internal";
 #else
-    const string Dll = "drawnui_add3d";
+    internal const string Dll = "drawnui_add3d";
 #endif
 #if !ANDROID
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
@@ -1555,7 +1555,7 @@ public sealed unsafe partial class World3DGl : IDisposable
 #if !ANDROID
         // the app's own shader code can be the cause, and nothing tells it from a failing driver
         if (_hasHooks)
-            return new InvalidOperationException("World3D frame failed. Check the source given to SetMaterialHooks; without a mistake there, the GPU or its driver failed.");
+            return new InvalidOperationException("World3D frame failed. Check what was given to SetMaterialShader or SetMaterialHooks; without a mistake there, the GPU or its driver failed.");
 #endif
 
         return new World3DDeviceException("World3D frame failed on this device: a shader did not build, or the GPU memory or the driver failed.");

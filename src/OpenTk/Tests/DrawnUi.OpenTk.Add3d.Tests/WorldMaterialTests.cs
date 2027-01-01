@@ -83,6 +83,62 @@ public class WorldMaterialTests
     }
 
     [Fact]
+    public void A_material_takes_its_look_from_SkSL()
+    {
+        using var window = Window(64);
+        using var gr = GRContext.CreateGl();
+        using var world = new World3DGl(gr);
+        var camera = new Camera3D(new Vector3(0, 0, 5), Vector3.Zero, 45, .1f, 50);
+        world.Add(Mesh3D.Cuboid(2, 2, 2), Vector3.One);
+        world.SetSurface(0, unlit: true);
+        Matrix4x4[] transforms = [Matrix4x4.Identity];
+        (byte R, byte G, byte B) Shown() => Center(Read(world, 64, camera, transforms), 64);
+        var plain = Shown();
+
+        // A material's own value, one of the scene, an array, a matrix and a constant.
+        world.SetMaterialShader(0, new MaterialShader3D("""
+            const bool PAINT = false;
+            uniform float amount;
+            uniform float3 tint;
+            uniform float4 lamps[2];
+            uniform float4x4 turn;
+            void surface(inout Surface3D s) {
+                s.color = float3(0.);
+                if (PAINT) s.color = amount * tint * lamps[1].x * (turn * float4(0., 0., 0., 1.)).x;
+            }
+            """).Fixed("PAINT", true));
+        world.SetUniform(0, "amount", 1f);
+        world.SetSceneUniform("tint", 0, 1, 0);
+        world.SetUniform(0, "lamps", new Vector4[] { default, Vector4.One });
+        world.SetUniform(0, "turn", Matrix4x4.CreateTranslation(1, 0, 0));
+        var green = Shown();
+        Assert.True(green.G > 180 && green.R < 70 && green.B < 70, $"{green}");
+
+        // A text that is there only with its picture.
+        var moss = new MaterialShader3D("void surface(inout Surface3D s) { s.color = float3(0., 0., 1.); }")
+            .When("moss", "uniform shader moss;\nvoid surface(inout Surface3D s) { s.color = moss.eval(float2(.5)).rgb; }");
+        world.SetMaterialShader(0, moss);
+        var blue = Shown();
+        Assert.True(blue.B > 180 && blue.R < 70 && blue.G < 70, $"{blue}");
+        world.SetMap(0, "moss", Solid(SKColors.Red));
+        var red = Shown();
+        Assert.True(red.R > 180 && red.G < 70 && red.B < 70, $"{red}");
+
+        // A moved mesh: nothing of it is left at the center.
+        world.SetMaterialShader(0, new MaterialShader3D("void vertex(inout Vertex3D v) { v.position.x += 20.; }"));
+        Assert.NotEqual(plain, Shown());
+
+        world.SetMaterialShader(0, null);
+        Assert.Equal(plain, Shown());
+        string Wrong(params string[] texts) => Assert.Throws<ArgumentException>(() => world.SetMaterialShader(0, new MaterialShader3D(texts))).Message;
+        Assert.Contains("text 2, line 2", Wrong("float fine(float x) { return x; }", "void surface(inout Surface3D s) {\n s.color = nothing; }"));
+        Assert.Contains("iPosition is a float3", Wrong("uniform float2 iPosition; void surface(inout Surface3D s) { s.color.rg = iPosition; }"));
+        Assert.Throws<ArgumentException>(() => world.SetMaterialShader(7, moss));
+        Assert.Throws<ArgumentException>(() => world.SetSceneUniform("tint", float.NaN));
+        Assert.Equal(plain, Shown());
+    }
+
+    [Fact]
     public void Cutout_foliage_keeps_its_coverage_far_away()
     {
         const int size = 256;

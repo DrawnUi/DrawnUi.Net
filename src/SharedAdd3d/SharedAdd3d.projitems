@@ -22,6 +22,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)ParticleSheet3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ColorLook3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Mark3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MaterialShader3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)AmbientOcclusion3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Add3dFluent.cs" />
