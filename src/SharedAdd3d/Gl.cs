@@ -35,6 +35,7 @@ internal static unsafe class Gl
     static delegate* unmanaged<uint, void> _glDeleteShader;
     static delegate* unmanaged<uint, uint, int*, void> _glGetProgramiv;
     static delegate* unmanaged<uint, byte*> _glGetString;
+    static delegate* unmanaged<uint, uint, byte*> _glGetStringi;
     static delegate* unmanaged<uint, byte*, int> _glGetUniformLocation;
     static delegate* unmanaged<uint, void> _glUseProgram;
     static delegate* unmanaged<int, uint*, void> _glGenBuffers;
@@ -132,6 +133,7 @@ internal static unsafe class Gl
         _glDeleteShader = (delegate* unmanaged<uint, void>)Load("glDeleteShader");
         _glGetProgramiv = (delegate* unmanaged<uint, uint, int*, void>)Load("glGetProgramiv");
         _glGetString = (delegate* unmanaged<uint, byte*>)Load("glGetString");
+        _glGetStringi = (delegate* unmanaged<uint, uint, byte*>)Load("glGetStringi");
         _glGetUniformLocation = (delegate* unmanaged<uint, byte*, int>)Load("glGetUniformLocation");
         _glUseProgram = (delegate* unmanaged<uint, void>)Load("glUseProgram");
         _glGenBuffers = (delegate* unmanaged<int, uint*, void>)Load("glGenBuffers");
@@ -237,6 +239,9 @@ internal static unsafe class Gl
     public static void glDeleteShader(uint id) => _glDeleteShader(id);
     public static void glGetProgramiv(uint program, uint pname, int* value) => _glGetProgramiv(program, pname, value);
     public static byte* glGetString(uint name) => _glGetString(name);
+
+    public static byte* glGetStringi(uint name, uint index) => _glGetStringi(name, index);
+
     public static int glGetUniformLocation(uint program, byte* name) => _glGetUniformLocation(program, name);
     public static void glUseProgram(uint program) => _glUseProgram(program);
     public static void glGenBuffers(int n, uint* buffers) => _glGenBuffers(n, buffers);
@@ -351,6 +356,7 @@ internal static unsafe class Gl
     [DllImport(Lib)] public static extern void glAttachShader(uint program, uint shader);
     [DllImport(Lib)] public static extern void glLinkProgram(uint program);
     [DllImport(Lib)] public static extern byte* glGetString(uint name);
+    [DllImport(Lib)] public static extern byte* glGetStringi(uint name, uint index);
     [DllImport(Lib)] public static extern void glDeleteProgram(uint id);
     [DllImport(Lib)] public static extern void glDeleteShader(uint id);
     [DllImport(Lib)] public static extern void glGetProgramiv(uint program, uint pname, int* value);

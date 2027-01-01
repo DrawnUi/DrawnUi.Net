@@ -43,6 +43,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Programs3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shaders3D.Texts.g.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Renderer3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ready3D.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Renderer3D.Post.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Renderer3D.Chain.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)PostChain3D.cs" />

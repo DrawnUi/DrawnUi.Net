@@ -84,11 +84,24 @@ internal sealed unsafe partial class Renderer3D
     {
         public uint Id, Vs, Fs;
         /// <summary>The same program without the per-copy inputs (<c>DUI_INSTANCING</c>), for surfaces drawn one at a time:
-        /// ANGLE (D3D11) fetches every declared vertex input per vertex, even one whose array is off. Started with this one.</summary>
+        /// ANGLE (D3D11) fetches every declared vertex input per vertex, even one whose array is off. Each of the two is
+        /// built when a surface first needs it, and draws for the other meanwhile. Where the driver builds programs one after
+        /// another in the frame it is made only for surfaces with streams of their own (<see cref="Primitive3D.HasOwnStreams"/>,
+        /// at the places of the per-copy inputs): this one draws the rest there.</summary>
         public Program3D Single;
+        /// <summary>What it is built from: its slots, for a scene with a mirror floor, without the per-copy inputs, with animated shapes.</summary>
+        public Slots Slots;
+        public bool Mirror, One, Morph;
+        /// <summary>When the driver got it (0 = not yet).</summary>
+        public long Started;
         public bool Ready;
+        string _error;
         /// <summary>Why it did not compile; null = it did (or is not built yet).</summary>
-        public string Error;
+        public string Error
+        {
+            get => _error ?? Single?._error;
+            set => _error = value;
+        }
         public List<Decl> Decls;
         public Uniforms U;
         public int Size, Time, Resolution, ImageResolution, Offset;
@@ -357,6 +370,8 @@ internal sealed unsafe partial class Renderer3D
     }
     /// <summary>Per group its surfaces and their colors (kept from the grouping: the instance rows need no second program lookup).</summary>
     readonly List<List<(int Item, int Node, int Primitive, Vector4 Color)>> _groups = new();
+    /// <summary>The program of each group.</summary>
+    readonly List<Program3D> _groupPrograms = new();
 
     /// <summary>What surfaces drawn in one instanced call share: all but their place and color (the color too when a slot reads it as iMaterialImage).</summary>
     readonly record struct BatchKey(Scene3D Scene, int Mesh, int Primitive, int Level, Program3D Program, float Cut, float Rough, Vector2? Coat, Vector2? Aniso, object Image, Vector4 Color, int Skin, Vector4 Mouse, Matrix4x4 Turn)
@@ -438,22 +453,17 @@ internal sealed unsafe partial class Renderer3D
     }
 
 #if IOS || MACCATALYST || MACOS
-    /// <summary>Metal builds the plain program with its device, at the first draw: nothing to start ahead before it.</summary>
-    internal static bool StartProgram(GRContext gr) => false;
-
-    internal static bool PrepareSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal && MetalRenderer3D.PrepareSlots(gr, slots);
+    /// <inheritdoc cref="MetalRenderer3D.SlotsSoon"/>
+    internal static bool SlotsSoon(DrawnView canvas, GRContext gr, Slots slots, out string error)
+    {
+        error = null;
+        return gr?.Backend != GRBackend.Metal || MetalRenderer3D.SlotsSoon(canvas, gr, slots, out error);
+    }
 
     internal static string SlotsError(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.SlotsError(gr, slots) : null;
 
-    internal static string BuildSlots(GRContext gr, Slots slots) => gr?.Backend == GRBackend.Metal ? MetalRenderer3D.BuildSlots(gr, slots) : null;
+    internal static bool BloomSoon(DrawnView canvas, GRContext gr) => gr?.Backend != GRBackend.Metal || MetalRenderer3D.BloomSoon(canvas, gr);
 
-    internal static bool PrepareBloom(GRContext gr) => gr?.Backend == GRBackend.Metal && MetalRenderer3D.PrepareBloom(gr);
-
-    internal static void BuildBloom(GRContext gr)
-    {
-        if (gr?.Backend == GRBackend.Metal)
-            MetalRenderer3D.BuildBloom(gr);
-    }
 #else
     /// <summary>
     /// What desktop GLSL 330 lacks of GLSL ES 300. Half-float packing came with GLSL 4.20: drivers that keep strictly to
@@ -564,54 +574,266 @@ internal sealed unsafe partial class Renderer3D
         return program;
     }
 
-    /// <summary>
-    /// Starts compiling and linking the program of these slots without asking for its status: the driver (Chrome's GPU
-    /// process on the web) does the work in parallel and the first draw finds it done.
-    /// </summary>
     // Keep ordinary draws on their existing program. Only animated surfaces fetch deltas.
     readonly Dictionary<(Slots, bool), Program3D> _morphPrograms = new();
+
+    /// <summary>The program of these slots for surfaces with animated shapes; not built yet.</summary>
     Program3D MorphProgram(Slots slots, bool mirror)
     {
-        if (_morphPrograms.TryGetValue((slots, mirror), out var cached)) return cached;
-        var (vs, fs, decls) = SlotTexts(slots, mirrorClip: mirror, glSurface: true);
-        vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
-        var program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
-        program.Id = Link(WithJoints(vs, GlJoints()), fs, out program.Vs, out program.Fs);
-        return _morphPrograms[(slots, mirror)] = Finish(program);
+        if (_morphPrograms.TryGetValue((slots, mirror), out var cached))
+            return cached;
+        return _morphPrograms[(slots, mirror)] = new Program3D { Slots = slots, Mirror = mirror, One = true, Morph = true, Blend = slots[Slot.Alpha] != null };
     }
 
-    Program3D Start(Slots slots, bool mirror = false)
+    /// <summary>The program of these slots; not built yet (<see cref="Soon"/>).</summary>
+    Program3D Of(Slots slots, bool mirror = false)
     {
         var programs = mirror ? _mirrorPrograms : _programs;
         if (programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, decls) = SlotTexts(slots, instancing: true, mirrorClip: mirror, glSurface: true);
-        vs = WithJoints(vs, GlJoints());
-        program = new Program3D { Decls = decls, Blend = slots[Slot.Alpha] != null };
-        program.Id = Link(vs, fs, out program.Vs, out program.Fs);
-        var (vs1, fs1, decls1) = SlotTexts(slots, mirrorClip: mirror, glSurface: true);
-        var single = new Program3D { Decls = decls1, Blend = program.Blend };
-        single.Id = Link(WithJoints(vs1, GlJoints()), fs1, out single.Vs, out single.Fs);
-        program.Single = single;
-        programs[slots] = program;
-        return program;
+        program = new Program3D { Slots = slots, Mirror = mirror, Blend = slots[Slot.Alpha] != null };
+        if (SideBySide)
+            program.Single = One(program);
+        return programs[slots] = program;
     }
 
-    /// <summary>The fragment text without its mirror clipping (as the Metal renderer's <c>MetalTexts</c>).</summary>
+    static Program3D One(Program3D p) => new() { Slots = p.Slots, Mirror = p.Mirror, One = true, Blend = p.Blend };
 
-    /// <summary>The program of these slots, built and its uniforms looked up (waits for the compile the first time).</summary>
-    Program3D Get(Slots slots, bool mirror = false)
+    bool? _sideBySide;
+
+    /// <summary>
+    /// The driver builds programs on threads of its own and tells when one is done (KHR / ARB_parallel_shader_compile:
+    /// browsers, ANGLE): nothing waits for it. Without it a program is built where it is first needed, in the frame.
+    /// </summary>
+    bool SideBySide => _sideBySide ??= Busy != null || HasExtension("parallel_shader_compile");
+
+    /// <summary>Tests: a driver building side by side that is never done (true) or as fast as it can be (false); null = the real one.</summary>
+    internal static bool? Busy;
+
+    static bool HasExtension(string part)
     {
-        var p = Start(slots ?? Slots.Empty, mirror);
-        // the lookups below capture p: kept in their own method, so the call on every draw allocates nothing
-        return p.Ready ? p : Finish(p);
+        int n;
+        Gl.glGetIntegerv(0x821D, &n); // NUM_EXTENSIONS
+        for (var i = 0u; i < n; i++)
+            if (System.Runtime.InteropServices.Marshal.PtrToStringAnsi((nint)Gl.glGetStringi(0x1F03, i))?.Contains(part, StringComparison.Ordinal) == true)
+                return true;
+        return false;
+    }
+
+    /// <summary>A program is needed in the middle of the frame: waited for.</summary>
+    bool _wait;
+
+    /// <summary>A driver that never answers: waited for after this long, as if it built one after another.</summary>
+    static readonly long Patience = System.Diagnostics.Stopwatch.Frequency * 20;
+
+    /// <summary>The driver is done with a program, built or refused.</summary>
+    bool Done(uint id, long started)
+    {
+        if (_startOnly || Busy == true && !_wait)
+            return false;
+        if (_wait || !SideBySide || Busy == false || System.Diagnostics.Stopwatch.GetTimestamp() - started > Patience)
+            return true;
+        int done;
+        Gl.glGetProgramiv(id, 0x91B1, &done); // COMPLETION_STATUS
+        return done != 0;
+    }
+
+    /// <summary>A surface can be drawn with this program now. Starts it the first time; waits only where the driver cannot build on its own.</summary>
+    bool Soon(Program3D p)
+    {
+        if (p.Ready)
+            return true;
+        if (p.Started == 0)
+        {
+            var (vs, fs, decls) = SlotTexts(p.Slots, instancing: !p.One, mirrorClip: p.Mirror, glSurface: true);
+            if (p.Morph)
+                vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
+            p.Decls = decls;
+            p.Started = System.Diagnostics.Stopwatch.GetTimestamp();
+            p.Id = Link(WithJoints(vs, GlJoints()), fs, out p.Vs, out p.Fs);
+        }
+
+        if (!Done(p.Id, p.Started))
+            return false;
+        // the lookups capture p: kept in their own method, so the call on every draw allocates nothing
+        Finish(p);
+        if (p.Error is { } error)
+            _refused.Add((p.Slots, error));
+        return true;
+    }
+
+    /// <summary>
+    /// A surface of these slots can be drawn now, with the program for copies (<paramref name="many"/>) or the one for a
+    /// single surface. When the other one is built already it draws meanwhile; not for a surface with streams of its
+    /// own (<paramref name="own"/>), which only the single one reads.
+    /// </summary>
+    bool Soon(Program3D p, bool many, bool own)
+    {
+        if (own && !p.One)
+            return Soon(p.Single ??= One(p));
+        var (want, other) = many || p.Single == null ? (p, p.Single) : (p.Single, p);
+        return want.Ready || Soon(want) || other is { Ready: true, Error: null };
+    }
+
+    /// <summary>The program of the two to draw with: the one asked for, or the other while it is not there.</summary>
+    Program3D Use(Program3D p, bool many, bool own)
+    {
+        if (own && !p.One)
+            p = p.Single ??= One(p);
+        else if (p.Single is { } single && !many && (single.Ready || Soon(single) || !p.Ready))
+            p = single;
+        if (!p.Ready)
+        {
+            // Not asked for before the frame: waited for, as it cannot be left out any more.
+            _wait = true;
+            Soon(p);
+            _wait = false;
+        }
+
+        return p;
+    }
+
+    /// <summary>The programs the driver refused, with its reason.</summary>
+    readonly List<(Slots Slots, string Error)> _refused = new();
+
+    /// <summary>Programs of whole passes handed to the driver ahead of the code that uses them, by their fragment text.</summary>
+    readonly Dictionary<string, (uint Id, uint Vs, uint Fs, long Started)> _early = new();
+
+    /// <summary>A pass's program is there, or can be built at once; starts it the first time.</summary>
+    bool PassSoon(string vs, string fs)
+    {
+        if (!SideBySide)
+            return true;
+        if (!_early.TryGetValue(fs, out var p))
+        {
+            p.Started = System.Diagnostics.Stopwatch.GetTimestamp();
+            p.Id = Link(vs, fs, out p.Vs, out p.Fs);
+            _early[fs] = p;
+        }
+
+        return Done(p.Id, p.Started);
+    }
+
+    /// <summary>A pass's program, started ahead (<see cref="PassSoon"/>) or now.</summary>
+    uint PassProgram(string vs, string fs, out uint v, out uint f)
+    {
+        if (!_early.Remove(fs, out var p))
+            return Link(vs, fs, out v, out f);
+        (v, f) = (p.Vs, p.Fs);
+        return p.Id;
+    }
+
+    /// <summary>The program key of a surface, and its cut.</summary>
+    static Slots KeyOf(Scene3D scene, Material3D material, in MaterialOverride changed, bool skinned, Slots slots, out float cut)
+    {
+        var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? slots.With(changed.Shaders) : slots;
+        cut = Shaders3D.CutOf(material, changed, scene, keyed);
+        if (cut > 0)
+            keyed = keyed.WithCut(true);
+        return keyed.Variant(skinned, slots.Shadows, slots.ShadowGrid);
+    }
+
+    /// <summary>The program drawing a surface whose own one the driver refused.</summary>
+    Program3D Fallback(Slots keyed) => Of(Slots.Empty.Variant(keyed.Skinned, keyed.Shadows, keyed.ShadowGrid), _mirrorScene);
+
+    /// <summary>
+    /// Asks for every program this frame draws with, before anything of it is drawn: exactly those its surfaces and its
+    /// passes use. False = nothing is drawn now, the control shows its last picture (if it has one).
+    /// </summary>
+    bool Programs(RenderTarget target, RenderItem[] items, int count, in RenderStyle style, Slots slots, int grid, bool floor)
+    {
+        var ready = target.Ready;
+        // Where the driver builds in the frame: all are handed to it first, then waited for.
+        _startOnly = !SideBySide;
+        Ask(ready, items, count, style, slots, grid, floor);
+        if (_startOnly && !ready.Complete)
+        {
+            _startOnly = false;
+            Ask(ready, items, count, style, slots, grid, floor);
+        }
+
+        _startOnly = false;
+        return ready.End(items, count);
+    }
+
+    /// <summary>Programs are only handed to the driver now, not waited for.</summary>
+    bool _startOnly;
+
+    /// <summary>The last surface asked for: a crowd asks for the same one object after object.</summary>
+    Slots _askedSlots;
+    bool _askedMany;
+
+    void Ask(Ready3D ready, RenderItem[] items, int count, in RenderStyle style, Slots slots, int grid, bool floor)
+    {
+        ready.Begin();
+        _askedSlots = null;
+        if (!PassesSoon(style, grid, floor))
+            ready.FrameLate();
+        for (var o = 0; o < count; o++)
+        {
+            var scene = items[o].Scene;
+            var copies = o > 0 && ReferenceEquals(items[o - 1].Scene, scene) || o + 1 < count && ReferenceEquals(items[o + 1].Scene, scene);
+            if (!SurfacesSoon(items[o], slots, copies))
+                ready.Late(o);
+        }
+    }
+
+    bool SurfacesSoon(in RenderItem item, Slots slots, bool copies)
+    {
+        var scene = item.Scene;
+        var all = true;
+        foreach (var (index, skinned, surface) in scene.Looks)
+        {
+            var material = index >= 0 && index < scene.Materials.Length ? scene.Materials[index] : null;
+            var changed = item.Materials != null && index >= 0 && index < item.Materials.Length ? item.Materials[index] : default;
+            if (changed.Hidden)
+                continue;
+            var keyed = KeyOf(scene, material, changed, skinned, slots, out _);
+            var morph = surface.TargetCount > 0;
+            var own = surface.HasOwnStreams && item.Batch == null;
+            // Surfaces moved by joints are drawn one at a time.
+            var many = item.Batch != null || copies && !morph && !skinned && !own;
+            if (!morph && !own && ReferenceEquals(keyed, _askedSlots) && many == _askedMany)
+                continue;
+            var program = morph ? MorphProgram(keyed, _mirrorScene) : Of(keyed, _mirrorScene);
+            // Animated shapes draw at rest with the usual program where their own is refused.
+            if (morph && program.Error != null)
+                program = Of(keyed, _mirrorScene);
+            var ready = Soon(program, many, own) && (item.Batch == null || program.Ready);
+            if (ready && program.Error != null)
+                ready = Soon(Fallback(keyed), many, own);
+            all &= ready;
+            if (ready && !morph && !own)
+                (_askedSlots, _askedMany) = (keyed, many);
+        }
+
+        return all;
+    }
+
+    /// <summary>The programs of the passes around the surfaces: the shadow floor, blob shadows, the environment, what comes after the scene.</summary>
+    bool PassesSoon(in RenderStyle style, int grid, bool floor)
+    {
+        var all = true;
+        if (floor && _grounds[grid].Program == 0)
+            all &= PassSoon(GroundVs, GroundFsOf(grid));
+        if (style.Blobs is { Corners: > 0 } && _blobProgram == 0)
+            all &= PassSoon(BlobVs, BlobFs);
+        if (style.Env is { } env)
+        {
+            if (!env.Filtered && _envPrefilter == 0 && !_noHalfFloat && !_noPrefilter && !_envs.ContainsKey(env.Id))
+                all &= PassSoon(PostVs, EnvPrefilterFs);
+            if (_envBack == 0 && style.Environment is { Background: true })
+                all &= PassSoon(PostVs, EnvBackgroundFs);
+        }
+
+        if (!_noHalfFloat && (style.WantsPost || style.PostChain != null || style.DepthOfField.HasValue))
+            all &= PostSoon(style);
+        return all;
     }
 
     static Program3D Finish(Program3D p)
     {
         p.Ready = true;
-        if (p.Single != null && Finish(p.Single).Error != null)
-            p.Single = null;
         int ok;
         Gl.glGetProgramiv(p.Id, LINK_STATUS, &ok);
         if (ok == 0)
@@ -706,61 +928,41 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>
-    /// Starts the plain program on this context ahead of the first 3D draw, called after a frame once a 3D
-    /// control is on the canvas (<see cref="Prefetch3D"/>); true when it started just now.
+    /// The program of these slots is built on this context, or why it is not (<paramref name="error"/>); false = not done
+    /// yet. Starts it the first time, ahead of the frame that first draws it; never waits where the GPU driver builds on its own.
     /// </summary>
-    internal static bool StartProgram(GRContext gr) => PrepareSlots(gr, Slots.Empty);
-
-    /// <summary>Starts the program of these slots on this context ahead of the frame that first draws it; true when it started just now.</summary>
-    internal static bool PrepareSlots(GRContext gr, Slots slots)
+    internal static bool SlotsSoon(DrawnView canvas, GRContext gr, Slots slots, out string error)
     {
 #if ANDROID
         if (gr?.Backend == GRBackend.Vulkan)
-            return VulkanRenderer3D.PrepareSlots(gr, slots);
+            return VulkanRenderer3D.SlotsSoon(canvas, gr, slots, out error);
 #endif
+        error = null;
         if (gr?.Backend != GRBackend.OpenGL)
-            return false;
+            return true;
         var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
-        if (renderer._programs.ContainsKey(slots))
+        var program = renderer.Of(slots);
+        if (!renderer.Soon(program, false, false))
             return false;
-        renderer.Start(slots);
+        error = program.Error;
         return true;
     }
 
-    /// <summary>Builds the program of these slots on this context now (waits for its compile); why it failed, null when it compiled.</summary>
-    internal static string BuildSlots(GRContext gr, Slots slots)
+    /// <summary>Bloom's passes are built on this context (<see cref="ShaderSet.Bloom"/>); started the first time, as <see cref="SlotsSoon"/>.</summary>
+    internal static bool BloomSoon(DrawnView canvas, GRContext gr)
     {
 #if ANDROID
         if (gr?.Backend == GRBackend.Vulkan)
-            return VulkanRenderer3D.BuildSlots(gr, slots);
+            return VulkanRenderer3D.BloomSoon(canvas, gr);
 #endif
-        return gr?.Backend == GRBackend.OpenGL ? Renderers.GetValue(gr, _ => new Renderer3D()).Get(slots).Error : null;
-    }
-
-    /// <summary>Starts bloom's passes on this context ahead of the frame that first draws it (<see cref="ShaderSet.Bloom"/>); true when they started just now.</summary>
-    internal static bool PrepareBloom(GRContext gr)
-    {
-#if ANDROID
-        if (gr?.Backend == GRBackend.Vulkan)
-            return VulkanRenderer3D.PrepareBloom(gr);
-#endif
-        if (gr?.Backend != GRBackend.OpenGL)
-            return false;
-        var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
-        if (renderer._postLast != 0)
-            return false;
+        if (gr?.Backend != GRBackend.OpenGL || _noHalfFloat)
+            return true;
         // GL's scene in half floats uses the same programs: the passes are all bloom adds.
-        renderer.PostPrograms();
+        var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
+        if (!renderer.PostSoon(true, false, false, false))
+            return false;
+        renderer.PostPrograms(true, false, false, false);
         return true;
-    }
-
-    /// <summary>Waits for what <see cref="PrepareBloom"/> started (GL links on the driver's side: nothing to wait for).</summary>
-    internal static void BuildBloom(GRContext gr)
-    {
-#if ANDROID
-        if (gr?.Backend == GRBackend.Vulkan)
-            VulkanRenderer3D.BuildBloom(gr);
-#endif
     }
 
     /// <summary>Why the program of these slots did not compile on this context; null when it did or is not built yet.</summary>
@@ -770,7 +972,13 @@ internal sealed unsafe partial class Renderer3D
         if (gr?.Backend == GRBackend.Vulkan)
             return VulkanRenderer3D.SlotsError(gr, slots);
 #endif
-        return gr != null && Renderers.TryGetValue(gr, out var r) && r._programs.TryGetValue(slots, out var p) && p.Ready ? p.Error : null;
+        if (gr == null || !Renderers.TryGetValue(gr, out var r))
+            return null;
+        // Nearly always empty. The same texts in any variant: the surfaces draw with one of them.
+        foreach (var (refused, error) in r._refused)
+            if (refused.Texts.AsSpan().SequenceEqual(slots.Texts))
+                return error;
+        return null;
     }
 
     /// <summary>
@@ -827,28 +1035,12 @@ internal sealed unsafe partial class Renderer3D
             _grounds[grid] = FloorProgram(GroundVs, GroundFsOf(grid), "u_ground");
     }
 
-    /// <summary>
-    /// Starts the 4- and 9-sample programs of these slots (2 and 3 taps per side) next to the one drawn, so a control or
-    /// the app switching between them never waits for a compile. Only programs reading shadow maps; started once.
-    /// </summary>
-    void Ahead(Slots slots)
-    {
-        if (slots.Shadows == 0)
-            return;
-        for (var grid = 2; grid <= 3; grid++)
-        {
-            var other = slots.Variant(slots.Skinned, slots.Shadows, grid);
-            if (!(_mirrorScene ? _mirrorPrograms : _programs).ContainsKey(other))
-                Start(other, _mirrorScene);
-        }
-    }
-
     void BlobProgram() => (_blobProgram, _blobU, _blobToWorld, _blobZ, _blobVao, _blobVbo) = FloorProgram(BlobVs, BlobFs, "u_blob_z");
 
     /// <summary>A program drawing points of the ground (a_pos, 3 floats): the shadow floor's, the blobs' (<paramref name="value"/> names its float uniform).</summary>
     (uint Program, Uniforms U, int ToWorld, int Value, uint Vao, uint Vbo) FloorProgram(string vsText, string fsText, string value)
     {
-        var program = Link(vsText, fsText, out var vs, out var fs);
+        var program = PassProgram(vsText, fsText, out var vs, out var fs);
         int ok;
         Gl.glGetProgramiv(program, LINK_STATUS, &ok);
         if (ok == 0)
@@ -1272,8 +1464,27 @@ internal sealed unsafe partial class Renderer3D
 
     /// <summary>A control's 3D image on its canvas at <paramref name="w"/> x <paramref name="h"/> pixels, smoothly
     /// scaled up when it was drawn smaller (<see cref="Add3dSettings.RenderScale"/>).</summary>
-    public static void Show(SKCanvas canvas, SKImage image, float x, float y, int w, int h)
+    /// <remarks>
+    /// Inside a parent cached as a picture in memory (<see cref="SkiaCacheType.Image"/>) a copy of the pixels is drawn:
+    /// Skia reads a GPU image back once and keeps that, while this one gets new content every time it is rendered.
+    /// <paramref name="copy"/> holds it, made again when the image was <paramref name="rendered"/> now.
+    /// </remarks>
+    public static void Show(SkiaControl control, SKCanvas canvas, SKImage image, ref SKImage copy, bool rendered, float x, float y, int w, int h)
     {
+        if (rendered)
+        {
+            copy?.Dispose();
+            copy = null;
+        }
+
+        for (var node = control; node != null; node = node.Parent as SkiaControl)
+            if (node.UsingCacheType is SkiaCacheType.Image or SkiaCacheType.ImageDoubleBuffered or SkiaCacheType.ImageComposite)
+            {
+                copy ??= image.ToRasterImage(true);
+                image = copy ?? image;
+                break;
+            }
+
         if (image.Width == w && image.Height == h)
             canvas.DrawImage(image, SKRect.Create(x, y, w, h));
         else
@@ -1328,25 +1539,18 @@ internal sealed unsafe partial class Renderer3D
         var grid = shadows?.Grid is int g and > 0 ? g : DefaultShadowGrid;
         if (grid == 4)
             grid = 0;
-        var skins = false;
-        for (var o = 0; o < count && !skins; o++)
-            skins = items[o].Scene.Skins.Length > 0;
         var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, maps, grid);
         _mirrorScene = style.Mirror != null;
-        // Every program this draw uses, built now (the first time a set of slots is drawn on this context).
-        var plain = Get(Slots.Empty.Variant(false, maps, grid), _mirrorScene);
-        var baseProgram = Get(slots, _mirrorScene);
-        if (skins)
-            Get(slots.Variant(true, maps, grid), _mirrorScene);
-        if (maps > 0)
+        var floor = shadows != null && shadows.Ground > 0 && casters.Length > 0;
+        if (target.Context != gr || target.Image == null)
+            target.Ready.Forget();
+        if (!Programs(target, items, count, style, slots, grid, floor))
         {
-            Ahead(Slots.Empty.Variant(false, maps, grid));
-            Ahead(slots);
-            if (skins)
-                Ahead(slots.Variant(true, maps, grid));
+            if (style.Pick != null)
+                Picks.Taken = false;
+            return target.Ready.HasPicture ? target.Image : null;
         }
-        if (baseProgram.Error != null)
-            baseProgram = plain;
+
         var glass = Finish3D.HasGlass(items, count);
         var units = 0u;
         if (shaders != null)
@@ -1366,19 +1570,9 @@ internal sealed unsafe partial class Renderer3D
                 {
                     if (m.Image != null)
                         ImageTexture(m.Image.Pixels);
-                    if (m.Shaders != null && !m.Shaders.IsEmpty)
-                    {
-                        Get(slots.With(m.Shaders), _mirrorScene);
-                        if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, maps, grid), _mirrorScene);
-                    }
                 }
-        if (shadows != null && shadows.Ground > 0 && casters.Length > 0)
-        {
+        if (floor)
             GroundProgram(grid);
-            GroundProgram(2);
-            GroundProgram(3);
-        }
         if (style.Blobs is { Corners: > 0 } && _blobProgram == 0)
             BlobProgram();
         for (var o = 0; o < count; o++)
@@ -1408,7 +1602,7 @@ internal sealed unsafe partial class Renderer3D
         style.SecondOut = RenderStyle.Second(motion, ao || shafts || (hdr && readDepth));
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
-        var slotted = baseProgram != plain;
+        var slotted = shaders != null && !shaders.Slots.IsEmpty;
         if (!slotted)
             for (var o = 0; o < count && !slotted; o++)
                 if (items[o].Materials != null)
@@ -1471,7 +1665,7 @@ internal sealed unsafe partial class Renderer3D
         _jointAt.Clear();
         _jointFloats = _jointSent = 0;
         (_frameVp, _frameW, _frameH) = (viewProj, w, h);
-        var camera = new Pass(this, style, viewProj, Eye(viewProj), w, h, units, imageSize, baseProgram, slots);
+        var camera = new Pass(this, style, viewProj, Eye(viewProj), w, h, units, imageSize, slots);
 
         // Shadows first: each casting light's depth map, the objects seen from the light.
         if (casters.Length > 0)
@@ -1511,7 +1705,7 @@ internal sealed unsafe partial class Renderer3D
                     Gl.glBindFramebuffer(FRAMEBUFFER, target.ShadowFrames[k]);
                     Gl.glViewport(0, 0, map, map);
                     Gl.glClear(DEPTH_BUFFER_BIT);
-                    new Pass(this, style, casters[k].ViewProj, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = 3, Bias = casters[k].Bias }.Run(items, count);
+                    new Pass(this, style, casters[k].ViewProj, camera.Eye, w, h, units, imageSize, slots) { Kind = 3, Bias = casters[k].Bias }.Run(items, count);
                 }
                 Gl.glDisable(POLYGON_OFFSET_FILL);
                 Gl.glColorMask(1, 1, 1, 1);
@@ -1527,13 +1721,10 @@ internal sealed unsafe partial class Renderer3D
         }
         // The mirror floor first: the scene mirrored across the floor (its winding turned), faded, over nothing.
         var mirrored = false;
-        if (style.Mirror is { } floor && floor.ViewProj(viewProj, out var mirrorVp))
+        if (style.Mirror is { } mirrorFloor && mirrorFloor.ViewProj(viewProj, out var mirrorVp))
         {
-            var reflection = Get(slots, mirror: true);
-            if (reflection.Error != null)
-                reflection = Get(Slots.Empty.Variant(false, maps, grid), mirror: true);
             Gl.glFrontFace(CW);
-            new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, reflection, slots) { Mirror = floor }.Run(items, count);
+            new Pass(this, style, mirrorVp, Eye(mirrorVp), w, h, units, imageSize, slots) { Mirror = mirrorFloor }.Run(items, count);
             Gl.glFrontFace(CCW);
             mirrored = true;
         }
@@ -1647,7 +1838,7 @@ internal sealed unsafe partial class Renderer3D
                 {
                     Gl.glClearColor(0, 0, 0, 0);
                     Gl.glClear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT);
-                    new Pass(this, style, vp, camera.Eye, w, h, units, imageSize, baseProgram, slots) { Kind = mode, Surfaces = surfaces }.Run(items, count);
+                    new Pass(this, style, vp, camera.Eye, w, h, units, imageSize, slots) { Kind = mode, Surfaces = surfaces }.Run(items, count);
                     // Into the buffer (offset 0, then 16) without waiting.
                     Gl.glReadPixels(0, 0, 1, 1, RGBA, FLOAT, (void*)((mode - 1) * 16));
                 }
@@ -1715,6 +1906,7 @@ internal sealed unsafe partial class Renderer3D
         Gl.glBindFramebuffer(FRAMEBUFFER, 0);
         Gl.glBindBuffer(ARRAY_BUFFER, 0);
         gr.ResetContext();
+        target.Ready.HasPicture = true;
         return target.Image;
     }
 
@@ -1887,7 +2079,6 @@ internal sealed unsafe partial class Renderer3D
         readonly int _w, _h;
         readonly uint _units;
         readonly Vector2 _imageSize;
-        readonly Program3D _base;
         readonly Slots _slots;
         readonly int _run;
         public int Kind;
@@ -1910,7 +2101,7 @@ internal sealed unsafe partial class Renderer3D
         /// <summary>This pass draws some surfaces instanced (<see cref="Renderer3D._batch"/>).</summary>
         bool _batched;
 
-        public Pass(Renderer3D r, in RenderStyle style, in Matrix4x4 viewProj, Vector4 eye, int w, int h, uint units, Vector2 imageSize, Program3D baseProgram, Slots slots)
+        public Pass(Renderer3D r, in RenderStyle style, in Matrix4x4 viewProj, Vector4 eye, int w, int h, uint units, Vector2 imageSize, Slots slots)
         {
             _r = r;
             _style = style;
@@ -1921,7 +2112,6 @@ internal sealed unsafe partial class Renderer3D
             _h = h;
             _units = units;
             _imageSize = imageSize;
-            _base = baseProgram;
             _slots = slots;
             _run = ++r._run;
         }
@@ -2095,31 +2285,24 @@ internal sealed unsafe partial class Renderer3D
             var materialIndex = p.Material;
             material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
             changed = item.Materials != null && materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
-            var program = _base;
-            var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? _slots.With(changed.Shaders) : _slots;
-            cut = Shaders3D.CutOf(material, changed, scene, keyed);
-            if (cut > 0)
-                keyed = keyed.WithCut(true);
-            var skinVariant = skinned && p.Joints.Length > 0;
-            keyed = keyed.Variant(skinVariant, _slots.Shadows, _slots.ShadowGrid);
+            var keyed = KeyOf(scene, material, changed, skinned && p.Joints.Length > 0, _slots, out cut);
             if (p.TargetCount > 0)
             {
                 var morph = r.MorphProgram(keyed, r._mirrorScene);
-                if (morph.Error == null) return morph;
+                if (morph.Error == null)
+                    return morph;
             }
-            if (keyed != _slots)
+
+            // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
+            if (!ReferenceEquals(keyed, _lastSlots))
             {
-                // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
-                if (!ReferenceEquals(keyed, _lastSlots))
-                {
-                    _lastSlots = keyed;
-                    _lastProgram = r.Get(keyed, r._mirrorScene);
-                    if (_lastProgram.Error != null)
-                        _lastProgram = r.Get(Slots.Empty.Variant(skinVariant, _slots.Shadows, _slots.ShadowGrid), r._mirrorScene);
-                }
-                program = _lastProgram;
+                _lastSlots = keyed;
+                _lastProgram = r.Of(keyed, r._mirrorScene);
+                if (_lastProgram.Error != null)
+                    _lastProgram = r.Fallback(keyed);
             }
-            return program;
+
+            return _lastProgram;
         }
 
         Slots _lastSlots;
@@ -2170,14 +2353,19 @@ internal sealed unsafe partial class Renderer3D
                         if (r.AngleD3d && (level > 0 ? LodOf(gpu, node.Mesh, k, p).Counts[level - 1] : gpu.Counts[node.Mesh][k]) > AngleBatchMax)
                             continue;
                         var key = new BatchKey(scene, node.Mesh, k, level, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Clearcoat, changed.Anisotropy, changed.Image,
-                            program.U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
+                            (program.Ready ? program : program.Single ?? program).U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,
                             new Matrix4x4(f.M11, f.M12, f.M13, f.M14, f.M21, f.M22, f.M23, f.M24, f.M31, f.M32, f.M33, f.M34, 0, 0, 0, 0));
                         var g = r.GroupOf(key, ref groups, out var added);
                         if (added)
                         {
                             if (g == r._groups.Count)
+                            {
                                 r._groups.Add(new List<(int, int, int, Vector4)>());
+                                r._groupPrograms.Add(program);
+                            }
+
                             r._groups[g].Clear();
+                            r._groupPrograms[g] = program;
                         }
                         r._groups[g].Add((o, i, k, color));
                     }
@@ -2185,8 +2373,16 @@ internal sealed unsafe partial class Renderer3D
             }
             var copies = 0;
             for (var g = 0; g < groups; g++)
-                if (r._groups[g].Count >= 2)
+            {
+                if (r._groups[g].Count < 2)
+                    continue;
+                // The program for copies is not built yet: these are drawn one at a time until it is.
+                if (r.Soon(r._groupPrograms[g]))
                     copies += r._groups[g].Count;
+                else
+                    r._groups[g].Clear();
+            }
+
             if (copies == 0)
                 return false;
             if (r._instances.Length < copies * InstanceFloats)
@@ -2368,8 +2564,7 @@ internal sealed unsafe partial class Renderer3D
                     }
                     if (instanced && lead.Count == 0)
                         continue;
-                    if (!instanced && program.Single != null)
-                        program = program.Single;
+                    program = r.Use(program, instanced, p.HasOwnStreams && item.Batch == null);
                     if (_current != program)
                     {
                         Use(program);

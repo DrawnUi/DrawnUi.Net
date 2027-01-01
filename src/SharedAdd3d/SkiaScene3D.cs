@@ -32,6 +32,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
 
     sealed class Object3D
     {
+        public readonly Ready3D.Seen Seen = new();
         public string Name;
         public ModelEntry Model;
         public InstancedMesh3D Batch;
@@ -283,7 +284,6 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
             Super.Log($"[SkiaScene3D] model {name}: {error}");
             return;
         }
-        _target.HasFinish |= Finish3D.HasFinish(scene);
         var (lo, hi) = (scene.BoundsMin, scene.BoundsMax);
         var entry = new ModelEntry
         {
@@ -720,17 +720,21 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var (rw, rh) = Add3dSettings.Scaled(w, h);
         if (!_stale && _target.Image != null && _target.Context == gr && _target.Width == rw && _target.Height == rh)
         {
-            Renderer3D.Show(ctx.Context.Canvas, _target.Image, dest.Left, dest.Top, w, h);
+            Renderer3D.Show(this, ctx.Context.Canvas, _target.Image, ref _copy, false, dest.Left, dest.Top, w, h);
             return;
         }
         var image = Render(gr, rw, rh, ctx.Scale * rw / w);
         if (image != null)
-            Renderer3D.Show(ctx.Context.Canvas, image, dest.Left, dest.Top, w, h);
+            Renderer3D.Show(this, ctx.Context.Canvas, image, ref _copy, true, dest.Left, dest.Top, w, h);
         else if (_target.NoView)
         {
             _target.NoView = false;
             _target.Missing.AskAgain(this);
         }
+
+        // Another frame of it is needed.
+        if (_stale)
+            Surface3D.NextFrame(this);
     }
 
     SKImage Render(GRContext gr, int w, int h, float scale)
@@ -752,7 +756,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
                 Pose(o);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Morph = o.Player.Morph, Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
+            _items[count++] = new RenderItem { Seen = o.Seen, Morph = o.Player.Morph, Batch = o.Batch, Scene = o.Model.Scene, Pose = o.Pose, Before = blur ? o.Before : null, Hidden = o.Hidden, Materials = o.Materials, Field = FieldSpace(o), Mouse = o.Mouse, Key = k, Blob = Blobbed(o) };
         }
         scale = MathF.Max(scale, 0.1f);
         var viewProj = ViewProjection(w / scale, h / scale);
@@ -775,12 +779,10 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         if (pick != null || _picks.Busy)
             AfterPick(pick, w, h);
         _surface?.Drawn(gr, LabeledMaterials());
-        // A move blurred this frame: one more once it stops, so the still image is sharp.
-        if (KeepBefore(blur, viewProj))
-        {
+        // A move blurred this frame: one more once it stops, so the still image is sharp. Programs still being built: what
+        // is left out comes as soon as they are there.
+        if (KeepBefore(blur, viewProj) | _target.Ready.Waiting)
             _stale = true;
-            Update();
-        }
         // The items keep no objects alive past the frame.
         Array.Clear(_items, 0, count);
         return image;
@@ -807,19 +809,23 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     }
 
     bool _gpuReady, _queued;
+    SKImage _copy;
 
     bool IPrefetch3D.GpuReady => _gpuReady;
 
-    void IPrefetch3D.Prefetch(GRContext gr)
+    bool IPrefetch3D.Prefetch(GRContext gr)
     {
         int w = (int)MathF.Round(MeasuredSize.Pixels.Width), h = (int)MathF.Round(MeasuredSize.Pixels.Height);
         if ((_objects.Count > 0 || _particles != null) && !_gpuReady && w > 0 && h > 0 && !float.IsInfinity(MeasuredSize.Pixels.Width) && !float.IsInfinity(MeasuredSize.Pixels.Height))
         {
-            // Its programs start compiling first: the driver builds them side by side.
-            _surface?.Prepare(gr, _objects.SelectMany(o => o.Materials).Concat(_particles != null ? _particles.Materials : Array.Empty<MaterialOverride>()));
             var (rw, rh) = Add3dSettings.Scaled(w, h);
             Render(gr, rw, rh, RenderingScale * rw / w);
+            // Nothing of it is missing any more, or once again after the next frame.
+            _gpuReady = !_target.Ready.Waiting;
+            return !_gpuReady;
         }
+
+        return false;
     }
 
     /// <inheritdoc />
@@ -859,6 +865,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         _surface?.Follow(null);
         _loop?.Dispose();
         _loop = null;
+        _copy?.Dispose();
+        _copy = null;
         Renderer3D.Release(_target);
         base.OnDisposing();
     }

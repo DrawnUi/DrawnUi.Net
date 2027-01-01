@@ -419,6 +419,7 @@ public sealed record Particles3D
     /// </summary>
     internal sealed class Built
     {
+        public readonly Ready3D.Seen Seen = new();
         public readonly int Count;
         public readonly Color Color;
         public readonly ParticleKind Kind;

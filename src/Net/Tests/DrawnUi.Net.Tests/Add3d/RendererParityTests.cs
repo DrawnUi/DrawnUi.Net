@@ -23,7 +23,7 @@ public class RendererParityTests
         ["MaterialOverride.Anisotropy"] = "Of",
         ["Material3D.Clearcoat"] = "Of",
         ["Material3D.Anisotropy"] = "Of",
-        ["Material3D.Mask"] = "CutOf",
+        ["Material3D.Mask"] = "(KeyOf|CutOf)",
     };
 
     static string Source(string pattern, [CallerFilePath] string here = "")

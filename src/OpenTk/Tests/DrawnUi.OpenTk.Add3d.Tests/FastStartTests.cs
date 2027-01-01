@@ -1,0 +1,279 @@
+using System.Collections;
+using System.Numerics;
+using System.Reflection;
+using DrawnUi.Draw;
+using DrawnUi.OpenTk;
+using DrawnUi.Views;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+using SkiaSharp;
+using Xunit;
+
+namespace DrawnUi.Add3d;
+
+/// <summary>A driver busy building programs never holds a frame: what is new appears once it can be drawn, what is there stays.</summary>
+[Collection("Post GL")]
+public class FastStartTests
+{
+    const string Blue = "half4 main(float2 p) { return half4(0.0, 0.0, 1.0, 1.0); }";
+
+    const BindingFlags Any = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance;
+
+    sealed class Screen : IDisposable
+    {
+        readonly NativeWindow _window;
+        readonly CanvasHost _host;
+        public readonly Canvas Canvas;
+
+        public Screen(SkiaControl content)
+        {
+            Renderer3D.Busy ??= false;
+            GLFWProvider.CheckForMainThread = false;
+            _window = new NativeWindow(new NativeWindowSettings
+            {
+                StartVisible = false,
+                StartFocused = false,
+                ClientSize = new(200, 200),
+                API = ContextAPI.OpenGL,
+                APIVersion = new Version(3, 3),
+                Profile = ContextProfile.Core,
+            });
+            _window.MakeCurrent();
+            Super.Init();
+            Canvas = new Canvas
+            {
+                RenderingMode = RenderingModeType.Accelerated,
+                BackgroundColor = Colors.Black,
+                Content = content,
+            };
+            _host = new CanvasHost(Canvas);
+            _host.Initialize();
+            _host.Resize(200, 200);
+        }
+
+        /// <summary>One frame, whoever asked for it.</summary>
+        public void Frame() => _host.Render();
+
+        /// <summary>Frames as long as the canvas asks for them, as an app at rest gets them; how many it took.</summary>
+        public int UntilAtRest(int most = 400)
+        {
+            var n = 0;
+            while (n < most && Canvas.IsDirty)
+            {
+                _host.Render();
+                n++;
+                Thread.Sleep(5);
+            }
+
+            return n;
+        }
+
+        /// <summary>What the window shows at a point.</summary>
+        public SKColor At(int x, int y)
+        {
+            var surface = (SKSurface)typeof(CanvasHost).GetField("_surface", Any)!.GetValue(_host)!;
+            using var image = surface.Snapshot();
+            using var pixel = new SKBitmap(1, 1, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(pixel.Info, pixel.GetPixels(), pixel.RowBytes, x, y));
+            return pixel.GetPixel(0, 0);
+        }
+
+        /// <summary>The programs handed to the driver, twins counted apart.</summary>
+        public (int Copies, int Single) Programs()
+        {
+            var table = typeof(Renderer3D).GetField("Renderers", Any)!.GetValue(null)!;
+            object[] args = [Canvas.GetGRContext(), null];
+            if (!(bool)table.GetType().GetMethod("TryGetValue")!.Invoke(table, args)!)
+                return default;
+            var (copies, single) = (0, 0);
+            foreach (DictionaryEntry e in (IDictionary)typeof(Renderer3D).GetField("_programs", Any)!.GetValue(args[1])!)
+            {
+                static bool Started(object p) => p != null && (long)p.GetType().GetField("Started")!.GetValue(p)! != 0;
+                copies += Started(e.Value) ? 1 : 0;
+                single += Started(e.Value!.GetType().GetField("Single")!.GetValue(e.Value)) ? 1 : 0;
+            }
+
+            return (copies, single);
+        }
+
+        public void Dispose()
+        {
+            Renderer3D.Busy = null;
+            _host.Dispose();
+            _window.Dispose();
+        }
+    }
+
+    static SkiaModel3D Ball(Color color) => new(new Model3D().Part("ball", Mesh3D.Sphere(1), color))
+    {
+        HorizontalOptions = LayoutOptions.Fill,
+        VerticalOptions = LayoutOptions.Fill,
+        Look = Look.Flat,
+    };
+
+    static bool Red(SKColor c) => c.Red > 150 && c.Blue < 100;
+
+    static bool IsBlue(SKColor c) => c.Blue > 150 && c.Red < 100;
+
+    [Theory]
+    [InlineData(SkiaCacheType.None, true)]
+    [InlineData(SkiaCacheType.Image, true)]
+    [InlineData(SkiaCacheType.Image, false)]
+    [InlineData(SkiaCacheType.Operations, true)]
+    public void A_model_appears_on_a_page_at_rest_once_its_program_is_built(SkiaCacheType cache, bool busy)
+    {
+        Renderer3D.Busy = busy;
+        using var screen = new Screen(new SkiaLayer
+        {
+            UseCache = cache,
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            Children = new List<SkiaControl> { Ball(Colors.Red) },
+        });
+        for (var i = 0; i < 10; i++)
+        {
+            screen.Frame();
+            Assert.True(!busy || screen.Canvas.IsDirty, "the next frame is asked for");
+        }
+
+        Assert.Equal(!busy, Red(screen.At(100, 100)));
+        Renderer3D.Busy = false;
+
+        Assert.InRange(screen.UntilAtRest(), busy ? 1 : 0, 20);
+        Assert.True(Red(screen.At(100, 100)), $"the ball: {screen.At(100, 100)}");
+    }
+
+    [Theory]
+    [InlineData(SkiaCacheType.Image)]
+    [InlineData(SkiaCacheType.ImageComposite)]
+    [InlineData(SkiaCacheType.Operations)]
+    public void A_cached_parent_shows_each_change_of_the_model(SkiaCacheType cache)
+    {
+        var ball = Ball(Colors.Red);
+        using var screen = new Screen(new SkiaLayer
+        {
+            UseCache = cache,
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            Children = new List<SkiaControl> { ball },
+        });
+        screen.Frame();
+        screen.UntilAtRest();
+        foreach (var color in new[] { Colors.Blue, Colors.Red, Colors.Blue })
+        {
+            ball.SetMaterialColor("ball", color);
+            screen.Frame();
+            screen.UntilAtRest();
+            Assert.True(color == Colors.Blue ? IsBlue(screen.At(100, 100)) : Red(screen.At(100, 100)), $"{screen.At(100, 100)}");
+        }
+    }
+
+    [Fact]
+    public void A_model_on_screen_stays_while_its_new_look_is_built()
+    {
+        var ball = Ball(Colors.Red);
+        using var screen = new Screen(ball);
+        screen.Frame();
+        screen.UntilAtRest();
+        Assert.True(Red(screen.At(100, 100)));
+
+        Renderer3D.Busy = true;
+        ball.ColorShader = Blue;
+        for (var i = 0; i < 10; i++)
+        {
+            screen.Frame();
+            Assert.True(Red(screen.At(100, 100)), $"frame {i}: {screen.At(100, 100)}");
+        }
+
+        Renderer3D.Busy = false;
+        screen.UntilAtRest();
+        Assert.True(IsBlue(screen.At(100, 100)), $"the new look: {screen.At(100, 100)}");
+    }
+
+    [Fact]
+    public void A_model_on_screen_stays_while_an_effect_is_built()
+    {
+        var ball = Ball(Colors.Red);
+        using var screen = new Screen(ball);
+        screen.Frame();
+        screen.UntilAtRest();
+
+        Renderer3D.Busy = true;
+        ball.Bloom = new Bloom(1);
+        for (var i = 0; i < 5; i++)
+        {
+            screen.Frame();
+            Assert.True(Red(screen.At(100, 100)), $"frame {i}: {screen.At(100, 100)}");
+        }
+
+        Renderer3D.Busy = false;
+        Assert.InRange(screen.UntilAtRest(), 1, 20);
+        Assert.True(screen.At(100, 100).Red > 150);
+    }
+
+    [Fact]
+    public void A_new_object_appears_when_it_can_be_drawn_and_the_others_stay()
+    {
+        var scene = new SkiaScene3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill, Look = Look.Flat, Tilt = 0 };
+        scene.Model("red", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.Red));
+        scene.Model("other", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.White));
+        scene.Add("a", "red", 50, 130, 60);
+        using var screen = new Screen(scene);
+        screen.Frame();
+        screen.UntilAtRest();
+        bool Lit(int x) => screen.At(x, 100) is var c && c.Red + c.Green + c.Blue > 150;
+        Assert.True(Lit(50));
+
+        Renderer3D.Busy = true;
+        scene.Add("b", "other", 150, 130, 60);
+        scene.SetMaterialColorShader("b", "ball", Blue);
+        for (var i = 0; i < 5; i++)
+        {
+            screen.Frame();
+            Assert.True(Lit(50), "the first one stays");
+            Assert.False(Lit(150));
+        }
+
+        Renderer3D.Busy = false;
+        Assert.InRange(screen.UntilAtRest(), 1, 20);
+        Assert.True(Lit(50));
+        Assert.True(Lit(150), "the new one came");
+    }
+
+    [Fact]
+    public void Only_programs_that_draw_are_built()
+    {
+        using (var screen = new Screen(Ball(Colors.Red)))
+        {
+            Renderer3D.Busy = false;
+            screen.Frame();
+            screen.UntilAtRest();
+            Assert.Equal((0, 1), screen.Programs());
+        }
+
+        var crowd = new SkiaScene3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill, Look = Look.Flat };
+        crowd.Model("red", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.Red));
+        for (var i = 0; i < 4; i++)
+            crowd.Add("m" + i, "red", 30 + i * 40, 100, 30);
+        using (var screen = new Screen(crowd))
+        {
+            Renderer3D.Busy = false;
+            screen.Frame();
+            screen.UntilAtRest();
+            Assert.Equal((1, 0), screen.Programs());
+        }
+    }
+
+    [Fact]
+    public void A_refused_shader_is_told_and_the_model_draws_without_it()
+    {
+        Renderer3D.Busy = false;
+        var ball = Ball(Colors.Red);
+        ball.ColorShader = "half4 main(float2 p) { return nonsense; }";
+        using var screen = new Screen(ball);
+        screen.Frame();
+        Assert.InRange(screen.UntilAtRest(), 0, 200);
+        Assert.NotNull(ball.ShaderError);
+        Assert.True(Red(screen.At(100, 100)), $"{screen.At(100, 100)}");
+    }
+}

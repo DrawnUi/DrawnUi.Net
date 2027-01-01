@@ -164,14 +164,12 @@ internal sealed class Surface3D
             Error = string.Join("\n", lines.Distinct());
     }
 
-    /// <summary>Starts the programs this control needs on the context, ahead of its first frame (<see cref="Prefetch3D"/>).</summary>
-    public void Prepare(GRContext gr, IEnumerable<MaterialOverride> materials)
+    /// <summary>From inside the control's paint: paints it again in the next frame, and the parents' pictures of it with it.</summary>
+    public static void NextFrame(SkiaControl control) => control.Superview?.PostponeExecutionAfterDraw(() =>
     {
-        Renderer3D.PrepareSlots(gr, Shaders.Slots);
-        foreach (var m in materials)
-            if (m.Shaders != null && !m.Shaders.IsEmpty)
-                Renderer3D.PrepareSlots(gr, Shaders.Slots.With(m.Shaders));
-    }
+        control.Update();
+        control.Superview?.RequestNextFrame();
+    });
 
     /// <summary>A material's slots with one changed.</summary>
     public static void SetMaterialSlot(ref MaterialOverride m, Slot slot, string sksl) =>

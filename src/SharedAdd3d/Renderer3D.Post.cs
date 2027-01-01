@@ -119,7 +119,7 @@ internal sealed unsafe partial class Renderer3D
             return null;
         if (_envPrefilter == 0)
         {
-            _envPrefilter = Link(PostVs, EnvPrefilterFs, out var v, out var f);
+            _envPrefilter = PassProgram(PostVs, EnvPrefilterFs, out var v, out var f);
             int ok;
             Gl.glGetProgramiv(_envPrefilter, LINK_STATUS, &ok);
             if (ok == 0)
@@ -200,7 +200,7 @@ internal sealed unsafe partial class Renderer3D
     {
         if (_envBack == 0)
         {
-            _envBack = Link(PostVs, EnvBackgroundFs, out var v, out var f);
+            _envBack = PassProgram(PostVs, EnvBackgroundFs, out var v, out var f);
             int ok;
             Gl.glGetProgramiv(_envBack, LINK_STATUS, &ok);
             if (ok == 0)
@@ -421,43 +421,103 @@ internal sealed unsafe partial class Renderer3D
         (_lastShaftsOn, _lastShafts, _lastShaftsColor) = (Location(program, "u_shafts_on"), Location(program, "u_shafts"), Location(program, "u_shafts_color"));
     }
 
-    void PostPrograms()
+    /// <summary>The programs of these passes are there, or can be built at once; starts those that are missing.</summary>
+    bool PostSoon(bool bloom, bool motion, bool occlusion, bool shafts)
     {
-        if (_postLast != 0)
-            return;
+        var all = _postLast != 0 || PassSoon(PostVs, PostLastFs);
+        if (bloom && _postDown == 0)
+            all &= PassSoon(PostVs, PostDownFs) & PassSoon(PostVs, PostUpFs);
+        if (motion && _postTiles == 0)
+            all &= PassSoon(PostVs, PostTilesFs) & PassSoon(PostVs, PostNearFs) & PassSoon(PostVs, PostBlurFs);
+        if (occlusion && _postAo == 0)
+            all &= PassSoon(PostVs, PostAoFs) & PassSoon(PostVs, PostAoBlurFs);
+        if (shafts && _postShafts == 0)
+            all &= PassSoon(PostVs, PostShaftsFs);
+        return all;
+    }
+
+    bool PostSoon(in RenderStyle style)
+    {
+        var all = PostSoon(style.Bloom != null, style.MotionBlur != null, style.AmbientOcclusion != null, style.LightShafts != null);
+        if (style.DepthOfField.HasValue)
+        {
+            if (_gather == null)
+                all &= PassSoon(PostVs, PostDofFs);
+            if (_focused == null && style.PostChain == null)
+                all &= PassSoon(PostVs, PostChainFs);
+        }
+
+        if (style.PostChain is { } chain)
+            for (var i = 0; i < chain.Passes.Length; i++)
+            {
+                var (source, intermediate) = (chain.Passes[i].Shader, i < chain.Slots.Length);
+                var built = false;
+                foreach (var stage in _postStages)
+                    built |= stage.Intermediate == intermediate && stage.Source == source;
+                if (!built)
+                    all &= PassSoon(PostVs, PostFragment(source, intermediate, new List<Decl>()));
+            }
+
+        return all;
+    }
+
+    /// <summary>The programs of these passes, each made the first time a frame has it.</summary>
+    void PostPrograms(bool bloom, bool motion, bool occlusion, bool shafts)
+    {
         uint Make(string fs)
         {
-            var id = Link(PostVs, fs, out var v, out var f);
+            var id = PassProgram(PostVs, fs, out var v, out var f);
             int ok;
             Gl.glGetProgramiv(id, LINK_STATUS, &ok);
             if (ok == 0)
                 Super.Log($"[SkiaModel3D] post shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
             return id;
         }
-        _postDown = Make(PostDownFs);
-        _postUp = Make(PostUpFs);
-        _postLast = Make(PostLastFs);
-        _postTiles = Make(PostTilesFs);
-        _postNear = Make(PostNearFs);
-        _postBlur = Make(PostBlurFs);
-        _postAo = Make(PostAoFs);
-        _postAoBlur = Make(PostAoBlurFs);
-        _postShafts = Make(PostShaftsFs);
-        (_shaftsDepth, _shaftsBa, _shaftsSun, _shaftsDisc, _shaftsAspect, _shaftsLength, _shaftsPass, _shaftsSrc) = (Location(_postShafts, "u_depth"),
-            Location(_postShafts, "u_ba"), Location(_postShafts, "u_sun"), Location(_postShafts, "u_disc"), Location(_postShafts, "u_aspect"),
-            Location(_postShafts, "u_length"), Location(_postShafts, "u_pass"), Location(_postShafts, "u_src"));
-        (_aoDepth, _aoInverse, _aoRadius, _aoIntensity, _aoBa) = (Location(_postAo, "u_depth"), Location(_postAo, "u_inverse"),
-            Location(_postAo, "u_radius"), Location(_postAo, "u_intensity"), Location(_postAo, "u_ba"));
-        (_aoBlurSrc, _aoBlurApart, _aoBlurDir) = (Location(_postAoBlur, "u_ao"), Location(_postAoBlur, "u_apart"), Location(_postAoBlur, "u_dir"));
-        (_tilesVelocity, _tilesScale, _tilesSize, _tilesTile, _tilesStep, _tilesMax) = (Location(_postTiles, "u_velocity"), Location(_postTiles, "u_scale"),
-            Location(_postTiles, "u_size"), Location(_postTiles, "u_tile"), Location(_postTiles, "u_step"), Location(_postTiles, "u_max"));
-        _nearTiles = Location(_postNear, "u_tiles");
-        (_blurScene, _blurVelocity, _blurNear, _blurShutter, _blurSamples, _blurSize) = (Location(_postBlur, "u_scene"), Location(_postBlur, "u_velocity"),
-            Location(_postBlur, "u_near"), Location(_postBlur, "u_shutter"), Location(_postBlur, "u_samples"), Location(_postBlur, "u_size"));
-        (_downSrc, _downTexel, _downThreshold) = (Location(_postDown, "u_src"), Location(_postDown, "u_texel"), Location(_postDown, "u_threshold"));
-        (_upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain) = (Location(_postUp, "u_small"), Location(_postUp, "u_texel"),
-            Location(_postUp, "u_small_gain"), Location(_postUp, "u_level"), Location(_postUp, "u_level_gain"));
-        SelectPost(_postLast);
+
+        if (_postLast == 0)
+        {
+            _postLast = Make(PostLastFs);
+            SelectPost(_postLast);
+        }
+
+        if (bloom && _postDown == 0)
+        {
+            _postDown = Make(PostDownFs);
+            _postUp = Make(PostUpFs);
+            (_downSrc, _downTexel, _downThreshold) = (Location(_postDown, "u_src"), Location(_postDown, "u_texel"), Location(_postDown, "u_threshold"));
+            (_upSmall, _upTexel, _upSmallGain, _upLevel, _upLevelGain) = (Location(_postUp, "u_small"), Location(_postUp, "u_texel"),
+                Location(_postUp, "u_small_gain"), Location(_postUp, "u_level"), Location(_postUp, "u_level_gain"));
+        }
+
+        if (motion && _postTiles == 0)
+        {
+            _postTiles = Make(PostTilesFs);
+            _postNear = Make(PostNearFs);
+            _postBlur = Make(PostBlurFs);
+            (_tilesVelocity, _tilesScale, _tilesSize, _tilesTile, _tilesStep, _tilesMax) = (Location(_postTiles, "u_velocity"), Location(_postTiles, "u_scale"),
+                Location(_postTiles, "u_size"), Location(_postTiles, "u_tile"), Location(_postTiles, "u_step"), Location(_postTiles, "u_max"));
+            _nearTiles = Location(_postNear, "u_tiles");
+            (_blurScene, _blurVelocity, _blurNear, _blurShutter, _blurSamples, _blurSize) = (Location(_postBlur, "u_scene"), Location(_postBlur, "u_velocity"),
+                Location(_postBlur, "u_near"), Location(_postBlur, "u_shutter"), Location(_postBlur, "u_samples"), Location(_postBlur, "u_size"));
+        }
+
+        if (occlusion && _postAo == 0)
+        {
+            _postAo = Make(PostAoFs);
+            _postAoBlur = Make(PostAoBlurFs);
+            (_aoDepth, _aoInverse, _aoRadius, _aoIntensity, _aoBa) = (Location(_postAo, "u_depth"), Location(_postAo, "u_inverse"),
+                Location(_postAo, "u_radius"), Location(_postAo, "u_intensity"), Location(_postAo, "u_ba"));
+            (_aoBlurSrc, _aoBlurApart, _aoBlurDir) = (Location(_postAoBlur, "u_ao"), Location(_postAoBlur, "u_apart"), Location(_postAoBlur, "u_dir"));
+        }
+
+        if (shafts && _postShafts == 0)
+        {
+            _postShafts = Make(PostShaftsFs);
+            (_shaftsDepth, _shaftsBa, _shaftsSun, _shaftsDisc, _shaftsAspect, _shaftsLength, _shaftsPass, _shaftsSrc) = (Location(_postShafts, "u_depth"),
+                Location(_postShafts, "u_ba"), Location(_postShafts, "u_sun"), Location(_postShafts, "u_disc"), Location(_postShafts, "u_aspect"),
+                Location(_postShafts, "u_length"), Location(_postShafts, "u_pass"), Location(_postShafts, "u_src"));
+        }
+
         uint vao;
         if (_postVao == 0)
         {
@@ -474,7 +534,7 @@ internal sealed unsafe partial class Renderer3D
     /// </summary>
     void PostPasses(Post3D p, PostChain3D chain, DepthOfField? lens, ShaderInputs shaders, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, Shafts? shafts, ToneMapping tone, float exposure, uint output, bool aa)
     {
-        PostPrograms();
+        PostPrograms(glowAsked != null, blur != null, ao != null, shafts != null);
         var bloom = glowAsked ?? default;
         var n = glowAsked != null ? p.Down.Length : 0;
         var radius = Math.Clamp(bloom.Radius, 0, 1);

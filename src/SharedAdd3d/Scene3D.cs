@@ -263,6 +263,15 @@ internal sealed partial class Scene3D
         return scene;
     }
 
+    /// <summary>The kinds of surfaces drawn, each once: the material, moved by joints, with animated shapes. Each kind takes one program.</summary>
+    internal (int Material, bool Skinned, Primitive3D Surface)[] Looks => _looks ??= Nodes
+        .Where(n => n.Mesh >= 0 && n.Mesh < Meshes.Length)
+        .SelectMany(n => Meshes[n.Mesh].Select(p => (p.Material, Skinned: n.Skin >= 0 && n.Skin < Skins.Length && p.Joints.Length > 0, Surface: p)))
+        .DistinctBy(l => (l.Material, l.Skinned, l.Surface.TargetCount > 0, l.Surface.HasOwnStreams))
+        .ToArray();
+
+    (int, bool, Primitive3D)[] _looks;
+
     /// <summary>Order, joint count and rest bounds, after the parts are in.</summary>
     void Finish()
     {

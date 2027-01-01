@@ -921,6 +921,10 @@ internal struct RenderItem
     public int Key;
     /// <summary>A blob shadow under it (<see cref="Blobs3D"/>) in place of drawing into the shadow maps.</summary>
     public bool Blob;
+#if !WORLD3D_STANDALONE
+    /// <summary>The object's own mark, the same one frame after frame (<see cref="Ready3D"/>).</summary>
+    public Ready3D.Seen Seen;
+#endif
 }
 
 /// <summary>
@@ -1352,8 +1356,10 @@ internal sealed class RenderTarget
     /// <summary>The last frame was skipped, the canvas had no platform view (or no GPU device yet): the control asks for another one.</summary>
     public bool NoView;
     public readonly MissingView3D Missing = new();
-    /// <summary>The control has a clear coat or a brushed finish: its program is started with the others.</summary>
-    public bool HasFinish;
+#if !WORLD3D_STANDALONE
+    /// <summary>Programs still being built: what this control leaves out meanwhile.</summary>
+    public readonly Ready3D Ready = new();
+#endif
     /// <summary>The control's type, for log lines.</summary>
     public readonly string Owner;
 

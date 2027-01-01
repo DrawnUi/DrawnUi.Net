@@ -48,7 +48,7 @@ internal sealed unsafe partial class Renderer3D
         {
             fs = PostFragment(source, intermediate, p.Decls);
         }
-        p.Id = Link(PostVs, fs, out p.Vs, out p.Fs);
+        p.Id = PassProgram(PostVs, fs, out p.Vs, out p.Fs);
         Finish(p);
         Gl.glDeleteShader(p.Vs);
         Gl.glDeleteShader(p.Fs);

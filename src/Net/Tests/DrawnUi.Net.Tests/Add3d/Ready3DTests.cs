@@ -1,0 +1,66 @@
+using System.Numerics;
+using Xunit;
+
+namespace DrawnUi.Add3d;
+
+/// <summary>Which programs a frame asks for on Vulkan and Metal, and what stays on screen while one is built.</summary>
+public class Ready3DTests
+{
+    static Scene3D Scene(Material3D material) => Scene3D.Assemble(
+        [new Node3D { Name = "n", Mesh = 0, Skin = -1 }],
+        [[new Primitive3D { Material = 0, Positions = new Vector3[3], Normals = new Vector3[3], Uvs = new Vector2[3], Joints = [], Weights = [], Indices = [0, 1, 2] }]],
+        [material]);
+
+    static RenderItem Item(Scene3D scene) => new() { Scene = scene, Seen = new Ready3D.Seen(), Hidden = new bool[1] };
+
+    static List<Slots> Asked(Material3D material, RenderStyle style, bool shadowed)
+    {
+        var asked = new List<Slots>();
+        new Ready3D().Surfaces([Item(Scene(material)), Item(Scene(material))], 2, style, Slots.Empty, shadowed, s =>
+        {
+            asked.Add(s);
+            return true;
+        });
+        return asked.Distinct().ToList();
+    }
+
+    [Fact]
+    public void Only_the_programs_a_surface_is_drawn_with_are_asked_for()
+    {
+        Assert.Equal([Slots.Empty], Asked(new Material3D(), default, true));
+        var coated = new Material3D { Clearcoat = new Vector2(1, .1f) };
+        Assert.Equal([Slots.Empty.WithFinish()], Asked(coated, default, false));
+        // the shadow map draws it without its coat
+        Assert.Equal([Slots.Empty.WithFinish(), Slots.Empty], Asked(coated, default, true));
+        var glass = new Material3D { Transmission = new Vector3(.9f, 1.5f, .1f) };
+        Assert.Equal([Slots.Empty.WithFinish(glass: true)], Asked(glass, default, true));
+        // the outline shows it as a usual surface
+        Assert.Equal([Slots.Empty.WithFinish(glass: true), Slots.Empty], Asked(glass, new RenderStyle { Outline = 1 }, false));
+    }
+
+    [Fact]
+    public void A_new_object_waits_and_one_on_screen_stays()
+    {
+        var ready = new Ready3D();
+        RenderItem first = Item(Scene(new Material3D())), second = Item(Scene(new Material3D { Clearcoat = new Vector2(1, .1f) }));
+        bool Frame(bool built, params RenderItem[] items)
+        {
+            ready.Begin();
+            ready.Surfaces(items, items.Length, default, Slots.Empty, false, s => built || s.Equals(Slots.Empty));
+            return ready.End(items, items.Length);
+        }
+
+        Assert.True(Frame(false, first));
+        Assert.False(ready.Waiting);
+        // the new one is left out, the rest is drawn
+        RenderItem[] both = [first, second];
+        Assert.True(Frame(false, both));
+        Assert.True(ready.Waiting && both[1].Hidden[0] && !both[0].Hidden[0]);
+        both = [first, second];
+        Assert.True(Frame(true, both));
+        Assert.True(!ready.Waiting && !both[1].Hidden[0]);
+        // on screen already: the last picture stays until its program is there
+        Assert.False(Frame(false, first, second));
+        Assert.True(ready.Waiting);
+    }
+}

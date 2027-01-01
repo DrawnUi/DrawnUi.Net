@@ -99,8 +99,8 @@ public class PrepareShadersTests
             return ball;
         });
 
-        // The model's own program and the plain one.
-        Assert.Equal(2, prepared.Count);
+        // The model's own program, nothing it does not draw with.
+        Assert.Single(prepared);
         Assert.Empty(added);
     }
 }

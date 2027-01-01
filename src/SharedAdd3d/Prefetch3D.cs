@@ -11,8 +11,9 @@ internal interface IPrefetch3D
     /// <summary>True once it rendered (ahead or on screen): nothing left to warm.</summary>
     bool GpuReady { get; }
 
-    /// <summary>Renders once off screen at its measured size: uploads its model and images, makes its target.</summary>
-    void Prefetch(GRContext gr);
+    /// <summary>Renders once off screen at its measured size: starts its programs, uploads its model and images, makes its
+    /// target. True = its programs are still being built: again after another frame.</summary>
+    bool Prefetch(GRContext gr);
 }
 
 /// <summary>
@@ -56,10 +57,6 @@ internal static class Prefetch3D
         // measurements.
         if (gr == null || gr.Backend != GRBackend.OpenGL && gr.Backend != GRBackend.Vulkan)
             return;
-        // The 3D program compiles in the GPU driver while the next frames go on (its status is read at the first draw):
-        // nothing is rendered ahead in the frame that starts it, which would wait for the compile.
-        if (Renderer3D.StartProgram(gr))
-            return;
         var screen = (float)(canvas.Height * canvas.RenderingScale);
         if (screen <= 0)
             return;
@@ -82,7 +79,10 @@ internal static class Prefetch3D
                 }
             }
         }
-        (pick as IPrefetch3D)?.Prefetch(gr);
+        // Asked again last, after the others that wait.
+        if ((pick as IPrefetch3D)?.Prefetch(gr) == true)
+            lock (waiting.Controls)
+                waiting.Controls.Insert(0, new WeakReference<SkiaControl>(pick));
     }
 
     /// <summary>

@@ -26,7 +26,8 @@ public sealed unsafe partial class World3DGl
     static extern uint dui_world_occlusion_v1(ulong id, float radius, float intensity);
 
     /// <summary>Turns ambient occlusion on, null for off. Set it in Build, before the shaders warm up, and switch it
-    /// at run time with DisabledFeatures. Drawn on computers and in the browser; phones and tablets draw the world without it.</summary>
+    /// at run time with DisabledFeatures. To switch it on while the world is drawn without a frame waiting for its shaders, see
+    /// <see cref="PrepareState"/>. On every platform.</summary>
     public void SetAmbientOcclusion(AmbientOcclusion3D? settings)
     {
         Check();

@@ -223,6 +223,10 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>It reads vertex colors and the maps' own texture coordinates in place of the instance rows (<see cref="Slots.OwnStreams"/>).</summary>
         public bool OwnStreams;
         public Task Built;
+        /// <summary>The app's antialias level when it was built: its pipelines for it, and for one sample, are made with it.</summary>
+        public int Samples;
+        /// <summary>Its pipelines for other samples and targets, made on threads of their own (<see cref="Soon(Program, int)"/>).</summary>
+        public readonly Dictionary<int, Task> Scenes = new();
         /// <summary>Its pipelines kept between launches, a file of its own (<see cref="OpenArchive"/>); null = none.</summary>
         public IMTLBinaryArchive Archive;
         public NSUrl ArchiveUrl;
@@ -413,7 +417,6 @@ internal sealed unsafe class MetalRenderer3D
     readonly Dictionary<Slots, Program> _mirrorPrograms = new();
     /// <summary>The shadow floor's programs by taps per side (<see cref="Slots.ShadowGrid"/>); [0] = the default filter.</summary>
     readonly Program[] _grounds = new Program[5];
-    Program _ground => _grounds[0];
     /// <summary>Blob shadows' program (Blobs3D): drawn as the floor.</summary>
     Program _blob;
     readonly List<FrameBuffer> _frames = new();
@@ -432,7 +435,7 @@ internal sealed unsafe class MetalRenderer3D
     int _blendedFrom;
     bool _glassDrawn;
     /// <summary>Bloom's and motion blur's programs (down, up, last, tiles, near, gather), and the environment behind the scene.</summary>
-    Program[] _post;
+    readonly Program[] _post = new Program[6];
     /// <summary>Ambient occlusion's programs (shade, blur), built the first time a control asks for it.</summary>
     Program[] _ao;
     Program _shafts;
@@ -443,8 +446,6 @@ internal sealed unsafe class MetalRenderer3D
     Program _envBack;
     /// <summary>The passes after the scene did not build on this device: bloom and motion blur stay off.</summary>
     bool _noPost;
-    /// <summary>Bloom built ahead (<see cref="ShaderSet.Bloom"/>): its passes and the scene's half-float pipelines.</summary>
-    Task _bloom;
     readonly List<PostDraw> _postDraws = new();
     /// <summary>The panoramas on the device by their id: their levels with mipmaps and their rough bands.</summary>
     readonly Dictionary<long, (IMTLTexture Levels, IMTLTexture Rough)> _envs = new();
@@ -490,71 +491,71 @@ internal sealed unsafe class MetalRenderer3D
             return renderer.DrawOn(device, queue, gr, target, items, count, style, viewProj, w, h);
     }
 
-    /// <summary>Starts building the program of these slots on its own thread; true when it started just now.</summary>
-    public static bool PrepareSlots(GRContext gr, Slots slots)
+    /// <summary>The renderer of the canvas's device, made and set up before its first 3D control draws; null while the canvas has no device.</summary>
+    static MetalRenderer3D Of(DrawnView canvas, GRContext gr)
     {
-        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+        if (!PlatformCanvas.TryMetal(canvas, out var device, out var queue))
+            return null;
+        MetalRenderer3D renderer;
+        lock (Renderers)
+            if (!Renderers.TryGetValue(device.Handle, out renderer))
+                Renderers[device.Handle] = renderer = new MetalRenderer3D();
+        ByContext.AddOrUpdate(gr, renderer);
+        lock (renderer._gate)
+            if (device.Handle != renderer._device && !renderer._failed)
+                try
+                {
+                    renderer.Init(device, queue);
+                }
+                catch (Exception e)
+                {
+                    renderer._failed = true;
+                    Super.Log($"[SkiaModel3D] Metal: {e.Message}");
+                }
+
+        return renderer;
+    }
+
+    /// <summary>
+    /// The program of these slots is built, or why it is not (<paramref name="error"/>); false = not done yet. Starts it
+    /// on a thread of its own the first time, never waits.
+    /// </summary>
+    public static bool SlotsSoon(DrawnView canvas, GRContext gr, Slots slots, out string error)
+    {
+        error = null;
+        if (Of(canvas, gr) is not { } r)
             return false;
         lock (r._gate)
         {
-            if (r._mtl == null || r._failed || r._programs.ContainsKey(slots))
+            if (r._failed)
+                return true;
+            var p = r.Start(slots);
+            if (!p.Built.IsCompleted)
                 return false;
-            r.Start(slots);
+            error = p.Error;
             return true;
         }
     }
 
     /// <summary>
-    /// Bloom ready before its first frame (<see cref="ShaderSet.Bloom"/>): its passes and the half-float pipelines of the
-    /// plain program and the shadow floor at the app's antialias level, built on a thread; true when it started just now.
+    /// Bloom can be drawn without building anything (<see cref="ShaderSet.Bloom"/>): its passes, and the half-float
+    /// pipelines of the programs there are so far at the app's antialias level. False = not done yet; never waits.
     /// </summary>
-    public static bool PrepareBloom(GRContext gr)
+    public static bool BloomSoon(DrawnView canvas, GRContext gr)
     {
-        if (gr == null || !ByContext.TryGetValue(gr, out var r))
+        if (Of(canvas, gr) is not { } r)
             return false;
         lock (r._gate)
         {
-            if (r._mtl == null || r._failed || r._noPost || r._bloom != null)
-                return false;
-            var post = r.StartPost();
-            var (plain, ground) = (r.Start(Slots.Empty), r._ground);
+            if (r._failed || r._noPost)
+                return true;
+            var all = r.PostSoon(true, false);
             var asked = Add3dSettings.Samples(null);
-            var samples = r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), Add3dSettings.HdrSamples < asked);
-            r._bloom = Task.Run(() =>
-            {
-                Task.WaitAll(post.Select(p => p.Built).Append(plain.Built).Append(ground.Built).ToArray());
-                if (plain.Error != null || ground.Error != null)
-                    return;
-                foreach (var s in samples > 1 ? new[] { 1, samples } : new[] { 1 })
-                {
-                    r.Pipeline(plain, 0, s, false, 1);
-                    r.Pipeline(plain, 0, s, true, 1);
-                    r.Pipeline(ground, 2, s, true, 1);
-                }
-                SaveArchive(plain);
-                SaveArchive(ground);
-            });
-            return true;
+            (r._askSamples, r._askTarget) = (r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), Add3dSettings.HdrSamples < asked), 1);
+            foreach (var p in r._programs.Values)
+                all &= r.Soon(p, 0);
+            return all;
         }
-    }
-
-    /// <summary>Waits for <see cref="PrepareBloom"/>'s thread.</summary>
-    public static void BuildBloom(GRContext gr)
-    {
-        Task bloom = null;
-        if (gr != null && ByContext.TryGetValue(gr, out var r))
-            lock (r._gate)
-                bloom = r._bloom;
-        bloom?.Wait();
-    }
-
-    /// <summary>Builds the program of these slots now (waits for its thread); why it failed, null when it built.</summary>
-    public static string BuildSlots(GRContext gr, Slots slots)
-    {
-        if (gr == null || !ByContext.TryGetValue(gr, out var r))
-            return null;
-        lock (r._gate)
-            return r._mtl == null || r._failed ? null : r.Get(slots).Error;
     }
 
     /// <summary>Why the program of these slots did not build; null when it did or is not finished.</summary>
@@ -575,18 +576,20 @@ internal sealed unsafe class MetalRenderer3D
         {
             if (device.Handle != _device)
                 Init(device, queue);
-            if (Get(Slots.Empty).Error != null || Ready(_ground).Error != null)
-            {
-                _failed = true;
-                return null;
-            }
+            var ready = target.Ready;
+            if (target.Context != gr || target.Image == null)
+                ready.Forget();
+            ready.Begin();
             // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it
             // make the control's image; with motion blur a velocity image is drawn with the scene.
             var s = style;
             // Ambient occlusion: the depth as a second target, shaded and blurred at half size.
             var readDepth = s.PostChain != null || s.DepthOfField.HasValue;
             var hdr = (s.WantsPost || readDepth) && !_noPost;
-            if (hdr && PostPrograms() == null)
+            // The passes after the scene are not built yet: this frame is not drawn, and the surfaces are asked for as
+            // if they will be.
+            var late = hdr && !PostSoon(s);
+            if (hdr && !late && PostPrograms(s.Bloom != null, s.MotionBlur != null) == null)
             {
                 // ponytail: a pass that did not build turns bloom off on this device; its error is in the log.
                 _noPost = true;
@@ -599,12 +602,33 @@ internal sealed unsafe class MetalRenderer3D
                 s.Samples = Math.Min(s.Samples, Add3dSettings.HdrSamples);
             s.Hdr = hdr;
             s.Velocity = hdr && s.MotionBlur != null;
-            var ao = hdr && s.AmbientOcclusion != null && AoPrograms() != null;
-            var shafts = hdr && s.LightShafts != null && ShaftsProgram() != null;
+            var ao = hdr && s.AmbientOcclusion != null && (late || AoPrograms() != null);
+            var shafts = hdr && s.LightShafts != null && (late || ShaftsProgram() != null);
             s.SecondOut = RenderStyle.Second(s.Velocity, ao || shafts || (hdr && readDepth));
-            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, Finish3D.HasGlass(items, count), down,
+            var glass = Finish3D.HasGlass(items, count);
+            (_askSamples, _askTarget) = (SamplesOf(s.Samples, glass, down), TargetOf(hdr, s.Velocity, ao || shafts || readDepth));
+            var slots = Key(s, out var casting, out var grid);
+            if (late | !PassesSoon(s, casting, grid))
+                ready.FrameLate();
+            _broken = false;
+            ready.Surfaces(items, count, s, slots, casting > 0, _soon ??= Soon);
+            if (_broken)
+            {
+                _failed = true;
+                return null;
+            }
+
+            if (!ready.End(items, count))
+            {
+                if (s.Pick != null)
+                    Renderer3D.Picks.Taken = false;
+                return ready.HasPicture ? target.Image : null;
+            }
+
+            var t = EnsureTarget(gr, target, w, h, s.Samples, hdr, s.Velocity, ao, shafts, glass, down,
                 hdr ? s.PostChain : null, hdr && s.DepthOfField.HasValue);
-            Render(queue, t, target, items, count, s, viewProj, w, h);
+            Render(queue, t, target, items, count, s, slots, casting, grid, viewProj, w, h);
+            ready.HasPicture = true;
             return target.Image;
         }
         catch (Exception e)
@@ -633,12 +657,11 @@ internal sealed unsafe class MetalRenderer3D
         Array.Clear(_grounds);
         _frames.Clear();
         _envs.Clear();
-        _post = null;
+        Array.Clear(_post);
         _postStages.Clear();
         _gather = _focused = null;
         _ao = null;
         _shafts = null;
-        _bloom = null;
         _envBack = null;
         _noPost = false;
 
@@ -712,13 +735,8 @@ internal sealed unsafe class MetalRenderer3D
             SAddressMode = MTLSamplerAddressMode.ClampToEdge, TAddressMode = MTLSamplerAddressMode.ClampToEdge,
         });
 
-        // The plain program and the shadow floor's, built on their own threads while the rest is made.
-        Start(Slots.Empty);
-        // the floor with the default filter, and with 4 and 9 samples: built ahead, so switching never waits
-        GroundOf(0);
-        GroundOf(Grid(2));
-        GroundOf(Grid(3));
-        _blob = Build(Programs3D.BlobVs, Programs3D.BlobFs, false, 1);
+        // Programs are built on their own threads when something first needs them (Soon), none ahead.
+        _blob = null;
         _white = UploadTexture(new Image3D(1, 1, [255, 255, 255, 255]), null);
         // A 1 x 1 depth map at the far plane, read where no shadow map is: everything lit.
         _blankDepth = DepthMap(1);
@@ -839,14 +857,98 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The shadow floor with this filter (taps per side as <see cref="Grid"/> gives), started on its own thread the first time.</summary>
     Program GroundOf(int grid) => _grounds[grid] ??= Build(Programs3D.GroundVs, Programs3D.GroundFsOf(grid), false, 1);
 
-    /// <summary>Starts the 4- and 9-sample programs of these slots next to the one drawn, so switching between them never waits for a compile.</summary>
-    void Ahead(Slots slots, bool mirror)
+    /// <summary>The program drawing a surface whose own one did not build.</summary>
+    static Slots Fallback(Slots keyed) => Slots.Empty.Variant(keyed.Skinned, keyed.Shadows, keyed.ShadowGrid);
+
+    /// <summary>The scene's samples and target (<see cref="Pipeline"/>) programs are asked for.</summary>
+    int _askSamples, _askTarget;
+    bool _mirrorScene;
+    /// <summary>Not even the program without own shaders builds on this device: no 3D here.</summary>
+    bool _broken;
+    Func<Slots, bool> _soon;
+
+    /// <summary>A surface of these slots can be drawn in this frame without building anything; what is missing starts on threads of its own.</summary>
+    bool Soon(Slots keyed)
     {
-        if (slots.Shadows == 0)
-            return;
-        Start(slots.Variant(slots.Skinned, slots.Shadows, Grid(2)), mirror);
-        Start(slots.Variant(slots.Skinned, slots.Shadows, Grid(3)), mirror);
+        var p = Start(keyed, _mirrorScene);
+        if (!Soon(p, 0))
+            return false;
+        if (p.Error == null)
+            return true;
+        var plain = Start(Fallback(keyed), _mirrorScene);
+        if (!Soon(plain, 0))
+            return false;
+        _broken |= plain.Error != null;
+        return true;
     }
+
+    /// <summary>The program is built, with its pipelines for the samples and the target of this frame.</summary>
+    bool Soon(Program p, int prebuild)
+    {
+        if (!p.Built.IsCompleted)
+            return false;
+        // The environment under a mirror floor's reflection has a pipeline of its own (kind 6).
+        var under = _mirrorScene && p == _envBack;
+        if (p.Error != null || !under && _askTarget == 0 && (_askSamples == 1 || _askSamples == p.Samples))
+            return true;
+        var key = _askSamples | _askTarget << 8 | (under ? 1 << 16 : 0);
+        if (!p.Scenes.TryGetValue(key, out var made))
+        {
+            var (samples, target) = (_askSamples, _askTarget);
+            p.Scenes[key] = made = Task.Run(() =>
+            {
+                ScenePipelines(p, prebuild, samples, target);
+                if (under)
+                    Pipeline(p, 6, samples, true, target);
+                SaveArchive(p);
+            });
+        }
+
+        return made.IsCompleted;
+    }
+
+    /// <summary>The pipelines a draw into the scene asks for: of a surface (<paramref name="prebuild"/> 0) or the shadow floor (1).</summary>
+    void ScenePipelines(Program program, int prebuild, int samples, int target)
+    {
+        if (prebuild == 1)
+        {
+            Pipeline(program, 2, samples, true, target);
+            return;
+        }
+
+        Pipeline(program, 0, samples, false, target);
+        Pipeline(program, 0, samples, true, target);
+        if (Prepass)
+            Pipeline(program, 7, samples, false, target);
+    }
+
+    /// <summary>The slots of a surface without its own, with the shadow maps it reads.</summary>
+    Slots Key(in RenderStyle style, out int casting, out int grid)
+    {
+        casting = Math.Min(style.Shadows?.Casters.Length ?? 0, Shadows3D.MaxCasters);
+        grid = Grid(style.Shadows?.Grid ?? 0);
+        _mirrorScene = style.Mirror != null;
+        return (style.Shaders?.Slots ?? Slots.Empty).Variant(false, casting, grid);
+    }
+
+    /// <summary>The programs around the surfaces are built: the shadow floor, blob shadows, the environment behind.</summary>
+    bool PassesSoon(in RenderStyle style, int casting, int grid)
+    {
+        var all = true;
+        if (casting > 0 && style.Shadows.Ground > 0)
+            all &= Soon(GroundOf(grid), 1);
+        if (style.Blobs is { Corners: > 0 })
+            all &= Soon(Blob(), 1);
+        if (style.Env != null && style.Environment is { Background: true })
+        {
+            _envBack ??= Build(Programs3D.EnvBackgroundVs, Programs3D.EnvBackgroundFs, false, 1);
+            all &= Soon(_envBack, 1);
+        }
+
+        return all;
+    }
+
+    Program Blob() => _blob ??= Build(Programs3D.BlobVs, Programs3D.BlobFs, false, 1);
 
     static Program Ready(Program p)
     {
@@ -863,7 +965,7 @@ internal sealed unsafe class MetalRenderer3D
     Program Build(string vs, string fs, bool blend, int prebuild)
     {
         var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
-        var samples = SampleCount(Add3dSettings.Samples(null));
+        var samples = program.Samples = SampleCount(Add3dSettings.Samples(null));
         program.Built = Task.Run(() =>
         {
             try
@@ -886,17 +988,7 @@ internal sealed unsafe class MetalRenderer3D
                     throw new InvalidOperationException("Metal post pipeline failed to compile.");
                 var counts = prebuild >= 2 ? Array.Empty<int>() : samples > 1 ? new[] { 1, samples } : new[] { 1 };
                 foreach (var s in counts)
-                {
-                    if (prebuild == 1)
-                    {
-                        Pipeline(program, 2, s, true);
-                        continue;
-                    }
-                    Pipeline(program, 0, s, false);
-                    Pipeline(program, 0, s, true);
-                    if (Prepass)
-                        Pipeline(program, 7, s, false);
-                }
+                    ScenePipelines(program, prebuild, s, 0);
                 if (prebuild == 0)
                 {
                     Pipeline(program, 1, 1, false);
@@ -1108,36 +1200,68 @@ internal sealed unsafe class MetalRenderer3D
         return Ready(_envBack).Error == null ? _envBack : null;
     }
 
-    /// <summary>The passes after the scene, started on their threads the first time (the last one draws into the control's image).</summary>
-    Program[] StartPost() => _post ??= new[] { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs }
-        .Select(fs => Build(Programs3D.PostVs, fs, false, fs == Programs3D.PostLastFs ? 3 : 2)).ToArray();
+    static readonly string[] PostTexts = { Programs3D.PostDownFs, Programs3D.PostUpFs, Programs3D.PostLastFs, Programs3D.PostTilesFs, Programs3D.PostNearFs, Programs3D.PostBlurFs };
 
-    /// <summary>Ambient occlusion's passes (shade, blur), built the first time; null when one did not build.</summary>
-    /// <summary>Light shafts' pass, built the first time; null when it did not build.</summary>
-    Program ShaftsProgram()
+    /// <summary>A pass after the scene (the last one draws into the control's image), started on its thread the first time.</summary>
+    Program PostOf(int i) => _post[i] ??= Build(Programs3D.PostVs, PostTexts[i], false, i == 2 ? 3 : 2);
+
+    /// <summary>The passes of these effects: the last one always, bloom's two, motion blur's three.</summary>
+    static bool Uses(int i, bool bloom, bool motion) => i == 2 || (i < 2 ? bloom : motion);
+
+    /// <summary>The passes of these effects are built; starts them the first time.</summary>
+    bool PostSoon(bool bloom, bool motion)
     {
-        if (PostPrograms() == null)
-            return null;
-        _shafts ??= Build(Programs3D.PostVs, Programs3D.PostShaftsFs, false, 2);
-        return Ready(_shafts).Error != null ? null : _shafts;
+        var all = true;
+        for (var i = 0; i < _post.Length; i++)
+            if (Uses(i, bloom, motion))
+                all &= PostOf(i).Built.IsCompleted;
+        return all;
     }
 
+    /// <summary>Every pass after the scene that this frame draws is built; starts them the first time.</summary>
+    bool PostSoon(in RenderStyle style)
+    {
+        var all = PostSoon(style.Bloom != null, style.MotionBlur != null);
+        if (style.AmbientOcclusion != null)
+            foreach (var p in StartAo())
+                all &= p.Built.IsCompleted;
+        if (style.LightShafts != null)
+            all &= StartShafts().Built.IsCompleted;
+        if (style.DepthOfField.HasValue)
+            all &= Gather().Built.IsCompleted;
+        if (style.DepthOfField.HasValue && style.PostChain == null)
+            all &= Focused().Built.IsCompleted;
+        if (style.PostChain is { } chain)
+            for (var i = 0; i < chain.Passes.Length; i++)
+                all &= PostStage(chain.Passes[i].Shader, i < chain.Slots.Length)?.Built.IsCompleted ?? true;
+        return all;
+    }
+
+    Program[] StartAo() => _ao ??= new[] { Build(Programs3D.PostVs, Programs3D.PostAoFs, false, 2), Build(Programs3D.PostVs, Programs3D.PostAoBlurFs, false, 2) };
+
+    Program StartShafts() => _shafts ??= Build(Programs3D.PostVs, Programs3D.PostShaftsFs, false, 2);
+
+    Program Gather() => _gather ??= Build(Programs3D.PostVs, Programs3D.PostDofFs, false, 2);
+
+    Program Focused() => _focused ??= Build(Programs3D.PostVs, Programs3D.PostChainFs, false, 3);
+
+    /// <summary>Ambient occlusion's passes (shade, blur); null when one did not build.</summary>
     Program[] AoPrograms()
     {
-        if (PostPrograms() == null)
-            return null;
-        _ao ??= new[] { Build(Programs3D.PostVs, Programs3D.PostAoFs, false, 2), Build(Programs3D.PostVs, Programs3D.PostAoBlurFs, false, 2) };
-        foreach (var p in _ao)
+        foreach (var p in StartAo())
             if (Ready(p).Error != null)
                 return null;
         return _ao;
     }
 
-    /// <summary>The passes after the scene (down, up, last, tiles, near, gather), built; null when one did not build.</summary>
-    Program[] PostPrograms()
+    /// <summary>Light shafts' pass; null when it did not build.</summary>
+    Program ShaftsProgram() => Ready(StartShafts()).Error != null ? null : _shafts;
+
+    /// <summary>The passes after the scene (down, up, last, tiles, near, gather) these effects draw, built; null when one did not build.</summary>
+    Program[] PostPrograms(bool bloom, bool motion)
     {
-        foreach (var p in StartPost())
-            if (Ready(p).Error != null)
+        for (var i = 0; i < _post.Length; i++)
+            if (Uses(i, bloom, motion) && Ready(PostOf(i)).Error != null)
                 return null;
         return _post;
     }
@@ -1265,15 +1389,21 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The device's sample counts (bit n = n samples), asked once.</summary>
     uint _sampleCounts;
 
+    /// <summary>The scene's target (<see cref="Pipeline"/>) with these effects.</summary>
+    static int TargetOf(bool hdr, bool motion, bool depth) => !hdr ? 0 : motion && depth ? 3 : motion || depth ? 2 : 1;
+
+    // ponytail: thin glass keeps the samples after resolving them, which GPUs before Apple3 (A9) cannot: one sample there;
+    // a resolve pass of its own if they ever matter.
+    int SamplesOf(int wanted, bool glass, bool down) =>
+        glass && !_mtl.SupportsFamily(MTLGpuFamily.Apple3) && !_mtl.SupportsFamily(MTLGpuFamily.Mac2) ? 1 : SampleCount(wanted, down);
+
     MtlTarget EnsureTarget(GRContext gr, RenderTarget target, int w, int h, int samplesWanted, bool hdr, bool motion, bool ao, bool shafts, bool glass, bool down,
         PostChain3D route, bool lens)
     {
         var scales = route?.Scales ?? Array.Empty<int>();
         bool depthOutput = ao || shafts || route != null || lens;
-        int kind = !hdr ? 0 : motion && depthOutput ? 3 : motion || depthOutput ? 2 : 1;
-        // ponytail: thin glass keeps the samples after resolving them, which GPUs before Apple3 (A9) cannot: one sample there;
-        // a resolve pass of its own if they ever matter.
-        var samples = glass && !_mtl.SupportsFamily(MTLGpuFamily.Apple3) && !_mtl.SupportsFamily(MTLGpuFamily.Mac2) ? 1 : SampleCount(samplesWanted, down);
+        int kind = TargetOf(hdr, motion, depthOutput);
+        var samples = SamplesOf(samplesWanted, glass, down);
         var t = target.Native as MtlTarget;
         if (t != null && t.Device == _device && target.Width == w && target.Height == h && t.Samples == samples && target.Image != null && target.Context == gr
             && t.Hdr == hdr && t.Motion == motion && t.Ao == ao && t.Shafts == shafts && t.Glass == glass
@@ -1609,36 +1739,12 @@ internal sealed unsafe class MetalRenderer3D
         public Mirror? Mirror;
     }
 
-    void Render(IMTLCommandQueue queue, MtlTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
+    void Render(IMTLCommandQueue queue, MtlTarget t, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, Slots slots, int casting, int grid, in Matrix4x4 viewProj, int w, int h)
     {
         var shaders = style.Shaders;
         var shadows = style.Shadows;
         var casters = shadows?.Casters ?? Array.Empty<Caster>();
-        var casting = Math.Min(casters.Length, Shadows3D.MaxCasters);
-        // The shadow maps surfaces read: their programs' variant (shaders/shadow.glsl); skinned meshes their own.
-        var skins = false;
-        for (var o = 0; o < count && !skins; o++)
-            skins = items[o].Scene.Skins.Length > 0;
-        var grid = Grid(shadows?.Grid ?? 0);
-        var slots = (shaders?.Slots ?? Slots.Empty).Variant(false, casting, grid);
-        // Every program this draw uses, built now (the first time a set of slots is drawn on this device).
-        if (target.HasFinish)
-            Start(slots.WithFinish(), style.Mirror != null);
-        if (t.Glass)
-            Start(slots.WithFinish(glass: true), style.Mirror != null);
-        var plain = Get(Slots.Empty.Variant(false, casting, grid), style.Mirror != null);
-        var baseProgram = Get(slots, style.Mirror != null);
-        if (skins)
-            Get(slots.Variant(true, casting, grid), style.Mirror != null);
-        if (casting > 0)
-        {
-            Ahead(Slots.Empty.Variant(false, casting, grid), style.Mirror != null);
-            Ahead(slots, style.Mirror != null);
-            if (skins)
-                Ahead(slots.Variant(true, casting, grid), style.Mirror != null);
-        }
-        if (baseProgram.Error != null)
-            baseProgram = plain;
+        _lastSlots = null;
         // Models and images first: an upload may commit its own command buffer (mipmaps).
         _env = EnvTextures(style.Env);
         var envBack = style.Env != null && style.Environment is { Background: true } ? EnvBackground() : null;
@@ -1655,12 +1761,7 @@ internal sealed unsafe class MetalRenderer3D
                     if (m.Image != null)
                         ImageTexture(m.Image.Pixels, queue);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
-                    {
-                        Get(slots.With(m.Shaders), style.Mirror != null);
-                        if (skins)
-                            Get(slots.With(m.Shaders).Variant(true, casting, grid), style.Mirror != null);
                         readsImage |= Reads(m.Shaders);
-                    }
                 }
         }
         // iMaterialImage on surfaces without a texture: a 1 x 1 of the color they draw.
@@ -1816,7 +1917,7 @@ internal sealed unsafe class MetalRenderer3D
             for (var o = 0; o < count; o++)
                 // Snow and rain are never picked: a tap goes through them.
                 if ((list[v].Pick is not (1 or 2) || items[o].Key != Particles3D.Key) && !(list[v].Pick == 3 && items[o].Blob))
-                    Surfaces(queue, t, items[o], list[v], v, style, slots, baseProgram, plain, imageSize, casting, w, h);
+                    Surfaces(queue, t, items[o], list[v], v, style, slots, imageSize, casting, w, h);
             FinishIndividual();
             // The view's instanced draws read their objects' rows.
             foreach (var (d, rows) in _groups.Values)
@@ -1869,7 +1970,7 @@ internal sealed unsafe class MetalRenderer3D
             });
         }
         // Blob shadows, as the floor: over what is drawn, under nothing that stands on them.
-        if (style.Blobs is { Corners: > 0 } blobs && Ready(_blob).Error == null)
+        if (style.Blobs is { Corners: > 0 } blobs && Ready(Blob()).Error == null)
         {
             var g = _blob;
             var vsAt = Push((int)g.T.Blocks[Glsl3D.VsBlock].Size);
@@ -1996,8 +2097,7 @@ internal sealed unsafe class MetalRenderer3D
         }
         if (lens.HasValue)
         {
-            _gather ??= Ready(Build(Programs3D.PostVs, Programs3D.PostDofFs, false, 2));
-            if (_gather.Error != null) lens = null;
+            if (Ready(Gather()).Error != null) lens = null;
             else
             {
                 var level = t.Gather;
@@ -2025,8 +2125,7 @@ internal sealed unsafe class MetalRenderer3D
             }
         }
         if (!lens.HasValue) return null;
-        _focused ??= Ready(Build(Programs3D.PostVs, Programs3D.PostChainFs, false, 3));
-        return _focused.Error == null ? _focused : null;
+        return Ready(Focused()).Error == null ? _focused : null;
     }
 
     /// <summary>
@@ -2302,8 +2401,12 @@ internal sealed unsafe class MetalRenderer3D
         _individualDraw = -1;
     }
 
+    /// <summary>The last surface's program: a crowd asks for the same one surface after surface.</summary>
+    Slots _lastSlots;
+    Program _lastProgram;
+
     /// <summary>The surfaces of one object in one view: their uniforms, textures and draws.</summary>
-    void Surfaces(IMTLCommandQueue queue, MtlTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots, Program baseProgram, Program plain,
+    void Surfaces(IMTLCommandQueue queue, MtlTarget t, in RenderItem item, in View view, int index, in RenderStyle style, Slots slots,
         Vector2 imageSize, int casting, int w, int h)
     {
         var scene = item.Scene;
@@ -2333,32 +2436,19 @@ internal sealed unsafe class MetalRenderer3D
                 var materialIndex = p.Material;
                 var material = materialIndex >= 0 && materialIndex < scene.Materials.Length ? scene.Materials[materialIndex] : null;
                 var changed = item.Materials != null && materialIndex >= 0 && materialIndex < item.Materials.Length ? item.Materials[materialIndex] : default;
-                var program = baseProgram;
-                var keyed = changed.Shaders != null && !changed.Shaders.IsEmpty ? slots.With(changed.Shaders) : slots;
-                var cut = Shaders3D.CutOf(material, changed, scene, keyed);
-                if (cut > 0)
-                    keyed = keyed.WithCut(true);
-                var skinVariant = skinned && p.Joints.Length > 0;
-                keyed = keyed.Variant(skinVariant, slots.Shadows, slots.ShadowGrid);
-                // Clear coat and brushing show in the frame only: shadow maps and picks keep one group whatever the finish.
-                var finish = view.Map < 0 && view.Pick == 0 ? Finish3D.Of(material, changed) : default;
-                if (finish != default)
-                    keyed = keyed.WithFinish();
+                var keyed = Ready3D.KeyOf(scene, material, changed, skinned && p.Joints.Length > 0, p, slots, view.Map < 0 && view.Pick == 0, view.Glass,
+                    out var cut, out var finish, out var glass);
+                if (!ReferenceEquals(keyed, _lastSlots))
+                {
+                    _lastSlots = keyed;
+                    _lastProgram = Get(keyed, _mirrorScene);
+                    if (_lastProgram.Error != null)
+                        _lastProgram = Get(Fallback(keyed), _mirrorScene);
+                }
+
+                var program = _lastProgram;
                 // Thin glass is drawn with the blended surfaces in every view.
                 var trans = Finish3D.GlassOf(material, changed);
-                var glass = view.Glass && trans.X > 0;
-                if (glass)
-                    keyed = keyed.WithFinish(glass: true);
-                if (p.HasOwnStreams)
-                    keyed = keyed.WithOwnStreams();
-                if (p.TargetCount > 0)
-                    keyed = keyed.WithMorph();
-                if (keyed != slots)
-                {
-                    program = Get(keyed, style.Mirror != null);
-                    if (program.Error != null)
-                        program = skinVariant ? Get(Slots.Empty.Variant(true, slots.Shadows, slots.ShadowGrid), style.Mirror != null) : plain;
-                }
                 var blend = (material?.Blend ?? false) || program.Blend || trans.X > 0;
                 if (changed.Hidden || blend != view.Blend)
                     continue;

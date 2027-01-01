@@ -67,7 +67,7 @@ public sealed class ShaderWarmup
     public IReadOnlyList<string> Errors => _slots.Select(s => Warmup3D.State(_canvas, s)).Where(e => !string.IsNullOrEmpty(e)).ToArray();
 }
 
-/// <summary>Programs asked for ahead, per canvas: started after one frame, built after the next.</summary>
+/// <summary>Programs asked for ahead, per canvas.</summary>
 internal static class Warmup3D
 {
     sealed class Pending
@@ -75,9 +75,6 @@ internal static class Warmup3D
         public readonly List<Slots> Slots = new();
         /// <summary>Built: "" = compiled, else why not.</summary>
         public readonly Dictionary<Slots, string> Done = new();
-        public bool Started;
-        /// <summary>The program without own shaders was started here too: every first draw also asks for it.</summary>
-        public bool Plain;
         /// <summary>Bloom's passes asked for and not built yet.</summary>
         public bool Bloom;
     }
@@ -108,8 +105,8 @@ internal static class Warmup3D
         canvas != null && Canvases.TryGetValue(canvas, out var p) && p.Done.TryGetValue(slots, out var e) ? e : null;
 
     /// <summary>
-    /// After a frame: the first one starts every pending program without waiting (the driver compiles them side by
-    /// side), the next one reads their status. Vulkan and Metal build them on threads of their own the same way.
+    /// After a frame: hands every pending program to the driver, then reads after each frame which are built. Nothing
+    /// waits where the driver builds on its own (Vulkan, Metal, browsers, ANGLE).
     /// </summary>
     static void Tick(DrawnView canvas, Pending p)
     {
@@ -118,35 +115,17 @@ internal static class Warmup3D
         var gr = canvas.GetGRContext();
         if (gr == null)
             return;
-        if (gr.Backend != GRBackend.OpenGL && gr.Backend != GRBackend.Vulkan && gr.Backend != GRBackend.Metal)
+        for (var i = p.Slots.Count - 1; i >= 0; i--)
         {
-            foreach (var s in p.Slots)
-                p.Done[s] = "";
-            p.Slots.Clear();
+            if (!Renderer3D.SlotsSoon(canvas, gr, p.Slots[i], out var error))
+                continue;
+            p.Done[p.Slots[i]] = error ?? "";
+            p.Slots.RemoveAt(i);
+        }
+
+        if (p.Bloom && Renderer3D.BloomSoon(canvas, gr))
             p.Bloom = false;
-            return;
-        }
-        if (!p.Started)
-        {
-            p.Plain = Renderer3D.StartProgram(gr);
-            foreach (var s in p.Slots)
-                Renderer3D.PrepareSlots(gr, s);
-            if (p.Bloom)
-                Renderer3D.PrepareBloom(gr);
-            p.Started = true;
-            canvas.Update();
-            return;
-        }
-        if (p.Plain)
-            Renderer3D.BuildSlots(gr, Slots.Empty);
-        p.Plain = false;
-        foreach (var s in p.Slots)
-            p.Done[s] = Renderer3D.BuildSlots(gr, s) ?? "";
-        if (p.Bloom)
-            Renderer3D.BuildBloom(gr);
-        p.Slots.Clear();
-        p.Bloom = false;
-        p.Started = false;
+        // The loading screen shows how far it got, and the next frame asks again.
         canvas.Update();
     }
 }

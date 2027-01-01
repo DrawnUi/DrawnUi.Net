@@ -482,7 +482,7 @@ public partial class SkiaScene3D
             b.Apply(Surface.Shaders);
             if (count == _items.Length)
                 Array.Resize(ref _items, count * 2);
-            _items[count++] = new RenderItem { Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.MaterialsAt(i), Field = field, Key = Particles3D.Key };
+            _items[count++] = new RenderItem { Seen = b.Seen, Scene = b.Scene, Pose = b.Pose, Hidden = b.Hidden, Materials = _particles.MaterialsAt(i), Field = field, Key = Particles3D.Key };
         }
         return count;
     }

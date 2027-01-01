@@ -1095,7 +1095,8 @@ public sealed unsafe partial class World3DGl : IDisposable
 
     /// <summary>Keeps light above white until the end of the frame: bloom, lens blur and exposure then tell a lamp from a
     /// white wall. Without them the picture stays the same. Off by default. Set it in Build, before the shaders warm up,
-    /// and switch it at run time with DisabledFeatures. Drawn on computers and in the browser; phones and tablets draw the world without it.</summary>
+    /// and switch it at run time with DisabledFeatures. To switch it on while the world is drawn without a frame waiting
+    /// for its shaders, see <see cref="PrepareState"/>. On every platform.</summary>
     public void SetHdr(bool on)
     {
         Check();
@@ -1110,7 +1111,9 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// <summary>One or two sharper shadow maps near the camera: the width of each in world units, 0 = none (default).
     /// They follow the camera inside the shadow map of SetLighting, share its resolution and blend into it without a
     /// line. About a quarter of the next one each: 12 and 50 in a map of 200. Set them in Build, before the shaders warm
-    /// up. Drawn on computers and in the browser; on phones and tablets the one map of SetLighting stays.</summary>
+    /// up. They help where the camera is close to what it looks at: they cover only the first meters before it, so from far
+    /// away the picture stays the same. To switch them on while the world is drawn without a frame waiting for their
+    /// shaders, see <see cref="PrepareState"/>. On every platform.</summary>
     public void SetNearShadows(float near, float middle = 0)
     {
         Check();
@@ -1210,6 +1213,7 @@ public sealed unsafe partial class World3DGl : IDisposable
     /// <c>void materialSurface(vec3 pos, vec2 uv, vec4 attr, vec4 instance, inout vec3 albedo, inout vec3 n, inout vec3 coat)</c>
     /// changes color and normals before lighting. Declare the hooks' own uniforms there and set them with
     /// <see cref="SetUniform"/>. Null or empty restores the standard stage. Each distinct source is compiled once and kept.
+    /// To change it while the world is drawn without a frame waiting for the new shader, see <see cref="PrepareState"/>.
     /// </summary>
     public void SetMaterialHooks(int index, string glsl)
     {

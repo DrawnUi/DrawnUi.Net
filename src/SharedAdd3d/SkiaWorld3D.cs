@@ -300,7 +300,7 @@ public class SkiaWorld3D : SkiaControl
         var gr = Superview?.GetGRContext();
         if (gr == null) return;
         var image = RenderWorld(gr, w, h, ctx.Context.FrameTimeNanos);
-        if (image != null) Renderer3D.Show(ctx.Context.Canvas,image,d.Left,d.Top,w,h);
+        if (image != null) Renderer3D.Show(this, ctx.Context.Canvas, image, ref copy, true, d.Left, d.Top, w, h);
     }
 
 #if ANDROID
@@ -316,6 +316,8 @@ public class SkiaWorld3D : SkiaControl
         return null;
     }
 #endif
+
+    SKImage? copy;
 
     internal SKImage? RenderWorld(GRContext gr, int w, int h, long frameTimeNanos)
     {
@@ -583,6 +585,8 @@ public class SkiaWorld3D : SkiaControl
     {
         if (watched != null) watched.PropertyChanged -= CanvasChanged;
         watched = null;
+        copy?.Dispose();
+        copy = null;
         Release();
         base.OnDisposing();
     }

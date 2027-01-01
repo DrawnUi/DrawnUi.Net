@@ -16,8 +16,6 @@ internal static class Finish3D
         return coat.X > 0 || brush.X > 0 ? new Vector4(coat, brush.X, brush.Y) : default;
     }
 
-    internal static bool HasFinish(Scene3D scene) => scene.Materials.Any(m => m.Clearcoat.X > 0 || m.Anisotropy.X > 0);
-
     /// <summary>A surface's thin glass (amount, ior, thickness), from code or the file's own; zero = none.</summary>
     internal static Vector3 GlassOf(Material3D material, in MaterialOverride changed) => changed.Transmission ?? material?.Transmission ?? default;
 
@@ -70,7 +68,6 @@ public partial class SkiaModel3D
         var overrides = _materials;
         if (i < 0) return false;
         overrides[i].Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
-        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
@@ -82,7 +79,6 @@ public partial class SkiaModel3D
         var overrides = _materials;
         if (i < 0) return false;
         overrides[i].Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
-        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
@@ -124,7 +120,6 @@ public partial class SkiaScene3D
         var overrides = o.Materials;
         if (i < 0) return false;
         overrides[i].Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
-        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
@@ -137,7 +132,6 @@ public partial class SkiaScene3D
         var overrides = o.Materials;
         if (i < 0) return false;
         overrides[i].Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
-        _target.HasFinish |= value is { Strength: > 0 };
         Update();
         return true;
     }
