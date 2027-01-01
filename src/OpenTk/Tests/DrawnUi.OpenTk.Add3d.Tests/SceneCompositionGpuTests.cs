@@ -93,6 +93,8 @@ public class SceneCompositionGpuTests
                 }
             return (l, r);
         }
+        // The simpler meshes for far away are made on other threads: all pictures are compared with the same meshes.
+        layer.PrepareLevelsAsync("pair").Wait();
         var all = Green();
         Assert.True(all.Left > 20 && all.Right > 20, $"global outline {all}");
         Assert.True(layer.SetSelectionOutline("right", null, 3, Colors.Lime));
