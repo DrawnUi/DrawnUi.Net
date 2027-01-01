@@ -48,7 +48,7 @@ new SkiaWorld3D
 .UpdateNonStop()
 ```
 
-`Add` returns the number of the object, and `Transforms[number]` is its place in the world. Colors are linear: 0 is black, 1 is full light. `seconds` counts from the moment the world was made.
+`Add` returns the number of the object, and `Transforms[number]` is its place in the world. Colors are linear: 0 is black, 1 is full light. `seconds` is the running time of the scene.
 
 `UpdateNonStop` keeps the picture moving. Leave it out for a still scene, and call `Update()` when something changes. A browser app also needs `<Add3DEnableWorld>true</Add3DEnableWorld>` in its project file.
 
@@ -321,7 +321,7 @@ Declare what you read as a uniform:
 - **Your values:** `SetUniform` for one material, `SetSceneUniform` for every material that declares the name, such as wind or snow for the whole world.
 - **Your pictures:** `uniform shader moss;` reads the picture from `world.SetMap(wall, "moss", mossTexture)`. Coordinates go from 0 to 1: `moss.eval(iUV)`.
 
-A mistake in the text throws with its line number. Call `Check()` on the shader to find it while the app loads.
+Write numbers with a decimal point where a float is meant: `2.` instead of `2`. A mistake in the text throws with its line number. Call `Check()` on the shader to find it while the app loads.
 
 To write 2D effects and shaders for `SkiaModel3D`, see [SkSL shaders on 3D surfaces](add3d.md#sksl-shaders-on-3d-surfaces).
 
@@ -512,7 +512,7 @@ If the page needs something in that place, put a picture under the 3D control: i
 
 ## Where it runs
 
-In the browser World3D draws with WebGL2, with Blazor, DrawnUi.Web or Rust. On Windows it runs in MAUI, WPF, WinUI 3, OpenTK and Rust apps. Linux uses OpenGL. Android uses Vulkan, or OpenGL ES where Vulkan is not available, and iPhone and Mac use Metal.
+In the browser World3D draws with WebGL2, with Blazor, DrawnUi.Web or Rust. On Windows it runs in MAUI, WPF, WinUI 3, OpenTK and Rust apps. Linux uses OpenGL. Android uses Vulkan, or OpenGL ES where Vulkan is not available, and iPhone and Mac use Metal. OpenTK apps on Mac use OpenGL.
 
 On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs.
 
