@@ -176,6 +176,29 @@ internal sealed class Ready3D
     static bool[] All(int nodes) => Hidden.GetOrAdd(nodes, static n => Enumerable.Repeat(true, n).ToArray());
 }
 
+/// <summary>The app's shaders a GPU refused, with its reason. Nearly always empty.</summary>
+internal sealed class Refused3D
+{
+    readonly List<(Slots Slots, string Error)> _all = new();
+
+    public void Add(Slots slots, string error)
+    {
+        if (Of(slots) == null)
+            _all.Add((slots, error));
+    }
+
+    /// <summary>Why the shaders of these slots were refused; null = they were not. The same texts in any variant: the surfaces draw with one of them.</summary>
+    public string Of(Slots slots)
+    {
+        foreach (var (refused, error) in _all)
+            if (refused.Texts.AsSpan().SequenceEqual(slots.Texts))
+                return error;
+        return null;
+    }
+
+    public void Clear() => _all.Clear();
+}
+
 /// <summary>
 /// The time a renderer takes of a frame to hand models and pictures to the GPU: a few milliseconds, the rest follows in
 /// the next frames while their control waits for them (<see cref="Ready3D"/>). Shared by all views of a canvas.

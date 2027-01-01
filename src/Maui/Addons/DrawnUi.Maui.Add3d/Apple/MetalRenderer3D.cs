@@ -573,7 +573,7 @@ internal sealed unsafe class MetalRenderer3D
         if (gr == null || !ByContext.TryGetValue(gr, out var r))
             return null;
         lock (r._gate)
-            return r._programs.TryGetValue(slots, out var p) && p.Built.IsCompleted ? p.Error : null;
+            return r._refused.Of(slots);
     }
 
     SKImage DrawOn(IMTLDevice device, IMTLCommandQueue queue, GRContext gr, RenderTarget target, RenderItem[] items, int count, in RenderStyle style, in Matrix4x4 viewProj, int w, int h)
@@ -664,6 +664,7 @@ internal sealed unsafe class MetalRenderer3D
         _images = new ConditionalWeakTable<Image3D, GpuImage>();
         _colorTextures.Clear();
         _programs.Clear();
+        _refused.Clear();
         _mirrorPrograms.Clear();
         Array.Clear(_grounds);
         _frames.Clear();
@@ -874,6 +875,8 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The scene's samples and target (<see cref="Pipeline"/>) programs are asked for.</summary>
     int _askSamples, _askTarget;
     bool _mirrorScene;
+    /// <summary>The app's shaders this device refused, for <see cref="SlotsError"/>.</summary>
+    readonly Refused3D _refused = new();
     /// <summary>Not even the program without own shaders builds on this device: no 3D here.</summary>
     bool _broken;
     Func<Slots, bool> _soon;
@@ -886,6 +889,7 @@ internal sealed unsafe class MetalRenderer3D
             return false;
         if (p.Error == null)
             return true;
+        _refused.Add(keyed, p.Error);
         var plain = Start(Fallback(keyed), _mirrorScene);
         if (!Soon(plain, 0))
             return false;

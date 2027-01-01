@@ -63,4 +63,17 @@ public class Ready3DTests
         Assert.False(Frame(false, first, second));
         Assert.True(ready.Waiting);
     }
+
+    [Fact]
+    public void A_refused_shader_is_told_for_the_slots_it_was_set_on()
+    {
+        var slots = new Slots();
+        slots.Texts[0] = "half4 main(float2 p) { return nonsense; }";
+        var refused = new Refused3D();
+        Assert.Null(refused.Of(slots));
+        // built for a skinned surface with a clear coat that reads a shadow map
+        refused.Add(slots.Variant(true, 1, 2).WithFinish(), "unknown identifier");
+        Assert.Equal("unknown identifier", refused.Of(slots));
+        Assert.Null(refused.Of(Slots.Empty));
+    }
 }

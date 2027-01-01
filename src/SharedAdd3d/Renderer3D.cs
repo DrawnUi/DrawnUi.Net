@@ -660,7 +660,7 @@ internal sealed unsafe partial class Renderer3D
         // the lookups capture p: kept in their own method, so the call on every draw allocates nothing
         Finish(p);
         if (p.Error is { } error)
-            _refused.Add((p.Slots, error));
+            _refused.Add(p.Slots, error);
         return true;
     }
 
@@ -696,7 +696,7 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>The programs the driver refused, with its reason.</summary>
-    readonly List<(Slots Slots, string Error)> _refused = new();
+    readonly Refused3D _refused = new();
 
     /// <summary>Programs of whole passes handed to the driver ahead of the code that uses them, by their fragment text.</summary>
     readonly Dictionary<string, (uint Id, uint Vs, uint Fs, long Started)> _early = new();
@@ -978,13 +978,7 @@ internal sealed unsafe partial class Renderer3D
         if (gr?.Backend == GRBackend.Vulkan)
             return VulkanRenderer3D.SlotsError(gr, slots);
 #endif
-        if (gr == null || !Renderers.TryGetValue(gr, out var r))
-            return null;
-        // Nearly always empty. The same texts in any variant: the surfaces draw with one of them.
-        foreach (var (refused, error) in r._refused)
-            if (refused.Texts.AsSpan().SequenceEqual(slots.Texts))
-                return error;
-        return null;
+        return gr != null && Renderers.TryGetValue(gr, out var r) ? r._refused.Of(slots) : null;
     }
 
     /// <summary>
