@@ -45,7 +45,7 @@ Browser apps with SkiaWorld3D set `<Add3DEnableWorld>true</Add3DEnableWorld>` in
 - Studio lights for models and scenes: add soft boxes to an HDR panorama with `StudioPanel`
 - Soft shadows with 1, 4, 9 or 16 samples (`ShadowSamples`), and spot light shadows with finer detail
 - Soft shade in corners, HDR light and sharp shadows near the camera for worlds, on every platform, phones included. Your app turns them on: `SetAmbientOcclusion`, `SetHdr`, `SetNearShadows`
-- Your own shaders in `SkiaModel3D` and `SkiaScene3D`: write one SkSL text, it runs on OpenGL, WebGL2, Vulkan and Metal
+- Your own shaders in `SkiaModel3D`, `SkiaScene3D` and `SkiaWorld3D`: write one SkSL text, it runs on OpenGL, WebGL2, Vulkan and Metal. In a world, write only what is different in `void surface(inout Surface3D s)` and call `world.SetMaterialShader(roof, new MaterialShader3D(sksl))`
 - Browser apps work on websites with a strict Content Security Policy: `script-src` needs only `'wasm-unsafe-eval'`, as for every .NET web app
 - Apps with 3D are smaller on iPhone, Android, Windows and Linux
 - Upgrading: use DrawnUI 1.11.0.16 or newer, and `DrawnUi.Add3d.Ktx2` in the same version as your 3D package
