@@ -190,6 +190,52 @@ world.material_mut(material_id).set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
 
 C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` with `SetMap` and use `Vector3.One` for untinted texture. Default emission is zero. Negative or nonfinite inputs and overflowing products are rejected without changing material.
 
+### Materials in SkSL
+
+Development branch, needs the native library of Rust branch `world-sksl-materials`. Give a material a look of its own with one SkSL text. Same text draws on OpenGL, WebGL2, Vulkan and Metal. Light, shadows, fog, reflections, depth and the app's other settings stay the library's work: your text holds only what is different.
+
+```csharp
+// Snow settles on whatever faces up.
+world.SetMaterialShader(roof, new MaterialShader3D("""
+    uniform float cover;
+    void surface(inout Surface3D s) {
+        float settled = smoothstep(.55, .8, s.normal.y) * cover;
+        s.color = mix(s.color, float3(.85, .9, 1.), settled);
+        s.roughness = mix(s.roughness, .7, settled);
+    }
+    """));
+world.SetUniform(roof, "cover", .8f);
+```
+
+Write any of these functions. What you leave out costs nothing.
+
+| Function | Runs |
+|---|---|
+| `void surface(inout Surface3D s)` | after maps and decal, before light. On an unlit material it is whole effect |
+| `void light(inout Surface3D s, inout Light3D l)` | sun and fill are known, not used yet |
+| `void mirror(inout Surface3D s, inout Light3D l, inout Mirror3D m)` | each look into surroundings: base, then clear coat (`m.coat`) |
+| `void added(inout Surface3D s, inout Light3D l, inout float3 rgb)` | all light is in, before exposure |
+| `void finish(inout Surface3D s, inout Light3D l, inout float3 rgb)` | after haze, before display encoding |
+| `void vertex(inout Vertex3D v)` | moves points of mesh in its own space; shadow moves with them |
+| `void place(float3 position, inout float4 clip)` | changes where a point lands on screen |
+
+What each struct holds stands in [material.sksl](https://github.com/DrawnUi/DrawnUi.Rust/blob/main/drawnui-add3d/src/world/material.sksl). `own` hands values from function to function, `v.custom` hands them from `vertex` to surface (`iCustom`).
+
+Declare what you read as uniforms:
+
+- Point: `float3 iPosition`, `float3 iNormal` (faces viewer, without normal map), `float iSide` (1 front, -1 back), `float3 iViewDirection`, `float2 iUV`, `float4 iColor`, `float4 iData`, `float4 iAttribute0`, `float4 iCustom`, `float4 iLightField`, `float4 iFragCoord`.
+- Scene: `float3 iEye`, `float3 iSun`, `float3 iSunColor`, `float3 iSkyLight`, `float iTime`, `float4x4 iViewProjection`, and `float4x4 iModel` in `vertex`.
+- Your own values: `SetUniform(index, name, ...)` for one material, `SetSceneUniform(name, ...)` for every material that declares it. 1 to 4 floats, a `Matrix4x4` (`float4x4`) or vectors for an array: `uniform float4 lamps[16];`.
+- Pictures: `uniform shader moss;` reads `SetMap(index, "moss", texture)`. Coordinates go from 0 to 1, not in pixels as in a 2D effect: `moss.eval(uv)`, `moss.eval(atLevel(uv, 3.))`, `moss.eval(withSteps(uv, dx, dy))`, `moss.eval(moving(uv, flow))`. A picture material has not set reads as 0 and its reads are left out of program. Built-in pictures count among six per material.
+
+Helpers: `changeX`, `changeY` and `pixelWidth` (per pixel, `float` to `float4`), `sunShadow(normal)`, `sunShadowOnce(normal)` with one read, `lightField(position)`, `skyRadiance(ray, level)`, `haze(rgb)`, `hazeTo(rgb, position)`, and shared functions of `reflection.sksl`, `wetness.sksl` and `clearcoat.sksl`.
+
+Several texts make one material: `new MaterialShader3D(helpers, snow, rain)`. They share functions and uniforms, and repeated hooks run in that order. `.When("moss", moss)` adds a text only while that picture is set. `.Fixed("FAR", true)` changes `const bool FAR = false;` in text, so one text serves near and far material and what it turns off is not in program. `.Raw()` on an unlit material (`SetSurface(index, unlit: true)`) writes color and alpha as they are, without haze, encoding and multiplying by alpha.
+
+`SetMaterialShader` compiles texts the first time, as Skia compiles a 2D effect, and throws with text and line of a mistake. `Check()` does it ahead.
+
+Write numbers with a decimal point where a float is meant (`x * 2.`), index arrays by a loop counter with a constant end, and set `s.cut = true` only where pixels are really dropped: a discard slows phones down.
+
 ### Color look without a pass of its own
 
 ```csharp

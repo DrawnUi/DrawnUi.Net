@@ -8,12 +8,15 @@ out = Path(sys.argv[1]) if len(sys.argv)>1 else source.with_suffix('.html')
 rows = []
 groups = []
 seen = set()
+features = False
 for line in source.read_text(encoding='utf-8-sig').splitlines():
     if line.startswith('Reviewed '):
         date = line.split(' ·')[0]
     if line.startswith('## '):
         group = line[3:]
-    if not line.startswith('|') or line.startswith(('| Feature |','|---')):
+    # Only tables with the feature columns become rows; other tables stay in the .md.
+    features = line.startswith('|') and (line.startswith('| Feature |') or features)
+    if not features or line.startswith(('| Feature |','|---')):
         continue
     cells = [cell.strip() for cell in line.strip('|').split('|')]
     if len(cells)!=5 or not all(cells) or cells[1] not in ('Core','Local','Alpha','Sample','Open'):
