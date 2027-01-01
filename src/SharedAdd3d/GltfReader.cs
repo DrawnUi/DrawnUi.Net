@@ -464,7 +464,7 @@ internal sealed partial class Scene3D
                 };
                 if (!map.IsIdentity)
                     for (int j = 0; j < primitive.Uvs.Length; j++)
-                        primitive.Uvs[j] = Vector2.Transform(primitive.Uvs[j], map);
+                        primitive.Uvs[j] = Math3D.Transform(primitive.Uvs[j], map);
                 if (mappings.Any(t => t != mappings[0]))
                 {
                     Vector2[] Stream(int slot)
@@ -475,7 +475,7 @@ internal sealed partial class Scene3D
                         if (source < 0) throw new InvalidDataException($"Missing TEXCOORD_{index}");
                         var values = Vectors2(source);
                         if (values.Length != n) throw new InvalidDataException("Invalid UV count");
-                        for (int j=0; j<n; j++) values[j] = Vector2.Transform(values[j], tr);
+                        for (int j=0; j<n; j++) values[j] = Math3D.Transform(values[j], tr);
                         return values;
                     }
                     Vector4[] Pair(int slot)

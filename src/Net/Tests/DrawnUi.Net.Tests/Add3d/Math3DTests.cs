@@ -57,6 +57,8 @@ public class Math3DTests
             Same(new Vector4(Vector3.Transform(a, m), 0), new Vector4(Math3D.Transform(a, m), 0));
             Same(new Vector4(Vector3.TransformNormal(a, m), 0), new Vector4(Math3D.TransformNormal(a, m), 0));
             Same(new Vector4(Vector3.Lerp(a, b, 0.3f), 0), new Vector4(Math3D.Lerp(a, b, 0.3f), 0));
+            var turn = new Matrix3x2(m.M11, m.M12, m.M21, m.M22, m.M31, m.M32);
+            Same(new Vector4(Vector2.Transform(new(v.X, v.Y), turn), 0, 0), new Vector4(Math3D.Transform(new Vector2(v.X, v.Y), turn), 0, 0));
             var (expected, actual) = (p * q, Math3D.Multiply(p, q));
             Same(new Vector4(expected.X, expected.Y, expected.Z, expected.W), new Vector4(actual.X, actual.Y, actual.Z, actual.W));
         }

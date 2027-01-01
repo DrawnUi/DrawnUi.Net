@@ -771,7 +771,8 @@ internal static class Math3D
     public static int Mix(int h, int v) => (h ^ v) * 16777619;
 
     // Written out in floats, as Multiply below: Vector3.Transform, TransformNormal, Lerp and the products of
-    // matrices and quaternions call float.MultiplyAddEstimate, which iOS runs in .NET 11's interpreter.
+    // matrices and quaternions call float.MultiplyAddEstimate, which the ReadyToRun compiler leaves to the
+    // interpreter on iOS (.NET 11: "requires runtime JIT").
     // The browser has no vector hardware for them either. Use these in everything that runs per frame or per vertex.
 
     /// <summary>A point moved by <paramref name="m"/>, as <see cref="Vector3.Transform(Vector3, Matrix4x4)"/>.</summary>
@@ -779,6 +780,9 @@ internal static class Math3D
         new(p.X * m.M11 + p.Y * m.M21 + p.Z * m.M31 + m.M41,
             p.X * m.M12 + p.Y * m.M22 + p.Z * m.M32 + m.M42,
             p.X * m.M13 + p.Y * m.M23 + p.Z * m.M33 + m.M43);
+
+    public static Vector2 Transform(Vector2 p, in Matrix3x2 m) =>
+        new(p.X * m.M11 + p.Y * m.M21 + m.M31, p.X * m.M12 + p.Y * m.M22 + m.M32);
 
     /// <summary>A direction turned by <paramref name="m"/>.</summary>
     public static Vector3 TransformNormal(Vector3 v, in Matrix4x4 m) =>
