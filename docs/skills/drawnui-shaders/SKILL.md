@@ -82,6 +82,7 @@ This is correct in both render paths: as a `SkiaShaderEffect` (picture size = de
 
 - A neighbour pixel is `inputCoord + float2(1.0, 0.0) * scale` (see section 5). `1.0 / iImageResolution` is a UV step: added to a pixel coordinate it moves ~0.001 px, so the kernel silently samples the centre pixel and the effect does nothing.
 - Sampling is linear by default; `p + 0.5` puts a tap between four texels, a free 2x2 average.
+- Guard every division whose divisor can reach 0, such as a color dodge on pure white: `a / max(1.0 - b, 0.001)`. `0.0 / 0.0` can give NaN, NaN passes through `mix` and `step`, and on some phone GPUs it shows as black patches. Check each look on a pure white and a pure black picture.
 
 ## 4. Porting GLSL / Shadertoy / CodePen shaders
 
@@ -165,8 +166,6 @@ col += half3((g - 0.5) * 0.035);
 
 **Animated cell patterns (stars, glitter, drops): count cycles from the cell's whole numbers, not from a hash.** A pixel looks at the cells around it, so one cell is computed from several places in the loop, and the GPU may round a hash differently in each. For a position that is invisible; inside `floor(...)` or multiplied by a large time it picks another cycle, and the shape is cut along the cell line. Use `float n = floor(mod(c.x * 7.0 + c.y * 13.0 + 0.5, 37.0));` and build the cycle count and phase from `n`. For a clock that wraps at T seconds, give every cell a whole number of cycles in T, and the restart does not show. Check: render the same shader with a 2x2 and a 3x3 neighbourhood; the two pictures must be identical.
 
-**Animated cell patterns (stars, glitter, drops): count cycles from the cell's whole numbers, not from a hash.** A pixel looks at the cells around it, so one cell is computed from several places in the loop, and the GPU may round a hash differently in each. For a position that is invisible; inside `floor(...)` or multiplied by a large time it picks another cycle, and the shape is cut along the cell line. Use `float n = floor(mod(c.x * 7.0 + c.y * 13.0 + 0.5, 37.0));` and build the cycle count and phase from `n`. For a clock that wraps at T seconds, give every cell a whole number of cycles in T, and the restart does not show. Check: render the same shader with a 2x2 and a 3x3 neighbourhood; the two pictures must be identical.
-
 ## 7. Performance
 
 - **A shader effect re-runs every frame the canvas draws**: a control with `VisualEffects` skips its cached blit, builds the uniforms and draws the shader each frame, then flushes the canvas. The cost scales with the NUMBER of shader-carrying controls on screen more than with the shader's length: a strip of ~8 live shader thumbnails over a camera preview took a high-end Windows GPU from 60 to 36 fps.
@@ -176,6 +175,10 @@ col += half3((g - 0.5) * 0.035);
 - **Timing on a phone: finish every draw.** Phone GPUs drop a draw that the next one covers completely, so a loop of full-size draws measures only the last one. Call `context.Flush(true, true)` after each draw, and alternate the versions you compare within one run.
 - **A wide or many-tap blur goes into a small copy**: draw the picture at a quarter of its size with linear sampling, blur there, then mix the result in at full size in one cheap pass that keeps the original where the two differ a lot (edges). On a mid-range Android phone (1080x1920) this took a skin-smoothing effect from about 9 ms to 3.5 ms. Masks that vary slowly belong in the small copy too, in its alpha.
 - **Count texture reads**: `iImage1.eval` is the main cost of most picture effects. When comparing two versions on a desktop, render both alternately several times; a single run is noisy, and desktop CPU timings never stand in for the cost on a phone GPU: measure on the device.
+- **Speed up the math around the reads too.** Measured on a Mali phone GPU at 1080x1920, with the picture kept the same or within rounding:
+  - A look with 26 reads went from 37 to 29 ms with two changes together. The taps are written in rings with one constant weight per ring, because weights that depend only on the distance to the center are known beforehand and need no `exp(...)` per tap. The RGB / HSL conversions have no branches (`mix` + `step`). Make both changes: the rings alone, with the branching conversion, were slower.
+  - Repeated shapes (stars, bulbs, drops) in one loop with an early `continue`, the cheapest test that rejects the most first, instead of several calls of one big function: 24.4 to 21.6 ms for a field of stars.
+  - Time every variant on the device, in one run and in turns: some rewrites that look cheaper on paper are slower there.
 - **Leave early where the effect draws nothing.** Lights, spots and overlays often cover a small part of the frame: test the distance (or the row) first and return the color unchanged beyond the reach of the falloff. Measured on a mid-range Android phone at 1080x1440: a string of lights along the top went from 18.3 to 4.9 ms, ten scattered spots from 14.4 to 6.3 ms, with the same picture. Put the limit where the falloff is below 1/1000, so no edge shows.
 - **Write fixed kernels out.** A loop that computes its sample offsets costs time in every pixel: precompute the offsets as constants and list the reads (13 reads: 11.8 to 10.3 ms, same picture).
 - **Compare speed on a phone with old and new alternating in one run**, and log its temperature and CPU clock limit (`dumpsys thermalservice`, `scaling_max_freq`): a warm phone lowers its clocks within a minute, and a later run then looks slower whatever the shader does.

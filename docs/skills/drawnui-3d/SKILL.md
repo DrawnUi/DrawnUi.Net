@@ -490,7 +490,23 @@ scene.SetShaderUniform("amount", .6f);
 
 - Environment plus at least one light: with an environment and no `Lights` nothing casts a shadow, whatever `Shadows` says. Add one lamp.
 - Small parts need a narrow lamp: use a spot whose cone just covers the product. A directional light spreads its shadow map over every visible object, and thin parts lose their shadow.
-- Studio light strips (`StudioPanel`) give polished edges their long highlights. Free while drawing.
+- Studio light strips (`StudioPanel`) give polished edges their long highlights. Free while drawing. They are painted into
+  the surroundings while the picture is read. Center and size in degrees, longitude 0 on +X and 90 on +Z:
+
+```csharp
+EnvironmentImage.FromHdr(bytes, 1024,
+[
+    new StudioPanel(Longitude: 139, Elevation: -17, Width: 3.5f, Height: 43, Radiance: new(2.4f, 2.7f, 3.1f), Roll: 24, Feather: 1.7f),
+])
+```
+
+```rust
+let bytes = include_bytes!("studio.hdr").to_vec();
+EnvironmentImage::from_hdr_with_panels(bytes, 1024, &[
+    StudioPanel { center: [139., -17.], size: [3.5, 43.], roll: 24., feather: 1.7, radiance: [2.4, 2.7, 3.1] },
+])
+```
+
 - Mix finishes: brushed next to polished. Brushed = anisotropy plus a normal shader with fine scratches (Atelier `brushed.sksl`); keep the slope small (about 0.05) or metal starts to look like wood.
 - Sunburst or radial brushing: a lathe disc (its tangents run in rings) with anisotropy rotation of 90 degrees. Circular brushing: rotation 0. A flat extruded disc has one direction only.
 - Give small bars facets with flat normals (`Mesh3D.FromIndexed` / `Mesh3D::from_indexed`), not plain boxes: each side catches light on its own.
