@@ -56,9 +56,7 @@
         <DrawnUiAddReadme Condition="'$(MSBuildProjectName)' != 'DrawnUi.Maui' And '$(MSBuildProjectName)' != 'AppoMobi.Maui.DrawnUi'">true</DrawnUiAddReadme>
     </PropertyGroup>
     <ItemGroup Condition="'$(DrawnUiAddReadme)' == 'true'">
-        <!-- the 3D packages have a README of their own -->
-        <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" Visible="false" Condition="!$(MSBuildProjectName.Contains('Add3d'))" />
-        <None Include="$(MSBuildThisFileDirectory)SharedAdd3d\README.md" Pack="true" PackagePath="\" Visible="false" Condition="$(MSBuildProjectName.Contains('Add3d'))" />
+        <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" Visible="false" />
     </ItemGroup>
 
 </Project>
