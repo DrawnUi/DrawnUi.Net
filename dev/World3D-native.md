@@ -192,7 +192,7 @@ C# strength defaults to 1. For textured emission, bind `World3DGl.Map.Emissive` 
 
 ### Materials in SkSL
 
-Development branch, needs the native library of Rust branch `world-sksl-materials`. Give a material a look of its own with one SkSL text. Same text draws on OpenGL, WebGL2, Vulkan and Metal. Light, shadows, fog, reflections, depth and the app's other settings stay the library's work: your text holds only what is different.
+Give a material a look of its own with one SkSL text. Same text draws on OpenGL, WebGL2, Vulkan and Metal. Light, shadows, fog, reflections, depth and the app's other settings stay the library's work: your text holds only what is different.
 
 ```csharp
 // Snow settles on whatever faces up.
