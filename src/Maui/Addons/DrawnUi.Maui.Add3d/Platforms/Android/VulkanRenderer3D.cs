@@ -2478,7 +2478,12 @@ internal sealed unsafe class VulkanRenderer3D
             _slots[index] = slot;
         }
         var fence = slot.Fence;
-        vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue);
+        // Some older Mali drivers end an endless wait with TIMEOUT when a signal reaches the thread, as .NET's garbage
+        // collector sends. The GPU may still use the slot's buffers then: wait again.
+        while (vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue) == TIMEOUT)
+        {
+        }
+
         vkResetFences(_device, 1, &fence);
         if (GpuTimes && slot.Stamped > 0)
             ReadTimes(slot);

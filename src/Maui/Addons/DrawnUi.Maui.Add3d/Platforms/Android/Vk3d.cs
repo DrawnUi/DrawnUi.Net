@@ -12,6 +12,7 @@ internal static unsafe class Vk3d
     const string Lib = "libvulkan.so";
 
     public const int SUCCESS = 0;
+    public const int TIMEOUT = 2;
 
     public const uint STRUCTURE_TYPE_SUBMIT_INFO = 4;
     public const uint STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO = 5;
